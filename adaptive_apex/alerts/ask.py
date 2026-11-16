@@ -17,7 +17,19 @@ session applies a confirmed draft by the record's own route and quotes the confi
 word. The draft-not-applied plant checks exactly that: a confirm changes no file.
 
 BUDGET (ruling c): USD RUN_BUDGET_USD a run, DAY_BUDGET_USD a day, from the run's own reported
-`total_cost_usd`; past the day's cap the bot says so and runs nothing until the next day. MODEL: Opus 5
+`total_cost_usd`; past the day's cap the bot says so and runs nothing until the next day.
+*(Corrected 2026-11-16, F190 / CL-728, session A10; research/R-F190-budget-trigger.md:)* the run budget
+is a stop TRIGGER, not a ceiling. `--max-budget-usd` is compared with spend after each model response
+arrives, and "the response that reaches the cap still completes", so "spend can pass the cap by up to the
+cost of that one response" (Claude Code docs, agent-loop, "Budget headroom", grade A). Measured on this
+estate: the weekly budget_cut plant, trigger USD 0.02, has spent USD 0.18 to 0.37 on its one response at
+every sweep (data/alerts/ask_plants.jsonl, 2026-10-04 to 2026-11-16). A budget stop is known by the
+result's `subtype` `error_max_budget_usd` (`stop_kind`); `stop_reason` is the model's last stop reason and
+is never "max_budget", so until this correction a budget stop was recorded `cut` False. Each answer row now
+carries `subtype`, `stop`, the trigger it ran under (`run_budget_usd`) and `over_trigger_usd`, measured on
+the run's own increment: the CLI does not count totals restored by `--resume` toward the cap. The day cap
+is checked before a run only, so a day can end above it by one run's spend. Whether either cap should
+become a true ceiling (headroom under the trigger) is a money ruling, not taken here. MODEL: Opus 5
 by default (ruled), Fable on "think hard", Sonnet on "quick". CREDENTIALS (ruling d): the daemon's own
 ANTHROPIC_API_KEY when the env file carries one, else the shared login of the user the daemon runs as.
 
@@ -487,6 +499,31 @@ def parse_run(stdout: str) -> dict:
     return {"is_error": True, "result": "", "error": "no JSON in the run's output"}
 
 
+BUDGET_STOP_SUBTYPE = "error_max_budget_usd"   # the CLI's result subtype (Claude Code docs, agent-loop)
+TURNS_STOP_SUBTYPE = "error_max_turns"
+
+
+def stop_kind(d: dict) -> str:
+    """Why a run ended, read from the CLI's result: "budget" (the
+    --max-budget-usd trigger), "turns" (--max-turns), "error" (any other
+    error result), or "end". The `subtype` is read first; `stop_reason`
+    "max_turns" is kept for the fake runners that predate it."""
+    sub = d.get("subtype")
+    if sub == BUDGET_STOP_SUBTYPE:
+        return "budget"
+    if sub == TURNS_STOP_SUBTYPE or d.get("stop_reason") == "max_turns":
+        return "turns"
+    if d.get("is_error") or (isinstance(sub, str) and sub.startswith("error")):
+        return "error"
+    return "end"
+
+
+def over_trigger(cost: float, trigger: float) -> float:
+    """How far a run's own spend passed the trigger it ran under (0.0 if not):
+    the overshoot the CLI's after-response check allows (CL-728)."""
+    return round(max(0.0, float(cost) - float(trigger)), 10)
+
+
 def run_ask(root: str, text: str, *, now: float, day: str, runner=guarded_run,
             preruns: bool = True, model: Optional[str] = None, resume: Optional[str] = None,
             resume_ask_id: Optional[str] = None) -> AskResult:
@@ -528,10 +565,13 @@ def run_ask(root: str, text: str, *, now: float, day: str, runner=guarded_run,
         cost = max(0.0, cost - prior)
     turns = int(d.get("num_turns") or 0)
     denials = list(d.get("permission_denials") or [])
-    cut = bool(d.get("stop_reason") in ("max_turns", "max_budget") or (turns >= MAX_TURNS))
+    stop = stop_kind(d)
+    cut = bool(stop in ("budget", "turns") or (turns >= MAX_TURNS))
     err = d.get("error") if d.get("is_error") else None
     _append(root, ASKS_REL, {"kind": "answer", "ask_id": ask_id, "at": now, "day": day, "model": mdl,
                              "cost_usd": cost, "turns": turns, "denials": denials, "cut": cut, "error": err,
+                             "subtype": d.get("subtype"), "stop": stop, "run_budget_usd": RUN_BUDGET_USD,
+                             "over_trigger_usd": over_trigger(cost, RUN_BUDGET_USD),
                              "drafts": [s["draft_id"] for s in staged], "credential": cred,
                              "session_id": sid, "chars": len(result_text), "short_chars": len(shape["short"]),
                              "short_lines": shape["lines"], "more": shape["more"][:6000],

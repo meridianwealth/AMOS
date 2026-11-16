@@ -1,0 +1,171 @@
+# R-F190 — the ask tier's run budget is a stop trigger, and the record now says so
+
+F190-ASK-BUDGET-NOT-A-CEILING / CL-728. Session A10, worktree wt-A10, 2026-11-16.
+Base 690782cd. Research before this: `research/R-CL616-role-5-ask-bot.md` (A1), section 2 row 9.
+
+## Route (R4)
+
+The defect claim, with its file and quote: `adaptive_apex/alerts/ask.py` docstring,
+*"BUDGET (ruling c): USD RUN_BUDGET_USD a run, DAY_BUDGET_USD a day"*, read as a ceiling, and
+`adaptive_apex/alerts/ask_plants.py` `live_budget_cut`, *"cut = d.get("stop_reason") in
+("max_budget", "max_turns") or bool(d.get("is_error")) or ..."*.
+
+1. **Our own cached data** answered most of it, and changed the row's figures (section 1).
+2. **The failing thing's own docstring** says "the cap must be what stops it": the plant's purpose is
+   that the CAP stopped the run. Its criterion accepts any error, so it does not test its purpose.
+3. **Provenance and scope**: ruling (c) of 2026-10-04 fixed the figures (USD 1.00 a run, USD 10 a day).
+   It says nothing of trigger against ceiling. The figures are not re-opened here.
+4. **Who consumes the value**: `run_ask` (the `cut` flag, the day's `spent_today`), the weekly sweep
+   (`ask_plants.sweep`), and the ratchet (`step_rung`: any GREEN plant stands the tier down).
+5. **The store that records what happened** (the asks ledger (data/alerts/asks.jsonl), ask_plants.jsonl) answered
+   the overshoot question. Step 7 (external research) answered the mechanism. Clause (b) does not
+   apply: the steps returned evidence, not silence.
+
+## 1. Station 1 — the row re-measured on our own stores
+
+Measured on the live tree's the asks ledger (data/alerts/asks.jsonl) (63 rows) and the plants ledger (data/alerts/ask_plants.jsonl)
+(95 rows), 2026-11-16 20:30Z.
+
+| Row | Recorded cost | Resumed | Written | Reading |
+|---|---|---|---|---|
+| A-4 | 1.6103 | yes | 2026-10-05 00:04Z | session-cumulative; first run 0.8841, so this run ~0.73 |
+| A-9 | 1.3307 | yes | 00:09Z | session-cumulative; first run 0.5753, so this run ~0.76 |
+| A-10 | 1.4984 | yes | 00:09Z | session-cumulative; the docstring's own "0.66 then 1.50" |
+| A-17 | 1.0037 | no | 2026-10-08 | a real overshoot of USD 0.0037 (0.37%) |
+
+The resume-increment code (`prior` subtraction in `run_ask`) landed in 98c35a96 at 2026-10-05
+00:41Z. All three resumed rows were written before it (00:04Z to 00:11Z). They carry the CLI's
+session-cumulative cost, not one run's spend. So **3 of the row's 4 "overshoots" are a recording
+artefact**, and the worst real per-run overshoot on the ledger is USD 0.0037. The row's "worst is 61%
+over" is struck in this note's sense (the register row is corrected by its own route).
+
+The clean measurement is the plant's own: `budget_cut` runs at a trigger of USD 0.02 and has spent
+**USD 0.18 to 0.37 on its one response at every sweep** (8 rows, 2026-10-04 to 2026-11-16,
+`stop_reason tool_use, turns 1`). That is 9 to 18 times the trigger, and every row read RED (caught).
+They read RED only through `is_error`. The `stop_reason` clauses never fired, because `stop_reason` is
+the model's own and is never `max_budget`.
+
+The same dead clause sits in `run_ask`: `cut = d.get("stop_reason") in ("max_turns", "max_budget")`.
+So a real ask the CLI stopped at its budget was recorded `cut: False`. A-17, 8 turns, 1.0037, reads
+`cut False`.
+
+## 2. Research
+
+| Grade | Source | What it says | Used for |
+|---|---|---|---|
+| A | Claude Code docs, CLI reference, `--max-budget-usd` (code.claude.com/docs/en/cli-reference, read 2026-11-16) | "Stop the run once estimated spend on API calls reaches this amount ... Spend can pass the cap, so leave headroom. When you return to a conversation with `--continue` or `--resume`, totals restored from earlier runs don't count toward it." | trigger semantics; per-invocation on resume |
+| A | Claude Code docs, agent-loop, "Budget headroom" and "Handle the result" (code.claude.com/docs/en/agent-sdk/agent-loop) | "Claude Code compares spend with the cap after model responses arrive ... The response that reaches the cap still completes ... Spend can therefore pass the cap by up to the cost of that one response." Subtypes: `error_max_budget_usd`, `error_max_turns`, `error_during_execution`. "`stop_reason` carries the value from the last assistant response." | the stop signal; the overshoot bound |
+| B | The installed binary, `claude.EXE` 2.1.325 (the vendor's own build; it sells the product) | carries the string `error_max_budget_usd` 5 times | that our CLI emits the subtype |
+| D | ask_plants.jsonl budget_cut rows (section 1) | one response at trigger 0.02 costs 0.18-0.37 | our own measurement of the overshoot |
+
+**The other way.** The vendor's docs are the only primary source on the CLI's internals, and the
+vendor is not neutral. Against them: our own ledger could have shown a run stopped far past one
+response, which would refute "one response". It does not. The largest per-run overshoot measured is
+the plant's single first response; the real asks stop within 0.0037 of the trigger. A second view:
+a cost estimate can differ from the bill (the docs say so). So the trigger is on an estimate, and
+"spend" here is the CLI's `total_cost_usd`, as ruling (c) already specified.
+
+## 3. Reconciliation — code, vault, research
+
+- **Code** ran the cap as a trigger (it cannot do otherwise) while its docstring read as a ceiling.
+  Its `cut` flag and the plant tested a field (`stop_reason`) the CLI never fills with a budget stop.
+- **Vault**: ruling (c) gives the two figures. The register row (A1) read them as ceilings and found
+  them broken by 61%.
+- **Research**: the mechanism is a trigger with a one-response overshoot by design.
+- **Why they disagree**: an *assumption the literature overturns* (the code and the row read the flag
+  as a ceiling; the vendor documents a trigger), and a *stale record* (three ledger rows predate the
+  resume fix). The reconciled picture: the figures stand; the record and the plant were reading the
+  wrong field; the real overshoot is small and bounded by one response.
+
+## Differential
+
+- **G1: the cap is a trigger and the system does not record that it fired.** Evidence: the dead
+  `stop_reason` clause in `run_ask` and the plant; A-17 recorded `cut False`.
+- **G2: the 61% overshoot is a spend defect.** Separated by the timestamps against 98c35a96: three
+  of four overshoots are cumulative-cost rows. **Rejected** as the main gap; one real overshoot of
+  0.0037 remains, inside the vendor's bound.
+- **G3: the plant's criterion is weak (K01).** Evidence: `is_error` alone reads RED, so a crashed
+  run passes as "the cap worked". Kept: a symptom of G1 on the plant's side.
+
+## Gap
+
+**What is missing:** a reading of the CLI's own stop signal and a record of how far each run passed
+its trigger. **What the system does today without it:** it records every budget stop as not cut, its
+docstring states a ceiling the mechanism cannot give, and the weekly plant reads RED on any error,
+including a crash, so it cannot tell the cap working from the run failing.
+
+**What the build does that the check does not require (R3):** every real ask row now carries
+`subtype`, `stop`, `run_budget_usd` and `over_trigger_usd`. That is a running measurement of the
+overshoot on the asks the owner actually sends, not only on the plant. A future ruling on headroom
+can then be made on our own data. The new unit plant `budget_overshoot_recorded` keeps the record
+honest weekly at no cost.
+
+## Classification
+
+Engineering. Nothing moves money: no figure changes, no run spends more or less. The plant's
+criterion tightens to its own stated purpose. The ratchet consequence is the pre-mortem's first
+item. **Not built, and parked as a ruling:** making either cap a true ceiling, by headroom under the
+trigger or by a day trigger of `min(RUN, DAY - spent)`. That is money in a decision path (drill
+step 6). The simulation's policy leg is the evidence for it.
+
+## Pre-mortem
+
+*Assume this failed in a month. Why?*
+
+1. **The CLI stops emitting `subtype` in its `-p --output-format json` result.** Then the live plant
+   reads GREEN and the ratchet stands the tier down to COMMANDS. That is the safe direction, and it is
+   loud: the plant's detail line prints the subtype. The binary carries the string (B row above).
+2. **A resumed run's increment is negative or wrong** (a row with a session id but no prior). Then
+   `over_trigger` reads 0, the old behaviour. Pinned by `test_a_resumed_run_is_held_to_its_own_increment`.
+3. **The other `--max-budget-usd` callers** (`alerts/rulings.py:1115`, `governance/blind_read_runner.py:79`)
+   carry the same trigger semantics and are not touched. Named in LEFTOVERS, not built here.
+
+## 4. Simulation — `scripts/mc_f190_budget_trigger.py`
+
+5,000 simulated worlds of one `claude -p` run under the documented mechanism. Per-response costs are
+derived from data (asks.jsonl: first response 0.4275-0.5453 from the one-turn asks, later responses
+0.07-0.12 from cost/turns). The end and crash rates are chosen a priori (0.15 and 0.02 per response).
+
+| Run | Exit | Errors | Note |
+|---|---|---|---|
+| f190, seed 20261116 | 0 | 0 | budget 1,697, end 2,870, error 433; run twice, byte-identical |
+| f190, fresh seed 20261117 | 0 | 0 | |
+| `--plant-old-cut` | 1 | 1,697 | every budget stop recorded as not cut |
+| `--plant-old-plant` | 1 | 2,563 | every crash and every normal multi-turn end read as the cap working |
+
+Overshoot at trigger USD 1.00: p50 0.047, p95 0.098, max 0.119, against a one-response bound of 0.545.
+**Policy leg** (2,000 days, 14 asks a day): today's pre-run day gate ends a day past USD 10 by at
+most 1.09 (p95 0.86); a day trigger of `min(RUN, DAY - spent)` by at most 0.53 (p95 0.41). Days over
+are similar in number (1,251 against 1,271); the day trigger halves the size. That is evidence for
+the parked ruling, not a build.
+
+**Scenarios the research covers that the simulation might miss.** Subagent spend (the ask tier
+disallows `Agent`, so none). A crash result with zeroed cost (simulated). A cost estimate that
+differs from the bill (out of scope; ruling (c) specifies `total_cost_usd`). Streaming input
+(not used: one prompt per run).
+
+## Break test (the seven items)
+
+Reused holdout: none; the plant rows and asks are read, not fitted. Hindsight labels: the truth in
+the simulation is constructed; the store reading uses timestamps against a commit, not hindsight.
+Small N: 14 real asks and 8 plant rows. That is stated, and no figure is fitted to them; the per-response
+range only shapes the simulation. Uncounted trials: one simulation design, two plants, two seeds.
+Cost differences: none; no spend changes. A settled ruling it re-opens: ruling (c)'s figures are
+untouched; ceiling semantics are parked for a ruling. An existing module it duplicates:
+`capability_inventory --check` for max_budget, over_budget, subtype found none; `stop_kind` is new and
+is the one reader for both `run_ask` and the plant.
+
+**Agreement:** the three legs agree. The A sources say the cap is a trigger with a one-response
+overshoot, signalled by `subtype`. The measured plant rows show exactly that (one response, 9-18x a
+tiny trigger), and the measured asks show a real overshoot of 0.0037. The simulation reproduces the
+mechanism and shows both old readers fail it. **Where they disagree:** the register row's 61% figure.
+The store explains it (three pre-fix cumulative rows), so the row's figure, not the mechanism, was wrong.
+
+## 5. What this does NOT close — pre-registered (E)
+
+- **True ceiling (money ruling, parked):** headroom under the run trigger, or the day trigger above.
+  Pre-registered: after 28 days of rows carrying `over_trigger_usd` (the ratchet's own window), report
+  p95 and max per-run overshoot to the ruling. No threshold is set here: what overshoot is acceptable
+  is the ruling's to set.
+- The three cumulative rows of 2026-10-05 still sit in asks.jsonl (append-only). They over-count
+  that day's `spent_today`. That is historical, with no live effect.
