@@ -1,0 +1,70 @@
+{
+ "id": "LF01",
+ "name": "Point-in-time data truth & survivorship",
+ "lens": "Foundation — data",
+ "state": "ACTIVE",
+ "why": "Every edge, test and criterion sits on the data. A look-ahead or survivorship error makes S1-3/S1-4 evidence false, and no later work can repair that.",
+ "prerequisite": "Data store + source manifests (exist).",
+ "trigger": "Before any result is admitted as evidence; whenever a source, vendor, universe or adjustment rule changes.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4",
+  "S1-2"
+ ],
+ "expected_answer": "Per source: as-of capability (Y/N), revision handling, survivorship status, known-at lag, defect rates; result delta strict-PIT vs current.",
+ "acceptance_check": "Planted look-ahead and delisted-instrument fixtures must be detected; strict-PIT rerun must reproduce ≥ an agreed share of the claimed edge, else the edge is quarantined.",
+ "stop_rule": "Stop when every source feeding an admitted strategy has an as-of verdict and the PIT-rerun delta is known.",
+ "spawns_toward": "LF06 overfitting (does the edge survive honest data?), LF04 universe composition, LF14 reproducibility.",
+ "questions": [
+  {
+   "id": "LF01.01",
+   "role": "Seed (open)",
+   "text": "What could the system have known, at each decision moment, that it now appears to have known — and where does today's data silently differ from what was available then?"
+  },
+  {
+   "id": "LF01.02",
+   "role": "Alternate framing",
+   "text": "If an adversary wanted our backtests to look better than reality without touching the code, which data property would they change?"
+  },
+  {
+   "id": "LF01.03",
+   "role": "Alternate framing",
+   "text": "Which instruments, dates or prices are missing from our history, and what would their absence flatter?"
+  },
+  {
+   "id": "LF01.04",
+   "role": "Probe (open)",
+   "text": "Which of our data sources are revised after first publication, and do we store the first-published value?"
+  },
+  {
+   "id": "LF01.05",
+   "role": "Probe (open)",
+   "text": "Does our universe on any past date include instruments that were only listed, or only became eligible, later?"
+  },
+  {
+   "id": "LF01.06",
+   "role": "Probe (open)",
+   "text": "How are delistings, symbol changes, splits, dividends and contract rolls represented, and when does the system first know about each?"
+  },
+  {
+   "id": "LF01.07",
+   "role": "Probe (open)",
+   "text": "Where do timestamps mix exchange time, UTC and local time, and which decisions could that shift across a bar boundary?"
+  },
+  {
+   "id": "LF01.08",
+   "role": "Probe (open)",
+   "text": "Which features use information published after the bar they are attached to (fundamentals, revised macro, end-of-day closes used intraday)?"
+  },
+  {
+   "id": "LF01.09",
+   "role": "Probe (open)",
+   "text": "What is the per-source rate of missing, stale or out-of-order records, and how is each case treated — dropped, filled or flagged?"
+  },
+  {
+   "id": "LF01.10",
+   "role": "Double-down (converge)",
+   "text": "For the strategies currently in the paper pool: rerun with strictly as-of data (delisted names included, prices as first published, corporate actions applied only from their effective date). How much of the result survives?"
+  }
+ ]
+}

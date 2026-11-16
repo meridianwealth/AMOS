@@ -1,0 +1,65 @@
+{
+ "id": "LF05",
+ "name": "Sample size, statistical power & evidence throughput",
+ "lens": "Milestone — feasibility",
+ "state": "ACTIVE",
+ "why": "The biggest lever on time-to-milestone. S1-3 needs 30 per pool (at 4) and S1-4 needs effective N 80 (at 35). If the evidence rate is too low, no engineering fixes the date.",
+ "prerequisite": "Paper event history (exists; rate unknown).",
+ "trigger": "Every status snapshot; before any decision that changes trade frequency, universe or strategy count.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4",
+  "S1-2"
+ ],
+ "expected_answer": "Funnel table (signals→admitted→executed→matured) per week; time-to-threshold P50/P80 per criterion; ranked lever list with days saved.",
+ "acceptance_check": "Projection backtested against realised accrual over the last 8 weeks; power calculation independently recomputed.",
+ "stop_rule": "Stop when the binding sample criterion and its top two levers are known with estimates.",
+ "spawns_toward": "LF04 correlation, LF03 slot allocation, LF06 gate calibration, LF16 Stage-2 capacity.",
+ "questions": [
+  {
+   "id": "LF05.01",
+   "role": "Seed (open)",
+   "text": "At the current rate of independent evidence, when would each sample-bound criterion close — and which safe change would bring that date in most?"
+  },
+  {
+   "id": "LF05.02",
+   "role": "Alternate framing",
+   "text": "What is stopping more independent trades from happening: signals, gates, universe, timeframe or capacity?"
+  },
+  {
+   "id": "LF05.03",
+   "role": "Alternate framing",
+   "text": "If the deadline were halved, what would we change first?"
+  },
+  {
+   "id": "LF05.04",
+   "role": "Probe (open)",
+   "text": "What fraction of signals are generated, admitted, executed and matured each week, and where is the biggest drop?"
+  },
+  {
+   "id": "LF05.05",
+   "role": "Probe (open)",
+   "text": "Which gates reject the most candidates, and how many of those rejections were later shown to be wrong (LF10)?"
+  },
+  {
+   "id": "LF05.06",
+   "role": "Probe (open)",
+   "text": "How many additional eligible instruments or timeframes could be added without breaking costs, Sharia or capacity?"
+  },
+  {
+   "id": "LF05.07",
+   "role": "Probe (open)",
+   "text": "What statistical power does each criterion's test have at today's sample — could a true edge even be detected?"
+  },
+  {
+   "id": "LF05.08",
+   "role": "Probe (open)",
+   "text": "Are any observations double-counted or correlated in ways that inflate apparent N?"
+  },
+  {
+   "id": "LF05.09",
+   "role": "Double-down (converge)",
+   "text": "Measure weekly independent-trade rate per pool; project time-to-30 and time-to-N80 with uncertainty; rank levers (more instruments, shorter horizons, uncorrelated strategies, gate recalibration) by days saved per unit of risk and cost."
+  }
+ ]
+}

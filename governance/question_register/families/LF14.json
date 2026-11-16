@@ -1,0 +1,54 @@
+{
+ "id": "LF14",
+ "name": "Reproducibility of research and results",
+ "lens": "Organism — integrity",
+ "state": "ACTIVE",
+ "why": "A result that cannot be rebuilt cannot count as evidence. Reproducibility makes every finding auditable and every lesson reusable.",
+ "prerequisite": "Git + data store (exist); versioned data snapshots (not confirmed).",
+ "trigger": "Before a result is admitted as evidence; on any data or code release.",
+ "criteria_moved": [
+  "S1-2",
+  "S1-4"
+ ],
+ "expected_answer": "Per result: reproduced Y/N, difference, missing provenance fields.",
+ "acceptance_check": "Exact or within-tolerance reproduction on an independent run.",
+ "stop_rule": "Stop when every evidence-bearing result carries complete provenance.",
+ "spawns_toward": "LF01 data versioning, LF06 trial logging.",
+ "questions": [
+  {
+   "id": "LF14.01",
+   "role": "Seed (open)",
+   "text": "If we deleted every result today, could we rebuild them exactly — and which ones would come back different?"
+  },
+  {
+   "id": "LF14.02",
+   "role": "Alternate framing",
+   "text": "Which result do we rely on most, and when was it last independently reproduced?"
+  },
+  {
+   "id": "LF14.03",
+   "role": "Alternate framing",
+   "text": "What information is needed to rerun a backtest that is not stored with it?"
+  },
+  {
+   "id": "LF14.04",
+   "role": "Probe (open)",
+   "text": "Is every result tagged with code hash, data version, parameters, random seed and environment?"
+  },
+  {
+   "id": "LF14.05",
+   "role": "Probe (open)",
+   "text": "Are data snapshots immutable, or can history change underneath a result?"
+  },
+  {
+   "id": "LF14.06",
+   "role": "Probe (open)",
+   "text": "Can a different machine reproduce the same numbers?"
+  },
+  {
+   "id": "LF14.07",
+   "role": "Double-down (converge)",
+   "text": "Pick 5 admitted results; rebuild each from recorded code hash, data snapshot, parameters and seed; record differences."
+  }
+ ]
+}

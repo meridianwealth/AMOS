@@ -1,0 +1,55 @@
+{
+ "id": "LF18",
+ "name": "Organism ↔ trading — does the intelligence make trading better?",
+ "lens": "Interaction — organism and trading",
+ "state": "ACTIVE",
+ "why": "Apex, AMOS and the Brains only serve the mission if they measurably improve trading decisions or time-to-milestone. Otherwise they consume effort and credits.",
+ "prerequisite": "Decision logs (partial); attribution (not built).",
+ "trigger": "Monthly; before building any new intelligence layer.",
+ "criteria_moved": [
+  "S1-1",
+  "S1-6",
+  "S1-7"
+ ],
+ "expected_answer": "Per layer: decisions changed, net contribution, cost, keep/simplify/retire recommendation.",
+ "acceptance_check": "Layer must beat its own removal out of sample, net of cost.",
+ "stop_rule": "Stop when each layer has a contribution verdict.",
+ "spawns_toward": "LF07 baselines, LF11 S1-1 value, LF05 throughput.",
+ "questions": [
+  {
+   "id": "LF18.01",
+   "role": "Seed (open)",
+   "text": "Which decisions did the organism change last month, and were the trading outcomes better because of it?"
+  },
+  {
+   "id": "LF18.02",
+   "role": "Alternate framing",
+   "text": "If we switched off each layer (regime, prediction, conviction, health, MetaBrain), what would we lose?"
+  },
+  {
+   "id": "LF18.03",
+   "role": "Alternate framing",
+   "text": "Where does the organism spend effort that never reaches a trade?"
+  },
+  {
+   "id": "LF18.04",
+   "role": "Probe (open)",
+   "text": "Which organism outputs actually reach the trading decision path?"
+  },
+  {
+   "id": "LF18.05",
+   "role": "Probe (open)",
+   "text": "How much compute and credit goes to work with no downstream consumer?"
+  },
+  {
+   "id": "LF18.06",
+   "role": "Probe (open)",
+   "text": "Does the health loop fix things that matter to trading, or things that are easy to fix?"
+  },
+  {
+   "id": "LF18.07",
+   "role": "Double-down (converge)",
+   "text": "Ablate each intelligence layer on recent decisions; attribute net P&L, evidence rate and time saved per layer against its cost."
+  }
+ ]
+}

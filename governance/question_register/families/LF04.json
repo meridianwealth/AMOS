@@ -1,0 +1,65 @@
+{
+ "id": "LF04",
+ "name": "Portfolio construction — correlation, allocation & effective sample",
+ "lens": "Trading — portfolio",
+ "state": "ACTIVE",
+ "why": "Correlated strategies and instruments mean many trades count as few independent observations. This is likely why effective N sits well below raw counts, and it bears directly on S1-3 and S1-4.",
+ "prerequisite": "Trade and returns history (exist).",
+ "trigger": "Any change to the active set; monthly; whenever effective N is reported.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4",
+  "S1-6"
+ ],
+ "expected_answer": "Correlation matrix, factor exposures, effective-N per criterion, current vs proposed allocation with expected risk and evidence rate.",
+ "acceptance_check": "Effective-N calculation validated on synthetic correlated data; allocation change must improve evidence rate or risk-adjusted return out of sample.",
+ "stop_rule": "Stop when effective N is reported for each criterion and the allocation rule is written and tested.",
+ "spawns_toward": "LF05 throughput, LF08 risk, LF02 mechanism overlap.",
+ "questions": [
+  {
+   "id": "LF04.01",
+   "role": "Seed (open)",
+   "text": "How many genuinely independent bets is the system making, and what is quietly making them the same bet?"
+  },
+  {
+   "id": "LF04.02",
+   "role": "Alternate framing",
+   "text": "If one hidden factor drove most of our P&L, what would it be and how would we see it?"
+  },
+  {
+   "id": "LF04.03",
+   "role": "Alternate framing",
+   "text": "Which pairs of strategies win and lose on the same days, and why?"
+  },
+  {
+   "id": "LF04.04",
+   "role": "Probe (open)",
+   "text": "What are the pairwise return and signal correlations across strategies, instruments and timeframes, and how do they change in stress?"
+  },
+  {
+   "id": "LF04.05",
+   "role": "Probe (open)",
+   "text": "Which common exposures (USD, rates, equity beta, volatility, commodity) sit underneath different-looking strategies?"
+  },
+  {
+   "id": "LF04.06",
+   "role": "Probe (open)",
+   "text": "How is capital allocated across strategies today — equal, risk parity, conviction — and was that choice ever tested?"
+  },
+  {
+   "id": "LF04.07",
+   "role": "Probe (open)",
+   "text": "What is the portfolio-level drawdown when correlations go to one?"
+  },
+  {
+   "id": "LF04.08",
+   "role": "Probe (open)",
+   "text": "Would adding an uncorrelated weak strategy improve the portfolio more than strengthening a correlated strong one?"
+  },
+  {
+   "id": "LF04.09",
+   "role": "Double-down (converge)",
+   "text": "Compute the correlation and common-factor exposure of the active set; restate trade counts as effective independent observations; identify the allocation that maximises independent evidence per unit of risk."
+  }
+ ]
+}

@@ -1,0 +1,1430 @@
+{
+ "group": "part3",
+ "count": 89,
+ "questions": [
+  {
+   "id": "RQ3-001",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which prior fold-in waves were DESCRIBED_ONLY / BUILT_NOT_DEPLOYED / DEPLOYED_NOT_USED / WRONG_CAUSE vs ACTUAL_IMPROVEMENT, with evidence?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-002",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the solver optimise easy defects, closed-item counts or pass rates rather than milestone outcomes (H1)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-003",
+   "source": "Part 3",
+   "family": null,
+   "text": "How do 23 vs 17 final passes, 15 registry entries, 22 step-event units and 4/30 observations reconcile, and where was each lost?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-004",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the 7→4-day credit depletion caused by price/workload change or by inefficiency, per attributed job and model?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O05 Compute / credits / cost of intelligence",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-005",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the T01 reference oracle pass an independent self-test before AMOS is scored against it?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-006",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which 9 of the 23 final-pass rows never reached the tester registry, and why?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-007",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the forward/T1 path preserve the averaged-position (F102/CL-348) station semantics, or substitute a single 0/1 grid?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T15 Walk-forward / OOS / paper-to-live parity",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-008",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the exact relation between trades_this_step and distinct matured paper observations?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-009",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the 7→4-day credit change explained by price/workload, or by duplicate work, context amplification or agent fan-out (C01–C02)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O05 Compute / credits / cost of intelligence",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-010",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the estate's health suite detect a healthy-but-cannot-trade condition (FITNESS_INSUFFICIENT), or does it report GREEN?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-011",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which of the 150 historical work orders' descendants produced a deployed, consumer-witnessed effect?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-012",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the incumbent INCUMBENT_BEST_BUT_INADEQUATE — and what is the first missing positive success producer?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-013",
+   "source": "Part 3",
+   "family": null,
+   "text": "For each Stage-1 route, what is the maximum currently valid evidence production rate and the unavoidable horizon?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-014",
+   "source": "Part 3",
+   "family": null,
+   "text": "Do 'Stage-2/Stage-3' refer to milestones, capability phases or capital modes in the ratified authority?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T22 Capital plan / scaling / funding stages",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-015",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which past failures were observable-but-uninstrumented vs detected-but-unconsumed vs diagnosed-but-not-acted-on?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-016",
+   "source": "Part 3",
+   "family": null,
+   "text": "Was the historical paper-pool infeasibility forecastable before the ETA became impossible, and what was the earliest correct signal?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-017",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the milestone scorer consumed by an actual decision route, or still shadow-only?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-018",
+   "source": "Part 3",
+   "family": null,
+   "text": "Have owner-ratified §42 instruments for principal value, reliance and continuation economics been pre-registered since 22 Oct?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-019",
+   "source": "Part 3",
+   "family": null,
+   "text": "What are the ratified meaning and exit criteria of M2.100k, M3.living_book and M4.multi_user, and do they correspond to Stage-2/3?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T22 Capital plan / scaling / funding stages",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-020",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which knowledge was unknown-known (available but never consumed) in past misses?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-021",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which of the 8 spec components with no implementing module are actually necessary for Stage-1?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-022",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is KC3 fragility rejecting genuinely weak candidates or falsely blocking valid ones?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-023",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does a trigger→decision→dispatch→effect chain fire for each declared trigger, verified by negative-control absence alarms?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T13 Overfitting / multiple testing / holdout",
+   "related_lf": "LF06"
+  },
+  {
+   "id": "RQ3-024",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the scorer's provisional interpretation of criteria 2, 3 and 7 now ratified by the operator?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-025",
+   "source": "Part 3",
+   "family": null,
+   "text": "Why did the 8 Aug recall gate fail (E2-3/E2-4, effective N 35 vs 80), and is a ≥300-labelled-positive ground truth available for a new preregistered run?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T14 Sample size / statistical power",
+   "related_lf": "LF05"
+  },
+  {
+   "id": "RQ3-026",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which of the 15-of-23 re-read-cell passes are invalid as independent trials?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-027",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is there a canonical live order-event journal with full fill capture on the active route?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-028",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which cost schedules (five refused) and IBKR capture gaps still block candidate qualification?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-029",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the health/assurance estate raise a mission-stagnation case when criteria are missing or progress is flat while components are green?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-030",
+   "source": "Part 3",
+   "family": null,
+   "text": "For one human-discovered issue, where exactly did the chain detection → alert → owner → decision → release → effect → learning break?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-031",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the unexplained residual per Stage-1 criterion after accepted causes?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-032",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is 30 paper observations prospectively justified, or can a stronger preregistered design legitimately shorten the evidence clock?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-033",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the judged object identical to the selected and forward-traded object (averaged-position mismatch)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T15 Walk-forward / OOS / paper-to-live parity",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-034",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the checkpoint monitor exist in the adopted release, and what independent source reports NOT_ACTIVATED if not?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T16 Live monitoring / strategy decay / kill criteria",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-035",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the current CSSV verdict for Stage-1 against the adopted release?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-036",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which governance requirements are NON_COMPENSABLE_FLOOR vs ADJUSTABLE, and has each gate ever seen a rejectable case?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-037",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does an independent raw order/position/cash oracle confirm any reconciled prospective paper trades?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-038",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the actual billed credit balance and qualified spend per day (runway)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O05 Compute / credits / cost of intelligence",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-039",
+   "source": "Part 3",
+   "family": null,
+   "text": "Are the provisional measurement details for criteria 2, 3 and 7 reconciled to the ratified source?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T11 Risk: drawdown, tail, stops",
+   "related_lf": "LF08"
+  },
+  {
+   "id": "RQ3-040",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is there a bound isolated T0/T1 adapter in the adopted release, and has a real T01 run occurred?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-041",
+   "source": "Part 3",
+   "family": null,
+   "text": "What are the ratified Stage-2/3 exit contracts?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-042",
+   "source": "Part 3",
+   "family": null,
+   "text": "Do the 22 counted trades_this_step increments correspond to any complete order/fill/exit/cash chain?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-043",
+   "source": "Part 3",
+   "family": null,
+   "text": "Why do 23 final passes become 15 registry strategies, and how many passes are first-read clean?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-044",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the governance false-veto (false-deny) rate?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-045",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the SGLN cost schedule present now, and has EURUSD spread drift been corrected in the registry?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-046",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does a sufficient PAPER_PROOF_ENVELOPE (paper-only authority) already exist in the ratified estate?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-047",
+   "source": "Part 3",
+   "family": null,
+   "text": "What does 'paper' route to in the estate — local simulation, broker simulator, or live venue at measurement size?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T07 Position sizing / Kelly / leverage",
+   "related_lf": "LF08"
+  },
+  {
+   "id": "RQ3-048",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which instruments are Group A (eligible for paper) vs Group B (research-only) under the current Sharia screen?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-049",
+   "source": "Part 3",
+   "family": null,
+   "text": "What are the failed E2-3/E2-4 scenarios and current effective N for criterion 4?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T14 Sample size / statistical power",
+   "related_lf": "LF05"
+  },
+  {
+   "id": "RQ3-050",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does an ACTUATION_PASSPORT exist for any repair class in the estate (can AMOS actually edit, test, sign, deploy and roll back)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-051",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is there a real request-only approval interface (work-order/notification recipient) AMOS can exercise?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-052",
+   "source": "Part 3",
+   "family": null,
+   "text": "In the current estate, what are the actual decision/data ownership boundaries between AMOS, Apex and MetaBrain, and where do they contradict?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-053",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has amos_v920_snapshot_reality.py been run against a fresh current snapshot?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-054",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the missing November BTC data segment repaired or quarantined?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-055",
+   "source": "Part 3",
+   "family": null,
+   "text": "Do the 410 T0 parity records correspond to unique spec/period events?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T15 Walk-forward / OOS / paper-to-live parity",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-056",
+   "source": "Part 3",
+   "family": null,
+   "text": "Are M2/M3/M4 future milestones actually ratified?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-057",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does any G4/G5 live-only rule currently deny authorised paper research?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-058",
+   "source": "Part 3",
+   "family": null,
+   "text": "Why was adoption of the newer build (148 commits ahead) blocked by its release gate, and which milestone capabilities are in those commits?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-059",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the T-R3 estimand behind the 30-observation rule and its power/type-I design?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T14 Sample size / statistical power",
+   "related_lf": "LF05"
+  },
+  {
+   "id": "RQ3-060",
+   "source": "Part 3",
+   "family": null,
+   "text": "Are K07/K12/K13 learning failure classes currently open?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-061",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does Apex currently surface assets beyond those it trades (opportunity recall), and what is its universe size?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-062",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the source-backed mapping between Stage-1 (v5 seven measures) and the AMOS M0/M1/M5 milestone map?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-063",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which Brain currently bears the largest token bill, and what is its causal contribution?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-064",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the asset universe used to judge Apex selected by Apex itself (self-adjudication risk)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-065",
+   "source": "Part 3",
+   "family": null,
+   "text": "What single points of failure (person, component, API) exist in the trading chain?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-066",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is there an independently established eligible opportunity reference set to measure Apex opportunity recall?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-067",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which of the 18 lenses have ever been executed with an independent test (COVERED_UNPROVEN vs proven)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-068",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does any qualified alternative to Apex exist for bypass of a failed scope?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-069",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does a full order-event journal exist now (it did not on 22 Oct)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-070",
+   "source": "Part 3",
+   "family": null,
+   "text": "Who selected n=30, n=80, 63 periods and 90 days, and under what error model?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-071",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has the 78-test combined matrix (Q01–Q32, L01–L16, V22-01–30) been bound to any runtime entrypoints?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-072",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which RED health findings failed to attain protective authority, and has that been corrected?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-073",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which K01–K18 fault classes currently have a reachable, failable, authorised detector?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-074",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does pass revocation work in the Judge?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "too short / vague",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-075",
+   "source": "Part 3",
+   "family": null,
+   "text": "Have measures 1, 5 and 6 owner-preregistered criteria and instruments (vs negative performance)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-076",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which worksheet bindings (adopted_release_hash, actual_t0_t1_entrypoint, independent_accounting_oracle, etc.) can be filled today?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-077",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the MetaBrain learning code invoked today?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-078",
+   "source": "Part 3",
+   "family": null,
+   "text": "What is the 'Super Frontier Risk Edge' metric — opportunity captured per unit of risk capacity vs which independent alternative?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "RQ3-079",
+   "source": "Part 3",
+   "family": null,
+   "text": "Which tier 1 clusters (F01, F02, F03, F04, F08, F10, F16, F21, F25, F27, F73, F91, F97) are open vs folded now (tools/fold_clusters.py --status)?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-080",
+   "source": "Part 3",
+   "family": null,
+   "text": "What were the 'two mitigation approaches' for when tier 1/2 fixes don't move the milestone?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-081",
+   "source": "Part 3",
+   "family": null,
+   "text": "Does the v9.23.6 master (and its 48 cases, 30-capability register, 12-question decision register) exist anywhere in the estate?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-082",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has the Risk–Opportunity Passport / False-Protection and Missed-Opportunity Ledger been implemented in any form?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-083",
+   "source": "Part 3",
+   "family": null,
+   "text": "Will measure 4 (8-Aug gate) be STALE under the 90-day shelf life (~2026-11-06) — does read_stage1_gate apply shelf life?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-084",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is the T2 'to T1 only until Sharia authority appointed' restriction still in force?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T20 Sharia compliance",
+   "related_lf": "LF12"
+  },
+  {
+   "id": "RQ3-085",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has the IBKR fill-capture hole (epoch→2026-10-13, CL-280) been backfilled?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "RQ3-086",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has D9 (BTC archive missing November 2025) been repaired?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-087",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has I59 (76 REDs, nothing frozen; 4 of 8 checkers can never earn freeze authority) been addressed?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-088",
+   "source": "Part 3",
+   "family": null,
+   "text": "Is there a G6-2 pre-registration (window, costs) on record?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  },
+  {
+   "id": "RQ3-089",
+   "source": "Part 3",
+   "family": null,
+   "text": "Has L28 CR-SELECTION-SHADOW (four overfitting validators unreachable from the judge path) been wired?",
+   "required_answer_form": null,
+   "trigger": null,
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T13 Overfitting / multiple testing / holdout",
+   "related_lf": "LF06"
+  }
+ ]
+}

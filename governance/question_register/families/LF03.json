@@ -1,0 +1,64 @@
+{
+ "id": "LF03",
+ "name": "Strategy lifecycle — promote, scale, rotate, retire",
+ "lens": "Trading — portfolio governance",
+ "state": "ACTIVE",
+ "why": "Without explicit lifecycle rules, weak strategies keep consuming the scarce paper sample and capital, and good ones are never scaled. This directly slows the milestone.",
+ "prerequisite": "Registry + T0/T1 states (exist); lifecycle rules (not confirmed).",
+ "trigger": "Weekly review; any strategy breaching a monitoring threshold; any new candidate admitted.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-7"
+ ],
+ "expected_answer": "Lifecycle state machine with entry/exit evidence per state; per-strategy current state and last transition; list of missed transitions.",
+ "acceptance_check": "Replay: rules applied to history must retire known-bad and keep known-good strategies; false-retirement rate measured.",
+ "stop_rule": "Stop when every active strategy has a state, a transition rule and a review date.",
+ "spawns_toward": "LF04 allocation, LF05 sample efficiency, LF10 rejected shadowing.",
+ "questions": [
+  {
+   "id": "LF03.01",
+   "role": "Seed (open)",
+   "text": "Which strategies are currently using paper capacity or attention that they have not earned — and what rule, if any, would have removed them?"
+  },
+  {
+   "id": "LF03.02",
+   "role": "Alternate framing",
+   "text": "If we had to cut the active set in half today, which would go, and why have they not gone already?"
+  },
+  {
+   "id": "LF03.03",
+   "role": "Alternate framing",
+   "text": "What evidence would make us scale a strategy up, and has any strategy ever met it?"
+  },
+  {
+   "id": "LF03.04",
+   "role": "Probe (open)",
+   "text": "What are the states (candidate, shadow, paper, scaled, probation, retired) and who or what decides each transition?"
+  },
+  {
+   "id": "LF03.05",
+   "role": "Probe (open)",
+   "text": "How is decay distinguished from normal variance — what monitoring statistic and what window?"
+  },
+  {
+   "id": "LF03.06",
+   "role": "Probe (open)",
+   "text": "When a strategy is retired, what is kept so the lesson is not relearned?"
+  },
+  {
+   "id": "LF03.07",
+   "role": "Probe (open)",
+   "text": "How do new candidates compete for a paper slot against incumbents?"
+  },
+  {
+   "id": "LF03.08",
+   "role": "Probe (open)",
+   "text": "Does rotation between strategies by regime add value net of costs, or is it hidden curve-fitting?"
+  },
+  {
+   "id": "LF03.09",
+   "role": "Double-down (converge)",
+   "text": "Write the lifecycle states and the exact evidence for each transition; replay the last 90 days and list every transition that should have happened but did not."
+  }
+ ]
+}

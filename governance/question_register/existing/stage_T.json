@@ -1,0 +1,22 @@
+{
+ "group": "stage_T",
+ "count": 1,
+ "questions": [
+  {
+   "id": "CQ-T01",
+   "source": "Part 1",
+   "family": "T User requirements (chat)",
+   "text": "User requirement: every element must define meaning (incl. frontier, intelligence, dynamic, efficiency), parameters, when it activates, how it is tested and measured, what it connects to, how it is implemented, the full runway end-to-end (if it works / if it doesn't), the Judge's parameters, minimum data and minimum tests.",
+   "required_answer_form": "Coverage check against Apex",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  }
+ ]
+}

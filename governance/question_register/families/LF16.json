@@ -1,0 +1,56 @@
+{
+ "id": "LF16",
+ "name": "Stage-2 look-ahead — regret-proofing, not planning",
+ "lens": "Milestone — beyond Stage-1",
+ "state": "DORMANT",
+ "why": "Some Stage-1 choices (broker, universe, timeframe, data vendor, architecture) are expensive to undo at Stage-2 (M2.100k, not yet ratified). Look ahead only to avoid dead ends.",
+ "prerequisite": "Stage-2 contract (drafted, not ratified).",
+ "trigger": "Fires only when a Stage-1 decision is hard or costly to reverse, or when ≥4 Stage-1 criteria are MET.",
+ "criteria_moved": [],
+ "expected_answer": "Per irreversible decision: Stage-2 compatible Y/N, risk, cost to change later.",
+ "acceptance_check": "Not a gate — a flag to the human with estimated cost of reversal.",
+ "stop_rule": "Stop after each irreversible decision has a compatibility note. Never blocks Stage-1.",
+ "spawns_toward": "LF09 parity, LF08 sizing, LF12 Sharia live.",
+ "questions": [
+  {
+   "id": "LF16.01",
+   "role": "Seed (open)",
+   "text": "Will this Stage-1 choice still work at the next stage, or will we have to undo it?"
+  },
+  {
+   "id": "LF16.02",
+   "role": "Alternate framing",
+   "text": "What breaks first when capital is 20× larger?"
+  },
+  {
+   "id": "LF16.03",
+   "role": "Alternate framing",
+   "text": "Which current shortcut would be unacceptable with real money?"
+  },
+  {
+   "id": "LF16.04",
+   "role": "Probe (open)",
+   "text": "Does the strategy capacity support the Stage-2 capital level?"
+  },
+  {
+   "id": "LF16.05",
+   "role": "Probe (open)",
+   "text": "Do live fills and costs at that size still leave an edge?"
+  },
+  {
+   "id": "LF16.06",
+   "role": "Probe (open)",
+   "text": "Which tax, account or regulatory structure would Stage-2 need, and does Stage-1 preclude it?"
+  },
+  {
+   "id": "LF16.07",
+   "role": "Probe (open)",
+   "text": "Which data or broker dependency has no fallback?"
+  },
+  {
+   "id": "LF16.08",
+   "role": "Double-down (converge)",
+   "text": "For each irreversible Stage-1 decision: check capacity, live costs, broker limits, tax and Sharia at Stage-2 scale."
+  }
+ ]
+}
