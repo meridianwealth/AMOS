@@ -1998,6 +1998,8 @@ FAULT_CLASS: Dict[str, str] = {
     # dispatcher re-offers finished research on blocked clusters; never offers
     # buildable clusters outside the batch
     "CL-751": "K05",
+    # dead raw-hash seed branch trips the salted-hash census
+    "CL-752": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
