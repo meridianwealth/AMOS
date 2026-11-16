@@ -200,7 +200,8 @@ def cmd_admit(a) -> int:
         except ba.BreadthMisuse as exc:
             notes[label] = str(exc)
     looks = ba.family_looks(tr.read(os.path.join(REPO, "data", "trials", "kc4_pool.jsonl")), fam)
-    verdict = ba.assess(fam, deltas, ba.screen_leg(looks, family=fam))
+    # CL-246: read weekly — the leg reads only looks dated before `as_of`'s weekly mark
+    verdict = ba.assess(fam, deltas, ba.screen_leg(looks, family=fam, as_of=a.as_of))
     out = verdict.as_dict()
     out["unmeasured_instruments"] = notes
     print(json.dumps(out, indent=1))
@@ -396,7 +397,8 @@ def main() -> int:
     p = sub.add_parser("admit")
     p.add_argument("family")
     p.add_argument("--as-of", default=_dt.date.today().isoformat(),
-                   help="the data day the hunt pause is read for; a paused family leaves the reference book")
+                   help="the data day the hunt pause is read for; a paused family leaves the reference book; "
+                        "the screen leg reads looks dated before this day's weekly mark (CL-246)")
     p = sub.add_parser("record")
     p.add_argument("--as-of", required=True)
     p.add_argument("--write", action="store_true")

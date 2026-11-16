@@ -196,7 +196,10 @@ def test_the_screen_leg_is_the_ruled_reading_and_bhy_is_reported_beside_it():
     strong = ba.screen_leg(_looks([1e-4] + [0.5] * 19), family="x")
     assert strong.state == "PASSED" and strong.bhy_state == "PASSED"
     lucky = ba.screen_leg(_looks([0.04] + [0.5] * 59), family="x")
-    assert lucky.state == "PASSED", "the ruling's words: one cell at its own 5%"
+    # CL-246 (ruled 2026-11-16, note under addendum 1232): the ruled reading is now BH at
+    # q 0.15, read weekly; the literal any-look 5% this test pinned is REPORTED beside it.
+    assert lucky.state == "NOT_PASSED", "BH 0.15: a lone 0.04 among 60 is not a discovery"
+    assert lucky.literal_state == "PASSED", "the old words: one cell at its own 5%, reported"
     assert lucky.bhy_state == "NOT_PASSED", "BHY reports the multiplicity, deciding nothing"
     none = ba.screen_leg(_looks([0.5] * 10), family="x")
     assert none.state == "NOT_PASSED"

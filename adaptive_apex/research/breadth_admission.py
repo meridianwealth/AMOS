@@ -27,6 +27,9 @@ WHAT EACH PIECE DOES THAT THE ROWS' CHECKS DO NOT REQUIRE
   pre-registered as R-F13-1 and DROPPED by its own power line (0.49 < 0.50).
   It is reported beside the ruled reading and decides nothing; which reading
   governs is Hussain's (`SCREEN_LEG_FINDING`).
+  *Dated note, 2026-11-16 (F76 / CL-246, session A4):* he has ruled it — BH at
+  q 0.15 over the family's looks, read weekly (`SCREEN_FDR_Q`, `week_mark`).
+  The literal any-look 5% and the BHY control are now both REPORTED beside it.
 * **The delta is aggregated across instruments by the median** (D4): a family
   is a breadth source for the estate, not for one series.
 * **Never-fall is measured on cluster representatives** (D7, reading R-F13-2).
@@ -321,6 +324,10 @@ class ScreenLeg:
     #: tested as R-F13-1 and DROPPED by its pre-registered power line.
     bhy_state: str = "UNMEASURED"
     bhy_survivors: Tuple[str, ...] = ()
+    #: CL-246: the literal any-look 5% reading, ruled until 2026-11-16 and REPORTED since,
+    #: deciding nothing; and the looks dated on or after the weekly mark, left to the next one.
+    literal_state: str = "UNMEASURED"
+    deferred: int = 0
 
 
 #: The per-look level. R1 — BASIS: primary — screen_core.FALSE_PASS_LEVEL,
@@ -349,31 +356,95 @@ SCREEN_LEG_MEASURED = (
     "0.80-0.87 at half of it; no bar is adopted — both are Hussain's")
 
 
-def screen_leg(looks, *, family: str) -> ScreenLeg:
-    """R2's first conjunct as RULED: at least one look whose own measured p
-    clears the per-look 5%. A look with no measured p counts and never passes;
-    a family with no measured look is UNMEASURED. The BHY reading over every
-    look (`look_ledger.phase_end_control`) is reported beside it, deciding
-    nothing — R-F13-1 was dropped by the gate (see `SCREEN_LEG_FINDING`)."""
+#: *Dated addition, 2026-11-16 (F76 / CL-246, session A4):* the screen leg's admission
+#: reading is **BH (Benjamini & Hochberg 1995, procedure (1), c = 1) at q 0.15 over every look
+#: of the family, read weekly**. R1 — BASIS: RULED by Hussain, "yes" (MILESTONE_LEDGER.md,
+#: dated note under addendum 1232, 2026-11-16), the bar addendum 1006 reserved to him; the
+#: figure derived from data by A6's pre-registered expected loss (scripts/mc_cl246_loss.py,
+#: artifacts/cl246_screen_leg_2026-11-13/loss_result.json: flat band 0.075-0.20 in arm A and
+#: 0.10-0.30 in arm B). BH, not BHY: it rests on positive dependence within a family, which
+#: is plausible and not established (stated with the ruling).
+SCREEN_FDR_Q = 0.15
+
+
+def week_mark(as_of: str) -> str:
+    """The weekly mark a reading on `as_of` stands on: the Monday (ISO 8601 week start) of
+    `as_of`'s own week. Looks dated before it are read; looks dated on or after it wait for
+    the next mark, so `tools/breadth.py admit` gives one answer on every day of a week. The
+    measurement read at each week's end (`mc_cl246_screen_leg.py` scheme `weekly`); reading
+    more often is more looks at accumulating data (Armitage, McPherson & Rowe 1969), which
+    the ruled figures did not measure. The Monday is chosen a priori (ISO's week)."""
+    from datetime import date, timedelta
+    d = date.fromisoformat(str(as_of)[:10])
+    return (d - timedelta(days=d.weekday())).isoformat()
+
+
+def look_date(trial_id: str) -> Optional[str]:
+    """The ISO date in a CL-113 screen id, `SCREEN-{instrument}-{shape}-{rule}-{date}-{seq}`,
+    whose date may carry a time (`2026-11-16 01:55`); None when the id carries no date."""
+    from datetime import date
+    parts = str(trial_id).split("-")
+    if len(parts) < 6:
+        return None
+    text = "-".join(parts[-4:-1])[:10]
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError:
+        return None
+
+
+def screen_leg(looks, *, family: str, as_of: Optional[str] = None) -> ScreenLeg:
+    """R2's first conjunct as RULED since 2026-11-16 (CL-246): BH at `SCREEN_FDR_Q` over
+    every look of the family that the weekly mark of `as_of` reads (all looks when `as_of`
+    is None — a replay or a bench, never the admission tool). A look with no measured p
+    counts in m at p = 1 and never passes; so does a look whose date cannot be placed
+    against the mark. A family with no measured look is UNMEASURED. Reported beside it,
+    deciding nothing: the literal any-look 5% (the reading ruled until CL-246) and the BHY
+    phase-end control (R-F13-1, dropped by its gate; see `SCREEN_LEG_FINDING`)."""
     from adaptive_apex.research import look_ledger as LL
     looks = list(looks)
+    deferred = 0
+    if as_of is not None:
+        mark = week_mark(as_of)
+        kept = []
+        for lk in looks:
+            day = look_date(lk.trial_id)
+            if day is None:
+                kept.append(LL.Look(trial_id=lk.trial_id, p_value=None, shape=lk.shape,
+                                    instrument=lk.instrument, rule=lk.rule,
+                                    calibrated=lk.calibrated))
+            elif day < mark:
+                kept.append(lk)
+            else:
+                deferred += 1
+        looks = kept
     if not looks:
         return ScreenLeg("UNMEASURED", 0, 0, (),
-                         f"{family} has no screen look on record")
+                         f"{family} has no screen look on record"
+                         + (f" before the weekly mark ({deferred} wait for the next)"
+                            if deferred else ""), deferred=deferred)
     measured = [lk for lk in looks if lk.p_value is not None]
     if not measured:
         return ScreenLeg("UNMEASURED", len(looks), 0, (),
                          f"{len(looks)} looks, none carries a measured p-value — "
-                         "the live screen records none (CL-76's core is not wired)")
-    passes = tuple(lk.trial_id for lk in measured if lk.p_value <= SCREEN_LEVEL)
+                         "the live screen records none (CL-76's core is not wired)",
+                         deferred=deferred)
+    p = [1.0 if lk.p_value is None else float(lk.p_value) for lk in looks]
+    rej, thr = LL.step_up(p, q=SCREEN_FDR_Q, c=1.0)
+    survivors = tuple(looks[i].trial_id for i in rej)
+    literal = tuple(lk.trial_id for lk in measured if lk.p_value <= SCREEN_LEVEL)
     ctl = LL.phase_end_control(looks, phase=f"admission:{family}")
     return ScreenLeg(
-        "PASSED" if passes else "NOT_PASSED", len(looks), len(measured), passes,
-        f"{len(passes)} of {len(looks)} looks clear their own {SCREEN_LEVEL} "
-        f"({len(looks) - len(measured)} unscored); BHY reported: "
-        f"{len(ctl.discoveries)} survive at q {ctl.q}",
+        "PASSED" if survivors else "NOT_PASSED", len(looks), len(measured), survivors,
+        f"BH at q {SCREEN_FDR_Q}: {len(survivors)} of {len(looks)} looks survive "
+        f"(threshold {thr:.3g}; {len(looks) - len(measured)} unscored"
+        + (f"; {deferred} after the weekly mark {week_mark(as_of)} wait for the next"
+           if as_of is not None else "") + "); reported, deciding nothing: "
+        f"{len(literal)} clear the literal {SCREEN_LEVEL}, and BHY keeps "
+        f"{len(ctl.discoveries)} at q {ctl.q}",
         bhy_state="PASSED" if ctl.discoveries else "NOT_PASSED",
-        bhy_survivors=tuple(ctl.discoveries))
+        bhy_survivors=tuple(ctl.discoveries),
+        literal_state="PASSED" if literal else "NOT_PASSED", deferred=deferred)
 
 
 def family_looks(trials, family: str) -> list:
@@ -447,9 +518,13 @@ class AdmissionVerdict:
                            "measured": self.screen.measured,
                            "survivors": list(self.screen.survivors),
                            "bhy_state": self.screen.bhy_state,
+                           "literal_state": self.screen.literal_state,
+                           "deferred": self.screen.deferred,
+                           "q": SCREEN_FDR_Q,
                            "reason": self.screen.reason,
                            "finding": SCREEN_LEG_FINDING,
-                           "measured": SCREEN_LEG_MEASURED},
+                           # CL-246: was a second "measured" key, overwriting the count
+                           "measurement": SCREEN_LEG_MEASURED},
                 "reason": self.reason}
 
 
