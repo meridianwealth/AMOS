@@ -103121,3 +103121,39 @@ FILES: scripts/mc_f57_proxy_fidelity.py; scripts/mc_cl404_receipt_chain_anchor.p
 *Dated note, 2026-11-16 (session amos-assistant) - CL-694 RULED.* CL-694 RULED by Hussain, *"yes"*: R-CL694-1, register cost schedules for the 32 hold-route instruments T2 refuses, all 32 including FAST.US. From A4's research under F128 (research/R-CL694-hold-route-registrations.md, dc1cb645; research/R-CL694-derive.py): each row on R-CL504-1's footing (addendum 1044), the spread point the one-sided 99% Roll-15m upper bound from the name's own 15m cache over the year ending 2026-11-16 (derived from data), each row interim, UNMEASURED and stated as a BOUND; fee legs and taxes from NON_US_EQUITY_TIERED and the US constants, never re-typed (KO STT 20 on the sale, HK stamp 10 each side, PA FTT 40 on the buy); bounds 10.6 bps (LIN.US) to 51.2 (LRCX.US), round-trip dial at USD 5,000 12.2 to 81.5 bps (005930.KO). The two cases R-CL504-1 did not cover, as recommended: (a) the 7 IDENTIFIED names (1308.HK, ADI, DOL.TO, IMO.TO, LRCX, PME.AU, STN.TO) registered at the bound, the point stated on the row; (b) FAST.US (CONTRADICTED, z +2.08) at 19.72 bps, the largest 15m bound across five year-stepped windows (chosen a priori), not held back. Listing-currency minimums carried in USD rounded up (AUD 3.39, EUR 1.38, KRW 2.90, HKD 2.33, CAD 0.71). Told with it: the 34 hold strategies sit in T1 paper since about 10-29 (equity 0.87 to 1.14), registration only lets T2 consider them for the GBP 25 pilot and passes nothing; the T1-to-T2 step tests no returns (CL-716), G6-2 still gates scale, and under R-F53-3 (b) they do not count toward S1-3's 30; the bound likely overstates megacap spreads several-fold, the conservative direction; hold pass rows carry no f28 block, so T2's cost margin reads a gap, not a zero. Built by A4 under F128, with the TO per-share and HK levy forms the builder lacks.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-684 RULED.* CL-684 RULED by Hussain, *"yes"*: R-CL684-1, the delegated decision classes, as an amendment of config/delegation_interval.yaml under its own earned-authority route, applied per function (Parasuraman, Sheridan and Wickens 2000, grade A) and not by rewording the HALT list. From A5's research under F168 (research/R-F168-trading-first.md, 3519cbfc), with ONE change put to him by amos-assistant's break-test and accepted with the yes: the count bar is 30, not A5's 20. A narrow sub-class graduates to "engineering acts and informs after" only when (i) he has ruled on it at least 30 times, the file's own overturn.recorded_as floor below which skill "reads UNMEASURED" (primary source: the file itself; A5's 20 came from the rejected alternative's rate-activation note and would let a class graduate while its record still reads unmeasured); (ii) none of those rulings overturned or redirected engineering's recommendation; (iii) the act is reversible inside the repository. The file's precondition stands: the record must have been made in SHADOW, which a written recommendation that precedes his ruling satisfies. A graduated class keeps a random 1-in-5 audit in his sitting (chosen a priori, grade E, against automation complacency per Parasuraman and Manzey 2010, grade A), and the FIRST overturn returns the class to review, as the file already says. Money, venue orders, universe and compliance, and external sends never graduate whatever their record. Told with it: on today's register NO class qualifies, not even the rows outside every HALT class (36 ruled, 2 redirected: CL-74 and CL-575), so nothing is delegated today; the ruling sets the route, and the keyword classing of his 91 rulings is grade D. Build: A5 under F168, after CL-685 and CL-683 as A5 ranked them (the file edit, then a reader in the rulings sitting).
+
+## Addendum 1251 — F176 / CL-697: weekly BHY batch control BUILT as ruled. A creation pass waits for its ISO week's BHY at q 0.05 before any reader sees it (session A3, worktree wt-A3; 2026-11-16)
+
+**The ruling built.** f5c169cc (under addendum 1231): *"each weekly judged batch is controlled with BHY at q 0.05 (the procedure he ruled for screen looks under addendum 481, positive dependence not being established)"*. Build 6e6cec9b. The note is `research/R-CL697-sample-size-and-basket.md`, second dated addition of 2026-11-16.
+
+**The gap (R3).** A final pass was appended to `bg_passes.jsonl` at judgement, where about twenty readers act on it. Nothing controlled the false discoveries across a week's judgements; the research measured 55-87% of a week's passes false.
+
+**Built.**
+- **`adaptive_apex/research/batch_control.py`.** `door_p`, `close_due`, `close_week`, `week_of`, all pure.
+- **`judge_survivor`.** Every judged row carries `door_p` = 1 - PSR(SR, 0) on the series the door read. p <= 0.05 is identically MinTRL <= n, and a test pins it.
+- **`run_cell_pipeline`.** A final pass is written to `bg_pending.jsonl`, with its cost route for the registration need.
+- **`main`.** Before any judging, every ISO week earlier than `run_on`'s that holds a pending pass is closed with `look_ledger.phase_end_control`: BHY over ALL of that week's judged rows, a row without a p counted in m at p = 1.
+  - Discoveries are PROMOTED to `bg_passes.jsonl`, and F10 / CL-06's registration need is written there, at promotion.
+  - The rest are REFUSED to `bg_failures.jsonl` with `final_pass` False and a `batch_control` block.
+  - Each week's record goes to `bg_batch_control.jsonl`, with plain BH beside it as a reading.
+  - Writes go one record per open (F98 / CL-336).
+  - The close is fail-safe: one that cannot run leaves its passes pending.
+- **`_prior_cell_reads` and `_prior_cell_rows`.** They read an open pending pass as a pass (643 (1): no re-read) and a resolved one once.
+
+**What it does that the check does not require (R3).** A pass that BHY refuses leaves no registration need behind. A row dated into a closed week joins the next week to close, so it is tested once and never left open.
+
+**No new figure.** q, the procedure and the family are ruled. The FDR was simulated in the research note's §9 through the same `look_ledger.step_up` this calls (WFR/BHY batch FDR at most 0.033).
+
+**The cost, stated.** A pass reaches readers at the first loop pass of the next ISO week, up to seven days after it was judged.
+
+**Suite.**
+- `tests/test_cl697_batch_control.py`: 11 collected, 11 passed. On 5b815eb8 the module does not import, and with the module added the three wiring plants are RED.
+- Focused (121 files, with scanners): 2,299 collected, 2,295 passed, 1 skipped, 3 failed.
+  - Two are `tests/test_cl115_cited_rulings.py`, the PEER red already routed for A10 (addendum 1249).
+  - One was `tests/test_f98_store_writes.py`, on this build's own multi-record append in `main`. It was FIXED before landing: f98 plus both CL-697 files, 60 collected, 60 passed.
+
+LEFTOVERS: the basket lane at 4, after condition (b)'s net Sharpe on the cost registry and under condition (a)'s stated rule — `CL-697 — still to build in this hand`
+
+RULINGS: none owed. PROVISIONAL, for Hussain through amos-assistant: the closer runs at the first loop pass after a week ends, and a row dated into a closed week joins the next close. Both are engineering choices; the basis is in batch_control's docstring.
+
+FILES: adaptive_apex/research/batch_control.py; scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`, `main`, `_prior_cell_reads`, `_prior_cell_rows`, `PENDING`, `BATCH_CONTROL`); tests/test_cl697_batch_control.py; research/R-CL697-sample-size-and-basket.md.
