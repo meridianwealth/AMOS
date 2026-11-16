@@ -1240,8 +1240,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "102f84f7a9817e822c2c209bdc6e71910430d1b3"~~   # its pin, struck 2026-11-16 by the F120 / CL-726 fold below
 #: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F120 / CL-726 fold (A6, ledger addendum 1242; left since the pin a328caf: CL-726; arrived: none) MEASURED with tools/ratchet_pin.py at vault a328caf~~   # struck 2026-11-16 by the F76 / CL-246 fold below
 #: ~~UNFOLDED_CL_VAULT = "a328cafe3f3b1981b7a42f5e40d909d5f30044dc"~~   # its pin, struck 2026-11-16 by the F76 / CL-246 fold below
-UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F76 / CL-246 fold (A4, ledger addendum 1244; left since the pin a328caf: CL-246; arrived: CL-732) MEASURED with tools/ratchet_pin.py at vault 8a35287
-UNFOLDED_CL_VAULT = "8a35287e5aa3456e3660015f6a53f1bca45761c5"
+#: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F76 / CL-246 fold (A4, ledger addendum 1244; left since the pin a328caf: CL-246; arrived: CL-732) MEASURED with tools/ratchet_pin.py at vault 8a35287~~   # struck 2026-11-16 by the F98 / CL-732 fold below
+#: ~~UNFOLDED_CL_VAULT = "8a35287e5aa3456e3660015f6a53f1bca45761c5"~~   # its pin, struck 2026-11-16 by the F98 / CL-732 fold below
+UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F98 / CL-732 fold (A2, ledger addendum 1246; left since the pin 8a35287: CL-732; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3a3a2e
+UNFOLDED_CL_VAULT = "d3a3a2eb6508a5c3bb1a7ffcb54a30fdc2e1093a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1797,6 +1799,7 @@ FOLDED_CL_IDS = frozenset({
     "715",    # FOLDED_DONE - by retirement: the judge reads no class dial (F01, addendum 1223, 9e5049c7)
     "721",    # FOLDED_DONE - the point-in-time replay recorded inside the judge, record-only by ruling (F01, addendum 1231, be63db59)
     "724",    # FOLDED_DONE - the re-judge's class-dial seed and its refusal retired (F38, addendum 1237, f9f3313c)
+    "732",    # FOLDED_DONE - three standing-loop row readers read through jsonl_rows.lines (F98, addendum 1246, d702ec8c)
     "723",    # FOLDED_DONE - HC.store_liveness reads a record of stores retired on purpose (F34, addendum 1238, 6f7d0575)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
