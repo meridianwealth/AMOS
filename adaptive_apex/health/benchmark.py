@@ -1952,6 +1952,8 @@ FAULT_CLASS: Dict[str, str] = {
     # three row readers added after the CL-672 census pin, not through
     # jsonl_rows.lines
     "CL-732": "K03",
+    # regime sweep reads a frozen crypto price file nothing refreshes
+    "CL-733": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

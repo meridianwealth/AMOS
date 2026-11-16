@@ -752,7 +752,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123", "195"),
+        rows=("123", "195", "733"),
         founded_on=("123",),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
