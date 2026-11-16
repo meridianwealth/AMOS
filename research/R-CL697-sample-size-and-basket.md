@@ -304,3 +304,40 @@ Per-fold refit (item 2, superseding part of 1222) is a build that follows.
 Nothing changes in the judge until he rules.
 
 *Dated addition, 2026-11-16 (session A3), the final-script runs (sha256 dc236676...6860; re-run as 2a6ed9c3...cbf7 after the write route, fixed seed GREEN, same figures):* `--plant-leak-fold` RED, 101 breaches (exit 1). `--plant-bh-off` RED, 168 breaches (exit 1). Fixed seed 20261116 GREEN (exit 0). Fresh seed 20261117 GREEN (exit 0). On the fresh seed the minimum basket at s 0.5 for WFR/BHY is 3 at rho 0.1 and 4 at rho 0.2 (pi 0.10), and 4 and 7 at pi 0.02 (true pass 0.835 at B=4 rho 0.1; 0.844 at B=7 rho 0.2). Batch FDR stays at or below 0.018 throughout. WFR/BH is 3 and 3; WFR/BONF is 5 and 7. **Seeds agree within one member: the recommended basket of 4 holds at pi 0.10 on both seeds, and at rho 0.1 with pi 0.02.** The fresh-seed artifact was written to the scratchpad and not committed; the fixed-seed artifact is the record.
+
+*Dated addition, 2026-11-16 (session A3), THE BUILD of the ruled reading (ledger note f5c169cc, Hussain "yes with two conditions"): per-fold refit, on the shipped path.*
+
+- **Gap (R3).** The door read the holdout alone (`observations=len(held)`), and no step was re-fit on `walk_forward.plan`'s folds. Built: `adaptive_apex/research/fold_refit.py` `refit_reading`, wired into `judge_survivor` through a new `fold_select` argument that `run_cell_pipeline` supplies. The door now reads the refit folds' out-of-sample bars and then the holdout, as one look. The holdout-only reading stays on the row as `sample_reading.holdout_only`, and it gates nothing.
+- **Reconciliation found at build time (code against research).** The research MC modelled selection as the argmax of 8 variants inside every judged cell. The live judge reads the STATION (`JUDGED_OBJECT = "station"`), so no variant is chosen by its returns. What the live path fits on the development span, and what each fold therefore re-fits on its training dates alone:
+  - the toll gate and the R6 cost band;
+  - the screen;
+  - the window-feasibility test;
+  - the station's 0.95 merge.
+
+  The pilot is not re-fit: it reads trade counts and regimes, never a return (`pilot_test.py`'s `kills`). The toll gate's and the screen's statistics moved to one copy (`fold_refit.capture_per_trip`, `fold_refit.screen`), and a test pins them bit-equal to the struck inline code on five seeds. A fold whose training span does not select the cell reads no bars (chosen a priori over flat zeros, which inflate the measured kurtosis). Purge and embargo are both `max_hold_bars`: the longest unchanged non-zero run of any grid member over the development span, in raw bars.
+- **Simulation on the shipped path: `scripts/mc_cl697_fold_refit.py`** (pre-registered, sha256 8807386c…f8fb2 before the first full run).
+  - **Why.** A cell reaches the judge only after the toll gate and the screen read the WHOLE development span. The folds sit inside it, so the outer selection could bias them even with a refit. The research MC did not model this.
+  - **Corrections after the `--quick` smoke, before any full run (construction only):**
+    - phi of the edge arm raised from 0.04 to 0.08;
+    - the RED plant is now a fold that reads its own test span;
+    - WFN is reported on every run.
+  - **Runs.** 6,000 null and 1,500 edge worlds per seed. Between 1,597 and 1,673 null cells reach the judge.
+
+  | Run | H null FP | WFR null FP | WFN (reported) | 99% band | H power | WFR power | exit |
+  |---|---|---|---|---|---|---|---|
+  | fixed 20261116 | 0.025 | 0.028 | 0.044 | 0.037-0.064 | 0.069 | 0.102 | 1 |
+  | fresh 20261117 | 0.036 | 0.040 | 0.051 | 0.036-0.064 | 0.064 | 0.112 | 1 |
+  | `--plant-peek-fold` | 0.025 | **0.068** | 0.044 | 0.037-0.064 | — | — | 1 (RED, as planted) |
+
+  - **The pre-registered verdict is RED on both unplanted seeds, and it stands.** G2 breaches on the LOW side. Today's holdout-only door is itself conservative on these worlds: H falls below 0.05, and the station's flat spells raise its kurtosis and so MinTRL. G1 breaches low on the fixed seed and is inside the band on the fresh one.
+  - **The two-sided band was the wrong shape for a one-sided question (a leak).** Per R3 it is not edited here. That is the finding.
+  - **What the runs do show:**
+    - WFR minus H on null false pass is +0.003 and +0.004, inside one standard error (about 0.004). The outer-selection leak this gate was built to find is not there.
+    - The peek plant moves WFR's null false pass by +0.040 and breaches. The gate can see a leak.
+    - WFR raises power by about 1.6x over H at the same false-pass rate.
+    - WFN (no refit) is +0.016 and +0.015 over H. It is reported, not graded, and it is why the refit matters.
+- **Not built in this act:**
+  - BHY at q 0.05 over each weekly judged batch, which needs a batch verdict that is provisional until the week closes;
+  - the basket lane under conditions (a) and (b).
+
+  Both are the next steps in F176.

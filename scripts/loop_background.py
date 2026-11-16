@@ -2104,8 +2104,18 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
-                   prior_rows=None, judged_object="candidate", fill_plan=None):
+                   prior_rows=None, judged_object="candidate", fill_plan=None,
+                   fold_select=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `fold_select` (F176 / CL-697, RULED f5c169cc): the pipeline's own
+    selection (toll gate, cost band, screen, window feasibility) re-asked on
+    a fold's training dates, `fold_refit.SelectFn`. With it and a station,
+    the sample-size door reads `fold_refit.refit_reading` — the walk-forward
+    with per-fold refit plus the holdout, as one look — and the holdout-only
+    reading is kept on the row beside it, gating nothing. `None` (a direct
+    caller, a test, the candidate object) reads the holdout alone, as before
+    the ruling, and the row's `sample_reading` block says so.
 
     `fill_plan` (CL-476, RULED by Hussain, R-CL476-1, ledger addendum 1019)
     is the `fill_convention.FillPlan` this cell's decisions are PRICED at:
@@ -2487,9 +2497,44 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         run_on=run_on, first_looks=_FIRST_LOOKS, looks=_REPLAY_LOOKS,
         station_record=(_sb.station.record() if _sb is not None else None))
 
+    # F176 / CL-697 (RULED f5c169cc): the sample-size door reads the
+    # walk-forward WITH per-fold refit plus the holdout, as one look; purge
+    # and embargo at the maximum holding period. ~~`observations=len(held),
+    # min_track_record=mintrl`~~ — the holdout-only reading, struck as the
+    # door's input; it stays on the row as `sample_reading.holdout_only`.
+    _door_obs, _door_mintrl, _door_why = len(held), mintrl, why
+    _sample_reading = {"reading": "holdout_only",
+                       "reason": ("no fold selector was supplied (a direct "
+                                  "caller or a test)" if fold_select is None
+                                  else "the judged object is not the station")}
+    if fold_select is not None and _sb is not None:
+        from adaptive_apex.research import fold_refit as _fr
+        _hold = _fr.max_hold_bars(_sb.positions, _dev_raw)
+        _rr = _fr.refit_reading(_sb, fold_select, purge=_hold, embargo=_hold)
+        _wr = list(_rr.returns)
+        _sr_w = sharpe(_wr) if len(_wr) > 1 else 0.0
+        if _sr_w <= 0:
+            _door_mintrl, _door_why = float("inf"), "walk-forward plus holdout Sharpe <= 0"
+        else:
+            _skw, _kuw = moments(_wr)
+            try:
+                _door_mintrl, _door_why = minimum_track_record_length(
+                    sharpe=_sr_w, threshold=0.0, skewness=_skw,
+                    kurtosis=_kuw), ""
+            except Exception as exc:                    # noqa: BLE001
+                _door_mintrl, _door_why = None, str(exc)
+        _door_obs = _rr.observations
+        _sample_reading = _rr.record()
+        _sample_reading["sharpe_per_bar"] = _sr_w
+        _sample_reading["min_track_record"] = _door_mintrl
+    _sample_reading["holdout_only"] = {
+        "observations": len(held), "min_track_record": mintrl,
+        "passed": (None if mintrl is None
+                   else (len(held) >= mintrl)), "gates": False}
+
     g1 = assemble(
-        observations=len(held), min_track_record=mintrl,
-        mintrl_reason=why, plateau_passed=plateau_ok,
+        observations=_door_obs, min_track_record=_door_mintrl,
+        mintrl_reason=_door_why, plateau_passed=plateau_ok,
         plateau_reason=plateau_why, median_lag_bars=None,
         median_hold_bars=(_sd.median_hold(_sb, _dev_raw) if _sb is not None
                           else median(episodes)),
@@ -2787,6 +2832,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "regime_lag_shadow": lag_shadow,
         # CL-721: the replay's record, never a verdict input (R-L02-1, R-L02-2)
         "paper_replay": _paper_replay,
+        # F176 / CL-697: what the sample-size door read, and the holdout-only
+        # reading beside it (gates nothing)
+        "sample_reading": _sample_reading,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
@@ -3901,14 +3949,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # the toll gate: dev GROSS capture per round trip must
         # clear the registry round-trip cost x the ruled multiple
         iidx = {d: i for i, (d, _) in enumerate(series)}
-        gross_dev = 0.0
-        for d, _ in dated[:dev_n]:
-            i = iidx[d]
-            if i > rs.WARMUP and posmap.get(i - 1):
-                gross_dev += math.log(series[i][1]
-                                      / series[i - 1][1])
-        trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
-        capture_per_trip = gross_dev / trips_dev
+        # F176 / CL-697: ONE copy of the statistic, so a fold's refit re-asks
+        # exactly this gate on its training span. ~~the inline sum of
+        # `gross_dev` over `dated[:dev_n]` divided by `trips_dev`~~ — moved,
+        # same arithmetic, to `fold_refit.capture_per_trip`.
+        from adaptive_apex.research import fold_refit as _fr
+        capture_per_trip = _fr.capture_per_trip(
+            series, posmap, iidx, [d for d, _ in dated[:dev_n]],
+            warmup=rs.WARMUP, trips_per_bar=trips_bar)
         # `G09` / R6's THIRD VERDICT (2026-10-02). Where the
         # instrument's cost carries a measured WIDTH, a capture that
         # sits INSIDE the cost band is NOT a failure — it is a cell
@@ -3999,22 +4047,18 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             trial = open_screen(POOL, srec, date=use_run_on,
                                 regime_label=_dev_label)
             pool_ids.add(trial.trial_id)
-            on_r, off_r = [], []
             # posmap and iidx already computed for this cell's
-            # toll gate — one position pass per cell, reused
-            for d, _ in dated[:dev_n]:
-                i = iidx[d]
-                if i <= rs.WARMUP:
-                    continue
-                r = math.log(series[i][1] / series[i - 1][1])
-                (on_r if posmap.get(i - 1) else off_r).append(r)
-            if len(on_r) < 2 or len(off_r) < 2:
-                present = False
-                result = "undecidable: one side has no sample"
+            # toll gate — one position pass per cell, reused. F176 / CL-697:
+            # ~~the inline on/off split~~ moved, same arithmetic, to
+            # `fold_refit.screen`, the one copy a fold's refit re-asks.
+            _scr = _fr.screen(series, posmap, iidx,
+                              [d for d, _ in dated[:dev_n]],
+                              warmup=rs.WARMUP)
+            present = _scr.present
+            if _scr.undecidable:
+                result = _scr.undecidable
             else:
-                m_on = sum(on_r) / len(on_r)
-                m_off = sum(off_r) / len(off_r)
-                present = m_on > m_off
+                m_on, m_off = _scr.m_on, _scr.m_off
                 result = (f"{'edge present' if present else 'edge absent'}: "
                           f"on {m_on*1e4:.2f} vs off "
                           f"{m_off*1e4:.2f} bps/day, dev only")
@@ -4225,10 +4269,37 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             from adaptive_apex.research import cross_rule_door as _xrd0
             _xr_pool = _xrd0.PoolUnavailable(
                 f"{type(exc).__name__}: {str(exc)[:300]}")
+        # F176 / CL-697 (RULED f5c169cc): the pipeline's dev-fitted selection,
+        # re-asked on a walk-forward fold's TRAINING dates only — the same
+        # window test, cost band, toll gate and screen, through the same one
+        # copy of each statistic. The pilot is not re-asked: it reads trade
+        # counts and regimes, never a return (fold_refit's docstring).
+        def _fold_select(train_dates, _pm=posmap, _ix=iidx, _tb=trips_bar,
+                         _need=need, _band=_cost_band, _mult=toll_multiple,
+                         _cost=cost):
+            if _need > len(train_dates):
+                return False, (f"infeasible window: {_need} bars needed, "
+                               f"{len(train_dates)} in the training span")
+            _cap = _fr.capture_per_trip(series, _pm, _ix, train_dates,
+                                        warmup=rs.WARMUP, trips_per_bar=_tb)
+            if _band is not None:
+                from adaptive_apex.research.cost_abstain import cost_verdict
+                if cost_verdict(edge_bps=_cap * 1e4, band=_band).not_sure:
+                    return False, "cost abstain (R6 NOT SURE) on the training span"
+            if _cap < _mult * _cost:
+                return False, (f"toll gate: {_cap*1e4:.1f}bps/trip < "
+                               f"{_mult:.1f}x cost on the training span")
+            _s = _fr.screen(series, _pm, _ix, train_dates, warmup=rs.WARMUP)
+            if not _s.present:
+                return False, ("screen: " + (_s.undecidable or "absent")
+                               + " on the training span")
+            return True, ""
+
         final, row = judge_survivor(
             strategy.strategy_id, family, sym, series, labels,
             cost, trips, candidate, use_run_on, pool_ids,
             screening_note, interval=hunt_iv, cross_rule=_xr_pool,
+            fold_select=_fold_select,
             bars_per_year=BARS_PER_YEAR[hunt_iv],
             capture_per_trip_bps=capture_per_trip * 1e4,
             cost_basis=cost_basis,

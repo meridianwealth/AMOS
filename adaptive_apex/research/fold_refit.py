@@ -1,0 +1,281 @@
+"""The sample-size door's reading: walk-forward WITH per-fold refit, plus the holdout.
+
+F176 / CL-697, session A3, 2026-11-16. RULED by Hussain (ledger note
+f5c169cc under addendum 1231, *"yes with two conditions"*): *"the creation
+judge's sample-size door is judged on walk-forward WITH per-fold refit (purge
+and embargo at least the maximum holding period) plus the holdout, as one
+look"*. The research and its pre-registered simulation are
+`research/R-CL697-sample-size-and-basket.md` and
+`scripts/mc_cl697_sample_size_basket.py`.
+
+THE GAP (R3), NAMED BEFORE THE BUILD
+====================================
+The door (`robustness_gate.assemble`, `sample_sufficiency`) read the holdout
+alone: about 2,016 of a daily cell's ~7,056 honest out-of-sample bars, so a
+real Sharpe-0.5 edge passed 41% of the time on planted worlds.
+`walk_forward.plan` builds folds inside the development span and nothing
+refit anything on them (CL-721). Reading those folds WITHOUT a refit is the
+simulation's WFN arm: every fold's test span sat inside the sample the cell
+was selected on, and the null false pass was 0.12-0.14 against 0.05.
+
+WHAT IS REFIT, AND WHY IT IS NOT THE SIMULATION'S ARGMAX
+========================================================
+The simulation modelled selection as the argmax of K variants. The live judge
+reads the STATION (`JUDGED_OBJECT = "station"`): the average over the
+family's whole grid, so no variant is chosen by its returns. What the live
+path DOES fit on the development span, and so what a fold must re-fit on its
+own training span alone, is read from `run_cell_pipeline` and
+`station_doors.build`:
+
+  1. the TOLL GATE: dev gross capture per round trip against the registry
+     round-trip cost times the ruled multiple, and the R6 cost band's NOT
+     SURE abstention (a return statistic);
+  2. the SCREEN: mean log return on position-on days against position-off
+     days, dev only (a return statistic);
+  3. the window FEASIBILITY: the a-priori trade-count window must fit the
+     span (activity, but it is span-dependent, so it is re-asked);
+  4. the station's MERGE: members whose gross development returns correlate
+     at or above 0.95 are one bet (a correlation, not a return ranking, but it
+     is read on the span, so it is re-read).
+
+The pilot is NOT re-run: its continue/kill reads trade counts and regimes
+spanned (`pilot_test.py`, the `kills` list), never a return figure. Stated so
+a reader can check the omission rather than find it.
+
+A fold whose training span does not select the cell contributes NO bars: the
+pipeline would have had no strategy to read there. Dropping it is decided on
+the training span alone, so it is not a selection on the test span. (Chosen
+a priori over reading the fold as flat zeros: the two leave the PSR
+statistic nearly unchanged, and zeros inflate the measured kurtosis.)
+
+PURGE AND EMBARGO
+=================
+Both are set to the maximum holding period, as ruled: the longest run of an
+unchanged non-zero position held by any grid member over the development
+span, counted in raw bars (`max_hold_bars`). Raw bars are at least as many
+as label-filtered bars over the same run, so applying the count to the
+filtered folds is conservative.
+
+DETERMINISM
+===========
+No clock, no randomness. The fold plan is `walk_forward.plan`'s, five
+anchored steps, the simulation's and the research note's figure.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Callable, Mapping, Optional, Sequence, Tuple
+
+from adaptive_apex.research import spec_ensemble as se
+from adaptive_apex.research import walk_forward as wf
+
+#: Walk-forward steps, anchored.
+#:
+#: R1 — BASIS: **chosen a priori, and the figure the ruling stood on**:
+#: `walk_forward.plan`'s default, the five anchored folds the research
+#: (`research/R-CL697-sample-size-and-basket.md` §9) and live-review's
+#: analytic (5,040 out-of-sample bars from 6,048 development bars) used.
+STEPS = 5
+
+#: What the reading is called on the judged row.
+READING = "walk_forward_refit_plus_holdout"
+
+
+def capture_per_trip(series: Sequence, posmap: Mapping[int, object],
+                     iidx: Mapping[str, int], dates: Sequence[str], *,
+                     warmup: int, trips_per_bar: float) -> float:
+    """The toll gate's statistic over `dates`: gross log return earned with
+    the position held into the bar, per estimated round trip.
+
+    ONE copy: `run_cell_pipeline` calls this for the development span and
+    `refit_reading`'s selector for each fold's training span."""
+    gross = 0.0
+    for d in dates:
+        i = iidx[d]
+        if i > warmup and posmap.get(i - 1):
+            gross += math.log(series[i][1] / series[i - 1][1])
+    trips = max(trips_per_bar * max(len(dates), 1) / 2, 1e-9)
+    return gross / trips
+
+
+@dataclass(frozen=True)
+class ScreenReading:
+    """The screen's answer over one span."""
+    present: bool
+    m_on: Optional[float]
+    m_off: Optional[float]
+    #: "" when decided; the reason when one side has no sample
+    undecidable: str = ""
+
+
+def screen(series: Sequence, posmap: Mapping[int, object],
+           iidx: Mapping[str, int], dates: Sequence[str], *,
+           warmup: int) -> ScreenReading:
+    """Mean log return on position-on bars against position-off bars over
+    `dates`. ONE copy, as `capture_per_trip`."""
+    on_r, off_r = [], []
+    for d in dates:
+        i = iidx[d]
+        if i <= warmup:
+            continue
+        r = math.log(series[i][1] / series[i - 1][1])
+        (on_r if posmap.get(i - 1) else off_r).append(r)
+    if len(on_r) < 2 or len(off_r) < 2:
+        return ScreenReading(False, None, None,
+                             "undecidable: one side has no sample")
+    m_on = sum(on_r) / len(on_r)
+    m_off = sum(off_r) / len(off_r)
+    return ScreenReading(m_on > m_off, m_on, m_off)
+
+
+def max_hold_bars(positions: Mapping[str, Sequence], upto: int) -> int:
+    """The longest run of one unchanged non-zero position held by any member,
+    over the first `upto` raw bars of each member's path (positions from
+    warmup, as `station_doors.StationBuild.positions` carries them)."""
+    longest = 0
+    for path in positions.values():
+        run, prev = 0, None
+        for p in list(path)[:max(upto, 0)]:
+            if p and p == prev:
+                run += 1
+            elif p:
+                run = 1
+            else:
+                run = 0
+            prev = p
+            longest = max(longest, run)
+    return longest
+
+
+@dataclass(frozen=True)
+class FoldRead:
+    index: int
+    train_bars: int
+    test_bars: int
+    #: True where the fold's own training span selected the cell
+    selected: bool
+    reason: str
+    #: the refit station's net return on the fold's test bars (empty when
+    #: not selected)
+    returns: Tuple[float, ...] = ()
+    bets: int = 0
+
+
+@dataclass(frozen=True)
+class RefitReading:
+    """The door's input: the folds' refit out-of-sample returns, then the
+    holdout's, as one look."""
+    folds: Tuple[FoldRead, ...]
+    held: Tuple[float, ...]
+    purge: int
+    embargo: int
+    plan_summary: str
+    notes: Tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def oos(self) -> Tuple[float, ...]:
+        out = []
+        for f in self.folds:
+            out.extend(f.returns)
+        return tuple(out)
+
+    @property
+    def returns(self) -> Tuple[float, ...]:
+        return self.oos + self.held
+
+    @property
+    def observations(self) -> int:
+        return len(self.returns)
+
+    def record(self) -> dict:
+        return {
+            "reading": READING,
+            "steps": STEPS, "anchored": True,
+            "purge": self.purge, "embargo": self.embargo,
+            "purge_basis": "max holding period, raw bars, any grid member, "
+                           "development span (ruled f5c169cc)",
+            "plan": self.plan_summary,
+            "folds": [{"index": f.index, "train_bars": f.train_bars,
+                       "test_bars": f.test_bars, "selected": f.selected,
+                       "reason": f.reason, "bets": f.bets,
+                       "read_bars": len(f.returns)} for f in self.folds],
+            "oos_bars": len(self.oos), "holdout_bars": len(self.held),
+            "observations": self.observations,
+            "refit": ["toll gate", "cost band NOT SURE", "screen",
+                      "window feasibility", "station merge"],
+            "not_refit": {"pilot": "reads trade counts and regimes spanned, "
+                                   "never a return figure"},
+            "notes": list(self.notes),
+        }
+
+
+def station_net_on(sb, bets) -> Tuple[float, ...]:
+    """The station rebuilt with `bets`, its net return on the judge's
+    label-filtered dates, priced at the build's own fill split."""
+    from adaptive_apex.research import station_doors as sd
+    st = sd.priced(se.ensemble(
+        {k: list(v) for k, v in sb.positions.items()},
+        dates=sb.station.dates, logret=list(sb.logret),
+        cost=sb.station.cost, bets=bets, weighting=sb.weighting,
+        omitted=dict(sb.station.omitted) if sb.station.omitted else ()),
+        sb.split)
+    keep = {d for d, _ in sb.dated}
+    return tuple(st.net[i] for i, d in enumerate(st.dates) if d in keep)
+
+
+SelectFn = Callable[[Sequence[str]], Tuple[bool, str]]
+
+
+def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
+                  steps: int = STEPS,
+                  line: float = se.MERGE_LINE) -> RefitReading:
+    """Read the station walk-forward with every dev-fitted step re-fit on each
+    fold's training span, then append the holdout as the judge reads it.
+
+    `sb` is the judge's `station_doors.StationBuild`. `select(train_dates)`
+    re-asks the pipeline's selection (toll gate, cost band, screen, window
+    feasibility) on the training span's label-filtered dates ONLY and
+    returns (selected, reason). The station's merge is re-read on the same
+    training span. The holdout returns are the judge's own, built with the
+    development-span merge, unchanged.
+    """
+    dates = [d for d, _ in sb.dated]
+    dev_n = sb.dev_n
+    held = tuple(r for _, r in sb.dated[dev_n:])
+    notes = []
+    try:
+        plan = wf.plan(range(dev_n), steps=steps, anchored=True,
+                       purge=purge, embargo=embargo)
+    except wf.WalkForwardMisuse as exc:
+        return RefitReading(folds=(), held=held, purge=purge,
+                            embargo=embargo, plan_summary="no plan",
+                            notes=(f"no walk-forward formed: {exc}; the "
+                                   "reading is the holdout alone",))
+    notes.extend(plan.notes)
+    folds = []
+    for fold in plan.folds:
+        train_dates = [dates[i] for i in fold.train]
+        ok, why = select(train_dates)
+        if not ok:
+            folds.append(FoldRead(fold.index, len(fold.train),
+                                  len(fold.test), False, why))
+            continue
+        gross_train = {k: [r for _, r in v[:len(fold.train)]]
+                       for k, v in sb.member_gross.items()}
+        # anchored: the training span is rows 0..len(train)-1
+        if fold.train[0] != 0 or fold.train[-1] != len(fold.train) - 1:
+            raise wf.WalkForwardMisuse(
+                "refit_reading reads anchored folds only")
+        bets = se.merge_members(gross_train, line=line, linkage="complete")
+        net = station_net_on(sb, bets)
+        folds.append(FoldRead(fold.index, len(fold.train), len(fold.test),
+                              True, why or "selected on its training span",
+                              tuple(net[i] for i in fold.test), len(bets)))
+    if not any(f.selected for f in folds):
+        notes.append("no fold's training span selected the cell; the reading "
+                     "is the holdout alone")
+    return RefitReading(folds=tuple(folds), held=held, purge=purge,
+                        embargo=embargo, plan_summary=plan.summary(),
+                        notes=tuple(notes))
