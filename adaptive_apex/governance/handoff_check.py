@@ -1529,14 +1529,17 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
               "clause_refused": clause_refused,
               "runs": {g: {"head": _run_record(head.get(g)), "base": _run_record(base.get(g))}
                        for g in selected}}
+    # F140 / CL-689 part 2 (2026-11-16, session A9): the decisive clause first, after the count. It
+    # came last, so a reader keeping a line's head lost exactly the gates that failed the close
+    # (research/R-CL689-close-line-room.md). Only the order moved; no clause's words did.
     why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
+           + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else "")
            + (f"; RED before the fold, named: {'; '.join(named)}" if named else "")
            + (f"; RED under a ratified ruling, named: {'; '.join(under)}" if under else "")
            + (f"; NOT the fold's (CL-441), named: {'; '.join(peer)}" if peer else "")
            + (f"; STALE entry: {'; '.join(stale)}" if stale else "")
            + (f"; NOT accepted: {'; '.join(unresolved)}" if unresolved else "")
-           + (f"; NOT accepted by clause (CL-474): {'; '.join(clause_refused)}" if clause_refused else "")
-           + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else ""))
+           + (f"; NOT accepted by clause (CL-474): {'; '.join(clause_refused)}" if clause_refused else ""))
     return (not blocks, why, detail)
 
 

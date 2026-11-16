@@ -102101,3 +102101,38 @@ SUITE.
 RULINGS: none owed and none self-resolved. The F33 pin was answered as engineering's by amos-assistant, from addendum 638.
 
 FILES. `adaptive_apex/runtime/regime_exit.py`, `scripts/cross_asset_loop.py`, `tests/test_cl725_exit_refit_route.py`, `research/R-CL725-exit-refit-route.md` (all 9d5b3577); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1227 — F140-CLOSE-COST: CL-689 part 2 BUILT. Check G now names the gates that BLOCK a close first, before its pre-existing reds; that was the LEFTOVER of addendum 1222 (session A9, worktree wt-A9; 2026-11-16)
+
+**The gap (R3).** `handoff_check.read_fold_gates` wrote its blocking clause, `the FOLD'S OWN regression`, last, after every named red. Addendum 1222's `fit_line` keeps the last 2,500 characters of a long line, so the record now holds the blocks. But any reader that keeps only a line's head lost exactly the gates that failed the close: a terminal, a relay preview, or a person reading left to right. It was also lost when the blocks clause was longer than the tail.
+
+**Built.**
+- `read_fold_gates` writes the count, then the blocking clause, then the other clauses in their old order. No clause's words changed.
+- Nothing parses the clause order. The only readers of the clauses' words outside `handoff_check.py` are the CL-689 test, the CL-689 gate and `tests/test_fold_close_gates.py`; all three test for containment. `red_cause.py` reads `detail`.
+
+**What it does that the check does not require:** the blocks clause now survives up to about 8,000 characters in the head, against 2,500 in the tail, and the verdict is the first thing read.
+
+**Plant and twin** (`tests/test_cl689_close_line_room.py`):
+- `test_plant_g_names_its_blocking_gates_before_its_named_reds` was RED on 4016f166.
+- `test_twin_a_line_with_no_blocking_gate_reads_as_before` was GREEN before and after.
+- File counts: 28 collected and 28 passed before; 30 and 30 after.
+
+**Gate** `scripts/mc_cl689_line_room.py`, on seeds 7, 11, 739933 and the fresh 739936, 400 worlds each:
+- **built:** 0 errors, exit 0.
+- **`--plant-900`:** 214 to 243 errors a seed, RED. It was 395 to 400 before part 2.
+- **`--plant-no-tail`:** 0 errors, now GREEN on G lines. That is the reorder's own evidence: the docstring carries a dated note, and the criterion is untouched.
+- `clause_len` is now read from G's `detail`, so the limit it reports does not depend on where the clause sits.
+
+**Suite.** Focused (`tools/suite_time.py focused`, over the three changed paths): 554 collected, 554 passed.
+
+**Classification.** Engineering. It is a display order, with no decision path, no money, no venue, no universe and no compliance.
+
+LEFTOVERS: G still writes its blocking gates last; the record keeps them now — `CL-689 — DONE in addendum 1227`
+
+LEFTOVERS: CL-706's per-commit baseline record and the measure of how often a closure run caught a red the focused set misses — `CL-706 — still to build in this hand`
+
+LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plants before D1 or D2 goes to Hussain — `CL-676 — still to research in this hand`
+
+RULINGS: none owed. The provisionals of addendum 1222 stand unchanged.
+
+FILES: adaptive_apex/governance/handoff_check.py (`read_fold_gates`); tests/test_cl689_close_line_room.py; scripts/mc_cl689_line_room.py; research/R-CL689-close-line-room.md.

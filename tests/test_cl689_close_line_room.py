@@ -67,3 +67,27 @@ def test_the_rerun_reader_still_reads_the_check_letter():
     """`rerun_eligible` reads the second word of each BAD line; a longer line must not move it."""
     _w, kept = CQ.read_outcome(_out(_g_line(n_named=10, n_blocks=2)))
     assert sorted({k.split()[1] for k in kept if k.startswith("BAD ")}) == ["G"]
+
+
+def test_plant_g_names_its_blocking_gates_before_its_named_reds():
+    """CL-689 part 2 (2026-11-16): G puts its decisive clause first, after the count.
+    RED on 4016f166: the blocks came last, so any reader that keeps a line's head
+    (a terminal, a relay preview, a cut without a tail) lost exactly them."""
+    line = _g_line(n_named=160, n_blocks=3)
+    assert len(line) > CQ.LINE_ROOM                  # past the room: the tail alone cannot hold the case
+    head = line[:CQ.LINE_ROOM]
+    for i in range(3):
+        assert f"scripts/mc_f{100 + i}_the_fold_broke_this.py" in head
+    assert line.index("the FOLD'S OWN regression") < line.index("RED before the fold, named")
+
+
+def test_twin_a_line_with_no_blocking_gate_reads_as_before():
+    """GREEN before and after: with nothing blocking, G's line is unchanged in order and passes."""
+    named = [f"scripts/mc_cl{600 + i}_a_gate_red_before_the_fold.py" for i in range(3)]
+    head = {g: _red() for g in named}
+    head["scripts/mc_green_0.py"] = {"verdict": RG.GREEN}
+    base = {g: _red() for g in named}
+    base["scripts/mc_green_0.py"] = {"verdict": RG.GREEN}
+    ok, why, _d = HC.read_fold_gates(list(head), head, base, {})
+    assert ok and why.startswith("1 of 4 selected gate(s) pass at the fold's head; RED before the fold, named: ")
+    assert "FOLD'S OWN" not in why

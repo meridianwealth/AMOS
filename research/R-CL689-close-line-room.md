@@ -95,3 +95,29 @@ Each of the seven checks:
 The plant needs only that F142's blocks survive.
 
 **Agreement:** all three legs agree that the cut, not G's order, is the gap. The live record measured it: 7 of 7 cut G lines lost their blocks, and 2 T lines were cut with no blocks to lose. The simulation's no-tail plant shows that raising the room alone fails on long lines. RFC 5424 (A) accepts a cut, which the build keeps. NN/g (B) says the conclusion goes first, which the build gets by keeping the tail. **Disagreement:** NN/g's order would put G's blocks first at the source. That is the LEFTOVER on `handoff_check.py` (held by A3), not needed for the record to keep them.
+
+## Part 2, 2026-11-16 (session A9): G writes its decisive clause first
+
+*Dated addition.* The LEFTOVER above is built now, because A9 holds `handoff_check.py` for F140. `read_fold_gates` keeps its count first and puts `the FOLD'S OWN regression` straight after it. Every other clause follows in its old order. No clause's words changed, and nothing reads the clauses' order: a search for each clause's words outside `handoff_check.py` found only the CL-689 test, the CL-689 gate and `test_fold_close_gates.py`, and all three test for containment. `red_cause.py` reads G's `detail`, not its line.
+
+**What it does that the record's tail does not:**
+- The blocks clause now survives up to about 8,000 characters in the head, against 2,500 in the tail.
+- Any reader that keeps a line's head (a terminal, a relay preview, a person) sees the verdict first, which is NN/g's order (B).
+
+**Plant and twin** (`tests/test_cl689_close_line_room.py`):
+- The plant is a 160-named, 3-blocking G line past `LINE_ROOM`. It must name all three blocks in its head. It was RED on 4016f166.
+- The twin is a G line with nothing blocking, which must read exactly as before. It was GREEN before and after.
+- File count: 28 collected and 28 passed before; 30 and 30 after.
+
+**Gate** (`scripts/mc_cl689_line_room.py`, seeds 7, 11, 739933 and 739936, 400 worlds each):
+
+| Rule | Before part 2 | After part 2 | Exit |
+|---|---|---|---|
+| built | 0 errors | 0 errors | 0 |
+| `--plant-900` | 395–400 errors a seed | 214–243 errors a seed | RED |
+| `--plant-no-tail` | 294–301 errors a seed | 0 errors | GREEN on G lines |
+
+- The no-tail plant's GREEN is the reorder's own evidence. The criterion is untouched; the gate's docstring carries the dated note.
+- `clause_len` is now read from G's `detail`, so the limit it reports does not depend on where the clause sits.
+
+**Focused set** (`tools/suite_time.py focused`, three paths): 554 collected, 554 passed.

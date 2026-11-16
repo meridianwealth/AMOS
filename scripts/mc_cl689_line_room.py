@@ -19,6 +19,13 @@ tail held in every world.
 
 Run twice and diff: the record carries no path, pid or clock.
 
+*(Dated note, 2026-11-16, CL-689 part 2, session A9: G now writes its blocking clause FIRST. The
+--plant-no-tail line above ("G writes blocks last -> RED") described G before that change; on G
+lines the no-tail rule now keeps the blocks too, so that plant is expected to go GREEN for G. That
+is the reorder's own evidence, not a change to this gate: the criterion (built, 0 errors) is
+untouched, and `clause_len` is now read from G's detail so the reported limit does not depend on
+the clause's position. The tail is still what keeps a cut T or other check's last words.)*
+
     py -3.14 scripts/mc_cl689_line_room.py [--seed N] [--worlds N] [--plant-900 | --plant-no-tail]
 """
 
@@ -73,10 +80,11 @@ def world(rng: random.Random, i: int) -> dict:
     base.update({g: {"verdict": RG.GREEN} for g in green + blocks})
     att = {g: {"verdict": HC.FOLD, "pairs": [{"commit": f"{rng.getrandbits(160):040x}", "at_parent": RG.GREEN,
                                                  "at_commit": RG.RED}]} for g in blocks}
-    ok, why, _d = HC.read_fold_gates(named + blocks + green, head, base, {}, attribution=att)
+    ok, why, d = HC.read_fold_gates(named + blocks + green, head, base, {}, attribution=att)
     assert not ok
     line = "BAD G  " + why
-    clause = why[why.index("the FOLD'S OWN regression"):]
+    # read from G's own detail, not from where the clause sits (CL-689 part 2 moved it first)
+    clause = "; the FOLD'S OWN regression: " + "; ".join(d["blocks"])
     return {"line": line, "blocks": blocks, "clause_len": len(clause)}
 
 
