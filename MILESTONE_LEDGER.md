@@ -103624,3 +103624,42 @@ LEFTOVERS: the basket lane at 4, conditions (a) and (b) of f5c169cc — `CL-697 
 RULINGS: none owed.
 
 FILES: adaptive_apex/research/batch_control.py; scripts/loop_background.py (`run_cell_pipeline`); tests/test_cl697_batch_control.py; research/R-CL697-sample-size-and-basket.md.
+
+## Addendum 1263 — F168 / CL-683 BUILT as ruled: the trading constraint, read from a weekly record, and the order hands go in (session A5, worktree wt-A5, 2026-11-16)
+
+**Ruling.** R-CL683-1, RULED by Hussain ("yes"), ledger note under addendum 1251 (b8fb8f98). His direction is carried in every word the build prints: a zero is edge not yet found where or when the search looked, never "no edge". The research is `research/R-F168-trading-first.md` (3519cbfc); the build note is `research/R-CL683-trading-constraint.md` (87eb0bba).
+
+**The gap (R3).** `dispatcher.pick_next` ordered hands by tier, wave and batch position only. No record named the stage holding trading back, no cluster carried a pipeline class, and nothing measured the share of hands that went to the pipeline.
+
+**Built (0b24ff89).**
+- `adaptive_apex/governance/trading_constraint.py`:
+  - **(1) the weekly record and the constraint.** The record is the file `trading_constraint.RECORD_REL` names under the live root (it does not exist yet: the first Monday a release carrying 0b24ff89 runs `loop_alerts` writes it), one row per ISO week of the CL-685 counts. The first row for a week stands, and the file is read through `jsonl_rows`. The constraint is the earliest stage whose count is zero, or strictly falling across four weeks.
+  - **(2) the pipeline class**, DERIVED from each cluster's owner paths (`Cluster.files`). It is never a label the builder writes (Kerr 1975, A).
+  - **(3) the 60% floor**, counted from the first record's Monday. Clusters on the constraint are handed first.
+- `dispatcher.pick_next` takes `trading=`. The ordering sorts ahead of the tier and wave order, for build and for research hands alike. It is a priority, never a block. `read_world` reads it, and A9's CL-731 `_tools_module` line is kept. `render` prints the constraint line.
+- **(4)** With no weekly record the present order stands. On the live board today, `dispatch next` prints: "no weekly record yet, so the present order stands".
+- `scripts/loop_alerts.py` appends the record each Monday. A failure is named in the cycle summary and never holds a send.
+
+**What it does that the check does not require.** The record is first-write-wins, so a re-measure cannot rewrite what was read. Research-only hands are ordered too. Every `dispatch next` prints the reading. An unreadable record is named rather than silently falling back to the old order.
+
+**Measured (derived from data: the live assignments ledger and `tools/fold_clusters.py`, read-only).** 97 of 182 clusters are pipeline by owner path. Of the 102 hands since 2026-11-12, 45 went to pipeline clusters (44%), against 48% by row tag.
+
+**TWO FINDINGS ON WHETHER THE RULING DOES WHAT IT IS FOR.** Both are put to Hussain by amos-assistant, and neither is changed here (R3: the check is not changed to fit the build).
+1. **The four-week falling arm is nearly inert.** On flat Poisson noise (lambda 2 to 10, `scripts/mc_cl683_trading_constraint.py`), the strict four-week rule false-alarms on 0.003 to 0.025 of weekly reads, against 0.28 to 0.46 for week-on-week. But it catches a TRUE halving over four weeks only 0.01 to 0.19 of the time (non-strict four-week: 0.22 to 0.29). In practice a stage is named when it reaches ZERO, not while it falls.
+2. **Stage 5 (G6-2) becomes the constraint for years.** It reads 0 by construction until a leg reaches 1,260 forward bars, about five years (CL-704). Whenever stages 1 to 4 are non-zero and not falling, the constraint is therefore G6-2, and its 6 forward-judge clusters are handed first, though no build can move that stage.
+
+**Proof.**
+- `tests/test_cl683_trading_constraint.py`, 21 nodes. With the parent's dispatcher in place, 7 are RED (every order node and the `read_world` wiring); the rest are RED on 9074a89b because the module is absent there. 21 of 21 pass on 0b24ff89.
+- `scripts/mc_cl683_trading_constraint.py` GREEN on seeds 7, 11 and 683, and on fresh seed 739934 (`artifacts/mc_cl683_trading_constraint.json`). The shipped order hands a ready constraint cluster on 100% of hands and reaches a true pipeline share of 0.60 to 0.79. The plants no-order and tag-chosen reach 0.04 to 0.20, both RED.
+- Focused set (`tools/suite_time.py focused`, with the loop census added): 364 collected, 364 passed. One own red was fixed before landing: `test_cl544_nul_tail_readers` required the record reader to go through `jsonl_rows`.
+
+RULINGS: none outstanding for CL-683, which is built as R-CL683-1 was ruled. PROVISIONAL, sent to amos-assistant with the evidence:
+- (a) each stage is read on its timing figure, holds apart;
+- (b) "falling across four weeks" means strictly decreasing over the last four records;
+- (c) a tie between pipeline and estate paths is estate, and tests, `mc_` gates and config do not vote;
+- (d) the floor counts every hand from the first record's Monday;
+- (e) findings 1 and 2 above.
+
+CL-684 stays open in F168 for its build.
+
+FILES. `adaptive_apex/governance/trading_constraint.py`, `adaptive_apex/governance/dispatcher.py`, `scripts/loop_alerts.py`, `scripts/mc_cl683_trading_constraint.py`, `artifacts/mc_cl683_trading_constraint.json`, `tests/test_cl683_trading_constraint.py` (0b24ff89); `research/R-CL683-trading-constraint.md` (87eb0bba); `MILESTONE_LEDGER.md` (this addendum).
