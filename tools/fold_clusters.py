@@ -2066,7 +2066,7 @@ CLUSTERS = (
     Cluster(
         key="F183-SHADOW-COMPARATOR-DEPLETION",
         mechanism="the shadow challenge compares raw yield, which the attention index's depletion term deliberately discounts, so drained patches win promotions",
-        rows=("718",),
+        rows=("718", "729"),
         founded_on=("718",),
         files=("adaptive_apex/prospecting/focus_allocator.py", "data/prospecting/shadow_preregistration.md"),
         tier=3,

@@ -1940,6 +1940,9 @@ FAULT_CLASS: Dict[str, str] = {
     # ask budget plant passes any run whose cost reaches the cap, so an
     # overshoot can never read GREEN
     "CL-728": "K01",
+    # attention index ranks on a rung-1 surrogate anti-aligned with judged
+    # passes across classes
+    "CL-729": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
