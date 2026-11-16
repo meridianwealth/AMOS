@@ -87,7 +87,20 @@ def panel_rows():
 
 
 def held_book():
-    """[(sid, cls, cost_side, [(date, px)], {date: position})] for every held strategy."""
+    """[(sid, cls, cost_side, [(date, px)], {date: position})] for every held strategy.
+
+    F11 / CL-699 (session A5, 2026-11-16): the replay runs under
+    `t0_parity.hermetic_aux`. The book comes from the live registry, which may
+    hold an aux-fed family (today 9 price families, 0 aux-fed), so the gate is
+    NOT declared price-only; the seam makes the position paths read an empty
+    aux root, so this gate's verdict is the same in a bare worktree and in a
+    close's estate copy rather than measuring the aux store it sits beside."""
+    from adaptive_apex.testing import t0_parity as t0
+    with t0.hermetic_aux():
+        return _held_book()
+
+
+def _held_book():
     from adaptive_apex.testing.forward_registry import read as read_registry
     from adaptive_apex.testing.averaged_position import (
         StationUnreproducible, forward_params, is_station, position_path)
