@@ -102484,3 +102484,47 @@ RULINGS: none owed.
 FILES: adaptive_apex/governance/scratch_owner.py; adaptive_apex/governance/estate_census.py; adaptive_apex/governance/scratch.py (`owner`, `OWNER_FILE`); adaptive_apex/governance/estate_copies.py (`census`, `_family`, the prefixes); adaptive_apex/alerts/rules.py (`disk_space`); tests/test_cl731_loop_reach.py; tests/test_cl717_disk_watch.py (`test_the_page_names_the_temp_census`); research/R-CL731-loop-reach.md.
 
 *Dated note, 2026-11-16 (session amos-assistant) - S1-1's section 42 instrument (value proposition) RATIFIED by Hussain in the assistant session, as drafted by live-review.* From the question-register review r20261111-b88fad4 (proposals section D, LF11.09; committed 2e900207): measured, the net return of the estate-assisted paper book over a pre-registered window of 63 periods (the g3 horizon S1-2 uses); comparators, no-action (cash), equal-weight buy-and-hold of the same instruments, and Hussain's own decisions only if he keeps a record; threshold, the lower 95% bound of net excess return over the best comparator above 0 (section 43 G6-2's shape, ruled in kind); reader, a section 42 record, one row per window; negative case, a book identical to the baseline must read NOT_MET. Disclosed with it: the window and bound are chosen a priori (grade E) and the draft has not been run against its negative case; the first build step is that check. Explained in plain terms. Asked "Approve this definition? And do you keep a record of your own trading decisions to compare against?", Hussain answered: "yes". Recorded as approving the definition; whether the third comparator exists (his own record) is asked separately, one yes not answering two. S1-5 and S1-6 are presented next, one at a time.
+
+## Addendum 1237 — F38 / CL-724 BUILT: the counterfactual re-judge no longer seeds a class regime-lag dial and no longer refuses a cell it could not seed, because since CL-719 the judge neither measures nor reads that dial (session A2, worktree wt-A2; 2026-11-16)
+
+**Asked for.** F38-REJUDGE-DIAL-RACE, row CL-724, dispatched from batch B-3c (Hussain, 2026-11-16: "yes"). It carries out the settled ruling CL-719 option (A) (ledger 37c72257), *"Retire the class dial"*, on the harness side, which that build logged as this row rather than widening. The note is `research/R-CL724-retire-rejudge-dial-seed.md`.
+
+**Route (R4).** The answer came at step 4, who consumes the value: nobody.
+- `scripts/loop_background.py` `judge_survivor` strikes its `class_dial` call (CL-719).
+- A transitive walk of every loop function the judge reaches finds neither `class_dial` nor `_class_dial_measure`, and no read of the dial store.
+- The only readers of the seeded store were the seed's own worker check and the refusal.
+- Step 1: the newest weekly re-judge record (2026-11-10) predates CL-135, so the seed has never run in a weekly run.
+
+**The gap (R3).** What was missing: the re-judge's retirement of the apparatus CL-719 retired from the judge. What the system did without it, before every weekly pool:
+- It loaded each class's first usable instrument over its WHOLE series (the CL-715 holdout read) and measured a dial nothing reads.
+- It withheld any cell of an unseeded class as `dial_unseeded`, a verdict withheld for an input the judge does not take. The refusal is latent: on today's crypto population 5 keys were seeded and 0 left unseeded (R-CL135's own measurement).
+
+**Built (f9f3313c).**
+- `scripts/counterfactual_cost_rejudge.py`: `_seed_class_dials`, `_worker_dials`, `DIAL_UNSEEDED`, the refusal in `_one_cell`, the `dials` argument of `_init_worker` and the summary's `dials` record are retired.
+- `adaptive_apex/research/loop_sandbox.py`: the eight CL-135 helpers are retired, with a dated note naming each one.
+- `scripts/mc_cl135_dial_seed.py` is retired. Its record, artifacts/mc_cl135_dial_seed.json, stays as append-only history.
+- The loop is not edited (R-15).
+
+**What the mechanism does that the check does not require (R3).** It removes every way a harness could seed a dial again. It also adds a TRANSITIVE reach guard over the judge: CL-719's plant pins only `judge_survivor`'s own body, while the guard catches a helper that measured the dial on its behalf. If the judge ever reads the dial again, the CL-135 race returns, and this guard fails first.
+
+**Proof.**
+- **Plants:** `tests/test_cl724_rejudge_dial_retired.py`, 5 tests. Three plants are RED on 6d096d6d: the refusal (`DIAL NOT SEEDED`), the parent's loads (`[('AAA', '1d'), ('AAA', '1h')] == []`), and the apparatus by name. The twin and the guard are GREEN on both commits.
+- **Retired by identity:** the whole of `tests/test_cl135_dial_seed.py`, 11 tests, each named in the note. Each pinned the retired apparatus.
+- **Changed:** `tests/test_counterfactual_fence.py` `worker`.
+- **Collected and passed:** the wider reach set (every test file reaching the re-judge or the sandbox, plus CL-719's) read 183 collected, 181 passed, 2 deselected before, and 177 collected, 175 passed, 2 deselected after: -11 retired, +5 new. The R-24 ratchet does not move: its newest record (2026-10-19) predates the gate, and `tests/test_r24_two_way.py` is 5/5.
+- **No Monte Carlo:** no figure, threshold or decision policy moves (the note's simulation leg).
+- **Break-test:** it removes a holdout read and adds none; it re-opens no ruling; it duplicates nothing.
+
+**Found on the way, an OWN red of F01, fixed here.** `tests/test_cl699_hermetic_aux.py` `test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only` named this session's own `mc_cl721_replay_gate` (b5fd4a1d). That gate draws only `ts_momentum` and `stretch_reversion`, so it is now declared in `PRICE_ONLY` with that reason. The same test still names `mc_cl04_regime_sizing`, which is A5's and is not on this surface.
+
+**Suite.** Focused (CL-706), over the changed paths: **135 collected, 135 passed**. `test_cl699_hermetic_aux`: 8 collected, 7 passed, 1 failed. The failure is the PEER gate above.
+
+LEFTOVERS: the CL-724 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-724`
+
+LEFTOVERS: PEER, A5's mc_cl04_regime_sizing reaches the forward leg without hermetic_aux and is not declared price-only, red in test_cl699_hermetic_aux — `LIMIT — PEER: A5 / F11, reported to amos-assistant, not this surface`
+
+LEFTOVERS: the retired class_dial's docstring in scripts/loop_background.py still names loop_sandbox.loop_dial_statistic, now gone — `LIMIT — a docstring in a function CL-719 kept defined for its record, outside this claim, harmless`
+
+RULINGS: none owed. CL-724 carries out CL-719 option (A) (ledger 37c72257), a settled ruling.
+
+FILES. `scripts/counterfactual_cost_rejudge.py` (`_seed_class_dials`, `_worker_dials`, `DIAL_UNSEEDED`, `_init_worker`, `_one_cell`, `_rejudge_in`), `adaptive_apex/research/loop_sandbox.py` (the dials section), `scripts/mc_cl135_dial_seed.py` (deleted), `tests/test_cl135_dial_seed.py` (deleted), `tests/test_cl724_rejudge_dial_retired.py` (new), `tests/test_counterfactual_fence.py` (`worker`), `tests/test_cl699_hermetic_aux.py` (`PRICE_ONLY`), `research/R-CL724-retire-rejudge-dial-seed.md` (new), all f9f3313c; `MILESTONE_LEDGER.md` (this addendum).
