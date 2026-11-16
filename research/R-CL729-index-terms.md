@@ -192,3 +192,176 @@ challenge is CL-718's object and is left out.
 - (iii) Among qualifiers, the highest mean VoO over all kinds and seeds; ties within 0.01 go to
   the simpler, in the order hit|300, post, sur, fh.
 - **Seeds:** 7, 11 and 739936 (2026-11-16's ordinal); 60 worlds per kind per seed.
+
+## 9. Research at the breaks
+
+Read in this session (2026-11-16) by a delegated reader; quotes are verbatim from the fetched
+text, and a source that could not be read carries no quote. A8's S1–S16
+(`research/R-F183-shadow-comparator.md` §5) are carried, not re-fetched: S3 (surrogate paradox),
+S4 (surrogate index), S8 (multi-fidelity bandit), S11 (MVT: depletion is a MEASURED local rate),
+S14 (Efron–Morris). Grades: **A** peer-reviewed and replicated · **B** practitioner, self-published,
+selling something (named) · **C** anecdote or conceptual.
+
+| # | source | grade | break | read? | verbatim | for the index |
+|---|---|---|---|---|---|---|
+| T1 | Fay & Herriot 1979, *JASA* 74(366):269 | A | G1, G3 | abstract (OpenAlex); T&F 403 | "The adaptation incorporates linear regression in the context of unequal variances."; "the resulting estimates have smaller average error than either the sample estimates or an alternate procedure of using county averages." | shrink each patch's direct rare rate toward a regression on its covariates, by its sampling variance: `fh`. "County averages" is `post` |
+| T2 | Peherstorfer, Willcox & Gunzburger 2016, *SIAM J Sci Comput* 38(5); survey arXiv 1806.10761 | A | G1 | journal NOT READ; survey read | "the contribution of a low-fidelity model to the variance reduction of the multifidelity estimator cannot be determined by the properties of that low-fidelity model alone"; "both correlation and costs of the models are critical" | weight the cheap rung by its MEASURED relation to the costly one, and keep the costly rung in the estimate |
+| T3 | Kallus & Mao 2020, arXiv 2003.12408 | A− (preprint; venue not checked) | G1 | abstract | "We refrain from imposing stringent surrogacy conditions, which permit surrogates as perfect replacements for the target outcome."; "we supplement the available, albeit limited, observations of the target outcome with abundant observations of surrogate outcomes" | the surrogate SUPPLEMENTS scarce outcomes and never replaces them: against `hit` and `sur`, for `fh` |
+| T4 | Green 1980, *Theor Popul Biol* 18:244 (via its Math Reviews summary, which is the reviewer's words); Kilpatrick, Davidson & El Hady 2020, arXiv 2004.10671 | A (Green); preprint (Kilpatrick) | G2 | MR summary; abstract | "After searching each bit the predator decides whether to leave the patch or not according to how many prey it has found." (MR); "we treat patch leaving behavior as a statistical inference problem" (Kilpatrick) | depletion is INFERRED from the forager's own finds. M6 infers it; the scale 24 is assumed |
+| T5 | VanderWeele 2013, *Biometrics* 69:561 (a 2026 correction exists, not read) | A, **against** | G1 | abstract | "the effect of the treatment on the surrogate is positive, the surrogate and outcome are strongly positively correlated, but the effect of the treatment on the outcome is negative"; one cause, "(ii) confounding for the effect of the surrogate on the outcome" | a pooled hit→pass relation can reverse: fit WITHIN class (M4 against M5 is exactly this case) |
+| T6 | Pearl & Bareinboim, UCLA R-372 (rev. 2018) | A (the work is widely published), **against** | G1 | full PDF | "the true endpoint Y can be highly correlated with the putative surrogate Z, for both treatment and control, but in the follow up study this correlation may be severely altered, even destroyed." | a fitted slope does not transport by assumption: re-fit it at each boundary and watch its sign (pre-mortem 1) |
+| T7 | Athey, Chetty, Imbens & Kang, arXiv 1603.09326v3 | A, conditional | G1 | full text | "Comparability requires that the conditional distribution of the primary outcome given the surrogates is the same in the observational and experimental samples." | the surrogate index is fitted where both rungs are seen. `fh` fits on the store's own patches, the population it ranks |
+
+McNamara 1982, Stephens & Krebs 1986 and the full MFMC paper were sought and **not read**.
+
+**Patterns at the breaks.**
+- **G1 (which rung).** Every source that keeps a cheap signal (T1, T2, T3, T7) fits it to the
+  costly outcome where both are seen, and keeps the direct costly data in the estimate. None
+  ranks on the cheap signal alone.
+- The two sources against (T5, T6) argue against POOLING across populations, and M4 against M5
+  is the case they describe. The answer is a within-class fit, re-fitted at each boundary. That
+  is `fh`, and it is P-R1's own design: a ladder, with weights phase-frozen and shrunk.
+- **G2 (depletion).** Foraging theory infers depletion from the forager's own finds (T4, S11).
+  M6 is that inference, and it rejects 24.
+
+## 10. Simulation results: GREEN, `fh|300` chosen
+
+The run: 2026-11-16, after the pre-registration landed (0f0204de). Seeds 7, 11 and 739936; 60
+worlds per kind per seed; 6 s. Record: `artifacts/mc_cl729_index_terms.json`.
+
+| VoO, mean over 3 seeds | confounded | aligned | mixed (live) | mixed_flat |
+|---|---|---|---|---|
+| hit\|24 (SHIPPED) | 0.46 | 0.59 | 0.49 | 0.39 |
+| hit\|300 | 0.42 | 0.76 | 0.48 | 0.39 |
+| post\|24 | 0.70 | 0.71 | 0.69 | 0.60 |
+| post\|300 | **0.75** | 0.76 | 0.74 | 0.73 |
+| sur\|24 | 0.56 | 0.65 | 0.59 | 0.49 |
+| sur\|300 | 0.57 | 0.76 | 0.64 | 0.56 |
+| fh\|24 | 0.69 | 0.81 | 0.73 | 0.64 |
+| fh\|300 | 0.72 | **0.88** | **0.78** | **0.80** |
+
+The per-seed figures are in the artifact, and every seed agrees in sign and order.
+
+- **Plant RED on every seed.** Shipped VoO in `mixed` is 0.24–0.30 below `fh|300`.
+- **Qualifying on every seed:** post, sur and fh, at either scale.
+  - No candidate loses in a coverage twin. Each GAINS in `aligned` and `mixed_flat`, because
+    the shipped depletion at 24 distorts the ranking even where the hit rate is the right signal.
+- **hit|300 does not qualify** (−0.04 to −0.05 in `confounded`). Rescaling depletion alone hands
+  the ranking back to the confounded rung-1 yield. **The two terms go together or not at all.**
+- **Chosen by rule (iii): `fh|300`.** Its mean VoO is 0.792, against post|300 0.744 and shipped 0.483.
+- **Where `fh` is not best.**
+  - In `confounded` (no within-class signal), `post|300` leads by 0.03–0.04. There `fh`'s fitted
+    slope is noise (median β 1.2).
+  - In `mixed` and `aligned`, `fh` leads by 0.04–0.12.
+
+**The live boundary fit** (`fh`'s Poisson profile on the M5 patches of today's store):
+- β̂ = **11.5**, approximate 95% interval **7–16**.
+- Log-lik 22.45 against 13.25 at β = 0: a likelihood ratio of 18.4 on 1 df.
+- The `mixed` world's median fitted β is 10.2.
+- So the store is in the world where `fh` leads, not the one where `post` does.
+
+**Against A8's RED.** The two gates do not conflict.
+- A8's comparators lost in `aligned` on the PRECISION of a one-tick promotion.
+- This gate scores the FOCUS's value. It adds the depletion the store measures (M6) and the
+  within-class alignment it measures (M5).
+- A8's own §8 named the index as the larger lever, and this run measures that lever.
+
+## 11. Break test (seven items), on `fh|300`
+
+1. **Reused holdout.** β and m_c are fitted at the boundary on the store the index then ranks.
+   The fit is in-sample, frozen for the phase, and gates nothing.
+   - **The echo, found here.** CL-718's ruled d compares class-shrunk pass posteriors. If the
+     index ranks on pass posteriors too, the shadow challenge partly asks the incumbent's own
+     question (A8's break B2).
+   - The two differ in one place: d's prior is the class mean, and `fh`'s is the class mean
+     tilted by the hit slope. So the challenge becomes a standing test of the slope, which is
+     what T6 asks for.
+   - This is a finding for the ask, not a re-ruling of CL-718.
+2. **Hindsight labels.** None. The boundary fit reads rows written before it, and the sim fits at
+   t = 0 on prior history only.
+3. **Small N per cell.**
+   - 40 passes; 21 patches with ≥ 100 attempts.
+   - β's interval (7–16) excludes 0 but is wide.
+   - N0 = 500 keeps a patch's own rate subordinate until about 500 attempts.
+   - M6's scale interval is 60–2,000.
+4. **Uncounted trials.** One world-only calibration (disclosed in §8) and one pre-registered run.
+   No constant moved between them. Adoption is a spec change in a decision path, counted as one
+   trial if ruled.
+5. **Cost differences.** None. Attention is unmetered this phase, and the fold reads bg_progress,
+   which the recut already reads.
+6. **A settled ruling it re-opens.**
+   - P-R24's scale: a priori, grade E, so the change is a new number and needs a ruling.
+   - Addendum 194's rung-1-only evidence fold is superseded by P-R1's own ladder, which it
+     implements rather than re-opens.
+   - Untouched: P-R13's exponent, P-R15's bonus (kept in its units by the rescale), the shadow
+     pre-registration, and CL-718's d.
+7. **An existing module it duplicates.**
+   - `capability_inventory --check` was run for "empirical bayes", "fay", "small area" and
+     "poisson". No small-area estimator exists.
+   - Reuse: `presence_seeding.recut_from_bg_progress` gains pass counts (A8 §9 named the same
+     extension).
+   - `attention_index` is unchanged in form; its fed yield and one constant change.
+   - `hunt_allocation.fold_arms` (R-A) already ranks arms on passes. A build shares its pass fold
+     and does not write a second one (pre-mortem 6).
+
+**LIMITs.**
+- **L1.** The class constants are this store's; commodity's rate is a priori (A8 L3).
+- **L2.** M6's depletion may be family ordering, not mining, and may not transfer to a new family
+  mix. The coverage twin `mixed_flat` shows that D = 300 does no harm even with no true
+  depletion (0.80 against 0.39 shipped).
+- **L3.** The horizon is one phase (T = 90). The sim does not re-fit across boundaries.
+- **L4.** The judge changed this week (CL-719, CL-721), so rung-2 rates are not stationary
+  (pre-mortem 5). That is a reason to re-fit at every boundary, not to stay on rung 1.
+
+## 12. Triangulation, and the one ask
+
+**Agreement:** M5, M6 and M7, sources T1–T4 and T7, and the simulation agree on three things.
+- The shipped index ranks on neither rung. It ranks on mining depth (M7, ρ 0.986).
+- The yield should be the costly rung, estimated with the cheap rung as a FITTED within-class
+  covariate (`fh`).
+- Depletion at 24 is rejected by the store (M6), and it costs value in every simulated world.
+
+**Disagreement:**
+- T5 and T6 warn that a fitted slope can reverse in a new population. The simulation cannot test
+  that beyond one phase (L3).
+- In the `confounded` world, `post` beats `fh`.
+
+**Reconciliation:**
+- The live fit says the slope is real today (β 11.5, interval 7–16).
+- The slope is re-fitted at every boundary.
+- CL-718's d, with its class-only prior, is the slope's standing test (§11 item 1).
+- If a boundary fit's interval covers 0, `fh` becomes `post` by construction: β ≈ 0 makes the
+  synthetic rate the class mean.
+
+**The ask (one, to Hussain through amos-assistant): R-CL729-1.**
+- **Recommended: adopt `fh|300` as ONE phase re-ruling.**
+  - The fabric index's yield becomes each patch's judged-pass rate, shrunk (N0 = 500) toward
+    class mean × exp(β·(hit yield − class hit yield)).
+  - β and the class means are fitted at each phase boundary and frozen within the phase. The
+    first fit is made at the adoption tick.
+  - The yield is rescaled to rung-1 units, so the bonus and the cost step are unchanged.
+  - P-R24's scale moves from 24 to 300 (derived from data, M6).
+  - The two changes go together: the depletion change alone does not qualify.
+  - The gate is GREEN on every seed (mean VoO 0.79 against 0.48 shipped). Adoption counts as one
+    KC4 trial.
+- **Alternative B: `post|300`.** No fitted slope, so it is simpler. It is best only if the store
+  had no within-class signal, and it loses 0.04 in the live-like world.
+- **Alternative C: status quo.** The index keeps ranking the least-mined patches first (M7).
+- **Stated with the recommendation:**
+  - (i) The echo with CL-718's d is accepted as the slope's standing test, not re-ruled.
+  - (ii) The build shares R-A's pass fold.
+  - (iii) A boundary fit whose β interval covers 0 is recorded, and `fh` then behaves as `post`.
+
+## Appendix A — M6 reproduction
+
+The join is the one in `research/measure_cl729_index_terms.py`, applied in three steps:
+1. Number each patch's attempts in file order (n = 0, 1, …).
+2. Bucket the passes by n.
+3. Maximise Σ log Bernoulli(k | v_p/(1 + n/S)) over S, with v_p profiled per patch as
+   passes_p / Σ_n 1/(1 + n/S), over the patches with at least one pass.
+
+The resulting log-likelihoods:
+
+| S | 24 | 50 | 100 | 200 | 300 | 500 | 800 | 1,200 | 2,000 | 5,000 | 1e5 | 1e9 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| log-lik | −239.62 | −236.86 | −235.10 | −234.17 | **−233.98** | −234.07 | −234.44 | −234.94 | −235.72 | −237.20 | −239.33 | −239.50 |
