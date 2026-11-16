@@ -66,8 +66,11 @@ class TestPilotAndRamp:
                           cost_dial_bps=8.0) == 1.0
 
     def test_a_ramp_step_needs_all_three_and_no_alarm(self):
+        # F181 / CL-716 (ruled, addendum 1231): a step above the pilot also needs
+        # G6-2 met, so the cost-evidence tests run on a holder that has met it.
         ok = dict(precision_met=True, dials_crossed=[],
-                  capacity_remeasured_at_new_size=True)
+                  capacity_remeasured_at_new_size=True,
+                  evidence={"status": "SIZED", "g62_lower_95": 0.02})
         assert next_ramp_step(current_fraction=0.25, **ok) == 0.50
         assert next_ramp_step(current_fraction=1.00, **ok) == 1.00
         with pytest.raises(LiveGateMisuse, match="demotion lane"):

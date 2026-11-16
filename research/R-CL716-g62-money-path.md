@@ -201,3 +201,73 @@ MC shows the stricter reading buys no protection at scale.
   (1) and (2), 46 to 76% of real edges never get a pilot. Under (3) no-edge exposure is
   capped at GBP 25 a strategy and GBP 1,000 a book (addendum 183).
 - The break-test (seven checks): above. Nothing re-opened by (3).
+
+## 9. BUILT as ruled (2026-11-16, session A3), and one figure corrected
+
+**Ruling.** Hussain, *"recommendation taken"*. The ledger note under addendum 1231
+(0331654a) adopts option (3) parts (a) and (b). (3v) is NOT adopted.
+
+**What was built** (claim at dba19475):
+- `adaptive_apex/testing/t2_live_gate.py`:
+  - `ScaleNotAuthorised` (a `LiveGateClosed`).
+  - `require_g62_for_scale`, which asks the one owner, `scheduler.eligibility_from_evidence`.
+  - `order_notional_gbp`: at or below the pilot, no G6-2; above it, G6-2 must be met.
+  - `next_ramp_step` now takes `evidence` with no default, and asks G6-2 before any
+    step. Every ramp state is above the pilot.
+- `scripts/t2_live_run.py` `main`: T2's order notional, live and `dry_order` (which
+  `scripts/loop_bars.py` sends), now comes through `order_notional_gbp`.
+- `adaptive_apex/testing/scheduler.py`: `pilot_eligibility_from_evidence` (SIZED, the
+  floor; no window). `allocate` reads it for its slots, which are the envelope's
+  pilots. `eligibility_from_evidence` is unchanged in substance and is now named as
+  the scale test.
+
+**Every path that could size above the pilot, searched 2026-11-16** (order call sites
+in adaptive_apex/ and scripts/):
+- `t2_live_run` and `loop_bars` size at the pilot, now through the guard.
+- `run_live_loop` is hard-wired validate-only.
+- `run_live_bot` is the legacy single-instrument bot, outside T2 (`config/system.yaml`
+  live.enabled false, quantity 0.001).
+- `framework_deployment.deploy` sizes the deployed book as a COST BASIS only and
+  places nothing (addendum 665, decision 3). It is deliberately not guarded: its size
+  prices the forward gates and is never ordered.
+- The ramp is guarded in itself.
+
+**What the mechanism does that the check does not require (R3):**
+- the guard is in the ramp function itself, not at a caller, with no default, so a
+  future caller cannot skip it;
+- one sizing function decides T2's order notional, so a later change of the notional
+  cannot exceed the pilot without G6-2;
+- the pilot/scale split is named in the scale test's own docstring, so the next
+  reader sees which test is which.
+
+**Plants.** `tests/test_cl716_g62_gates_scale.py`, 11 tests. Run on base code
+(dba19475, exported with git archive, with an import shim in the copy only), 10 fail
+per node. The one that passes there is the twin that must hold either way (a
+below-floor holder gets no pilot). With the build, 11 of 11 pass.
+
+**Re-score through the BUILT guard** (inline, seed [20261116, 731]):
+- nulls: scale allowed at bar 1,512 for 17 of 600 (2.8%);
+- SR 0.90 edges: 148 of 300 (49%);
+- a ramp step before the window closes: 0 of 900.
+
+These agree with trial 2's O3 (2.1 to 2.6% and 51 to 54%) within sampling.
+
+**Correction to a figure presented in the ask** (R4 step 3, scope of my own figure).
+Section 7's row *"real edges given ANY money: (3) 100% from bar 0"* is true of T2's
+pilot as it runs today, which does not go through the allocator. Once the allocator
+fills pilot slots, a slot also needs a SIZED block. That is addendum 1198's clause
+(1), kept by the ruling: a non-positive running mean is sized zero. At bar 60, 203 of
+300 SR 0.90 edges and 302 of 600 nulls were SIZED. So under (3), first money through
+the allocator follows the evidence sizing's sign, not "day 0 for all". The ranking is
+unchanged: (1) and (2) still give no money before bar 1,260, and no money ever to the
+46 to 76% that G6-2 does not confirm. Relayed to amos-assistant with the hand-off.
+
+**Changed tests (by function identity), as the ruling requires:**
+- `tests/test_t2_live_gate.py` `test_a_ramp_step_needs_all_three_and_no_alarm`: its
+  holder now carries met G6-2 evidence.
+- `tests/test_scheduler.py` `test_a_callers_eligible_flag_is_overridden_never_restored`:
+  the override is now the floor's, via an unsized block, not G6-2's.
+
+**Agreement:** the built path reproduces the ruled option's figures. The one
+disagreement, the first-money row, is my own figure read past its scope, and it is
+corrected above.

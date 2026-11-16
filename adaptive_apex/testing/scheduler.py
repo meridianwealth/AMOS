@@ -51,6 +51,36 @@ class SchedulerMisuse(Exception):
     pass
 
 
+def pilot_eligibility_from_evidence(evidence) -> "tuple[bool, str]":
+    """F181 / CL-716 (RULED by Hussain, ledger note under addendum 1231,
+    "recommendation taken"): may this candidate take a PILOT slot by its
+    current evidence?
+
+    The allocator's slots are the t2-envelope-v1 pilots ("chosen by the slot
+    allocator in T2-gate order", addendum 183). ARCH-06 §43 authorises non-zero
+    capital at G5. G6-2 belongs to G6, "Scale increase", and is measured over
+    the Stage-2 operating window, which only the pilot can produce. So the
+    pilot reads no edge bound. What it keeps is addendum 1198's ruled floor: a
+    holder whose evidence is not SIZED is sized zero and takes no slot. CL-704's
+    "window must be closed" clause, which 1198 never ruled, is dropped here. It
+    stays where it belongs, in `eligibility_from_evidence`, the scale test.
+    A window that closes with G6-2 unmet stops scale, not the pilot ((3v), the
+    optional vacate, was not adopted).
+    """
+    if not isinstance(evidence, Mapping) or not evidence:
+        return False, "no forward-evidence block: nothing sized, so no slot"
+    status = str(evidence.get("status", ""))
+    if status == "NO_EVIDENCE":
+        return False, "evidence status NO_EVIDENCE"
+    if status == "UNSIZED_BELOW_FLOOR":
+        return False, ("below the ruled 30-observation floor: sized zero, so no slot "
+                       "(CL-704, ledger addendum 1198)")
+    if status != "SIZED":
+        return False, f"evidence status {status or 'absent'}: not sized, so no slot"
+    return True, ("SIZED at or above the ruled floor: a pilot is G5's, and G6-2 gates "
+                  "scale, not the pilot (ARCH-06 §43; CL-716, addendum 1231)")
+
+
 def eligibility_from_evidence(evidence) -> "tuple[bool, str]":
     """I48 (2026-10-05, research/R-I48-gate-floor-and-calibration.md): is
     this candidate eligible for a live slot BY THE CURRENT EVIDENCE?
@@ -80,17 +110,18 @@ def eligibility_from_evidence(evidence) -> "tuple[bool, str]":
     (research/R-CL666-reentrant-time-limit.md section 7). A block without
     the window field predates the ruling and is refused, never read through
     the rolling figure.
+
+    F181 / CL-716 (RULED by Hussain, ledger note under addendum 1231,
+    "recommendation taken"): THIS IS THE SCALE TEST. ARCH-06 §43 places
+    non-zero capital at G5 and scale at G6, of which G6-2 is one requirement,
+    measured over the Stage-2 operating window. It is asked by
+    `t2_live_gate.next_ramp_step` and `t2_live_gate.order_notional_gbp`
+    before any size above the t2-envelope-v1 pilot. The allocator's pilot
+    slots read `pilot_eligibility_from_evidence` instead.
     """
-    if not isinstance(evidence, Mapping) or not evidence:
-        return False, "no forward-evidence block: nothing could prove the edge wrong (G6-2 unmet)"
-    status = str(evidence.get("status", ""))
-    if status == "NO_EVIDENCE":
-        return False, "evidence status NO_EVIDENCE"
-    if status == "UNSIZED_BELOW_FLOOR":
-        return False, ("below the ruled 30-observation floor: sized zero, so no slot "
-                       "(CL-704, ledger addendum 1198)")
-    if status != "SIZED":
-        return False, f"evidence status {status or 'absent'}: not sized, so no slot (G6-2 unmet)"
+    ok, why = pilot_eligibility_from_evidence(evidence)
+    if not ok:
+        return False, why + " (G6-2 unmet)"
     if "g62_lower_95" not in evidence:
         return False, ("the evidence block carries no G6-2 window bound: written before "
                        "CL-704, so the single look cannot be read (G6-2 unmet)")
@@ -191,10 +222,13 @@ def allocate(telemetry_path, *, trigger: str, decided_on: str,
     # a caller's eligible=True is overridden, never the reverse. Without an
     # evidence mapping the caller's flags stand, as before — stated, so the
     # future production caller knows which path it is on.
+    # F181 / CL-716 (ruled, addendum 1231): these slots are the envelope's
+    # PILOTS, so the test is the pilot's (the floor), not G6-2's, which gates
+    # scale in `t2_live_gate`.
     if evidence is not None:
         derived = []
         for c in candidates:
-            ok, why = eligibility_from_evidence(evidence.get(c.strategy_id))
+            ok, why = pilot_eligibility_from_evidence(evidence.get(c.strategy_id))
             if c.eligible and not ok:
                 derived.append(Candidate(c.strategy_id, c.slot_class, c.edge, c.regime_weight,
                                          c.downside_rho, c.footprint, eligible=False,

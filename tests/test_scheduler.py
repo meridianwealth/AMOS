@@ -126,11 +126,14 @@ class TestEligibilityByEvidence:
     def test_a_callers_eligible_flag_is_overridden_never_restored(self, tmp_path):
         neg = Candidate("N", "spot_equity", edge=-0.2, regime_weight=0.8,
                         downside_rho=0.1, footprint=1.0)
-        r = _run(tmp_path, candidates=[neg], evidence={"N": {"status": "SIZED", "edge_lower_95": -0.2,
-                                                              "g62_lower_95": -0.2}})
+        # F181 / CL-716 (ruled, addendum 1231): the slots are pilots, so the
+        # override is the floor's (an unsized block), never G6-2's, which gates scale
+        r = _run(tmp_path, candidates=[neg], evidence={"N": {"status": "UNSIZED_BELOW_FLOOR",
+                                                              "edge_lower_95": -0.2,
+                                                              "g62_lower_95": None}})
         assert r.filled == () and "N" in r.remainder
         row = [x for x in r.table if x["strategy_id"] == "N"][0]
-        assert row["outcome"] == "ineligible" and "G6-2 unmet" in row["reason"]
+        assert row["outcome"] == "ineligible" and "floor" in row["reason"]
         # the twin: the same candidate shape with evidence that meets G6-2 fills
         r = _run(tmp_path / "t", candidates=[B], evidence={"B": {"status": "SIZED", "edge_lower_95": 0.05, "g62_lower_95": 0.05}})
         assert r.filled[0][0] == "B"

@@ -60,7 +60,7 @@ from adaptive_apex.testing.promotion_judge import (     # noqa: E402
     t2_promotion_gate)
 from adaptive_apex.execution.live_route import live_route_absent_reason
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
-    LiveGateClosed, LiveGateMisuse, require_authority)
+    LiveGateClosed, LiveGateMisuse, order_notional_gbp, require_authority)
 from adaptive_apex.testing.containment import (          # noqa: E402
     fidelity_block, venue_fidelity_absent)
 
@@ -1439,8 +1439,21 @@ def main() -> int:
             status[sid] = {"state": "REFUSED", "why": str(exc)[:200],
                            "cost": cost_report}
             continue
+        # F181 / CL-716 (RULED, addendum 1231): the order's notional is decided
+        # through the G6-2 guard. T2 requests the pilot (G5, t2-envelope-v1);
+        # anything above it is a scale increase and needs ARCH-06 section 43 G6-2
+        # met. The bar loop sends `dry_order`'s notional, so it is covered too.
+        try:
+            notional_gbp = order_notional_gbp(
+                requested_gbp=envelope["pilot_notional_gbp"],
+                pilot_notional_gbp=envelope["pilot_notional_gbp"],
+                evidence=budget.get("evidence") if isinstance(budget, dict) else None)
+        except LiveGateClosed as exc:
+            status[sid] = {"state": "REFUSED", "why": str(exc)[:200],
+                           "pool": pool_report, "cost": cost_report}
+            continue
         order = {"strategy_id": sid, "instrument": legs_of(s)[0],
-                 "notional_gbp": envelope["pilot_notional_gbp"],
+                 "notional_gbp": notional_gbp,
                  "label": "IMPACT-FREE pilot (envelope v1)"}
         if args.live and (s.get("interval") or "1d") != "1d":
             # F153 / CL-521 (RULED, note under addendum 1065) and R-CL521-1 (vi):
@@ -1456,7 +1469,7 @@ def main() -> int:
                            "pool": pool_report, "cost": cost_report}
         elif args.live:
             status[sid] = _live_order(legs_of(s)[0], cls,
-                                      envelope["pilot_notional_gbp"],
+                                      notional_gbp,
                                       sid, args.as_of)
             status[sid]["pool"] = pool_report
             status[sid]["cost"] = cost_report

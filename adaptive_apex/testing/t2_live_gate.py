@@ -95,12 +95,64 @@ def pilot_size(*, venue_minimum: float, modelled_impact_bps: float,
     return venue_minimum
 
 
+class ScaleNotAuthorised(LiveGateClosed):
+    """A size above the t2-envelope-v1 pilot without ARCH-06 §43 G6-2 met.
+    F181 / CL-716 (RULED by Hussain, ledger note under addendum 1231)."""
+
+
+def require_g62_for_scale(evidence) -> str:
+    """F181 / CL-716 (RULED, addendum 1231, "recommendation taken"): G6-2 gates
+    SCALE. ARCH-06 §43: G5 "Authorises non-zero capital"; G6 is "Scale
+    increase", and G6-2 (the lower 95% bound on realised net Sharpe over the
+    pre-registered window) is one of its requirements. The test is the one
+    owner's, `scheduler.eligibility_from_evidence` (CL-704's single look over
+    `evidence_sizing.G62_WINDOW_BARS`); nothing is re-derived here. Raises
+    `ScaleNotAuthorised` unless it is met; returns its reason."""
+    from adaptive_apex.testing.scheduler import eligibility_from_evidence
+    ok, why = eligibility_from_evidence(evidence)
+    if not ok:
+        raise ScaleNotAuthorised(
+            f"a size above the pilot needs ARCH-06 §43 G6-2 met (CL-716): {why}")
+    return why
+
+
+def order_notional_gbp(*, requested_gbp: float, pilot_notional_gbp: float,
+                       evidence) -> float:
+    """The notional a T2 order may carry, decided in ONE place (F181 / CL-716).
+
+    At or below the pilot (t2-envelope-v1, addendum 183) the order is G5's and
+    reads no edge bound: the pilot is how G6-2's evidence is gathered. Above
+    the pilot it is a scale increase, and G6-2 must be met
+    (`require_g62_for_scale`). The ramp (`next_ramp_step`) and every other
+    path that would size above the pilot come through here or through
+    `require_g62_for_scale`.
+    """
+    pilot = float(pilot_notional_gbp)
+    req = float(requested_gbp)
+    if not pilot > 0.0:
+        raise LiveGateMisuse(f"a pilot notional must be positive, got {pilot_notional_gbp!r}")
+    if not req > 0.0:
+        raise LiveGateMisuse(f"an order notional must be positive, got {requested_gbp!r}")
+    if req > pilot:
+        require_g62_for_scale(evidence)
+    return req
+
+
 def next_ramp_step(*, current_fraction: float, precision_met: bool,
                    dials_crossed: Sequence[str],
-                   capacity_remeasured_at_new_size: bool) -> float:
-    """T-R6: one step up, monthly, on measured cost evidence only."""
+                   capacity_remeasured_at_new_size: bool,
+                   evidence) -> float:
+    """T-R6: one step up, monthly, on measured cost evidence only, and ONLY
+    for a holder that has met ARCH-06 §43 G6-2 (F181 / CL-716, RULED,
+    addendum 1231). Every ramp state sizes above the pilot, so every call
+    asks G6-2 first through `require_g62_for_scale`, and refuses with
+    `ScaleNotAuthorised` while it is unmet. `evidence` (the T2 row's
+    `budget.evidence` block) has no default: a guard with an opt-out is not a
+    guard. Cost evidence still decides WHEN to step (T-R6). G6-2 decides
+    WHETHER a step above the pilot may exist at all."""
     if current_fraction not in (0.0,) + RAMP_STEPS:
         raise LiveGateMisuse(f"{current_fraction} is not a ramp state")
+    require_g62_for_scale(evidence)
     if dials_crossed:
         raise LiveGateMisuse(
             f"dials crossed {list(dials_crossed)}: a step never fires "
