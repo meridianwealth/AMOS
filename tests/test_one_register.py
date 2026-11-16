@@ -1248,8 +1248,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F45 / CL-397, CL-581 fold below
 #: ~~UNFOLDED_CL_BASELINE = 59   # 2026-11-16 by the F45 / CL-397, CL-581 fold (A10, ledger addendum 1247; left since the pin 79ce2eb: CL-397, CL-581; arrived: none) MEASURED with tools/ratchet_pin.py at vault 79ce2eb~~   # struck 2026-11-16 by the F128 / CL-694 fold below
 #: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F128 / CL-694 fold below
-UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F128 / CL-694 fold (A4, ledger addendum 1252; left since the pin 79ce2eb: CL-694; arrived: CL-734, CL-735, CL-736, CL-737) MEASURED with tools/ratchet_pin.py at vault 8fdb55a
-UNFOLDED_CL_VAULT = "8fdb55a2f3ee5ae2f4032fe24c57e888f2daa89a"
+#: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F128 / CL-694 fold (A4, ledger addendum 1252; left since the pin 79ce2eb: CL-694; arrived: CL-734, CL-735, CL-736, CL-737) MEASURED with tools/ratchet_pin.py at vault 8fdb55a~~   # struck 2026-11-16 by the F118 fold below
+#: ~~UNFOLDED_CL_VAULT = "8fdb55a2f3ee5ae2f4032fe24c57e888f2daa89a"~~   # its pin, struck 2026-11-16 by the F118 fold below
+UNFOLDED_CL_BASELINE = 48   # 2026-11-16 by the F118 fold (A7, ledger addenda 1250 and 1255; left since the pin 8fdb55a: CL-547, CL-551, CL-562, CL-565, CL-579, CL-585, CL-586, CL-589, CL-590, CL-596, CL-597, CL-613, CL-626, CL-735; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4be0d19
+UNFOLDED_CL_VAULT = "4be0d190dd1143078446860164df6d9021d1a734"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1818,6 +1820,20 @@ FOLDED_CL_IDS = frozenset({
     "730",    # FOLDED_DONE - one hand per session at the writer, the door's draft and the nightly (F191, addendum 1240)
     "716",    # FOLDED_DONE - G6-2 gates scale: the ramp and any T2 order above the pilot refuse until it is met (F181, addendum 1232)
     "726",    # FOLDED_DONE - the health nightly ends itself and its tree at its own limit, and a failed or missing night pages (F120, addendum 1242)
+    "547",    # FOLDED_DONE - fixed by 472fafc7, the funnel reads its ledgers whole (F179 / CL-709) (F118, addenda 1250 and 1255)
+    "551",    # FOLDED_DONE - the loop no-op gate world re-isolated (F118, addenda 1250 and 1255)
+    "562",    # FOLDED_DONE - mc_f100 runs to the end, budgeted 7230 s (F118, addenda 1250 and 1255)
+    "565",    # FOLDED_DONE - mc_cl404 H1 read after the next sync (RULED) (F118, addenda 1250 and 1255)
+    "579",    # FOLDED_DONE - mc_f04 (fixed earlier in F118) (F118, addenda 1250 and 1255)
+    "585",    # FOLDED_DONE - mc_cl394 scored at its pin (F118, addenda 1250 and 1255)
+    "586",    # FOLDED_DONE - mc_f93 prices what was known at its pin (F118, addenda 1250 and 1255)
+    "589",    # FOLDED_DONE - mc_f88 (fixed earlier in F118) (F118, addenda 1250 and 1255)
+    "590",    # FOLDED_DONE - mc_f109 (fixed earlier in F118) (F118, addenda 1250 and 1255)
+    "596",    # FOLDED_DONE - the import closure subtracts its environment (F118, addenda 1250 and 1255)
+    "597",    # FOLDED_DONE - the nightly smoke budget (F118, addenda 1250 and 1255)
+    "613",    # FOLDED_DONE - the sealed timeout (fixed earlier in F118) (F118, addenda 1250 and 1255)
+    "626",    # FOLDED_DONE - mc_f57 CURRENCY-BLIND structural line (RULED) (F118, addenda 1250 and 1255)
+    "735",    # FOLDED_DONE - mc_f93 I8 reads the gap text (provisional) (F118, addenda 1250 and 1255)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
     "581",    # FOLDED_DONE - a struck citation is retracted, named and never refused (F45, addendum 1247, 52770769)

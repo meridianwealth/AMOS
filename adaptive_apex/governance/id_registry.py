@@ -2587,6 +2587,27 @@ CL_DISPOSITION: dict = {
     # F172 (2026-11-16, A10, addendum 1241): CL-692 one cluster per context window, enforced at the claim:
     # a second BUILD claim in one context is refused, routed to Hussain, under his switch (bd42c7ad, 3077a2e2; vault fdd7e8e)
     "692": FOLDED_DONE,
+    # F118 (2026-11-16, A7, addenda 1250 and 1255): release-gate clearing. CL-565 mc_cl404 H1 read after the next sync
+    # (RULED, f66eab7c); CL-626 mc_f57 CURRENCY-BLIND on a structural line (RULED, d93dff5a); CL-585 and CL-586 the
+    # CL-460 pin (084b0b47); CL-735 mc_f93 I8 reads the gap text (provisional, 26dded17); CL-596 the import closure
+    # subtracts its environment's injection (bd26702e); CL-597 the smoke budget (990db074); CL-551 the noop world
+    # re-isolated (cc1d7a1f); CL-562 mc_f100 budgeted (6de01f41); CL-547 fixed by 472fafc7 (F179 / CL-709);
+    # CL-579, CL-589, CL-590, CL-613 fixed earlier in this cluster (addendum 1107, 117b3378, 0dd3c2c4).
+    # Vault 14d259e, 3f67dc2 (and the earlier cells for 579, 589, 590, 613)
+    "547": FOLDED_DONE,
+    "551": FOLDED_DONE,
+    "562": FOLDED_DONE,
+    "565": FOLDED_DONE,
+    "579": FOLDED_DONE,
+    "585": FOLDED_DONE,
+    "586": FOLDED_DONE,
+    "589": FOLDED_DONE,
+    "590": FOLDED_DONE,
+    "596": FOLDED_DONE,
+    "597": FOLDED_DONE,
+    "613": FOLDED_DONE,
+    "626": FOLDED_DONE,
+    "735": FOLDED_DONE,
     # F45 (2026-11-16, A10, addendum 1247): CL-397 a bare name also names a file at the repository root, judged by git;
     # CL-581 a struck citation is retracted, named and never refused, and no basis for VERIFIED (52770769; vault 79ce2eb)
     "397": FOLDED_DONE,
