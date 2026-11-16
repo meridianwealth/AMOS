@@ -1250,8 +1250,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F128 / CL-694 fold below
 #: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F128 / CL-694 fold (A4, ledger addendum 1252; left since the pin 79ce2eb: CL-694; arrived: CL-734, CL-735, CL-736, CL-737) MEASURED with tools/ratchet_pin.py at vault 8fdb55a~~   # struck 2026-11-16 by the F118 fold below
 #: ~~UNFOLDED_CL_VAULT = "8fdb55a2f3ee5ae2f4032fe24c57e888f2daa89a"~~   # its pin, struck 2026-11-16 by the F118 fold below
-UNFOLDED_CL_BASELINE = 48   # 2026-11-16 by the F118 fold (A7, ledger addenda 1250 and 1255; left since the pin 8fdb55a: CL-547, CL-551, CL-562, CL-565, CL-579, CL-585, CL-586, CL-589, CL-590, CL-596, CL-597, CL-613, CL-626, CL-735; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4be0d19
-UNFOLDED_CL_VAULT = "4be0d190dd1143078446860164df6d9021d1a734"
+#: ~~UNFOLDED_CL_BASELINE = 48   # 2026-11-16 by the F118 fold (A7, ledger addenda 1250 and 1255; left since the pin 8fdb55a: CL-547, CL-551, CL-562, CL-565, CL-579, CL-585, CL-586, CL-589, CL-590, CL-596, CL-597, CL-613, CL-626, CL-735; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4be0d19~~   # struck 2026-11-16 by the F112 / CL-734 fold below
+#: ~~UNFOLDED_CL_VAULT = "4be0d190dd1143078446860164df6d9021d1a734"~~   # its pin, struck 2026-11-16 by the F112 / CL-734 fold below
+UNFOLDED_CL_BASELINE = 47   # 2026-11-16 by the F112 / CL-734 fold (A2, ledger addendum 1256; left since the pin 4be0d19: CL-734; arrived: none) MEASURED with tools/ratchet_pin.py at vault b9dfa62
+UNFOLDED_CL_VAULT = "b9dfa62ce57249f8bad02e8d33627d42a1b971e2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1855,6 +1857,7 @@ FOLDED_CL_IDS = frozenset({
     "725",    # FOLDED_DONE - the decay monitor refits a state refused for lack of observations once the record holds 200 (F11, addendum 1234, 9d5b3577)
     "693",    # FOLDED_DONE - the cut-over's pre-registered first read: tokens per call down about a third, no behavioural change detected; nothing built, R-CL693-1 PROVISIONAL (F173, addendum 1239)
     "246",    # FOLDED_DONE - the breadth screen leg reads BH at q 0.15, read weekly, as ruled; the literal 5% is reported beside it (F76, addendum 1244)
+    "734",    # FOLDED_DONE - tzdata declared and locked; the census sees zoneinfo -> tzdata (F112, addendum 1256, 51fb4ebf)
     "694",    # FOLDED_DONE - the 32 hold-route instruments registered as R-CL694-1 ruled; S1-3 counts only hunted members (F128, addendum 1252, d6118f40)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)

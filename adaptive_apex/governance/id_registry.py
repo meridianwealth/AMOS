@@ -2806,6 +2806,9 @@ CL_DISPOSITION: dict = {
     # F128 (2026-11-16, A4, addendum 1252): CL-694 the 32 hold-route instruments carry dated cost schedules as
     # R-CL694-1 ruled; S1-3 counts only hunted members, R-F53-3 (b) (d6118f40; vault 0ac8f17)
     "694": FOLDED_DONE,
+    # F112 (2026-11-16, A2, addendum 1256): CL-734 tzdata declared and locked; the census sees zoneinfo -> tzdata
+    # through environment.IMPLIED_DISTS (51fb4ebf; vault b9dfa62)
+    "734": FOLDED_DONE,
 }
 
 
