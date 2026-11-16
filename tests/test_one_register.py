@@ -1244,7 +1244,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8a35287e5aa3456e3660015f6a53f1bca45761c5"~~   # its pin, struck 2026-11-16 by the F98 / CL-732 fold below
 #: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F98 / CL-732 fold (A2, ledger addendum 1246; left since the pin 8a35287: CL-732; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3a3a2e~~   # struck 2026-11-16 by the F49 / CL-582 fold below
 #: ~~UNFOLDED_CL_VAULT = "d3a3a2eb6508a5c3bb1a7ffcb54a30fdc2e1093a"~~   # its pin, struck 2026-11-16 by the F49 / CL-582 fold below
-UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F49 / CL-582 fold (A6, ledger addendum 1245; left since the pin d3a3a2e: CL-582; arrived: CL-733) MEASURED with tools/ratchet_pin.py at vault 79ce2eb
+#: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F49 / CL-582 fold (A6, ledger addendum 1245; left since the pin d3a3a2e: CL-582; arrived: CL-733) MEASURED with tools/ratchet_pin.py at vault 79ce2eb~~   # struck 2026-11-16 by the F45 / CL-397, CL-581 fold below
+#: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F45 / CL-397, CL-581 fold below
+UNFOLDED_CL_BASELINE = 59   # 2026-11-16 by the F45 / CL-397, CL-581 fold (A10, ledger addendum 1247; left since the pin 79ce2eb: CL-397, CL-581; arrived: none) MEASURED with tools/ratchet_pin.py at vault 79ce2eb
 UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1815,6 +1817,8 @@ FOLDED_CL_IDS = frozenset({
     "716",    # FOLDED_DONE - G6-2 gates scale: the ramp and any T2 order above the pilot refuse until it is met (F181, addendum 1232)
     "726",    # FOLDED_DONE - the health nightly ends itself and its tree at its own limit, and a failed or missing night pages (F120, addendum 1242)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
+    "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
+    "581",    # FOLDED_DONE - a struck citation is retracted, named and never refused (F45, addendum 1247, 52770769)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)

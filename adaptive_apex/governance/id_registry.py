@@ -2587,6 +2587,10 @@ CL_DISPOSITION: dict = {
     # F172 (2026-11-16, A10, addendum 1241): CL-692 one cluster per context window, enforced at the claim:
     # a second BUILD claim in one context is refused, routed to Hussain, under his switch (bd42c7ad, 3077a2e2; vault fdd7e8e)
     "692": FOLDED_DONE,
+    # F45 (2026-11-16, A10, addendum 1247): CL-397 a bare name also names a file at the repository root, judged by git;
+    # CL-581 a struck citation is retracted, named and never refused, and no basis for VERIFIED (52770769; vault 79ce2eb)
+    "397": FOLDED_DONE,
+    "581": FOLDED_DONE,
     # F120 (2026-11-16, A6, addendum 1242): CL-726 the health nightly ends itself and its tree at its task's
     # own limit, and a failed or missing night pages P1 (f568f4be, a993a441; vault a328caf)
     "726": FOLDED_DONE,
