@@ -144,7 +144,8 @@ def hook(event, args):
     if event == "open" and isinstance(args[0], str) and args[0].endswith(".py"):
         seen.add(os.path.abspath(args[0]))
 sys.addaudithook(hook)
-importlib.import_module(sys.argv[2])
+if sys.argv[2]:                       # "" measures the bare child: what the environment injects
+    importlib.import_module(sys.argv[2])
 for m in list(sys.modules.values()):
     f = getattr(m, "__file__", None)
     if f:
@@ -176,6 +177,15 @@ def test_every_registered_loop_watches_every_file_it_loads():
     import sys
 
     from scripts import daemon_manager as dm
+    # F118 / CL-596 (session A7, 2026-11-16): what a bare child of THIS environment loads
+    # before any loop is imported, measured, never a hand list. In a sealed lane its
+    # sitecustomize loads the store guard, the write fence and the pool witness in every
+    # child (sealed_suite.guard_source states that limit), and they read as the loops'
+    # own unwatched loads; elsewhere the baseline is empty, so nothing is excused there.
+    b = subprocess.run([sys.executable, "-c", _LOADED, str(REPO), ""],
+                       capture_output=True, text=True, timeout=600)
+    assert b.returncode == 0, f"the bare child failed: {b.stderr[-400:]}"
+    injected = set(json.loads(b.stdout.strip().splitlines()[-1]))
     missed = {}
     for name, (argv, _log) in sorted(dm.LOOPS.items()):
         entry = argv[0]
@@ -186,7 +196,7 @@ def test_every_registered_loop_watches_every_file_it_loads():
                            capture_output=True, text=True, timeout=600)
         assert p.returncode == 0, f"{name}: import failed: {p.stderr[-400:]}"
         loaded = set(json.loads(p.stdout.strip().splitlines()[-1]))
-        gap = sorted(loaded - set(closure_relpaths([entry], REPO)))
+        gap = sorted(loaded - injected - set(closure_relpaths([entry], REPO)))
         if gap:
             missed[name] = gap
     assert missed == {}, f"loaded but not watched: {missed}"
