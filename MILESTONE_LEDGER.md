@@ -102293,3 +102293,92 @@ FILES. `adaptive_apex/research/pit_replay.py`, `scripts/loop_background.py` (`ju
 **Suite.** Focused (CL-706), 83 files: **1,598 collected, 1,596 passed, 1 skipped, 1 failed**. The failure is `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`. Its one site in this build's files, `pit_replay._rows`, was fixed before the commit. The 30 sites left are reached by the alerts and executor loops, in files this build does not touch: PEER. The plants were re-run after that fix: 10 collected, 10 passed.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-716 RULED.* CL-716 RULED by Hussain, *"recommendation taken"*: option (3), G6-2 gates SCALE and the pilot stays on G5. From A3's research (research/R-CL716-g62-money-path.md, 2f6270b6; gate scripts/mc_cl716_g62_money_path.py, pre-registered, trial 1 RED on a mis-specified criterion and counted, trial 2 GREEN on 3 seeds, normal and t(3) tails, on the built single-look rule). Routing (R4 clause a): section 43 places non-zero capital at G5 and scale at G6, of which G6-2 is one requirement measured over the Stage-2 operating window; today real orders go only through the t2-envelope-v1 pilot (GBP 25 each, at most 40, GBP 1,000 ceiling, addendum 183) and the ramp above it (t2_live_gate.next_ramp_step, T-R6) has no production caller and steps on cost alone. Option (3), as ruled: (a) a guard in next_ramp_step, and on any path sizing above the pilot, refusing unless scheduler.eligibility_from_evidence is met; (b) pilot-slot eligibility drops CL-704's "window must be closed" clause, which addendum 1198 never ruled (its single look and 30-obs floor are kept). The optional (3v), giving up the pilot slot when a window closes with G6-2 unmet, was presented as optional and not recommended, and is NOT adopted by this answer. Figures as presented: nulls reaching scale 2.1-2.6% under (1), (2) and (3) alike; real edges (annual SR 0.56 / 0.90) reaching scale 24-25% / 51-54% under all three; real edges given any money: (3) 100% from day 0, (1)/(2) 24-54% and none before bar 1260; exposure under (3) GBP 25 per no-edge strategy, at most GBP 1,000 per book, median null loss about GBP 6 over 6 years. Re-opens no ruling (section 43's G5/G6 split; 1198, 183 and T-R11 kept), duplicates no module, adds no number. Built by A3 under F181. CL-246 (A6), read the same way, is asked separately.
+
+## Addendum 1232 — F181 / CL-716 FIXED as ruled: ARCH-06 §43's G6-2 now gates SCALE. A step of the T-R6 ramp, or any T2 order above the t2-envelope-v1 pilot, is refused until G6-2 is met. The allocator's pilot slots no longer wait for the 1,260-bar window (session A3, worktree wt-A3; 2026-11-16)
+
+**Ruling.** CL-716 RULED by Hussain, *"recommendation taken"* (the dated note
+under addendum 1231, 0331654a): option (3), parts (a) and (b). The optional (3v)
+was not adopted. The research and its pre-registered gate are
+`research/R-CL716-g62-money-path.md` and `scripts/mc_cl716_g62_money_path.py`
+(trial 1 RED and counted; trial 2 GREEN).
+
+**The gap (R3).** §43 places non-zero capital at G5 and scale at G6, of which
+G6-2 is one requirement. Before this build, G6-2 was computed (CL-704) but gated
+nothing. The T-R6 ramp, `t2_live_gate.next_ramp_step`, would have stepped any
+holder above the pilot on cost evidence alone; the gate MC's O0 scales every null
+by bar 63. And the allocator's only G6-2 reader refused every slot, pilots
+included, until the window closed: CL-704's build line, which addendum 1198
+never ruled.
+
+**What was built (78942a67).**
+- `adaptive_apex/testing/t2_live_gate.py`:
+  - `ScaleNotAuthorised`.
+  - `require_g62_for_scale`, which asks `scheduler.eligibility_from_evidence`, the
+    one owner; nothing is re-derived.
+  - `order_notional_gbp`: at or below the pilot it is G5's and reads no bound;
+    above it, G6-2 must be met.
+  - `next_ramp_step` now requires the evidence block, with no default, and asks
+    G6-2 before any step.
+- `scripts/t2_live_run.py` `main`: T2's order notional, live and `dry_order` (which
+  the bar loop sends), comes through `order_notional_gbp`.
+- `adaptive_apex/testing/scheduler.py`: `pilot_eligibility_from_evidence` (SIZED
+  and the ruled 30-observation floor; addendum 1198's clause (1) kept). `allocate`
+  reads it for its slots, the envelope's pilots. `eligibility_from_evidence` is the
+  scale test, unchanged in substance.
+
+**Every path that could size above the pilot** was searched across the order call
+sites in adaptive_apex/ and scripts/:
+- the T2 runner and the bar loop size at the pilot, now through the guard;
+- `adaptive_apex/run_live_loop.py` is hard-wired validate-only;
+- `adaptive_apex/run_live_bot.py` is the legacy bot outside T2 (live disabled in
+  config, 0.001 BTC);
+- `testing/framework_deployment.py` sizes the deployed book as a cost basis only
+  and places nothing (addendum 665, decision 3), so it is deliberately not guarded;
+- the ramp is guarded in itself.
+
+**What the mechanism does that the check does not require.**
+- The guard lives in the ramp function itself, with no opt-out default.
+- One function decides T2's order notional, so a later change of the notional
+  cannot exceed the pilot without G6-2.
+- The scale test's docstring names the pilot/scale split.
+
+**Proof.**
+- `tests/test_cl716_g62_gates_scale.py`: 11 new tests. 10 fail per node on
+  dba19475 code (exported with git archive, with an import shim in the copy only);
+  the one that passes there is the twin that holds either way. All 11 pass built.
+- Two existing tests were changed by function identity, as the ruling requires:
+  `tests/test_t2_live_gate.py` `test_a_ramp_step_needs_all_three_and_no_alarm` and
+  `tests/test_scheduler.py` `test_a_callers_eligible_flag_is_overridden_never_restored`.
+  The four touched files before the edit: 34 collected, 34 passed. After: 45
+  collected, 45 passed.
+- `tests/test_health_loop_stages.py`: 18 of 18. The new lazy import puts scheduler's
+  closure under `t2_live_gate`, and this census reads it.
+- Re-score through the BUILT guard: nulls reach scale 2.8% (17 of 600), SR 0.9 edges
+  49% (148 of 300), and no ramp step happens before the window closes (0 of 900).
+  This agrees with trial 2's O3 within sampling.
+
+**A figure corrected (R4 step 3, my own figure read past its scope).** The ask's row
+"real edges given ANY money: (3) 100% from bar 0" holds for T2's pilot as it runs
+today, which does not go through the allocator. A pilot SLOT also needs a SIZED
+block (1198 clause (1)). At bar 60 that held for 203 of 300 SR 0.9 edges and 302
+of 600 nulls. The ranking is unchanged. The note's section 9 carries it.
+
+**Found on the way.** CL-731 (logged through the door; vault 68606c05, code
+3d902686; cluster F140-CLOSE-COST, owned by A9):
+`clear_rule.red_returned` imports `dispatcher`, and `dispatcher` imports
+`handoff_check`, so the alerts and executor loops' closure reaches `release_gates`
+and 28 gate scripts. That turns `tests/test_f98_store_writes.py`'s two census
+tests red on the working line. This is CL-601's mechanism by a second route, and
+no module of this build reaches it.
+
+**Suite.** Focused (CL-706), 32 files: **667 collected, 665 passed, 2 failed**. Both
+failures are `tests/test_f98_store_writes.py` (`test_the_census_reaches_what_the_loops_launch`,
+`test_no_standing_loop_rewrites_a_store_in_place`). They are PEER, CL-731.
+
+LEFTOVERS: the allocator still has no production caller, so pilot slots are filled by T2's own runner today — `LIMIT — stated in scheduler.allocate's docstring; wiring it is the future caller's, and the pilot test it will read is built`
+
+LEFTOVERS: two census reds on the working line from the clear_rule to dispatcher import route — `CL-731`
+
+RULINGS: none asked. CL-716 RULED by Hussain, *"recommendation taken"* (the note under addendum 1231), built here as ruled; (3v) not adopted.
+
+FILES. `adaptive_apex/testing/t2_live_gate.py`, `adaptive_apex/testing/scheduler.py`, `scripts/t2_live_run.py`, `tests/test_cl716_g62_gates_scale.py` (new), `tests/test_t2_live_gate.py`, `tests/test_scheduler.py` and `research/R-CL716-g62-money-path.md` (section 9), all 78942a67; `scripts/mc_cl716_g62_money_path.py` (61fa17a6, a9b49373); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-731, 3d902686); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-731 (68606c05).
