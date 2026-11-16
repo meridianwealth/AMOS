@@ -62,11 +62,41 @@ IBKR = ("ibkr", "retail_spot")
 
 # ─────────────────────────────────────────────────────────── part 1: decision
 
-def _book():
-    t = json.load(open(REPO / "data/tester/t2_status.json", encoding="utf-8"))["status"]
-    m = json.load(open(REPO / "data/tester/strategy_metrics.json", encoding="utf-8"))["metrics"]
+#: The book the decision prices (F118 / CL-586, session A7, 2026-11-16): FROZEN from the gate's own GREEN
+#: record of 2026-10-28, the book its oracle judged as of KNOWN. Before this the gate priced the LIVE T2
+#: book as of KNOWN, and it crashed with CostScheduleAbsent once the book held 009150.KO, whose schedule
+#: was registered effective 2026-11-04: a pinned date with a live input. The live book is LISTED against
+#: this one by `live_book_since_pin`, never priced. Replacing the file is a re-point (R-F118-2's route).
+BOOK_PIN = OUT / "book_r928.json"
+
+
+def pinned_book():
+    return json.load(open(BOOK_PIN, encoding="utf-8"))["strategies"]
+
+
+def live_book_since_pin(root=None):
+    """The live T2 book against the pinned one, LISTED and never priced (CL-586). Read through the one
+    live-root resolver, so a worktree reads the live tree; an unreadable store is UNMEASURED, never a
+    clean list."""
+    from adaptive_apex.governance import live_root as LR
+    try:
+        live = {x["id"]: x for x in _book(Path(root) if root else LR.live_root(REPO))}
+    except (OSError, ValueError, KeyError) as e:
+        return {"unmeasured": f"{type(e).__name__}: {e}"}
+    pin = {x["id"]: x for x in pinned_book()}
+    keys = ("instrument", "ccy", "kind", "lo", "hi", "size_assumed")
+    return {"new": sorted(set(live) - set(pin)), "gone": sorted(set(pin) - set(live)),
+            "changed": sorted(i for i in set(pin) & set(live)
+                              if any(live[i][k] != pin[i][k] for k in keys))}
+
+
+def _book(root=None):
+    """The live T2 book's non-GBP strategies, read from `root`'s stores (default this tree's)."""
+    root = Path(root) if root else REPO
+    t = json.load(open(root / "data/tester/t2_status.json", encoding="utf-8"))["status"]
+    m = json.load(open(root / "data/tester/strategy_metrics.json", encoding="utf-8"))["metrics"]
     inst = {}
-    for line in open(REPO / "data/tester/registry.jsonl", encoding="utf-8"):
+    for line in open(root / "data/tester/registry.jsonl", encoding="utf-8"):
         try:
             r = json.loads(line)
         except ValueError:
@@ -95,9 +125,20 @@ def _book():
     return out
 
 
+class Unmeasured(RuntimeError):
+    """An input the gate cannot read: the run says UNMEASURED and exits 2, never GREEN or RED."""
+
+
 def _gbpusd():
-    xs = cl._read_window(cl._cache_file("GBPUSD.FOREX", "daily"), KNOWN, "value")
-    return [x for x in xs[-252:] if x > 0]
+    # CL-586: cell_cost's cache dir is relative to the working directory, so a worktree found no closes
+    # and the gate crashed choosing from an empty list. The cache is read through the live-root resolver.
+    from adaptive_apex.governance import live_root as LR
+    cache = str(Path(LR.live_root(REPO)) / cl.CACHE_DIR)
+    xs = [x for x in cl._read_window(cl._cache_file("GBPUSD.FOREX", "daily", cache), KNOWN, "value")[-252:]
+          if x > 0]
+    if not xs:
+        raise Unmeasured(f"no GBPUSD closes up to {KNOWN} under {cache}")
+    return xs
 
 
 def _charge(design, kind, usd):
@@ -116,8 +157,8 @@ DESIGN_OF = {ac.ROUTE_EXPLICIT: "D_EXPL", ac.ROUTE_AUTOFX: "D_AUTO",
              ac.ROUTE_UNSETTLED: "D_MAX"}
 
 
-def decision(seed: int, worlds: int, route_known: bool = False):
-    book, fx = _book(), _gbpusd()
+def decision(seed: int, worlds: int, route_known: bool = False, book=None):
+    book, fx = (pinned_book() if book is None else book), _gbpusd()
     designs = ("D0", "D_EXPL", "D_AUTO", "D_MAX")
     res = {}
     for scen in ("A", "B"):
@@ -174,8 +215,30 @@ def _r(reg, inst, side, size, known_by=KNOWN, **kw):
                        known_by=known_by, share_price_usd=PRICE.get(inst), **kw)
 
 
+def _day(v):
+    return v.date() if hasattr(v, "date") and callable(v.date) else v
+
+
+def _known_at_pin(s) -> bool:
+    """A schedule both in force and on the record at KNOWN, the gate's pin (bitemporal, as resolve reads)."""
+    return _day(s.effective_from) <= KNOWN and (s.recorded_at is None or _day(s.recorded_at) <= KNOWN)
+
+
 def _ibkr(reg):
-    return sorted({s.instrument_id for s in reg.schedules if s.venue == "ibkr"})
+    """The IBKR instruments the invariants price as of KNOWN.
+
+    *Dated note, 2026-11-16 (F118 / CL-586, session A7):* ~~every IBKR instrument the registry holds~~.
+    The registry grows, and an instrument registered after KNOWN has no schedule as of KNOWN, so I2 raised
+    CostScheduleAbsent (009150.KO, effective 2026-11-04) and the gate gave no verdict. Only instruments with
+    a schedule in force and recorded by KNOWN are priced; the rest are LISTED by `ibkr_after_pin`, never
+    priced (the CL-460 pin). The register row placed the crash in the T2 book; the traceback places it here."""
+    return sorted({s.instrument_id for s in reg.schedules if s.venue == "ibkr" and _known_at_pin(s)})
+
+
+def ibkr_after_pin(reg=None):
+    """IBKR instruments the registry gained after KNOWN: listed, never priced (CL-586)."""
+    reg = reg or cr.build_default_registry()
+    return sorted({s.instrument_id for s in reg.schedules if s.venue == "ibkr"} - set(_ibkr(reg)))
 
 
 def _leg(**kw):
@@ -472,8 +535,12 @@ def main(argv=None):
     p.add_argument("--worlds", type=int, default=4000)
     p.add_argument("--out")
     a = p.parse_args(argv)
-    dec = decision(a.seed, a.worlds, route_known=True)
-    unknown = decision(a.seed, a.worlds, route_known=False)
+    try:
+        dec = decision(a.seed, a.worlds, route_known=True)
+        unknown = decision(a.seed, a.worlds, route_known=False)
+    except Unmeasured as e:
+        print(f"UNMEASURED: {e}")
+        return 2
     built = DESIGN_OF[ac.ACCOUNTS[IBKR].route]
     inv = invariants()
     names = [k for k in CHECKS]
@@ -490,7 +557,9 @@ def main(argv=None):
     rec = {"gate": "mc_f93_fx_conversion", "seed": a.seed, "pre_fold": PRE_FOLD,
            "known_by": str(KNOWN), "verdict": verdict, "record_route":
            ac.ACCOUNTS[IBKR].route, "built_design": built, "decision": dec,
-           "decision_route_unknown": unknown, "invariants": inv}
+           "decision_route_unknown": unknown, "invariants": inv,
+           "book_pin": str(BOOK_PIN.relative_to(REPO)).replace("\\", "/"),
+           "live_book_since_pin": live_book_since_pin(), "ibkr_after_pin": ibkr_after_pin()}
     text = json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n"
     held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r928_seed{a.seed}.json")
     print(verdict)

@@ -35,6 +35,13 @@ INVARIANTS (fixed before the first run, PREREG in the research note section 5):
      amos-assistant the same day: NEW may retire exactly `RATIFIED_ADDS` beyond OLD, each a ruling
      of his verified against its addendum; the anchors clause is unchanged (ADD-644 and ADD-793
      are self-resolved provisionals, R-F42-1..3 and R-F86-A, verified the same day).
+  *Dated note, 2026-11-16 (F118 / CL-585, session A7):* ~~MONOTONE and SITTING read the live ledger~~.
+     N6 and N7 are scored on the ledger at N7_PIN (cd3ad9c1, the commit that made the re-point above and
+     verified RATIFIED_ADDS against its own ledger). The live ledger is still read, and whatever it moved
+     since the pin is LISTED under `since_pin` and never asserted. This is the CL-460 pin, and it is N5's
+     own form from 74791516. Before it, the gate read RED (N7) because CL-542 and ADD-1184.note7 had
+     arrived on the live record, with the reader behaving as ruled. Eng, no ruling: the register row says
+     the repair is the CL-460 pin. Moving the pin is a re-point by R-F118-2's route.
 """
 from __future__ import annotations
 
@@ -63,6 +70,12 @@ RECORD = REPO / "artifacts" / "mc_cl394_ruled_negation" / "run_2026-10-26.json"
 #: as a check but make sure it gets bought up when we set the real limit"), CL-03 (623, "adopt
 #: it."), CL-26 (620, "adopt it"). Frozen: the next ruling that moves the queue stales it again.
 RATIFIED_ADDS = ["CL-02", "CL-03", "CL-26"]
+#: The ledger N6 and N7 are scored on (F118 / CL-585, session A7, 2026-11-16): the commit that re-pointed
+#: N7 and verified RATIFIED_ADDS against the ledger it carried. The live ledger grows (CL-542 and
+#: ADD-1184.note7 arrived since), and a growing record scored as a regression read RED with the reader
+#: behaving as ruled. Growth since the pin is LISTED under `since_pin`, never asserted: the CL-460 pin,
+#: and this gate's own N5 precedent (74791516). Moving the pin is a re-point by R-F118-2's route.
+N7_PIN = "cd3ad9c11beff9ea22f7cab08623cd797d0350f6"
 LABELLED_NEGATED = [533, 644, 793, 799, 832, 847, 888]   #: hand-labelled before the gate (research note section 3)
 RESIDUAL_CLASSES = {"AFF_NEGCONTENT_COMMA"}
 
@@ -243,6 +256,22 @@ def arm_sitting(OLD, NEW, led):
             "anchors_only_new": sorted(an - ao)}
 
 
+def _ledger_at(commit):
+    return subprocess.run(["git", "show", f"{commit}:MILESTONE_LEDGER.md"], cwd=str(REPO), capture_output=True,
+                          env=git_env.scrubbed(), check=True).stdout.decode("utf-8")
+
+
+def since_pin(OLD, NEW, pinned_led, live_led):
+    """What the live ledger moved since the pin, LISTED and never asserted (CL-585): the monotone arm's
+    gains and losses that the pinned text does not carry, and the sitting arm's differences beyond it."""
+    mp, ml = arm_monotone(OLD, NEW, pinned_led), arm_monotone(OLD, NEW, live_led)
+    sp, sl = arm_sitting(OLD, NEW, pinned_led), arm_sitting(OLD, NEW, live_led)
+    mono = {k: [x for x in ml[k] if x not in mp[k]] for k in ("gained", "lost")}
+    sit = {k: sorted(set(sl[k]) - set(sp[k]))
+           for k in ("rows_only_old", "rows_only_new", "anchors_only_old", "anchors_only_new")}
+    return mono, sit
+
+
 def run(seeds, worlds, plant_old=False):
     OLD = load_old()
     NEW = OLD if plant_old else NEW_MOD
@@ -260,8 +289,11 @@ def run(seeds, worlds, plant_old=False):
     live = arm_ledger(NEW, led)
     ledger["since_pre_fold"] = [x for x in live["negated"] if x["addendum"] > max(LABELLED_NEGATED)
                                 and x not in ledger["negated"]]
-    mono = arm_monotone(OLD, NEW, led)
-    sit = arm_sitting(OLD, NEW, led)
+    # CL-585: N6 and N7 score the ledger at N7_PIN; what the live ledger moved since is listed only
+    pinned_led = _ledger_at(N7_PIN)
+    mono = arm_monotone(OLD, NEW, pinned_led)
+    sit = arm_sitting(OLD, NEW, pinned_led)
+    mono["since_pin"], sit["since_pin"] = since_pin(OLD, NEW, pinned_led, led)
     new_h = synth["H"]["NEW"]
     inv = OrderedDict()
     inv["N1 plants: OLD accepts 644, 793, 799-struck; NEW refuses them and keeps 776"] = (
