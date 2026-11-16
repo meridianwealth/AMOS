@@ -1946,6 +1946,9 @@ FAULT_CLASS: Dict[str, str] = {
     # attention index ranks on a rung-1 surrogate anti-aligned with judged
     # passes across classes
     "CL-729": "K05",
+    # loop import closure reaches handoff_check via clear_rule -> dispatcher
+    # (CL-601's mechanism, second route)
+    "CL-731": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
