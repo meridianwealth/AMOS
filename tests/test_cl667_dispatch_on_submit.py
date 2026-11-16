@@ -68,14 +68,15 @@ def _reader(batch_keys, jobs, *, delay=0.0, board=None):
         pick = D.pick_next(batch, [keys], blocked={}, finished=set(), held=held, known=set(keys))
         if delay:
             time.sleep(delay)            # widen the read-to-act window, for the twin and the plant alike
-        return D.Reading(session, free, why, batch, pick, rows=["CL-1"])
+        return D.Reading(session, free, why, batch, pick, rows=["CL-1"], jobs=jobs)   # CL-730: the queue read
     return read
 
 
 def _board_act(session, *, by, on, main, live, assign_root, line, reading):
     """The hand without a worktree: the REAL board write, which re-checks OPEN under its own lock."""
     AS.hand(reading.pick.cluster, session, by=by, on=on, rows=reading.rows, root=assign_root,
-            why=D.hand_why(reading.batch, reading.pick), tree=f"wt-{session}")
+            why=D.hand_why(reading.batch, reading.pick), tree=f"wt-{session}",
+            jobs=reading.jobs)           # F191 / CL-730: the writer re-checks against the reading's queue
     return {"cluster": reading.pick.cluster, "tree": f"wt-{session}", "done": [], "reading": reading}
 
 
@@ -88,6 +89,17 @@ def board(tmp_path, monkeypatch):
 
 def _hand(board, key, session):
     AS.hand(key, session, by="amos-assistant", on="2026-11-12", rows=["CL-9"], root=board)
+
+
+def _hand_unchecked(board, key, session):
+    """A `handed` row written straight to the board, as a second busy hand was before F191 / CL-730 made
+    `assignments.hand` refuse it: the world the dispatcher's freedom read must still read correctly."""
+    import json
+    p = AS.ledger_path(board)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"event": "handed", "cluster": key, "session": session, "by": "amos-assistant",
+                             "rows": ["CL-9"], "on": "2026-11-12"}) + "\n")
 
 
 def _handed(board):
@@ -216,15 +228,19 @@ def test_h2_an_accepted_submit_hands_once_after_the_queued_line(monkeypatch, cap
 # ------------------------------------------------------------------ H3 a session holding two hands
 def test_h3_twin_a_session_with_unsubmitted_work_is_not_handed_and_the_hand_is_named(board):
     _hand(board, "F1-DONE", "A1")
-    _hand(board, "F9-OTHER", "A1")
+    _hand_unchecked(board, "F9-OTHER", "A1")          # CL-730: a second busy hand, as written before
     lines = _submit(board, "A1", {"j": _job("j", "F1-DONE", "A1", CQ.QUEUED)}, ["F2-NEXT"])
     assert [r["cluster"] for r in _handed(board)] == ["F1-DONE", "F9-OTHER"]
     assert lines[-1].startswith("NEXT: no new cluster") and "F9-OTHER#1 (no close submitted" in lines[-1]
 
 
 def test_h3_plant_a_dispatch_that_skips_the_freedom_read_hands_it_anyway(board):
+    """The name is CL-667's, kept so the node is not deleted (S2). Until F191 / CL-730 a dispatcher blind to
+    `freedom` handed F2-NEXT to a busy A1: the freedom read was the only guard. Since CL-730 the writer
+    (`assignments.hand`) reads the same rule (one cluster per context, CL-692 / R-CL667-1) and refuses, so the
+    blind dispatch hands NOTHING and says why; the submit still stands (H7)."""
     _hand(board, "F1-DONE", "A1")
-    _hand(board, "F9-OTHER", "A1")
+    _hand_unchecked(board, "F9-OTHER", "A1")          # a busy second hand, as written before CL-730
     jobs = {"j": _job("j", "F1-DONE", "A1", CQ.QUEUED)}
     real = _reader(["F2-NEXT"], jobs, board=board)
 
@@ -232,14 +248,15 @@ def test_h3_plant_a_dispatch_that_skips_the_freedom_read_hands_it_anyway(board):
         r = real(session, **kw)
         r.free = True                                  # the plant: freedom never read
         return r
-    D.hand_on_submit("A1", owner="A1", job_id="F1-J1", on="2026-11-12", main=board, live=board,
-                     assign_root=board, read=blind, act=_board_act)
-    assert "F2-NEXT" in [r["cluster"] for r in _handed(board)]
+    lines = D.hand_on_submit("A1", owner="A1", job_id="F1-J1", on="2026-11-12", main=board, live=board,
+                             assign_root=board, read=blind, act=_board_act)
+    assert "F2-NEXT" not in [r["cluster"] for r in _handed(board)]
+    assert lines[-1].startswith("NEXT: nothing handed") and "ONE HAND PER SESSION" in lines[-1], lines
 
 
 def test_h3_a_session_whose_other_hand_is_also_queued_is_free_and_handed(board):
     _hand(board, "F1-DONE", "A1")
-    _hand(board, "F9-OTHER", "A1")
+    _hand_unchecked(board, "F9-OTHER", "A1")          # CL-730: a second busy hand, as written before
     jobs = {"j": _job("j", "F1-DONE", "A1", CQ.QUEUED), "k": _job("k", "F9-OTHER", "A1", CQ.RUNNING)}
     lines = _submit(board, "A1", jobs, ["F2-NEXT"])
     _assert_one_hand(lines, board, "A1", "F2-NEXT")
@@ -272,9 +289,10 @@ _WORKER = textwrap.dedent(r"""
         held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
         pick = D.pick_next(batch, [keys], blocked={}, finished=set(), held=held, known=set(keys))
         time.sleep(0.3)
-        return D.Reading(s, free, why, batch, pick, rows=["CL-1"])
+        return D.Reading(s, free, why, batch, pick, rows=["CL-1"], jobs=jobs)
     def act(s, by, on, main, live, assign_root, line, reading):
-        AS.hand(reading.pick.cluster, s, by=by, on=on, rows=reading.rows, root=board, why=D.hand_why(reading.batch, reading.pick))
+        AS.hand(reading.pick.cluster, s, by=by, on=on, rows=reading.rows, root=board, why=D.hand_why(reading.batch, reading.pick),
+                jobs=reading.jobs)
         return {"cluster": reading.pick.cluster, "tree": "t", "done": [], "reading": reading}
     if not locked:
         import contextlib

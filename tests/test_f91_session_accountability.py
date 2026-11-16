@@ -135,10 +135,12 @@ def test_the_alert_rule_is_silent_in_shadow_and_pages_p1_when_adopted(tmp_path):
 
 
 def test_the_scoreboard_counts_per_session(tmp_path):
+    # F191 / CL-730: F2-B is handed while F1-A is CLOSED (s1 free), then F1-A reopens - the same final
+    # board as before; a hand to s1 while F1-A is reopened and unclosed is now refused (one hand per session)
     AS.hand("F1-A", "s1", by="a", on="2026-11-01", rows=[], root=tmp_path)
     AS.close("F1-A", by="s1", on="2026-11-02", verdict={"passed": True}, root=tmp_path)
-    AS.reopen("F1-A", by="nightly", on="2026-11-03", verdict={"passed": False}, root=tmp_path)
     AS.hand("F2-B", "s1", by="a", on="2026-11-01", rows=[], root=tmp_path)
+    AS.reopen("F1-A", by="nightly", on="2026-11-03", verdict={"passed": False}, root=tmp_path)
     b = AS.scoreboard(AS.load(tmp_path), half_finished=["F2-B"])
     assert b["s1"] == {"handed": 2, "finished": 0, "in_progress": 1, "half_finished": 1,
                        "reopened": 1}

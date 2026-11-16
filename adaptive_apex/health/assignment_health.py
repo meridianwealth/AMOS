@@ -47,6 +47,12 @@ FOUR CONDITIONS, each named with the session it belongs to
                  board nor in its current (not withdrawn) assignment: the move
                  left the row with nobody. The session field is the one that
                  moved it out.
+  EXTRA_HANDS    (F191 / CL-730) a session holding MORE than one OPEN hand that
+                 is still its work (`dispatcher.busy_hands`: no close QUEUED,
+                 RUNNING or CLOSED), against Hussain's one cluster per context
+                 (CL-692 / R-CL667-1). `assignments.hand` refuses a new one
+                 since CL-730; this names any written before or around it. The
+                 receipt is keyed by SESSION, in the cluster field.
 
 N = 3 run days (R-F91-1, PROVISIONAL), derived from data: git log since
 2026-10-01 has 156 gaps between consecutive commits naming the same cluster,
@@ -90,7 +96,7 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
-         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING")
+         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING", "EXTRA_HANDS")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -335,6 +341,16 @@ def rung_two_holding(state: Dict[str, List[AS.Assignment]], standings: dict) -> 
     return out
 
 
+def extra_hands_findings(state: Dict[str, List[AS.Assignment]], jobs: dict) -> List[dict]:
+    """F191 / CL-730: one EXTRA_HANDS finding per session holding more than one busy hand. `jobs` is
+    `close_queue.fold`'s; the reading is `dispatcher.extra_hands`, the dispatcher's own."""
+    from adaptive_apex.governance import dispatcher as DP
+    return [{"kind": "EXTRA_HANDS", "cluster": s, "session": s,
+             "detail": (f"{s} holds {len(keys)} OPEN hands with no close submitted ({', '.join(keys)}); "
+                        "one cluster per context (CL-692 / R-CL667-1): release all but one")}
+            for s, keys in sorted(DP.extra_hands(state, jobs).items())]
+
+
 def moved_unheld(cluster: str, a: AS.Assignment, *, state: Dict[str, List[AS.Assignment]],
                  clusters: Dict[str, object], open_rows: set) -> List[dict]:
     """CL-388: each open row `a` moved out whose successor holds it nowhere."""
@@ -513,6 +529,7 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         from adaptive_apex.governance import sanction_ladder as LAD
         standings = LAD.live_standings(on=run_on, live=root)
         result["findings"] += rung_two_holding(state, standings)
+        result["findings"] += extra_hands_findings(state, AS.close_jobs())    # CL-730; unreadable -> ERROR
         board = AS.scoreboard(AS.load(), result["half_finished"], standings=standings)
         if live:
             write_record(result, run_on, shadow, board, root)

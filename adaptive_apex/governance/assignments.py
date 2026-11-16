@@ -254,7 +254,41 @@ def owner_check(cluster: Optional[str], assign_to: Optional[dict], root=None
                                   f"no orphan rows (addendum 773)")]
     if at and not (str(at.get("session", "")).strip() and str(at.get("handed_by", "")).strip()):
         return [("OWNER_FIELDS", "`assign_to` needs both `session` and `handed_by`")]
+    if at and not owner:
+        # F191 / CL-730: the draft says what the write would refuse - a new hand to a busy session
+        try:
+            busy = busy_hands(str(at["session"]).strip(), root)
+        except AssignmentRefused as exc:
+            return [("OWNER_BUSY", str(exc))]
+        if busy:
+            return [("OWNER_BUSY", one_hand_words(str(at["session"]).strip(), busy, cluster or ""))]
     return []
+
+
+def close_jobs(root=None) -> dict:
+    """The close queue, folded (`close_queue.fold`), under `root`'s live tree. An unreadable queue raises
+    AssignmentRefused: an unread close cannot free a session (fail closed, as `dispatcher.read_world`)."""
+    from adaptive_apex.governance import close_queue as CQ
+    try:
+        return CQ.fold(CQ.read(CQ.record_path(root)))
+    except Exception as exc:          # noqa: BLE001 - named in the refusal
+        raise AssignmentRefused(f"the close queue could not be read ({type(exc).__name__}: {exc}): "
+                                "whether the session is free is unknown, so nothing is handed (CL-730)")
+
+
+def busy_hands(session: str, root=None, jobs: Optional[dict] = None, state=None) -> List[tuple]:
+    """F191 / CL-730: `dispatcher.busy_hands` over this board: (hand key, why) per OPEN hand of `session`
+    still its work. Empty = the session is free for a hand."""
+    from adaptive_apex.governance import dispatcher as DP
+    return DP.busy_hands(session, state if state is not None else load(root),
+                         jobs if jobs is not None else close_jobs(root))
+
+
+def one_hand_words(session: str, busy: List[tuple], cluster: str = "") -> str:
+    held = ", ".join(k + why for k, why in busy)
+    return (f"ONE HAND PER SESSION (CL-692 / R-CL667-1, CL-730): {session} still holds {held}; "
+            f"{('hand ' + cluster + ' to a free session, or ') if cluster else ''}submit that close or "
+            f"release that hand first")
 
 
 def _append(root, row: dict) -> dict:
@@ -276,12 +310,22 @@ def _stamp(row: dict, logged_by: str = "", logger_session_id: str = "") -> dict:
 def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
          root=None, why: str = "", close_only: bool = False,
          logged_by: str = "", logger_session_id: str = "",
-         tree: str = "", line: Optional[dict] = None, standing=None) -> dict:
+         tree: str = "", line: Optional[dict] = None, standing=None,
+         jobs: Optional[dict] = None) -> dict:
     """Write a `handed` row. Refused while another session holds it OPEN, and
     refused to a session on rung 2 of the sanction ladder (R-LAW-4, ledger
     addendum 943; F121 / CL-448). `standing` is that session's
     `sanction_ladder.Standing`; by default it is read from the refusal record
     under `root`'s live tree.
+
+    ONE HAND PER SESSION (F191 / CL-730; Hussain's rule, one cluster per
+    context, CL-692 / R-CL667-1, ledger 1e4cc20b): refused while `session`
+    holds any OPEN hand that `dispatcher.busy_hands` reads as still its work,
+    i.e. with no close QUEUED, RUNNING or CLOSED. Here, the one writer, so the
+    CLI, the fault door and `ruling_record.assign` cannot hand around the
+    dispatcher's check. `jobs` is `close_queue.fold`'s; by default the close
+    queue under `root`'s live tree is read, under the board's lock. There is
+    no override: release the other hand (`release`) or submit its close.
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
     another session finished: the row carries the builder (`built_by`,
@@ -310,6 +354,9 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
                                         f"(since {cur.handed_on})")
             raise AssignmentRefused(f"{cluster} is OPEN to {cur.session} (since "
                                     f"{cur.handed_on}); close it first, with a reason")
+        busy = busy_hands(session, root, jobs)
+        if busy:
+            raise AssignmentRefused(one_hand_words(session, busy, cluster))
         row = {"event": "handed", "cluster": cluster, "session": session, "by": by,
                "rows": sorted(set(rows), key=_rowkey), "on": on}
         if close_only:

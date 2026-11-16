@@ -291,17 +291,37 @@ def freedom(session: str, state: dict, jobs: dict) -> Tuple[bool, str]:
     its close submitted and not yet come back red: the queue event is what
     frees a session (the research's design, section 3). A close counts for a
     hand only by `closes_of` (CL-668), never by cluster key alone."""
-    busy = []
+    busy = busy_hands(session, state, jobs)
+    if busy:
+        return False, f"{session} still holds {', '.join(k + why for k, why in busy)}"
+    return True, f"{session} holds no open hand without a submitted close"
+
+
+def busy_hands(session: str, state: dict, jobs: dict) -> List[Tuple[str, str]]:
+    """F191 / CL-730: (hand key, why) for every OPEN hand `session` holds that `hand_busy` reads as still its
+    work. Empty = free. The one reading behind `freedom`, `assignments.hand`'s refusal and the nightly's
+    EXTRA_HANDS, so the rule (one cluster per context, CL-692 / R-CL667-1) cannot read two ways."""
+    out = []
     for key, hist in sorted(state.items()):
         a = hist[-1] if hist else None
         if a is None or a.state != "OPEN" or a.session != session:
             continue
         why = hand_busy(a, hist, jobs)
         if why is not None:
-            busy.append(a.key + why)
-    if busy:
-        return False, f"{session} still holds {', '.join(busy)}"
-    return True, f"{session} holds no open hand without a submitted close"
+            out.append((a.key, why))
+    return out
+
+
+def extra_hands(state: dict, jobs: dict) -> Dict[str, List[str]]:
+    """F191 / CL-730: session -> its busy hand keys, for every session holding MORE than one. A hand written
+    before the writer refused (2026-11-16: A2, A7 and A10 held three each) or around it shows here."""
+    sessions = {h[-1].session for h in state.values() if h and h[-1].state == "OPEN"}
+    out = {}
+    for s in sorted(sessions):
+        busy = busy_hands(s, state, jobs)
+        if len(busy) > 1:
+            out[s] = [k for k, _ in busy]
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -515,6 +535,9 @@ class Reading:
     rows: List[str] = field(default_factory=list)
     forecast: Optional[Forecast] = None
     unread: List[str] = field(default_factory=list)
+    #: F191 / CL-730: the close queue `free` was read from (`close_queue.fold`'s), so the hand's own one-hand
+    #: check reads the same queue. None: `dispatch` reads it again, under the same hand lock.
+    jobs: Optional[dict] = None
 
 
 def waves_view(fc, live_rows=None):
@@ -631,6 +654,12 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
         raise DispatchRefused(r.pick.why)
     if r.pick.cluster not in r.batch.clusters:      # belt and braces: never outside the batch
         raise DispatchRefused(f"{r.pick.cluster} is not in batch {r.batch.batch_id}")
+    # F191 / CL-730: the writer re-checks one hand per session against the queue this reading used; asked
+    # here too, BEFORE a tree is added, so a refusal leaves no bound tree without a hand
+    jobs = r.jobs if r.jobs is not None else AS.close_jobs(live)
+    busy = AS.busy_hands(session, assign_root, jobs)
+    if busy:
+        raise DispatchRefused(f"not free: {AS.one_hand_words(session, busy, r.pick.cluster)}")
     done = []
     b = SB.bindings(AS._rows(AS.ledger_path(assign_root)), main).get(session)
     own = bool(b is not None and b.tree and b.source in ("handed", "bound")
@@ -651,7 +680,7 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
             raise DispatchRefused(f"no tree for {session}, nothing handed: {exc}") from exc
         done.append(f"tree {tree} ADDED and bound" + (f" ({'; '.join(notes)})" if notes else ""))
     row = AS.hand(r.pick.cluster, session, by=by, on=on, rows=r.rows, root=assign_root,
-                  why=hand_why(r.batch, r.pick), tree=tree, line=line)
+                  why=hand_why(r.batch, r.pick), tree=tree, line=line, jobs=jobs)
     done.append(f"HANDED {r.pick.cluster} -> {session} ({on}, by {by}); rows {row['rows'] or 'none open'}")
     return {"cluster": r.pick.cluster, "tree": tree, "row": row, "done": done, "reading": r}
 
