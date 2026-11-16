@@ -2576,6 +2576,9 @@ CL_DISPOSITION: dict = {
     # F178 (2026-11-13, A3, addendum 1203): CL-704 the G6-2 bound is taken once over the pre-registered
     # 1,260-bar window and the allocator refuses any holder not SIZED (RULED addendum 1198; e184463c; vault 864624d)
     "704": FOLDED_DONE,
+    # F191 (2026-11-16, A3, addendum 1240): CL-730 one hand per session at the writer: assignments.hand refuses a
+    # session holding a busy hand, the door's draft says OWNER_BUSY, the nightly names EXTRA_HANDS (0d9e3b85; vault 102f84f)
+    "730": FOLDED_DONE,
     # F181 (2026-11-16, A3, addendum 1232): CL-716 G6-2 gates SCALE, the ramp and any T2 order above the pilot
     # refuse until it is met; pilot slots read the floor only (RULED, note under addendum 1231; 78942a67; vault 2b28a5f)
     "716": FOLDED_DONE,
