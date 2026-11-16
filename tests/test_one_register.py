@@ -1246,8 +1246,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d3a3a2eb6508a5c3bb1a7ffcb54a30fdc2e1093a"~~   # its pin, struck 2026-11-16 by the F49 / CL-582 fold below
 #: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F49 / CL-582 fold (A6, ledger addendum 1245; left since the pin d3a3a2e: CL-582; arrived: CL-733) MEASURED with tools/ratchet_pin.py at vault 79ce2eb~~   # struck 2026-11-16 by the F45 / CL-397, CL-581 fold below
 #: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F45 / CL-397, CL-581 fold below
-UNFOLDED_CL_BASELINE = 59   # 2026-11-16 by the F45 / CL-397, CL-581 fold (A10, ledger addendum 1247; left since the pin 79ce2eb: CL-397, CL-581; arrived: none) MEASURED with tools/ratchet_pin.py at vault 79ce2eb
-UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"
+#: ~~UNFOLDED_CL_BASELINE = 59   # 2026-11-16 by the F45 / CL-397, CL-581 fold (A10, ledger addendum 1247; left since the pin 79ce2eb: CL-397, CL-581; arrived: none) MEASURED with tools/ratchet_pin.py at vault 79ce2eb~~   # struck 2026-11-16 by the F128 / CL-694 fold below
+#: ~~UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"~~   # its pin, struck 2026-11-16 by the F128 / CL-694 fold below
+UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F128 / CL-694 fold (A4, ledger addendum 1252; left since the pin 79ce2eb: CL-694; arrived: CL-734, CL-735, CL-736, CL-737) MEASURED with tools/ratchet_pin.py at vault 8fdb55a
+UNFOLDED_CL_VAULT = "8fdb55a2f3ee5ae2f4032fe24c57e888f2daa89a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1837,6 +1839,7 @@ FOLDED_CL_IDS = frozenset({
     "725",    # FOLDED_DONE - the decay monitor refits a state refused for lack of observations once the record holds 200 (F11, addendum 1234, 9d5b3577)
     "693",    # FOLDED_DONE - the cut-over's pre-registered first read: tokens per call down about a third, no behavioural change detected; nothing built, R-CL693-1 PROVISIONAL (F173, addendum 1239)
     "246",    # FOLDED_DONE - the breadth screen leg reads BH at q 0.15, read weekly, as ruled; the literal 5% is reported beside it (F76, addendum 1244)
+    "694",    # FOLDED_DONE - the 32 hold-route instruments registered as R-CL694-1 ruled; S1-3 counts only hunted members (F128, addendum 1252, d6118f40)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)

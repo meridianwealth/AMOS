@@ -2782,6 +2782,9 @@ CL_DISPOSITION: dict = {
     # F76 (2026-11-16, A4, addendum 1244): CL-246 the breadth screen leg reads BH at q 0.15 over the
     # family's looks, read weekly, as ruled (note under addendum 1232); the literal 5% is reported (ed6aa38e; vault 8a35287)
     "246": FOLDED_DONE,
+    # F128 (2026-11-16, A4, addendum 1252): CL-694 the 32 hold-route instruments carry dated cost schedules as
+    # R-CL694-1 ruled; S1-3 counts only hunted members, R-F53-3 (b) (d6118f40; vault 0ac8f17)
+    "694": FOLDED_DONE,
 }
 
 
