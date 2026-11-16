@@ -101850,3 +101850,61 @@ FILES: tools/close_queue.py (`run_runner`, `_iso`); tests/test_cl611_rerun.py; a
 *Dated note under addendum 1222, 2026-11-16 (session amos-assistant) - CL-722 RULED.* CL-722 RULED by Hussain, *"a"*: R-L02-3's option (a), EB_HC as T1's expectation and stop-out basis, built after R-L02-1's replay shadow has data, no creation gate and the bar unset. Restated in the recorder's form; the full presentation is the R-L02-3 note above (4464ddc7), whose head named the row inside a parenthesis.
 
 *Dated note under addendum 1222, 2026-11-16 (session amos-assistant) - CL-04 (register row CR-REGIME-REACH): Hussain sends the regime-sizing multipliers to research, four-step method.* Read for him: the 2026-08-19 ruling's settled half ("a regime change obliges an exposure change - CONSTANT RISK, VARIABLE SIZE, with size scaling INVERSELY with regime volatility"); its unruled half, the multipliers per state (RISK_ON_TREND, RISK_OFF_TREND, HIGH_VOLATILITY_DISLOCATION), a capital decision nobody has proposed with research; the regime-exit monitor (`adaptive_apex/runtime/regime_exit.py`, AUC 0.846 / 0.753) built with no decision consumer, its recorder `scripts/cross_asset_loop.py` not running as of CL-123's last reading (not re-checked); and CL-719's finding today that late labels cannot be reliably caught, so any regime sizing carries its own lateness check against its own forward paper P&L first. Asked "Send CL-04 for that research?", Hussain answered: "yes". Routed: break-test candidate schemes (none, inverse-volatility scaling, fixed tiers, fragility-triggered cuts), research at the breaks, refine, simulate effect on drawdown and return for the held strategies (PSO and MCK's -51.6% / -59% included), check the cross-asset loop runs; one ask back with multipliers to rule.
+
+## Addendum 1223 — F01 CL-719 FIXED and CL-715 resolved by retirement: gate 1's regime-lag door is scoped to strategies that consume a regime label, recorded vacuous with its reason everywhere else, and the judge no longer measures or reads the class dial that read the holdout (session A2, worktree wt-A2; 2026-11-16)
+
+**Asked for.** CL-03 was re-opened by Hussain on its own condition, with CL-715 folded in. It was routed to A2 under his four-step method (ledger 2e00409a and a1a58fce) and logged through the door as CL-719 (vault 4db673d, repo c7e8d626). After the four steps (`research/R-CL719-regime-lag-door.md`), Hussain ruled option (A): "recommendation taken" (ledger 37c72257, cell written at vault 2c33f44a).
+
+**The defect, with its file and quote (R4).**
+- `adaptive_apex/research/robustness_gate.py` door 3 judged every strategy on *"median_lag_bars < median_hold_bars"*.
+- `scripts/loop_background.py` `judge_survivor` passed `median_lag_bars=dial` from `class_dial`. That is 0.0 on every class (CL-03), measured over the whole series including the holdout (CL-715).
+- The stale-share shadow ruled in its place (addendum 623) rejected 0 of 798 rows.
+
+**What the four steps found (the note, sections 1 to 4).**
+- The bound 0.25 is above everything reachable.
+- The door's truth, `smoothed_labels`, shares the filter's 20-bar trailing features. Against a KNOWN regime path the true stale share has median 0.142 and max 0.327, while the proxy ranks it at Spearman 0.17.
+- No series-only option reached R-I50's bar (hit at least 0.80, false-fail at most 0.20) on any seed of the pre-registered gate `scripts/mc_cl719_regime_lag_door.py` (8cfc6c35). The best reached about 0.40.
+- No judged strategy reads a regime label.
+
+**The gap (R3).** What was missing: any statement of WHICH decision of a strategy consumes a regime label. What the system did without it: it judged every strategy on a lag statistic that cannot fail, for a harm that has no path to the strategy's position. The one route that did state it, the hold route, faked the vacuity as a 0.0 lag.
+
+**Built (9e5049c7).**
+- `robustness_gate.assemble` gains `regime_consumer`:
+  - `None` records the door PASSED, with no value and no threshold, on branch `no_regime_consumer`, with a required reason;
+  - a name keeps the comparison and names the consumer in the reason;
+  - left unstated (`CONSUMER_UNSTATED`), the door reads exactly as before, so the calibration and measurement scripts move nothing.
+- `judge_survivor` states `regime_consumer=None` with `REGIME_LAG_SCOPE_REASON` and no longer calls `class_dial`. CL-715 is resolved by retirement: the holdout-reading dial is neither measured nor read by the judge. `class_dial` stays defined and is marked RETIRED. The stale-share shadow stays on `series[:dev_end_i]`.
+- `adaptive_apex/research/hold_route.py` states `regime_consumer=None`. ~~`median_lag_bars=0.0`~~ is struck.
+
+**What the mechanism does that the check does not require (R3).** It makes the consumer a stated fact on every judged row, so the day a regime-consuming decision is wired (the nested regime test's challenger, CL-04's sizing consumer), the door judges that strategy and only that one. Until then, the record says why the door is vacuous instead of pretending a lag was measured.
+
+**The pilot, stated honestly (found by amos-assistant, measured here).**
+- `adaptive_apex/research/pilot_test.py` kills a window spanning fewer than two FILTERED labels.
+- A late label can move that count. On known-regime windows (`scripts/measure_cl719_stale_share.py`, PILOT leg), 10 of 96 truly two-state windows read one label, and 62 of 104 one-state windows read two or more.
+- On the live pool, 648 pilots were killed on the label rule, 625 of them also on the trade count, so 23 turned on the label rule alone.
+- `REGIME_LAG_SCOPE_REASON` names the pilot as the one place the creation loop reads a filtered label. Whether that rule should change is a separate question.
+
+**Proof.**
+- **Plants:** `tests/test_cl719_regime_lag_scope.py`, 9 tests. 5 are RED on 4b602d82: the vacuous door, its required reason, the judge's stated consumer and named pilot, the judge no longer reading the dial, and the hold route. 2 pure twins are GREEN before and after: an unstated caller reads as before, and the shadow stays on the dev window. 2 twins need the new argument.
+- **Gate:** `scripts/mc_cl719_regime_lag_door.py`, R24, M1 to M4, seeds 7191, 7192 and fresh 20261114. The status quo hits 0. Scoping removes every rejection of a label-free strategy.
+- **Research:** graded and re-read: Lorden 1971, Moustakides 1986, SPC limits, Murphy 1993, Nystrup et al. 2018, Romero-Brufau 2015, Kaplan-Meier 1958. Against: Kerr 1998, Nosek 2018, Ang and Timmermann 2012.
+
+**A test edited (S2, by function identity).** `tests/test_cl135_dial_seed.py` `test_the_class_key_is_the_loops_own_two_lines`. The loop's two class-key lines no longer exist, so the test asserts their absence and the scoped call, and keeps the helper's mapping. 11 collected before and after.
+
+**Two consequences, each logged through the door and owned by A2.**
+- CL-723 (F34-LIVENESS-SCOPE, vault 3870a59, repo 5419f163): `HC.store_liveness` cannot be told a store was retired on purpose, so the two dial stores the judge stopped writing will read as stalled.
+- CL-724 (F38-REJUDGE-DIAL-RACE): the counterfactual re-judge still seeds the retired dial and refuses an unseeded class. It has refused nothing so far.
+
+LEFTOVERS: the retired dial stores will read as stalled to the liveness checker — `CL-723`
+
+LEFTOVERS: the counterfactual re-judge still seeds and enforces the retired class dial — `CL-724`
+
+LEFTOVERS: CL-721, the walk-forward and point-in-time replay wiring, is on A2's hand in this cluster — `CL-721`
+
+LEFTOVERS: the pilot's two-label kill reads filtered labels, which lateness can move — `LIMIT — 23 live kills turned on it alone, measured and named in the vacuous reason, and changing the pilot rule is a separate question not raised here`
+
+RULINGS: none asked in this addendum. The build carries out CL-719's ruling, option (A), recorded before it (ledger 37c72257, vault 2c33f44a).
+
+FILES. `adaptive_apex/research/robustness_gate.py`, `adaptive_apex/research/hold_route.py`, `scripts/loop_background.py` (`judge_survivor`, `class_dial`, `REGIME_LAG_SCOPE_REASON`), `tests/test_cl719_regime_lag_scope.py` (new), `tests/test_cl135_dial_seed.py` (`test_the_class_key_is_the_loops_own_two_lines`), `scripts/measure_cl719_stale_share.py`, `research/R-CL719-regime-lag-door.md` (all 9e5049c7); `scripts/mc_cl719_regime_lag_door.py` (8cfc6c35); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (c7e8d626, 5419f163, the door's lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: rows CL-719 (4db673d), CL-723 and CL-724 (3870a59).
+
+**Suite.** Focused (CL-706), 86 files: **1,639 collected, 1,637 passed, 1 skipped, 1 failed**. The failure is `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, naming `adaptive_apex/governance/clear_rule.py:124`, from bd42c7ad (A10, F172). It is a PEER failure, not this build's. The two files this build edited were re-run after the edit: 20 collected, 20 passed.
