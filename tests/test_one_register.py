@@ -1218,8 +1218,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"~~   # its pin, struck 2026-11-13 by the F175 / CL-696 fold below
 #: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-13 by the F175 / CL-696 fold (A4, ledger addendum 1217; left since the pin de88563: CL-696; arrived: none) MEASURED with tools/ratchet_pin.py at vault de88563~~   # struck 2026-11-16 by the F104 / CL-727 fold below
 #: ~~UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"~~   # its pin, struck 2026-11-16 by the F104 / CL-727 fold below
-UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F104 / CL-727 fold (A4, ledger addendum 1225; left since the pin de88563: CL-727, logged and folded inside the window; arrived: CL-719 to CL-726 and CL-728) MEASURED with tools/ratchet_pin.py at vault e2da9a7
-UNFOLDED_CL_VAULT = "e2da9a7d248b34d90dd48553ad808eecf322b728"
+#: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F104 / CL-727 fold (A4, ledger addendum 1225; left since the pin de88563: CL-727, logged and folded inside the window; arrived: CL-719 to CL-726 and CL-728) MEASURED with tools/ratchet_pin.py at vault e2da9a7~~   # struck 2026-11-16 by the F01 / CL-719 and CL-715 fold below
+#: ~~UNFOLDED_CL_VAULT = "e2da9a7d248b34d90dd48553ad808eecf322b728"~~   # its pin, struck 2026-11-16 by the F01 / CL-719 and CL-715 fold below
+UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F01 / CL-719 and CL-715 fold (A2, ledger addendum 1223; left since the pin e2da9a7: CL-715, CL-719; arrived: CL-729, CL-730) MEASURED with tools/ratchet_pin.py at vault 79f7fb8
+UNFOLDED_CL_VAULT = "79f7fb8d6cf03b3b51ea00b25e1703e0e722a02b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1771,6 +1773,8 @@ FOLDED_CL_IDS = frozenset({
     "711",    # FOLDED_DONE - a schedule declares its spread statistic, the drift reader reads it (F85, addendum 1219, feb4119f)
     "717",    # FOLDED_DONE - the live disk's free space is watched, a filling disk pages (F182, addendum 1218, 0070d78b)
     "701",    # FOLDED_DONE - a waiting ALONE claim reserves its place, a new claimant waits behind it (F91, addendum 1220, 24c2fdb5)
+    "719",    # FOLDED_DONE - the regime-lag door scoped to regime-label consumers (F01, addendum 1223, 9e5049c7)
+    "715",    # FOLDED_DONE - by retirement: the judge reads no class dial (F01, addendum 1223, 9e5049c7)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)
