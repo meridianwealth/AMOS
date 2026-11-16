@@ -103237,3 +103237,55 @@ LEFTOVERS: hold pass rows carry no f28 block, so T2's cost margin reads a gap fo
 RULINGS: none outstanding for CL-685, built as R-CL685-1 was ruled. CL-683 (R-CL683-1, ruled) and CL-684 (R-CL684-1, ruled) stay open in F168 for their builds.
 
 FILES. `adaptive_apex/reporting/trading_headline.py`, `scripts/loop_alerts.py`, `adaptive_apex/alerts/content.py`, `scripts/mc_cl685_trading_headline.py`, `artifacts/mc_cl685_trading_headline.json`, `tests/test_cl685_trading_headline.py` (11fe83fb); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1254 — Question register update applied as an overlay onto governance/question_register/, as Hussain instructed: 29 files changed, 55 added, the live STATUS.md kept; all three verifications pass; one answer's adjacent-lens pointer now names a different question (session A1, worktree wt-A1; 2026-11-16)
+
+**The instruction**, Hussain's, relayed verbatim by amos-assistant: *"apply question_register_update.zip as an overlay onto governance/question_register/ (A1 worktree via tools/worktree.py, safe_commit, ledger). Verify: lens_coverage.py exits 0 ("Below policy: none"); validate_answers.py rejects a temp {"question_id":"ZZ99"}; COVERAGE_TALLY.md shows "Missing: 0". Keep the live STATUS.md."*
+
+**The source.** `question_register_update.zip`, untracked in the shared tree, 604,818 bytes, 124 entries (101 files). It was extracted into an empty scratch folder. The three Python files were read in full before any ran, and each ran with `py -3.14 -I`. They read the register's own JSON. `governance/question_register/tools/lens_coverage.py` writes only with `--write`, which was not passed: its docstring reads "Flags any lens below policy: >=10 questions and a dedicated family." No secret pattern matched anywhere in the zip. The diff was read structurally (per question id, per key), not by size.
+
+**What the overlay changed (commit ab2fe349, 84 files).**
+
+- **Unchanged and not in the zip.** `STATUS.md` (kept as instructed), `COORDINATOR.md`, `answers/`, `proposals/`, `tests/`.
+- **Unchanged and byte-identical.** `governance/question_register/tools/hook_validate.py`, `existing/part3.json`, `existing/stage_T.json`.
+  - amos-assistant's relay called `governance/question_register/tools/hook_validate.py` NEW. It was already installed by a7d03a2f, identical byte for byte.
+- **Changed (29 files).**
+  - `AGENT.md` gains four sections: reference material, gap-triggered NEW- questions, lens coverage, and open decisions (IS-03, IS-08, IS-13, IS-20 and IS-25).
+  - `schema/answer_record.schema.json` gains the NEW- question fields, and an if/then rule that requires them.
+  - `governance/question_register/tools/validate_answers.py` gains the NEW- core checks: the five fields, and depth at most 3. It still refuses an unknown id: "use NEW-<n> for proposed questions".
+  - `index.json` gains:
+    - the families LF20 to LF23;
+    - `lens_coverage`, `lens_policy`, `open_decisions`, `reference` and `reference_rule`;
+    - a new `version`, and five `question_count` values.
+  - `existing/stage_00` and `existing/stage_A` to `existing/stage_S` gain `part2_extension`, `part2_variant_example` and `part2_variants_merged` on their questions. No question text changed.
+  - `families/LF09`, `LF12`, `LF15`, `LF17` and `LF19` gain questions.
+- **Added (55 files).** `COVERAGE_TALLY.md`, `governance/question_register/tools/lens_coverage.py`, `families/LF20.json` to `families/LF23.json`, and `reference/` (49 JSON files, about 1.9 MB).
+  - **Correction:** ab2fe349's commit message says "reference/ (51 JSON files". `git show --name-status ab2fe349` counts 49.
+
+**The three verifications, verbatim.**
+
+1. `py -3.14 -I -X utf8 governance/question_register/tools/lens_coverage.py` exit 0; its last two lines:
+   "452 questions scored across 23 LF families + 22 existing groups." / "Below policy: none".
+   - The run without `-X utf8` raised `UnicodeEncodeError: 'charmap' codec can't encode character '↔'`. The cause is the cp1252 console, not the tool's logic.
+   - `-I` ignores `PYTHONIOENCODING`, so `-X utf8` is the way to run it here.
+2. `governance/question_register/tools/validate_answers.py` on a scratch file holding `{"question_id":"ZZ99"}` exited 1. Its output ends with "unknown question_id ZZ99 (use NEW-<n> for proposed questions)" / "1 invalid line(s)".
+   - The live `answers/r20261111-b88fad4.jsonl` still reads "OK", exit 0.
+3. `COVERAGE_TALLY.md` line 3: "Source: fold-in Sheet, revision 100, 44 tabs, 8,448 rows. Checked row by row by ID on 2026-11-16. Missing: 0."
+
+**The finding, not changed (R4: file and quote).** In five families the zip REUSES an id.
+
+- **Which ids:** LF09.09, LF12.08, LF15.08, LF17.07 and LF19.07.
+- **What happened to them:** each held a "Double-down (converge)" question. That text moves to a new, higher id (for example, LF09.09's text is now LF09.13). The old id now holds a new probe: LF09.09 becomes "How large is the drop from in-sample to walk-forward to paper for each strategy?".
+- **The one record it reaches:** `answers/r20261111-b88fad4.jsonl` line 23, the answer to LF09.03, carries `"adjacent_lens_pointer": "LF09.09"`. That meant the paper-fill re-pricing question; it now names a different one.
+- **What was searched:** a grep of the register's answers, proposals, STATUS.md and COORDINATOR.md for the five ids found no other citation.
+- **No decision rests on the pointer**, so neither file was edited. Whether to re-point the record (append-only, so a new record) or to keep ids stable in the register's source is the register owner's call.
+
+**The commit route.**
+
+- **Refused first:** "would REVERT ... line(s) a commit since your base added", against the claim's recorded base ec3fa724.
+- **Why it was not a peer conflict:** that base predates the register's install (a7d03a2f). The "reverted" lines are the same keys gaining a trailing comma, because a new key follows them. The structural diff shows no key or question removed.
+- **The landing:** with `--base` set to this worktree's HEAD 61baaefe, which already held every register commit (a7d03a2f, 2e900207, 3cb51a9c). The shared tree's register then read equal to HEAD.
+
+RULINGS: none asked; one instruction carried out as given. The id-reuse finding is stated for the register owner; it needs no ruling to stand.
+
+FILES. `governance/question_register/` (84 files in ab2fe349, listed above), `MILESTONE_LEDGER.md` (this addendum).
