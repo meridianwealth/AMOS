@@ -1216,8 +1216,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "de1a929a814ce7c319abc83a8bff742fd4f28b26"~~   # its pin, struck 2026-11-13 by the F91 / CL-701 fold below
 #: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-13 by the F91 / CL-701 fold (A2, ledger addendum 1220; left since the pin de1a929: CL-701; arrived: none) MEASURED with tools/ratchet_pin.py at vault de88563~~   # struck 2026-11-13 by the F175 / CL-696 fold below
 #: ~~UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"~~   # its pin, struck 2026-11-13 by the F175 / CL-696 fold below
-UNFOLDED_CL_BASELINE = 61   # 2026-11-13 by the F175 / CL-696 fold (A4, ledger addendum 1217; left since the pin de88563: CL-696; arrived: none) MEASURED with tools/ratchet_pin.py at vault de88563
-UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"
+#: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-13 by the F175 / CL-696 fold (A4, ledger addendum 1217; left since the pin de88563: CL-696; arrived: none) MEASURED with tools/ratchet_pin.py at vault de88563~~   # struck 2026-11-16 by the F104 / CL-727 fold below
+#: ~~UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"~~   # its pin, struck 2026-11-16 by the F104 / CL-727 fold below
+UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F104 / CL-727 fold (A4, ledger addendum 1225; left since the pin de88563: CL-727, logged and folded inside the window; arrived: CL-719 to CL-726 and CL-728) MEASURED with tools/ratchet_pin.py at vault e2da9a7
+UNFOLDED_CL_VAULT = "e2da9a7d248b34d90dd48553ad808eecf322b728"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1790,6 +1792,7 @@ FOLDED_CL_IDS = frozenset({
     "135",    # FOLDED_DONE - the re-judge's class dials are seeded before the pool, never raced by workers (F38, addendum 1214)
     "710",    # FOLDED_DONE - the hold route's g3 is written in the one persisted shape the resolution ledger reads (F180, addendum 1208)
     "696",    # FOLDED_DONE - no exit variant helps the reversion rules; researched, nothing built, R-CL696-1 PROVISIONAL (F175, addendum 1217)
+    "727",    # FOLDED_DONE - G4 skips only an exact reviewed finding listed with its ruling; any other hit still refuses (F104, addendum 1225)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)

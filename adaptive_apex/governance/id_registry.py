@@ -2746,6 +2746,9 @@ CL_DISPOSITION: dict = {
     # reversion rules: time exits and a 2-sigma stop all lower Sharpe on 330 instruments. R-CL696-1 is
     # PROVISIONAL (65cad264; vault 7b13511)
     "696": FOLDED_DONE,
+    # F104 (2026-11-16, A4, addendum 1225): CL-727 G4 skips only an exact reviewed finding listed with its
+    # ruling (Hussain "1", ledger note e0247061); any other hit still refuses (218315e5; vault e2da9a7)
+    "727": FOLDED_DONE,
 }
 
 
