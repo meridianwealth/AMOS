@@ -79,3 +79,23 @@ Added under the hand A10 passed to A9. It is the inventory Hussain asked for bef
 3. **Under D1, none of these move.** The close writes the same literals the builders write today. D1's cost is the commit identity (decision 3), plus the lock-serialised apply.
 
 This does not decide D1 or D2. It sizes D2's build at about eight call sites plus two gates, against D1's one governance change. It goes to Hussain with the graded sources, the simulation and the plants, which are still owed (see the hand's progress).
+
+## Graded sources (session A9, 2026-11-16)
+
+| # | Source | Grade | What it says here |
+|---|---|---|---|
+| 1 | Shapiro, Preguica, Baquero, Zawirski, "Conflict-free Replicated Data Types", SSS 2011 | **A** (peer-reviewed; replicated across the CRDT literature and in production stores) | A grow-only set merged by union needs no coordination. D2's fold files are exactly that: each cluster adds its own file, and the reader unions them. That is why D2 has no wait and no collision by construction. |
+| 2 | Ananthanarayanan et al. (Uber), "Keeping master green at scale", EuroSys 2019, doi 10.1145/3302424.3303970 | **A** (peer-reviewed; extended by "CI at Scale", ICSE 2025) — **argues the other way** | A serial submit queue that applies only changes that pass is how a busy monorepo keeps its mainline green. That is D1's shape: the runner applies only on CLOSED, serially. It supports D1's guarantee, at the cost of a serialised actor and its identity. |
+| 3 | GitLab, "Solving GitLab's changelog conflict crisis" (2018 blog) and the later move to Git commit trailers (gl-infra delivery issue 1564) | **B**: practitioner-measured, published by a vendor selling the product it describes | One shared file every change edits produced constant merge conflicts. One YAML file per change removed them, which is D2's shape. GitLab later retired the per-file folder for trailers native to git, so per-file fragments carried their own overhead. |
+| 4 | towncrier (Twisted project) news fragments | **B**: practitioner tool; its maintainers sell nothing | One fragment file per change, compiled at release. The compile step DELETES the fragments: a periodic compaction, which is D2a's literal-moving compaction. |
+| 5 | Commit-trailer folds (GitLab's successor shape) | **E**, worth pre-registering only if D2 fails | Rejected for now on our own constraint: a release export (`git archive`) carries no history, so an import-time reader of trailers would see nothing. |
+
+**Decided on A:** both designs have an A source. D2 (1) removes the shared write; D1 (2) serialises it. **B shapes it:** the per-file pattern works in practice (3, 4), and the compaction step (4) is how a literal ratchet would be kept under D2a.
+
+## Pre-registration (session A9, 2026-11-16): `scripts/mc_cl676_fold_designs.py`
+
+Committed BEFORE its gate run.
+- It compares D0 (today), D1, D2a and D2b on one event stream per world.
+- The inputs are measured on the live record: close outcomes (41/36/9 of 86) and about 14 submissions a day. Claim waits on the fold files, 11-10 to 11-16, were 101 of 133.
+- The criteria K1 to K3 and the four plants are in its docstring.
+- One smoke run, seed 1 and 2 worlds, written to the scratchpad, was made before this commit, only to prove the script runs. No gate seed was run.
