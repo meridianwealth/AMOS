@@ -141,3 +141,28 @@ snapshotted, with the anchor built and `HEAL_POLICY = "off"`. Turning the heal o
 - LOST_FOR_GOOD: cited receipts on neither the final chain nor the mirror.
 - DANGLING_AFTER_SYNC: cited receipts missing after one more backfill at the world's end.
 They are reported for the fresh seeds and the fixed seeds, and the run is recorded under its own name.
+
+## Amendment 5 (2026-11-16, a section 46.3 repair of H1's READING; RULED by Hussain, "1", CL-565, ledger 266a429c)
+
+**What changes.** H1 is read as **DANGLING_AFTER_SYNC = 0**: no cited receipt is missing after one more backfill at
+the world's end. Before this amendment it was read as DANGLING = 0 on the raw disk at the world's end, before any
+writer ran a sync. The old reading is still reported beside the verdict as `worlds_dangling_at_end`, descriptive
+only. H2 to H5, D1, the plants, the arms and the worlds are unchanged.
+
+**Why, from the record and not from a new run.** Amendment 4 found by trace that every cited receipt missing at a
+step's end was back at the next step's end. The failures are rewinds on a world's last step, and no local design
+can heal them before the world ends, because git runs no hook for reset, clean or stash. Under the old reading H1
+was RED on every run while the chain behaved as ruled (R-CL404-2, addendum 927, which kept H1's wording "until a
+section 46.3 repair rules otherwise"). On the committed records the H arm reads 24/300 and 28/300 at the end and
+0 after the sync, with 0 lost for good. R reads 174, T 299 and U 300 after the sync too, so the arms still separate.
+
+**What H1 can still catch.** Both H1 plants (`no-anchor`, `auto-accept`) lose receipts for good. Driven through
+`run_world` with no change, on seed 20261027, 40 worlds each, they fail the new reading on 20 of 20 even worlds
+(research/R-F118-station3-2026-11-16.md section 2, measured before the ruling).
+
+**What it stops scoring.** A reader between a rewind and the next append sees a cited receipt missing. In
+production the sync runs inside every `append` and `append_once`, so that window is at most one tester cycle.
+
+**Order of acts.** The reading was proposed in amendment 4 (2026-10-27), before the plants were run against it.
+The ruling came on 2026-11-16, and this amendment and the gate's change land as one section 46.3 act, never in
+the same act as a build (R3). The gate is re-run after this amendment and recorded under its own name (`_a5`).

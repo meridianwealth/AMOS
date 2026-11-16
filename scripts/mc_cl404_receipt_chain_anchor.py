@@ -356,6 +356,32 @@ def run_world(arm, seed, w, plant=None, trace=None):
 
 
 # ------------------------------------------------------------ the verdict
+def h1_verdict(even) -> dict:
+    """H1 over the even worlds (no divergence plant), as repaired by amendment 5.
+
+    H1 reads DANGLING_AFTER_SYNC: no cited receipt is missing after the next
+    sync. Before amendment 5 it read DANGLING, the raw disk at the world's
+    end, before any writer ran a sync. That reading is kept here as
+    `worlds_dangling_at_end`, DESCRIPTIVE ONLY and deciding nothing.
+
+    *Dated note, 2026-11-16 (F118 / CL-565, session A7; a section 46.3 repair
+    RULED by Hussain, "1", ledger 266a429c):* amendment 4 found by trace that
+    every receipt missing at a world's end was back at the next sync, so H1 was
+    RED on every run while the chain behaved as ruled (R-CL404-2, addendum 927).
+    Both H1 plants (no-anchor, auto-accept) lose receipts for good, so they
+    still fail it. What this reading stops scoring: a reader between a rewind
+    and the next append, at most about one tester cycle. The repair is its own
+    act, never in the same act as a build (R3).
+
+    A world with no DANGLING_AFTER_SYNC never reached its end-of-world sync,
+    and fails H1: an unmeasured world is never read as a clean one."""
+    failed = [m for m in even if m.get("DANGLING_AFTER_SYNC") != 0]
+    return {"ok": bool(even) and not failed,
+            "worlds_failed": len(failed),
+            "reads": "DANGLING_AFTER_SYNC (amendment 5)",
+            "worlds_dangling_at_end": sum(1 for m in even if m["DANGLING"])}
+
+
 def _sign_p(plus, minus):
     """One-sided sign test: P(X >= plus | n = plus + minus, 1/2)."""
     nn = plus + minus
@@ -379,8 +405,7 @@ def run(seeds, plant=None):
     H = worlds["H"]
     even = [m for i, m in enumerate(H) if (i % nw) % 2 == 0]
     odd = [m for i, m in enumerate(H) if (i % nw) % 2 == 1]
-    res["H1"] = {"ok": all(m["DANGLING"] == 0 for m in even),
-                 "worlds_failed": sum(1 for m in even if m["DANGLING"])}
+    res["H1"] = h1_verdict(even)
     res["H2"] = {"ok": all(m["INVENTED"] == 0 for m in H),
                  "worlds_failed": sum(1 for m in H if m["INVENTED"])}
     res["H3"] = {"ok": all(m["FALSE_REFUSALS"] == 0 for m in H),
