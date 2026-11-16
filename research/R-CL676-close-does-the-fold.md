@@ -148,3 +148,37 @@ Break test of the proposal (the seven items):
 - **Cost:** the runner's apply adds seconds per CLOSED close.
 - **A settled ruling it re-opens:** 28.F's session binding is AMENDED for one named actor. That is why it is Hussain's.
 - **A module it duplicates:** none. It reuses `ratchet_pin` and `fold_clusters`.
+
+## RULED and the build design (session A9, 2026-11-16)
+
+**Ruling:** CL-676 RULED by Hussain, "yes" (ledger 1493bd2b, relayed by amos-assistant). The close runner folds a PASSED cluster and commits under its own declared name. Builders commit only their fold note. Every existing check on the four files is kept.
+
+**What a fold writes today** (measured over the eight folds landed today: 051f5e7e, 0f304346, 56a56b98, 7286da73, 820763e3, 4d091871, e5d4cdc9 and their addenda):
+- `CL_DISPOSITION["N"] = "FOLDED_DONE"` (or a register row id) in `adaptive_apex/governance/id_registry.py`;
+- `N` added to `FOLDED_CL_IDS` in `tests/test_one_register.py`;
+- the ratchet pair `UNFOLDED_CL_BASELINE` / `UNFOLDED_CL_VAULT`, re-measured with `tools/ratchet_pin.py measure` at the vault HEAD;
+- a vault register cell, in a separate repository.
+
+`fold_clusters` and the benchmark's `FAULT_CLASS` are written at LOGGING time by the door (`tools/log_fault.py`), not at fold time, so the fold itself touches two code files.
+
+**The build, in steps, each proven before the next:**
+1. **Fold note:** `adaptive_apex/governance/fold_notes/<CLUSTER>.json`, one NEW file per cluster, committed by the builder. It holds `{cluster, session, addendum, dispositions: {"N": "FOLDED_DONE" | row id}}`. A schema reader refuses an id that is not an open CL row of that cluster.
+2. **Applier:** `adaptive_apex/governance/fold_apply.py`, PURE. It maps (note, the two files' text, measured pin) to the new text.
+   - It is idempotent by id: an id already in `CL_DISPOSITION` with the same value is skipped, and one with a different value REFUSES.
+   - It is byte-proved: only the inserted lines and the struck-and-replaced pin pair differ.
+   - The pin comes from `ratchet_pin`'s own measure, never computed.
+3. **Runner step:** in `tools/close_queue.py`'s runner, after a close is written CLOSED and under the runner lock (serial by construction), it applies that cluster's note and commits through `safe_commit` under the declared identity `close-runner`.
+   - A moved HEAD retries on the new head, bounded.
+   - A note left unapplied is VISIBLE: a health line names a CLOSED cluster whose note ids are not in `CL_DISPOSITION`.
+4. **Commit identity:** `session_binding.route_refusal` admits exactly one declared non-session name, `close-runner`, and only from a process the runner lock names. That is the one amendment to 28.F's binding, as ruled. Every other refusal is unchanged.
+5. **The vault cell** stays as it is today: the ruling names the code files, and the vault is a separate repository. It is carried as a LEFTOVER for the assistant, not decided here.
+
+**Plants (the four break items, on the REAL applier and runner):**
+- a NOT CLOSED close writes nothing;
+- a re-run after DIED does not write twice;
+- two finishes together do not lose an update;
+- the pin is the measured value.
+
+Each plant gets a GREEN twin.
+
+**Checks kept unchanged:** `test_a_planted_unfolded_fault_is_caught` (equality at the pin), `test_the_unfolded_fault_set_may_only_shrink`, the exact `FOLDED_CL_IDS` tests and `test_the_fault_disposition_map_does_not_invent_faults`.
