@@ -103076,3 +103076,39 @@ LEFTOVERS: test_cl115_cited_rulings red at HEAD on A10's scripts/mc_f45_root_and
 RULINGS: none owed. PROVISIONAL, for Hussain through amos-assistant: the shipped-path gate's pre-registered two-sided band reads RED on its LOW side. I recommend that the gate's next version grade a leak one-sided, as WFR minus H, with the plant as its RED. Break-test: on these runs WFR minus H is +0.003 and +0.004, and the plant gives +0.043. A drop-not-zero fold is also chosen a priori (basis in fold_refit's docstring).
 
 FILES: adaptive_apex/research/fold_refit.py; scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`); scripts/mc_cl697_fold_refit.py; artifacts/mc_cl697_fold_refit.json; tests/test_cl697_fold_refit.py; research/R-CL697-sample-size-and-basket.md.
+
+## Addendum 1250 — F118-RELEASE-GATE-CLEARING, part 6: CL-565, CL-626, CL-585, CL-586 and CL-735 FIXED; five gates leave the carried set; CL-547 found FIXED by 472fafc7 (session A7, worktree wt-A7)
+
+**Dispatched** from batch B-3c (Hussain, 2026-11-16, "yes"). The station-3 research is `research/R-F118-station3-2026-11-16.md` (5c8dcf5b). It made the two rulings presentable, and both came back today: CL-565 "1" (266a429c) and CL-626 "recommended" (e2a0024c). Each section 46.3 repair landed as its own act, never in the same act as a build (R3).
+
+**Built.**
+- **CL-626** (d93dff5a): `scripts/mc_f57_proxy_fidelity.py`'s CURRENCY-BLIND arm alarms on a twin gap above `TOL_IDENTITY` = 1e-9, chosen a priori, between the twin's largest float noise (2.86e-14) and the smallest plant gap (9.77e-4) over 638 seeds. Under the old 0.05 line the plant was quiet on 47 of 638. The gate is GREEN on `--run-on 2026-11-10` (the row's seed) and on 2026-11-16: 15 of 15 plants, 0 of 15 twins. Note `research/R-CL626-currency-blind-identity.md`.
+- **CL-565** (f66eab7c): amendment 5 of `artifacts/mc_cl404_receipt_chain_anchor/preregistration.md`. H1 reads `DANGLING_AFTER_SYNC` through `h1_verdict`, which fails a world with no such measure; the end-of-world reading is kept, descriptive only. Record `gate_seeds_20261027_404_7_a5.json`: VERDICT GREEN. The arms (at the end / after the sync / lost) read H 24/0/0, R 174/174/0, T 299/299/299 and U 300/300/300. Plants no-anchor and auto-accept read RED on H1, 20 worlds each. Note `research/R-CL565-h1-after-sync.md`.
+- **CL-585** (084b0b47): `scripts/mc_cl394_ruled_negation.py` scores N6 and N7 on the ledger at `N7_PIN` (cd3ad9c1), the gate's own N5 form, and LISTS live growth under `since_pin` (CL-542, ADD-1184.note7). Before: RED, 6 of 7. After: GREEN, 7 of 7. `--plant-old` reads RED, 3 of 7.
+- **CL-586** (084b0b47): the crash was in `i2` (via `_ibkr`, every registry instrument priced as of 2026-10-26), not in `_book` as the row placed it. R4 clause (a): both owners were right, and both inputs were live. I2 and I4 now price only schedules in force and recorded by KNOWN; `ibkr_after_pin` lists 5. The decision prices the book frozen from the GREEN r928 record (`artifacts/mc_f93_fx_conversion/book_r928.json`); the live book is listed, 33 new and 11 changed. GBPUSD is read through `live_root`, and an empty window is UNMEASURED (exit 2). Note `research/R-CL585-586-pinned-oracles.md`.
+- **CL-735** (logged by this session through the door: vault 501ba58, repo 3673ed71; built 26dded17, prediction af1ff659 committed first): the CL-586 repair let mc_f93 reach a verdict, and it read RED on I8. CL-399's fix (e57bf3be) had split ISUS's 1,025-character gap string into six sentences, and their `" ".join` equals the old text exactly. I8 now compares `gap_text`, which is exact on every character. Seeds 20261026 and 20261116 both read GREEN, 11 of 11, plants 11 of 11 RED. Note `research/R-CL735-f93-i8-gap-shape.md`.
+
+**What it does that the check does not require.** Each pinned gate prints what the live record moved since its pin (`since_pin`, `live_book_since_pin`, `ibkr_after_pin`), so the growth that used to read as RED is still seen, as a list. mc_f93 reads its cache through the live-root resolver, and an unreadable input is UNMEASURED rather than a crash, which is why it now runs from a worktree.
+
+**Carried set.** `config/promotion_carried.json` loses mc_f57 (CL-626), mc_cl404 (CL-565), mc_cl394 (CL-585) and mc_f93 (CL-586, CL-735), going from 42 to 38 entries. Each removal is noted in its `seeded` text.
+
+**CL-547 is FIXED by a later row that does not name it.** F179 / CL-709 (472fafc7) made `creation_funnel._ledger_rows` read the judgement ledgers whole (station-3 note, section 1). No build is owed. It goes to the fold with CL-579, CL-589, CL-590 and CL-613, which were fixed earlier and are unfolded.
+
+**Suite (focused, by the 2026-11-13 FIX_DRILL rule).** CL-626: 18 collected, 18 passed; promotion tests 137/137. CL-565: 142/142. CL-585 and CL-586: 85/85. CL-735: 72/72. No full closure set was run (not owed before landing).
+
+**For Hussain.** One provisional, CL-735: I8's reading is repaired under R-F118-1's ratified four-clause test, self-resolved. The pre-registration's amendment 1 already said that a re-split of the same text is not a change, and the comparison stays exact on the characters. It goes to amos-assistant with its break test.
+
+LEFTOVERS: CL-469's open question from addendum 1015 (whether J5's 10x bar must hold under full machine load) is held by amos-assistant since addendum 1080 — `RULING CL-469`
+LEFTOVERS: the sweep-start aux producers not isolated in the world (one repair closes both rows) — `CL-551`
+LEFTOVERS: the four live-lane tests that assume their own tree is live — `CL-587`
+LEFTOVERS: the import-closure test counts what the sealed lane injects — `CL-596`
+LEFTOVERS: the nightly smoke timeout under gate load — `CL-597`
+LEFTOVERS: git exit 128 in a gate's scratch repository, cause not located — `CL-550`
+LEFTOVERS: CL-627's git-scratch gates, the same act as CL-550 — `CL-627`
+LEFTOVERS: CL-562's runtime half, a solo budget not yet measured — `CL-562`
+LEFTOVERS: the AMD_US sidecar's writer not located — `CL-631`
+LEFTOVERS: CL-612 shares CL-551's repair — `CL-612`
+LEFTOVERS: mc_f93's decision moves in the third decimal on D_EXPL and D_MAX because the live GBPUSD cache was revised, and the verdict does not depend on it — `LIMIT — the series is read live and not pinned by bytes`
+
+RULINGS: CL-565 RULED by Hussain, "1" (ledger 266a429c), built; CL-626 RULED by Hussain, "recommended" (ledger e2a0024c), built; self-resolved: CL-735's I8 reading, PROVISIONAL, under R-F118-1 (addendum 939).
+FILES: scripts/mc_f57_proxy_fidelity.py; scripts/mc_cl404_receipt_chain_anchor.py; artifacts/mc_cl404_receipt_chain_anchor/preregistration.md; artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7_a5.json; scripts/mc_cl394_ruled_negation.py; scripts/mc_f93_fx_conversion.py; artifacts/mc_f93_fx_conversion/book_r928.json; config/promotion_carried.json; tests/test_cl626_currency_blind_identity.py; tests/test_cl565_h1_after_sync.py; tests/test_cl585_cl394_pinned_ledger.py; tests/test_cl586_f93_pinned_book.py; tests/test_cl735_f93_i8_gap_shape.py; research/R-CL626-currency-blind-identity.md; research/R-CL565-h1-after-sync.md; research/R-CL585-586-pinned-oracles.md; research/R-CL735-f93-i8-gap-shape.md; MILESTONE_LEDGER.md (this addendum).
