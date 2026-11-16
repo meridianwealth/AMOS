@@ -2582,6 +2582,9 @@ CL_DISPOSITION: dict = {
     # F181 (2026-11-16, A3, addendum 1232): CL-716 G6-2 gates SCALE, the ramp and any T2 order above the pilot
     # refuse until it is met; pilot slots read the floor only (RULED, note under addendum 1231; 78942a67; vault 2b28a5f)
     "716": FOLDED_DONE,
+    # F172 (2026-11-16, A10, addendum 1241): CL-692 one cluster per context window, enforced at the claim:
+    # a second BUILD claim in one context is refused, routed to Hussain, under his switch (bd42c7ad, 3077a2e2; vault fdd7e8e)
+    "692": FOLDED_DONE,
     # F80 (2026-11-13, A9, addendum 1201): CL-280 an IBKR Flex statement closes the capture hole its own period
     # covers, its fills held and its window recorded; CL-712 the venue book reads every held IBKR fill in the
     # venue's own form (586d0d8d; door a6ac2f38; vault b7733104, a35d754)

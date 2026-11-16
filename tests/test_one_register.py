@@ -1234,7 +1234,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9e5fe29bc69afe30a59d87c82f087abc8a46cf90"~~   # its pin, struck 2026-11-16 by the F34 / CL-723 fold below
 #: ~~UNFOLDED_CL_BASELINE = 65   # 2026-11-16 by the F34 / CL-723 fold (A5, ledger addendum 1238; left since the pin 9e5fe29: CL-723; arrived: none) MEASURED with tools/ratchet_pin.py at vault 102f84f~~   # struck 2026-11-16 by the F191 / CL-730 fold below
 #: ~~UNFOLDED_CL_VAULT = "102f84f7a9817e822c2c209bdc6e71910430d1b3"~~   # its pin, struck 2026-11-16 by the F191 / CL-730 fold below
-UNFOLDED_CL_BASELINE = 64   # 2026-11-16 by the F191 / CL-730 fold (A3, ledger addendum 1240; left since the pin 102f84f: CL-730; arrived: none) MEASURED with tools/ratchet_pin.py at vault 102f84f
+#: ~~UNFOLDED_CL_BASELINE = 64   # 2026-11-16 by the F191 / CL-730 fold (A3, ledger addendum 1240; left since the pin 102f84f: CL-730; arrived: none) MEASURED with tools/ratchet_pin.py at vault 102f84f~~   # struck 2026-11-16 by the F172 / CL-692 fold below
+#: ~~UNFOLDED_CL_VAULT = "102f84f7a9817e822c2c209bdc6e71910430d1b3"~~   # its pin, struck 2026-11-16 by the F172 / CL-692 fold below
+UNFOLDED_CL_BASELINE = 63   # 2026-11-16 by the F172 / CL-692 fold (A10, ledger addendum 1241; left since the pin 102f84f: CL-692; arrived: none) MEASURED with tools/ratchet_pin.py at vault 102f84f
 UNFOLDED_CL_VAULT = "102f84f7a9817e822c2c209bdc6e71910430d1b3"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1801,6 +1803,7 @@ FOLDED_CL_IDS = frozenset({
     "704",    # FOLDED_DONE - the G6-2 bound taken once over a pre-registered 1,260-bar window, allocator refuses non-SIZED (F178, addendum 1203)
     "730",    # FOLDED_DONE - one hand per session at the writer, the door's draft and the nightly (F191, addendum 1240)
     "716",    # FOLDED_DONE - G6-2 gates scale: the ramp and any T2 order above the pilot refuse until it is met (F181, addendum 1232)
+    "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)
