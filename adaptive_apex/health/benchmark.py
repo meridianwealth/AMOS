@@ -1959,6 +1959,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-736": "K10",
     # mc_f93 I8 re-join handles one shape of the ISUS gap fix only (F118, A7)
     "CL-735": "K05",
+    # the lock says the closure is complete; the code depends on tzdata
+    # outside it (two owners of one fact disagree)
+    "CL-734": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1481,7 +1481,7 @@ CLUSTERS = (
     Cluster(
         key="F112-RELEASE-INTERPRETER-ISOLATION",
         mechanism="a release shares the one system interpreter with every session, so an install changes live behaviour; a per-release virtual environment would make the release's packages its own",
-        rows=("385",),
+        rows=("385", "734"),
         founded_on=("385",),
         files=("adaptive_apex/governance/release.py", "tools/release.py", "scripts/daemon_manager.py"),
         tier=3,
