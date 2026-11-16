@@ -1982,6 +1982,19 @@ FAULT_CLASS: Dict[str, str] = {
     # the bucket verdict has only ever read UNMEASURED and under this cut
     # cannot read anything else
     "CL-744": "K01",
+    # criterion changed without its version bump: milestone history pools two
+    # criteria
+    "CL-745": "K05",
+    # ruled section 42 instruments with no reader
+    "CL-746": "K09",
+    # stale stage-exit reading with no scheduled re-run: S1-4
+    "CL-747": "K04",
+    # ratified H45 gate measurement built, never called
+    "CL-748": "K03",
+    # backup pushed but never test-restored
+    "CL-749": "K17",
+    # claim refusal reads a stale worktree register, names no sync
+    "CL-750": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -945,7 +945,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740"),
+        rows=("154", "740", "745", "746", "747"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
@@ -1269,7 +1269,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
@@ -1404,7 +1404,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368", "472", "727"),
+        rows=("368", "472", "727", "749"),
         founded_on=("368",),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
@@ -2107,6 +2107,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/commit_guard.py", "adaptive_apex/governance/ledger_stage.py"),
         tier=2,
         note="Reported by A9 2026-11-16; the byte is in addendum 1241 (A10, 3077a2e2). Guard first; the byte's removal is Hussain's to rule. DECLINED PROPOSALS at intake — F140-CLOSE-COST: its mechanism is the close's cost and queue; this is the commit route accepting a control byte in a text record; F21-GOVERNANCE-TOOLING: its mechanism is done_index and the fold tools reading BUILT claims from prose; this is a byte-level guard on what the commit route lands; F36-STAGE-REPORT-NOTES: its mechanism is the stage report's notes; this is the ledger's raw bytes on the commit route.",
+    ),
+    Cluster(
+        key="F193-GATE-MEASUREMENT-UNCALLED",
+        mechanism="the ratified H45 measurement of the judge's doors on live cells is built but no loop, nightly or check calls it, so false rejections at the doors are never measured",
+        rows=("748",),
+        founded_on=("748",),
+        files=("adaptive_apex/health/gate_measurement.py", "adaptive_apex/health/full_assurance.py"),
+        tier=2,
+        note="logged by amos-assistant 2026-11-16 from live-review batch 2 DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: its mechanism is the promotion line and session-to-tree binding; this is an unwired health measurement that shares only the full_assurance inventory; F86-WORK-ORDER-RETIREMENT: its mechanism is retiring health work orders; this is a measurement that never runs.",
     ),
 )
 
