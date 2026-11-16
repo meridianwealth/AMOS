@@ -1,0 +1,40 @@
+{
+ "gate": "mc_cl685_trading_headline",
+ "seeds": [
+  7,
+  11,
+  685
+ ],
+ "worlds": 60,
+ "plant_red_at": 0.5,
+ "miss_rate": {
+  "7": {
+   "green": 0.0,
+   "last-row": 1.0,
+   "no-asof": 0.9666666666666667,
+   "pooled": 0.95
+  },
+  "11": {
+   "green": 0.0,
+   "last-row": 0.9833333333333333,
+   "no-asof": 0.9333333333333333,
+   "pooled": 0.9833333333333333
+  },
+  "685": {
+   "green": 0.0,
+   "last-row": 0.9666666666666667,
+   "no-asof": 1.0,
+   "pooled": 0.95
+  }
+ },
+ "verdict": "GREEN",
+ "R24": {
+  "red": [
+   "last-row: trades read from the LAST row of each (strategy, last_date) step; a replay writes 0, so a traded step whose last row is a replay reads 0 (measured 2026-11-16: 5 trades against 66)",
+   "no-asof: rows and passes dated after the week's Sunday are read, so a headline for a closed week moves when later records land",
+   "pooled: hold and timing trades and passes counted together, so the ruled split (timing and hold apart) is lost"
+  ],
+  "green": "the shipped reader: max per step, as of the week's Sunday, hold apart",
+  "decision": "adopt iff GREEN matches truth on every world of every seed and each plant misses truth on >= PLANT_RED_AT of worlds on every seed"
+ }
+}

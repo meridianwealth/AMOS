@@ -259,7 +259,12 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
     if hour >= queue.DIGEST_HOUR and not ob.activity_sent(ob.read(root), day):
         from adaptive_apex.alerts import activity
         act_lines, act_day = activity.section(root, day=day)
-        text = content.render_activity([ln.text for ln in act_lines], data_day=act_day)
+        # F168 / CL-685 (R-CL685-1, ledger note under addendum 1250): on a Monday the
+        # activity message OPENS with the weekly trading headline, five counts for the
+        # ISO week just ended; on any other day `head_lines` is empty
+        from adaptive_apex.reporting import trading_headline
+        text = content.render_activity(trading_headline.head_lines(root, day=day)
+                                       + [ln.text for ln in act_lines], data_day=act_day)
         base = {"at": now, "day": day, "key": f"digest:{day}:activity", "tier": rules.P2, "data_day": act_day}
         bad = content.violations(text, secrets)
         if bad:

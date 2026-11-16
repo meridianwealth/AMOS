@@ -14,6 +14,15 @@ Three refusals, each structural (a check on the BODY, not a promise by the autho
      nightly report's own words. `render` additionally refuses a body carrying
      the gate's own em-dash mark beside a digit pattern that looks like a Sharpe
      (a belt for the braces), see `WITHHELD_SHAPE`.
+     *Dated amendment, 2026-11-16 (F168 / CL-685, R-CL685-1 RULED by Hussain,
+     ledger note under addendum 1250, e44a4864; this is the R-CL514-1 (ii)
+     amendment that ruling reserved):* the weekly trading headline
+     (`adaptive_apex/reporting/trading_headline.py`), and ONLY it, reads strategy
+     metrics: forward equity paths through `evidence_sizing`, to COUNT legs whose
+     early lower-95 bound and whose G6-2 bound are above zero. It prints those
+     COUNTS and never a strategy's figure, so the canary of
+     `scripts/mc_f129_activity_feed.py` and `WITHHELD_SHAPE` still hold. Every
+     other renderer stays under rule 3 as written.
 
 Every body is dated by the DATA's day (the day the record it describes carries),
 never by the clock (CL-72) — the caller passes `data_day`; HTML-escaped for
