@@ -1954,6 +1954,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-732": "K03",
     # regime sweep reads a frozen crypto price file nothing refreshes
     "CL-733": "K04",
+    # mc_f93 I8 re-join handles one shape of the ISUS gap fix only (F118, A7)
+    "CL-735": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
