@@ -270,7 +270,7 @@ CLUSTERS = (
                   "gates need are recomputed or absent; and the judged-row "
                   "files are not the full judgement record (29 held-out "
                   "batches were never resolved)",
-        rows=("49", "69", "87", "502"),
+        rows=("49", "69", "87", "502", "827"),
         founded_on=("49", "69", "87"),
         files=("data/loop_state/bg_progress.jsonl",
                "data/loop_state/bg_failures.jsonl",

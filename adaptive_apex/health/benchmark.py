@@ -2162,6 +2162,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-825": "K17",
     # no verb corrects a row_moved target
     "CL-826": "K17",
+    # a judged G1 verdict does not replay on byte-identical data; the row
+    # lacks the inputs to attribute it
+    "CL-827": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
