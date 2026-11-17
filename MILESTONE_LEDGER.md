@@ -104777,3 +104777,84 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles
 
 *Dated note, 2026-11-17 (session amos-assistant) — CL-718 RE-RULED.* CL-718 RE-RULED by Hussain in the assistant session, *"yes"*, after he asked to re-rule it because the prospecting loop had been running since the first ruling: the shadow challenge's comparator is d (the class-shrunk posterior pass rate), adopted NOW, and beside every challenge the choice the pre-registered raw-yield comparator (a) would have made is RECORDED, deciding nothing, so a disagreement and any change in whether hits convert to passes are visible. The added record is amos-assistant's suggestion, not part of A8's break test (research/R-F183-shadow-comparator.md, f98b5b4d); the builder break-tests it. Measured for him first (data/prospecting/fabric_ledger.jsonl, read-only, 2026-11-17): d was never built after the 2026-11-16 ruling (f5f4aa0a) and the live loop (release r20261111-b88fad4) still promotes on (a); 98 challenges and 27 promotions on record against 97 and 26 at the research, the one new promotion being crypto/global/research-only (raw yield 0.9013) over equity/DK/unclassified (0.6518), the confounded case. Shadow-first (A8's original recommendation) and keeping (a) were presented and not chosen. This supersedes the 2026-11-16 note's reading of "adopt d". Built in F183 (owner A2). Tests: none run, a ledger note only.
 *Dated note, 2026-11-17 (session amos-assistant) - six unread answers READ by Hussain (delegation class 4, addendum 1268).* Hussain read his own answers one at a time in the assistant session, each against what was presented to him: CL-249 "ruled" (addendum 704) means he accepted the published-effect check as recommended, *"yes"*; CL-284 "wyes" (addendum 765) means "yes", accepting (a') as recommended, *"yes"*; CL-380 "f27 a+ yes" (addendum 868) means he accepted (a+) as recommended, *"yes"*; CL-560 and CL-607, which one answer ruled together (addendum 1116, "recommendation taken on th thinning question"), were reviewed separately at his request: CL-607 is O0, every selected gate keeps running at close, no thinning, as recommended, *"yes"* (confirmed after the close record was measured for him: 90 runs, median 1.7 h, p90 9.5 h, median queue wait 5.6 h; a builder is free at submit, so O0's hours delay the result, not the builder), and CL-560 is option (1), the full selection with no thinning, as recommended, *"yes"*; CL-565 "1" (266a429c) means he accepted option 1 as recommended, *"yes"*. CL-718's "adopt d" was not read as an accept or a change: he chose to RE-RULE it (note above). So five of the six read as accepts as presented, and CL-718's original answer is superseded by its re-ruling. Tests: none run, a ledger note only.
+
+## Addendum 1288 — F91 / CL-770 FIXED: a register row whose Status cell reads OPEN never counts as folded. The twenty unowned OPEN rows were read against the code: four FIXED, sixteen re-clustered by mechanism, CL-57/58/59 together in F199 (session A2, worktree wt-A2, 2026-11-17)
+
+**Asked for.** F91-SESSION-ACCOUNTABILITY, row CL-770 (K05; logged by amos-assistant, vault bd905f26, repo 68c9cafd). Routed by Hussain, "yes" (ledger note f33d2db7). Three parts:
+- read each of the twenty rows against the code, write FIXED with evidence where it is finished, and re-cluster the rest by mechanism (his word covers the re-clusters);
+- make tools/fold_clusters.py read the Status cell, with a plant;
+- count the summary rows hiding the same thing.
+
+The note is research/R-CL770-open-by-status.md.
+
+**Route (R4).** Step 4 answered it, under clause (a). `open_rows` decided openness by `i.local not in CL_DISPOSITION` alone, so every consumer (`done_keys`, `coverage`/`--check`, the close's leg R, assignment health, the dispatcher, `fold_claim`) read a disposed row as folded. The register's Status cell said OPEN. Two owners contradicted each other.
+
+The cause was an unbuilt intent. Addendum 665 (2026-10-09) reopened the CR-/HC-/GOV- summary rows these rows are disposed to, and no reader was changed to see it.
+
+**The gap (R3).** What was missing: any reading of the Status cell when deciding that a fault row is folded. What the system did without it:
+- 42 rows were disposed yet read OPEN;
+- 20 of them were in no cluster, while `--check` said OK;
+- 159 clusters derived DONE, 16 of them holding a row the register calls OPEN.
+
+**Built (74a919d0).**
+- `fold_clusters.status_reads_open` reads the Status cell with struck spans removed, and is fail-closed on a cell that cannot be read.
+- `open_rows` now counts a row open when it has no disposition OR its cell reads OPEN.
+
+**Register (vault 35fcfd4), 28 cells.**
+- **FIXED with evidence read at f33d2db7:** CL-36, CL-61 (its own scope; L06's residues stay on L06), CL-81, CL-107.
+- **Still OPEN, re-clustered through the door's helpers under its lock:**
+  - F08-HUNT-BY-SHAPE: CL-22, CL-76
+  - F198-PILOT-TRADE-UNIT-WIRING (new): CL-37, CL-38
+  - F199-PIT-REPLAY-PROOFS (new, tier 1): CL-57, CL-58, CL-59
+  - F43-TRUSTED-PREFIX-UNENFORCED: CL-62, CL-83
+  - F02-GATES-THAT-CANNOT-FAIL: CL-79 (its residue is ruling L05.a)
+  - F05-SPAWN-ROUTE-AND-EDGE-MAP: CL-80
+  - F62-BOUNDARY-OWNER-CALLERS: CL-96
+  - F200-MULTI-WRITER-APPEND-CENSUS (new): CL-100
+  - F35-SITTING-RULING-ROUTE: CL-105
+  - F25-GOV-CITED-RULINGS: CL-106
+  - F201-FREEZE-BOARD-UNREAD (new): CL-114
+
+  Each of these sixteen rows carries its gap and says the re-cluster is under Hussain's word.
+- **Five folded rows whose cell was never written, now FIXED from the record:** CL-572 and CL-573 (addendum 1088), CL-643 and CL-649 (addendum 1143), CL-656 (addendum 1149).
+- **Three cells with an unstruck leading OPEN, now struck:** CL-20, CL-84, CL-88.
+
+**CL-57, CL-58 and CL-59 share one mechanism.** It is `research/pit_replay.py` `replay_judged` and its one caller in the creation loop, wired record-only by CL-721. What is open:
+- `timing_skill` has no production caller;
+- `candidate_basis` is a literal the caller declares;
+- `admissibility` never receives the family-fix date or the map version;
+- the universe half (`prospecting/departures.py`) has no caller.
+
+CL-59's ruling 2 stays Hussain's.
+
+**What the mechanism does that the check does not require (R3).** `--check` only needed the twenty to read unowned. The reader also:
+- corrects every other consumer of `open_rows`, the close's leg R among them;
+- is fail-closed on an unreadable cell;
+- catches any FUTURE reopening, because it reads the cell rather than a list of today's twenty.
+
+**Summary rows (the count asked for).**
+- 42 old summary rows read OPEN. **17** of them have no CL row under them, so nothing in the cluster system can own them: D9, D10, X01, X08 to X12, X14, I30, I32, I57, I60, I61, G36, L21, L98.
+- L06 joins them now that CL-61 is FIXED.
+- 9 CP rows and 4 M14 rows read OPEN and are outside the CL system entirely.
+
+All reported; none re-filed.
+
+**Proof.**
+- **Plant:** tests/test_cl770_open_by_status.py reads the vault as committed at bd905f26. On HEAD's reader (f33d2db7's copy of the file, run against the pinned index), **0 of 20** were open: **RED**. With the fix: GREEN. The twin, CL-750 (disposed, FIXED), stays folded both ways.
+- `fold_clusters.py --check`: OK. Open faults are 86 (56 + 30 still-open disposed rows).
+- **No Monte Carlo:** no figure, threshold or policy moves.
+- **Break-test:** no statistic. It enforces addendum 665 rather than re-opening a ruling, and it duplicates nothing: it reuses `Issuance.cell` and `build_index_at`.
+- `fix_loop.py take`/`diagnose`/`contract` refuse door rows ("not a live row in the queue"), so steps 4 and 11 are in the note.
+
+**What moves for peers.** These 16 clusters no longer derive DONE: F02, F05, F08, F11, F18, F19, F20, F21, F22, F24, F25, F27, F29, F35, F43, F62. Ten of them move because of 14 rows they already own, whose cells read OPEN: CL-04, 15, 19, 52, 60, 77, 92, 93, 97, 99, 142, 159, 289, 292. A queued close of any of these clusters now reds on leg R. That is correct under the rule. Those 14 rows were not read against the code here.
+
+**Suite.** Focused (`tools/suite_time.py focused`, test-select-4, 17 files): **421 collected, 421 passed**. The 4 plant tests are new.
+
+**Learn (step 23).** A disposition records that a fold happened; a Status cell records whether the row is finished. The fold wrote the first and five times skipped the second, and a reopening changed the second only. A derived view must read both.
+
+LEFTOVERS: the CL-770 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-770`
+LEFTOVERS: the 14 owned rows now reading open (CL-04, 15, 19, 52, 60, 77, 92, 93, 97, 99, 142, 159, 289, 292) are not yet read against the code — `CL-770`
+
+RULINGS: none owed; the re-clusters are under Hussain's "yes" (f33d2db7). PROVISIONAL: the unfolded ratchet (`id_registry.unfolded_cl_ids`) still counts recorded dispositions, so the 30 disposed rows reading OPEN count as folded THERE. Left as is, since the ratchet measures recorded folds and changing it moves the pinned literal by 30. Surfaced to amos-assistant.
+
+FILES. `tools/fold_clusters.py`, `tests/test_cl770_open_by_status.py`, `research/R-CL770-open-by-status.md`, vault `05-build/open-items.md` (35fcfd4), `MILESTONE_LEDGER.md` (this addendum).
