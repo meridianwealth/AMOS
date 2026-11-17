@@ -90,3 +90,63 @@ rule overcounts. Half its red is the detector's form, and a blanket rule pushes 
 legs. Cochrane scopes grading to decision-relevant claims and carries reused grades rather than linking to them.
 Kaplow argues the other way, for a bright line; O5 keeps the bright line, by declaration with the default bound. They DISAGREE on scope: the replay could not test proposal-only scoping, because inferring the kind fails 10
 of 20. So the scope ask now goes forward as O5 (declared kind) rather than O3, with its own replay owed.
+
+## Appendix A: the replay script, verbatim (run as `py -3.14 replay.py <my-20-readings.txt> <out.json>` from the repo root)
+
+My 20 readings, recorded at 11:54:22Z before the run: R-CL385 PROPOSAL, R-ASK-telegram-delegate PROPOSAL, R-DRILL-default PROPOSAL, R-CL550-627-defender-prereg PREREG, and the other 16 RECORD.
+
+```python
+import os,re,sys,json,collections
+sys.path.insert(0,"tools"); import r24_conformance as r
+EX={"R-CL322-scope-prereg.md","R-CL322-scope-results.md"}
+H=re.compile(r"^#.*$",re.M)
+STRICT=re.compile(r"^\|\s*(A|B)\s*\|",re.M)
+ANY=[STRICT,re.compile(r"\|\s*\**(A|B)\**\s*\|"),re.compile(r"[\(\[](A|B)[\)\]]"),re.compile(r"\bgrade[sd]?\b\s*[:=]?\s*\**(A|B)\b",re.I),re.compile(r"\*\*(A|B)\*\*\s*[—\-:(]")]
+PTR=re.compile(r"R-[A-Za-z0-9_.\-]+\.md")
+PTRW=re.compile(r"graded|source table|not redone|grade",re.I)
+CITE=re.compile(r"[A-Z][A-Za-z\-]+( et al\.?| (and|&) [A-Z][A-Za-z\-]+)?,? \(?(19|20)\d\d\)?")
+PROPW=["recommend","proposal","propos","option","the ask","one ask","ruling","decision"]
+def cls(name,t):
+    hs=[h.lower() for h in H.findall(t)]
+    if "prereg" in name.lower() or any("pre-regist" in h for h in hs): return "PREREG"
+    if any(w in h for h in hs for w in PROPW): return "PROPOSAL"
+    return "RECORD"
+def pointer(t):
+    for m in PTR.finditer(t):
+        if PTRW.search(t[max(0,m.start()-300):m.end()+300]): return True
+    return False
+notes={}
+for n in sorted(os.listdir("research")):
+    if not(n.startswith("R-") and n.endswith(".md")) or n in EX: continue
+    t=open("research/"+n,encoding="utf-8",errors="replace").read(); L=r.note_legs(t)
+    notes[n]=dict(cls=cls(n,t),strict=bool(STRICT.search(t)),any=any(p.search(t) for p in ANY),ptr=pointer(t),cite=bool(CITE.search(t)),
+                  meas=L["own_measurement"],sim=L["simulation"],agr=L["agreement_line"])
+def evaluate(opt,det):
+    req=fail=copy=hollow=esc=0
+    for n,v in notes.items():
+        g = v["strict"] if det=="STRICT" else v["any"]
+        if opt=="O1": bind_all=True; bind_g=True
+        elif opt in("O2","O3"): bind_all=v["cls"]=="PROPOSAL"; bind_g=bind_all
+        else: bind_all=v["cls"]=="PROPOSAL"; bind_g=bind_all or v["cite"]
+        if opt=="O3" and v["ptr"]: g=True
+        if not(bind_all or bind_g):
+            if v["cite"] and not v["any"]: esc+=1
+            continue
+        req+=1
+        miss=[]
+        if bind_g and not g: miss.append("g")
+        if bind_all: miss+=[k for k in("meas","sim","agr") if not v[k]]
+        if miss: fail+=1
+        if miss==["g"] and v["any"]: copy+=1
+        if bind_g and not v["any"] and not v["ptr"] and not v["cite"]: hollow+=1
+    return dict(required=req,failing=fail,copyable=copy,hollow=hollow,escaped=esc)
+print("population",len(notes),dict(collections.Counter(v["cls"] for v in notes.values())))
+print("cites_external",sum(v["cite"] for v in notes.values()),"pointer",sum(v["ptr"] for v in notes.values()),"graded_any",sum(v["any"] for v in notes.values()),"strict",sum(v["strict"] for v in notes.values()))
+res={}
+for o in("O1","O2","O3","O4"):
+    for d in("STRICT","ANY"):
+        res[o+"/"+d]=evaluate(o,d); print(o,d,res[o+"/"+d])
+mine=dict(l.split() for l in open(sys.argv[1]))
+agree=sum(mine[k]==notes[k]["cls"] for k in mine); print("spot check agree",agree,"/",len(mine)); print([ (k,mine[k],notes[k]["cls"]) for k in mine if mine[k]!=notes[k]["cls"]])
+json.dump({"notes":notes,"results":res},open(sys.argv[2],"w"),indent=1)
+```
