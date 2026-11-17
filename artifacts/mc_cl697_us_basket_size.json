@@ -1,0 +1,149 @@
+{
+ "prereg_commit": "a694437a+df915f43",
+ "script_sha256": "b50195ac3999c2607303fbb92ec82d81fd183af70add29fce70340b070587e8c",
+ "seed": 20261117,
+ "quick": false,
+ "plants": {
+  "one_rho": false,
+  "full_notional": false
+ },
+ "n_edge": 300,
+ "n_null": 6000,
+ "n_batches": 200,
+ "tau": {
+  "n": 843,
+  "p50": 55.71433758475887,
+  "p90": 106.72483922379047,
+  "sha256_sorted": "5ecc5c098fbad5cc59674fac4f8cbb59444159cce9de56cbfa9a942eb4ec0d12"
+ },
+ "rows": {
+  "1": {
+   "members": [
+    "AMD.US"
+   ],
+   "rho": 0.1,
+   "fee_bps": 13.87678051875942,
+   "mds80": 0.9,
+   "mds80_pi0.02": 1.0,
+   "mds80_stress_rho+0.1": 0.9
+  },
+  "2": {
+   "members": [
+    "AMD.US",
+    "LIN.US"
+   ],
+   "rho": 0.27177285656391326,
+   "fee_bps": 16.024384566490088,
+   "mds80": 0.8,
+   "mds80_pi0.02": 0.8,
+   "mds80_stress_rho+0.1": 0.8
+  },
+  "3": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US"
+   ],
+   "rho": 0.2849179813530292,
+   "fee_bps": 18.171988614220762,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.8,
+   "mds80_stress_rho+0.1": 0.7
+  },
+  "4": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US",
+    "DE.US"
+   ],
+   "rho": 0.2687535833197184,
+   "fee_bps": 20.023601755886578,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.7,
+   "mds80_stress_rho+0.1": 0.7
+  },
+  "5": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US",
+    "DE.US",
+    "MSFT.US"
+   ],
+   "rho": 0.289441627586834,
+   "fee_bps": 21.87521489755239,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.7,
+   "mds80_stress_rho+0.1": 0.7
+  },
+  "6": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US",
+    "DE.US",
+    "MSFT.US",
+    "TJX.US"
+   ],
+   "rho": 0.30038490319180217,
+   "fee_bps": 23.426028709040114,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.7,
+   "mds80_stress_rho+0.1": 0.7
+  },
+  "7": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US",
+    "DE.US",
+    "MSFT.US",
+    "TJX.US",
+    "AAPL.US"
+   ],
+   "rho": 0.3286038850771666,
+   "fee_bps": 24.976842520527835,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.8,
+   "mds80_stress_rho+0.1": 0.7
+  },
+  "10": {
+   "members": [
+    "AMD.US",
+    "LIN.US",
+    "COST.US",
+    "DE.US",
+    "MSFT.US",
+    "TJX.US",
+    "AAPL.US",
+    "AVGO.US",
+    "CAT.US",
+    "LRCX.US"
+   ],
+   "rho": 0.34157008924659427,
+   "fee_bps": 30.056204270361544,
+   "mds80": 0.7,
+   "mds80_pi0.02": 0.8,
+   "mds80_stress_rho+0.1": 0.7
+  }
+ },
+ "chosen_us_basket": 3,
+ "red": [],
+ "R24": {
+  "red": [
+   "--plant-one-rho: every B at rho 0.3 (8464447c's construction); G2 -> RED",
+   "--plant-full-notional: members priced at USD 5,000 whatever B; G3 -> RED"
+  ],
+  "green": [
+   "unplanted: G1 members are R-a's; G2 rho per B as measured in step 3; G3 fee rises with B; exit 0"
+  ],
+  "same_path": "the parent's worlds, WFR and BHY via mc_cl697_basket_size_decide.Power; registry pricing via cell_cost",
+  "seeds": {
+   "fixed": [
+    20261117
+   ],
+   "fresh": "--seed 20261118"
+  }
+ }
+}

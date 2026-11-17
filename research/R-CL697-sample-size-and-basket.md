@@ -749,3 +749,33 @@ Step 4 (pre-registered simulation) follows. It measures what condition (a) prote
 - **Why 8464447c does not answer it, stated rather than argued around.** It modelled every B at one rho (0.3, reported at 0.2) and one fee median over 29 names. The truth is a rho and a fee that move with B, and for B 7 and 10 the rho is outside its grid. A written case would have to argue the direction of two moving inputs at once. A fresh run is cheaper and checkable.
 - **The refined US size rule.** US B = the option in {1, 2, 3, 4, 5, 6, 7, 10} with the smallest MDS80 (WFR, BHY q 0.05, pi 0.10), each B read at ITS OWN R-a member set's measured mean rho and ITS OWN median member fee at N/B; ties go to the smaller B. **Stress arm, reported and deciding nothing:** each B's rho + 0.1, for a timing rule whose returns co-move more than prices do.
 - fx (2) and commodity (1) are unchanged: forced by what is tradeable, not by rho.
+
+*Step 4 of the US size redo: the pre-registered run.* `scripts/mc_cl697_us_basket_size.py` was pre-registered at a694437a, before its smoke.
+
+**First full runs (on a694437a):**
+- Fixed seed 20261117 and fresh seed 20261118: GREEN, and both chose **B = 3**. `--plant-one-rho` went RED.
+- **`--plant-full-notional` was NOT SEEN** (exit 1, "GREEN — PLANT NOT SEEN"). G3 read the members' median fee, and that median rises with B whatever the pricing, because costlier members join. The gate could not see the fault it named.
+
+**Gate correction at df915f43.** G3 now prices one member (AMD) at N/B. The decision quantity and the decision rule are unchanged. All four runs were repeated on the corrected script, and the artifact `artifacts/mc_cl697_us_basket_size.json` cites `prereg_commit` "a694437a+df915f43":
+- fixed seed: GREEN, B = 3;
+- fresh seed: GREEN, B = 3;
+- `--plant-one-rho`: RED (6 breaches, G2);
+- `--plant-full-notional`: RED (G3).
+
+**MDS80 at each B's own members** (fixed seed / fresh seed; rho and fee as measured in step 3):
+
+| B | rho | fee (bps) | MDS80 | pi 0.02 | stress rho + 0.1 |
+|---|---|---|---|---|---|
+| 1 | — | 13.9 | 0.9 / 0.9 | 1.0 | 0.9 |
+| 2 | 0.272 | 16.0 | 0.8 / 0.8 | 0.8 | 0.8 |
+| **3** | 0.285 | 18.2 | **0.7 / 0.7** | 0.8 | 0.7 / 0.8 |
+| 4 | 0.269 | 20.0 | 0.7 / 0.7 | 0.7 | 0.7 |
+| 5, 6, 7, 10 | 0.289-0.342 | 21.9-30.1 | 0.7 | 0.7-0.8 | 0.7-0.8 |
+
+- **Reading.** On the eligible members, at their own correlation and fees, every B from 3 to 10 makes a gross 0.7 edge findable. The pre-registered tie goes to the smaller B, so **the US basket is 3, not the ruled 4.** The 4 of 8464447c came from one rho (0.3) and a 29-name fee. At the members' own inputs, B = 3 already reaches 0.7, and a fourth member buys nothing at this grid's resolution.
+- **Margins, stated plainly.**
+  - B = 4 is the more robust at pi 0.02 (0.7 against B = 3's 0.8).
+  - Under the stress arm B = 3 holds 0.7 on the fixed seed and slips to 0.8 on the fresh one.
+  - The grid step of 0.1 is the resolution, so B = 3 and B = 4 differ by less than it can show.
+  - These figures decide nothing under the rule, and the ask carries them.
+- **Consequence.** Condition (a)'s run (da583f48) chose the 4 names, so it is re-run at B = 3, as the send-back required. R-a at B = 3 gives AMD, LIN, COST.
