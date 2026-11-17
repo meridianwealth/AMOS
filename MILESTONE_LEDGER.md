@@ -103835,3 +103835,44 @@ The file is then committed through `tools/safe_commit.py`, which brings it to ev
 RULINGS: none asked. Decisions 2 to 4 of role 4 follow through amos-assistant, one at a time. PROVISIONAL: tier review, runner in_session and RP-RES-1, each the note's stated default, until decisions 3 and 4 are ruled.
 
 FILES. `adaptive_apex/governance/agent_roles.py`, `adaptive_apex/governance/role_adapters.py`, `tools/agent_roles.py`, `tests/test_cl616_research_leg.py`, `tests/test_cl616_role_registry.py` (one test, by identity), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1268 — F168 / CL-684 BUILT as ruled: earned authority, the delegation file's own route, written, read and enforced; nothing graduates today (session A5, worktree wt-A5, 2026-11-17)
+
+**Ruling.** R-CL684-1, RULED by Hussain ("yes", with the count bar at 30), ledger note under addendum 1250 (393c3618). The research is `research/R-F168-trading-first.md` (3519cbfc, corrected d5efdabe); the build note is `research/R-CL684-earned-authority.md` (bc584827).
+
+**The gap (R3).** `config/delegation_interval.yaml` has said since 2026-10-06 that a class may be delegated once its record was made in shadow, and that the first overturn returns it. No criterion was written, no graduated class could be entered or refused, and no code read the clause: `alerts/rulings.py` read the file for `sitting.capacity_K` only. So every non-HALT decision reached him one at a time, with no route out.
+
+**Built (bc584827).**
+- `config/delegation_interval.yaml`: a dated AMENDED block under `earned_authority`, transcribed as ruled. It sets graduation per function, `min_rulings: 30`, `changes_allowed: 0`, `reversible_in_repo: required`, `never_graduate: [1, 2, 3, 6]`, an audit of `one_in: 5` (grade E) and `graduated: []`. `version` stays 1.
+- `adaptive_apex/governance/earned_authority.py`:
+  - `load_spec` refuses a block that is not the ruling: a bar under 30, a change allowance, a never-list missing a ruled class, a graduated entry in a never class, no reversibility declaration, or a bad pattern. Nothing is then delegated.
+  - `decisions_from_vault` reads his ruled record from the fault log's dated dispositions.
+  - `answer_kind` reads ACCEPT only for plain agreement, CHANGE for a redirect, and UNREAD otherwise (ambiguity: HALT).
+  - `standing` judges each HALT class against the bar. `route` asks unless one graduated class, of one HALT class, still stands and the audit did not draw the item. `graduated_standing` returns a class on its first change, with no edit.
+- `alerts/rulings.py`: `queue` routes through it, and the items it takes go to `informed`. A new `earned_lines` gives `/tickets` the standing, with or without tickets.
+
+**What it does that the check does not require.** It reads the whole ruled record. It refuses an illegal graduation in the file itself. A class returns on its own record. The route is visible in `/tickets` from day one.
+
+**Measured (derived from data: the live vault fault log, read-only, 2026-11-17).** 111 rulings: 89 plain accepts, 4 changes (CL-279, CL-575, CL-577, CL-629) and 18 unread. **Nothing graduates.** The nearest is class 4 (a check, §46.3 or §51): 44 ruled, 0 changes, 6 unread (CL-249, CL-284, CL-380, CL-560, CL-565, CL-718), so it reads NEEDS_READING.
+
+**FINDINGS FOR HUSSAIN** (sent to amos-assistant; nothing here changes the ruling):
+1. **Class 4 is the nearest class, not "none".** The draft's narrower keywords put it at 15 rulings; this reader's put it at 44. Both are grade D.
+2. **Six unread answers hold class 4.** The record is cumulative, so they hold it for good unless HE records a reading of the six. Engineering does not read its ruler's ambiguous answers as accepts (Kerr).
+3. **Thirty clean rulings is a count, not a proof.** A class he redirects 1 time in 50 graduates in 51-57% of worlds. The audit bounds the damage at about 2 to 4 leaked items before the class returns, whatever the rate.
+
+**Proof.**
+- `tests/test_cl684_earned_authority.py`: 41 nodes. With the parent's `rulings.py` in place, 4 are RED (the plant, unreadable-asks, return-on-change and the `/tickets` report); the twin is GREEN. 41 of 41 pass.
+- `scripts/mc_cl684_earned_authority.py` (on the shipped path; `artifacts/mc_cl684_earned_authority.json`): GREEN on seeds 7, 11 and 684, and on fresh seed 20261117.
+  - **First run RED on one PLANT leg**: no-audit was below 3x shipped at p = 0.05, because the gate's 200-item horizon caps the plant's leaks at 10.
+  - The leg was amended, with the reason in the script and the note: 0% returned and leaks of at least 0.8 x p x POST, plus 3x at p = 0.10. **The shipped legs are unchanged.**
+- Focused set (`tools/suite_time.py focused`, loop census added): 404 collected, 404 passed.
+
+RULINGS: none outstanding for CL-684, which is built as R-CL684-1 was ruled. PROVISIONAL, sent to amos-assistant with the evidence:
+- (a) an unread answer blocks graduation until he reads it;
+- (b) a decision counts in every HALT class it hits, and an item in two classes is asked;
+- (c) a CHANGE dated on or after `since` returns a class, and an UNREAD does not;
+- (d) `version` stays 1.
+
+F168's three rows are built. The fold of CL-683, CL-684 and CL-685 is next.
+
+FILES. `config/delegation_interval.yaml`, `adaptive_apex/governance/earned_authority.py`, `adaptive_apex/alerts/rulings.py`, `tests/test_cl684_earned_authority.py`, `scripts/mc_cl684_earned_authority.py`, `artifacts/mc_cl684_earned_authority.json`, `research/R-CL684-earned-authority.md` (bc584827); `MILESTONE_LEDGER.md` (this addendum).
