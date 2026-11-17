@@ -104210,3 +104210,60 @@ LEFTOVERS: S1-6's capital leg reads the venue book, which is UNMEASURED until IB
 RULINGS: none owed. All three instruments are built as ruled (334496a8, e58697b6, 45e874a0, a3de973a, 3aba9aa8, 513b23c6). PROVISIONAL, for Hussain through amos-assistant: P1 the window starts after 2026-11-16; P2 the IID bound with ties kept; P3 hold legs stay in the book; P4 S1-5 per class, with an unread answer never counted as an accept; P5 S1-6 on the venue book's equity. Each basis is in the research note, section C.
 
 FILES: adaptive_apex/health/s42_instruments.py (new); adaptive_apex/health/milestone_score.py (S42_INSTRUMENT, CRITERIA_VERSION, CRITERIA_FINGERPRINTS, CLAUSE_ENFORCEMENT, read_value_proposition, read_reliance, read_continuation, s1_1_windows, s42_decisions, _closes, _cache_name, _awaiting); config/s42_running_cost.yaml (new); scripts/mc_cl746.py (new); tests/test_cl746_s42_instruments.py (new); research/R-F53-cl740-745-746-747.md (section C).
+
+## Addendum 1277 — F74 / CL-512 and CL-757 FIXED: the spawn-provenance gate drives the SHIPPED binding (by rule, map version 2) and every one of its five plants runs again; no `threshold_macro` convention was needed
+
+Session A6, worktree wt-A6, 2026-11-17. Research `research/R-CL512-spawn-provenance-i7.md` (079e688c).
+
+**THE GAP (R3).** `scripts/mc_spawn_provenance.py` names its target as "the shipped path", but `spawn_one` passed no
+`family=`, so it bound by SHAPE (map version 1). The loop has bound by RULE since F04 (`scripts/loop_background.py`,
+`family=family`, map version 2, addendum 694). The three rule-convention families (`vrp_timing`, `volume_spike`,
+`aux_extreme`, `shape_family_map.RULE_CONVENTIONS`) were refused as SPEC SILENT, and the gate's catch-all filed the
+refusal under I7, so the gate read FAILED on every close. CL-512 had been logged 2026-11-03 as needing a convention
+ruling. The convention already exists per rule: the live pool holds 1,236 `volume_spike` rows and 718 `aux_extreme`
+rows (measured, the live tree's KC4 pool, 2026-11-17). `vrp_timing`'s 0 is the variant cap parking it (9 park rows),
+not a convention. **Second gap (CL-757, logged through the door this session, K05):** since F98 / CL-544
+(87bb1072) `trial_registry.read` refuses a row missing a `RECORD_FIELDS` member, so `--plant-new-field` crashed the
+gate at its pool read instead of reading I6 RED, and a bare `--all` could not complete.
+
+**WHAT WAS BUILT.** (1) `spawn_one` passes the rule's family, exactly as the loop does. (2) `_read_pool`: under a
+plant, a reader refusal is that run's I7 breach, never skipped, and the count check does not overwrite it; with no
+plant it re-raises, so the clean arm still fails loudly. (3) A dated note in the gate's docstring. **I7's text, its
+criterion and every plant's expectation are unchanged.** What the mechanism does that the check does not require: the
+pin `test_the_loops_own_spawn_call_passes_the_rules_family` reads the loop's own source, so the gate stays honest if
+the loop ever stops binding by rule. It is not tied to I7 at all.
+
+**PROOF.** `tests/test_spawn_provenance_gate.py`: 6 collected, 6 passed on the fix. On HEAD's gate, 3 failed (the
+GREEN twin, new-field reading I6, a refusal under a plant) and 3 passed (the plant, which reproduces HEAD; the loud
+no-plant refusal; the loop pin). `--all` run twice on the fix (simulation leg, `scripts/mc_spawn_provenance.py`), the
+same output both times:
+
+    CLEAN: 27 families, tier on disk {'known_known': 7, 'known_unknown': 20, 'unknown_unknown': 0}, Faber citations 1
+       breaches: none
+    PLANT --plant-claim-mechanism: breaches: ['I1', 'I3', 'I5']
+    PLANT --plant-faber-everywhere: breaches: ['I2']
+    PLANT --plant-supply-tier: breaches: ['I4']
+    PLANT --plant-upgrade-tier: breaches: ['I1', 'I3', 'I5']
+    PLANT --plant-new-field: breaches: ['I6', 'I7']
+    GREEN with every plant RED (5 of 5)
+
+A fresh seed (777) gave the same verdict. Closure set (`tools/suite_time.py` `select --paths` over the four changed
+paths, `--run`): 3,862 collected, 3,859 passed, 2 failed, 1 skipped, 950.91 s. Neither red is this build's:
+`test_r24_proposal_legs` is CL-322, F74's own standing red; `test_protocol_lens` K17 fails identically on HEAD's
+`benchmark.py`. That red is PEER (amos-assistant): CL-749 was misclassed K17 at its door landing (b5ca0201). The
+assistant reclassed it K00:design and will land the fix with its own door lines.
+Focused tests: `test_spawn_provenance`, `test_f04_shape_map`, `test_spawn_provenance_gate` and `test_health_benchmark`,
+202 passed.
+
+**HOW IT WAS CLAIMED.** F74 was ruling-blocked by CL-512, so `tools/fold_claim.py` refused a session's claim.
+Hussain ran the claim himself at A6's terminal with `--no-ruling-check`. It first WAITED behind A5's ALONE claim on
+F21 (CL-701). After A5 released, he ran it again and it was CLAIMED at 079e688c6 on four units: the gate file, the
+test file, `tools/fold_clusters.py::module::CLUSTERS` and `adaptive_apex/health/benchmark.py::module::FAULT_CLASS`.
+It was released straight after the build landed. The classification as a section 46.3 repair, not an amendment, is
+amos-assistant's self-resolved provisional under addendum 718, put to Hussain.
+
+RULINGS: CL-512 classed as a section 46.3 repair of the gate to its own declared target, not an amendment of I7; self-resolved by amos-assistant, put to Hussain under addendum 718 with this break-test.
+
+FILES. `scripts/mc_spawn_provenance.py`, `tests/test_spawn_provenance_gate.py` (90f577ff); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` door lines for CL-757, with CL-749 reclassed K17 to K00:design at amos-assistant's request (cccc1673); vault `05-build/open-items.md` (d6b5aa67); `research/R-CL512-spawn-provenance-i7.md` (079e688c); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none.
