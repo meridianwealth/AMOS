@@ -2003,6 +2003,8 @@ FAULT_CLASS: Dict[str, str] = {
     # promotion carries not retired when their fault closes; every promotion
     # refused
     "CL-753": "K04",
+    # close submit documented as immediate, measured at about a minute
+    "CL-754": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
