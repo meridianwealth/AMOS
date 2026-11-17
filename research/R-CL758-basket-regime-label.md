@@ -532,3 +532,42 @@ first-principles reading):**
 
 Step 2 must find what the literature says a look count does with pooled, cross-sectionally dependent
 observations.
+
+## Step 2 (redo): research at the breaks, sources fetched and QUOTED (2026-11-17)
+
+Every quote below was read today in the source's own text: the PDF was fetched and its text extracted
+locally with pypdf, unless marked otherwise.
+
+| Grade | Source | Quote (location) | What it decides at the breaks |
+|---|---|---|---|
+| A | Petersen (2009), "Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches", *RFS* 22, 435-480 (NBER w11280 text) | *"the residuals of a given year may be correlated across different firms (cross-sectional dependence). I will call this a time effect."* (section I) · *"When half of the variability in both comes from the time effect, the true standard error is eleven times the OLS estimate"* (section III.A) · *"This is the data structure for which the Fama-MacBeth approach was designed"* (section III) | Members of a basket on one date are firms in one year. Treating their member-days as independent (R-SUM's unit) overstates the information in a slice by up to the time effect's share. The estimator designed for a pure time effect works per period, which is R-MEAN's unit (days). |
+| A | Kish (1965), *Survey Sampling*, p. 162, via the Wikipedia "Design effect" article (read today; the book itself NOT read, stated) | *"When clusters are all of the same size n∗, the design effect D_eff, proposed by Kish in 1965"* = 1 + (n* − 1)ρ · *"The effective sample size ... is calculated by dividing the original sample size by the design effect."* | A date is a cluster of M member-observations with intraclass correlation ρ. Effective observations = member-bars / (1 + (M − 1)ρ). |
+| A | Bailey & López de Prado (2014), "The Deflated Sharpe Ratio", *JPM* (author's PDF) | *"as the number of independent trials (N) grows, so will grow the expected maximum"* (p. 8) · *"N is the number of independent trials"* | The look count must count INDEPENDENT looks, and it must not be UNDERstated: an undercount understates E[max SR] and lets selection bias through. |
+| A | Harvey & Liu (2015), "Backtesting", *JPM* Fall 2015 | *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests."* (p. 15) · *"we need some judgment specifying the number of tests."* (p. 13) | Dependence reduces effective counts. Any choice of count is a stated judgment, never a measurement. |
+
+**Arguing the other way.** Petersen's own finding that Fama-MacBeth's per-period estimate is the right tool
+under a pure time effect supports R-MEAN (one observation per date), NOT R-SUM, whenever the members move
+as one. It is kept as the case where R-SUM overstates most.
+
+**What the sources settle, by a first-principles bound and not by the earlier runs:**
+
+From Kish, for M members per date with within-date correlation ρ in [0, 1], the design effect satisfies
+1 <= D_eff = 1 + (M − 1)ρ <= M. So:
+
+    member-bars / M  <=  effective observations = member-bars / D_eff  <=  member-bars
+        (R-MEAN)               (R-EFF, the truth)                        (R-SUM)
+
+- **R-SUM** examines a SUPERSET of the regimes the effective count would examine. It never undercounts looks
+  while ρ >= 0, and it overcounts by up to the time effect.
+- **R-MEAN** examines a SUBSET. It never overcounts, and it undercounts whenever ρ < 1.
+- **R-EFF** is exact, but it needs ρ, a number in the label path.
+- **R-ANY, R-UNION, R-MODE:** no source supports judging a pooled statistic by one member's slice, by a
+  union of dates, or by a majority. They stay broken as in step 1.
+
+**The edge case the bound does not cover:** ρ < 0, members anti-correlated on the same date. Then
+D_eff < 1, and R-SUM would undercount. Members of one P-R33 bucket and asset class are not expected to be
+anti-correlated, but that is an ASSUMPTION, not measured here, and it is stated.
+
+**Combined with Bailey & López de Prado (undercounting is the harmful direction):** the rule that needs no
+new number and never undercounts for ρ >= 0 is R-SUM. That is a conclusion from the bound and the sources,
+and it would hold had no simulation been run.
