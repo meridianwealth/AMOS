@@ -2156,6 +2156,8 @@ FAULT_CLASS: Dict[str, str] = {
     # merge-forward re-terminates merged-in lines; the copy and HEAD disagree
     # on endings
     "CL-820": "K05",
+    # a test pin (18 registered) left behind by CL-694's registry change (50)
+    "CL-823": "K05",
     # a receipt grading against a ruling state six weeks stale
     "CL-824": "K04",
     # Rule A blocks MET under steady in-wait proposals
