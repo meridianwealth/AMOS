@@ -560,3 +560,108 @@ The row's check is "the shared ledger copy is not behind HEAD when the next writ
 - **O3** (refuse the landing): one stale copy would block every landing.
 - **O4** (readers read HEAD): per consumer, and it leaves the cascade in place.
 - **The multiset `_added`**: superseded by D2's trimmed alignment, which keeps the semantics unchanged.
+
+---
+
+## 15. Dated addition, 2026-11-17 ~18:45Z: a break found while pre-registering step 4. The propagation is also SILENT. D1 is restated (a correction to step 3), and step 4 is re-pre-registered after this
+
+**How it was found.** Writing plant S6 (a behind copy that still holds a line the missed commit struck or deleted) showed that D1, which ran "only on CONFLICT", never runs in that case. The first merge does not conflict.
+
+**Reproduced with today's `sync_worktree`.** Script and verbatim output are in Appendix D.
+
+- B0 = 60 unique lines.
+- C1 = B0 changed mid-file.
+- C2 = C1 + an appended block.
+- The copy = B0 + a peer's line, so it missed C1. The landing is C1 → C2.
+
+| Missed change in C1 | Today's state | Is the missed change in the copy after the sync? |
+|---|---|---|
+| line 10 struck | **MERGED_UNION** | **no**: the line stays unstruck |
+| line 10 deleted | **MERGED_UNION** | **no**: the deleted line is still there |
+| a dated note inserted after line 20 | **MERGED_UNION** | **no**: the note is absent |
+| an appended addendum (§5's case) | CONFLICT | no; the copy is left as it was |
+
+**What this means (R4 clause (a); R3: "a gap larger than the build").**
+
+- Against the landing's parent as base, a missed mid-file change reads as the COPY's own edit, so diff3 keeps it. The merge reports clean, and every proof passes, because each proves only that the merge kept what the two inputs held.
+- The copy then reads MERGED while it lacks a committed strike or note, or holds a committed deletion.
+- Today's CONFLICT case at least leaves the copy visibly unchanged. This case moves it forward around the missed change.
+- **Consequences:**
+  - readers read an unstruck line as live text;
+  - a later whole-ledger commit from the shared tree is refused by CL-103 when a struck form is missing;
+  - but a resurrected DELETED line is a line HEAD lacks, which CL-103 does not refuse. That commit would re-add it to HEAD. The ledger is append-only and deletions are rare. The vault register, also synced through this route, does delete rows.
+- §5's census counts only states and cannot see this. Its 70-of-332 is a floor for "copy not current".
+
+**D1, restated (this corrects 14.2's D1).**
+
+- On EVERY sync, the base is the commit C, among the path's last K commits from the landing's parent, whose non-blank line multiset is CLOSEST to the copy: the minimum of `sum over l of |copy[l] - C[l]|`, with ties going to the newer commit.
+- Peer edits add the same amount to every candidate. A missed commit's changes add to every candidate at or after it, and to none before. So the minimum falls on the copy's true sync point.
+- When the copy is current, the parent wins strictly: every older candidate also differs by the parent's own changes. Nothing changes on the healthy path except the walk's cost.
+- The distance is maintained incrementally: one full count of the parent, then each walked commit's `-U0` diff touches only its own lines.
+- This replaces 14.2's "added lines held, removed lines not held" test. That test cannot see a deleted line unless it also scores what the copy holds BEYOND C, and the distance scores both.
+
+**Measured cost of the walk on the real ledger (Appendix D, `walkcost.py`).**
+
+- One `git diff -U0` per commit: 3.53 s for 30 commits.
+- One `git log -p -U0` over the last 120 ledger commits: **7.87 s** and 56 MB of output. Most of that comes from the whole-file line-ending rewrites (393c3618 and its kind), each of which reads as a change of every line.
+- One full count of the ledger: 0.11 s.
+
+**Decision owed by the re-pre-registration.** At K = 120, the walk alone costs ~8 s on every sync, held under D3's lock. Two ways to bound it are to be pre-registered and simulated, not chosen here:
+
+- **K1:** walk while the running minimum improves, and stop after a chunk of 20 commits without improvement. This is cheap and covers the measured runs (longest 25 commits). It is a heuristic. A missed commit deeper than the stop leaves today's behaviour in place, which is no worse than today.
+- **K2:** skip commits whose diff exceeds a size bound (the EOL rewrites). If CL-755's census is right that these commits change line endings only, their pre- and post-texts are equal once CR-folded, so the folded distance does not change across them, and skipping them is exact. **Not yet measured here; step 4 measures it** before K2 is relied on.
+
+**What step 4 must now include.**
+
+- **Scenarios:** S6 widened to all four rows of the table above (strike, delete, mid-note, append), each behind by 1 and by 5 landings.
+- **Gate:** H2 counts a case only when the missed change is PRESENT after the sync, not when the state is clean.
+- **Plant:** today's arm on S6 is the plant, and it must read RED, as the table shows it does.
+- **Pre-registration:** `scripts/mc_cl737.py` (written, NOT run, not committed) is revised for the restated D1, then committed with this section's pre-registration before its first run.
+
+### Appendix D: section 15 scripts, verbatim
+
+`silent.py`. Output, verbatim: strike -> MERGED_UNION, missed change present: False; delete -> MERGED_UNION, False; mid-note -> MERGED_UNION, False; append -> CONFLICT, False. The new block and the peer line were kept in the three merged cases.
+
+```python
+"""Does TODAY's sync silently revert a missed mid-file change when the copy is behind?
+B0 = 60 numbered lines. C1 = B0 with line 10 struck (s) / deleted (d) / a note inserted after line 20 (n).
+C2 = C1 + an appended block. The copy = B0 + a peer's line (it missed C1). Landing C1 -> C2."""
+import os, subprocess, sys, tempfile
+sys.path.insert(0, r"C:/dev/AdaptiveApex/wt-A10")
+from adaptive_apex.governance import commit_guard as CG
+B0 = "\n".join(f"line {i:02d} of an old addendum, text that is unique" for i in range(60)) + "\n"
+L = "line 10 of an old addendum, text that is unique"
+for kind, c1 in (("strike", B0.replace(L, "~~" + L + "~~")),
+                 ("delete", B0.replace(L + "\n", "")),
+                 ("mid-note", B0.replace("line 20 of an old addendum, text that is unique\n",
+                                         "line 20 of an old addendum, text that is unique\nA DATED NOTE INSIDE AN OLD BLOCK\n")),
+                 ("append", B0 + "ADDENDUM 1251 BODY\n")):
+    c2 = c1 + "THE LANDING'S NEW BLOCK\n"
+    d = tempfile.mkdtemp(); subprocess.run(["git", "init", "-q", d])
+    open(os.path.join(d, "MILESTONE_LEDGER.md"), "w", newline="\n").write(B0 + "A PEER'S LINE\n")
+    r = CG.sync_worktree(d, "MILESTONE_LEDGER.md", c1, c2, lock_timeout=5)
+    after = open(os.path.join(d, "MILESTONE_LEDGER.md")).read()
+    missed = {"strike": "~~" + L + "~~" in after, "delete": L not in after,
+              "mid-note": "A DATED NOTE INSIDE" in after, "append": "ADDENDUM 1251" in after}[kind]
+    print(f"{kind:9s} -> {r.state:12s} missed change present after sync: {missed}; new block: {'NEW BLOCK' in after}; peer kept: {'PEER' in after}")
+```
+
+`walkcost.py`. Output, verbatim: "30 diffs: 3.53 s", "one git log -p -U0 over 120 commits: 7.87 s, 56224995 bytes", "show + Counter of the full text: 0.11 s".
+
+```python
+"""Cost of D1's walk on the real ledger: one `git diff -U0 C^ C` per ledger commit, and the Counter of one full text."""
+import subprocess, time, collections
+R = r"C:/dev/AdaptiveApex/wt-A10"
+shas = subprocess.run(["git","-C",R,"log","--format=%H","-120","bd8da1e2","--","MILESTONE_LEDGER.md"],capture_output=True,text=True).stdout.split()
+t = time.perf_counter()
+for c in shas[:30]:
+    subprocess.run(["git","-C",R,"diff","-U0","--no-color",f"{c}^",c,"--","MILESTONE_LEDGER.md"],capture_output=True)
+print(f"30 diffs: {time.perf_counter()-t:.2f} s")
+t = time.perf_counter()
+out = subprocess.run(["git","-C",R,"log","-p","-U0","--no-color","--format=@@COMMIT %H","-120","bd8da1e2","--","MILESTONE_LEDGER.md"],capture_output=True).stdout
+print(f"one git log -p -U0 over 120 commits: {time.perf_counter()-t:.2f} s, {len(out)} bytes")
+t = time.perf_counter()
+txt = subprocess.run(["git","-C",R,"show","bd8da1e2:MILESTONE_LEDGER.md"],capture_output=True).stdout.decode("utf-8")
+c = collections.Counter(l for l in txt.split("\n") if l.strip())
+print(f"show + Counter of the full text: {time.perf_counter()-t:.2f} s")
+```
