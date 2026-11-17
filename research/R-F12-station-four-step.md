@@ -578,3 +578,73 @@ The build of (a+):
   with (a+) and (a).
 - **Stated finding, not an ask:** minimums ruin 37 / 24 / 4 / 0 of 108 books at USD 1,000 / 2,500 / 5,000
   / 12,500.
+
+## 11. Fourth pre-registration: the re-judge owed at the build (2a3f3a9c)
+
+*Dated 2026-11-17, session A8. Written and committed BEFORE any re-judge harness code exists and before any
+row is re-judged. amos-assistant: "Pre-register before running, and make the results cite the hash." Not
+edited after its commit except by dated strike.*
+
+### 11.1 What the build left open, found while selecting the rows (before any re-judge)
+
+- The target list, frozen by `research/f12_station_open/rejudge_targets.py` (live `bg_failures.jsonl`,
+  read-only), is in `research/f12_station_open/rejudge_targets_2026-11-17.jsonl`. It holds **32 rows**:
+  - 3 G1 passes: AZN.US stoch_rsi, TSM.US stoch_rsi and 000660.KO breakout;
+  - 29 rows that failed exactly one door: sample_sufficiency 27, kc3_fragility 1, cost_speed_limit 1.
+  - R-F12-station-open-rows §6 counted 25 one-door rows on 2026-11-16. The 4 extra are rows appended
+    since then whose `run_on` (the cell's data date in continuous mode) falls on or before the cutoff.
+- **All 32 are `class_interim` cells.** None is registry-priced. Under the build's provisional reading
+  (S10, addendum 1291), a cell the registry cannot price is charged its scalar as a rate. So **CL-361 does
+  not touch any of the 32**, and only CL-362's form moves them.
+- **The interim is size-aware.** `cell_cost.kind_interim(notional_usd=)` re-derives published commission
+  minimums at any notional; 000660.KO's own basis reads *"minimum KRW 4000 = 6.15 bps at the notional,
+  BINDS"*. The provisional therefore drops a minimum the estate has, on exactly the venues CL-361 concerns.
+  Hence two readings, measured side by side.
+
+### 11.2 The arms (every arm re-judged today, on identical inputs)
+
+Each target is re-judged by `loop_background.judge_survivor` itself, in the sandbox and write fence of
+`scripts/counterfactual_cost_rejudge.py`, never a copy of the judge:
+- `judged_object="station"`;
+- the cell's series truncated to the row's own data date;
+- the loop's own labeller;
+- the row's recorded round trip as `cost`;
+- the family's candidate;
+- scratch trial pools only.
+
+Three arms differ ONLY in the station's arithmetic:
+- **O (old):** `p ln(1+r)` and the linear `c/2 x |d|`. This is HEAD before 2a3f3a9c, reproduced in the harness
+  by substituting the old form.
+- **P (as built):** the constant mix, with the interim's scalar charged as a rate.
+- **I (interim per order):** the constant mix, with each change charged at `kind_interim` re-derived at the
+  order's value `|d| x E` (E the station's running equity from USD 5,000), half the round trip per side.
+  It is (a+) applied to the interim's own size function. The registry is not involved.
+
+### 11.3 Validity check, metrics and rules, fixed now
+
+- **V0 (reproduction):** arm O must reproduce the row's recorded `g1_state` and its recorded failing door.
+  - A row that does not reproduce is reported by name and excluded from the flip counts.
+  - If fewer than 24 of the 32 reproduce (75%, chosen a priori), the run is VOID for flips. It is reported
+    as VOID, and a new pre-registration precedes any rerun.
+- **M1 flips:** for each pair (O→P, O→I, P→I), G1 PASSED↔FAILED and the targeted door PASSED↔FAILED,
+  counted both ways, by row.
+- **M2:** each one-door row's failing-door value under each arm (sample sufficiency's required versus
+  available bars; the kc3 and cost-speed figures as the door records them).
+- **Rule (adopted regardless of count, as R-F12-station-open-rows §9 pre-registered):** no flip count
+  decides whether CL-361 or CL-362 stands; both are ratified. **The P-versus-I result decides only what
+  goes to Hussain with the S10 provisional:**
+  - if any G1 verdict differs between P and I, the ask is "charge the interim per order (I)" and P's
+    leniency is named by row;
+  - if none differs, the ask states that the two readings agree on every re-judged verdict, and
+    recommends I on the grounds that it charges a minimum the estate already derives, with the M2
+    magnitudes.
+- **Determinism:** `--twice` must read identically. There is no randomness and there are no seeds.
+- **Plants:**
+  - `--plant-old-as-new`: arm P runs the old form, so O→P shows zero flips while M2 differs. A check must
+    read RED.
+  - `--plant-skip-min`: arm I is charged without its minimum, so the P→I magnitudes collapse to zero on
+    000660.KO. A check must read RED.
+
+Script (to be written after this commit): `scripts/mc_f12_station_rejudge.py --run-on 2026-11-17`.
+Record: `artifacts/mc_f12_station_rejudge_2026-11-17.json`, citing build 2a3f3a9c and this section's
+commit.
