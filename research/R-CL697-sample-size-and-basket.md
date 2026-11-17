@@ -693,3 +693,31 @@ All rules share one carried break: the 10 are current survivors (CL-481's surviv
 - **Today it gives AMD, LIN, COST, DE** (mean rho 0.269; median fee at N/4 20.05 bps at their own prices: AMD 18.1, LIN 19.6, COST 20.5, DE 20.8).
 
 Step 4 (pre-registered simulation) follows. It measures what condition (a) protects against: the null false pass of a basket chosen on returns, against R-a's, in planted worlds.
+
+*Dated addition, 2026-11-17 (session A3), CONDITION (a), step 4: the pre-registered selection run.*
+- **Record.** `scripts/mc_cl697_basket_selection.py` was pre-registered at 6d060edf, with its frozen correlation input `artifacts/mc_cl697_basket_selection_rho10.json` (45 pairs, mean 0.3416).
+- **One construction correction after the smoke, before any full run (04d27019).** Per-cell RAW true pass saturated at 1.000 for every rule and could not decide, so the measure became the ruled batch control: BHY q 0.05, m 613, pi 0.10, each rule's own nulls. Rules, sets, gates, plant and decision rule were unchanged.
+- **Artifact.** `artifacts/mc_cl697_basket_selection.json` cites prereg_commit 6d060edf.
+
+| Run | RA (AMD LIN COST DE) null FP / net TP | C null / TP | E null / TP | SNOOP null / TP | Chosen | exit |
+|---|---|---|---|---|---|---|
+| fixed 20261117 | 0.0500 / 0.961 | 0.0500 / 0.942 | 0.0530 / 0.905 | **0.1760** / 0.992 | RA | 0 GREEN |
+| fresh 20261118 | 0.0475 / 0.945 | 0.0490 / 0.943 | 0.0495 / 0.907 | **0.1613** / 0.984 | RA | 0 GREEN |
+| `--plant-snoop` | **0.1760** (G1 RED) | | | | | 1 (RED, as planted) |
+
+- **Band and margin.** The 99% band at 4,000 nulls is 0.0413-0.0590. The RA-C gap sits under 2 se on both seeds, so the pre-registered tie-break went to the lower fee: RA at 20.05 bps against C at 20.65.
+- **E** (random, two semis) loses about 0.04-0.05 of true pass to its higher correlation.
+- **SNOOP**, a basket chosen on development returns, passes nulls at 0.16-0.18, more than three times the 5% rate. Its 0.98-0.99 "true pass" is that same inflation, not power. **This is the measured size of what condition (a) closes**, Lo & MacKinlay's bias in our own worlds.
+- **Agreement.**
+  - Code: fees on the registry; the WFR/BHY path imported.
+  - Ruling: condition (a) as stated.
+  - Research: Lo & MacKinlay; DeMiguel et al. for a simple fixed rule.
+
+  All three agree on R-a. The one disagreement is with the size run's US figures, which used all 29 registered names. It is corrected above and was conservative.
+- **The ask (one, to amos-assistant).** Condition (a)'s rule is R-a, stated before returns:
+  - eligible = universe US names with a screening PASS and a registry price;
+  - rank by registry round trip at USD 1,250 with the share price fixed at USD 100;
+  - cheapest per sector, then the 4 cheapest;
+  - re-applied only when eligibility changes, each re-application counted in m.
+
+  Today that is AMD, LIN, COST, DE.
