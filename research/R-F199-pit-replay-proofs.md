@@ -254,4 +254,74 @@ five are unseen by a price-only check.
 
 ## Part 2 — `candidate_basis` derived, not declared (G3). To come.
 ## Part 3 — CL-58, SURVIVORSHIP: the point-in-time universe. To come.
-## Part 4 — CL-59, SNOOPING: four steps, one commit per step, ruling for Hussain. To come.
+## Part 4 — CL-59, SNOOPING: the four steps, one commit per step
+
+### Step 1 — the frame, and each option broken ALONE (2026-11-17, session A1)
+
+**What is already ruled, and is NOT re-asked (R2).** CL-59 raised two rulings
+(`research/R-CL57-59-pit-replay.md` §7). **Ruling 2**, on whether a
+contaminated replay counts as sizing evidence, is SETTLED by R-L02-2, RATIFIED
+by Hussain (ledger 2e7ed7a7, quoted at `pit_replay.py:370-373`): *"a replay of
+the window the strategy was selected on never counts as forward evidence for
+sizing, even when ADMISSIBLE"*. R-L02-1 (1f14895b, the replay inside the judge)
+and CL-721 "a" (98402954, record only until simulations show a decision should
+read it) also stand. **What is open is ruling 1:** what the label
+ADMISSIBLE must mean, that is, *when has a family "touched" a window?* Today
+the label is read by no verdict (searched 2026-11-17: no reader of
+`admissibility` outside `pit_replay.py`). It is the record a later gate would
+read under CL-721 "a".
+
+**Measured on the live stores (read-only, 2026-11-17),
+`research/measure_f199_cl59_dates.py`, artifact
+`artifacts/measure_f199_cl59/run_2026-11-17.json`:**
+
+- The pool holds 6,968 (instrument, family) cells with a REGISTERED trial. **0 of
+  6,968 carry a reservation.** The reservations store holds 12 rows on 5
+  calibration instruments (AMD, BTC, EURUSD, SPY, XAUUSD; `reserved_on`
+  2026-10-08 to 2026-10-20), and no pool cell is keyed on any of them. CL-721
+  writes a reservation at a cell's first visit, but the running release
+  (r20261111-b88fad4) predates it.
+- **The two dates `admissibility` compares are on two different clocks.** The
+  pool's `date`, which `first_look` reads as *"the date of the earliest
+  registered trial"* (`pit_replay.py:143`), is the DATA's last bar:
+  `cell_run_on = data_date if args.continuous else run_on`
+  (`loop_background.py:5014`), and `Trial(... date=run_on ...)` (`:2237`). That
+  is S8's rule, and correct for the pool. So the first look of log_corridor
+  reads `"2022-01-24 03:00"` and ma_cross reads `"2022-01-16 20:00"`: the ends of
+  vendor-stopped series, not looks in 2022. The calibration reservations carry
+  wall dates. **R4 clause (a): a contradiction between two owners IS the
+  finding.** Neither owner is wrong for its own purpose. Their comparison is.
+- Each family's FIX date (the first commit carrying its grid key, git):
+  the original families 2026-08-25, the widened ten 2026-08-27, lead_lag
+  2026-08-27, low_vol_rank and vrp_timing 2026-10-13, rsi2_trend 2026-11-02,
+  nr7_close and opex_week 2026-11-06. `config/family_conventions.yaml` holds no
+  later version (`versions: {}`). The map is `shape-family-map-2` since
+  2026-10-13 (`shape_family_map.py:105`). **First commit is a LOWER bound on
+  the fix:** a later grid edit or a map rebinding fixes the family again.
+
+**The options on the table.** Each is broken alone. Options formed from the
+breaks belong to step 3.
+
+| | option | where it breaks, measured or quoted |
+|---|---|---|
+| **O1** | AS BUILT: ADMISSIBLE iff a reservation exists and `reserved_on` <= the cell's first registered look (`pit_replay.py:137-164`) | **B1a, two clocks:** it compares a wall-dated reservation with a data-dated look (above). A stopped series' look is dated by its last bar, so a cell can read ADMISSIBLE or CONTAMINATED for reasons unrelated to order. **B1b, per cell only:** with CL-721's reservation at first visit, every NEW cell of an EXISTING family reads ADMISSIBLE, although the family was designed by sessions that had seen full histories of comparable series. That is exactly the selection CL-59 names (*"a selection at family level on the very window a replay would score"*), and O1 cannot see it. **B1c, carries nothing today:** 6,968 of 6,968 cells UNRESERVED |
+| **O2** | O1, AND `reserved_on` <= the family's fix date and the map version's date (the two arguments `admissibility` accepts and is never given, `pit_replay.py:516`) | **B2a, constant label:** every reservation (earliest 2026-10-08) postdates the fix of 22 of 27 families (2026-08-25 and 08-27), so those families read CONTAMINATED for ever. A label that cannot vary records nothing. **B2b, order of records is not order of information:** a reservation fixes a BOUNDARY, it hides no bars. A designer who fixes a family after a reservation has still been able to read the reserved bars. Arnott, Harvey & Markowitz, Category #4 (quoted at `R-CL57-59-pit-replay.md` §3): *"Researchers have lived through the hold-out sample ... no true out-of-sample data exist"*. O2 makes the label stricter without making it true |
+| **O3** | only bars AFTER the family's fix date count as unseen: the replay window, or the part of it a label calls ADMISSIBLE, starts after the fix | **B3a, small N:** from 2026-08-25 to 2026-11-17 is about 60 daily bars. At the record's 21.4 trades a strategy-year (`pit_replay.py:28-31`), that is about 5 trades a cell (derived from the record, not measured per cell), against the 30-trade floor. **B3b, it duplicates T1:** bars after the fix are what the forward paper record already trades. Its one gain is breadth (every judged cell, not only admitted ones), so it must be argued as breadth or dropped. **B3c, which fix:** the first commit is a lower bound. A grid edit, a convention version or a map rebinding after it means post-fix bars were partly seen by the redesign. The fix must be the LAST of these, and no store records it today except git |
+| **O4** | no admissibility label at all: R-L02-2 already excludes every replay from sizing, so drop the label | **B4a, the information is lost where it will be needed:** CL-721 "a" rules record first and *"decide only once the owed simulations show it should"*. A later decision that reads replays needs the label then, and a label cannot be reconstructed after the fact from a look ledger that did not keep it. **B4b:** CL-59's own text asks for the order to be *"checked"*, not asserted. Dropping the label leaves "unseen" asserted for ever |
+
+**What step 1 leaves standing.** No option survives whole. The breaks point at
+three things a refined option must do. These are inputs to steps 2 and 3, not a
+recommendation:
+
+1. **Compare like with like.** Either both dates are data dates or both are
+   wall dates. The look a family took at a window is better described by WHICH
+   BARS it read (the data date of its look) than by when it ran.
+2. **See the family level, not only the cell.** B1b is the defect CL-59 was
+   raised for.
+3. **Admit that the honest unseen span is short** (B3a). Report it as its own
+   count, rather than either pretending the whole window is unseen (O1) or
+   making the label constant (O2).
+
+Step 2 researches each break, with sources fetched and quoted from full text.
+Step 3 refines. Step 4 pre-registers and simulates. Nothing is built for CL-59
+until he rules.
