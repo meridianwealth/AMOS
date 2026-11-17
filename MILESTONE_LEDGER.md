@@ -105137,3 +105137,47 @@ append-only rewrite (it writes fewer re-terminations, never more).
 FILES. `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/safe_commit.py`, `tools/safe_commit.py`, `tests/test_cl820_merged_line_endings.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL820-merged-line-endings.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (9d83837d); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1293 — F118-RELEASE-GATE-CLEARING, part 11: CL-587 FIXED, four live-lane tests stop assuming the tree they run in IS the live tree; F164 / CL-819 FIXED with it, test_a no longer reads a command as a path (session A7, worktree wt-A7, 2026-11-17)
+
+**The gap (R3), with its file and quote (R4).** The register row CL-587 reads *"Four tests in the sealed suite's LIVE lane fail there and pass in the live tree, because each assumes the tree it runs in IS the live tree"*. Each of the four asked "where am I" of the process instead of the export's stamp and the resolvers the code under test uses:
+- `tests/test_claude_md_makes_no_stale_claims.py` test_a asked `~` and the cwd;
+- `tests/test_f58_live_stores.py` asked its own folder's git;
+- `tests/test_l_emitter_chaos.py` killed the vault source by its display label;
+- `tests/test_l_metamorphic.py` WROTE the live cadence store (data/health, the watcher's) and then restored it.
+
+Routing step 1 in the live tree found a second, non-environmental cause, logged as **CL-819** (F164; door ca3f142f, vault 1889faf8). Since the F164 split (243d1fb3, my own build), test_a reads the CLAUDE.md commands `/build-method`, `py -3.14 tools/where.py <words or a path>` and three more as paths, and is red in every tree. My F164 focused set never ran it because the test is live-lane only.
+
+**Built (dfdac2f1).**
+- **test_a.** Its judgement is now one function, `_audit_paths`:
+  - the vault spelling resolves through the vault resolver;
+  - a tree the export's stamp declares `excluded` (`legend/`) is UNVERIFIABLE there, never missing;
+  - a relative token is read under the roots only, never the process cwd;
+  - a command promises the scripts it runs, and a slash command its skill file (CL-819).
+- **f58.** The default monitor's baseline is expected exactly at `live_tree.home` of the tree this one answers for.
+- **chaos.** The vault source is killed at `l_emitter.VAULT_ROOT`, the file the emitter opens.
+- **metamorphic.** The loop's write goes to a cadence store of the test's own, frozen by the same freeze. In the live tree the old restore could erase rows the 5-minute watcher appended during the test. The lane manifest now records the charter as its only live read, and its plant joins the live lane.
+
+**What it does that the check does not require.**
+- A renamed tool or skill named in CLAUDE.md now reads red.
+- A token no longer passes or fails by where pytest was started.
+- No test writes the live cadence store any more.
+
+**Proof.**
+- **Plants and twins:** 11 tests, `cl819_*` and `cl587_*` across the four files.
+- **Sealed live lane before, at 6ae57594:** 185 collected, 180 passed, 5 failed.
+- **Sealed live lane after, at dfdac2f1:** 186 collected, 185 passed, 1 failed. All four CL-587 nodes pass; fence refusals fell from 6 to 4, none on the watcher's cadence store. The one red is CL-823 below.
+- **Focused:** 72 collected, 72 passed. With `test_suite_lanes`, `test_vault_path`, `test_frozen_stores` and `test_suite_store_guard`: 133 passed.
+- **Note:** `research/R-CL587-live-lane-tree.md` (41b68f77).
+
+**Found on the way: CL-823** (F128, owner A4; vault c1f55274). `tests/test_cost_coverage.py` DISJOINT pins *"assert len(registered) == 18"*, and d6118f40 (CL-694) made it 50. It is red in the live tree and the live lane. Its FAULT_CLASS and CLUSTERS lines land in A4's commit (amos-assistant's routing).
+
+**Learn (drill step 23).** CL-819 and CL-823 skipped the same step: a live-lane-only test never runs in a hermetic focused set. A change to CLAUDE.md or to the cost registry owes a sealed live-lane run on its commit (`tools/sealed_suite.py --lanes live --commit X`).
+
+LEFTOVERS: CL-587's four carried entries in config/promotion_carried.json retire at the fold, after a promotion reads them GREEN — `CL-587`
+LEFTOVERS: test_a's carry is CL-587's; CL-819 folds with F164 — `CL-819`
+LEFTOVERS: CL-823 is A4's (F128), the count pin and its meeting set — `CL-823`
+LEFTOVERS: CL-631's J8 cause not located — `CL-631`
+
+RULINGS: none owed. CL-587 and CL-819 read eng, no. Tests only; no number in a decision path.
+FILES: tests/test_claude_md_makes_no_stale_claims.py; tests/test_f58_live_stores.py; tests/test_l_emitter_chaos.py; tests/test_l_metamorphic.py; tests/live_state_tests.json; research/R-CL587-live-lane-tree.md; MILESTONE_LEDGER.md
