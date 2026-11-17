@@ -2181,6 +2181,9 @@ FAULT_CLASS: Dict[str, str] = {
     # five gates red or timing out at head with no fault row; closes read them
     # UNKNOWN
     "CL-832": "K12",
+    # a new __hash__ site in spec_ensemble reds the salted-hash census,
+    # unexplained
+    "CL-833": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
