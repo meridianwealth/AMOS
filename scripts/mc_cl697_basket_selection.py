@@ -32,7 +32,9 @@ RULES (sets fixed from today's data; SNOOP chosen per cell on its returns):
          0-5) Sharpe of their best variant: a basket chosen on returns.
 MEASURES. Null RAW false pass (p <= 0.05) per rule over 4,000 null cells;
 true pass at gross s 0.7 (the decided US MDS80) per rule over 1,000 edge
-cells, NET of each set's median member fee at N/4 (RA 20.05, C 20.65,
+cells under BHY q 0.05 in 200 batches of m = 613 at pi 0.10 (each rule's own
+nulls; CORRECTED after the smoke, which measured per-cell RAW and saturated
+at 1.000 for every rule), NET of each set's median member fee at N/4 (RA 20.05, C 20.65,
 E 21.0 bps: the registry at own prices, step 1) times tau p50 55.71.
 DECISION RULE:
   among the HONEST rules (RA, C, E), the one with the highest net true pass;
@@ -141,7 +143,7 @@ def main(argv=None):
     if not (a.quick or a.plant_snoop) and not a.prereg:
         print("REFUSED: a full run names its pre-registration commit with --prereg")
         return 2
-    n_null, n_edge = (400, 150) if a.quick else (4000, 1000)
+    n_null, n_edge, n_batches = (650, 150, 30) if a.quick else (4000, 1000, 200)
     m = rho_matrix()
     chol = np.linalg.cholesky(m)
     rng = np.random.default_rng(a.seed)
@@ -160,8 +162,20 @@ def main(argv=None):
         fee = FEE_BPS.get(k, FEE_BPS["RA"])
         s_net = S_EDGE - TAU_P50 * fee / 1e4
         p = simulate(rng, chol, n_edge, s_net, a.plant_snoop)[k]
-        tp[k] = float((p <= P.ALPHA).mean())
-        se[k] = math.sqrt(tp[k] * (1 - tp[k]) / n_edge)
+        # CORRECTED after the smoke, before any full run: per-cell RAW true
+        # pass saturated at 1.000 for every rule and could not decide; the
+        # measure is the ruled batch control, BHY at q 0.05 over m = 613 at
+        # pi 0.10, with each rule's own null p-values (as the size run).
+        brng = np.random.default_rng(a.seed + 7)
+        ne = int(round(0.10 * P.M_BATCH))
+        acc = []
+        for _ in range(n_batches):
+            ie = brng.choice(len(p), ne, replace=False)
+            inn = brng.choice(len(nulls[k]), P.M_BATCH - ne, replace=False)
+            ok = P._batch_passes(np.concatenate([p[ie], nulls[k][inn]]), None, None, None, 0, "BHY")
+            acc.append(ok[:ne].mean())
+        tp[k] = float(np.mean(acc))
+        se[k] = float(np.std(acc, ddof=1) / math.sqrt(max(1, n_edge // ne)))
     ranked = sorted(("RA", "C", "E"), key=lambda k: -tp[k])
     top, second = ranked[0], ranked[1]
     if tp[top] - tp[second] < 2 * math.hypot(se[top], se[second]):
@@ -172,7 +186,7 @@ def main(argv=None):
     with open(os.path.abspath(__file__), "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     art = {"prereg_commit": a.prereg, "script_sha256": sha, "seed": a.seed, "quick": a.quick,
-           "plant_snoop": a.plant_snoop, "n_null": n_null, "n_edge": n_edge, "band99": [lo, hi],
+           "plant_snoop": a.plant_snoop, "n_null": n_null, "n_edge": n_edge, "n_batches": n_batches, "band99": [lo, hi],
            "rho10_mean": mean_rho, "null_raw_false_pass": fp, "net_true_pass_s0.7": tp, "se": se,
            "chosen": chosen, "sets": SETS, "fee_bps": FEE_BPS, "red": red, "R24": R24}
     if not (a.quick or a.plant_snoop):
