@@ -1992,7 +1992,7 @@ FAULT_CLASS: Dict[str, str] = {
     # ratified H45 gate measurement built, never called
     "CL-748": "K03",
     # backup pushed but never test-restored
-    "CL-749": "K17",
+    "CL-749": "K00:design",
     # claim refusal reads a stale worktree register, names no sync
     "CL-750": "K05",
     # dispatcher re-offers finished research on blocked clusters; never offers
@@ -2011,6 +2011,9 @@ FAULT_CLASS: Dict[str, str] = {
     # release writes a failed close that the nightly reopens: no hand can
     # return to the pool
     "CL-756": "K05",
+    # mc_spawn_provenance --plant-new-field crashes on CL-544's reader refusal
+    # instead of reading I6 RED
+    "CL-757": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
