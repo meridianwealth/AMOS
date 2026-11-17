@@ -202,3 +202,57 @@ al. say a deferral that ENDS in an omission is biased. They do not conflict: the
 WHEN to score, the second governs what to record when the event will never materialise. Read
 together they give the shape of step 3: defer while the event can still materialise; at a bound,
 record a terminal outcome that is not neutral.
+
+## 3. Refine, and recommend before any simulation
+
+Dropped at steps 1-2: **O4** (partial window: no proper score, window moves with the run day) and
+**O5** (refresh first: a second writer, and no effect on a dead series).
+
+The bound, for every option that has one, is **the proposal's own window length H, counted from its
+horizon tick**: a proposal is *stopped* when `run_on >= horizon_tick + H` and its window is still
+short. Basis: derived from the proposal itself (its own `horizon_bars`), so no new constant. It is
+63 or 126 days for the four proposals on record (crypto bars are calendar days), against a measured
+shortest stop of 71 days and no hole ever in the ten series. A revived series is scored normally:
+"stopped" is a reading, never a written resolution, so it is withdrawn the day the window fills.
+An absent series (the instrument left `PAIRS`) is a short window like any other.
+
+**The refined set, which the simulation compares:**
+
+| | while waiting | once stopped | where it lives |
+|---|---|---|---|
+| **S0** defer unbounded (O1, HEAD) | `awaiting_bars` | blocks: `AWAITING_HORIZON` for ever | sweep |
+| **S1** INCONCLUSIVE at the horizon (O2, the old HEAD) | burned at once | n/a | sweep |
+| **S2** bound, then VOID, not counted (O3 as drafted) | `awaiting_bars` | dropped from Rule A | reader |
+| **S3** bound, then counted as a LOSS (worst-case imputation, Shumway / Ammann et al.'s repair) | `awaiting_bars` | a LOSS in its sweep date's occasion | reader |
+| **S4** bound, then a tipping-point reading (new, from the clinical-trials transfer) | `awaiting_bars` | NOT_MET if the observed proposals alone fail; MET only if Rule A still passes with every stopped one counted a LOSS; otherwise UNMEASURED, reason `STOPPED_SERIES`, naming them | reader |
+
+**S4 and its reasons, before the run.**
+- Against S0: it ends the permanent block (B1.1, B1.2).
+- Against S1: it burns nothing on lateness (B2.1) and scores no unmaterialised event (Gneiting &
+  Raftery).
+- Against S2: it never lets a stop help a proposal (B3.2: stops are MNAR, Shumway, Ammann et al., our
+  25% vs 7%).
+- Against S3: an imputed loss is a bound, not an outcome. Counting it as a real loss can produce a
+  NOT_MET (a statement that the loop is dishonest) out of a vendor outage. S4 uses the worst case
+  only where it is conservative: to withhold MET, never to assert NOT_MET.
+- What S4 costs: if the stopped proposals could tip the verdict, S1-7 reads UNMEASURED until later
+  occasions outweigh them. That is the truth about what the data can show, and it says why by name.
+
+**Break-test of S4 alone** (the seven items, before the run):
+- *Reused holdout:* none; the window is still the first H bars after `last_labelled`.
+- *Hindsight labels:* the bound and the imputation do not depend on the outcome.
+- *Small N per cell:* `RULE_A_MIN_OCCASIONS = 5` unchanged. A stopped proposal is not an occasion
+  for the floor: only an observed outcome counts towards it.
+- *Uncounted trials:* none. Every proposal ends observed, stopped (named), or still waiting.
+- *Cost differences:* none; no trade.
+- *A settled ruling re-opened:* **yes, Rule A** (ledger 03c8f3b0) as read by `rule_a_class`: a
+  proposal past its horizon but stopped no longer blocks. So S4 goes to Hussain as the answer to
+  R-CL733-1, never self-resolved.
+- *An existing module duplicated:* none. The change is inside `rule_a_class`. The sweep keeps its
+  `awaiting_bars` rows unchanged.
+- *New break found:* a stopped proposal sits in its own sweep date's occasion. If that date also has
+  observed outcomes, the worst-case mean of the occasion mixes the two. The S4 reading recomputes the
+  occasion's mean with the LOSS added, which is the worst case of that occasion; stated, not hidden.
+
+**What the simulation must show for S4 to be recommended** goes in the pre-registration (step 4),
+committed before the script runs.
