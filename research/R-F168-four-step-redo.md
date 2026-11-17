@@ -1,0 +1,194 @@
+# R-F168 — the four-step redo of the sent-back provisionals (CL-683 (b), (c); CL-684 (a)-(d); the CL-755 pair)
+
+Session A5, worktree wt-A5, 2026-11-17. Sent back by Hussain, *"send the rest for four step
+method"* (amos-assistant's ledger note 96ac4339, with the order given in the method
+memory: (1) break-test EACH option alone, (2) fetch the sources and QUOTE them, (3) refine and
+recommend, (4) pre-register, commit, then simulate). **Each step is its own commit.** Every
+provisional stays in force as built until he rules.
+
+The eight questions, as built and sent back:
+
+| Q | Row | The provisional as built | Built in |
+|---|---|---|---|
+| Q1 | CL-683 (b) | "falling across four weeks" = the last four weekly records STRICTLY decreasing | 0b24ff89, `trading_constraint.falling` |
+| Q2 | CL-683 (c) | a pipeline/estate tie is ESTATE; tests, `mc_` gates and config do not vote | 0b24ff89, `trading_constraint.pipeline_class`, `UNCLASSIFIED_PREFIXES` |
+| Q3 | CL-684 (a) | an answer that is not a plain accept is UNREAD and blocks graduation until a person reads it | bc584827, `earned_authority._standing` |
+| Q4 | CL-684 (b) | a decision counts in EVERY HALT class its text hits; an item in two classes is asked | bc584827, `standing`, `route` |
+| Q5 | CL-684 (c) | a CHANGE dated on or after `since` returns a graduated class; an UNREAD does not | bc584827, `graduated_standing` |
+| Q6 | CL-684 (d) | `config/delegation_interval.yaml` `version` stays 1, with a dated AMENDED block | bc584827 |
+| Q7 | CL-755 | ZERO EOL tolerance: any kept line re-terminated is refused unless named with `--allow-eol-rewrite PATH` | 4d7969bf, `safe_commit.plan` |
+| Q8 | CL-755 | a DRIFTED working copy (kept lines re-terminated against HEAD) is refused, not healed | 4d7969bf, `safe_commit.plan` |
+
+CL-683 (a) and (d) were RATIFIED in the same note and are not reopened here.
+
+---
+
+## Step 1 — break-test each option ALONE, measured on our stores
+
+Everything below was measured read-only on 2026-11-17 between 16:50Z and 17:10Z. The scripts
+are under the session scratchpad, and their logic is restated here so the figures can be
+recomputed:
+- the weekly ladder was back-measured with `reporting/trading_headline.measure(live, day=M)` for
+  the 31 Mondays 2026-04-20..2026-11-16;
+- the board is `tools/fold_clusters.CLUSTERS` at 4fa2d460, with the live assignments ledger;
+- his record is `earned_authority.decisions_from_vault()` on the live vault;
+- the EOL census is `safe_commit.byte_change` over git's own record, plus `git diff --numstat`
+  in every tree.
+
+### Two faults found while measuring, logged through the door
+
+- **CL-817** (F168, K06; vault 06adce38, code da3d8f64). `trading_headline.measure`'s as-of
+  filter admits t1 rows with no `last_date`, and each of the 49 legs' first rows has none. So
+  every leg counts in every past week: stage 2 back-measures at 14 timing legs from 2026-W16,
+  months before any leg was in paper. **Consequence for Q1:** stage 2 cannot be back-measured,
+  and as built it is a STOCK that can only rise. "Falling" can never fire on it.
+- **CL-820** (F21, K05; vault c352f587). `commit_guard._encode_preserving` gives every line the
+  merge brings in the copy's MAJORITY ending, not the committed one. Measured: the shared
+  tree's ledger differs from HEAD 7d45fd94 by 103 line endings and no text. 102 of those lines
+  are A1's CL-771 CARRIES lines, stored LF and written CRLF on disk. **Consequence for Q8:**
+  the drift CL-755 set out to stop still happens, so the refusal is live and lands on the next
+  shared-tree committer.
+
+### Q1 — what "falling across four weeks" means
+
+The real series, back-measured (stage 1 = timing passes created; stage 3 = timing trades;
+stage 4 = timing legs with an early lower-95 above zero; stage 2 is excluded by CL-817):
+
+```
+stage 1  W35..W46: 4 4 4 5 2 4 0 0 0 0 0 0      (0 in W16..W34)
+stage 3  W36..W46: 1 2 1 6 2 4 3 2 2 2 6
+stage 4  W46: 1                                   (0 before)
+ruling's own example (stage 3): 4 3 2 2 2 6
+```
+
+Weeks each option flags (zero weeks excluded, since "zero" names them first anyway):
+
+| Option | Rule | stage 1 | stage 3 | ruling example | Break, measured or by construction |
+|---|---|---|---|---|---|
+| F1 (shipped) | last 4 strictly decreasing | none | none | none | **Blind to steps and ties.** 10,5,5,5 (a halving that holds) never fires. At weekly counts of 2-6, ties are common, so three strict falls in a row are rare. The earlier note (§10) measured a true halving caught 1-19%. On the ONE real decline in the record (stage 1, W40→W41), the collapse was 4→0 in one week: the zero rule caught it, and no falling rule could have warned before it. |
+| F2 | last 4 non-increasing, last < first | none | W44, W45 | weeks 3, 4 | **Fires on the ruling's own example of noise** (4,3,2,2), which is what the ruled change was made to stop. On stage 3 it flags W44/W45, which were followed by 6 in W46. |
+| F3 | week-on-week drop | W39 | W38, W40, W42, W43 | weeks 1, 2 | **What the ruling REJECTED** (2 of 5 transitions on its example). It flags 4 of 10 stage-3 weeks, and every flag was followed by a rise within two weeks. |
+| F4 | Mann-Kendall S over the last 4 at α 0.05 | = F1 | = F1 | = F1 | **Identical to F1 at n = 4.** The smallest one-sided p over 4 points is 1/24 = 0.042, reached only by S = -6 (strictly decreasing, no ties). A ranked test buys nothing at this window. |
+| F5 | mean of the last 4 ≤ 0.5 × mean of the prior 4 | none | none | none | **Blind for the first 8 records**, and it needs a NEW number (0.5), HALT class 7. It also fires on regression to the mean after a burst: stage 3's W39 = 6 inflates its own baseline. |
+| F6 | Poisson rate test, last 4 vs prior 4, one-sided p ≤ 0.05 | none | none | none | **Blind for 8 records; underpowered** at these counts: with 8 vs 16 events, p = 0.076, so a halving of a rate-4 stage is not significant. It needs α, a new number. |
+| F8 | OLS slope < 0 over the last 4 | W39, W40 | W42..W45 | weeks 3, 4 | **The sign alone is a coin flip on flat noise** (just under 0.5 per week by symmetry, ties reading zero). It flags 4 of 10 stage-3 weeks. |
+
+**Separating finding:** on this estate's only real decline, every falling rule was silent and
+"zero" did the work. A falling rule's job is the slow decline that has not reached zero yet,
+and at 2-6 events a week no 4-record rule sees one with a false-alarm rate as low as F1's.
+**The stock/flow split is the break none of the options addresses.** Stages 1 and 3 are FLOWS
+(events in the week). Stages 2, 4 and 5 are STOCKS (legs standing at the week's end). A stock
+falling three weeks running means legs are being lost, which is a different event from a flow
+that is noisy. Today all five go through one rule.
+
+### Q2 — the class of a tie, and who votes
+
+On the board (197 clusters; 157 hands since 2026-11-12):
+
+| Option | Pipeline clusters | Ties | Hand share | Break |
+|---|---|---|---|---|
+| V1 (shipped): tie = estate; tests, `mc_`, config abstain | 103 | 5 | **0.478** | The five ties carry 13 hands (8.3 points of share). **Two ties are table gaps, not true ties.** F204's `scripts/run_live_loop.py` is the live loop's own script but is unlisted, while `adaptive_apex/run_live_loop.py` is stage 3. F165's `scenarios/apex_harness_m11.py` is the paper-test harness. With the table right, F204 is 2-0 pipeline. |
+| V2: tie = pipeline | 108 | 5 | **0.561** | A one-path change reclassifies a cluster. F203 (`governance/authority.py` against `runtime/universe_applicability.py`, 6 hands) is an architecture-ratification cluster, and V2 calls it trading. |
+| V3: fractional (on / (on + off)) | 104.4 | n/a | **0.521** | No tie to decide, and a share that moves smoothly. **But "constraint clusters first" needs a yes/no class** to order by, so V3 measures the floor and cannot order. |
+| V4: tests and `mc_` gates vote (estate) | 94 | 13 | **0.439** | Measured in the build (R-CL683 §11): a cluster's own gate and tests vote AGAINST its mechanism, 13 ties, and pipeline work reads as estate. Rejected in the build for this reason. |
+| V5: config votes (estate) | 101 | 7 | 0.478 | Two more ties. A parameter file is read by a module that already votes, so config counts that module twice. |
+
+Seven clusters have no voting path at all (F39, F42, F55, F100, F123, F130, F173). Every option
+puts them in the estate by default, and none says so.
+
+**Separating finding:** the tie rule moves the measured share by up to 8 points, which is the
+same order as the floor's own margin. 0.48 against 0.60 is 12 points. Half of the ties come from
+the table, not from the rule.
+
+### Q3 — an answer that is not a plain accept (CL-684 (a))
+
+His record: 115 ruled decisions (2026-10-03..2026-11-17, none undated). The reader reads 92 as
+ACCEPT, 19 as UNREAD and 4 as CHANGE. Class 4 (gates and checks) has n = 45, with 6 unread and
+0 changes.
+
+| Option | Class 4 verdict | Break |
+|---|---|---|
+| A1 (shipped): UNREAD blocks until a person reads it | NEEDS_READING | **His reading cannot reach the code.** He read class 4's six as accepts (ledger 13089836), but `earned_authority` reads only the vault's quotes, so class 4 stays NEEDS_READING however often he reads. **The UNREAD pile is partly the reader's error:** of the 19, three are empty or not his words ("three routes open — the hold/premium route (CL-74)" quotes a document; "proposed values"; "ruled"), because the reader takes the FIRST quotation in the disposition. |
+| A2: UNREAD dropped from n (count only what was read) | ELIGIBLE (39 read ≥ 30) | A hidden redirect inside an unread answer ("yes with two conditions", "yes. but who displays that headline?") is never weighed, and the class graduates on a record that contains it. |
+| A3: UNREAD counted as accept | ELIGIBLE | Same as A2, and worse: a conditional "yes" counts as evidence FOR delegation. |
+| A4: UNREAD counted as change | NOT_ELIGIBLE | Reader errors ("", "ruled") and plain-with-action accepts ("yes and log that fault as well", "keep it") become overturns, and no class ever graduates. |
+
+**A break common to all four (the reader, not the rule):** the CHANGE detector is a keyword list
+too. CL-577's *"i shouldnt be deciding these things..."* is a request to delegate, and it reads
+as an OVERTURN ("shouldnt"), which makes its classes NOT_ELIGIBLE for good. No option above
+lets a person correct a misread.
+
+### Q4 — one decision, several classes (CL-684 (b))
+
+59 of 115 decisions (51%) hit two or more classes; 36 hit exactly one; 20 hit none.
+
+| Option | Class 4 n | Class 7 n | Break |
+|---|---|---|---|
+| B1 (shipped): counts in every class hit; a multi-class item is asked | 45 | 55 | **Asymmetric.** The record counts multi-class decisions as evidence, but `route` never delegates a multi-class item. 32 of class 4's 45 are multi-class, so the class would reach the bar on evidence of a kind it may never act on. |
+| B2: counts only in its first (lowest-id) class | 25 | 12 | The class depends on the order of the keyword table, which is arbitrary, and it hides the 1-to-3 pattern (money words beside gate words). |
+| B3: counts only single-class decisions (consistent with `route`) | 13 | 12 | **Symmetric, but slow:** about 2 a week, so no class reaches 30 for about 8 weeks. Measured, not assumed. |
+| B4: as B1, and a multi-class item routes on when ALL its classes are graduated | 45 | 55 | It delegates a combination he has never ruled on as a combination, which reads against "ambiguity: HALT", the file's own rule. |
+
+### Q5 — what returns a graduated class (CL-684 (c))
+
+No class is graduated (`spec.graduated` is empty), so this rule has never acted. Its inputs are
+measured instead.
+
+| Option | Break |
+|---|---|
+| C1 (shipped): a CHANGE on or after `since` returns it; an UNREAD does not | **The return signal is SAMPLED.** After graduation he sees only the 1-in-5 audit, so a change is seen at a fifth of the rate. A redirect hidden in an unread answer is never weighed. Of the 4 changes on record, at least 1 (CL-577) is a misread, which as built would also RETURN a class wrongly (a safe-side error). |
+| C2: an UNREAD after `since` also returns it | Reader noise returns a class: 3 of the 19 unread are empty or not his words. |
+| C3: a change anywhere in the record returns it (no `since`) | The same as C1 in practice: a class with an earlier change is NOT_ELIGIBLE and cannot have been put to him. It differs only if he graduates a class against its own record. |
+| C4: C1, plus every post-graduation item is put to him in shadow for the first K | It needs a NEW number (K), HALT 7, and it spends his sitting, which is what graduation was for. |
+
+### Q6 — the file's version (CL-684 (d))
+
+`grep` for readers of `version` in `config/delegation_interval.yaml` across adaptive_apex/,
+tools/ and scripts/: **none**. The file says `version: 1` (line 24), with the AMENDED block at
+line 189.
+
+| Option | Break |
+|---|---|
+| D1 (shipped): stays 1, dated AMENDED block | **The number says nothing.** Two different files carry the same version, and no reader can tell them apart, because none reads it. |
+| D2: bump to 2 | A version bump is "a deliberate governance act" (G1's own wording, for ARCH-06), and the ruling named none. Nothing reads it either, so it changes no behaviour. |
+| D3: no version field; the AMENDED blocks and git are the version | It removes a field he ruled into the file's form. |
+
+**Finding:** with no reader, Q6 is a labelling question with no behaviour behind it. Step 4 has
+nothing to simulate for it.
+
+### Q7 — zero EOL tolerance (CL-755)
+
+From the census (R-CL755 §8): 9 of 691 modified text paths over 400 route commits re-terminated
+kept lines, all of them MILESTONE_LEDGER.md. Two were deliberate (393c3618, the LF to CRLF form
+change; 6fc9e308, the repair), and seven were accidents (660b60e5 and six merge-forward drifts of
+1 to 71 lines). Since 4d7969bf: 103 commits and 138 text paths, **0** committed EOL rewrites, and
+one message names the override.
+
+| Option | Of the 9: refused | Of the 9: landed silently | Break |
+|---|---|---|---|
+| E1 (shipped): zero tolerance, named override | 9 (2 deliberate need the flag) | 0 | A deliberate form change costs one flag. **A false refusal comes from drift the route itself made (CL-820).** |
+| E2: warn only | 0 | 9 | It is what `+1 -0` already was. 660b60e5 landed under a printed warning-sized line. |
+| E3: tolerance k lines (k ≥ 71 lets the six drifts land) | 2 | 7 | It needs a new number. Every accident above was ≤ 71 lines except the one that mattered, and a k that admits the six admits blame damage on up to k lines. |
+| E4: refuse on append-only records only, warn elsewhere | 9 (all were the ledger) | 0 | The same verdicts on this census. **But the census is single-file**: a CRLF re-render of a code file (the vault's Obsidian re-renders, R-register) would pass with a warning. |
+| E5: auto-heal: commit HEAD's ending for each kept line, silently | 0 refused | 9 healed | **It commits bytes the committer did not see**, against the dry-run pin ("commit them unchanged"), and it makes a deliberate form change impossible without a flag anyway. |
+
+### Q8 — a drifted copy refused (CL-755)
+
+Measured now, across 11 trees: **one true drift**, the shared tree's ledger, 103 lines, all from
+CL-820's mechanism. The other four apparent drifts (wt-A3's research note, and the shared tree's
+benchmark.py, fold_clusters.py and the presentation list) are autocrlf checkout endings that git's
+clean filter folds. `git diff --numstat` reads 2/0, 1/1 and 42/0, so they are not drift.
+
+| Option | Break |
+|---|---|
+| G1 (shipped): refused until healed, with the remedy named | **Live today:** the next shared-tree working-copy ledger commit is refused for drift the route made itself (CL-820). amos-assistant's notes go as HEAD-plus-mine and heal it as a side effect, so the refusal bites only a session that commits the copy. |
+| G2: heal and commit (HEAD's ending per kept line, then the committer's lines) | The same as E5: unseen bytes. It also hides CL-820-type defects, because the drift never surfaces. |
+| G3: warn and commit | It re-lands the drift in HEAD: the seven accidents of the census. |
+| G4: refuse, and the route OFFERS the healed blob (writes it, prints the `--blob` line) | The committer still acts, and it sees the bytes. **No break found on the census**; it costs one re-run. It is a new option, not one that was sent back, so it goes to step 3. |
+
+**Step 1 closes with these candidates for step 2's research:**
+- Q1: the stock/flow split and the small-count power limit.
+- Q2: table gaps against rule effects, and the no-vote clusters.
+- Q3-Q5: the reader's misreads, and a route by which his reading reaches the code.
+- Q4: the evidence/route asymmetry.
+- Q7/Q8: the route making its own drift (CL-820), and G4.
