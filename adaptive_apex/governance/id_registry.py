@@ -2886,6 +2886,10 @@ CL_DISPOSITION: dict = {
     # F74 (2026-11-17, A6, addendum 1277): CL-757 a reader refusal under a plant is that run's breach, re-raised with no
     # plant, so --plant-new-field reads I6 RED again (90f577ff; vault 6852f05)
     "757": FOLDED_DONE,
+    # F74 (2026-11-17, A6): CL-752 the dead salted-hash arm in mc_rl023's run_seed deleted, output identical (4c58fa2d; vault 3545b2e)
+    "752": FOLDED_DONE,
+    # F74 (2026-11-17, A6): CL-833 ProportionalCharge.__hash__ explained to the salted-hash census (4c58fa2d; vault 3545b2e)
+    "833": FOLDED_DONE,
 }
 
 
