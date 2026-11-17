@@ -385,3 +385,90 @@ edited after its commit except by dated strike.*
 Script: `scripts/mc_f12_station_refined.py --run-on 2026-11-17 --cache-dir <live cache>`.
 Record: `artifacts/mc_f12_station_refined_2026-11-17.json`.
 
+
+## 8. Results of section 7's run (written after it; no departure from section 7)
+
+`scripts/mc_f12_station_refined.py --run-on 2026-11-17 --cache-dir <live cache> --twice`. Record:
+`artifacts/mc_f12_station_refined_2026-11-17.json`.
+- **Clean run: GREEN on I1, I2 and I4** (I1 0 cells, I2 0 cells, `--twice` identical). It did not crash.
+  No threshold, plant or rule was changed after a figure was seen.
+- **Plants:**
+  - `--plant-cm-form`: I1 RED on 108 cells.
+  - `--plant-skip-small`: I2 RED on 68 cells.
+  - `--plant-double-min`: R8 FAIL. **That verdict is not discriminating on its own**, because the clean R8
+    also fails (below). Per instrument the plant is caught: the maximum gap moves from USD 0.000031 to
+    2.000031 on EURUSD, from 0.000023 to 2.000004 on XAUUSD, and from 0.068 to 0.411 on AMD and SPY.
+  - Records `.planted-*.json`.
+
+**M1-J at USD 5,000, 108 IBKR cells (RJ):**
+
+| judge | passes | lenient flips | strict flips | median signed shortfall |
+|---|---|---|---|---|
+| **J** = (a) registry at the order's value + constant mix | **74** | **1** | 0 | 0.0 bp |
+| Jd = (a) decomposed + constant mix | 74 | 1 | 0 | 0.0 bp |
+| T = today: (c) linear + `p ln(1+r)` | 56 | 8 | 1 | 0.0 bp |
+
+**RJ = J.** 74 is at least 56 + 5, and 1 lenient flip is no more than 8. The refined pair, on one stream,
+clears today's.
+
+**M7, J judged at the size it is told, against the book at that size, non-ruined cells (R7):**
+
+| N | passes | median \|shortfall\| | R7 |
+|---|---|---|---|
+| 1,000 | 44 / 71 (0.62) | 27.4 bp | fails |
+| 2,500 | 66 / 84 (0.79) | 12.6 bp | fails |
+| 5,000 | 74 / 104 (0.71) | 10.4 bp | fails |
+| 12,500 | 98 / 108 (0.91) | 3.8 bp | fails |
+
+**R7 fails at every size, so the claim "(a) is exact at the size it is told" is WITHDRAWN from the ask.**
+Sections 2, 3 and 5's "exact (0 bp)" were a median of SIGNED shortfalls, which cancel across cells; the
+absolute figure is 10.4 bp at 5,000. Jd's figures are within 0.5 bp of J's.
+
+**M8, the decomposed form (R8): FAIL.**
+- Maximum gap per order: AMD USD 0.068, SPY 0.068 (both at a USD 10,000 order), EURUSD 0.000031,
+  XAUUSD 0.000023.
+- The fx and metal schedules are affine (a USD 2.00 minimum plus a rate), so F + k v reproduces them.
+- The US names are not affine above USD 5,000.
+- **So the build must resolve the registry at each order's value, not a two-point decomposition.**
+  Section 6's pre-mortem holds, with the method changed: a decomposition that is not the registry's own
+  shape is the second copy of a rate that R-002 forbids.
+
+**M6 (R362): unchanged.** Today's form is biased on 62 of 135 cells (median -7.75 bp a year), the constant
+mix on 19 (median 0.0), and the constant mix is closer on 114. **R362 = (a).**
+
+**M9, ruin (unbanded):** 37 / 24 / 4 / 0 of 108 books at USD 1,000 / 2,500 / 5,000 / 12,500.
+
+**M10, CL-559 (descriptive, no decision):** J minus T at 5,000 has a median of -2.9 bp a year, IQR -60.1
+to +3.0, n = 108. The refined pair is lower than today's on most cells, and much lower on a quarter of
+them: today's charge flatters the station there.
+
+### 8.1 Post-hoc diagnostic (after the run, decides nothing): why R7 fails
+
+At N = 5,000 on the 104 non-ruined cells, by the M1 clause each fails:
+- 74 pass both clauses;
+- 28 fail the shortfall clause only;
+- 2 fail both.
+
+Tracking error is not the cause (median TE / σ 0.012). The COST component alone, the judge's charge minus
+the book's, has a median absolute gap of 8.3 bp a year (max 874 bp).
+
+The reading, which is an explanation and is not tested: the judge charges every order at the fixed notional
+N, while the book trades `target x equity`, whose equity drifts with the path. A book that has grown pays its
+minimum over a larger order, and one that has shrunk over a smaller one, toward ruin. **So (a) is right in
+kind but charged at the wrong size.** It is not exact at a fixed notional, because the book is not at one.
+
+**A refinement this finds, not adopted here:** (a+), charge each order at the registry for
+`|dp| x E_t`, where E_t is the judge's own running equity (N compounded by its own net stream). It owes its
+own pre-registration and run before it can enter an ask (Hussain's order: refine, then simulate).
+
+### 8.2 What section 5's asks become
+
+- **R-CL361-1:** (a) over (c) STANDS on RJ (74 against 56 passes, 1 against 8 lenient flips, on one stream
+  with CL-362).
+  - The rationale "exact at its notional" is withdrawn.
+  - The build resolves the registry at each order's value (R8).
+  - (a+) is the open refinement. Whether the ask waits for it is the coordinator's call, stated.
+- **R-CL362-1:** (a) stands (R362).
+- **R-CL559-1:** leave 814 standing, unchanged. M10 says today's charge flatters the station by a median of
+  2.9 bp and by over 60 bp on a quarter of cells; this is descriptive, and it is the reason the re-read uses
+  the ruled object.
