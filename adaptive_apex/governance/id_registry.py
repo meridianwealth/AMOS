@@ -2581,6 +2581,7 @@ CL_DISPOSITION: dict = {
     "758": FOLDED_DONE,   # F06: a multi-name hold trial carries the POOLED regime label counted by R-SUM, ratified 09c2797a (69b437ad, addendum 1285; vault 2b59f793)
     "750": FOLDED_DONE,   # F91: the rulings sitting read at the live root by the claim route, the board, the dispatcher and assignment health; a behind tree is told to sync (cb7dae30, addendum 1272; vault bd4bcd5)
     "770": FOLDED_DONE,   # F91: a register row whose Status cell reads OPEN never counts as folded; the twenty unowned rows read against the code, four FIXED, sixteen re-clustered by mechanism (74a919d0, addendum 1288; vault 8c3b193)
+    "771": FOLDED_DONE,   # F202: an OPEN register item no cluster can own is named by fold_clusters.unowned_items, fails --check and reaches the nightly; all 45 read against the code and carried or closed (25f3d4dd, 6ae57594, addendum 1290; vault 56492ba)
     "749": FOLDED_DONE,   # F104: the off-site remote restored monthly, not only pushed to: cloned back, the acknowledged head found, every object fsck'd (82eea8fa, addendum 1274; vault c19b24b7)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
