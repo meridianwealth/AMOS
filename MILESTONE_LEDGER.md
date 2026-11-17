@@ -104000,6 +104000,12 @@ RULINGS: none owed.
 
 FILES: adaptive_apex/governance/assignments.py (`RELEASE_MARK`, `is_release`, `Assignment`, `fold`, `release`, `reopen`, `scoreboard`); adaptive_apex/health/assignment_health.py (`assess`); tools/assignments.py (`main`); tests/test_cl756_release_is_not_a_close.py; research/R-CL756-release-is-not-a-close.md.
 
+*Dated note under addendum 1271, 2026-11-17 (session A9, worktree wt-A9) - the CL-756 REPAIR, as that addendum's leftover promised.* After 3da5a55c landed, the fourteen releases the pre-CL-756 nightly had reopened onto their releasers were released again, each through the tool (`tools/assignments.py release <cluster> --by A9`), never by editing a row: F94, F115, F119, F123, F130, F152, F160, F171, F174, F177, F192, F193, F71 and F85. F06 was not touched: another hand had already resolved it. No ledger row, register row or assignments row was edited by hand. **LIMIT, carried:** the ADOPTED nightly still runs pre-CL-756 code until a release carrying 3da5a55c is adopted, so it can reopen a release once more until then; that is routed to amos-assistant for the release route (addendum 1271's second leftover), not fixed here.
+
+RULINGS: none.
+
+FILES. `MILESTONE_LEDGER.md` (this note).
+
 ## Addendum 1272 — F91 / CL-750 FIXED: the rulings sitting's readers read it at the LIVE root, as the sitting itself does. A claim from a worktree behind master is no longer refused by a ruling its own refusal reads RULED, and the release's dispatcher no longer reads four ruled rows as blocked (session A2, worktree wt-A2, 2026-11-17)
 
 **Asked for.** F91-SESSION-ACCOUNTABILITY, row CL-750 (K05, door lines b5ca0201), handed to A2 under batch B-4. The note is research/R-CL750-sitting-root.md.
