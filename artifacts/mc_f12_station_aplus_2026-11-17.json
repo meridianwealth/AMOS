@@ -1,0 +1,114 @@
+{
+ "R24": {
+  "green": [
+   "the same cells, no flag: I1, I2, I4 OK, exit 0; R8 as the data says."
+  ],
+  "red": [
+   "--plant-cm-form: the constant mix carries a spurious term non-zero at p in {0,1}. I1 RED.",
+   "--plant-skip-small: J drops orders below 0.30. I2 RED.",
+   "--plant-double-min: the decomposed cost charges F twice. R8 reads FAIL."
+  ],
+  "same_path": "plants set one module-level flag each.",
+  "seeds": {
+   "fixed": "none: no randomness (section 7.4)",
+   "fresh": "none"
+  }
+ },
+ "planted": [],
+ "pre_registration": "research/R-F12-station-four-step.md section 9 (48444b77, corrected c36fb1a4)",
+ "record": {
+  "M1+": {
+   "J": {
+    "lenient": 1,
+    "of": 108,
+    "pass": 74,
+    "strict": 0
+   },
+   "J+": {
+    "lenient": 0,
+    "of": 108,
+    "pass": 105,
+    "strict": 0
+   },
+   "T": {
+    "lenient": 8,
+    "of": 108,
+    "pass": 56,
+    "strict": 1
+   }
+  },
+  "M7+": {
+   "1000|J": {
+    "median_abs_shortfall_bp": 27.39,
+    "of": 71,
+    "pass": 44,
+    "share": 0.62
+   },
+   "1000|J+": {
+    "median_abs_shortfall_bp": 1.057,
+    "of": 71,
+    "pass": 70,
+    "share": 0.986
+   },
+   "12500|J": {
+    "median_abs_shortfall_bp": 3.788,
+    "of": 108,
+    "pass": 98,
+    "share": 0.907
+   },
+   "12500|J+": {
+    "median_abs_shortfall_bp": 0.509,
+    "of": 108,
+    "pass": 107,
+    "share": 0.991
+   },
+   "2500|J": {
+    "median_abs_shortfall_bp": 12.624,
+    "of": 84,
+    "pass": 66,
+    "share": 0.786
+   },
+   "2500|J+": {
+    "median_abs_shortfall_bp": 0.863,
+    "of": 84,
+    "pass": 83,
+    "share": 0.988
+   },
+   "5000|J": {
+    "median_abs_shortfall_bp": 10.379,
+    "of": 104,
+    "pass": 74,
+    "share": 0.712
+   },
+   "5000|J+": {
+    "median_abs_shortfall_bp": 0.788,
+    "of": 104,
+    "pass": 104,
+    "share": 1.0
+   }
+  },
+  "cells": 135,
+  "decisions": {
+   "R7+_exact_at_running_size": {
+    "1000": false,
+    "2500": true,
+    "5000": true,
+    "12500": true
+   },
+   "R9": "a+",
+   "RJ+": true
+  },
+  "failed": [],
+  "ibkr_cells": 108,
+  "invariants": {
+   "I1": 0,
+   "I2": 0,
+   "I6": 0,
+   "I7": 0
+  },
+  "skipped": [],
+  "twice_identical": true
+ },
+ "run_on": "2026-11-17",
+ "verdict": "GREEN"
+}

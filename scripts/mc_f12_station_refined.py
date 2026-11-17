@@ -227,8 +227,134 @@ def run(run_on: str, cache_dir: str) -> dict:
     return rec
 
 
+# ============================================================ section 9: (a+)
+PLANT_PEEK = False
+
+
+def judge_plus(w, rets, ch, N, frozen=False):
+    """J+ (section 9): each change after bar k is an order of |d| x E_{k-1}, the judge's OWN equity at the
+    start of bar k, charged registry(v) / E_{k-1}. `frozen` holds E at N (I6's twin). Returns the net
+    stream, the order count, the per-bar charges, the change per bar, and how many bars ran before any
+    ruin bar."""
+    out, charges, ds, E, orders = [], [], [], N, 0
+    for k in range(len(rets)):
+        r = rets[k]
+        g = math.log(1 + w[k] * r)
+        if m4.PLANTS["cm_form"]:
+            g += w[k] * (1 - w[k]) * r * r + r * r * 1e-3
+        nxt = w[k + 1] if k + 1 < len(w) else w[k]
+        d = nxt - w[k]
+        c = 0.0
+        if abs(d) > 1e-15 and not (m4.PLANTS["skip_small"] and abs(d) < 0.30):
+            orders += 1
+            base = N if frozen else E
+            if PLANT_PEEK and not frozen:
+                base = E * math.exp(g)             # the equity AFTER the bar: a peek
+            c = ch.usd(abs(d) * base, d > 0) / base
+        net = g - c
+        nE = E * math.exp(net)
+        if nE <= m4.RUIN * N and not frozen:
+            ran = len(out)
+            out.append(math.log(m4.RUIN * N / E))
+            out.extend([0.0] * (len(rets) - len(out)))
+            return out, orders, charges, ds, ran
+        out.append(net)
+        charges.append(c)
+        ds.append(d)
+        E = nE
+    return out, orders, charges, ds, len(charges)
+
+
+def run_aplus(run_on: str, cache_dir: str) -> dict:
+    cells, skipped, reg = m102._cells(run_on, cache_dir)
+    bad = {"I1": 0, "I2": 0, "I6": 0, "I7": 0}
+    m1 = {k: {"pass": 0, "lenient": 0, "strict": 0} for k in ("J+", "J", "T")}
+    m7 = {f"{int(N)}|{k}": {"pass": 0, "of": 0, "abs_short_bp": []} for N in SIZES for k in ("J+", "J")}
+    n_ib = 0
+    for cell in cells:
+        label, rule, series, labels, cost, grid, candidate = cell
+        if reg[label].get("venue_id") != "ibkr":
+            continue
+        n_ib += 1
+        per = 252
+        b, _ = m102._build(cell)
+        closes = [p for _, p in series[rs.WARMUP:]]
+        pbar = list(b.station.positions)
+        n = len(closes)
+        rets = [closes[i] / closes[i - 1] - 1 for i in range(1, n)]
+        w = m4.held(pbar, n)
+        ch = m4.Charge(label, run_on)
+        # I1 (section 7's): J == T on the 0/1 path
+        cand = [float(bool(x)) for x in b.positions[sd.member_key(candidate)]]
+        wc = m4.held(cand, n)
+        jj, _ = m4.judge(wc, rets, "cm", "a", ch, CREATION)
+        tt, _ = m4.judge(wc, rets, "today", "c", ch, CREATION)
+        if max((abs(x - y) for x, y in zip(jj, tt)), default=0.0) > 1e-12:
+            bad["I1"] += 1
+        books = {}
+        for N in SIZES:
+            m4.RUINED.clear()
+            books[N] = m4.book(pbar, closes, N, ch) + (bool(m4.RUINED),)
+        m4.RUINED.clear()
+        for N in SIZES:
+            blr, bord, ruined = books[N]
+            jp, _, charges, ds, ran = judge_plus(w, rets, ch, N)
+            j, j_orders = m4.judge(w, rets, "cm", "a", ch, N)
+            # I6: frozen J+ equals J
+            jf = judge_plus(w, rets, ch, N, frozen=True)[0]
+            if max((abs(x - y) for x, y in zip(jf, j)), default=0.0) > 1e-12:
+                bad["I6"] += 1
+            # I7: every charge recomputed from J+'s own emitted stream, bars before any ruin bar
+            E = N
+            for k in range(ran):
+                d = ds[k]
+                exp_c = (ch.usd(abs(d) * E, d > 0) / E
+                         if abs(d) > 1e-15 and not (m4.PLANTS["skip_small"] and abs(d) < 0.30) else 0.0)
+                if abs(exp_c - charges[k]) > 1e-12:
+                    bad["I7"] += 1
+                    break
+                E *= math.exp(jp[k])
+            if N == CREATION:
+                if j_orders != bord and not ruined:
+                    bad["I2"] += 1
+                t, _ = m4.judge(w, rets, "today", "c", ch, CREATION)
+                for k_, s_ in (("J+", jp), ("J", j), ("T", t)):
+                    ok, flip, _, _ = score(s_, blr, per)
+                    m1[k_]["pass"] += ok
+                    if flip:
+                        m1[k_][flip] += 1
+            if ruined:
+                continue
+            for k_, s_ in (("J+", jp), ("J", j)):
+                ok, _, sbp, _ = score(s_, blr, per)
+                c = m7[f"{int(N)}|{k_}"]
+                c["of"] += 1
+                c["pass"] += ok
+                c["abs_short_bp"].append(abs(sbp))
+    med = lambda xs: round(statistics.median(xs), 3) if xs else None     # noqa: E731
+    rec = {"cells": len(cells), "ibkr_cells": n_ib, "skipped": skipped,
+           "M1+": {k: dict(v, of=n_ib) for k, v in m1.items()},
+           "M7+": {k: {"pass": v["pass"], "of": v["of"],
+                       "share": round(v["pass"] / v["of"], 3) if v["of"] else None,
+                       "median_abs_shortfall_bp": med(v["abs_short_bp"])} for k, v in m7.items()},
+           "invariants": bad}
+    a5, j5 = rec["M7+"]["5000|J+"], rec["M7+"]["5000|J"]
+    r9 = (a5["pass"] >= j5["pass"] + 5
+          and (a5["median_abs_shortfall_bp"] or 0) < (j5["median_abs_shortfall_bp"] or 0)
+          and rec["M1+"]["J+"]["lenient"] <= rec["M1+"]["J"]["lenient"])
+    P, T = rec["M1+"]["J+"], rec["M1+"]["T"]
+    rec["decisions"] = {
+        "R9": "a+" if r9 else "a",
+        "RJ+": P["pass"] >= T["pass"] + 5 and P["lenient"] <= T["lenient"],
+        "R7+_exact_at_running_size": {
+            int(N): (rec["M7+"][f"{int(N)}|J+"]["share"] or 0) >= 0.95
+            and (rec["M7+"][f"{int(N)}|J+"]["median_abs_shortfall_bp"] or 0) <= 1.0 for N in SIZES}}
+    rec["failed"] = [k for k, v in bad.items() if v]
+    return rec
+
+
 def main() -> int:
-    global PLANT_DOUBLE_MIN
+    global PLANT_DOUBLE_MIN, PLANT_PEEK
     a_ = argparse.ArgumentParser()
     a_.add_argument("--run-on", required=True)
     a_.add_argument("--cache-dir", default=os.path.join(REPO, "data", "cache"))
@@ -236,6 +362,8 @@ def main() -> int:
     a_.add_argument("--plant-cm-form", action="store_true")
     a_.add_argument("--plant-skip-small", action="store_true")
     a_.add_argument("--plant-double-min", action="store_true")
+    a_.add_argument("--aplus", action="store_true")
+    a_.add_argument("--plant-peek", action="store_true")
     a = a_.parse_args()
     planted = []
     if a.plant_cm_form:
@@ -247,22 +375,32 @@ def main() -> int:
     if a.plant_double_min:
         PLANT_DOUBLE_MIN = True
         planted.append("double_min")
-    rec = run(a.run_on, a.cache_dir)
+    if a.plant_peek:
+        PLANT_PEEK = True
+        planted.append("peek")
+    runner = run_aplus if a.aplus else run
+    rec = runner(a.run_on, a.cache_dir)
     if a.twice:
-        again = run(a.run_on, a.cache_dir)
+        again = runner(a.run_on, a.cache_dir)
         rec["twice_identical"] = json.dumps(again, sort_keys=True) == json.dumps(rec, sort_keys=True)
         if not rec["twice_identical"]:
             rec["failed"].append("I4")
     ok = not rec["failed"]
     payload = {"run_on": a.run_on, "planted": planted, "R24": R24, "record": rec,
-               "pre_registration": "research/R-F12-station-four-step.md section 7 (1883c458)",
+               "pre_registration": ("research/R-F12-station-four-step.md section 9 (48444b77, corrected c36fb1a4)"
+                                    if a.aplus else "research/R-F12-station-four-step.md section 7 (1883c458)"),
                "verdict": "GREEN" if ok else "RED"}
     print(json.dumps(rec, indent=1, default=str))
-    print(f"\n{'GREEN' if ok else 'RED'}: {', '.join(rec['failed']) or 'I1, I2' + (', I4' if a.twice else '') + ' OK'}"
-          f"; R8 {'sound' if rec['decisions']['R8_decomposition_sound'] else 'FAIL'}"
-          + (f"  [planted: {', '.join(planted)}]" if planted else ""))
+    if a.aplus:
+        print(f"\n{'GREEN' if ok else 'RED'}: {', '.join(rec['failed']) or 'I1, I2, I6, I7 OK'}"
+              + (f"  [planted: {', '.join(planted)}]" if planted else ""))
+    else:
+        print(f"\n{'GREEN' if ok else 'RED'}: {', '.join(rec['failed']) or 'I1, I2 OK'}"
+              f"; R8 {'sound' if rec['decisions']['R8_decomposition_sound'] else 'FAIL'}"
+              + (f"  [planted: {', '.join(planted)}]" if planted else ""))
     from adaptive_apex.governance import gate_report
-    name = f"artifacts/mc_f12_station_refined_{a.run_on}.json"
+    stem = "aplus" if a.aplus else "refined"
+    name = f"artifacts/mc_f12_station_{stem}_{a.run_on}.json"
     if planted:
         name = name.replace(".json", ".planted-" + "-".join(planted) + ".json")
     gate_report.write_record(json.dumps(payload, indent=1, sort_keys=True, default=str), name)

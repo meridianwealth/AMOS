@@ -521,3 +521,60 @@ go to Hussain). Not edited after its commit except by dated strike.*
 
 Script: `scripts/mc_f12_station_refined.py --aplus --run-on 2026-11-17 --cache-dir <live cache>`.
 Record: `artifacts/mc_f12_station_aplus_2026-11-17.json`.
+
+## 10. Results of section 9's run, (a+) (written after it; no departure from section 9 as corrected at c36fb1a4)
+
+`scripts/mc_f12_station_refined.py --aplus --run-on 2026-11-17 --cache-dir <live cache> --twice`. Record:
+`artifacts/mc_f12_station_aplus_2026-11-17.json`.
+- **Clean run: GREEN on I1, I2, I6 and I7, `--twice` identical.**
+- **Plants:** cm-form RED on I1 (108 cells), skip-small RED on I2 (68), peek RED on I7 (364 cell-size
+  pairs). Records `.planted-*.json`.
+- Section 9.1 was corrected (E_k to E_{k-1}) before any (a+) code existed, by dated strike at c36fb1a4.
+  That is the only change to section 9.
+
+**M1+ at USD 5,000, 108 IBKR cells:**
+
+| judge | passes | lenient | strict |
+|---|---|---|---|
+| **J+ = (a+) + constant mix** | **105** | **0** | 0 |
+| J = (a) + constant mix | 74 | 1 | 0 |
+| T = today | 56 | 8 | 1 |
+
+**M7+, judged at N against the book at N (non-ruined books):**
+
+| N | J+ passes | J+ median \|shortfall\| | J passes | J median \|shortfall\| | R7+ for J+ |
+|---|---|---|---|---|---|
+| 1,000 | 70 / 71 (0.986) | 1.06 bp | 44 / 71 | 27.4 bp | fails (1.06 > 1.0) |
+| 2,500 | 83 / 84 (0.988) | 0.86 bp | 66 / 84 | 12.6 bp | holds |
+| 5,000 | 104 / 104 (1.000) | 0.79 bp | 74 / 104 | 10.4 bp | holds |
+| 12,500 | 107 / 108 (0.991) | 0.51 bp | 98 / 108 | 3.8 bp | holds |
+
+**The pre-registered rules, applied:**
+- **R9 = (a+).** 104 is at least 74 + 5; 0.79 is below 10.4; 0 lenient flips is no more than 1.
+- **RJ+ holds.** 105 is at least 56 + 5, and 0 lenient flips is no more than 8.
+- **R7+:** the claim "exact at the book's running size" may be made at 2,500, 5,000 and 12,500. It is NOT
+  made at 1,000, where it misses the 1 bp criterion narrowly, as found. Books there are ruined on 37 of 108
+  cells (M9) and are excluded from M7+.
+
+**Reading.** Section 8.1's diagnosis is confirmed by a pre-registered run, not only post hoc: the residual
+of (a) was the charge's fixed notional. Charging each order at the judge's own running equity removes it.
+The build of (a+):
+- resolves the registry at each order's value (section 8, R8), at `|dp| x` the station's running equity;
+- reads only the judge's own past stream, so it is causal (I7);
+- with equity frozen, reduces exactly to (a) (I6).
+
+### 10.1 The three asks, final
+
+- **R-CL361-1: recommend (a+)**, with R-F102-1 confirmed as is: each change of p-bar is one order, charged
+  at the registry for `|dp| x E` (the judge's running equity, starting at the creation notional), on one
+  stream with CL-362's form.
+  - (a) is the fallback. It clears today's but carries a 10 bp median error.
+  - (c), today's, is lenient on 8 cells.
+  - (b), the band, is dropped (section 3).
+  - It re-opens 814's "c/2 x the change ... and never more", which is why it is Hussain's.
+  - Owed at the build: the pre-registered re-judge of the earlier note.
+- **R-CL362-1: recommend (a)**, the constant mix (section 8: 114 of 135 closer; biased on 19 against 62).
+- **R-CL559-1: leave 814 standing**, re-read on the ruled object at 8 or more priced instruments a family,
+  with (a+) and (a).
+- **Stated finding, not an ask:** minimums ruin 37 / 24 / 4 / 0 of 108 books at USD 1,000 / 2,500 / 5,000
+  / 12,500.
