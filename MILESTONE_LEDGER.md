@@ -104330,3 +104330,56 @@ LEFTOVERS:
 - the ledger's line-ending form is not decided; the four-step note goes to Hussain through amos-assistant after F21 `LIMIT — ledger EOL form, Hussain's after the four-step note`
 
 *Dated note, 2026-11-17 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 7 of 7, THE RELEASE OPERATOR, DEFINED as A1 researched it (research/R-CL616-role-7-release-operator.md section 5, with section 10.3's exact-node split O3'), HELD until CL-763 is built.* Decision 1 of the note's section 10.5, presented alone after the four-step method ran in order (4d7f10e8; its replay is NOT pre-registered and describes the record, 26731f03; the 22 source rows re-fetched, four slips corrected in place); Hussain answered: *"yes"*. Ruled: a separate session started per trigger (a PROMOTE row; the owner's interim-release ask through the coordinator; weekly when the current release is older than seven days); its acts run only through tools/release.py (build, verify, inventory, adopt, rollback) and read-only git and log_fault --draft; a red is KNOWN only where config/promotion_carried.json names its exact node with an OPEN fault id, every other red is NEW and drafted to the coordinator, and the operator never edits the carried set, a test, a gate, config or code; adopt runs only on a token adopt_authority binds to that release, never supplied by the role; it presents nothing to the owner. HELD until CL-763 (F121, the shell hook recording a role's write forms) is built. Not ruled here, still open: decision 2 (tier coordinate and the registry change), decision 3 (rollback, (a) recommended for now) and decision 4 (RP-REL-1); no model qualifies to hold the role. Tests: none run, a ledger note only.
+
+## Addendum 1279 — F21 / CL-764 FIXED: the landed-tree import check reads its importer through a channel no import can close, and names a dead importer apart from a time-out (session A5, worktree wt-A5, 2026-11-17)
+
+**FOUND** landing the CL-755 fold (78c92fcf). The route printed `landed-tree imports (CL-533): UNMEASURED,
+14 module(s), 2.5 s` followed by "the import check ran past its 120 s budget; nothing refused", which cannot be true of a 2.5 s run. It was logged through the door as
+CL-764 (K01, F21).
+
+**ROUTE (R4).** Answered at step 2, by `import_status`'s own docstring: None means it "ran past the budget or printed
+no reading". `check` reported every None as the budget. **Clause (a):** two owners disagree about what None means, and
+that disagreement is the finding.
+
+**MEASURED.** Replayed at HEAD for `adaptive_apex/governance/id_registry.py`: 14 modules in the import set, and the
+importer exits 1 in 0.2 s with an empty stdout and `ValueError: I/O operation on closed file.`
+`scripts/mc_register_row_shape.py` and `scripts/measure_register_row_shape.py` each rebound `sys.stdout` to a new
+`io.TextIOWrapper` over `sys.stdout.buffer` at import. The second rebinding let the first wrapper be collected, and
+collecting it closed the buffer they shared. So every fold through `id_registry.py` landed with no import check,
+reported as a time-out.
+
+**BUILT (a52594c4; vault row 966d83d0).**
+- `landed_imports.run_importer` has the importer write its reading to a temp FILE named by path, opened only after every
+  import. `import_status` stays as a wrapper.
+- `check` names `TIMED_OUT` apart from `NO_READING`, which carries the importer's exit code and stderr tail.
+- Both scripts call `sys.stdout.reconfigure` under `__main__` only.
+
+**What the mechanism does that the check does not require:** any imported module may rebind, close or flood stdout and
+the reading still arrives. A crash of the importer itself is named on the route's line with its cause. On this landing
+the same kind of set read `CLEAN, 13 module(s), 4.7 s`.
+
+**NOT CHANGED, surfaced:** a dead importer still reads UNMEASURED and refuses nothing, as the CL-533 note
+(`research/R-F21-governance-tooling-ninth.md` §10) ruled for a time-out. Whether NO_READING should refuse needs the
+four steps first, at amos-assistant's ask, and stays in the leftovers below.
+
+**A TEST OF MY OWN THAT HID THE DEFECT.** The incident test's first skip guard read the note for the word "budget",
+which is exactly the misreport, so on HEAD it SKIPPED instead of failing. It now reads the clock
+(`rd.seconds >= 0.9 * BUDGET_S`), and on HEAD it fails. Drill step 12 (plant first, run on HEAD) caught it.
+
+**TESTS.**
+- `tests/test_cl764_importer_channel.py`: 6 collected, 6 passed. 5 are RED on HEAD 78c92fcf; the twin
+  `test_twin_ordinary_modules_read_ok` is GREEN on HEAD.
+- Focused: 23 collected, 23 passed.
+- The route suites (`tests/test_f21_ninth_fold.py`, `tests/test_commit_guard.py`, `tests/test_commit_route.py`,
+  `tests/test_cl755_eol_guards.py` and `tests/test_cl764_importer_channel.py`): 63 collected, 63 passed.
+
+**HOW IT WAS CLAIMED.** The door lines were held until amos-assistant's CL-760 to 763 reached HEAD (vault 7c2074d7,
+repo 736bb1d1). Then F21 was claimed ALONE at 736bb1d1, the vault row landed after CL-763, the door lines and the build
+landed in one commit, and F21 was released at once.
+
+RULINGS: none outstanding. The NO_READING policy is not a ruling ask yet: four steps first.
+
+FILES. `adaptive_apex/governance/landed_imports.py`, `scripts/mc_register_row_shape.py`, `scripts/measure_register_row_shape.py`, `tests/test_cl764_importer_channel.py`, `research/R-CL764-importer-channel.md`, door lines in `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (a52594c4); vault `05-build/open-items.md` (966d83d0); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- whether a dead importer (NO_READING) should refuse a landing; four steps (break-test both forms, research, refine, replay over past landings) before it goes to Hussain `LIMIT — NO_READING refusal policy, four steps before the ask`
