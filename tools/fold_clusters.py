@@ -2190,6 +2190,15 @@ CLUSTERS = (
         tier=2,
         note="Re-clustered by mechanism under CL-770, by Hussain's \"yes\" (ledger note f33d2db7, 2026-11-17, session A2); his word covers this re-cluster. DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: a different mechanism: receipts naming their code, shared only run_health_checker.py; F118-RELEASE-GATE-CLEARING: a different mechanism: release gates going stale; F120-NIGHTLY-OVER-ITS-LIMIT: a different mechanism: the nightly's run time.",
     ),
+    Cluster(
+        key="F202-NON-CL-OPEN-ROWS",
+        mechanism="open register items that are not CL rows (old summary rows with no CL row under them, CP rows, M14 rows) cannot be held by any cluster, so no session can be handed them: each must be read against the code and either closed with evidence or given a CL row through the door and joined to the cluster of its mechanism",
+        rows=("771",),
+        founded_on=("771",),
+        files=("tools/fold_clusters.py", "tools/log_fault.py"),
+        tier=1,
+        note="logged 2026-11-17 by amos-assistant at Hussain's word; sibling of CL-770 (F91) DECLINED PROPOSALS at intake — F21-GOVERNANCE-TOOLING: F21 is the commit and claim tooling; nothing here concerns how a change lands; F27-FAULT-INTAKE: F27 is the door that logs a new fault correctly; this is a backlog of existing non-CL register items to convert or close, not a defect in the door; F91-SESSION-ACCOUNTABILITY: F91 gives every CL row an owning session; these thirty items have no CL id at all, so nothing in F91 can hold them until each is converted or closed.",
+    ),
 )
 
 

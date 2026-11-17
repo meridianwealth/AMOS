@@ -2046,6 +2046,8 @@ FAULT_CLASS: Dict[str, str] = {
     # fold disposition says handled while the register Status cell says OPEN;
     # 20 rows unowned
     "CL-770": "K05",
+    # 30 OPEN summary, CP and M14 rows no cluster can own
+    "CL-771": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
