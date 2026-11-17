@@ -192,3 +192,72 @@ clean filter folds. `git diff --numstat` reads 2/0, 1/1 and 42/0, so they are no
 - Q3-Q5: the reader's misreads, and a route by which his reading reaches the code.
 - Q4: the evidence/route asymmetry.
 - Q7/Q8: the route making its own drift (CL-820), and G4.
+
+---
+
+## Step 2 — the sources, fetched and QUOTED from their own text (2026-11-17, ~17:10-17:25Z)
+
+Each source below was read in this session, from the page or PDF named, and is quoted from
+there. Nothing is carried over from another note unread: git's two pages were re-read rather
+than taken from R-CL755 §6. Grades follow addendum 411:
+- **A**: peer-reviewed or normative
+- **B**: practitioner, self-published (the seller is named)
+- **C**: anecdote
+- **E**: worth pre-registering
+
+A source that was found but could not be read in full is NAMED and does not decide anything.
+
+### For Q1 (a decline at small weekly counts; stock against flow)
+
+| Grade | Source, as read | Quote | Bearing at the break |
+|---|---|---|---|
+| A (normative, US gov.) | NIST/SEMATECH e-Handbook of Statistical Methods §6.3.2 (itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm) | trend rule: *"6 in a row trending up or down. 14 in a row alternating up and down"*; *"Adding the WECO rules increases the frequency of false alarms to about once in every 91.75 points, on the average"*, against false alarms *"every 371 points"* for the ±3σ rule alone | The standard run rule for a trend asks for **six** in a row, not four, and every added rule BUYS false alarms. Four strict falls is a shorter run than SPC practice uses. F1's quietness is the price of that trade, and its weakness is the trade's other side. |
+| A (normative) | NIST e-Handbook §6.3.2.3, CUSUM (pmc323.htm) | CUSUM charts are *"more efficient in detecting small shifts in the mean of a process"*, better *"when it is desired to detect shifts in the mean that are 2 sigma or less"*; out of control *"the charted CUSUM points will eventually drift"* | **What a run rule cannot do, an accumulator can.** A held step (10, 5, 5, 5; F1's blind spot) keeps adding up. The cost is an in-control level and a reference value: two NEW numbers (HALT 7). |
+| A (peer-reviewed), **NOT READ IN FULL** | Davis & Woodall 1988, "Performance of the control chart trend rule under linear shift", J. Quality Technology 20(4) 260-262 (citation confirmed in Woodall's CV) | not quoted: the publisher is paywalled and the aggregator page was bot-walled | **The source that argues the other way: a trend RULE may be the wrong instrument altogether.** A secondhand summary says it adds false alarms without significant power. That summary is not leaned on. |
+| B (US EPA's own free software, ProUCL; no commercial interest) | clu-in.org, "Revised Part 2 Q&A ProUCL 2020 Webinar", Q106 (PDF text) | *"Mann-Kendal test can be used with as little as 4 data points, however the power of test is low. This means that you may not detect the trend even if it is present"* | **Step 1's F4 finding, independently stated.** At n = 4 a ranked trend test is legal and weak. |
+| A (peer-reviewed) | Little 2011, "Little's Law as Viewed on Its 50th Anniversary", Operations Research 59(3) 536-549 (PDF text) | *"the average number of items in a queuing system, denoted L, equals the average arrival rate of items to the system, λ, multiplied by the average waiting time of an item in the system, W. Thus, L = λW"* | **The stock/flow split, formally.** A stage's STOCK (legs standing, L) is its inflow RATE times how long a leg stays (W). A falling stock means fewer arrivals OR shorter stays; a falling flow means fewer arrivals only. Stages 2, 4 and 5 are L; stages 1 and 3 are λ. One rule over both reads two different events as one. |
+
+### For Q2 (a tie, and who votes)
+
+| Grade | Source, as read | Quote | Bearing |
+|---|---|---|---|
+| A (peer-reviewed, ESEC/FSE 2011; abstract, Microsoft Research page) | Bird, Nagappan, Murphy, Gall & Devanbu, "Don't Touch My Code! Examining the Effects of Ownership on Software Quality" | *"measures of ownership such as the number of low-expertise developers and the proportion of ownership for the top owner have a relationship with both pre-release faults and post-release failures"* | **Ownership is measured as a PROPORTION, not a majority vote.** That supports V3 for MEASURING the share. It says nothing on how to ORDER, and the proportion's definition was not reached in full text. |
+
+Kerr 1975 (class derived, never labelled) is RULED in R-CL683-1 (2) and is not reopened.
+
+### For Q3-Q5 (reading his answers; what returns a class)
+
+| Grade | Source, as read | Quote | Bearing |
+|---|---|---|---|
+| A (peer-reviewed, J. Exp. Psych.: General 144, 2015; Wharton PDF text) | Dietvorst, Simmons & Massey, "Algorithm Aversion: People Erroneously Avoid Algorithms After Seeing Them Err" | *"people more quickly lose confidence in algorithmic than human forecasters after seeing them make the same mistake"*; participants who saw it perform were *"less likely to choose it over an inferior human forecaster. This was true even among those who saw the algorithm outperform the human"* | **The source that argues AGAINST "the first change returns".** Withdrawing delegation on ONE error is the documented bias. But R-CL684-1 RULED "the FIRST change of a recommendation returns it to review". The ruled words stand, so this source bears only on what COUNTS as a change (the misreads of Q3/Q5), never on the ruled demotion. |
+| **NOT READ** | Lee & See 2004, "Trust in Automation", Human Factors 46(1) | not quoted: the four copies found were behind a login, a certificate error and a cookie wall | Named; calibration of trust is NOT claimed from it. |
+| **NOT READ** | Parasuraman & Riley 1997, "Humans and Automation: Use, Misuse, Disuse, Abuse", Human Factors 39(2) | not quoted: restricted access | Named; not used. |
+
+No source was found and read on reading a free-text ruling by machine. The reader is grade D,
+our own, and step 1 measured its error directly: 3 of 19 UNREAD are not his words, and 1 of 4
+CHANGE is a request to delegate. **That measurement is the evidence for Q3-Q5.**
+
+### For Q6 (the file's version)
+
+| Grade | Source, as read | Quote | Bearing |
+|---|---|---|---|
+| A (normative spec) | Semantic Versioning 2.0.0, semver.org | *"Software using Semantic Versioning MUST declare a public API."*; *"MAJOR version when you make incompatible API changes"* | **A version number means something only against a declared consumer.** The file has none (step 1). Under the spec's own precondition, no bump is owed or meaningful until a reader exists. |
+
+### For Q7/Q8 (EOL tolerance; a drifted copy)
+
+| Grade | Source, as read | Quote | Bearing |
+|---|---|---|---|
+| A (normative; local git 2.53.0 docs, git-config.html, re-read) | `core.safecrlf` | *"committing a file followed by checking out the same file should yield the original file in the work tree. If this is not the case for the current setting of core.autocrlf, Git will reject the file. The variable can be set to "warn", in which case Git will only warn about an irreversible conversion but continue the operation."*; *"A file that contains a mixture of LF and CRLF before the commit cannot be recreated by Git."* | **Git ships BOTH a reject mode and a warn mode** for its own byte round-trip, so warn (E2) is not a straw man. Git says a MIXED file is exactly the one it cannot recreate, and the ledger is mixed. |
+| A (normative; git-scm.com/docs/gitattributes, re-read) | `text`, `text=auto` | *"Line endings are normalized to LF in the index every time the file is checked in"*; *"If it is text and the file was not already in Git with CRLF endings, line endings are converted ... Otherwise, no conversion is done"*; *"the text files containing CRLFs should be normalized"* | **The source that argues the other way.** Git's remedy is to normalise once, after which every EOL question vanishes. Here that is a wholesale rewrite of an append-only record (HALT 5), the deferred ledger-EOL-form question. |
+| A (IETF RFC 9413, "Maintaining Robust Protocols", 2023) | §2, §2.1, §4.1, §4.2 | *"negative consequences to interoperability accumulate over time if implementations silently accept faulty input"* (§2); *"ignoring faulty or ambiguous input is almost always the incorrect solution to the problem"* (§2.1); *"These errors can become entrenched"* (§4.1); *"Tolerating unexpected input instead conceals problems, making it harder, if not impossible, to fix them later"* (§4.2) | **FOR refusal (E1/G1) and AGAINST a silent heal (E5/G2):** a tolerated drift conceals its producer. Measured here: CL-820 was found because the copy stood to be refused. A silent heal would have hidden it. |
+| A (the same RFC, its limit) | RFC 9413 §5.1 | stateless endpoints *"might need to silently discard these messages"* where an error response is itself a risk | Intolerance has a cost where refusing does harm. Here a refusal stops one commit and names its remedy, so this limit does not bind. |
+
+**Step 2 closes with this reading of the sources against the breaks:**
+
+| Q | Finding |
+|---|---|
+| Q1 | The sources agree with the measurement: a 4-point run rule is quiet and weak (NIST, ProUCL). An accumulator sees a held step (NIST, CUSUM). Stocks and flows are different objects (Little). |
+| Q2 | Proportion is the literature's measure (Bird et al.), but an order still needs a class. |
+| Q3-Q5 | The evidence is our own measured misreads. The one source read (Dietvorst) warns against over-reacting to one error. That bears on what counts as an error, not on the ruled demotion. |
+| Q6 | A version with no consumer is empty (semver). |
+| Q7/Q8 | Git ships both reject and warn. The IETF's current guidance is against tolerating faulty input. Git's own normalisation remedy is deferred as HALT 5. |
