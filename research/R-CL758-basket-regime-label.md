@@ -164,3 +164,73 @@ VOLATILE_DRAWDOWN 7874`; the counts are member-bars and sum to bars × members.
 - A blank declared "not applicable": it would reopen a by-name exclusion, against CL-612 (a).
 
 **Before the build lands:** the pre-registered basket D1 run (E above), with MODE planted RED.
+
+## Pre-registration: the basket D1 simulation (the E above), written and committed BEFORE the script exists
+
+*Dated 2026-11-17, session A8. Not edited after its commit except by dated strike. Results go in a later
+section.*
+
+**The question.** F06's label exists so the registry can count the looks taken in each regime
+(`regimes_examined`). When a multi-name trial's statistic is sliced by regime, which label's count holds
+the family-wise error (FWER) of "edge in regime R" claims at nominal?
+
+**The world:** F06's D1 (`scripts/mc_f06_trial_slots.py` `d1_label_semantics`) extended to baskets, its
+constants reused and not re-chosen:
+- states, shares and mean run: `D1_SHARES` and `D1_MEAN_RUN`;
+- volatility per state: 0.6 for LOW, else 1.5;
+- 60 trials, a window of 500, a series of 6,000, and 300 worlds per seed;
+- `MIN_SLICE` 30 and `ALPHA` 0.05.
+
+New, chosen a priori:
+- M = 8 members, about the smallest bucket that `bucket_verdict` reads well above `MIN_BUCKET_MEMBERS`
+  (3), small enough to run.
+- A common regime path, plus one independent path per member. Each member follows the common path with
+  coupling q, a member-level coin drawn once per world, so a share q of the members share the common
+  regime and the rest have their own.
+- **q in {0.3, 0.8}**: a heterogeneous world, and a nearly joint one, bracketing the measured 70-83%
+  modal share.
+- Member returns are Gaussian at the member's own state's volatility.
+- Each trial is F06's no-edge persistent on/off rule (flip probability 0.05) applied to the
+  equal-weight basket over a random window.
+
+**The reader is fixed across semantics**, as in D1: per regime s, ONE slice per trial, pooled over members:
+pos x r_m / M on every (member, date) where member m is in s. It is claimed if that pooled slice has at
+least `MIN_SLICE` observations and its one-sided p is at most ALPHA / (count_s x 3), where count_s is the
+number of trials the REGISTRY says examined s.
+
+**The semantics, which differ only in that count:**
+- **POOLED-mean**, the station-3 recommendation: s is examined when (member-bars in s) / M is at least
+  `MIN_SLICE`.
+- **POOLED-sum**: s is examined when the member-bars in s are at least `MIN_SLICE`.
+- **MODE**: s is examined when the window's per-date modal state is s on at least `MIN_SLICE` dates (ties
+  to the first state in name order).
+
+INDEX is not simulated: it was excluded on measurement, since it cannot label the window (272 bars of
+warm-up).
+
+**Seeds:** fixed 7 and 11 (the gate's R24 seeds), plus one fresh seed, 20261117, named now.
+
+**Metrics:**
+- FWER per semantic, world and seed;
+- the Monte Carlo standard error at nominal, sqrt(0.05 x 0.95 / 300) = 0.0126;
+- looks per counted look, as D1's median: above 1 means undercounting.
+
+**Decision rule R758:**
+- Recommend **POOLED-mean** if its FWER is at most 0.05 + 2 SE in BOTH worlds on ALL three seeds.
+- Else recommend **POOLED-sum** if it meets that.
+- Else no pooled form is recommended: the finding is recorded and the build waits.
+- **MODE is the plant.** It must read FWER above 0.05 + 2 SE in the q = 0.3 world on at least one fixed
+  seed. If it does not, the simulation cannot tell the semantics apart. That is stated, and the
+  recommendation then rests on the measurement section alone.
+
+**Invariants:**
+- **I1 the joint twin.** In a world with q = 1 (every member on the common path), POOLED-mean's examined
+  set equals F06's single-instrument COMPOSITION set (`regimes_examined` on the common path's label) for
+  every trial.
+- **I2 determinism.** `--twice` identical.
+
+**Void rule:** a crash, or a RED on I1 or I2, voids the run. It is recorded as void, and a new dated
+pre-registration is committed before any rerun. Nothing is changed after a figure is seen.
+
+Script: `scripts/mc_cl758_basket_labels.py --run-on 2026-11-17`. Record:
+`artifacts/mc_cl758_basket_labels_2026-11-17.json`.
