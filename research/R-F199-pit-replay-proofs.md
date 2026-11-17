@@ -547,3 +547,21 @@ world represents is named as uncovered.
 
 **Nothing in this pre-registration changes after the run.** Results are
 appended as step 4b.
+
+*Dated amendment, 2026-11-17, BEFORE any run (no result has been seen; the
+script does not yet exist). Session A1, two changes:*
+
+1. *~~200 worlds of each per seed~~ **2,500 worlds of each kind per seed.**
+   DERIVED: one world's annualised Sharpe over a 60-bar span has a standard
+   deviation of about sqrt(252/60) = 2.05. At 200 worlds the standard error
+   (about 0.15) exceeds V1's own 0.10 bar, so V1 would read noise. At 5,000
+   pooled worlds it is about 0.03.*
+2. *The truth continuation is ~~20,000~~ **10,000** bars (a standard error per
+   world of about sqrt(252/10000) = 0.16, averaged over 5,000 worlds). The
+   figures on every span and on the truth use ONE fast implementation of the
+   engine's convention: decide at the close of t-1, fill at the close of t,
+   earn from t, charge the side cost on each change. **A new invariant I0
+   checks it against the SHIPPED `pit_replay.replay_window` on the first 50
+   worlds of each seed: the Sharpe must agree within 1e-6, or the run STOPS and
+   reports.** That keeps the simulation on the shipped path at the cost of
+   5,000 shipped replays a seed (measured: 0.07 s for 5,000 bars).*
