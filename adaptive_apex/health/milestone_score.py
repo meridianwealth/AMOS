@@ -129,7 +129,10 @@ SHELF_LIFE_DAYS = 90
 MET, NOT_MET, UNMEASURED = "MET", "NOT_MET", "UNMEASURED"
 STATES = (MET, NOT_MET, UNMEASURED)
 REASONS = ("NO_INSTRUMENT", "NO_RECORD", "BELOW_FLOOR", "AWAITING_HORIZON",
-           "NO_OCCASION", "STALE", "POSTDATES_RUN", "READER_ERROR")
+           "NO_OCCASION", "STALE", "POSTDATES_RUN", "READER_ERROR",
+           # dated 2026-11-17 (F32 / R-CL733-1, RULED S4, ledger 0ba0a135):
+           # Rule A withheld because proposals whose series stopped could tip it
+           "STOPPED_SERIES")
 
 #: §27's evidence modes, weakest first, plus SHADOW (D7: computed, never
 #: applied) placed below PAPER. "not on simulation/replay evidence alone"
@@ -769,7 +772,25 @@ def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
     counts; one sweep date is one occasion (the mean of its outcomes, by
     sign); at least RULE_A_MIN_OCCASIONS; NOT_MET when the proposals lose to
     the current value significantly often at KC4_SIGNIFICANCE_LEVEL.
-    Freshness is read by the caller on the class's own `as_of`."""
+    Freshness is read by the caller on the class's own `as_of`.
+
+    *Dated addition, 2026-11-17 (F32 / R-CL733-1, RULED S4 by Hussain,
+    ledger 0ba0a135; session A4):* "every proposal past its horizon
+    resolved" is BOUNDED. A due proposal still unresolved once `run_on`'s
+    tick reaches `horizon_tick + horizon_bars` (its own window length past
+    its horizon) is STOPPED: its series never covered the window (the vendor
+    stopped, or the instrument left the universe). Before this, one stopped
+    proposal held the class at AWAITING_HORIZON for ever. Read in order:
+    NOT_MET on the OBSERVED proposals alone; AWAITING_HORIZON while any due
+    proposal is still inside its bound; BELOW_FLOOR on observed occasions
+    only; MET only if Rule A still holds with every stopped proposal counted
+    a LOSS in its own sweep date's occasion; otherwise UNMEASURED
+    `STOPPED_SERIES`, naming them. "Stopped" is a reading, never a written
+    resolution: a proposal that later resolves counts on its real outcome. A
+    raised row without `horizon_bars` is never bounded (fail closed: it
+    waits, as before). Stated limit, carried with the ruling: under a steady
+    flow at a 10% stop rate this reads UNMEASURED in about 78% of fair worlds
+    (research/R-CL733-1-defer-four-step.md, results 7d45fd94)."""
     if alpha is None:
         from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
         alpha = KC4_SIGNIFICANCE_LEVEL
@@ -813,15 +834,40 @@ def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
         return {"state": NOT_MET, "reason": "FAILED", "as_of": as_of,
                 "detail": f"{tally}; worse than the current value, sign test "
                           f"p {p:.4f} < {alpha}"}
-    if due_open:
+    # S4 (R-CL733-1): a due proposal unresolved H past its horizon is stopped.
+    stopped = [pid for pid in due_open
+               if int(raised[pid].get("horizon_bars") or 0) > 0
+               and now >= int(raised[pid]["horizon_tick"]) + int(raised[pid]["horizon_bars"])]
+    waiting = [pid for pid in due_open if pid not in stopped]
+    if waiting:
         return {"state": UNMEASURED, "reason": "AWAITING_HORIZON", "as_of": as_of,
-                "detail": f"{tally}; {len(due_open)} past the horizon and not "
-                          f"resolved: {', '.join(due_open[:4])}"}
+                "detail": f"{tally}; {len(waiting)} past the horizon and not "
+                          f"resolved: {', '.join(waiting[:4])}"}
     if len(signs) < RULE_A_MIN_OCCASIONS:
         return {"state": UNMEASURED, "reason": "BELOW_FLOOR", "as_of": as_of,
-                "detail": f"{tally}; {len(signs)} of {RULE_A_MIN_OCCASIONS} occasions"}
+                "detail": f"{tally}; {len(signs)} of {RULE_A_MIN_OCCASIONS} occasions"
+                          + (f" (not counting {len(stopped)} stopped: "
+                             f"{', '.join(stopped[:4])})" if stopped else "")}
+    if not stopped:
+        return {"state": MET, "reason": "MET", "as_of": as_of,
+                "detail": f"{tally}; not significantly worse (sign test p {p:.4f})"}
+    worst: Dict[str, List[float]] = {k: list(v) for k, v in occasions.items()}
+    for pid in stopped:
+        worst.setdefault(str(raised[pid].get("run_on", ""))[:10], []).append(-1.0)
+    w_signs = [sum(v) / len(v) for v in worst.values()]
+    w_wins = sum(1 for s in w_signs if s > 0)
+    w_losses = sum(1 for s in w_signs if s < 0)
+    w_p = sign_test_p(w_losses, w_wins)
+    named = (f"{len(stopped)} stopped (unresolved {', '.join(stopped[:4])} at least "
+             f"their window length past the horizon); worst case {w_wins} won, "
+             f"{w_losses} lost, sign test p {w_p:.4f}")
+    if w_p < alpha:
+        return {"state": UNMEASURED, "reason": "STOPPED_SERIES", "as_of": as_of,
+                "detail": f"{tally}; {named} < {alpha}: the stopped proposals "
+                          f"could tip Rule A, so MET is withheld"}
     return {"state": MET, "reason": "MET", "as_of": as_of,
-            "detail": f"{tally}; not significantly worse (sign test p {p:.4f})"}
+            "detail": f"{tally}; not significantly worse (sign test p {p:.4f}); "
+                      f"{named}, still not significantly worse"}
 
 
 def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
@@ -879,7 +925,7 @@ def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
     if all(s == MET for s, _ in states):
         return Reading(measure, MET, "MET", "SHADOW", as_of, sources_t, crit, text)
     order = ("NO_INSTRUMENT", "NO_RECORD", "STALE", "NO_OCCASION",
-             "AWAITING_HORIZON", "BELOW_FLOOR")
+             "STOPPED_SERIES", "AWAITING_HORIZON", "BELOW_FLOOR")
     reason = min((r for s, r in states if s == UNMEASURED), key=order.index)
     # A class-level STALE is already in the reading; the whole-reading shelf
     # check in `_stale` passes UNMEASURED through untouched.

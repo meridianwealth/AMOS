@@ -347,6 +347,10 @@ ALLOWED_READERS = {
     # dated 2026-11-17 (F53 / CL-740): the Rule A simulation, which calls
     # `rule_a_class` on synthetic worlds and reads no store; like the F53 one
     "scripts/mc_cl740_rule_a.py",
+    # dated 2026-11-17 (F32 / CL-821, session A4): the R-CL733-1 stopped-series
+    # simulation, frozen in pre-registration 767b9a30; it calls `rule_a_class`
+    # on synthetic worlds and reads no store, like the two above
+    "scripts/mc_cl733_1_stopped_series.py",
     # the fold's one-off register writer: it NAMES the store in the row text
     # it writes and reads nothing — declared, so the pattern stays strict
     "tools/fold_pending/F53_apply_fold.py",
