@@ -2167,6 +2167,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-827": "K06",
     # F53 gate oracle disagrees with the real scorer on every world
     "CL-828": "K05",
+    # CL-765's gross hold returns written as a cost rate 0.0 outside the
+    # registry
+    "CL-829": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

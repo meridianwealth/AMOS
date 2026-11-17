@@ -2004,7 +2004,7 @@ CLUSTERS = (
     Cluster(
         key="F176-MULTI-INSTRUMENT-LANE",
         mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
-        rows=("697", "759", "765"),
+        rows=("697", "759", "765", "829"),
         founded_on=("697",),
         files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py", "adaptive_apex/research/premium_stage.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
