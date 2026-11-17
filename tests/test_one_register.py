@@ -1286,7 +1286,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "34c67eb0d7037c0d45d687b75e7aa4c6c4003b30"~~   # its pin, struck 2026-11-17 by the F140 fold below
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # struck 2026-11-17 by the F91 / CL-770 fold below; was: 2026-11-17 by the F140 fold (A9, ledger addendum 1281; left since the pin 34c67eb: CL-754, CL-756; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9686b36
 #: ~~UNFOLDED_CL_VAULT = "9686b36ab04e69a8985854ef0699f6853439f34c"~~   # its pin, struck 2026-11-17 by the F91 / CL-770 fold below
-UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F91 / CL-770 fold (A2, ledger addendum 1288; left since the pin 9686b36: none; arrived: CL-767, CL-768, CL-769) MEASURED with tools/ratchet_pin.py at vault 8c3b193
+#: ~~UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F91 / CL-770 fold (A2, ledger addendum 1288; left since the pin 9686b36: none; arrived: CL-767, CL-768, CL-769) MEASURED with tools/ratchet_pin.py at vault 8c3b193~~
+#: ~~UNFOLDED_CL_VAULT = "8c3b193a0fe5539e1fdb9377303a2990feaf20d5"~~   # its pin, struck 2026-11-17 by the F06 / CL-758 fold below
+UNFOLDED_CL_BASELINE = 54   # 2026-11-17 by the F06 / CL-758 fold (A8, ledger addendum 1285; left since the pin 8c3b193: CL-758; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8c3b193
 UNFOLDED_CL_VAULT = "8c3b193a0fe5539e1fdb9377303a2990feaf20d5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1855,6 +1857,7 @@ FOLDED_CL_IDS = frozenset({
     "747",    # FOLDED_DONE - the M14 gate re-run weekly into data/gate (F53, addendum 1269, 84c4265d)
     "746",    # FOLDED_DONE - the three section 42 instruments read as ruled (F53, addendum 1276, 7c20d02f)
     "738",    # FOLDED_DONE - every hold trial carries F06's two slots; CL-612's exclusions removed (F06, addendum 1273, 3f252a88)
+    "758",    # FOLDED_DONE - a multi-name hold trial carries the pooled regime label counted by R-SUM (F06, addendum 1285, 69b437ad)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)
