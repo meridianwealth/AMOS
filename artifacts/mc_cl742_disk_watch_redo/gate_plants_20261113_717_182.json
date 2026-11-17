@@ -1,0 +1,1079 @@
+{
+ "R24": {
+  "green": [
+   "O4 holds I1 I2 I1F I5 I7 I8 on every world of the fixed and fresh seeds, and fails no world on I3o or I4o that O2 passes"
+  ],
+  "red": [
+   "--plants gate40: {'P1_GATE_PCT': 40.0} must turn I1F RED",
+   "--plants reserve24h: {'RESERVE_S': 0} must turn I2 RED",
+   "--plants no-persist: {'PERSIST_PARTS': 1} must turn I5 RED",
+   "--plants mixin-horizon: {'P1_HORIZON_S': 86400, 'P0_HORIZON_S': 14400} must turn I1 RED",
+   "--plants no-envelope: {'ENVELOPE_S': 0, 'MIN_SPAN_S': 10800} must turn I5/I2 RED",
+   "--plants window-6h-span: {'WINDOW_S': 21600, 'MIN_SPAN_S': 10800} must turn I5 RED"
+  ],
+  "retired": {
+   "no-gate": "O4 has no P1 gate; S2's lingering page is scored by I8 and I4r",
+   "window-6h": "malformed: WINDOW_S 6 h under MIN_SPAN_S 12 h never predicts (note 2.2); re-planted as window-6h-span"
+  },
+  "same_path": "the shipped health/disk_watch.assess on rows shaped as observe writes them; O2 and each plant change module constants only",
+  "seeds": {
+   "fixed": [
+    20261113,
+    717,
+    182
+   ],
+   "fresh": "--seed, the run day"
+  }
+ },
+ "fired": {
+  "gate40": true,
+  "mixin-horizon": true,
+  "no-envelope": true,
+  "no-persist": true,
+  "reserve24h": true,
+  "window-6h-span": true
+ },
+ "plants": true,
+ "results": {
+  "gate40": {
+   "I1": {
+    "fail": 0,
+    "failing": [],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 2,
+    "failing": [
+     [
+      20261113,
+      "FAST",
+      7
+     ],
+     [
+      717,
+      "FAST",
+      6
+     ]
+    ],
+    "n": 30
+   },
+   "I2": {
+    "fail": 0,
+    "failing": [],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I5": {
+    "fail": 1,
+    "failing": [
+     [
+      717,
+      "STEPWRITE",
+      2
+     ]
+    ],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 0,
+    "failing": [],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 100.2,
+    "min": 59.8
+   }
+  },
+  "mixin-horizon": {
+   "I1": {
+    "fail": 24,
+    "failing": [
+     [
+      20261113,
+      "FILL",
+      1
+     ],
+     [
+      20261113,
+      "FILL",
+      3
+     ],
+     [
+      20261113,
+      "FILL",
+      4
+     ],
+     [
+      20261113,
+      "FILL",
+      6
+     ],
+     [
+      20261113,
+      "FILL",
+      7
+     ],
+     [
+      20261113,
+      "FILL",
+      9
+     ],
+     [
+      717,
+      "FILL",
+      0
+     ],
+     [
+      717,
+      "FILL",
+      1
+     ],
+     [
+      717,
+      "FILL",
+      2
+     ],
+     [
+      717,
+      "FILL",
+      3
+     ],
+     [
+      717,
+      "FILL",
+      4
+     ],
+     [
+      717,
+      "FILL",
+      5
+     ]
+    ],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 30,
+    "failing": [
+     [
+      20261113,
+      "FAST",
+      0
+     ],
+     [
+      20261113,
+      "FAST",
+      1
+     ],
+     [
+      20261113,
+      "FAST",
+      2
+     ],
+     [
+      20261113,
+      "FAST",
+      3
+     ],
+     [
+      20261113,
+      "FAST",
+      4
+     ],
+     [
+      20261113,
+      "FAST",
+      5
+     ],
+     [
+      20261113,
+      "FAST",
+      6
+     ],
+     [
+      20261113,
+      "FAST",
+      7
+     ],
+     [
+      20261113,
+      "FAST",
+      8
+     ],
+     [
+      20261113,
+      "FAST",
+      9
+     ],
+     [
+      717,
+      "FAST",
+      0
+     ],
+     [
+      717,
+      "FAST",
+      1
+     ]
+    ],
+    "n": 30
+   },
+   "I2": {
+    "fail": 15,
+    "failing": [
+     [
+      20261113,
+      "FAST",
+      3
+     ],
+     [
+      20261113,
+      "FAST",
+      6
+     ],
+     [
+      20261113,
+      "FAST",
+      7
+     ],
+     [
+      20261113,
+      "FAST",
+      9
+     ],
+     [
+      717,
+      "FILL",
+      0
+     ],
+     [
+      717,
+      "FILL",
+      6
+     ],
+     [
+      717,
+      "FAST",
+      2
+     ],
+     [
+      717,
+      "FAST",
+      3
+     ],
+     [
+      182,
+      "FILL",
+      5
+     ],
+     [
+      182,
+      "FILL",
+      8
+     ],
+     [
+      182,
+      "FAST",
+      1
+     ],
+     [
+      182,
+      "FAST",
+      2
+     ]
+    ],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 3,
+    "failing": [
+     [
+      20261113,
+      "CLEANUP",
+      3
+     ],
+     [
+      20261113,
+      "CLEANUP",
+      6
+     ],
+     [
+      182,
+      "CLEANUP",
+      7
+     ]
+    ],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 3,
+    "failing": [
+     [
+      20261113,
+      "CLEANUP",
+      3
+     ],
+     [
+      20261113,
+      "CLEANUP",
+      6
+     ],
+     [
+      182,
+      "CLEANUP",
+      7
+     ]
+    ],
+    "n": 30
+   },
+   "I5": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 0,
+    "failing": [],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 27.2,
+    "min": 11.0
+   }
+  },
+  "no-envelope": {
+   "I1": {
+    "fail": 0,
+    "failing": [],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I2": {
+    "fail": 4,
+    "failing": [
+     [
+      717,
+      "FILL",
+      0
+     ],
+     [
+      717,
+      "FILL",
+      2
+     ],
+     [
+      182,
+      "FILL",
+      5
+     ],
+     [
+      182,
+      "FILL",
+      8
+     ]
+    ],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I5": {
+    "fail": 11,
+    "failing": [
+     [
+      20261113,
+      "STEPWRITE",
+      0
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      3
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      9
+     ],
+     [
+      717,
+      "STEPWRITE",
+      0
+     ],
+     [
+      717,
+      "STEPWRITE",
+      2
+     ],
+     [
+      717,
+      "STEPWRITE",
+      6
+     ],
+     [
+      717,
+      "STEPWRITE",
+      7
+     ],
+     [
+      182,
+      "STEPWRITE",
+      0
+     ],
+     [
+      182,
+      "STEPWRITE",
+      4
+     ],
+     [
+      182,
+      "STEPWRITE",
+      7
+     ],
+     [
+      182,
+      "STEPWRITE",
+      8
+     ]
+    ],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 21,
+    "failing": [
+     [
+      20261113,
+      "LONGBURST",
+      0
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      2
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      4
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      5
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      6
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      8
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      9
+     ],
+     [
+      717,
+      "LONGBURST",
+      0
+     ],
+     [
+      717,
+      "LONGBURST",
+      2
+     ],
+     [
+      717,
+      "LONGBURST",
+      3
+     ],
+     [
+      717,
+      "LONGBURST",
+      4
+     ],
+     [
+      717,
+      "LONGBURST",
+      6
+     ]
+    ],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 150.0,
+    "min": 74.5
+   }
+  },
+  "no-persist": {
+   "I1": {
+    "fail": 0,
+    "failing": [],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I2": {
+    "fail": 0,
+    "failing": [],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I5": {
+    "fail": 30,
+    "failing": [
+     [
+      20261113,
+      "STEPWRITE",
+      0
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      1
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      2
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      3
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      4
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      5
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      6
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      7
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      8
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      9
+     ],
+     [
+      717,
+      "STEPWRITE",
+      0
+     ],
+     [
+      717,
+      "STEPWRITE",
+      1
+     ]
+    ],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "LONGBURST",
+      0
+     ],
+     [
+      182,
+      "LONGBURST",
+      7
+     ]
+    ],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 141.8,
+    "min": 69.2
+   }
+  },
+  "reserve24h": {
+   "I1": {
+    "fail": 0,
+    "failing": [],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I2": {
+    "fail": 3,
+    "failing": [
+     [
+      717,
+      "FILL",
+      2
+     ],
+     [
+      182,
+      "FILL",
+      5
+     ],
+     [
+      182,
+      "FILL",
+      8
+     ]
+    ],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I5": {
+    "fail": 2,
+    "failing": [
+     [
+      717,
+      "STEPWRITE",
+      2
+     ],
+     [
+      717,
+      "STEPWRITE",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 0,
+    "failing": [],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 140.8,
+    "min": 63.5
+   }
+  },
+  "window-6h-span": {
+   "I1": {
+    "fail": 0,
+    "failing": [],
+    "n": 24
+   },
+   "I1F": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I2": {
+    "fail": 0,
+    "failing": [],
+    "n": 54
+   },
+   "I3o": {
+    "fail": 3,
+    "failing": [
+     [
+      20261113,
+      "STEADY",
+      7
+     ],
+     [
+      717,
+      "STEADY",
+      1
+     ],
+     [
+      717,
+      "STEADY",
+      9
+     ]
+    ],
+    "n": 30
+   },
+   "I3r": {
+    "fail": 1,
+    "failing": [
+     [
+      20261113,
+      "STEADY",
+      7
+     ]
+    ],
+    "n": 28
+   },
+   "I4o": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I4r": {
+    "fail": 0,
+    "failing": [],
+    "n": 30
+   },
+   "I5": {
+    "fail": 22,
+    "failing": [
+     [
+      20261113,
+      "STEPWRITE",
+      0
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      2
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      3
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      4
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      5
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      7
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      8
+     ],
+     [
+      20261113,
+      "STEPWRITE",
+      9
+     ],
+     [
+      717,
+      "STEPWRITE",
+      0
+     ],
+     [
+      717,
+      "STEPWRITE",
+      1
+     ],
+     [
+      717,
+      "STEPWRITE",
+      2
+     ],
+     [
+      717,
+      "STEPWRITE",
+      3
+     ]
+    ],
+    "n": 30
+   },
+   "I7": {
+    "fail": 0,
+    "failing": [],
+    "n": 10
+   },
+   "I8": {
+    "fail": 0,
+    "failing": [],
+    "n": 28
+   },
+   "LB": {
+    "fail": 27,
+    "failing": [
+     [
+      20261113,
+      "LONGBURST",
+      0
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      2
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      3
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      4
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      5
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      6
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      7
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      8
+     ],
+     [
+      20261113,
+      "LONGBURST",
+      9
+     ],
+     [
+      717,
+      "LONGBURST",
+      0
+     ],
+     [
+      717,
+      "LONGBURST",
+      1
+     ],
+     [
+      717,
+      "LONGBURST",
+      2
+     ]
+    ],
+    "n": 29
+   },
+   "lead_h": {
+    "median": 152.8,
+    "min": 76.2
+   }
+  }
+ },
+ "seconds": 28.7,
+ "seeds": [
+  20261113,
+  717,
+  182
+ ]
+}

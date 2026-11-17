@@ -245,6 +245,113 @@ test. O1's `for: 1h` is assessed every 15 min.
 (Written after the runs. Nothing above this line is edited after commit except by a dated
 note.)
 
+Every run of `scripts/mc_cl742_disk_watch_redo.py` after the pre-registration commit
+(4d549c4c), in order. Before run 1, one check that is not a gate run: O2 (the module at its
+defaults) against 624b1aa2's module, every hourly assessment of 64 worlds (8 per kind): 46,080
+assessments, 0 differing in tier, full-in or reason.
+
+**Run 1** (fixed seeds 20261113, 717, 182 plus fresh 20261117; 320 worlds per option):
+
+| Clause | O1 mixin | O2 as built | O3 floors | O4 refined |
+|---|---|---|---|---|
+| I1 FILL lead ≥ 72 h | 22 / 34 FAIL | 0 / 34 | 34 / 34 | 0 / 34 |
+| I2 P0 ≥ 12 h before full | 51 / 74 | 3 / 74 | 52 / 74 | **0 / 74** |
+| I3o (original) | 15 / 40 | 2 / 40 | 2 / 40 | 2 / 40 |
+| I4o (original) | 0 / 40 | 0 / 40 | 3 / 40 | 0 / 40 |
+| I1F FAST lead | 37 / 40 | 3 / 40 | 40 / 40 | **0 / 40** |
+| I5 step, no page | 18 / 40 | 21 / 40 | 0 / 40 | **2 / 40** |
+| I7 NEARFLOOR P1 first | 0 / 14 | 0 / 14 | 0 / 14 | 0 / 14 |
+| I8 CLEANUP-T | 0 / 38 | 0 / 38 | 0 / 38 | 0 / 38 |
+| I3r (reported) | 13 / 38 | 0 / 38 | 0 / 38 | 0 / 38 |
+| I4r (reported) | 0 / 40 | 0 / 40 | 0 / 37 | 0 / 40 |
+| LONGBURST pages (reported) | 3 / 37 | 3 / 37 | 0 / 37 | 0 / 37 |
+| P1 lead, FILL+FAST, min / median | 0.5 / 43.2 h | 58.5 / 100.8 h | 0.0 / 3.2 h | 63.5 / 150.8 h |
+
+Plants against O4, fixed seeds: **all six fire.**
+- `gate40`: I1F, 2 failures.
+- `reserve24h`: I2, 3.
+- `no-persist`: I5, 30 of 30.
+- `mixin-horizon`: I1, 24 of 24.
+- `no-envelope`: I5 11 and I2 4.
+- `window-6h-span`: I5, 22.
+
+**Run 2:** the same, with `--record`, after a change that does not touch any tier. The P1 by
+prediction now comes before the P1 by the reserve floor, so a CL-717 test keeps its reason.
+Output identical to run 1, line for line. Records:
+`artifacts/mc_cl742_disk_watch_redo/gate_options_20261113_717_182_20261117.json`,
+`.../gate_plants_20261113_717_182.json`.
+
+**Run 3:** the same, after O4 moved into `DW.REFINED` with the module defaults put back to
+CL-717's (below). Identical to run 1. The records differ from run 2's only in `seconds`, so run
+2's are kept (`gate_report` refused the overwrite, CL-205).
+
+### 7.1 Verdict, read by the decision rule as written
+
+- **(a) RED.** O4 holds I1, I2, I1F, I7 and I8 on every world, and fails no I3o or I4o world
+  that O2 passes. But it fails **I5 on 2 of 40 STEPWRITE worlds** (717/2, 717/9).
+  - The cause was traced in a diagnostic, not tuned. Both steps landed at the TAIL of a churn
+    burst: step at 130.6 h inside the burst 124.5-131.2 h; step at 421.5 h inside 414.8-422.8 h.
+  - The envelope then falls along the burst's own ramp and then the step, for longer than one
+    8 h part. All three parts fall (`parts_falling` 3/3) and the step reads as a leak.
+  - This is a real limit of the three-part persistence, not noise: a step can hide inside a
+    burst, and the envelope cannot separate the two until the burst's samples age out.
+- **(b) No option passes I3o and I4o.**
+  - O3, a pure floors alert that pages only when free IS under 5 %, fails I3o on the same 2
+    STEADY worlds as O2 and O4.
+  - So I3o demands silence while a disk is actually under its 5 % floor. That is the strongest
+    evidence that the clause, not any mechanism, is wrong. **R-CL742-2 stands.**
+  - I4o failed 4 worlds in the replay (section 2) and 0 here. Its failure depends on whether a
+    slow-leak CLEANUP world is drawn (a world-generator property, section 2.1).
+- **(c) applied.** O4 failed (a), so the build stays as it stood. The O4 mechanism is landed
+  but OFF: the module's defaults reproduce 624b1aa2 exactly (the 46,080-assessment check), and
+  O4 is the constant set `DW.REFINED`. Adopting it is R-CL742-1, Hussain's.
+  - What he is choosing between, measured: O4 against O2 on the same 320 worlds.
+  - O4 is better on every gating clause the build failed: I2 3 → 0, I1F 3 → 0, I5 21 → 2.
+  - O4 is better on the reported ones: LONGBURST 3 → 0, median lead 100.8 → 150.8 h.
+  - O4 is no worse on any clause.
+  - O4's residual is the 2 burst-tail steps. O2 fails I5 on 21 of 40.
+  - **A fix for the burst-tail step owes pre-registration 3** (rule (c)). The likeliest form,
+    not tried: require the parts to fall at a CONSISTENT rate (a step concentrates its fall in
+    one part, a leak spreads it evenly), the robust-trend idea of S6. It is untested and is not
+    claimed.
+
+### 7.2 Scenario coverage against the research
+
+- S1, the mixin's two alerts: the floors and the prediction are both built, and O1 is scored
+  as published.
+- S2, the lingering page after a cleanup: I4r and I8, 0 failures on every option.
+- S5, persistence across windows: `no-persist` RED on I5, 30 of 30, so it is load-bearing.
+- S7, `for:` against spikes: O1's 4-evaluation `for: 1h` is scored, and still false-pages 15
+  STEADY worlds.
+- S8, actionability: the self-healing step pages fall from 21 to 2.
+- Not covered by any world: two volumes (live and temp on different drives), and a burst
+  longer than 20 h. Both are stated, not simulated.
+
+### 7.3 Break test of O4 itself (step 14)
+
+- **Reused holdout:** the break kinds of section 3 are reused as gate kinds, so O4 was refined
+  on breaks found in those kinds. The fresh seed 20261117 was drawn after the refinement, and
+  its worlds were never inspected before the run. Rule (a) requires the fresh seed too.
+- **Hindsight labels:** every invariant was committed at 4d549c4c before O4 existed.
+- **Small N per cell:** 40 worlds per kind (14 NEARFLOOR worlds reach 3 %). The rule is "every
+  world", not a rate; the I5 residual is 2 named worlds with a traced cause.
+- **Uncounted trials:** section 9 lists every pre-registration run. After it, runs 1-3 and one
+  equivalence check; the two diagnostics of 7.1 printed worlds and changed nothing.
+- **Cost differences:** no money path. O4 reads 7.5 days of samples per assessment, about 720
+  rows per volume. Its added cost is a few ms per alerts cycle.
+- **A settled ruling it re-opens:** R-CL717-1 was provisional, never ruled, and was sent back
+  by Hussain. Addendum 536's tiers are unchanged.
+- **An existing module it duplicates:** none. `recovered_dips` is the forward twin of
+  `envelope`, in the same module.
+
+**Agreement:**
+- **Agree:** the code (O2 identical at defaults), the research (S5 and S6: persistence; S2:
+  resolve) and the measurement (runs 1-3) agree that O4 fixes B1, B2 and most of B3.
+- **Disagree:** the research and the sim disagree with I3o, which O3 fails. That is a check
+  defect, routed as R-CL742-2.
+- **Disagree:** the vault's row says the watch is "live as built". The store says it has never
+  run (section 1).
+
 ## 8. For Hussain (via amos-assistant)
 
 - **R-CL742-1:** adopt O4 in place of the as-built watch, per section 7's verdict.
@@ -262,3 +369,15 @@ note.)
    (section 3's B1-B3).
 
 No other configuration was run before this pre-registration.
+
+*Dated note, 2026-11-17 (after runs 1-3):* section 8's R-CL742-1 reads, by rule (c), as:
+- **Adopt O4:** make `DW.REFINED` the module's defaults. It is landed and OFF.
+- **The residual, accepted with it:** 2 of 40 burst-tail steps still page, against O2's 21.
+- **Or hold O2** until pre-registration 3 has tried the consistent-rate persistence (section
+  7.1).
+
+The recommendation is to adopt O4 now and run pre-registration 3 after.
+- O4 is better than O2 on every clause measured, and worse on none.
+- Holding O2 keeps the gate that costs lead on a fast leak (I1F 3 failures) and the one-day
+  reserve (I2 3 failures).
+- Neither option runs until a release carrying it is adopted (section 1).
