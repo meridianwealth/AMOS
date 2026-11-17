@@ -87,7 +87,43 @@ def _block_cells(ids, repo: str):
         cid = c[0].strip("| *")
         if cid in want:
             cells[cid] = c[7]
-    return cells, RL._ledger_addenda(repo)
+    # F91 / CL-750: the addenda are the LIVE ledger's, the one the sitting reads, never the copy in
+    # `repo` (a worktree's HEAD): a stale copy said "cites no addendum the ledger holds" of a ruling
+    # the sitting read RULED
+    from adaptive_apex.governance import live_root as _LR
+    return cells, RL._ledger_addenda(str(_LR.live_root(repo)))
+
+
+def _behind_note(repo: str, live: str = None):
+    """F91 / CL-750: one line telling a claim from a tree BEHIND the live head how far behind it is and
+    how to sync; None for the live tree itself or a tree at (or ahead of) the live head. A position that
+    cannot be read is SAID, never silent (R4(b)). The verdict no longer depends on it (the sitting is
+    read live), but a behind tree still builds on old code."""
+    from adaptive_apex.governance import live_root as _LR
+    from adaptive_apex.governance import git_env as _GE
+    try:
+        live = str(live if live is not None else _LR.live_root(repo))
+    except Exception as exc:                           # noqa: BLE001 - said, not swallowed
+        return f"NOTE: the live root could not be read ({exc}); whether this tree is behind is unknown"
+    if os.path.normcase(os.path.abspath(live)) == os.path.normcase(os.path.abspath(repo)):
+        return None
+    head = _LR._git_head(Path(live))
+    try:
+        if not head:
+            raise RuntimeError(f"no HEAD at {live}")
+        out = subprocess.run(["git", "-C", repo, "rev-list", "--count", f"HEAD..{head}"],
+                             capture_output=True, text=True, timeout=20, env=_GE.scrubbed())
+        if out.returncode != 0:
+            raise RuntimeError((out.stderr or "").strip()[:160] or f"git exit {out.returncode}")
+        n = int(out.stdout.strip())
+    except Exception as exc:                           # noqa: BLE001 - said, not swallowed
+        return (f"NOTE: could not tell whether this tree is behind the live head ({exc}); "
+                "py -3.14 tools/worktree.py sync brings it level")
+    if n <= 0:
+        return None
+    return (f"NOTE: this tree is {n} commit{'s' if n != 1 else ''} behind the live head {head[:8]}: "
+            "run py -3.14 tools/worktree.py sync before you build (the rulings are read live, the code "
+            "you build on is this tree's)")
 
 
 def _print_reverify(repo: str, units, since: str) -> None:
@@ -199,6 +235,9 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     c = _cluster(a.cluster)
     alone = a.alone or bool(c and c.alone)
     deferred = {}                     # CL-639: rows whose open part waits on this build
+    behind = _behind_note(repo)        # CL-750: said before any verdict, granted or refused
+    if behind:
+        print(behind)
     if not a.no_ruling_check and c is not None:
         from tools import fold_clusters as FC
         try:

@@ -2605,14 +2605,26 @@ def units_overlap(a: set, b: set) -> bool:
     return ha and hb and (HUB in a or HUB in b)
 
 
+def sitting_root():
+    """The root the rulings sitting is read at: the LIVE root, as the sitting itself reads it
+    (`scripts/loop_alerts.py`, `_live_root_default`). F91 / CL-750: every reader here once read
+    `REPO`, the tree this code runs from, whose ledger is a frozen copy in a worktree (its HEAD) or a
+    release (its build commit). A ruling whose ledger note postdates that copy read as still owed: a
+    worktree's claim was refused "ruling-blocked" by a row the sitting read RULED, and the release's
+    dispatcher read four ruled rows as blocked (research/R-CL750-sitting-root.md). Raises when the
+    live root is unreadable; the callers already treat an unreadable sitting as such."""
+    from adaptive_apex.governance import live_root as _LR
+    return _LR.live_root(REPO)
+
+
 def ruling_queue_ids() -> set:
     """The ids the rulings sitting holds, read exactly as `--blockers` reads
-    them. Raises if the sitting is unreadable — the caller says so."""
+    them, at `sitting_root()` (CL-750). Raises if the sitting is unreadable — the caller says so."""
     from adaptive_apex.alerts import rulings as RL
     from adaptive_apex.governance.vault_path import vault_root
     vault = str(vault_root())
     return {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
-            for i in RL.queue(str(REPO), vault)}
+            for i in RL.queue(str(sitting_root()), vault)}
 
 
 def ruling_blocked(qids: set, live: set = None) -> dict:
@@ -2953,7 +2965,7 @@ def main(argv=None) -> int:
             return 1
         from adaptive_apex.governance.vault_path import vault_root
         vault = str(vault_root())
-        q = RL.queue(str(REPO), vault)
+        q = RL.queue(str(sitting_root()), vault)
         qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
                 for i in q}
         finished, W = done_keys(), waves()
@@ -3056,7 +3068,7 @@ def main(argv=None) -> int:
             from adaptive_apex.governance.vault_path import vault_root
             vault = str(vault_root())
             qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
-                    for i in RL.queue(str(REPO), vault)}
+                    for i in RL.queue(str(sitting_root()), vault)}
         except Exception as exc:                       # pragma: no cover
             qids = None
             print(f"  the sitting is unreadable ({exc}) — not answered here")
