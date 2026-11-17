@@ -1284,8 +1284,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3bdd859445736734ccadee9201fce0fb454ee7f6"~~   # its pin, struck 2026-11-17 by the F182 / CL-742 fold below
 #: ~~UNFOLDED_CL_BASELINE = 54~~   # 2026-11-17 by the F182 / CL-742 fold (A5, ledger addendum 1280; left since the pin 3bdd859: CL-742; arrived: CL-765, CL-766) MEASURED with tools/ratchet_pin.py at vault 34c67eb
 #: ~~UNFOLDED_CL_VAULT = "34c67eb0d7037c0d45d687b75e7aa4c6c4003b30"~~   # its pin, struck 2026-11-17 by the F140 fold below
-UNFOLDED_CL_BASELINE = 52   # 2026-11-17 by the F140 fold (A9, ledger addendum 1281; left since the pin 34c67eb: CL-754, CL-756; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9686b36
-UNFOLDED_CL_VAULT = "9686b36ab04e69a8985854ef0699f6853439f34c"
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # struck 2026-11-17 by the F91 / CL-770 fold below; was: 2026-11-17 by the F140 fold (A9, ledger addendum 1281; left since the pin 34c67eb: CL-754, CL-756; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9686b36
+#: ~~UNFOLDED_CL_VAULT = "9686b36ab04e69a8985854ef0699f6853439f34c"~~   # its pin, struck 2026-11-17 by the F91 / CL-770 fold below
+UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F91 / CL-770 fold (A2, ledger addendum 1288; left since the pin 9686b36: none; arrived: CL-767, CL-768, CL-769) MEASURED with tools/ratchet_pin.py at vault 8c3b193
+UNFOLDED_CL_VAULT = "8c3b193a0fe5539e1fdb9377303a2990feaf20d5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1908,6 +1910,7 @@ FOLDED_CL_IDS = frozenset({
     "733",    # FOLDED_DONE - the regime-proposal sweep reads the ruled data layer, defers an uncovered window, and runs once a run day (F32, addendum 1265, 36fc351c)
     "739",    # FOLDED_DONE - the live regime loop seeds through the sweep's own reader (F32, addendum 1265, 7078e727)
     "750",    # FOLDED_DONE - the rulings sitting read at the live root by every reader; a behind tree is told to sync (F91, addendum 1272, cb7dae30)
+    "770",    # FOLDED_DONE - a row whose Status cell reads OPEN never counts as folded; twenty rows read and re-clustered (F91, addendum 1288, 74a919d0)
     "749",    # FOLDED_DONE - the off-site remote restored monthly: cloned back, acknowledged head found, fsck'd (F104, addendum 1274, 82eea8fa)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)

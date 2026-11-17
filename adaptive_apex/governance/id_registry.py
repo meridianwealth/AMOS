@@ -2579,6 +2579,7 @@ CL_DISPOSITION: dict = {
     "746": FOLDED_DONE,   # F53: the three section 42 instruments (S1-1, S1-5, S1-6) read as ruled (7c20d02f, addendum 1276; vault 8edcefa)
     "738": FOLDED_DONE,   # F06: every hold trial carries F06's regime label and one-member cluster; CL-612's two by-name exclusions removed (3f252a88, addendum 1273; vault 9391298)
     "750": FOLDED_DONE,   # F91: the rulings sitting read at the live root by the claim route, the board, the dispatcher and assignment health; a behind tree is told to sync (cb7dae30, addendum 1272; vault bd4bcd5)
+    "770": FOLDED_DONE,   # F91: a register row whose Status cell reads OPEN never counts as folded; the twenty unowned rows read against the code, four FIXED, sixteen re-clustered by mechanism (74a919d0, addendum 1288; vault 8c3b193)
     "749": FOLDED_DONE,   # F104: the off-site remote restored monthly, not only pushed to: cloned back, the acknowledged head found, every object fsck'd (82eea8fa, addendum 1274; vault c19b24b7)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
