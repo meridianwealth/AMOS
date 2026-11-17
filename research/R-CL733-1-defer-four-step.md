@@ -1,0 +1,155 @@
+# R-CL733-1: what happens to a due regime proposal whose window the series does not cover?
+
+Session A4, worktree wt-A4, 2026-11-17. Cluster F32-REGIME-LOOPS-NOT-RUNNING, row CL-733.
+R-CL733-1 (addendum 1265: *"A due proposal whose window the series does not cover is deferred, not
+resolved INCONCLUSIVE"*) was SENT BACK by Hussain for the four steps (ledger note 96ac4339, *"send
+the rest for four step method"*). It stays in force until he rules. The method, in order:
+1. break-test EACH option on its own;
+2. research at the breaks, sources fetched and quoted;
+3. refine, and recommend with the reason;
+4. only then a pre-registered simulation (committed before any code is run).
+
+Each step is its own commit. This commit carries the frame and step 1 only.
+
+## Route (R4)
+
+**The claim.** `MILESTONE_LEDGER.md` addendum 1265, R-CL733-1: *"Stated limit: an instrument whose
+series stops for good stays open, visible on every sweep's `awaiting_bars` row and `series_read`."*
+Step 2, the owner's own text: `adaptive_apex/research/regime_proposals.py` `window_short` treats
+*"An absent series and a window with fewer bars than the horizon"* as data gaps, and the deferral
+has no end. Step 4, who consumes the value: `adaptive_apex/health/milestone_score.py` `rule_a_class`
+returns `AWAITING_HORIZON` while `due_open` is non-empty (line 816), AFTER the `NOT_MET` test and
+BEFORE any `MET` path. The claim survives at step 4: the stated limit was read as "visible", but its
+consumer turns "stays open" into "S1-7 can never read MET". The provisional's break-test did not
+follow the value to its consumer.
+
+## Differential
+
+1. **The deferral is right and only its limit is unbounded.** If so, a bounded exit (a counted VOID)
+   repairs it and nothing else changes.
+2. **Deferral is the wrong policy and burning was right.** If so, the measured lateness costs little
+   and a permanent INCONCLUSIVE is the honest record.
+3. **The window itself is the wrong object** (score what bars exist). If so, a partial-window score
+   beats both.
+
+Separated by: how often each case occurs on our stores (below), and what each option does to Rule A's
+reading, which is the decision the record feeds.
+
+## Gap (R3)
+
+**Missing:** a terminal state for a due proposal whose series will never cover its window (vendor
+stop, or the instrument leaving `scripts/regime_loop.py` `PAIRS`). **What the system does today:**
+it writes an `awaiting_bars` row on every sweep for ever, and Rule A reads the class UNMEASURED
+(`AWAITING_HORIZON`) for ever, whatever the other proposals show.
+
+## Classification
+
+A scoring policy on SHADOW proposals at authority A1: nothing is applied, traded or sent. No money,
+venue, universe or compliance; no §51 or §46.3 amendment; no append-only rewrite. Any bound proposed
+is a NEW NUMBER in the S1-7 milestone reading, so it goes to Hussain as a ruling inside the ask and is
+not self-resolved.
+
+## Pre-mortem
+
+Assume the chosen policy failed within a month. Why?
+- **Defer for ever:** one pair's vendor feed stops; S1-7 reads UNMEASURED for ever and nobody notices
+  because the row says "awaiting", which looks like progress.
+- **Burn at the horizon:** a sweep lands before the morning refresh; claims are lost; Rule A never
+  reaches its 5-occasion floor (`RULE_A_MIN_OCCASIONS = 5`, line 698).
+- **Void after a bound:** feeds stop after crashes; voiding drops exactly the outcomes that would have
+  told against a proposal, and S1-7 reads MET on the survivors.
+- **Partial window:** a late sweep scores more bars than an early one, so the score depends on the
+  day the sweep ran.
+
+## Own measurement (measured on the live stores, 2026-11-17, read-only)
+
+From `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`:
+- **The record** (`data/loop_state/bg_regime_proposals.jsonl`): 6 rows: 4 `raised`, 1 `considered`,
+  1 `campaign`, all `run_on` 2026-10-09. 0 resolved, 0 `awaiting_bars`. The XLM and XRP proposals
+  (63 bars) are due at tick 739961 = 2026-12-11; BTC and ATOM (126 bars) at 740024 = 2027-02-12. The
+  wired sweep has not reached the running loop through a release, so no sweep has run since 2026-10-09.
+- **The sweep's ten series** (`data/cache/<PAIR>_CC_daily.csv`, the `PAIRS` universe): all fetched
+  2026-11-17; last bar 2026-11-17 (BTC, ETH) or 2026-11-16 (the other eight). 0 holes in their whole
+  history. `PAIRS` was created in b0bfc7fa (2026-08-27) with these ten and its membership has not
+  changed since (`git log -L` on the block; 35864867 touched the lines around it only).
+- **Vendor stops in the wider cache** (all 354 `*-USD_CC_daily.csv`): **93 are vendor-stopped**, i.e.
+  `fetched_on` 2026-11-17 in `.provenance.json` and last bar more than 30 days earlier (UNI-USD's is
+  2025-04-17). Stop age: min 71 days, quartiles about 763 / 1,460 / 1,621 days. A refetch does not
+  revive them.
+- **Do stops follow crashes?** Return over the 63 bars before the last bar (92 stopped with 70+ bars;
+  261 live): stopped quartiles **-50% / -16% / 0%**, **25% below -50%**; live quartiles -32% / -23% /
+  -8%, **7% below -50%**. Derived from data: the stopped set has 3.5 times the live set's share of
+  halvings. Stops are not ignorable in Rubin's sense; they are associated with the outcome.
+
+## 1. Break-test each option ALONE
+
+Each option is tested on its own, against the same five questions: does it burn a claim on a data
+gap; can it block MET for ever; can it choose the scored bars after the fact; does it lose outcomes
+selectively; does it add a writer, a number or a duplicate module?
+
+**O1. Defer, unbounded (R-CL733-1 as written, HEAD).**
+- **B1.1 blocks MET for ever on a dead series.** `rule_a_class` checks `due_open` before any MET path.
+  One proposal on a stopped feed makes S1-7 UNMEASURED permanently. Rate: 0 of 10 sweep series have
+  stopped; 93 of 354 crypto series in our own cache have. Real for the universe, not yet for `PAIRS`.
+- **B1.2 the same block when an instrument leaves `PAIRS`.** `load_series` is called on `universe()`
+  only (`scripts/run_regime_proposals.py` line 83), so a removed pair's series is never loaded; its
+  proposal reads "absent" and is deferred for ever.
+- Does NOT hide failure: `NOT_MET` is tested first (line 812), so a dead series cannot mask losses.
+- Does NOT choose bars: the window is the first H bars after `last_labelled`, whatever the run day.
+- Does NOT burn: the CL-733 simulation scored 40 of 40 within 2 sweeps of the horizon.
+
+**O2. Resolve INCONCLUSIVE at the horizon (HEAD before 2026-11-16).**
+- **B2.1 burns claims on lateness.** `scripts/mc_cl733_regime_scorable.py`: 1-3, 4-6, 9-12 and 20-24 of
+  40 burned at p_late 0, 0.1, 0.3, 0.5 (three seeds). p_late on the live loop is unmeasured (grade E):
+  the sweep has never been scheduled.
+- **B2.2 shrinks Rule A's occasions.** A burned proposal's `claim` returns None and is "not counted";
+  with 4 proposals on record and a floor of 5 occasions, every burn delays any verdict.
+- **B2.3 records a missing observation as an outcome.** Not biased if lateness is independent of the
+  outcome (it is clock-driven), but the row is permanent, and a vendor stop (MNAR above) is burned the
+  same way as a late sweep.
+- Never blocks MET.
+
+**O3. Defer to a bound, then a counted VOID (and VOID at once when the instrument leaves `PAIRS`).**
+- **B3.1 a new number.** The bound is in the S1-7 decision path. Its basis must be stated; a constant
+  chosen a priori would be the weakest basis available.
+- **B3.2 selective loss.** Stops follow crashes (25% vs 7% halvings, above). A VOID drops the outcome
+  most likely to tell against the proposal, so S1-7 could read MET on survivors. Counting VOIDs makes
+  them visible but does not stop a MET.
+- **B3.3 a series that revives after its VOID.** The VOID is permanent; deterministic, but the claim is
+  lost when the data did come.
+- Removes B1.1 and B1.2.
+
+**O4. Score the partial window (the bars that exist at the horizon).**
+- **B4.1 the scored window moves with the run day.** Bars after the proposal grow each day, so the
+  same proposal scores differently on an early sweep and a late one: the "window is fixed" property
+  that answered hindsight in the CL-733 break-test is lost.
+- **B4.2 the forecast was for an H-bar share.** `share_forecast` gives a distribution over the bucket
+  of the next H bars' tail share; k < H bars is a different quantity, so the score is not a score of
+  the forecast that was made.
+- **B4.3 a minimum k is another new number,** and a dead series truncates at its crash (MNAR again).
+
+**O5. Refresh before deferring (the sweep calls `get_daily(..., refresh=True)` when short).**
+- **B5.1 a second cache writer.** `adaptive_apex/testing/bar_refresh.py` and the creation loop already
+  keep these files current (all ten fetched today). The sweep becomes another writer of the cache pair
+  (F200's multi-writer census) and makes a network call inside the scoring path.
+- **B5.2 does not touch the dead series.** The 93 stopped series were refetched today and stayed
+  stopped. Alone, O5 is O1 plus a fetch: B1.1 and B1.2 stand.
+- Its only gain is on a late sweep, which O1 already absorbs at a cost of one sweep.
+
+### What step 1 leaves standing
+
+| | burns on lateness | blocks MET for ever | chooses bars | selective loss | new number / writer |
+|---|---|---|---|---|---|
+| O1 defer unbounded | no | **yes** (B1.1, B1.2) | no | no | no |
+| O2 INCONCLUSIVE | **yes** (B2.1) | no | no | yes, unflagged | no |
+| O3 bound + VOID | no | no | no | **yes** (B3.2) | **number** (B3.1) |
+| O4 partial window | no | no | **yes** (B4.1) | yes | number |
+| O5 refresh first | no | **yes** (B5.2) | no | no | **writer** (B5.1) |
+
+O4 breaks on the one property every other option keeps (a fixed window) and on the forecast's own
+definition; it is dropped unless step 2 finds a proper score for a truncated window. O5 is a
+complement, not an alternative, and its gain is already O1's. The live question for step 2 is the
+pair O1 / O3: how to end a deferral without B3.1's arbitrary number and without B3.2's selective loss.
+Step 2 sources to fetch and quote: Gneiting & Raftery (2007) on proper scores and realised outcomes;
+Rubin (1976) on ignorable missingness (MCAR / MAR / MNAR); Shumway (1997) on delisting returns, which
+argues against simply dropping a stopped series; and one paper on survivorship bias in crypto data.
