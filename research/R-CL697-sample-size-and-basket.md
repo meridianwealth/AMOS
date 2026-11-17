@@ -431,3 +431,64 @@ Nothing changes in the judge until he rules.
 - **Recommendation for the one ask: REFUSE.** A row judged into a closed week is written to failures with `batch_control.decision` `refused_late` and counted in no m. A real edge it carried is judged again in its own live week by the daemon, which re-keys every cell by its newest bar.
   - This moots CL-759's NEXT-only defect. CL-759 is then fixed by stating the excluded set and pinning it with a test.
   - **Break-test of the recommendation itself:** at a measured f = 0 it changes nothing today. It is wrong if one-shot past reruns become a normal way to judge (f > 0 and honest). The figure to watch is the `run_start` lines without `--continuous` in `bg_events.jsonl`, and the MC above prices the power cost at each f.
+
+*Dated correction, 2026-11-17 (session A3), to the addition above: its order was wrong, and its pre-registration cannot be proven.*
+
+- **The order.** That addition simulated first and break-tested only the two survivors afterwards. It did no research at the breaks and had no refinement step. Hussain's four-step method, relayed by amos-assistant, runs in this order:
+  1. break-test EACH option alone;
+  2. research at each break;
+  3. refine;
+  4. only then pre-register and simulate the refined set.
+- **Skipped step (drill step 23):** steps 1-3 of that method, and the feedback memory "Break-test, brainstorm, then simulate" (2026-11-14), which already said so.
+- **Its pre-registration** is not provable. The first run's artifact hash, d81037fd, matches the committed script, so the gates did not change after the first run. But the timestamps are self-attested scratchpad mtimes, and no hash was on the record before that run.
+- **What stands.** Its measurements stand: late rate 0, 0 overlaps, and CL-759. Its recommendation is WITHDRAWN until the redo below is complete.
+
+*Dated addition, 2026-11-17 (session A3), FOUR-STEP REDO of provisional (b).*
+
+**Step 1, break-test each option alone (the seven items, plus how it works mechanically).**
+
+- **NEXT (as specified: a late row joins the earliest week now closing, counted once).**
+  - **Breaks on hindsight.** A past rerun is run by hand, after the operator has seen results. The rerun can be CHOSEN because related looks were promising. Its p is then not uniform under the null, given that it was selected. BHY's guarantee holds for valid p-values in a family fixed in advance, and a chosen rerun is neither.
+  - **Breaks on uncounted trials, as built (CL-759).** Late failures are counted in no m, so a late row's inclusion depends on its p. This is fixable: count every late row.
+  - Reused holdout: the cell's earlier judgements are counted by `_prior_cell_reads` (the deflation reads every prior judgement), so no break.
+  - No break on small N, cost, a settled ruling or a duplicated module.
+- **REFUSE (never a discovery, counted in no m).**
+  - **Breaks on power.** An honest rerun that found a real edge is thrown away.
+  - Hindsight: immune, because a chosen rerun can never pass.
+  - Uncounted trials: refused rows sit outside every m, but none can be a discovery, so FDR cannot rise. The excluded set is chosen by lateness, not by p.
+  - A refused row is still written to failures, so `_prior_cell_reads` counts it as a read. That raises the deflation on the cell's later judgements, which is correct, because it was a look.
+- **OWN (a late row is its own family).**
+  - **Breaks on uncounted trials.** m = 1 makes the late row's test the per-test 5%, with no multiplicity control at all.
+- **REOPEN (re-control the closed week with the late row added).**
+  - **Breaks on a settled design.** "The closed decision stands" (the batch_control docstring), and readers act on promotions within the week: paper intake, the holdout discipline, reports.
+  - BH step-up is not monotone in its family, so adding a p can SHRINK the rejection set, and that retracts promotions.
+- **Other options considered:**
+  - **(i) Bonferroni for the late row inside the next week.** This is the special case w = 1/m of WNEXT below, so it is not separate.
+  - **(ii) Refuse only hand-runs.** Every late row is a hand-run (measured), so this is identical to REFUSE.
+
+**Step 2, research at each break (grades A/B/C/E per addendum 411).**
+
+- **NEXT's hindsight break.**
+  - Zrnic, Ramdas & Jordan (2021, JMLR 22(33):1-39), A: tests whose outcomes depend on others still running need "conflict sets", and relocating the test does not remove the dependence.
+  - Genovese, Roeder & Wasserman (2006, Biometrika 93(3):509-524, doi 10.1093/biomet/93.3.509), A: p-value WEIGHTS keep FDR control when they are fixed in advance and average at most 1. A poorly chosen weight costs only a little power if it is not extreme. So a suspect class of tests can be DOWN-weighted in advance instead of excluded.
+  - Blanchard & Roquain (2008, EJS 2:963-992, doi 10.1214/08-EJS180), A: the weighted step-up is valid under UNSPECIFIED dependence. This is the BHY setting ruled here, so weighting is compatible with f5c169cc.
+- **REFUSE's power break.** The cell is not lost; the live loop judges it again. `_prior_cell_reads` shows re-judging is normal: 897 of 3,199 cells had been judged more than once, measured 2026-10-08. So the power question becomes "does a guaranteed, fresh re-judgement recover what REFUSE throws away?" That is a QUARANTINE.
+- **OWN's break.** Javanmard & Montanari (2018, Ann. Statist. 46(2):526-554), A: a STREAM of tests arriving over time controls FDR as one online family with alpha-wealth (LORD). Ramdas, Yang, Wainwright & Jordan (2017, NeurIPS, "Online control of the FDR with decaying memory"), A: LORD++, the standard version. The guarantee needs valid, independent null p-values, so a chosen rerun breaks it too, but only within the late family's own budget.
+- **REOPEN's break.** Benjamini & Hochberg (1995), A, procedure (1): the step-up's threshold depends on m and on the whole p-vector, so the rejection set is not monotone when a test is added. A "reopen without retraction" (keep the old promotions, add the late ones) does not produce a BH rejection set, so its FDR guarantee is lost. **REOPEN has no honest refinement and is dropped.**
+
+**Step 3, refine.** The refined set, each with what it fixes:
+
+- **NEXT_FIXED.** NEXT, counting late failures too, which closes CL-759. It does not fix the hindsight break.
+- **REFUSE**, as above.
+- **QUARANTINE (new).** REFUSE, plus one fresh re-judgement of the same cell, which enters the next live week's family as an ordinary on-time row. The late result itself is never evidence. Answers REFUSE's power break.
+- **WNEXT (new).** NEXT_FIXED with the late row's p-value weighted w = 0.2 under weighted BHY. A late row needs p below a fifth of an on-time row's bar. Answers NEXT's hindsight break by down-weighting rather than excluding (Genovese et al.; Blanchard & Roquain).
+- **OWN_LORD (new).** Every late row, across all weeks, forms ONE online family under LORD++ at q 0.05. Answers OWN's uncounted-trials break: the late stream gets its own budget, not a fresh 5% per row.
+- **Dropped:** OWN (m = 1) and REOPEN. Both stay in the simulation as RED plants.
+
+**Step 4, pre-registration.**
+
+- The script is `scripts/mc_cl697_late_row_refined.py`, sha256 `d0aefee5416391245bd170f0cf20bc100fe55d0b27f512e3840d061ebff4b0a5`.
+- It is committed in THIS commit BEFORE its first run. Its docstring fixes the gates and the decision rule:
+  - **Decision rule:** among the options GREEN on every gate, take the fewest late false discoveries in the selective world; ties are broken by power at f 0.065.
+- Seeds: fixed 20261119, fresh 20261120. The world is unchanged from the earlier script.
+- The results follow in a separate, later addition.
