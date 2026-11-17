@@ -234,3 +234,16 @@ For R1, the first read alone is scored, as the record would be read: a non-MOVED
   - Drift, which the A source on interrupted time series raises, is not in the simulation at all.
   - The committed rules chose a combination (R2's harm arm with R3's reassurance arm) that was not
     one of the three options. That is said, not hidden.
+
+## Reconciliation (appended 2026-11-17, same session)
+
+- **Code (what runs):** `scripts/measure_cutover.py` scores "MOVED" or "NO DETECTABLE CHANGE" and
+  records `smallest_detectable` beside each verdict. It never says "no change". The reader was honest.
+- **Vault and ledger (what was ruled and intended):** R-CL693-1, PROVISIONAL, closes on the first
+  read. CL-743 says that closure was tested on the read and not on the decision.
+- **Research (what is known):** absence of evidence is not evidence of absence, and a pre-stated
+  margin is required to claim no harm.
+- **Why they disagree:** an unbuilt intent. The reader's `smallest_detectable` was built to carry
+  the power, but the closure text read past it, and no option with a margin was ever on the table. The
+  reconciled picture is R-CL693-1's wording corrected, plus one final read with the margin,
+  Hussain's to rule.
