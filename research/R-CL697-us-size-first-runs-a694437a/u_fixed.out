@@ -1,0 +1,12 @@
+prereg a694437a  seed 20261117  tau p50 55.71
+  B= 1 rho 0.100 fee  13.88  MDS80 0.9  (pi .02 1.0; stress rho+0.1 0.9)
+  B= 2 rho 0.272 fee  16.02  MDS80 0.8  (pi .02 0.8; stress rho+0.1 0.8)
+  B= 3 rho 0.285 fee  18.17  MDS80 0.7  (pi .02 0.8; stress rho+0.1 0.7)
+  B= 4 rho 0.269 fee  20.02  MDS80 0.7  (pi .02 0.7; stress rho+0.1 0.7)
+  B= 5 rho 0.289 fee  21.88  MDS80 0.7  (pi .02 0.7; stress rho+0.1 0.7)
+  B= 6 rho 0.300 fee  23.43  MDS80 0.7  (pi .02 0.7; stress rho+0.1 0.7)
+  B= 7 rho 0.329 fee  24.98  MDS80 0.7  (pi .02 0.8; stress rho+0.1 0.7)
+  B=10 rho 0.342 fee  30.06  MDS80 0.7  (pi .02 0.8; stress rho+0.1 0.7)
+CHOSEN US BASKET: 3
+GREEN
+exit 0
