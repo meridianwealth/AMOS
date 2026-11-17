@@ -946,7 +946,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154", "740", "745", "746", "747", "825"),
+        rows=("154", "740", "745", "746", "747", "825", "828"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,

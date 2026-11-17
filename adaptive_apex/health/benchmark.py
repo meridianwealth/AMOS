@@ -2165,6 +2165,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a judged G1 verdict does not replay on byte-identical data; the row
     # lacks the inputs to attribute it
     "CL-827": "K06",
+    # F53 gate oracle disagrees with the real scorer on every world
+    "CL-828": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
