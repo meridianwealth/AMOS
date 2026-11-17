@@ -228,7 +228,11 @@ def kc_basket(exp, closes, cost, comparator_member=None):
     res = KC._result_from_curves(
         candidate="sim", validator_asset="sim", strategy_curve=basket_curve(),
         n_in_market=len(occ), closes=bclose, episode=episode,
-        kc3_curve=lambda forced: basket_curve(forced), kc4_note="", kc5_note="")
+        # CRASH FIX after the pre-registration (be87b8c6), changing no gate:
+        # `_result_from_curves` unpacks (curve, n_in_market) from kc3_curve, as
+        # `build_exposure_curve` returns; the forced bars count as in market.
+        kc3_curve=lambda forced: (basket_curve(forced), len(occ | set(forced or ()))),
+        kc4_note="", kc5_note="")
     return res.phase1_verdict == "PASS"
 
 
