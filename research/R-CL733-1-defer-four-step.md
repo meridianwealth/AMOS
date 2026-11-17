@@ -299,3 +299,60 @@ stop (s), a stop tied to the outcome (k = 3), an instrument leaving `PAIRS` (the
 stop to the reader: an absent series is a short window). **Not covered, and said so:** a series that
 stops and then REVIVES after its bound. S4's reading withdraws "stopped" on revival by construction,
 so the only cost is a reading that changes later, which the worlds do not count.
+
+## 5. Result (appended after the run; sections 1-4 were committed in 767b9a30 before it)
+
+`scripts/mc_cl733_1_stopped_series.py`, records `artifacts/mc_cl733_1_stopped_series/run_2026-11-17.json`
+(seed 7331) and `run_2026-11-17_seed20261117.json` (fresh seed 20261117). Run time about 3 s each.
+
+**Gate:** I1-I4 GREEN on both seeds. Plant `--plant-s4-voids`: I1 RED (D1 falls to 0.0), as required.
+
+**Decision legs (seed 7331 / 20261117):**
+- **D1** holds, **narrowly**: S2's wrong MET exceeds S4's by **0.030 / 0.033** in the worst MNAR worse
+  world (threshold 0.02). The VOID leak is real but small on these worlds.
+- **D2** holds: S3's false NOT_MET exceeds S4's by **0.213 / 0.197** (at s = 0.25, MCAR, S3 calls a
+  fair loop NOT_MET in 20-23% of worlds; S4 in 2-5%).
+- **D3** holds: S0's stuck UNMEASURED exceeds S4's by **0.207 / 0.214**.
+- **D4 material**: S4's UNMEASURED in the null worlds at s = 0.10 is **0.78 / 0.75**.
+
+**By the pre-registered rule, S4 is the recommendation, with D4 stated beside it.** Step 3's
+recommendation and the legs agree.
+
+**S1 (burn at the horizon), reported:** it reads MET in 96-100% of null worlds, but also in **37-74%
+of worse worlds with stops** (S0-S4: 0-9%). It reaches a verdict by discarding outcomes, and the MNAR
+cells are where it is wrongest. Steps 1-2 broke it on a definition, and the run shows the price.
+
+### The finding the legs do not carry: the bound does not free S1-7 under a steady flow of stops
+
+D4's 0.78 is NOT S4's tipping point at work. Broken down by reason at q 0.50, s 0.10, k 1 (seed
+7331): **S2 reads UNMEASURED `AWAITING_HORIZON` in 79% of worlds, and S4 in 80% (73% labelled
+`STOPPED_SERIES`, 7% `AWAITING_HORIZON`)**. The cause is in the reader, not in the bound: with
+proposals raised every week, at any reading date some stopped proposal is past its horizon but
+still inside its H-day wait, and `rule_a_class` returns `AWAITING_HORIZON` while ANY due proposal is
+unresolved (line 816). The bound moves the block; it does not remove it. MET in the null worlds at
+s = 0.10: S0 1-2%, S2-S4 14-22%; at s = 0.25 every bounded policy reads MET in 1-3%.
+- **The same clause bites with no stops at all:** at s = 0 a sweep that is one week late leaves a due
+  proposal open, and S1-7 reads UNMEASURED in **10% (p_late 0.1) to 32% (p_late 0.3)** of null
+  worlds at a random reading date. This is Rule A's reader as shipped, independent of R-CL733-1.
+- **A labelling defect in the script, stated:** S4 reports `STOPPED_SERIES` whenever any stopped
+  proposal exists, even when an in-wait proposal is the real blocker. The rates are right; the
+  reason split is not. A built S4 must name each blocker by its own reason.
+- **How much this matters on our own stores today:** little. 0 of the 10 `PAIRS` series has ever
+  stopped (step 1), so s is near 0 for the live sweep, and only the lateness clause applies. The
+  93 of 354 is the wider universe, which the regime sweep does not read.
+
+**What this means for the ask, with no flip:** S4 stands as the answer to R-CL733-1 under the rule
+committed before the run. **The run surfaced a candidate it did not test:** apply the tipping point to
+EVERY unresolved due proposal (MET only if Rule A passes with each counted a LOSS; NOT_MET on the
+observed alone; otherwise UNMEASURED naming them), with no bound at all. That would remove both the
+stop block and the lateness block. It re-reads Rule A's ruled clause *"every proposal past its
+horizon resolved"* (ledger 03c8f3b0) directly, so it is not adopted here. It is offered to Hussain as
+its own four-step item, and it has NOT been break-tested.
+
+**Agreement:** the code (a reader that blocks MET on any open due proposal), the ledger (Rule A as
+ruled, and R-CL733-1's stated limit) and the research (no score without a materialised event;
+stopped outcomes are not ignorable) agree that a stopped proposal must neither be burned nor
+dropped, and that its worst case may withhold MET but should not assert NOT_MET. They DISAGREE on
+one point: R-CL733-1's limit called a dead series "visible, not silent", which reads as harmless.
+The run shows it is not harmless: the block it causes is structural under a steady flow of proposals,
+and a bound alone does not end it.

@@ -1,0 +1,703 @@
+{
+ "run_on": "2026-11-17",
+ "R24": {
+  "red": [
+   "--plant-s4-voids: S4 built as S2 (a stopped proposal dropped, not bounded by the worst case). Under MNAR (k = 3) its wrong-MET rate must exceed S3's by more than 0.02 in at least one worse world (I1 RED)."
+  ],
+  "healthy": "s = 0: S0, S2, S3 and S4 give the same verdict on every world (I4).",
+  "invariants": {
+   "I1": "S4 wrong MET (q = 0.30 worlds) <= S3 wrong MET + 0.02 in every world",
+   "I2": "S4 false NOT_MET (q = 0.50 worlds) <= S2 false NOT_MET + 0.02 in every world",
+   "I3": "S4 stuck UNMEASURED at the year's end (q = 0.50, s = 0.10, k = 1) < S0's",
+   "I4": "s = 0: S0, S2, S3, S4 identical on every world"
+  },
+  "seeds": {
+   "fixed": [
+    7331
+   ]
+  }
+ },
+ "plant": false,
+ "results": {
+  "7331": {
+   "results": [
+    {
+     "q": 0.5,
+     "s": 0.0,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.877,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.1
+      },
+      "S1": {
+       "MET": 0.97,
+       "NOT_MET": 0.03
+      },
+      "S2": {
+       "MET": 0.877,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.1
+      },
+      "S3": {
+       "MET": 0.877,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.1
+      },
+      "S4": {
+       "MET": 0.877,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.1
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.0,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "MET": 0.637,
+       "NOT_MET": 0.043,
+       "UNMEASURED/AWAITING_HORIZON": 0.32
+      },
+      "S1": {
+       "MET": 0.957,
+       "NOT_MET": 0.043
+      },
+      "S2": {
+       "MET": 0.637,
+       "NOT_MET": 0.043,
+       "UNMEASURED/AWAITING_HORIZON": 0.32
+      },
+      "S3": {
+       "MET": 0.637,
+       "NOT_MET": 0.043,
+       "UNMEASURED/AWAITING_HORIZON": 0.32
+      },
+      "S4": {
+       "MET": 0.637,
+       "NOT_MET": 0.043,
+       "UNMEASURED/AWAITING_HORIZON": 0.32
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.1,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.017,
+       "NOT_MET": 0.033,
+       "UNMEASURED/AWAITING_HORIZON": 0.95
+      },
+      "S1": {
+       "MET": 0.983,
+       "NOT_MET": 0.017
+      },
+      "S2": {
+       "MET": 0.173,
+       "NOT_MET": 0.033,
+       "UNMEASURED/AWAITING_HORIZON": 0.793
+      },
+      "S3": {
+       "MET": 0.17,
+       "NOT_MET": 0.08,
+       "UNMEASURED/AWAITING_HORIZON": 0.75
+      },
+      "S4": {
+       "MET": 0.17,
+       "NOT_MET": 0.033,
+       "UNMEASURED/AWAITING_HORIZON": 0.067,
+       "UNMEASURED/STOPPED_SERIES": 0.73
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.1,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.977
+      },
+      "S1": {
+       "MET": 0.973,
+       "NOT_MET": 0.027
+      },
+      "S2": {
+       "MET": 0.157,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.82
+      },
+      "S3": {
+       "MET": 0.14,
+       "NOT_MET": 0.07,
+       "UNMEASURED/AWAITING_HORIZON": 0.79
+      },
+      "S4": {
+       "MET": 0.14,
+       "NOT_MET": 0.023,
+       "UNMEASURED/AWAITING_HORIZON": 0.063,
+       "UNMEASURED/STOPPED_SERIES": 0.773
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.1,
+     "k": 3,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.01,
+       "NOT_MET": 0.02,
+       "UNMEASURED/AWAITING_HORIZON": 0.97
+      },
+      "S1": {
+       "MET": 0.987,
+       "NOT_MET": 0.013
+      },
+      "S2": {
+       "MET": 0.22,
+       "NOT_MET": 0.02,
+       "UNMEASURED/AWAITING_HORIZON": 0.76
+      },
+      "S3": {
+       "MET": 0.217,
+       "NOT_MET": 0.033,
+       "UNMEASURED/AWAITING_HORIZON": 0.75
+      },
+      "S4": {
+       "MET": 0.217,
+       "NOT_MET": 0.02,
+       "UNMEASURED/AWAITING_HORIZON": 0.043,
+       "UNMEASURED/STOPPED_SERIES": 0.72
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.1,
+     "k": 3,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "MET": 0.01,
+       "NOT_MET": 0.003,
+       "UNMEASURED/AWAITING_HORIZON": 0.987
+      },
+      "S1": {
+       "MET": 0.983,
+       "NOT_MET": 0.017
+      },
+      "S2": {
+       "MET": 0.163,
+       "NOT_MET": 0.003,
+       "UNMEASURED/AWAITING_HORIZON": 0.833
+      },
+      "S3": {
+       "MET": 0.15,
+       "NOT_MET": 0.027,
+       "UNMEASURED/AWAITING_HORIZON": 0.823
+      },
+      "S4": {
+       "MET": 0.15,
+       "NOT_MET": 0.003,
+       "UNMEASURED/AWAITING_HORIZON": 0.063,
+       "UNMEASURED/STOPPED_SERIES": 0.783
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.25,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.047,
+       "UNMEASURED/AWAITING_HORIZON": 0.953
+      },
+      "S1": {
+       "MET": 0.957,
+       "NOT_MET": 0.043
+      },
+      "S2": {
+       "MET": 0.023,
+       "NOT_MET": 0.047,
+       "UNMEASURED/AWAITING_HORIZON": 0.93
+      },
+      "S3": {
+       "MET": 0.023,
+       "NOT_MET": 0.2,
+       "UNMEASURED/AWAITING_HORIZON": 0.777
+      },
+      "S4": {
+       "MET": 0.023,
+       "NOT_MET": 0.047,
+       "UNMEASURED/STOPPED_SERIES": 0.93
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.25,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.02,
+       "UNMEASURED/AWAITING_HORIZON": 0.98
+      },
+      "S1": {
+       "MET": 0.967,
+       "NOT_MET": 0.033
+      },
+      "S2": {
+       "MET": 0.033,
+       "NOT_MET": 0.02,
+       "UNMEASURED/AWAITING_HORIZON": 0.947
+      },
+      "S3": {
+       "MET": 0.033,
+       "NOT_MET": 0.233,
+       "UNMEASURED/AWAITING_HORIZON": 0.733
+      },
+      "S4": {
+       "MET": 0.033,
+       "NOT_MET": 0.02,
+       "UNMEASURED/STOPPED_SERIES": 0.947
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.25,
+     "k": 3,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.003,
+       "UNMEASURED/AWAITING_HORIZON": 0.997
+      },
+      "S1": {
+       "MET": 1.0
+      },
+      "S2": {
+       "MET": 0.023,
+       "NOT_MET": 0.003,
+       "UNMEASURED/AWAITING_HORIZON": 0.973
+      },
+      "S3": {
+       "MET": 0.023,
+       "NOT_MET": 0.053,
+       "UNMEASURED/AWAITING_HORIZON": 0.923
+      },
+      "S4": {
+       "MET": 0.023,
+       "NOT_MET": 0.003,
+       "UNMEASURED/STOPPED_SERIES": 0.973
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.5,
+     "s": 0.25,
+     "k": 3,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.007,
+       "UNMEASURED/AWAITING_HORIZON": 0.993
+      },
+      "S1": {
+       "MET": 0.993,
+       "NOT_MET": 0.007
+      },
+      "S2": {
+       "MET": 0.01,
+       "NOT_MET": 0.007,
+       "UNMEASURED/AWAITING_HORIZON": 0.983
+      },
+      "S3": {
+       "MET": 0.007,
+       "NOT_MET": 0.09,
+       "UNMEASURED/AWAITING_HORIZON": 0.903
+      },
+      "S4": {
+       "MET": 0.007,
+       "NOT_MET": 0.007,
+       "UNMEASURED/STOPPED_SERIES": 0.987
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.0,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.247,
+       "NOT_MET": 0.72,
+       "UNMEASURED/AWAITING_HORIZON": 0.033
+      },
+      "S1": {
+       "MET": 0.32,
+       "NOT_MET": 0.68
+      },
+      "S2": {
+       "MET": 0.247,
+       "NOT_MET": 0.72,
+       "UNMEASURED/AWAITING_HORIZON": 0.033
+      },
+      "S3": {
+       "MET": 0.247,
+       "NOT_MET": 0.72,
+       "UNMEASURED/AWAITING_HORIZON": 0.033
+      },
+      "S4": {
+       "MET": 0.247,
+       "NOT_MET": 0.72,
+       "UNMEASURED/AWAITING_HORIZON": 0.033
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.0,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "MET": 0.2,
+       "NOT_MET": 0.693,
+       "UNMEASURED/AWAITING_HORIZON": 0.107
+      },
+      "S1": {
+       "MET": 0.43,
+       "NOT_MET": 0.57
+      },
+      "S2": {
+       "MET": 0.2,
+       "NOT_MET": 0.693,
+       "UNMEASURED/AWAITING_HORIZON": 0.107
+      },
+      "S3": {
+       "MET": 0.2,
+       "NOT_MET": 0.693,
+       "UNMEASURED/AWAITING_HORIZON": 0.107
+      },
+      "S4": {
+       "MET": 0.2,
+       "NOT_MET": 0.693,
+       "UNMEASURED/AWAITING_HORIZON": 0.107
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.1,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.007,
+       "NOT_MET": 0.67,
+       "UNMEASURED/AWAITING_HORIZON": 0.323
+      },
+      "S1": {
+       "MET": 0.367,
+       "NOT_MET": 0.633
+      },
+      "S2": {
+       "MET": 0.06,
+       "NOT_MET": 0.67,
+       "UNMEASURED/AWAITING_HORIZON": 0.27
+      },
+      "S3": {
+       "MET": 0.033,
+       "NOT_MET": 0.773,
+       "UNMEASURED/AWAITING_HORIZON": 0.193
+      },
+      "S4": {
+       "MET": 0.033,
+       "NOT_MET": 0.67,
+       "UNMEASURED/AWAITING_HORIZON": 0.027,
+       "UNMEASURED/STOPPED_SERIES": 0.27
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.1,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "MET": 0.007,
+       "NOT_MET": 0.713,
+       "UNMEASURED/AWAITING_HORIZON": 0.28
+      },
+      "S1": {
+       "MET": 0.417,
+       "NOT_MET": 0.583
+      },
+      "S2": {
+       "MET": 0.04,
+       "NOT_MET": 0.713,
+       "UNMEASURED/AWAITING_HORIZON": 0.247
+      },
+      "S3": {
+       "MET": 0.023,
+       "NOT_MET": 0.823,
+       "UNMEASURED/AWAITING_HORIZON": 0.153
+      },
+      "S4": {
+       "MET": 0.023,
+       "NOT_MET": 0.713,
+       "UNMEASURED/AWAITING_HORIZON": 0.017,
+       "UNMEASURED/STOPPED_SERIES": 0.247
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.1,
+     "k": 3,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "MET": 0.01,
+       "NOT_MET": 0.577,
+       "UNMEASURED/AWAITING_HORIZON": 0.413
+      },
+      "S1": {
+       "MET": 0.457,
+       "NOT_MET": 0.543
+      },
+      "S2": {
+       "MET": 0.087,
+       "NOT_MET": 0.577,
+       "UNMEASURED/AWAITING_HORIZON": 0.337
+      },
+      "S3": {
+       "MET": 0.057,
+       "NOT_MET": 0.717,
+       "UNMEASURED/AWAITING_HORIZON": 0.227
+      },
+      "S4": {
+       "MET": 0.057,
+       "NOT_MET": 0.577,
+       "UNMEASURED/AWAITING_HORIZON": 0.013,
+       "UNMEASURED/STOPPED_SERIES": 0.353
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.1,
+     "k": 3,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "MET": 0.003,
+       "NOT_MET": 0.563,
+       "UNMEASURED/AWAITING_HORIZON": 0.433
+      },
+      "S1": {
+       "MET": 0.55,
+       "NOT_MET": 0.45
+      },
+      "S2": {
+       "MET": 0.073,
+       "NOT_MET": 0.563,
+       "UNMEASURED/AWAITING_HORIZON": 0.363
+      },
+      "S3": {
+       "MET": 0.05,
+       "NOT_MET": 0.683,
+       "UNMEASURED/AWAITING_HORIZON": 0.267
+      },
+      "S4": {
+       "MET": 0.05,
+       "NOT_MET": 0.563,
+       "UNMEASURED/AWAITING_HORIZON": 0.037,
+       "UNMEASURED/STOPPED_SERIES": 0.35
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.25,
+     "k": 1,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.573,
+       "UNMEASURED/AWAITING_HORIZON": 0.427
+      },
+      "S1": {
+       "MET": 0.483,
+       "NOT_MET": 0.517
+      },
+      "S2": {
+       "MET": 0.03,
+       "NOT_MET": 0.573,
+       "UNMEASURED/AWAITING_HORIZON": 0.397
+      },
+      "S3": {
+       "MET": 0.01,
+       "NOT_MET": 0.887,
+       "UNMEASURED/AWAITING_HORIZON": 0.103
+      },
+      "S4": {
+       "MET": 0.01,
+       "NOT_MET": 0.573,
+       "UNMEASURED/STOPPED_SERIES": 0.417
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.25,
+     "k": 1,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.603,
+       "UNMEASURED/AWAITING_HORIZON": 0.397
+      },
+      "S1": {
+       "MET": 0.55,
+       "NOT_MET": 0.45
+      },
+      "S2": {
+       "MET": 0.007,
+       "NOT_MET": 0.603,
+       "UNMEASURED/AWAITING_HORIZON": 0.39
+      },
+      "S3": {
+       "MET": 0.007,
+       "NOT_MET": 0.87,
+       "UNMEASURED/AWAITING_HORIZON": 0.123
+      },
+      "S4": {
+       "MET": 0.007,
+       "NOT_MET": 0.603,
+       "UNMEASURED/AWAITING_HORIZON": 0.007,
+       "UNMEASURED/STOPPED_SERIES": 0.383
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.25,
+     "k": 3,
+     "p_late": 0.1,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.35,
+       "UNMEASURED/AWAITING_HORIZON": 0.65
+      },
+      "S1": {
+       "MET": 0.683,
+       "NOT_MET": 0.317
+      },
+      "S2": {
+       "MET": 0.017,
+       "NOT_MET": 0.35,
+       "UNMEASURED/AWAITING_HORIZON": 0.633
+      },
+      "S3": {
+       "MET": 0.013,
+       "NOT_MET": 0.687,
+       "UNMEASURED/AWAITING_HORIZON": 0.3
+      },
+      "S4": {
+       "MET": 0.013,
+       "NOT_MET": 0.35,
+       "UNMEASURED/STOPPED_SERIES": 0.637
+      }
+     },
+     "i4_disagreements": 0
+    },
+    {
+     "q": 0.3,
+     "s": 0.25,
+     "k": 3,
+     "p_late": 0.3,
+     "rates": {
+      "S0": {
+       "NOT_MET": 0.333,
+       "UNMEASURED/AWAITING_HORIZON": 0.667
+      },
+      "S1": {
+       "MET": 0.74,
+       "NOT_MET": 0.26
+      },
+      "S2": {
+       "MET": 0.023,
+       "NOT_MET": 0.333,
+       "UNMEASURED/AWAITING_HORIZON": 0.643
+      },
+      "S3": {
+       "MET": 0.007,
+       "NOT_MET": 0.72,
+       "UNMEASURED/AWAITING_HORIZON": 0.273
+      },
+      "S4": {
+       "MET": 0.007,
+       "NOT_MET": 0.333,
+       "UNMEASURED/AWAITING_HORIZON": 0.003,
+       "UNMEASURED/STOPPED_SERIES": 0.657
+      }
+     },
+     "i4_disagreements": 0
+    }
+   ],
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true
+   },
+   "decision_legs": {
+    "D1_S2_leaks_MET_by": 0.03,
+    "D1": true,
+    "D2_S3_false_NOT_MET_by": 0.213,
+    "D2": true,
+    "D3_S0_stuck_by": 0.207,
+    "D3": true,
+    "D4_S4_stopped_series_cost_at_s010": 0.783,
+    "D4_material": true
+   }
+  }
+ }
+}
