@@ -71,7 +71,10 @@ def qualified_model(role: AR.AgentRole,
 
 
 def _shell_line(role: AR.AgentRole) -> str:
-    return f"shell read-only: {'; '.join(role.shell_commands)} (ruling {role.shell_ruling.split(':', 1)[0]})"
+    """A read-only role's narrowed shell reads "read-only"; a WRITING role's is narrowed to its own routes
+    (CL-616 role 7, a7cd2855), and calling it read-only would put a falsehood in its rendered file."""
+    kind = "narrowed to its own routes" if role.writes else "read-only"
+    return f"shell {kind}: {'; '.join(role.shell_commands)} (ruling {role.shell_ruling.split(':', 1)[0]})"
 
 
 def _stamp(digest: str) -> str:

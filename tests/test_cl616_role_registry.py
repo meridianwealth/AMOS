@@ -37,9 +37,10 @@ def test_every_registered_role_is_sound_and_read_only():
         if r.tier != "coordinate":
             ruled = ({"web"} if r.web_ruling.strip() else set()) | ({"shell"} if r.shell_ruling.strip() else set())
             assert r.writes == () and not (set(r.tools) & set(AR.WRITE_TOOLS)) - ruled, r.agent_role
-        # authority and tier are Hussain's (CL-616); roles 2 (a8038cde) and 3 (e7e94174, 61821c88) are ruled whole
-        assert r.status == ("RULED" if r.agent_role in ("coordinator", "live_review") else "PROVISIONAL"), \
-            r.agent_role
+        # authority and tier are Hussain's (CL-616); roles 2 (a8038cde), 3 (e7e94174, 61821c88) and 7 (63ecf464,
+        # a7cd2855, e25c4f58, 1a74ed6a) are ruled whole
+        assert r.status == ("RULED" if r.agent_role in ("coordinator", "live_review", "release_operator")
+                            else "PROVISIONAL"), r.agent_role
         assert set(r.halt) == set(AR.HALT_CLASSES)
 
 

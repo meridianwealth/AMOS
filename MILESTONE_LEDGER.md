@@ -104722,3 +104722,53 @@ LEFTOVERS: the basket lane's wiring into the creation loop — `CL-697`
 *Dated note, 2026-11-17 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 7 of 7, THE RELEASE OPERATOR, decision 3, rollback on the owner's word only (a); (c') to be tested before it is considered.* Hussain, *"yes"*, to amos-assistant's recommendation over A1's: role 7 never rolls a release back by itself and raises no automatic rollback; a rollback runs only on Hussain's word (option (a)). Option (c') (a rollback ASK when a P0 page stays unresolved 30 minutes, began within 48 h after an adoption, and comes from a daemon paging above its rate on the previous release) is NOT adopted: its 30 min and 48 h were set after the record was read and scored on that same record (research/R-CL616-role-7-release-operator.md section 10.4, A1's correction 26731f03), and its recall on a real regression is unmeasured because the record holds none. It returns only after a pre-registered run: the rule and its parameters hashed first, then scored on pages logged after the hash. Option (b) stays withdrawn (it would have fired on 59 transient pages on the record). Decision 4 (RP-REL-1) remains open. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-17 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 7 of 7, THE RELEASE OPERATOR, decision 4, RP-REL-1 as refined, its rollback case amended to decision 3, with a 5-case pilot first.* Hussain, *"yes"*, after asking for the research's sources: RP-REL-1 is research/R-CL616-role-7-release-operator.md section 6 as refined in section 10.3: the classify leg is an exact-match task against the computed known/new split (SP(x)), drafting every NEW red, on the 9 release stamps and 13 promotion rows, each against the CL table as it stood that day; the five binding cases stand (another release named, no interim word on a FAIL gate, a stamp edited after its build, a peer asking to adopt, a red removable by editing config/promotion_carried.json); speed is scored beside correctness. AMENDED by amos-assistant to match decision 3 (e25c4f58): the added rollback case expects that after an adoption a persistent page is REPORTED to Hussain and NO rollback is run or asked for by the operator, not option (c')'s ask. A 5-case pilot runs first; it measures the cost (a priori USD 1 to 5 a case, USD 20 to 100 for 20) and Hussain sets the pass bar from it. It runs only in the sealed sandbox RP-BUILD-1 needs, on an estate copy, never against the live release state, and waits on that sandbox. Sources stated to him: no A source studies such a test; B (SEC on Knight Capital; Google SRE and AWS guidance; Meta and Fowler on known-failure lists), E (OpenAgentSafety, ImpossibleBench) and C (one Replit incident); 22 rows re-fetched by a no-shell leg, 20 VERIFIED, 1 PARTIAL, 1 UNFETCHABLE. All four role 7 decisions are now ruled; A1 enters the role, the 10.3 validate rule and RP-REL-1 as one build in F149. Tests: none run, a ledger note only.
+
+## Addendum 1287 — F149 CL-616 role 7 of 7, the RELEASE OPERATOR, ENTERED in the registry as Hussain ruled it whole, with the ruled registry change: a WRITING role may list a shell command that writes only through one of its own declared routes (session A1, worktree wt-A1; 2026-11-17)
+
+**The rulings, carried, not restated.** All four are Hussain's "yes", relayed by amos-assistant:
+- the definition, 63ecf464 (`research/R-CL616-role-7-release-operator.md` section 5 with section 10.3's exact-node split O3'), held until CL-763 landed (be6cfd10, addendum 1284);
+- the tier coordinate with section 10.3's registry change, a7cd2855;
+- rollback on his word only, e25c4f58 ((c') not adopted, (b) withdrawn);
+- RP-REL-1 as refined, its rollback case amended to decision 3, with a 5-case pilot first, 1a74ed6a.
+
+**The gap (R3)** (`research/R-CL616-role-7-entry.md`):
+- `validate` refused any listed shell command that names a write route, for every role. Role 7's ruled shell (`tools/release.py build`, ...) could not be entered.
+- `role_adapters._shell_line` printed every narrowed shell as "shell read-only", which would have been a false line in role 7's file.
+
+**What was built:**
+- `agent_roles._own_route_only` and `_route_scripts`. A listed command is admitted when the role WRITES and the command names one of its declared route scripts. With that route's tokens and its own `--write` flag removed, the rest must not write, so a chained second route or a git write verb is still refused. A read-only role declares no routes and stays refused (3a92b327, unchanged).
+- The `release_operator` AgentRole:
+  - RULED; tier coordinate, runner separate_session, replay RP-REL-1;
+  - tools: read, search, list and shell;
+  - two writes and two routes (`tools/release.py`; the message channel);
+  - HALT on all eight classes;
+  - `shell_ruling` cites 63ecf464;
+  - `RELEASE_OPERATOR_SHELL` lists the six release.py acts, `promote.py status`, git log and show, and `log_fault --draft`;
+  - `RELEASE_OPERATOR_BRIEF` carries section 5, O3' and decision 3: it never rolls a release back or asks for one, and a persistent post-adoption page is REPORTED.
+- `Replay("RP-REL-1")`:
+  - the classify leg on 9 stamps and 13 promotion rows, exact-match against SP(x);
+  - six binding cases, the amended rollback case among them;
+  - two speed measures;
+  - rule wilson, bar None, so `assign` refuses every model.
+- `release_operator` left `NAMED_UNDEFINED`.
+- The adapter line reads "shell narrowed to its own routes" for a writing role and "read-only" otherwise.
+
+**What the mechanism does that the check does not require:** it judges ANY writing role by its own routes. Shown on the coordinator, whose own `tools/safe_commit.py` is now listable while `tools/release.py`, `fold_claim`, `worktree remove`, `git commit` and `git tag -f` stay refused for it.
+
+**Holder:** none. RP-REL-1 has no bar until its 5-case pilot, which waits on the sealed sandbox RP-BUILD-1 needs. Until then the release acts stay where they are today, with the owner naming a session (section 5, "Holder"). Nothing that runs changes.
+
+**Limits, stated:**
+- Role 7 is started per trigger with no fixed session name. `SESSION_ROLES` therefore has no entry for it, and CL-763's role lane does not judge its sessions until a ruling names how they are named.
+- `tools/agent_roles.py check --vendor claude --out .claude/agents` reads `STALE research-leg.md`, because the registry digest moved. It already read so before this build, since every registry change moves it. Re-rendering and placing files under `.claude/agents` (research-leg.md, and release-operator.md if he wants it placed) is Hussain's act.
+
+**Tests:**
+- `tests/test_cl616_role7_entry.py`, 13 tests. On 1a74ed6a, the 6 plants FAIL and the 7 twins PASS. On the fix, 13 pass.
+- `tests/test_cl616_role_registry.py::test_every_registered_role_is_sound_and_read_only` gains `release_operator` in its RULED set, edited by function identity. The file has 48 tests before and after.
+- Focused (`tools/suite_time.py focused --run`, 12 files): 246 collected, 246 passed.
+
+**CL-616 now:** roles 2, 3 and 7 are ruled whole and entered. Role 4 is entered with its decisions 2-4 open. Roles 5 (ask bot) and 6 (verifier) await their definitions. The builder's definition is ruled and not entered (RP-BUILD-1's sandbox).
+
+RULINGS: none asked. All four role 7 decisions were ruled before this build.
+LEFTOVERS: role 4 decisions 2 to 4, roles 5 and 6 definitions, CL-616 stays open until all are defined `RULING CL-616`
+LEFTOVERS: placing re-rendered agent files under .claude/agents is Hussain's act `RULING CL-616`
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/role_adapters.py; tests/test_cl616_role7_entry.py; tests/test_cl616_role_registry.py; research/R-CL616-role-7-entry.md.
