@@ -103753,3 +103753,24 @@ Tests (focused, `tools/suite_time.py focused`):
 - CL-195: 1667 collected, 1666 passed, 1 skipped.
 
 *Dated note, 2026-11-17 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 4 of 7, THE RESEARCH LEG, DEFINED as A1 researched it (research/R-CL616-role-4-research-leg.md section 5), CALLED BY NAME from one shared definition file.* Decision 1 of the note's section 9, presented alone after his question "but whats their name and how do they get called?" and his request "attach the updated proposal for me to rule on", as the doc "Role 4 Research Leg Proposal" (claude.ai artifact ACaDToieUBQojtP577jExo); Hussain answered: *"yes"*. Ruled: it finds, reads and grades outside sources on ONE question a builder hands it and informs, never decides; it writes nothing; web search and fetch plus read access to our files, no write, edit or shell; the builder's brief states the question, what is ruled out, our records checked first and what they said, and the decision the finding feeds; a source is cited only if fetched in that run, with its link; every source carries its reading depth (PRIMARY, ABSTRACT or SECONDARY), its grade on addendum 411's scale, its figure with its conditions, the load-bearing sentence verbatim and its scope; at least one source arguing the other way or "none found" with the searches; no stated confidence, a second-hand figure flagged, an unsourced number written "unsourced"; primary sources first; HALT on all eight classes; holder the caller's model, provisionally. ADDED with the ruling, from his question: the role is named research-leg and is invoked by that name from ONE shared definition file holding these rules (none exists today), so a builder writes only the four-part brief; it stays a helper inside the builder's session, with no board place and no memory. Build: A1 under F149 (the definition file and the role register entry). Decisions 2 (the builder's re-fetch duty), 3 (tier review, runner in_session) and 4 (RP-RES-1) follow, each alone.
+
+## Addendum 1266 — F118-RELEASE-GATE-CLEARING, part 9: CL-753 FIXED, the carried set follows the fold; CL-469, CL-612 and CL-753 folded (session A7, worktree wt-A7)
+
+**CL-753** (logged by amos-assistant, vault 379367f1; built e0ba364c). Every promotion of HEAD was refused because 13 entries in `config/promotion_carried.json` cited folded faults (CL-595 x10, CL-386, CL-582, CL-630), and `promotion.carried_problems` refuses a carry whose fault is not open. A fold never touched the set. Built:
+- `promotion.stale_carries`, the rule;
+- `tests/test_cl753_carried_follows_fold.py`, which holds the committed set to the rule and is one import step from `id_registry`, so every fold's focused set runs it;
+- `tools/carried.py`, the set's one writer: `stale`, and `retire` (or re-point with `--to`, refused onto a folded fault), each act recorded in the file's own history and written only after proving the bytes round-trip.
+The 13 were retired after measuring that each node passes at 7ed71b49 (47 tests passed; `mc_f49` GREEN, 129 of 129 plants RED): 33 entries become 20, and 0 are stale. 143 tests passed. Note `research/R-CL753-carried-follows-fold.md`.
+
+**What it does that the check does not require.** It ties retirement to the fold that makes it necessary, and gives the set a writer with a history, so a set cleared today cannot go stale silently at tomorrow's fold.
+
+**Fold, this addendum.** CL-469 (5d4ffcda, addendum 1261), CL-612 (ba6d307e, addenda 1255 and 1261) and CL-753 (e0ba364c) take `FOLDED_DONE`. None has a carried entry (the new test confirms it).
+
+LEFTOVERS: a config-only edit's focused set does not reach the new test, and the close and the promotion do — `LIMIT — test_select maps the test to id_registry, not to the config`
+LEFTOVERS: CL-550 and CL-627, the harness-error exit for git-scratch gates, not yet built — `CL-550`
+LEFTOVERS: CL-627, the same act — `CL-627`
+LEFTOVERS: CL-587's four live-lane tests — `CL-587`
+LEFTOVERS: CL-631's J8 cause not located — `CL-631`
+
+RULINGS: none owed. CL-753's cell reads eng, no.
+FILES: adaptive_apex/governance/promotion.py; tools/carried.py; tests/test_cl753_carried_follows_fold.py; config/promotion_carried.json; research/R-CL753-carried-follows-fold.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md (this addendum).
