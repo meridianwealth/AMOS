@@ -325,3 +325,103 @@ recommendation:
 Step 2 researches each break, with sources fetched and quoted from full text.
 Step 3 refines. Step 4 pre-registers and simulates. Nothing is built for CL-59
 until he rules.
+
+### Step 2 — research at the breaks, graded and quoted (2026-11-17, session A1)
+
+The sources, every quote and its URL are in
+**`research/R-F199-cl59-step2-sources.md`**. They were fetched and read this
+session from extracted PDF text. Nothing was carried over unread. **Read in
+full:** S1 (NBER working paper), S2, S3, S4 (NBER working paper), S5 (SSRN
+working paper), S6, S8 (ECB working paper, decoded from a shifted font; the
+restored glyphs are named in the file). **Abstract and introduction only:** S7.
+One cross-check: S5's Category #4 sentence is word for word the one A2 read
+independently in `R-CL57-59-pit-replay.md` §3.
+
+| # | Source | Grade (interest named for B) |
+|---|---|---|
+| S1 | Lo & MacKinlay, RFS 1990 | A |
+| S2 | Sullivan, Timmermann & White, JF 1999 | A (thanks a vendor for its "proprietary ~patent pending! Reality Check software") |
+| S3 | McLean & Pontiff, JF 2016 | A |
+| S4 | Harvey, Liu & Zhu, RFS 2016 | A |
+| S5 | Arnott, Harvey & Markowitz, JFDS 2019 | B (a protocol from experience; Research Affiliates sells index and smart-beta licensing) |
+| S6 | Gelman & Loken 2013, unpublished | C (argued by example; sells nothing) |
+| S7 | Croushore & Stark, J. Econometrics 2001 | A (abstract and introduction only) |
+| S8 | Inoue & Kilian, Econometric Reviews 2005 | A. **ARGUES THE OTHER WAY** |
+
+The A grades mean "peer-reviewed; replication not re-checked this session".
+
+**At each break:**
+
+- **B1a, two clocks.** No source dates a look by the last bar it read. S7
+  dates an information set by the calendar day it existed, and keeps the span
+  of observations it held as a second attribute. Both clocks are kept, and
+  neither replaces the other: *"For each vintage date, the observations are
+  identical to those one would have seen in published sources at that
+  time."* S1 and S4 compare the WALL date a hypothesis was fixed with when
+  each observation became available. S1: *"decide today that size is an
+  interesting characteristic, collect ten years of new data"*. S4: *"A real
+  out-of-sample test needs data in the future."* **So the coherent comparison
+  is a bar's MARKET time against the family's FIX time.** That is neither O1's
+  reservation-against-look nor anything to do with when the replay ran
+  (inference from S1, S4 and S7, flagged as such).
+- **B1b, family-level selection.** All five sources that treat selection
+  place it in the SEARCH, not in one cell. S2: *"Data-snooping need not be the
+  consequence of a particular researcher's efforts. It can result from a subtle
+  survivorship bias operating on the entire universe of technical trading
+  rules"*. Its correction runs over the whole universe of 7,846 rules. S5 warns
+  that the same span on a correlated market is not independent evidence. S1:
+  *"5 percent tests ... may reject with probability one under the null"* with
+  only a marginally correlated selection signal. **A per-cell label cannot see
+  B1b. Confirmed.**
+- **B2b, a boundary hides nothing.** S5, Category #4(a): *"Researchers have
+  lived through the hold-out sample ... no true out-of-sample data exists"*.
+  Category #4(b), on widening a model after seeing the hold-out: *"This is no
+  longer an out-of-sample test. It is overfitting."* That describes the ten
+  families widened on 2026-09-01 after four passes. S4: *"it is common to hold
+  out some data. However, this is not genuine out-of-sample testing as all the
+  data are observable to researchers."* S2 and S6 agree. **Four independent
+  sources: the reserved last 25% of a history the designers saw is in-sample.
+  Its place in record order does not change that. Confirmed.**
+- **B3a, the short unseen span.** The sources that test a genuinely post-design
+  span find decay. S2 on 1987-1996: *"scant evidence that technical trading
+  rules were of any economic value"*. S3: *"Portfolio returns are 26% lower
+  out-of-sample and 58% lower post-publication. The out-of-sample decline is an
+  upper bound estimate of data mining effects."* Both treat the span as YEARS
+  (ten in S1 and S2). S4: *"we often need years of data to do an out-of-sample
+  test."* Our post-fix span is months. **Confirmed, and SHARPENED:** the
+  post-fix span is the only clean one, and it is too short to carry an
+  inference for years.
+
+**Where the sources disagree.** This is what step 3 must use, not rank away.
+
+1. **S8 against the whole direction.** *"results of in-sample tests of
+   predictability will typically be more credible than results of
+   out-of-sample tests"*, and *"Any out-of-sample analysis based on
+   sample-splitting involves a loss of information and hence lower power in
+   small samples."* It holds that both tests are accurate *"provided
+   appropriate data-mining robust critical values are used"*. S4 (*"immediate
+   guidance"* from multiple-testing hurdles) and S2 (the Reality Check over the
+   universe) take the same side. **The remedy for B1b may be a correction over
+   the whole search, not a cleaner window.**
+2. **Is snooping a bias at all?** S1: *"it is not at all apparent that this
+   phenomenon necessarily imparts a 'bias'"*. S6 is similar. S3 measures the
+   size: decay is real, but *"We can reject the hypothesis that return
+   predictability disappears entirely"*. On that average, a contaminated window
+   OVERSTATES a strategy rather than inventing it.
+3. **How clean is post-fix data?** S5: even new data is *"in sample in their
+   own experience"*. S1 and S2 treat post-decision data as clean.
+
+**Two experiments worth pre-registering (grade E), carried into step 3:**
+
+- **E1 (from S3):** per family, the decay from the reserved window to the
+  post-fix window. S8's low-power caution is stated before the run.
+- **E2 (from S2):** a universe-level SPA over each family's whole grid on all
+  instruments (`adaptive_apex/research/hansen_spa.py` exists, so it is S3's
+  reuse). Count the cells where it disagrees with a per-cell ADMISSIBLE.
+
+**What step 2 leaves for step 3.** Three of the four breaks are CONFIRMED by
+A sources. B1a is answered by inference from A sources, not by a direct
+quote. The opposing literature (S8, S4, S2) redirects part of the remedy,
+from a window label toward a correction over the whole search. Step 3 must
+therefore consider at least one option that is NOT a label: a family-level
+multiple-testing reading, built on the existing SPA and trial counts.
