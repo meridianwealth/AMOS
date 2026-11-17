@@ -1292,8 +1292,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8c3b193a0fe5539e1fdb9377303a2990feaf20d5"~~   # its pin, struck 2026-11-17 by the F202 / CL-771 fold below
 #: ~~UNFOLDED_CL_BASELINE = 99   # 2026-11-17 by the F202 / CL-771 fold (A1, ledger addendum 1290; left since the pin 8c3b193: none, CL-771 arrived and folded; arrived: CL-772..CL-816, the 45 rows F202 gave the unowned items) MEASURED with tools/ratchet_pin.py at vault 56492ba~~   # struck 2026-11-17 by the F21 / CL-820 fold below
 #: ~~UNFOLDED_CL_VAULT = "56492ba47b1aaaf81f97a790f729671f88ebbab4"~~   # its pin, struck 2026-11-17 by the F21 / CL-820 fold below
-UNFOLDED_CL_BASELINE = 104   # 2026-11-17 by the F21 / CL-820 fold (A5, ledger addendum 1292; left since the pin 56492ba: none, CL-820 arrived and folded inside the window; arrived: CL-817, CL-818, CL-819, CL-821, CL-823) MEASURED with tools/ratchet_pin.py at vault e66994f
-UNFOLDED_CL_VAULT = "e66994ff53a54d44d9351718d782a7d9338b9bab"
+#: ~~UNFOLDED_CL_BASELINE = 104   # 2026-11-17 by the F21 / CL-820 fold (A5, ledger addendum 1292; left since the pin 56492ba: none, CL-820 arrived and folded inside the window; arrived: CL-817, CL-818, CL-819, CL-821, CL-823) MEASURED with tools/ratchet_pin.py at vault e66994f~~   # struck 2026-11-17 by the F32 / CL-821 fold below
+#: ~~UNFOLDED_CL_VAULT = "e66994ff53a54d44d9351718d782a7d9338b9bab"~~   # its pin, struck 2026-11-17 by the F32 / CL-821 fold below
+UNFOLDED_CL_BASELINE = 105   # 2026-11-17 by the F32 / CL-821 fold (A4, ledger addendum 1294; left since the pin e66994f: CL-821; arrived: CL-822, CL-824) MEASURED with tools/ratchet_pin.py at vault 21f8e8a
+UNFOLDED_CL_VAULT = "21f8e8a6c3ef0d0b06cd122b0945e7f5bb49bb4a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2522,6 +2524,7 @@ FOLDED_CL_IDS = frozenset({
     "756",    # FOLDED_DONE - a release is not a close; the nightly never reopens a release (F140, addendum 1271, 3da5a55c)
     "754",    # FOLDED_DONE - the test index parse kept by content; files_at_head batched (F140, addendum 1281, d998a297)
     "820",    # FOLDED_DONE - merged-in lines take the commit's checkout ending, not the copy's majority (F21, addendum 1292, 9d83837d)
+    "821",    # FOLDED_DONE - the stopped-series simulation declared a reader of the readout (F32, addendum 1294, 493d2f04)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -2862,6 +2862,9 @@ CL_DISPOSITION: dict = {
     # F21 (2026-11-17, A5, addendum 1292): CL-820 a line the merge-forward brings in takes the commit's checkout
     # ending, so the shared copy agrees with HEAD on every line it did not hold (9d83837d; vault e66994ff)
     "820": FOLDED_DONE,
+    # F32 (2026-11-17, A4, addendum 1294): CL-821 the R-CL733-1 simulation, which reads no store, declared in the
+    # F53 firewall's ALLOWED_READERS (493d2f04; vault 21f8e8a6)
+    "821": FOLDED_DONE,
 }
 
 
