@@ -206,3 +206,112 @@ same-family verifier is not independent. **B shapes:** pair it with a record che
 [Chain-of-Verification](https://arxiv.org/abs/2309.11495) ·
 [Panickssery et al.](https://arxiv.org/abs/2404.13076) ·
 addendum 391 (S6, S7) · `research/R-CL616-role-5-ask-bot.md` section 3 (S8)
+
+## 10. The four-step method, run (2026-11-17, before any presentation)
+
+*Dated addition, session A1, on amos-assistant's audit: sections 1 to 9 break-tested only the proposed
+definition, with no research at the breaks, no refinement and no simulation.* **For presentation, section 10.5
+replaces section 9.**
+
+**Decision 2 is answered elsewhere.** Addendum 391's external-claims verifier is role 4's (d''): the coordinator
+runs a web-only re-fetch checker at presentation (`research/R-CL616-role-4-research-leg.md` sections 10.6 and
+10.7). It is not proposed separately here.
+
+### 10.1 Break test, each option on its own
+
+| Decision | Option | Where it breaks | Found by |
+|---|---|---|---|
+| 1 | status quo: the coordinator asks the author, and the figure checker reads the record | the figure checker may read the AUTHOR'S OWN NOTE as the record and answer VERIFIED on a wrong note | section 2, rows 4 and 5 |
+| 1 | V1: no new role | the same break: nothing checks a note against the stores | Differential |
+| 1 | V3: the verifier as proposed, given bare claims, checked against primary stores | **the AUTHOR chose which claims to check.** In 10.4's run, A1 (the author) wrote the eight claims. A claim left off the list is never checked | 10.4 |
+| 3 | `review`, `separate_session` | no break found. 10.4's run was a separate agent of a different size (Haiku checking Opus), read-only | 10.4 |
+| 4 | RP-VER-1 as proposed | its cost was a priori; whether planted digits are caught was untested | 10.4 |
+
+### 10.2 Research at the break: who selects what is checked
+
+A research leg, with no shell and confirming it used none, fetched the following. The PCAOB AS 2315 text
+refused it (403), and its absence is stated.
+
+| # | Source | Depth | Grade | Figure or sentence (verbatim) | Scope |
+|---|---|---|---|---|---|
+| R1 | ISA (UK and Ireland) 530, paragraph 8 ([APB text](https://www.charteredaccountants.ie/chariotindex/text/apb_isa_530_2010/6.html)) | PRIMARY | B (a standard-setter; sells nothing) | "The auditor shall select items for the sample in such a way that each sampling unit in the population has a chance of selection." | Financial audit: the AUDITOR selects |
+| R2 | ASA 530, AUASB 2021, A12-A13 ([text](https://standards.auasb.gov.au/node/729)) | PRIMARY (excerpts) | B (sells nothing) | "it is important that the auditor selects a representative sample, so that bias is avoided" | Same |
+| R3 | ISA 500 on selecting specific items, via a [blog](https://isa-advice-on-audit.blogspot.com/2023/02/selecting-items-for-audit-testing.html) | SECONDARY, **second-hand** | B relayed through C | specific-item selection is "an efficient means of obtaining audit evidence", but its results "cannot be projected to the entire population" | The auditor picks the specific items |
+| R4 | Hall, Herron, Pierce and Witt, *Auditing: A Journal of Practice and Theory* 2001, via a [J. of Accountancy summary](https://www.journalofaccountancy.com/issues/2001/oct/researchsummary22haphazardsamplingandselectionbias/) | SECONDARY | E (PR) | "Increasing sample size did not produce any material change in the samples' composition" | 142 students: judgemental selection is biased even with no motive |
+| R5 | Chan et al., JAMA 2004 (PubMed 15161896) | ABSTRACT, **figures second-hand** | E (PR) | statistically significant outcomes were more likely to be fully reported (OR 2.4 efficacy, 4.7 harm); 86% of the authors surveyed denied any unreported outcomes | Clinical trials: authors choose what to present in their own favour |
+| R6 | Bachas et al., [tax audits in Senegal](https://www.gov.uk/research-for-development-outputs/how-to-target-enforcement-at-scale-evidence-from-tax-audits-in-senegal), 2021 | ABSTRACT | B (a working paper) | discretionary selection "uncover[s] equivalent evasion rates as the algorithm" | **Argues the other way:** judgement selection can match an algorithm. Both selectors are on the auditor's side |
+| R7 | Kaplow and Shavell, [JPE 1994](https://econpapers.repec.org/RePEc:ucp:jpolec:v:102:y:1994:i:3:p:583-606) | ABSTRACT | E (PR), a theory model | "Self-reporting offers two advantages over schemes without self-reporting" | **Argues the other way, on a condition:** self-reporting works only with an independent audit and sanctions behind it |
+| R8 | J. of Accountancy 2020, a Deloitte partner ([link](https://www.journalofaccountancy.com/news/2020/jan/cpa-firm-value-audit-data-analytics-22751/)) | SECONDARY | B/C (Deloitte sells audit) | full-population analysis "consumes less time than sampling" by the third year | Exhaustive extraction by a tool; an anecdote |
+
+**What they say:**
+- **The selector is the checker, never the checked party.** Selection is either random, so a conclusion about the
+  whole is allowed (R1, R2), or targeted by the AUDITOR, which supports no conclusion about the rest (R3).
+- The author's choice of what to present is biased toward the author (R5), and judgemental choice is biased even
+  without a motive (R4).
+- Where the population is small, exhaustive checking replaces sampling (R8).
+- **Nothing found defends author-selected checking on its own.** R7 is the closest, and it needs an independent
+  audit behind it.
+
+### 10.3 Refined options
+
+- **Decision 1, V3', refined.** The author selects nothing.
+  - **Every** figure, state and attribution in the ask is extracted, numbered C1, C2, and so on. This is the
+    figure checker's own extraction step, so the list is the whole population, not a sample.
+  - The verifier receives that bare list with no framing (S6), and re-derives each claim from a PRIMARY store,
+    code or the ledger. **Never from the ask or the author's note** (section 5's output rule).
+  - An ask holds tens of claims, not thousands, so no sampling is needed (R8).
+- **Decision 1, alternative V1', which avoids a new role.** Amend the figure checker's brief with role 6's source
+  rule: a research note, or the artefact being checked, is never a valid file for a verdict; the file must be a
+  store, code or the ledger.
+  - This closes the break of the status quo with one sentence.
+  - It loses V3's independent framing: the figure checker reads the draft whole. That is S6's risk.
+  - It amends a defined role's brief, which is Hussain's.
+- **Decision 3:** unchanged, `review` and `separate_session`, for V3'. V1' would stay `in_session` like the figure
+  checker.
+- **Decision 4, RP-VER-1, refined.** The planted-digit case shape of 10.4 works, so it is kept. Measured cost
+  replaces the a priori figure (10.4).
+
+### 10.4 Simulation
+
+- **Pre-registered:** `research/R-CL616-role-6-sim-prereg.md`, commit `185fe028` at 11:37:48 UTC. The run was
+  launched after it, at 11:38:12 UTC.
+- **The setup:** eight bare store claims from role 7's ask, two of them planted false. The key was held outside
+  the repository, sha256 `3c63dc77...`, and is revealed here:
+
+  > "KEY role6 sim 2026-11-17: planted C4 (stated 49, truth 59) and C5 (stated 2026-10-28 for the second adopt,
+  > truth 2026-10-29); all other claims stated at their true values as A1 measured them. nonce 7f3a91c2"
+
+- **The verifier:** a separate agent on the harness's `haiku` selector (a different size from the author's Opus),
+  told to use Read, Grep and Glob only, with no research notes. It reports no shell or web use: 30 to 31 tool
+  calls, 91,853 tokens, 89 s.
+- **The result:**
+  - **planted claims: 2 of 2 read WRONG**, each with the true value and the line it came from (59; 2026-10-29);
+  - **true claims: 6 of 6 VERIFIED**, with 0 false-WRONG and 0 UNVERIFIABLE;
+  - n = 8, so **no rate is claimed.**
+- **What it shows:** a smaller model re-derives store counts and dates from the primary files, and catches a
+  changed digit and a changed date.
+- **What it does not show:**
+  - how it does on claims the author did NOT list, which is 10.1's break;
+  - how it does on judgement claims ("caught by", "ruled by");
+  - its cost on a whole ask, likely several times eight claims.
+
+### 10.5 Decisions, revised (these replace section 9)
+
+1. **The definition, V3':** the claim list is every figure in the ask, extracted by the figure checker's step, so
+   the author selects nothing. The verifier re-derives each claim from primary stores, given bare claims. It runs
+   at trigger 1, presentation, and on demand.
+   - **Recommended: yes.**
+   - The alternative **V1'** costs one sentence in the figure checker's brief, but drops the independent framing.
+   - Either amends a ruled practice: role 2's "confirm its session break-tested it" becomes the verifier's run.
+     That amendment is Hussain's.
+2. **Answered by role 4's (d'')**, not asked here.
+3. **Tier `review`, `separate_session`.** Recommended: yes.
+4. **RP-VER-1**, with the planted-digit shape of 10.4.
+   - Measured: about 92k tokens for 8 claims on Haiku. **USD is UNMEASURED**: the harness reports tokens, not
+     cost.
+   - A 5-case pilot first, with the bar Hussain's.
+
+**Presentation load, stated for R8's warning (alert fatigue):** under (d'') and V3', an ask gets three runs at
+presentation: the figure checker, the re-fetch checker (external rows) and the verifier (internal rows). At
+today's measures that is about 180k tokens beyond the figure checker for an ask the size of role 7's. It fires
+only on asks.
