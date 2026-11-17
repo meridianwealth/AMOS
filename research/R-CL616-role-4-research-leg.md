@@ -292,8 +292,21 @@ compliance).
 
 ### 10.4 Simulation
 
-**Pre-registered:** `research/R-CL616-role-4-d2-prereg.md`, commit `f6e844b4`, sha256 `3ab09b97...`, committed
-before the checker's output was read.
+~~**Pre-registered:** `research/R-CL616-role-4-d2-prereg.md`, commit `f6e844b4`, sha256 `3ab09b97...`, committed
+before the checker's output was read.~~
+
+*Dated correction, 2026-11-17 (session A1), on amos-assistant's timing check: f6e844b4 is at 11:34:54 and
+a16689c1 at 11:36:31, but the checker ran for 154 s.*
+- **Fixed BEFORE READING, not before running.** The checker was launched first. The scoring rule
+  (`research/R-CL616-role-4-d2-prereg.md`, `f6e844b4`, sha256 `3ab09b97...`) was then written and committed while
+  the checker ran.
+- **What holds:** the rule was fixed before any of the checker's output was read. Its hand-back arrived in this
+  session after the commit.
+- **What does not hold:** a rule fixed before the run. The run's own start time is not in a log this session can
+  read. Its launch preceded the pre-registration file's creation, which is the order of the acts in the session.
+- **The checker's verdicts do not depend on the rule**: it was given the rows, never the scoring. The exposure
+  is that the rule could in principle have been shaped by expecting results. It was written without any output
+  in hand.
 
 - **The checker run.** A separate agent, with no shell, re-fetched the 22 source rows of the role 7 note
   (S1-S10, A1-A6, B1-B6). It used 25 fetches (2 failed) and 1 search, 85,477 tokens, in 154 s.
