@@ -306,7 +306,7 @@ CLUSTERS = (
                   "and reaches no consumer, one FAILED and the file does not "
                   "say so, and R-CL-09's station between the ensemble and the "
                   "judge is skipped",
-        rows=("04", "05", "52", "725", "782"),
+        rows=("04", "05", "52", "725", "782", "831"),
         founded_on=("04", "05", "52"),
         files=("adaptive_apex/runtime/regime_exit.py",
                "adaptive_apex/runtime/regime_forecast.py",

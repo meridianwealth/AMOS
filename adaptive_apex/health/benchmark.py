@@ -2173,6 +2173,9 @@ FAULT_CLASS: Dict[str, str] = {
     # scratch git sites land unscrubbed and the census reds at HEAD again; the
     # landing route never runs it (CL-616, F22 follow-ups before)
     "CL-830": "K12",
+    # tester cycle passes the live REPO root to the shadow writer, not its own
+    # root
+    "CL-831": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
