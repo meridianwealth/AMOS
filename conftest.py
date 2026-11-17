@@ -22,8 +22,9 @@ path, it covers every one of the health package's write sites and any future
 one without touching them, and it leaves reads alone — a test may read the
 live estate, which several legitimately do.
 
-**Limits, stated.** One test is allowed by name (`LIVE_HEALTH_EXEMPT`, with
-its reason beside it). A child process a test spawns carries no hook. Stores
+**Limits, stated.** ~~One test is allowed by name~~ No test is allowed by
+name since CL-776 (`LIVE_HEALTH_EXEMPT` is empty; an entry is a deliberate
+act with its reason beside it). A child process a test spawns carries no hook. Stores
 outside `data/health/` are not guarded here. The loops and the watcher are
 separate processes and are unaffected, so their writes during a suite run are
 neither refused nor blamed on a test.
@@ -62,11 +63,13 @@ _WRITE_FLAGS = (os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT
 #: from earlier bytes loses any row the watcher appended meanwhile, and a
 #: killed run leaves the planted row behind. The list may shrink; a second
 #: entry fails `tests/test_health_write_boundary.py`.
-LIVE_HEALTH_EXEMPT = (
-    ("tests/test_l_metamorphic.py::"
-     "test_a_loop_writing_between_the_two_builds_cannot_move_a_key",
-     "watcher_cadence.jsonl"),
-)
+#:
+#: CL-776 (F96, 2026-11-17): SHRUNK TO NONE. ~~the one entry for
+#: test_l_metamorphic's "a loop writing between the two builds" and
+#: watcher_cadence.jsonl~~ — since CL-587 (F118) that test writes an estate of
+#: its own, so the entry admitted a write nothing makes and would have passed a
+#: regression to the live store silently. I32's lost-row window is closed.
+LIVE_HEALTH_EXEMPT = ()
 
 #: (test id, event, path) for every write allowed under an exemption.
 LIVE_HEALTH_EXEMPTED: list = []

@@ -67,17 +67,28 @@ def test_a_swallowed_refusal_is_still_on_the_record():
 
 @pytest.mark.expects_live_health_refusal
 def test_the_one_named_exception_is_one_and_covers_no_other_test():
-    """The exemption is keyed on the test AND the store. It may shrink; a
-    second entry fails here, so adding one is a deliberate act with a reason.
-    From any other test the same store is still refused."""
-    assert conftest.LIVE_HEALTH_EXEMPT == ((
-        "tests/test_l_metamorphic.py::"
-        "test_a_loop_writing_between_the_two_builds_cannot_move_a_key",
-        "watcher_cadence.jsonl"),)
-    node, _store = conftest.LIVE_HEALTH_EXEMPT[0]
-    path, _, name = node.partition("::")
-    src = (REPO / path).read_text(encoding="utf-8")
-    assert f"def {name}(" in src, "the exempted test no longer exists"
+    """The exemption is keyed on the test AND the store. It may shrink; an
+    entry fails here, so adding one is a deliberate act with a reason.
+    From any other test the same store is still refused.
+
+    CL-776 (F96, 2026-11-17): it HAS shrunk, to none. ~~the one entry for
+    `test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_
+    cannot_move_a_key` and `watcher_cadence.jsonl`~~ — that test writes an
+    estate of its own since CL-587 (F118), so the entry admitted a live write
+    no test makes any more, and would have let a regression back to the live
+    store through silently."""
+    assert conftest.LIVE_HEALTH_EXEMPT == ()
+    with pytest.raises(conftest.LiveHealthStoreWrite):
+        open(LIVE / "watcher_cadence.jsonl", "a", encoding="utf-8")
+
+
+@pytest.mark.expects_live_health_refusal
+def test_the_formerly_exempted_test_is_refused_the_live_store(monkeypatch):
+    """CL-776: the node the exemption named is refused like any other, so a
+    return of its live append (I32's lost-row window) fails at the boundary."""
+    node = ("tests/test_l_metamorphic.py::"
+            "test_a_loop_writing_between_the_two_builds_cannot_move_a_key")
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", node + " (call)")
     with pytest.raises(conftest.LiveHealthStoreWrite):
         open(LIVE / "watcher_cadence.jsonl", "a", encoding="utf-8")
 
