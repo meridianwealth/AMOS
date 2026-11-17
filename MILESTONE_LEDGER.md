@@ -104267,3 +104267,64 @@ RULINGS: CL-512 classed as a section 46.3 repair of the gate to its own declared
 FILES. `scripts/mc_spawn_provenance.py`, `tests/test_spawn_provenance_gate.py` (90f577ff); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` door lines for CL-757, with CL-749 reclassed K17 to K00:design at amos-assistant's request (cccc1673); vault `05-build/open-items.md` (d6b5aa67); `research/R-CL512-spawn-provenance-i7.md` (079e688c); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+## Addendum 1278 — F21 / CL-755 FIXED: the commit route reads BYTES, not CR-folded text; a kept line re-terminated is refused unless named, and the merge-forward keeps each line's own ending (session A5, worktree wt-A5, 2026-11-17)
+
+**THE GAP (R3).** Every guard in `adaptive_apex/governance/safe_commit.py` read a path with CRLF folded to LF
+(`show`, `blob_text`: `.replace("\r\n", "\n")`). So 660b60e5, a ledger blob built with `tr -d '\r'`, landed as
+`MILESTONE_LEDGER.md  +1 -0` while git recorded 103,730 insertions and 103,728 deletions. The merge-forward,
+`commit_guard.sync_worktree`, re-encoded the whole working copy to its majority ending. On a replay of 4db40ed0 ->
+660b60e5 on git's own bytes, that added 212 CR. It also folded `git merge-file`'s output a second time, so a lone-CR
+blank line (`\r\r\n`) came back as an empty one.
+
+**BUILT (4d7969bf).**
+- `safe_commit.plan` reads every path's change on the STORED bytes (`raw_blob`, `raw_lines`, and `byte_change` over
+  `align`, which aligns the common head and tail in O(n)). A line whose text is kept and whose terminator changes is
+  REFUSED, unless the path is named with `--allow-eol-rewrite PATH`; the commit message then records the
+  acknowledgement.
+- Every commit and dry run prints `bytes a -> b, CR c -> d, N unchanged line(s) re-terminated` per path.
+- `sync_worktree` no longer folds the merge output twice. It writes each kept line with its OWN ending
+  (`_encode_preserving`) and refuses a result that is not a raw-line superset of the working copy, less what the
+  commit removed. Blank and lone-CR lines are counted, which the older `ln.strip()` check skipped.
+
+**What the mechanism does that the check does not require:** it prints the byte change of every path on every
+commit, allowed or not. It stops the drift at its source (the merge-forward) rather than only refusing the commit
+that carries it.
+
+**MEASURED (research/R-CL755-eol-blind-route.md §8).**
+- Census of the last 400 route commits (git's record, read-only): 691 modified text paths, 9 re-terminate kept lines,
+  all `MILESTONE_LEDGER.md`: 660b60e5 (103,725), 6fc9e308 (103,725), 393c3618 (103,051, LF to CRLF,
+  2026-11-16 18:42Z), 513b23c6 (71), e0f96f52 (35), and 7ed71b49, cbefb20d, 61821c88, e44a4864 (1 each). Every one
+  printed as a small line count.
+- **Correction to the CL-755 row's framing:** the ledger was LF-majority (42 to 70 CR) until 393c3618. 660b60e5
+  stripped the CRLF form that 393c3618 had made, and 6fc9e308 restored that form, not the earlier one.
+- A whole-file EOL rewrite moves `git blame` of every line to the rewriting commit: ledger line 100 now blames
+  6fc9e308.
+- Merge-forward replay over 4db40ed0 -> 660b60e5 -> 6fc9e308 -> eaeb0668: on HEAD's code, +212 CR on the first
+  merge. On the fix, +3, +1, +1 (one per added CRLF line), with the CL-616 QUALIFICATION note kept.
+
+**BREAK-TEST (§11).** The source that argues the other way: CL-110's `AppendOnlyMonitor` reads an EOL flip GREEN. That
+is a READER's tolerance of the autocrlf checkout boundary; this build governs a WRITE that changes the stored bytes.
+Different objects, both stand, and the monitor is not touched. git itself recommends normalising line endings
+(gitattributes); that is the deferred question below, not this build. No new number: the rule is zero tolerance with
+a named override, chosen a priori.
+
+**TESTS.**
+- `tests/test_cl755_eol_guards.py`: 13 collected, 13 passed. 12 are RED on HEAD ebd07830's three source files; the
+  twin `test_twin_head_bytes_plus_my_line_lands` is GREEN on HEAD.
+- Focused: 459 collected, 459 passed (`tools/suite_time.py focused`, 17 files plus the loop census).
+
+**HOW IT WAS CLAIMED.** F21 claims ALONE (CL-701). The first claim waited, and was released at amos-assistant's ask
+while the plants and the focused set ran. It was re-claimed at 11:45:14Z, landed in one commit after one `MOVED`
+retry, and released at once.
+
+**DEFERRED, NOT DECIDED HERE:** which line-ending form the ledger should carry. Changing it again is a wholesale
+rewrite of an append-only record. A four-step note (break-test each form, research, refine, replay) goes to Hussain
+through amos-assistant after this cluster, at amos-assistant's ask.
+
+RULINGS: none outstanding. Provisional (A5, self-resolved under addendum 718, put to Hussain through amos-assistant): any kept line re-terminated is refused, with `--allow-eol-rewrite PATH` as the named override; a warn-only form was considered and rejected, since warning is what the `+1 -0` already was.
+
+FILES. `adaptive_apex/governance/safe_commit.py`, `adaptive_apex/governance/commit_guard.py`, `tools/safe_commit.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL755-eol-blind-route.md` (4d7969bf); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the ledger's line-ending form is not decided; the four-step note goes to Hussain through amos-assistant after F21 `LIMIT — ledger EOL form, Hussain's after the four-step note`
