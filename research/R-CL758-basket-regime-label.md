@@ -385,3 +385,61 @@ label failures were this.
   through. That is not significant here.
 - **Recommendation as found: POOLED-sum.** It is exact, and the mean's small undercount buys only
   readability. Both are defensible, so it is put to him rather than taken.
+
+## Break test of EACH pooled option on its own (dated 2026-11-17, after the oracle run; asked by amos-assistant)
+
+*Hussain's rule is to break-test each option before any simulation. The station-3 break test treated
+POOLED as one option, and sum and mean became separate only at the first pre-registration. This section
+closes that gap. It runs no simulation.*
+
+**First, who consumes the count?** Searched across `adaptive_apex/`, `scripts/` and `tools/`, reads of
+`regime_label` and of `parse_regime_label` / `regimes_examined` / `labeller_of`:
+- registration's own validation, `trial_registry._validate`, which parses the label;
+- the F06 gate (`mc_f06_trial_slots`: presence and parse);
+- two health counts of PRESENCE only (`health/stage_probers.py`, `mc_f54_opportunity_stage`);
+- the scorecard, which prints the string (`reporting/scorecard_writer.py`).
+
+**`regimes_examined` has no production caller**; only the simulations call it. **Neither the G6-2 look
+count nor the BHY batch reads `regime_label`**: both count trials and rows (`look_ledger`,
+`batch_control`; no reference). `regime_performance.MIN_SLICE_ROWS` applies to paper return rows, not to
+registry counts. **No reader divides any count by a day count.** So neither option moves G6-2, BHY or any
+decision today; the option decides what a future regime-by-regime reader counts.
+
+**A fact the separate break test exposes:** both options STORE the same string, the member-bars per state
+and the member count (`... N bars x M members: ...`), because F06 chose integer counts so that no rounding
+rule is needed. They differ only in `regimes_examined`'s rule:
+- **sum:** a regime is examined when its member-bars are at least the minimum;
+- **mean:** when member-bars ÷ M is at least the minimum.
+
+So the choice is a reader rule over one stored form, not two forms.
+
+**POOLED-sum (rule: member-bars at least the minimum), the seven items:**
+- **Reused holdout / hindsight / cost / an existing module it duplicates:** none, as for POOLED (labels are
+  members' own FILTERED states, joined from dates).
+- **Small N per cell: BREAKS, mildly.** The minimum is read in member-days, so a slice thin in TIME (for
+  example 4 days x 8 members = 32) counts as examined. The error is CONSERVATIVE: more regimes are counted
+  as looked at, so Bonferroni is stricter and no false claim gets through (FWER is exact, I3). The cost is
+  power, plus a reading of "examined" that a reader must know is in member-days. The stored form names its
+  members, so the conversion is available. No production reader applies a minimum today.
+- **Uncounted trials:** none; it is the oracle (I3).
+- **A settled ruling it re-opens:** none of substance. It extends F06's form, which was set on data and not
+  by ruling, and keeps F60's one-labeller-per-name. `_validate` must accept the new form: that is the build.
+
+**POOLED-mean (rule: member-bars ÷ M at least the minimum), the seven items:**
+- **Reused holdout / hindsight / cost / duplicates:** none, as above.
+- **Small N per cell:** survives. The minimum is read in days, matching `MIN_SLICE_ROWS`'s unit.
+- **Uncounted trials: BREAKS, mildly, in the LENIENT direction.** Where members agree it misses regimes some
+  members sat in for long, so it undercounts looks by 3-5% (oracle run: 1-2 extra false claims in 300 at
+  q = 0.8, within 2 SE). That is the side the registry exists to prevent, at a size the run cannot
+  distinguish from zero.
+- **A settled ruling it re-opens:** none. The mean is computed at read time, so no rounding rule enters the
+  stored form.
+
+**Does the recommendation hold? Yes, POOLED-sum, with its reason sharpened.**
+- Both break mildly, in opposite directions: sum is conservative (thin-in-time slices counted), mean is
+  lenient (3-5% undercount).
+- For a field whose purpose is to never undercount looks, the conservative error is the one to carry.
+- No consumer today reads either rule, so the choice moves no decision.
+- No re-run is needed: the break test found no failure the simulation did not already measure.
+- **What goes to Hussain:** one stored form (unchanged by his choice), and one reader rule. The rule is sum,
+  recommended as exact and conservative, or mean, which reads in days and undercounts slightly.
