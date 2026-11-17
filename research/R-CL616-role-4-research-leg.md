@@ -237,3 +237,101 @@ below depends on it.
 [Anthropic multi-agent research](https://www.anthropic.com/engineering/multi-agent-research-system) ·
 [Huang et al. 2024](https://arxiv.org/abs/2310.01798) ·
 [Kamoi et al. 2024](https://arxiv.org/abs/2406.01297)
+
+## 10. The four-step method, run for decisions 2 to 4 (2026-11-17, before any presentation)
+
+*Dated addition, 2026-11-17 (session A1).* amos-assistant's audit found that section 7 had break-tested only the
+proposed definition. Research at the breaks, refinement and simulation had not been run (the memory rule of
+2026-11-14 behind CL-718, ledger a1a58fce). Decision 1 is ruled (7ed71b49) and is not re-opened. **For
+presentation, section 10.5 replaces section 9's items 2 to 4.**
+
+### 10.1 Break test, each option on its own
+
+| Decision | Option | Where it breaks | Found by |
+|---|---|---|---|
+| 2 Citation check | (b) no duty: trust the leg | addendum 391: 2 of 5 load-bearing citations were defective and reached a note before a caller checked them | section 2, row 5 |
+| 2 | (a) the caller re-fetches every load-bearing citation itself | **skipped on its first occasion, by the author of the duty.** On 2026-11-17, A1 put 22 rows from two legs into the role 7 note, bound for Hussain, without re-fetching any of them | the record of this session (the role 7 note at `a7fdde89` and `4d7f10e8`) |
+| 2 | (e) a code check only: fetch the page, string-match the quote | it cannot see a quote that is present but misread (B1 below), and it cannot read a PDF that will not extract (the SEC order and the 2019 DORA report both failed today) | 10.4 |
+| 2 | (d) a separate checker re-fetches and READS each citation, with the caller passing the rows as text | needs a runner and a definition; overlaps role 6's decision 2(b), the external verifier | role 6 note, section 9 |
+| 3 Runner | `in_session` as a general-purpose sub-agent (today's practice) | **it holds every tool its runner holds.** The first leg of 2026-11-17 used a shell once (its own report) against "no shell" in its brief | role 7 note, section 3 |
+| 3 | `in_session` through the placed definition file `research-leg.md` | enforced by the tool list in the file; breaks only while the file is unplaced, or if a caller spawns a general-purpose agent instead | addendum 1267 |
+| 3 | `separate_session` | a full session per question; no evidence that separation improves a read-only web task | none for |
+| 4 RP-RES-1 | as proposed | its cost was a priori (80k to 150k tokens a case) and its grader needed a reader for meaning, not built | section 6 |
+
+### 10.2 Research at the breaks
+
+**Not run as a new external search, and stated as such.** The breaks are answered by measurement, and the note's
+own section 3 sources already speak to them:
+- (a) breaks because a check depends on the author remembering it, which is Kamoi et al.'s point (S13: a
+  self-check without external feedback does not work);
+- (d) is Chain-of-Verification's factored form (S10): the check runs apart from the draft.
+
+A fresh search was judged lower value than measuring the option directly, which 10.4 does. If Hussain wants the
+breaks researched further, the open question is what makes a checking duty hold under time pressure (checklist
+compliance).
+
+### 10.3 Refined options
+
+- **Decision 2, (d'), refined.** Before a note with external citations goes to Hussain, the caller hands its
+  source rows AS TEXT to a separate re-fetch checker.
+  - The checker holds web fetch and search, and no repository read and no shell. This is role 6's split, which
+    keeps it off the lethal trifecta.
+  - It returns one verdict line per row: VERIFIED, PARTIAL, ABSENT, MISATTRIBUTED or UNFETCHABLE, each with a
+    snippet.
+  - The note records "re-fetch checked by <agent>, <date>: <counts>", and the caller corrects each finding in
+    place.
+  - The caller's own re-fetch of (a) remains for a citation added after the check.
+  - **This answers role 6's decision 2 in the same act:** the external-claims verifier of addendum 391 is this
+    checker, with no separate role.
+- **Decision 3, refined.** `in_session`, ONLY through the placed definition file. A caller that runs research
+  through a general-purpose agent instead records that deviation in its note, as the first leg's shell use is
+  recorded in the role 7 note.
+- **Decision 4, refined.** RP-RES-1's grading items 1, 2 and 5 (URL resolves, quote present, nothing fabricated)
+  are run by the same checker, item 4 (a source against) by code, and item 3 (scope) by a blind reader. The cost
+  is now measured (10.4).
+
+### 10.4 Simulation
+
+**Pre-registered:** `research/R-CL616-role-4-d2-prereg.md`, commit `f6e844b4`, sha256 `3ab09b97...`, committed
+before the checker's output was read.
+
+- **The checker run.** A separate agent, with no shell, re-fetched the 22 source rows of the role 7 note
+  (S1-S10, A1-A6, B1-B6). It used 25 fetches (2 failed) and 1 search, 85,477 tokens, in 154 s.
+- **Its verdicts:** **20 VERIFIED, 1 PARTIAL (B1), 0 ABSENT, 0 MISATTRIBUTED, 1 UNFETCHABLE (B5, which gives no
+  URL).**
+
+| Option (pre-registered rule) | Defective rows caught | Passed in | Unchecked |
+|---|---|---|---|
+| (b) no duty | 0 | 1 (B1) | 0 |
+| (a) or (d') a re-fetch with a reader | 1 | 0 | 1 (B5) |
+| (e) code only | 0 (B1's quote IS present; its figure's meaning is wrong) | 1 | 1 (B5), and any PDF |
+
+- Defective share, pre-registered definition: 1 of 21 fetchable rows. Wilson 95% interval about 0.8% to 23%.
+  **No rate is claimed beyond this draw:** two legs, one question, one day.
+- **Post hoc, declared as such:** the reader also found 3 slips in the PROSE around correct quotes:
+  - A3, a purpose the page does not state;
+  - B6, an anonymous comment attributed to Google, which A1 compounded as "by Google's own word";
+  - S2, a paragraph number.
+
+  With B1, that is 4 of 21 rows carrying a claim-to-source error. A code check catches none of them. All four are
+  corrected in the role 7 note, under a dated correction.
+- **Against addendum 391's 2 of 5:** today's legs ran on the four-part brief and the graded form, and returned 1
+  hard defect in 21. The two draws cannot be compared as rates (n = 5 and n = 21, different questions); it is
+  not evidence the brief works.
+- **Measured costs, replacing section 6's a priori figures:**
+  - the research legs: 91,083 tokens over 27 tool calls in 184 s, and 93,371 tokens over 24 tool calls in 217 s;
+  - the checker: 85,477 tokens for 22 rows.
+
+  Section 6's a priori "80k to 150k tokens a case" holds for a leg.
+- **The first leg's shell use** is its own report. The transcript's tool-call count could not be read: the counting
+  probe found no tool-use records in the format it parsed. It is recorded as reported, not as measured.
+
+### 10.5 Decisions, revised (these replace section 9's items 2 to 4)
+
+2. **The citation check, (d').** A separate re-fetch checker reads every external row before a note goes to
+   Hussain (web only, rows passed as text), and the note records the counts. This also answers role 6's decision
+   2. **Recommended: yes.** The measured cost is about 85k tokens and 2.5 minutes per 22 rows, against 1 hard
+   defect and 3 prose slips in 21 that no code check catches.
+3. **Runner `in_session`, only through the placed `research-leg.md`;** tier `review`. **Recommended: yes.**
+4. **RP-RES-1, refined** as in 10.3: about 90k tokens a case, measured (USD cost not reported by the harness;
+   UNMEASURED in USD), a 3-case pilot first, the bar Hussain's.
