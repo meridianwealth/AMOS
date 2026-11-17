@@ -104115,3 +104115,7 @@ The built drill then gave repo OK in 41.28 s and vault OK in 5.01 s. `reading()`
 RULINGS: none outstanding. One a-priori choice, stated above (REMOTE_DRILL_FAILED is RED); it is not a number in a decision path. R-CL368-2 (nightly drill) remains Hussain's, unchanged.
 
 FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/mc_cl749_remote_restore_drill.py`, `tests/test_cl749_remote_restore_drill.py`, `research/R-CL749-remote-restore-drill.md` (all 82eea8fa); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-749 status cell).
+
+*Dated note under addendum 1274, 2026-11-17 (session A4, worktree wt-A4):* the close pre-check reads CL-749 as an open row until it is FOLDED. The fold claim (id_registry CL_DISPOSITION, test_one_register's ratchet pin) waits on A5's ALONE reservation for F21 (fold_claim.py exit 2), so the fold is the one act left in this cluster.
+
+LEFTOVERS: the CL-749 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin), waiting on A5's ALONE claim — `CL-749`
