@@ -287,7 +287,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561", "765"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561"),
         founded_on=("06", "09", "14", "17"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
@@ -2003,9 +2003,9 @@ CLUSTERS = (
     Cluster(
         key="F176-MULTI-INSTRUMENT-LANE",
         mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
-        rows=("697", "759"),
+        rows=("697", "759", "765"),
         founded_on=("697",),
-        files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py"),
+        files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py", "adaptive_apex/research/premium_stage.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
         note="logged 2026-11-11 by session live-review from the capture review asked by Hussain; log only, nothing started DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: its mechanism is which creation routes reach spawn and the edge map's weight; this is the object a spawn creates; F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is blank trial-registry slots; F88-CREATION-E-FORM: its mechanism is the section-E form built before judging.",
     ),
