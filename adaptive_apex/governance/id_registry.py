@@ -2573,6 +2573,9 @@ CL_DISPOSITION: dict = {
     "685": FOLDED_DONE,   # F168: the Monday five-count trading ladder heads the activity account, timing and hold apart (11fe83fb, addendum 1253; vault 82f97b46)
     "683": FOLDED_DONE,   # F168: the trading constraint read from a weekly record, a path-derived pipeline class, the 60% floor (0b24ff89, addendum 1263; vault 40daa08d)
     "684": FOLDED_DONE,   # F168: earned authority written into the delegation file, read and enforced by the rulings sitting; nothing graduates today (bc584827, addendum 1268; vault 7c56b855)
+    "740": FOLDED_DONE,   # F53: S1-7 read by Rule A as ruled (84c4265d, addendum 1269; vault fa9e9ec)
+    "745": FOLDED_DONE,   # F53: the section 42 criteria version checked against a fingerprint (84c4265d, addendum 1269; vault fa9e9ec)
+    "747": FOLDED_DONE,   # F53: the M14 gate re-run weekly into data/gate (84c4265d, addendum 1269; vault fa9e9ec)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
