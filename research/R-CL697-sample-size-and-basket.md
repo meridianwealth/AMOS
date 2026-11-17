@@ -649,3 +649,47 @@ Carried from earlier sections: item 4 (a basket chosen after returns is an uncou
   - no basket for commodity and other non-US equities (single names stand);
   - no lane for crypto at the creation notional.
   - Condition (a) is still owed for US: which 4 names, by a rule stated before returns.
+
+*Dated correction, 2026-11-17 (session A3), to the two US figures above (the condition (b) run 9a1af1a0 and the size run 8464447c).* Their "us_equity" group was every US name the registry prices: 29 of them. Only **10** of those can be basket members:
+- 18 are not in `config/instrument_universe.yaml` at all;
+- SPY's universe row reads `FAIL-as-fund` (Sharia screening, S13).
+
+The 10 eligible names (in the universe, screening PASS, registry-priced): AAPL, MSFT, AMD, AVGO, LRCX, COST, TJX, LIN, CAT, DE. Their median member fee is 17.5 / 21.7 bps at B = 1 / 4, against the 21.2 / 25.4 those runs charged. So both runs over-charged US by about 4 bps a round trip, which is conservative for power. The decided US 4 can only hold or improve under the lower fee; it is not re-run here, and the condition (a) run below prices the actual chosen members.
+
+*Dated addition, 2026-11-17 (session A3), CONDITION (a): which 4 US names, by a rule stated before any returns are seen. Steps 1-3 of four (amos-assistant: "Start condition (a)'s pre-registration ... Do not build until he answers").*
+
+**Inputs that are not the rule's returns**, measured on this tree:
+- each name's sector and listing date (`instrument_universe.yaml`);
+- its registry fee at N/4 = USD 1,250, as of 2026-11-17.
+
+Price correlation (daily, 2021-11-17 to 2026-11-17) is used ONLY to score the rules below, never inside a rule. Same-sector pairs have median 0.56 (n 5), cross-sector pairs 0.29 (n 40). Over all 210 possible 4-sets the mean pairwise rho is p10 0.283 / p50 0.332 / p90 0.402.
+
+**Step 1, each candidate rule alone:**
+
+| Rule | Set today | Mean rho | Breaks |
+|---|---|---|---|
+| A lowest fee at N/4 | AMD, LIN, COST, DE | 0.269 | The fee of a per-share schedule depends on the last share price, and a high price is a past winner. That is a characteristic marginally tied to returns, the Lo & MacKinlay channel. Measured: ranking at a FIXED USD 100 price gives the same 4. |
+| B one per sector, lowest fee within, 4 lowest | AMD, LIN, COST, DE (= A today) | 0.269 | Sector labels are static (not point-in-time). A and B differ only on a day when two cheapest names share a sector; B guards against it. |
+| C longest history, fee tie-break | AMD, MSFT, COST, DE | 0.267 | Seven names tie at 1990-01-02, so the tie-break IS the rule. Longest-listed survivors are the most survivorship-selected (Brown et al. 1992). |
+| D minimum correlation | AVGO, COST, DE, TJX | 0.256 | Uses price returns over spans the cells' holdouts read, and an optimiser on estimated correlations loses to naive choice out of sample (DeMiguel et al. 2009). REFUSED by the condition itself. |
+| E fixed-seed random | COST, LRCX, MSFT, AMD | 0.393 | Honest, but it ignores fees (LRCX 60 bps) and sectors (2 semis). Its rho sits at the p90 of all sets. |
+| F every disjoint basket | 2 baskets of 4 from 10 | — | m grows by 2 per week for one rule, and the partition is itself a choice. |
+
+All rules share one carried break: the 10 are current survivors (CL-481's survivorship; Bessembinder 2018 in section 2's table). Condition (a) cannot fix that, and it is named, not hidden.
+
+**Step 2, research (fetched 2026-11-17, graded):**
+
+| Source | Grade | Read | What it says for this choice |
+|---|---|---|---|
+| Lo & MacKinlay (1990), *RFS* 3(3) 431-467, "Data-Snooping Biases in Tests of Financial Asset Pricing Models" | A | Abstract, from the author's page (web.mit.edu/~alo): "Tests of financial asset pricing models may yield misleading inferences when properties of the data are used to construct the test statistics ... portfolios are constructed by sorting some empirically motivated characteristic"; the NBER version adds that even a marginally correlated characteristic can make a 5% test "reject with probability one under the null" | Any sort input tied to returns is a snoop. That is why D is refused, and why A/B rank at a fixed price. |
+| Brown, Goetzmann, Ibbotson & Ross (1992), *RFS* 5(4) 553-580, "Survivorship Bias in Performance Studies" | A | Abstract opening, RePEc: "Recent evidence suggests that past mutual fund performance predicts future performance"; the rest (paraphrased by the fetch tool, not quoted) shows survivorship truncation can create that appearance | Against C; and the carried break above. |
+| DeMiguel, Garlappi & Uppal (2009), *RFS* 22(5) 1915-1953, "Optimal Versus Naive Diversification" | A | Abstract, RePEc: "the gain from optimal diversification is more than offset by estimation error"; none of 14 models is "consistently better than the 1-N rule" | **Argues the other way** against any optimised selection (D), and FOR a simple stated rule with equal weights. |
+
+**Step 3, refined rule (R-a), stated before any returns:**
+- **Eligible:** US names in `instrument_universe.yaml` with a screening PASS, priced by the cost registry on the decision date.
+- **Rank** each by its registry ALL-IN round trip at USD 1,250 with the share price FIXED at USD 100 (chosen a priori, to cut the price-path channel).
+- **Keep** the cheapest name per sector; the basket is the 4 cheapest of those, ties broken by symbol. Equal weight.
+- **Re-application:** only when the eligible set changes (a registration, a screening change), never on returns. Every re-application is a new basket trial, counted in m.
+- **Today it gives AMD, LIN, COST, DE** (mean rho 0.269; median fee at N/4 20.05 bps at their own prices: AMD 18.1, LIN 19.6, COST 20.5, DE 20.8).
+
+Step 4 (pre-registered simulation) follows. It measures what condition (a) protects against: the null false pass of a basket chosen on returns, against R-a's, in planted worlds.
