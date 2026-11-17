@@ -2033,6 +2033,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-764": "K01",
     # basket member fee priced at the basket's notional, not the member's
     "CL-765": "K05",
+    # a gate's own significance test runs above its nominal size with the true
+    # count
+    "CL-766": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
