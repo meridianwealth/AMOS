@@ -492,3 +492,54 @@ Nothing changes in the judge until he rules.
   - **Decision rule:** among the options GREEN on every gate, take the fewest late false discoveries in the selective world; ties are broken by power at f 0.065.
 - Seeds: fixed 20261119, fresh 20261120. The world is unchanged from the earlier script.
 - The results follow in a separate, later addition.
+
+*Dated addition, 2026-11-17 (session A3), FOUR-STEP REDO, step 4 RESULTS. These come from the script pre-registered in c7f369a6 (committed 11:32:58Z); the first run started 11:33:11Z.*
+
+- **Provenance.** Both artifacts carry `script_sha256` d0aefee5..., the hash committed before the first run:
+  - `artifacts/mc_cl697_late_row_refined.json`: fixed seed 20261119.
+  - `artifacts/mc_cl697_late_row_refined_fresh.json`: fresh seed 20261120.
+- **Runs:**
+
+| Run | Result | Exit |
+|---|---|---|
+| Fixed seed | GREEN | 0 |
+| Fresh seed | GREEN | 0 |
+| `--plant-own` | RED, 12 breaches; late-family FDR 0.45-0.71 at random, pi 0.02 | 1 |
+| `--plant-reopen` | RED, 12 breaches; 11-403 retractions over 200 runs | 1 |
+
+| Option | Max weekly FDR at a gated f, random / selective (fixed; fresh) | Selective late FALSE discoveries, summed over gated f and pi (fixed; fresh) | Power, random, pi 0.02, at f 0.065 / 0.20 (fixed) |
+|---|---|---|---|
+| NEXT_FIXED | 0.0070 / 0.0139; 0.0069 / 0.0140 | 1,924; 1,997 | 0.369 / 0.363 |
+| REFUSE | 0.0070 / 0.0073; 0.0068 / 0.0078 | 0; 0 | 0.351 / 0.311 |
+| **QUARANTINE** | 0.0070 / 0.0073; 0.0068 / 0.0078 | **0; 0** | **0.367 / 0.360** |
+| WNEXT (w 0.2) | 0.0070 / 0.0077; 0.0068 / 0.0079 | 393; 389 | 0.360 / 0.337 |
+| OWN_LORD | (its own late family) | 150; 165 | 0.369 / 0.367 |
+
+- OWN_LORD's late-family FDR across a run is at most 0.014 in the random world, which passes its gate. In the selective world it is 0.04-0.19. That world was reported and not gated, but it shows the online budget does not hold against chosen reruns.
+- **The pre-registered decision rule chooses QUARANTINE on both seeds.**
+  - Rule 1, the fewest selective late false discoveries: REFUSE and QUARANTINE tie at 0.
+  - Rule 2, the higher power at f 0.065: QUARANTINE, 0.367 against 0.351 (fresh seed 0.363 against 0.346).
+  - QUARANTINE recovers nearly all of the power REFUSE loses: 0.360 against NEXT_FIXED's 0.363 at the stress f 0.20. It admits no chosen-rerun false discovery.
+- **Scenario-coverage check against the research.**
+  - (a) A chosen rerun (Zrnic et al. 2021): covered. The late result is never evidence, so 0 false discoveries.
+  - (b) An honest rerun carrying a real edge (the REFUSE break): covered. The fresh re-judgement recovers it.
+  - (c) Down-weighting, where Genovese et al. would favour WNEXT: dominated. Its 389-393 selective false discoveries were all admitted at weight 0.2, and its power is lower.
+  - (d) An online late stream (LORD): dominated on the selective world.
+  - **Not covered, carried as the known gap:** the MC draws the re-judgement's p independently of the late look. On the live loop a re-judgement of the same cell reads OVERLAPPING data, a later window of the same series, so the two looks are positively correlated. What covers it in part: `_prior_cell_reads` counts the late look as a prior read, so the re-judgement is deflated for it. That partial cover is a code fact; that it is enough is NOT measured.
+- **The seven items, QUARANTINE alone.**
+  - **Reused holdout.** The late look is counted as a read and deflates the re-judgement, but the overlap gap above stands.
+  - **Hindsight labels.** Immune: the chosen result is never evidence.
+  - **Small N per cell.** Not engaged.
+  - **Uncounted trials.** The late row sits outside every m and can never be a discovery. The re-judgement is counted in its own week's m.
+  - **Cost differences.** None.
+  - **Settled ruling re-opened.** None: weekly BHY at q 0.05 is unchanged, and the closed decision stands.
+  - **Existing module duplicated.** None, BUT the live loop may already re-judge the cell on its own, since continuous mode re-keys cells by their newest bar. **The build must check whether that natural re-judgement of the same candidate exists. If it does, QUARANTINE is REFUSE plus a recorded link from the late row to the cell's next live judgement, not a new scheduler.**
+- **Agreement.**
+  - The code, the vault and the research now agree on rejecting OWN and REOPEN.
+  - The simulation separates the survivors: QUARANTINE matches REFUSE on safety and NEXT on power.
+  - The remaining disagreement is the overlap gap, which only a measurement on the stores can settle. It is named as the first item of the build.
+- **The ask (to amos-assistant):** QUARANTINE.
+  1. A judgement dated into a closed week is refused, never a pass, counted in no m, and recorded with `refused_late`.
+  2. The cell's next live judgement is its only route to a pass, linked to the refused row and deflated for it.
+  3. CL-759 becomes moot under this rule, and a test pins it.
+  4. Unchanged: weekly BHY at q 0.05, and the closed decision stands.
