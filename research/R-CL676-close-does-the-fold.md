@@ -199,3 +199,31 @@ A same-value re-fold is NOT refused, so that applying a note twice is a no-op, a
 row of another cluster, a value that is no disposition, a re-fold to a different value, a stray or missing key, a
 note filed under another cluster) and 4 twins.
 NEXT: step 2, `fold_apply.py`. It is pure, idempotent by id and byte-proved, and the pin comes from `ratchet_pin`'s own measure.
+
+## Step 2 BUILT: the fold applier (session A9, 2026-11-17)
+
+`adaptive_apex/governance/fold_apply.py` is PURE: text in, text out, with the date as a parameter. It works in two
+phases, because `tools/ratchet_pin.py` measures on a tree that already carries the dispositions:
+1. `apply_dispositions` inserts the note's ids into `CL_DISPOSITION` and `FOLDED_CL_IDS`, each with a comment naming
+   the cluster, session and addendum.
+2. `apply_pin` strikes the ratchet pair and writes `measure_pin`'s own result. It never computes a count.
+
+Its guarantees:
+- **Idempotent by id.** An id already folded the same way is skipped. A different value raises `FoldRefused`. An
+  id present in only one of the two files is inserted into the other only.
+- **Byte-proved.** `prove` checks every edit against its input: insertions only for phase 1, and only the pin pair
+  replaced for phase 2. Each file's line ending is kept: the git blobs are LF, while the checkout is CRLF.
+
+`tests/test_cl676_fold_apply.py` runs on the REAL two files read from git at `0cb06c1d^`. It has 6 tests, all RED
+with the applier absent and GREEN with it:
+- a second application changes nothing;
+- a re-fold to a different value is refused;
+- an edit outside the fold, and a changed line ending, are caught by the proof;
+- the pin written is the measured one and a same pin is a no-op;
+- **twin:** the applier reproduces, key for key, the fold made by hand at 0cb06c1d (CL-754, CL-756);
+- **twin:** both line endings are kept and the files still compile.
+
+On the working-tree files: re-applying CL-754/756 changed nothing, and a new id inserted 144 and 128 characters.
+NEXT: step 3. In the runner, after CLOSED and under the runner lock: check, then apply, then measure, then pin,
+then commit through safe_commit as `close-runner`. A moved HEAD retries, bounded. A CLOSED cluster whose note is
+unapplied gets a health line.

@@ -104540,3 +104540,23 @@ LEFTOVERS: CL-676 steps 2 to 5 (the pure applier, the runner step, the close-run
 RULINGS: none owed. CL-676 is ruled (ledger 1493bd2b).
 
 FILES: adaptive_apex/governance/fold_note.py; tests/test_cl676_fold_note.py; research/R-CL676-close-does-the-fold.md (section "Step 1 BUILT").
+
+## Addendum 1283 — F140-CLOSE-COST: CL-676 step 2 of 5 BUILT, the FOLD APPLIER. It is pure, idempotent by id and byte-proved, and it reproduces the hand fold of CL-754 and CL-756 key for key. Nothing runs it yet (session A9, worktree wt-A9; 2026-11-17)
+
+**Ruled.** CL-676 was RULED by Hussain, "yes" (ledger 1493bd2b). The design is in `research/R-CL676-close-does-the-fold.md`, section "RULED and the build design" (6d096d6d). Step 1 (the note and its reader) landed under addendum 1282.
+
+**Built (step 2).** `adaptive_apex/governance/fold_apply.py` takes text in and gives text out. It reads no file, runs no git, and takes the date as a parameter (S8). It works in two phases, because `tools/ratchet_pin.py` measures on a tree that already carries the dispositions:
+1. `apply_dispositions` inserts each id into `CL_DISPOSITION` and `FOLDED_CL_IDS`.
+2. `apply_pin` strikes the ratchet pair in place and writes `id_registry.measure_pin`'s own result. It never computes a count.
+
+Its guarantees:
+- **Idempotent by id.** An id already folded the same way is skipped. A different value raises `FoldRefused`.
+- **Byte-proved.** `prove` refuses any edit beyond the meant insertions and the pin pair, and any change of line ending. The git blobs are LF and the checkout is CRLF; each keeps its own.
+
+**Plants.** `tests/test_cl676_fold_apply.py` runs on the real two files at `0cb06c1d^`, read from git. It has 6 tests, all RED with the applier absent and GREEN with it. The twins reproduce the hand fold at 0cb06c1d key for key, and keep LF and CRLF alike. Step 1's 9 tests still pass. Focused: 6 collected, 6 passed (`tools/suite_time.py focused --run`).
+
+LEFTOVERS: CL-676 steps 3 to 5 (the runner step, the close-runner identity, the vault cell for the assistant) — `CL-676 — steps 3 to 5 of the ruled design, next on this hand`
+
+RULINGS: none owed. CL-676 is ruled (ledger 1493bd2b).
+
+FILES: adaptive_apex/governance/fold_apply.py; tests/test_cl676_fold_apply.py; research/R-CL676-close-does-the-fold.md (section "Step 2 BUILT").
