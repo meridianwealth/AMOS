@@ -2591,6 +2591,12 @@ CL_DISPOSITION: dict = {
     # F190 (2026-11-16, A10, addendum 1259): CL-728 the ask run budget is read as the CLI's stop trigger: budget stops
     # from the result subtype, each answer row records its overshoot, the budget plant reads no crash as a catch (93c26677; vault 1feb772)
     "728": FOLDED_DONE,
+    # F118 (2026-11-17, A7, addenda 1261 and 1266): CL-469 mc_cl351's J5 read SOLO (RULED, 5d4ffcda); CL-612 hold
+    # rows excluded by name from F06's keys and label until CL-738 (RULED, ba6d307e); CL-753 the carried set
+    # follows the fold (e0ba364c). Vault 6e22a96, 751a46f
+    "469": FOLDED_DONE,
+    "612": FOLDED_DONE,
+    "753": FOLDED_DONE,
     # F118 (2026-11-16, A7, addenda 1250 and 1255): release-gate clearing. CL-565 mc_cl404 H1 read after the next sync
     # (RULED, f66eab7c); CL-626 mc_f57 CURRENCY-BLIND on a structural line (RULED, d93dff5a); CL-585 and CL-586 the
     # CL-460 pin (084b0b47); CL-735 mc_f93 I8 reads the gap text (provisional, 26dded17); CL-596 the import closure

@@ -1262,8 +1262,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "abf23d47e2802ca8671a42b06109c30a2946eede"~~   # its pin, struck 2026-11-16 by the F15 / CL-744 fold below
 #: ~~UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F15 / CL-744 fold (A10, ledger addendum 1264; left since the pin abf23d4: none net, CL-744 logged and folded inside the window; arrived: CL-739, CL-740, CL-741, CL-742, CL-743, CL-745 to CL-750, other sessions' rows) MEASURED with tools/ratchet_pin.py at vault 34c00ff~~   # struck 2026-11-16 by the F32 / CL-733, CL-739 fold below
 #: ~~UNFOLDED_CL_VAULT = "34c00fffe5a7ccf07f90c83e9489c7a0103166a9"~~   # its pin, struck 2026-11-16 by the F32 / CL-733, CL-739 fold below
-UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F32 / CL-733, CL-739 fold (A4, ledger addendum 1265; left since the pin 34c00ff: CL-733, CL-739; arrived: CL-751, CL-752) MEASURED with tools/ratchet_pin.py at vault ef1744f
-UNFOLDED_CL_VAULT = "ef1744fe8102802ae5b1414e39fc0b4776929b7b"
+#: ~~UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F32 / CL-733, CL-739 fold (A4, ledger addendum 1265; left since the pin 34c00ff: CL-733, CL-739; arrived: CL-751, CL-752) MEASURED with tools/ratchet_pin.py at vault ef1744f~~   # struck 2026-11-17 by the F118 fold below
+#: ~~UNFOLDED_CL_VAULT = "ef1744fe8102802ae5b1414e39fc0b4776929b7b"~~   # its pin, struck 2026-11-17 by the F118 fold below
+UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F118 fold (A7, ledger addendum 1266; left since the pin ef1744f: CL-469, CL-612; arrived: CL-754; CL-753 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 751a46f
+UNFOLDED_CL_VAULT = "751a46f01d5799bef1a73cf2fd65eb84fe5b9676"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1847,6 +1849,9 @@ FOLDED_CL_IDS = frozenset({
     "613",    # FOLDED_DONE - the sealed timeout (fixed earlier in F118) (F118, addenda 1250 and 1255)
     "626",    # FOLDED_DONE - mc_f57 CURRENCY-BLIND structural line (RULED) (F118, addenda 1250 and 1255)
     "735",    # FOLDED_DONE - mc_f93 I8 reads the gap text (provisional) (F118, addenda 1250 and 1255)
+    "469",    # FOLDED_DONE - mc_cl351 J5 read solo, the loaded reading recorded (F118, addendum 1266)
+    "612",    # FOLDED_DONE - hold rows excluded by name from F06 keys and label until CL-738 (F118, addendum 1266)
+    "753",    # FOLDED_DONE - the carried set follows the fold (F118, addendum 1266)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "728",    # FOLDED_DONE - the ask run budget is read as the stop trigger, its overshoot recorded per answer (F190, addendum 1259, 93c26677)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
