@@ -96,7 +96,8 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
-         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING", "EXTRA_HANDS")
+         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING", "EXTRA_HANDS",
+         "UNOWNED_ITEM")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -356,6 +357,20 @@ def extra_hands_findings(state: Dict[str, List[AS.Assignment]], jobs: dict) -> L
             for s, keys in sorted(DP.extra_hands(state, jobs).items())]
 
 
+def unowned_findings(items: Sequence[dict]) -> List[dict]:
+    """CL-771 (F202): one UNOWNED_ITEM per OPEN register item no cluster can
+    own (`tools/fold_clusters.py` `unowned_items`). The board reads clusters,
+    and clusters hold CL rows only, so such an item reached no session and no
+    nightly condition; it is named here under its own id, with no owner."""
+    return [{"kind": "UNOWNED_ITEM", "cluster": u["qid"], "session": "nobody",
+             "detail": f"{u['qid']} ({u.get('register')}:{u.get('line')}) reads OPEN and no "
+                       f"OPEN CL row in a cluster carries it"
+                       + (f" (its CL members {['CL-' + m for m in u.get('members') or []]} "
+                          f"are all closed)" if u.get("members") else "")
+                       + ": close it with evidence, or give it a CL row through the door"}
+            for u in items]
+
+
 def moved_unheld(cluster: str, a: AS.Assignment, *, state: Dict[str, List[AS.Assignment]],
                  clusters: Dict[str, object], open_rows: set) -> List[dict]:
     """CL-388: each open row `a` moved out whose successor holds it nowhere."""
@@ -535,6 +550,8 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         standings = LAD.live_standings(on=run_on, live=root)
         result["findings"] += rung_two_holding(state, standings)
         result["findings"] += extra_hands_findings(state, AS.close_jobs())    # CL-730; unreadable -> ERROR
+        result["findings"] += unowned_findings(                               # CL-771; unreadable -> ERROR
+            HC._tools_module("fold_clusters").unowned_items())
         board = AS.scoreboard(AS.load(), result["half_finished"], standings=standings)
         if live:
             write_record(result, run_on, shadow, board, root)

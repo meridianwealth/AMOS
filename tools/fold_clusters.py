@@ -114,7 +114,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721"),
+        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "774", "775"),
         founded_on=("25", "26", "27", "28", "29"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
@@ -306,7 +306,7 @@ CLUSTERS = (
                   "and reaches no consumer, one FAILED and the file does not "
                   "say so, and R-CL-09's station between the ensemble and the "
                   "judge is skipped",
-        rows=("04", "05", "52", "725"),
+        rows=("04", "05", "52", "725", "782"),
         founded_on=("04", "05", "52"),
         files=("adaptive_apex/runtime/regime_exit.py",
                "adaptive_apex/runtime/regime_forecast.py",
@@ -322,7 +322,7 @@ CLUSTERS = (
                   "than the family's average; and experiment E1 was never "
                   "run, where the pooled fit wins and today's cited defaults "
                   "come LAST",
-        rows=("45", "51", "326", "361", "362", "559"),
+        rows=("45", "51", "326", "361", "362", "559", "783"),
         founded_on=("45", "51"),
         files=("adaptive_apex/research/spec_ensemble.py",
                "amos_creation_loop_v21.yaml"),
@@ -753,7 +753,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123", "195", "733", "739"),
+        rows=("123", "195", "733", "739", "780"),
         founded_on=("123",),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
@@ -1270,7 +1270,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
@@ -1315,7 +1315,7 @@ CLUSTERS = (
     Cluster(
         key="F96-SUITE-WRITES-REPO-CACHE",
         mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
-        rows=("333", "483"),
+        rows=("333", "483", "776"),
         founded_on=("333",),
         files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/data_vendors/market_data.py"),
         tier=2,
@@ -1626,7 +1626,7 @@ CLUSTERS = (
     Cluster(
         key="F128-UNPRICED-T2-REGISTRATIONS",
         mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
-        rows=("504", "694"),
+        rows=("504", "694", "778", "779"),
         founded_on=("504",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
@@ -1743,7 +1743,7 @@ CLUSTERS = (
     Cluster(
         key="F142-RULE-BREADTH",
         mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
-        rows=("577", "576", "622", "662"),
+        rows=("577", "576", "622", "662", "777"),
         founded_on=("577",),
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,
@@ -2112,7 +2112,7 @@ CLUSTERS = (
     Cluster(
         key="F193-GATE-MEASUREMENT-UNCALLED",
         mechanism="the ratified H45 measurement of the judge's doors on live cells is built but no loop, nightly or check calls it, so false rejections at the doors are never measured",
-        rows=("748",),
+        rows=("748", "781"),
         founded_on=("748",),
         files=("adaptive_apex/health/gate_measurement.py", "adaptive_apex/health/full_assurance.py"),
         tier=2,
@@ -2292,6 +2292,79 @@ def open_rows(index=None) -> set:
     return {i.local for i in idx.issuances
             if i.prefix == "CL" and i.is_active
             and (i.local not in CL_DISPOSITION or status_reads_open(i))}
+
+
+#: **CL-771 (F202).** Registers whose rows are finished work, never open work.
+RETIRED_REGISTERS = ("retired-items.md",)
+
+#: **CL-771 (F202): an OPEN CL row that CARRIES a non-CL register item's
+#: work**, CL id -> the qualified ids it carries. `CL_DISPOSITION` links a row
+#: FOLDED into a summary row; it cannot link an OPEN row that still has to do
+#: the summary row's work (a disposition counts as a recorded fold in the
+#: ratchet, `id_registry.unfolded_cl_ids`). Each entry is written in the same
+#: act as the CL row it names, by the session that gave the item that row.
+CARRIES: dict = {
+    # F202 / CL-771 (session A1, 2026-11-17): each OPEN item read against
+    # the code at 40740009 (research/R-CL771-unowned-open-items.md)
+    "676": ("CR-GOV-READINGS",),          # L10 (a): the fold applier, F140
+    "772": ("HC-LEFTOVER-GATE",),         # I60
+    "773": ("HC-LEFTOVER-NIGHTLY",),      # I61
+    "774": ("CR-SELECTION-SHADOW",),      # L28 (a), (d)
+    "775": ("CR-HOLDOUT-DISCIPLINE",),    # L32 (b)
+    "776": ("HC-BOUNDARY-EXEMPT",),       # I32
+    "777": ("CR-RULE-PROGRAMME",),        # L98
+    "778": ("CP-KRAKEN-TIER",),           # X17
+    "779": ("CP-PRICEABLE-SPAN",),        # G39
+    "780": ("CR-REGIME-LIFECYCLE",),      # L24 (b)-(d)
+    "781": ("HC-LENS-RECORD",),           # I57
+    "782": ("CR-REGIME-STATION-WIRE",),   # L21
+    "783": ("HC-PERSIST-ASK",),           # I30 (3); (2) has its own row
+}
+
+
+def unowned_items(index=None, carries=None) -> list:
+    """The OPEN register items NO cluster can own (CL-771).
+
+    The cluster system hands CL rows only. A non-CL row (a CR-/HC-/GOV-
+    summary row, a CP row, an M14 row) whose Status cell reads OPEN
+    (`status_reads_open`, fail-closed) is owned only when some CL row that is
+    itself OPEN and IN A CLUSTER carries it: a row disposed to it
+    (`CL_DISPOSITION`) or declared in `CARRIES`. Anything else is listed in
+    the register and nowhere else, which is what addendum 1288 counted (30)
+    and F202 measured (45: fifteen reopened CR rows had their residue rows
+    folded BACK INTO the open row, so every member read closed).
+
+    Reads every live register; `RETIRED_REGISTERS` are the record of finished
+    items and are not read. `carries` defaults to `CARRIES` (a test passes
+    its own). Returns [{qid, register, line, members}], sorted by qid.
+    """
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION
+    idx = _index(index)
+    carries = CARRIES if carries is None else carries
+    live = open_rows(idx)
+    clustered = {r for c in CLUSTERS for r in c.rows}
+    carried: dict = {}
+    for cl, tgt in CL_DISPOSITION.items():
+        carried.setdefault(tgt, set()).add(cl)
+    for cl, tgts in carries.items():
+        for t in ((tgts,) if isinstance(tgts, str) else tgts):
+            carried.setdefault(t, set()).add(cl)
+    out = []
+    for i in idx.issuances:
+        if i.prefix == "CL" or not i.is_active:
+            continue
+        if Path(str(i.register or "")).name in RETIRED_REGISTERS:
+            continue
+        if not status_reads_open(i):
+            continue
+        qid = f"{i.prefix}-{i.local}"
+        members = carried.get(qid, set())
+        if any(m in live and m in clustered for m in members):
+            continue
+        out.append({"qid": qid, "register": Path(str(i.register or "")).name,
+                    "line": i.line,
+                    "members": sorted(members, key=lambda s: (len(s), s))})
+    return sorted(out, key=lambda u: u["qid"])
 
 
 def coverage() -> dict:
@@ -3317,6 +3390,16 @@ def main(argv=None) -> int:
                   f"{', '.join('CL-' + r for r in cov['unclustered'])}")
             print("  -> a fault was logged and not clustered. Put it in a "
                   "cluster, or add one.")
+        # CL-771 (F202): an OPEN non-CL item no open clustered CL row carries
+        # is work nothing can hand; it FAILS, as an unclustered row does
+        unowned = unowned_items()
+        if unowned:
+            ok = False
+            print(f"  UNOWNED OPEN ITEMS ({len(unowned)}): "
+                  f"{', '.join(u['qid'] for u in unowned)}")
+            print("  -> an OPEN register item no cluster can own (CL-771). "
+                  "Close it with evidence, or give it a CL row through "
+                  "tools/log_fault.py and name it in CARRIES.")
         # CL-505: REPORTED, never failed — a mechanism written for folded rows
         # is a cluster that needs a person to read its open rows, not a fault
         # in the map (a late sibling belongs there, CL-166)

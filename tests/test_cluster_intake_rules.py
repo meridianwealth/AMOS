@@ -105,6 +105,8 @@ def test_declines_are_recorded_in_the_new_clusters_note():
 def _world(monkeypatch, clusters, live):
     monkeypatch.setattr(FC, "CLUSTERS", tuple(clusters))
     monkeypatch.setattr(FC, "open_rows", lambda: set(live))
+    # CL-771: a synthetic world has no register items outside its clusters
+    monkeypatch.setattr(FC, "unowned_items", lambda index=None, carries=None: [])
 
 
 def test_a_partly_folded_cluster_reads_ok_and_lists_open_and_folded(monkeypatch, capsys):

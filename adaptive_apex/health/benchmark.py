@@ -2048,6 +2048,30 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-770": "K05",
     # 30 OPEN summary, CP and M14 rows no cluster can own
     "CL-771": "K05",
+    # HC-LEFTOVER-GATE residue (F202 / CL-771)
+    "CL-772": "K01",
+    # HC-LEFTOVER-NIGHTLY residue (F202 / CL-771)
+    "CL-773": "K07",
+    # CR-SELECTION-SHADOW residue (F202 / CL-771)
+    "CL-774": "K09",
+    # CR-HOLDOUT-DISCIPLINE residue (F202 / CL-771)
+    "CL-775": "K05",
+    # HC-BOUNDARY-EXEMPT residue (F202 / CL-771)
+    "CL-776": "K10",
+    # CR-RULE-PROGRAMME residue (F202 / CL-771)
+    "CL-777": "K00:design",
+    # CP-KRAKEN-TIER residue (F202 / CL-771)
+    "CL-778": "K00:venue",
+    # CP-PRICEABLE-SPAN residue (F202 / CL-771)
+    "CL-779": "K00:measured",
+    # CR-REGIME-LIFECYCLE residue (F202 / CL-771)
+    "CL-780": "K07",
+    # HC-LENS-RECORD residue (F202 / CL-771)
+    "CL-781": "K07",
+    # CR-REGIME-STATION-WIRE residue (F202 / CL-771)
+    "CL-782": "K03",
+    # HC-PERSIST-ASK residue (F202 / CL-771)
+    "CL-783": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
