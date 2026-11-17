@@ -8,8 +8,13 @@ WHAT IS REPLAYED (the live stores, read through `live_root`, never the worktree'
   the P0 pages in `data/alerts/outbox.jsonl`; the adoptions in `data/governance/releases.json`; every release stamp
   under the releases folder; the carried-failure set `config/promotion_carried.json` as committed on each build day.
 
-PRE-REGISTERED (fixed before the first run of this script; the options are the note's, the refined ones are
-section 10's, every parameter is stated with its basis):
+NOT PRE-REGISTERED. *(Corrected 2026-11-17, session A1, on amos-assistant's audit; this paragraph first read
+"PRE-REGISTERED (fixed before the first run of this script ...)".)* A scratch probe of the same stores ran FIRST
+and printed the record figures (RB(b) 59 pages, the 22-of-95 split) before these rules, parameters and plants were
+written, and the script and its results landed in one commit (4d7f10e8). No hash dates the plants before a run.
+So the record figures are a DESCRIPTION of the record, not a test of a fixed rule. Only the fresh-seed bootstrap
+runs after the rules were fixed, and it reuses the record they were written against. The options are the note's,
+the refined ones are section 10's, and every parameter is stated with its basis:
   RB  rollback trigger. (a) the owner's word only: fires on no page. (b) any P0 page naming the current release.
       (c) REFINED: a rollback ASK (never the act) when a P0 page on one daemon stays unresolved PERSIST_MIN minutes
       AND began within WINDOW_H hours after an adoption. Reported: pages each option fires on, over the record and

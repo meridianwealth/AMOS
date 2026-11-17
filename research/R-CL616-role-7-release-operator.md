@@ -520,6 +520,17 @@ to P4 and their twins hold. It was run on the fixed seed 616 and the fresh seed 
 - **SP(x), the exact split:** KNOWN 0 on the first eight releases (no carried set). On `r20261111-b88fad4`,
   KNOWN 22 and NEW 73; of the gate's 27 new-since-base failures, 1 reads KNOWN.
 
+**It is not pre-registered.** *(Dated correction, 2026-11-17, session A1, on amos-assistant's audit.)* The
+order was:
+1. A scratch probe measured the record first.
+2. The rules, the 30 min and 48 h parameters, and the plants were written after it.
+3. The script and its results landed together in 4d7f10e8.
+
+No hash dates the plants before a run. So the record figures above DESCRIBE the record; they are not a test of
+a fixed rule. **A pre-registered run is owed before (c') is built:**
+- hash the rule and its parameters first;
+- then score them on pages logged AFTER that hash.
+
 **What the simulation does NOT show:**
 - **RB(c)'s recall on a real release regression.** The record holds none, so P1 is synthetic. RB(c) firing on
   nothing over the record is a false-alarm result, not evidence that it would catch anything.
