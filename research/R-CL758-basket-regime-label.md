@@ -571,3 +571,37 @@ anti-correlated, but that is an ASSUMPTION, not measured here, and it is stated.
 **Combined with Bailey & López de Prado (undercounting is the harmful direction):** the rule that needs no
 new number and never undercounts for ρ >= 0 is R-SUM. That is a conclusion from the bound and the sources,
 and it would hold had no simulation been run.
+
+## Step 3 (redo): refine, and the recommendation restated with its reason
+
+**Refinements that step 1's breaks and step 2's sources produce:**
+1. **One stored form for every rule:** member-bars per state, and M. That is
+   `FILTERED-2 N bars x M members: <state> <member-bars>, ...`, with integers and no rounding rule. SUM,
+   MEAN and EFF are all computable from it (EFF also needs ρ). ANY and UNION are dropped: they need a richer
+   form, and they judge a pooled statistic by something it does not read.
+2. **The examined rule is separate from the form**, and it lives in `regimes_examined`, which has no
+   production caller today. So the form can be chosen without choosing the rule.
+3. **R-SUM is refined from "exact" to "the upper bound".** It is exact only where the members are independent
+   on a date. Otherwise it overcounts, conservatively, by up to the time effect.
+
+**The recommendation, restated, with the reason that comes from the bound and the sources (step 2), not from
+any run:**
+- **Store the pooled form.**
+- **Count looks by R-SUM**, the one rule that needs no new number and never undercounts independent looks
+  while members are not anti-correlated (Kish's bound, D_eff >= 1). Undercounting is the harmful direction
+  (Bailey and López de Prado: N is the number of independent trials).
+- **R-EFF** (member-bars / (1 + (M − 1)ρ)) is the exact rule. It is recorded as a refinement that owes ρ, a
+  new number. It is not recommended now.
+- **R-MEAN** is not recommended. It undercounts whenever ρ < 1, which is the lenient direction.
+
+**This reverses station 3's "must read the per-member mean" (68ff8360), and says why:** station 3 guarded
+against R-SUM's unit (member-days read as days) and never examined R-MEAN's undercount. The bound shows
+that R-MEAN's error is the harmful one.
+
+**The question step 4 must answer, restated:** under within-date dependence of the members' RETURNS
+(ρ >= 0), does R-SUM never undercount the effective looks, and how many extra looks (the cost in power)
+does it count against the exact R-EFF?
+
+**Does 04e61359 answer it? No.** Its member returns were drawn independently (ρ = 0 within a date), the one
+case in which R-SUM is exact by construction. It cannot show the overcount under dependence, or confirm
+that R-MEAN's undercount grows with ρ. A fresh pre-registered run is owed.
