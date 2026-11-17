@@ -551,3 +551,36 @@ found, two refinements are immaterial (E) or below the bar (C), and one is harmf
   decision path.
 - **(v) C (two-level class means) is offered as a build-time option.** It gains 0.018 where a class
   shows no passes, and costs nothing measurable elsewhere. Hussain may take it with fh or leave it.
+
+## 15. Step 2's sources fetched and checked (dated addition, 2026-11-17, session A2)
+
+amos-assistant asked that §13.3's six sources, cited there from knowledge, be fetched before the
+ask is presented. The leg used only WebSearch, WebFetch and Read, with no shell. Each row below
+gives what was reached, the exact words the claim rests on (verbatim where the tool returned
+them, marked otherwise), the grade, and the verdict. The quote-length limit of the fetch tool
+splits some quotes.
+
+| # | source | reached | the words the claim rests on | grade | verdict |
+|---|---|---|---|---|---|
+| U1 | Clayton & Kaldor 1987, *Biometrics* 43(3):671–681 | The abstract, via the Europe PMC record (DOI 10.2307/2532003). JSTOR would not load. | "a new approach using empirical Bayes estimation". Paraphrased by the tool: the estimators blend each district's SMR, the overall mean relative rate and **a local average from nearby areas**, weighted by each ratio's reliability and by the overall dispersion of rates across districts | A | **WRONG in one clause, corrected.** §13.3 said "with covariates" and "the gamma's shape fitted by marginal likelihood". The abstract shrinks toward the overall mean AND a SPATIAL neighbour average, not a covariate regression, and it does not state the estimation method. What stands: the weight on a district's own figure depends on its reliability and on the dispersion across districts, which is A's premise. A's form (α fitted by negative-binomial likelihood) is ours, not theirs |
+| U2 | Charnov 1976, *Theor Popul Biol* 9(2):129–136 | The record only (Europe PMC: no abstract). ScienceDirect returned 403. The rule was read through the Wikipedia article (a secondary source) and through A8's S11 (Kane et al. 2017, read from the full PDF) | "The predator should leave the patch it is presently in when the marginal capture rate in the patch drops" / "to the average capture rate for the habitat." (the Wikipedia article, attributing it to Charnov 1976) | A for the paper; C for the route that reached it | **PARTIAL.** The meaning is confirmed: the rule compares the MARGINAL (current) rate, which is E's premise. The primary text was not read |
+| U3 | McCullagh & Nelder 1989, *Generalized Linear Models* | The book was not reachable. Secondary tutorials were found by search | "log(exposure), is called the offset variable" and it enters "with a parameter estimate constrained to 1" (search summary of a tutorial; not the book) | A for the book; C for the route | **PARTIAL.** The meaning is confirmed by secondary sources: varying exposure enters a Poisson model as a log offset with coefficient 1, which is E's form. The book was not read |
+| U4 | Hanley & Lippman-Hand 1983, *JAMA* 249(13):1743–1745 | The record (Europe PMC: no abstract) and the JAMA abstract page (truncated). The rule was read in citing text shown there | "if 0 events are observed in N trials," / "the upper limit of the 95% confidence interval (CI) for the frequency of events is approximately 3/N." (citing text; "They showed…") | A for the paper; B/C for the citing route | **PARTIAL.** The meaning is confirmed exactly: commodity's 0 in 878 gives an upper bound near 0.0034. The paper's own sentence was not read |
+| U5 | Gelman 2006, *Bayesian Analysis* 1(3):515–534 | The abstract, via the Semantic Scholar API (tool paraphrase; it would not quote at length). The PDF came back as compressed streams, unreadable without a shell. Project Euclid returned an empty page | Paraphrased by the tool: inverse-gamma "noninformative" priors "cause serious problems"; a uniform prior on the hierarchical standard deviation is recommended, and **the half-t family when there are few groups** | A | **WRONG in its meaning, corrected.** §13.3 said that with few groups "a point estimate can collapse to full pooling". The abstract is about the PRIOR for the group-level SD: with few groups, choose it with care (half-t). The collapse of a moment or ML estimate to 0 is not in what was read. The row's use survives in a narrower form: with four classes the between-class variance is weakly identified, which is still LIMIT L5. The specific worry that τ² by moments may hit 0 rests on our own measurement (τ² = 1.6e-6 > 0), not on Gelman |
+| U6 | Pearl & Bareinboim, UCLA R-372 (rev. 2018) | Today the PDF came back as compressed streams. The full PDF was read on 2026-11-16 (§9 T6), and the quote is from that read | "the true endpoint Y can be highly correlated with the putative surrogate Z, for both treatment and control, but in the follow up study this correlation may be severely altered, even destroyed." (§9, verbatim) | A | **VERIFIED** (the quote is §9's, from a full-text read) |
+
+**Counts: 1 verified, 3 partial, 0 unfetchable, 2 wrong (each corrected).**
+- Every source was reached at least as a record.
+- Three primaries were read only through secondary or citing text, so they carry a C/B route.
+- The two wrong rows each had a clause the source does not say.
+
+**Does a correction move a refinement? No.**
+- **A (derived prior strength).** It loses its "fitted by marginal likelihood" attribution to U1, but
+  keeps U1's premise (the weight depends on reliability and dispersion). A was already NOT adopted:
+  §14 measured it as harmful.
+- **C (two-level class means).** It still rests on Efron & Morris (S14, read by A8) and on U4
+  (confirmed). U5, corrected, now warns about the prior with few groups, not about a collapsing
+  estimate. LIMIT L5 stands as worded in §14. C remains a build-time option.
+- **E (exposure).** U2 and U3 confirm its form, and it remains not adopted (immaterial, §14).
+
+**R-CL729-1 is unchanged:** `fh|300` is recommended, with (iv) and (v) as in §14.
