@@ -105077,6 +105077,18 @@ RULINGS: three ratified by Hussain 2026-11-17 (CL-361 (a+) 3070381a; CL-362 (a) 
 
 FILES: adaptive_apex/research/spec_ensemble.py (module docstring, `RETURN_FORM`, `RUIN_FLOOR`, `ProportionalCharge`, `constant_mix`, `charged`, `Station`, `ensemble`); adaptive_apex/research/cell_cost.py (`RegistryCharge`, `order_charge`); adaptive_apex/research/station_doors.py (`build`, `priced`, `leave_one_bet_out`); adaptive_apex/research/fold_refit.py (`station_net_on`); adaptive_apex/research/trial_registry.py (`RECORD_FIELDS_V3`, `Trial`, `read`, `_append`); adaptive_apex/research/spawn.py (`spawn`); scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`); tests/test_f12_station_aplus.py; tests/test_f12_station.py; tests/test_trial_registry.py; `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1291, 2026-11-17 (session A8, F12): the re-judge owed at the build is DONE, and the register cells are written.* The re-judge was pre-registered at 7c623f77 and its results are ab39b642 (research/R-F12-station-four-step.md §12, `scripts/mc_f12_station_rejudge.py`, records `artifacts/mc_f12_station_rejudge_2026-11-17*.json`). V0 reproduced 26 of 32 rows, and `--twice` read identically. Both plants read RED.
+
+- **One flip, from CL-362:** K.TO seasonality's cost_speed_limit goes FAILED→PASSED, and its G1 with it.
+- **The charge flips nothing:** all 32 targets are class_interim, so CL-361 cannot move them.
+- **P against I:** no verdict differs. The interim's KRW minimum binds only on 068270.KO (MinTRL 24,664 against 44,193) and 207940.KO (5,139 against 6,646).
+
+The register Status cells are at vault 4a2bb5c: CL-361, CL-362 and CL-783 FIXED; CL-559 RULED. The fold of the four ids waits for amos-assistant's turn.
+
+LEFTOVERS: the S10 reading for unregistered cells (charged as a rate) is provisional with Hussain; the re-judge recommends the interim re-derived per order — `LIMIT — provisional S10 with Hussain`
+LEFTOVERS: AZN.US and TSM.US stoch_rsi, recorded G1 passes, re-judge FAILED under the old arithmetic on today's inputs, cause not identified — `LIMIT — unexplained non-reproduction, not yet routed`
+LEFTOVERS: four targets could not be re-judged (BKNG and DECK not hermetic, HLTOY and JD StopIteration on auxiliary-series families) — `LIMIT — harness reach`
+
 ## Addendum 1292 — F21 / CL-820 FIXED: a line the merge-forward brings in takes the COMMIT's ending, so the shared copy agrees with HEAD on every line it did not already hold (session A5, worktree wt-A5, 2026-11-17)
 
 **THE GAP (R3).** CL-755 (addendum 1278) made the merge-forward keep each EXISTING line's own ending. But
