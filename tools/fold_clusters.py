@@ -52,6 +52,7 @@ import argparse
 import contextlib
 import contextvars
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -141,7 +142,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409", "430", "435", "79"),
         founded_on=("01", "02", "03", "13", "65"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
@@ -200,7 +201,7 @@ CLUSTERS = (
                   "`edge_map` arrives as the constant `\"flat\"`, and "
                   "\"mechanism\" means two different things across the estate "
                   "with the glossary defining neither",
-        rows=("42", "43", "47", "56", "143", "310"),
+        rows=("42", "43", "47", "56", "143", "310", "80"),
         founded_on=("42", "43", "47", "56"),
         files=("adaptive_apex/research/spawn.py",
                "adaptive_apex/research/family_mechanism.py",
@@ -248,7 +249,7 @@ CLUSTERS = (
                   "mechanism proposer exists so a UU lead has no path to a "
                   "stated mechanism; and a screen's trial id is keyed on the "
                   "SHAPE so 10 of 16 effects inherit another rule's verdict",
-        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269"),
+        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76"),
         founded_on=("21", "34", "77", "113"),
         files=("adaptive_apex/research/edge_screen.py",
                "adaptive_apex/research/screen_core.py"),
@@ -587,7 +588,7 @@ CLUSTERS = (
                   "attributed to `R-ECON-1` and `R-ECON-2`, and "
                   "`ruling_register.by_id` returns NOTHING for either: no "
                   "ledger entry, no register entry, no verbatim text",
-        rows=("115", "242"),
+        rows=("115", "242", "106"),
         founded_on=("115",),
         files=("config/system.yaml",
                "adaptive_apex/runtime/economics.py",
@@ -783,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -855,7 +856,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142", "182", "183", "482"),
+        rows=("142", "182", "183", "482", "62", "83"),
         founded_on=("142",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
@@ -1017,7 +1018,7 @@ CLUSTERS = (
     Cluster(
         key="F62-BOUNDARY-OWNER-CALLERS",
         mechanism="callers of the boundary owner (holdout.py: boundary_for_dated, reserve_dated) that do not use it as the owner defines: the creation loop never passes the screen's development span, and loop_kk_queue splits raw bars where every other caller splits label-filtered returns",
-        rows=("184", "185"),
+        rows=("184", "185", "96"),
         founded_on=("184", "185"),
         files=("scripts/loop_background.py", "scripts/loop_kk_queue.py", "adaptive_apex/research/edge_screen.py", "adaptive_apex/research/holdout.py"),
         tier=2,
@@ -2153,6 +2154,42 @@ CLUSTERS = (
         tier=2,
         note="logged 2026-11-17 by amos-assistant at Hussain's word DECLINED PROPOSALS at intake — F111-RULING-QUOTE-FALLBACK: F111 is how a ruling's quote is recorded after he rules; this is before he is asked; F119-S28-RELEASE-FLOW: F119 is the section 28 release flow and session binding; no overlap of mechanism; F121-AGENT-LAW-HOOKS: F121 enforces the standing rules at the shell and session start; this checks the research behind an ask, not any command; F140-CLOSE-COST: F140 is the cost and route of a cluster close; this is the readiness of an ask before Hussain sees it; F35-SITTING-RULING-ROUTE: F35 routes a fault row to the sitting by its needs-ruling cell; this is whether an ask's research is complete before any route.",
     ),
+    Cluster(
+        key="F198-PILOT-TRADE-UNIT-WIRING",
+        mechanism="`scripts/loop_background.py` cell pipeline: the pilot window is sized in FLIPS (`trips_bar = flips / len(posmap)`) and `run_pilot` is called without `in_sample_positions`, so `pilot_test` counts trades off net-return runs; the position-based unit L01 built in `research/pilot_test.py` reaches no caller, and the two local `/ 2` corrections and the hand-set `TURNOVER` stand",
+        rows=("37", "38"),
+        founded_on=("37",),
+        files=("scripts/loop_background.py", "adaptive_apex/research/pilot_test.py", "adaptive_apex/research/fold_refit.py"),
+        tier=2,
+        note="Re-clustered by mechanism under CL-770, by Hussain's \"yes\" (ledger note f33d2db7, 2026-11-17, session A2); his word covers this re-cluster. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: a different mechanism: the judge's overfitting validators, not the pilot's trade unit; F02-GATES-THAT-CANNOT-FAIL: a different mechanism: doors that never come out the other way, not the pilot window's unit; F03-DATA-GATE-GATES-NOTHING: a different mechanism: data_gate admissibility, shared only loop_background.py.",
+    ),
+    Cluster(
+        key="F199-PIT-REPLAY-PROOFS",
+        mechanism="`research/pit_replay.py` `replay_judged` and its one caller in `scripts/loop_background.py`: the replay through the paper engine is wired record-only (CL-721) but proves nothing it claims: `timing_skill` (the per-replay permutation) has no production caller so every row carries timing None, `candidate_basis` is a literal the caller declares, `admissibility` never receives the family-fix date or map version, and the universe half (`prospecting/departures.py`) has no caller, so a replay trades survivors only",
+        rows=("57", "58", "59"),
+        founded_on=("57",),
+        files=("adaptive_apex/research/pit_replay.py", "scripts/loop_background.py", "adaptive_apex/prospecting/departures.py"),
+        tier=1,
+        note="Re-clustered by mechanism under CL-770, by Hussain's \"yes\" (ledger note f33d2db7, 2026-11-17, session A2); his word covers this re-cluster. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is the judge's validators; CL-721 wired the replay's caller there, record-only, and named these proofs out of its scope; F04-SHAPE-MAP-COVERAGE: a different mechanism: the shape-family map, shared only run_specifications.py; F06-TRIAL-REGISTRY-BLANK-SLOTS: a different mechanism: unfilled trial-registry slots; F14-VENDOR-FETCH-AND-TIME: a different mechanism: the vendor fetch path, shared only aligned_series_replay.py; F23-TESTING-ENGINE-LOG: a different mechanism: rows referred to the testing engine's fault log.",
+    ),
+    Cluster(
+        key="F200-MULTI-WRITER-APPEND-CENSUS",
+        mechanism="`governance/locked_append.py` `append_line` and its call sites: the ledger, harness ledger, findings, work orders and closure chain append under the lock (addendum 583), but no census names which other stores have more than one appending PROCESS, so the ~60 bare `open(..., \"a\")` writers (e.g. `alerts/outbox.py`, `alerts/rulings.py`, `research/trial_registry.py`) are neither proven single-writer nor moved onto the lock",
+        rows=("100",),
+        founded_on=("100",),
+        files=("adaptive_apex/governance/locked_append.py",),
+        tier=2,
+        note="Re-clustered by mechanism under CL-770, by Hussain's \"yes\" (ledger note f33d2db7, 2026-11-17, session A2); his word covers this re-cluster.",
+    ),
+    Cluster(
+        key="F201-FREEZE-BOARD-UNREAD",
+        mechanism="`scripts/run_health_checker.py` prints the freeze board's line to stdout before `run_full_assurance`, so no report, alert or health question reads whether a loop is frozen; with I59's three parts (the two RED capability receipts that raise in `full_assurance.py`, `false_alarms.SUITE_OF_CHECKER`, no zero-tolerance P0 in `alerts/rules.py`)",
+        rows=("114",),
+        founded_on=("114",),
+        files=("scripts/run_health_checker.py", "adaptive_apex/health/freeze_board.py", "adaptive_apex/health/full_assurance.py"),
+        tier=2,
+        note="Re-clustered by mechanism under CL-770, by Hussain's \"yes\" (ledger note f33d2db7, 2026-11-17, session A2); his word covers this re-cluster. DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: a different mechanism: receipts naming their code, shared only run_health_checker.py; F118-RELEASE-GATE-CLEARING: a different mechanism: release gates going stale; F120-NIGHTLY-OVER-ITS-LIMIT: a different mechanism: the nightly's run time.",
+    ),
 )
 
 
@@ -2207,12 +2244,45 @@ def _index(index=None):
     return held[0]
 
 
+#: A struck span in a register cell: its words are retracted (S6), so they
+#: say nothing about the row's status today.
+_STRUCK_SPAN = re.compile(r"~~.*?~~", re.S)
+
+
+def status_reads_open(issuance) -> bool:
+    """Whether a register row's Status cell, struck text removed, reads OPEN.
+
+    **CL-770.** `CL_DISPOSITION` was the only source of "folded": a row the
+    register still calls OPEN counted as folded the moment it had a
+    disposition, so twenty rows whose old summary row (CR-/HC-/GOV-) was
+    REOPENED on 2026-10-09 (addendum 665) read folded, belonged to no
+    cluster, and `--check` said OK. The Status cell is the register's own
+    record of the row, so it is read here and wins when it says OPEN.
+
+    Fail-closed: a row whose Status cannot be located (`RowShapeUnknown`, a
+    bare pipe) reads OPEN — a row nobody can read is not proven finished.
+    """
+    try:
+        cell = issuance.cell("Status")
+    except Exception:
+        return True
+    live = _STRUCK_SPAN.sub("", cell or "").strip().lstrip("*_ ").upper()
+    return live.startswith("OPEN")
+
+
 def open_rows(index=None) -> set:
+    """The fault rows still OPEN: no disposition, OR a Status cell reading OPEN.
+
+    ~~`i.local not in CL_DISPOSITION` alone~~ (CL-770): a disposition says a
+    fold was RECORDED; the Status cell says whether the row is finished. A
+    row is open when either says so, so a row reading OPEN can never count
+    as folded, whatever `CL_DISPOSITION` carries.
+    """
     from adaptive_apex.governance.id_registry import CL_DISPOSITION
     idx = _index(index)
     return {i.local for i in idx.issuances
             if i.prefix == "CL" and i.is_active
-            and i.local not in CL_DISPOSITION}
+            and (i.local not in CL_DISPOSITION or status_reads_open(i))}
 
 
 def coverage() -> dict:
