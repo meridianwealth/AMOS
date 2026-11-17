@@ -104663,3 +104663,52 @@ FILES: adaptive_apex/research/trial_registry.py (`join_pooled_regime_label`, `pa
 *Dated note, 2026-11-17 (session amos-assistant) — CL-361 RATIFIED.* CL-361 RATIFIED by Hussain in the assistant session, *"yes"*, to R-CL361-1 option (a+): the ensemble station charges each change of p-bar as one order, at the cost registry resolved for that order's own value, |dp| x the judge's running equity (starting at the creation notional), on one stream with CL-362's form; R-F102-1 (the forward book holds units between changes of p-bar) is confirmed with it. This replaces addendum 814's station charge "c/2 x the change ... and never more" for the station's net stream. Basis presented (derived from data, A8, F12, research/R-F12-station-four-step.md section 10, pre-registration 48444b77 corrected c36fb1a4 before any code, results a652d813): at USD 5,000 over 108 IBKR cells the judge agrees with the executed book on 105 with 0 lenient (today's rule 56 with 8 lenient; (a) 74 with 1), median shortfall 0.79 bp; the exactness claim holds at USD 2,500, 5,000 and 12,500 and is NOT made at USD 1,000 (1.06 bp against the 1 bp criterion). Limits stated to him: A8's first pass simulated before breaking each option (a9335a96); the refined options were then re-simulated under two fresh pre-registrations; the band option (b) was dropped. Owed at the build: the pre-registered re-judge of the earlier note. CL-362 and CL-559 are still to be put to him. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-17 (session amos-assistant) — CL-362 RATIFIED.* CL-362 RATIFIED by Hussain in the assistant session, *"yes"*, to R-CL362-1 option (a): the ensemble station earns ln(1 + p-bar x r) less its cost, the constant-mix form, on one stream with CL-361's (a+) charge. Basis presented (derived from data, A8, F12, research/R-F12-station-four-step.md section 8, pre-registration 1883c458, results 69e83194), against the units-held book (R-F102-1, confirmed with CL-361 the same day): today's form is biased on 62 of 135 cells (median -7.75 bp a year), the constant mix on 19 (median 0.0 bp) and closer on 114; identical at p-bar 0 and 1. Sources stated: Booth and Fama 1992 and Hallerbach 2014, both abstract only. The constant mix is closer to the units-held book, not exact. Tests: none run, a ledger note only.
+
+## Addendum 1286 — F176 `MULTI-INSTRUMENT-LANE`: CL-765 FIXED (a hold basket's member fee at USD 5,000 / B, charged on the basket's own window), and CL-697's basket lane BUILT IN PART (the ratified definition; the loop wiring is still to come) (session A3, worktree wt-A3; 2026-11-17)
+
+**What was ruled.**
+- **CL-697.** Hussain, "yes" (ledger note c4fe9d04): US baskets of 3 chosen by R-a (today AMD, LIN, COST; re-applied only when eligibility changes, each re-application a trial); fx 2 (EURUSD, CHFZAR); no gold or other non-US basket; no crypto lane.
+- **CL-765.** Ruled into F176 by Hussain, "yes" (ledger d4f63f7a), "so a member's fee is priced at its own notional (USD 5,000 / B) before any basket is judged."
+- Condition (b), QUARANTINE, is still before him; its step 2 was redone as quoted sources at bd2750b6.
+
+**CL-765, the gap (R3) and the build: 3a63595e, on A8's CL-758 (69b437ad).**
+- **Two gaps, one mechanism** (`research/R-CL765-basket-member-cost.md`, d22601d2):
+  - each member was priced at USD 5,000, not 5,000 / B;
+  - each member's fee sat on ITS OWN first and last bars. A member listed before the basket's common window paid no entry fee at all.
+- **Built in `premium_stage.py`:**
+  - `observe` keeps each member's gross hold returns and last price;
+  - the BUCKET_WIDE branch prices each member through `basket_lane.member_cost` at N/B and charges half on the first and half on the last COMMON date, from gross returns;
+  - `_cost_block` records each member at N/B;
+  - a member the registry cannot price refuses the basket as `basket_refused_unpriced`: no default, no silent zero.
+- **What it does that the check does not require:** the refusal of an unpriced member, and the window charge that closes the second gap.
+- **Plants:** 4 RED on HEAD 01bf7264. The build commit's message reads "HEAD 8c...", a placeholder written in error; 01bf7264 is the base, struck here, not amended. Green twin (a SINGLE_NAME nomination keeps its loop cost) passed before and after.
+- **Live frequency:** 0. No `basket_judged` row exists, and a basket gates nothing (CL-401).
+
+**CL-697, part 1: 60d2fb95, `adaptive_apex/research/basket_lane.py`.**
+- **What it holds:**
+  - R-a, with no return series as an input by construction;
+  - the fixed fx pair;
+  - `member_cost` at N/B;
+  - the common calendar;
+  - the basket's net return series, built per member through `run_specifications.single_returns` with each member's own cost.
+- **The trial key carries the member set,** so a changed set is a new trial.
+- **Tests:** 13 of 13. On the live universe and registry, R-a returns AMD, LIN, COST.
+- **Part 2,** the wiring into `scripts/loop_background.py`, is NOT started. Its site map is in `research/R-CL697-sample-size-and-basket.md` (8753ab9e).
+
+**LIMITS, carried from the ruling's evidence as asked:**
+- **The size grid cannot separate 3 from 4.** The size was chosen on a 0.1 Sharpe grid.
+- **The stress slip.** Under the rho + 0.1 stress, B = 3 slipped one grid step on one seed (fresh 20261118).
+- **The gate correction.** The size run's gate G3 was corrected after its first full runs (df915f43). Those runs' own records are `research/R-CL697-us-size-first-runs-a694437a/` (1a261fa9), and the choice was 3 before and after.
+- **Survivorship.** The eligible names are today's survivors (CL-481).
+
+**Tests.**
+- `test_cl765_basket_member_cost` 5 collected, 5 passed.
+- `test_cl697_basket_lane` 13 collected, 13 passed.
+- Focused (every test importing `premium_stage`, plus the new file): 98 collected, 98 passed.
+- The full suite was not run (FIX_DRILL step 18 as struck: the nightly promotion owes it).
+
+RULINGS: none new. CL-697 is ruled (c4fe9d04); CL-765 is placed (d4f63f7a); condition (b) QUARANTINE (f9dcf1d4) waits on Hussain.
+
+FILES. `adaptive_apex/research/premium_stage.py`, `adaptive_apex/research/basket_lane.py`, `tests/test_cl765_basket_member_cost.py`, `tests/test_cl697_basket_lane.py`, `research/R-CL765-basket-member-cost.md`, `research/R-CL697-sample-size-and-basket.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the basket lane's wiring into the creation loop — `CL-697`
