@@ -2039,6 +2039,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a parked terminal (registry parkedJobId) was never designed into the
     # namesake reading
     "CL-767": "K00:design",
+    # R-LAW-2 judge blind to a forbidden form wrapped in timeout
+    "CL-768": "K09",
+    # the ruled four-step method has no check before an ask reaches Hussain
+    "CL-769": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1562,7 +1562,7 @@ CLUSTERS = (
     Cluster(
         key="F121-AGENT-LAW-HOOKS",
         mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
-        rows=("446", "447", "448", "451", "458"),
+        rows=("446", "447", "448", "451", "458", "768"),
         founded_on=("446", "447", "448"),
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,
@@ -2143,6 +2143,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/creation_feedback.py",),
         tier=2,
         note="logged by amos-assistant 2026-11-17 from live-review batch 3 (LF02.07), by Hussain's 'log those three as a fault' DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward path: the paper running score is computed on an oversampled series, and forward evidence cannot tell a quiet strategy from a stuck engine. This row is a pre-T2 research measurement that does not exist: no sweep reads how much edge survives a delayed entry. No forward or paper series is involved..",
+    ),
+    Cluster(
+        key="F197-ASK-FOUR-STEP-UNCHECKED",
+        mechanism="a ruling ask or self-resolved provisional reaches Hussain with no check that its research ran the ruled four steps in order (each option broken alone, sources fetched and quoted, refined, pre-registered before the run, results citing the pre-registration)",
+        rows=("769",),
+        founded_on=("769",),
+        files=("adaptive_apex/governance/ask_readiness.py", "tools/assignments.py"),
+        tier=2,
+        note="logged 2026-11-17 by amos-assistant at Hussain's word DECLINED PROPOSALS at intake — F111-RULING-QUOTE-FALLBACK: F111 is how a ruling's quote is recorded after he rules; this is before he is asked; F119-S28-RELEASE-FLOW: F119 is the section 28 release flow and session binding; no overlap of mechanism; F121-AGENT-LAW-HOOKS: F121 enforces the standing rules at the shell and session start; this checks the research behind an ask, not any command; F140-CLOSE-COST: F140 is the cost and route of a cluster close; this is the readiness of an ask before Hussain sees it; F35-SITTING-RULING-ROUTE: F35 routes a fault row to the sitting by its needs-ruling cell; this is whether an ask's research is complete before any route.",
     ),
 )
 
