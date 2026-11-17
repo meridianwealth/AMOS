@@ -2170,6 +2170,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-765's gross hold returns written as a cost rate 0.0 outside the
     # registry
     "CL-829": "K05",
+    # scratch git sites land unscrubbed and the census reds at HEAD again; the
+    # landing route never runs it (CL-616, F22 follow-ups before)
+    "CL-830": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
