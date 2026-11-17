@@ -698,3 +698,57 @@ two worlds, not a controlled comparison, stated.
 - **R-MEAN** is not recommended: it undercounts, if mildly.
 - **No consumer reads the rule today** (step 1's search), so the choice moves no decision until a
   regime-by-regime reader exists.
+
+## RATIFIED and BUILT (2026-11-17)
+
+**Ruling.** Hussain, "yes" (amos-assistant; ledger note 09c2797a under addendum 1284): store the pooled form
+(member-bars per state x M members), count looks by R-SUM, and reject R-MEAN.
+
+**The limits he was given, carried here:**
+1. The four steps were each committed within about 3 minutes of one another, and the break test was not
+   blind to the earlier runs.
+2. The no-undercount guarantee assumes members are not anti-correlated on a date.
+3. No production reader applies the rule today.
+
+**Limit 2, measured, since it was cheap.** `scripts/measure_cl758_basket_labels.py --min-bars 1200`, on the
+live caches, read-only, gives the same-date correlation of the members' daily returns over every member pair
+of the proxy baskets:
+
+| class | member pairs | median | negative pairs | minimum |
+|---|---|---|---|---|
+| crypto | 14,706 | +0.419 | 126 (0.9%) | -0.076 |
+| equity | 78,606 | +0.153 | 6,603 (8.4%) | -0.266 |
+
+- Kish's design effect uses the basket's AVERAGE intraclass correlation, and it is clearly positive in both
+  classes. So D_eff >= 1 and R-SUM does not undercount, at basket level, on these data.
+- Individual negative pairs do not break the bound.
+- The limit stays stated for a future bucket whose members hedge one another.
+
+**The build:**
+- `adaptive_apex/research/trial_registry.py`:
+  - `join_pooled_regime_label`: each member is joined by `join_regime_label`, so every refusal holds, and
+    the result is summed into member-bars. At least 2 members, one labeller.
+  - `_LABEL_RE` / `parse_regime_label`: accept ` x M members`, check that the counts sum to bars x M, and
+    refuse M < 2.
+  - `regime_label_members`.
+  - `regimes_examined`: unchanged in code, because it already compares the stored counts (member-bars)
+    with the minimum, which IS R-SUM. It gains a dated docstring note.
+- `adaptive_apex/research/premium_stage.py`: keeps each observed symbol's labels on its dated bars; a
+  `BUCKET-SCREEN-` look is registered with the pooled label of its development window, and a `HOLD-BASKET-`
+  nomination with the pooled label of its held window. A window that cannot be joined is left blank, the
+  blank-not-stop convention, read by F06's gate. The stated limit is struck in the module docstring.
+- **Single-instrument labels are byte-identical** (a twin test).
+
+**Proof:**
+- Plants: `tests/test_cl758_pooled_label.py`, with 5 plants RED on HEAD (the pooled join; its parse and
+  members; R-SUM in `regimes_examined`; a missing member bar refused; a bucket screen registered with the
+  pooled label) and 2 twins GREEN on both (a single-instrument label unchanged; a mis-summed pooled label
+  refused). 7 of 7 after.
+- `scripts/mc_f06_trial_slots.py --run-on 2026-11-17`: GREEN, 16 checks, labels on 70 of 70.
+- **Found by the focused set and fixed in the same build:** `observe`'s contract asks only `d in labels`,
+  and three test modules pass a SET of dates. The label capture now takes a mapping only, and leaves a
+  set-fed member blank (22 tests had read red; all pass). The gate ran before this fix; the fix touches only
+  callers that pass a set, and the loop passes a mapping.
+- Focused (`tools/suite_time.py focused --run`, test-select-4, 39 files): **642 collected, 642 passed.**
+- `tests/test_cl738_hold_f06_slots.py`: one docstring re-pointed by function identity (the basket test,
+  whose members are unobserved); 9 collected before and after.

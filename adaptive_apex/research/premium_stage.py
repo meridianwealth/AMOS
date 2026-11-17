@@ -119,9 +119,13 @@ is the measurement CL-738 said was missing (research/R-CL738-hold-f06-slots.md).
 **WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE:** the screens carry their
 dev-window label too (no gate reads a screen's cluster), and the bucket
 route's single-name nominations carry their member's own label.
-**A LIMIT, STATED:** a BASKET nomination has no one instrument's labels; it
+~~**A LIMIT, STATED:** a BASKET nomination has no one instrument's labels; it
 carries no regime label, and neither does a `BUCKET-SCREEN-` look. Logged as
-its own row rather than labelled by a labeller calibrated on single names.
+its own row rather than labelled by a labeller calibrated on single names.~~
+*(Dated 2026-11-17, CL-758 RATIFIED by Hussain, ledger note 09c2797a:)* a basket
+nomination and a `BUCKET-SCREEN-` look carry the POOLED label: each member's own
+FILTERED labels joined over the common window, counted in member-bars x M
+members (`trial_registry.join_pooled_regime_label`; research/R-CL758-basket-regime-label.md).
 
 DETERMINISM: `run_on` and `seed` are threaded; nothing reads a clock.
 """
@@ -230,6 +234,9 @@ class PremiumStage:
         #: `observe` from the labels the loop handed in; a nomination of that
         #: symbol (the hold route's or the bucket route's) carries it.
         self._held_label: Dict[str, Optional[str]] = {}
+        #: CL-758: each observed symbol's own FILTERED labels on its dated bars, kept for `sweep_end`,
+        #: where a bucket's look and a basket's nomination join them as the POOLED label.
+        self._labels: Dict[str, dict] = {}
         self.counts = {"observed": 0, "refused_class": 0, "screened": 0,
                        "already_screened": 0, "nominated": 0, "passed": 0}
 
@@ -298,6 +305,16 @@ class PremiumStage:
         except Exception:                               # noqa: BLE001
             return None
 
+    def _pooled_label(self, members, window_dates) -> Optional[str]:
+        """CL-758 (RATIFIED, ledger note 09c2797a): F06's POOLED label of a multi-name window, each
+        member's own labels joined over the common dates (`trial_registry.join_pooled_regime_label`),
+        or None where it cannot be joined: the loop's blank-not-stop convention, read by F06's gate."""
+        from adaptive_apex.research.trial_registry import join_pooled_regime_label
+        try:
+            return join_pooled_regime_label({m: self._labels[m] for m in members}, list(window_dates))
+        except Exception:                               # noqa: BLE001
+            return None
+
     @staticmethod
     def _hold_cluster(tid: str, dev_dates, dev) -> Tuple[str, str]:
         """CL-738: (clustering_method, cluster_id) of the nomination, from
@@ -332,6 +349,10 @@ class PremiumStage:
         if len(dated) < 60:
             return None
         self._dated[sym] = dated
+        # `observe`'s contract asks only `d in labels`; a caller that passes a set of dates has no
+        # states to pool, so the pooled slot stays blank for it (blank-not-stop).
+        self._labels[sym] = ({d: labels[d] for d, _ in dated}
+                             if isinstance(labels, Mapping) else {})
         self._cost[sym] = cost
         self._cost_src[sym] = (cost_source, cost_basis)
         # CL-484: the identity of the bytes, BEFORE the screen is registered.
@@ -419,9 +440,10 @@ class PremiumStage:
             route=route, dev_psr=dev_psr, basis=basis + reg_note,
             members=members if len(members) > 1 else (),
             bucket=bucket, cut_version=self.cut_version,
-            # CL-738: the held window's F06 label; a basket has no one
-            # instrument's labels and carries none (module docstring).
-            regime_label=(None if len(members) > 1
+            # CL-738: the held window's F06 label. CL-758: a basket carries
+            # the POOLED label of its members over the held dates.
+            # ~~a basket has no one instrument's labels and carries none~~
+            regime_label=(self._pooled_label(members, held_dates) if len(members) > 1
                           else self._held_label.get(sym)))
         if nom is None:
             j.ended(final_pass=None, judgement=None,
@@ -624,6 +646,8 @@ class PremiumStage:
             register(self.pool, Trial(
                 trial_id=sid, date=self.run_on, trial_type=TrialType.EPISODE,
                 instrument_bar_size=f"{bucket}:{cls} {HOLD_INTERVAL}",
+                # CL-758: the POOLED label of the development window it reads.
+                regime_label=self._pooled_label(members, dates[:dev_n]),
                 basis=(f"bucket verdict ({bv.VERSION}) on {len(members)} {cls} "
                        f"member(s) of {bucket} ({self.cut_version}): the "
                        "equal-weight hold basket's DEVELOPMENT window "

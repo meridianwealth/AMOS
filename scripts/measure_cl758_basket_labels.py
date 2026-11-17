@@ -133,6 +133,21 @@ def main(argv=None) -> int:
         tot = sum(pooled.values())
         print(f"  POOLED member-bars {tot} ({len(lab)} members x {len(dev)} bars): shares "
               f"{ {k: round(v / tot, 3) for k, v in sorted(pooled.items())} }")
+        # CL-758 ruling's limit (anti-correlation): pairwise same-date correlation of members' returns
+        import itertools
+        import statistics as _st
+        cors = []
+        for x, y in itertools.combinations(sorted(lab), 2):
+            xs = [ret[x][d] for d in common]
+            ys = [ret[y][d] for d in common]
+            try:
+                cors.append(_st.correlation(xs, ys))
+            except _st.StatisticsError:
+                pass
+        if cors:
+            neg = sum(1 for c in cors if c < 0)
+            print(f"  same-date return correlation over {len(cors)} member pairs: median {_st.median(cors):.3f}, "
+                  f"negative {neg} ({neg / len(cors):.1%}), min {min(cors):.3f}")
         print(f"  per-date agreement INDEX vs MODE {same:.3f}; mean share of members in the MODE state "
               f"{sum(agree) / len(agree):.3f} (min {min(agree):.3f})")
     return 0

@@ -223,8 +223,11 @@ _STATE = r"[A-Za-z][A-Za-z0-9_]*"
 #: two threshold depths are two labellers and the same window composes
 #: differently under each.
 _LABELLER = rf"{FILTERED}-\d+"
+#: CL-758 (RATIFIED, ledger note 09c2797a): the POOLED form for a trial whose statistic reads several
+#: instruments over common dates carries ` x <M> members` after the bar count, and its state counts are
+#: MEMBER-BARS, summing to bars x members. Group 3 is None for a single-instrument label.
 _LABEL_RE = re.compile(
-    rf"^({_LABELLER}) (\d+) bars: ({_STATE} \d+(?:, {_STATE} \d+)*)$")
+    rf"^({_LABELLER}) (\d+) bars(?: x (\d+) members)?: ({_STATE} \d+(?:, {_STATE} \d+)*)$")
 _CLUSTER_METHODS = ("ONC", "hierarchical", "NOMINAL")
 _CLUSTER_RE = re.compile(
     r"^(ONC|hierarchical|NOMINAL):([^:\s]+):(\d+)/(\d+)$")
@@ -294,6 +297,48 @@ def join_regime_label(labels: Mapping, dates: Iterable[str], *,
     return f"{labeller} {n} bars: {body}"
 
 
+def join_pooled_regime_label(labels_by_member: Mapping, dates: Iterable[str], *,
+                              labeller: Optional[str] = None) -> str:
+    """CL-758 (RATIFIED by Hussain, ledger note 09c2797a): the POOLED composition of a window that a
+    multi-name trial reads, an equal-weight basket or a bucket's look over its members' COMMON dates.
+
+    `labels_by_member` is `{member: {date: (state, "FILTERED")}}`, each member's own causal labels, and
+    `dates` the common window. Every member is joined with `join_regime_label` (so every refusal there
+    holds here: a hindsight mark, a bar with no label, an empty window), and the per-state counts are
+    summed into MEMBER-BARS. The label reads ``"FILTERED-2 674 bars x 71 members: LOW_VOLATILITY_RANGE
+    33970, ..."``, states in name order, counts summing to bars x members.
+
+    WHY MEMBER-BARS (R-SUM), NOT THEIR MEAN (R-MEAN, rejected). The label lets the registry count the
+    trials that looked at each regime (`regimes_examined`). Same-date observations of correlated members
+    are not independent, so a slice's effective size lies between member-bars / M and member-bars (Kish's
+    design effect, 1 <= D_eff <= M for within-date correlation in [0, 1]). Counting by member-bars never
+    UNDERcounts a look, the harmful direction (Bailey and Lopez de Prado: N is the number of independent
+    trials); the mean undercounts whenever members are not perfectly correlated. Measured in a
+    pre-registered run (bf422976, results 77ca6b13): R-SUM undercounted on 0 of 18 cases at a 0-3%
+    overcount; R-MEAN undercounted on every case. LIMITS, stated with the ruling: the no-undercount bound
+    assumes members are not anti-correlated on a date; and no production reader applies the rule today.
+    """
+    members = sorted(labels_by_member)
+    if len(members) < 2:
+        raise TrialRegistryMisuse(
+            f"a pooled label needs at least 2 members, got {len(members)}; one member is "
+            "`join_regime_label`'s single-instrument form")
+    dates = list(dates)
+    total: Counter = Counter()
+    used = set()
+    for mem in members:
+        single = join_regime_label(labels_by_member[mem], dates, labeller=labeller)
+        used.add(single.split(" ", 1)[0])
+        total.update(parse_regime_label(single))
+    if len(used) != 1:
+        raise TrialRegistryMisuse(
+            f"members were labelled by different labellers {sorted(used)}; a pooled label names one")
+    lab = used.pop()
+    n = len(dates)
+    body = ", ".join(f"{s} {total[s]}" for s in sorted(total))
+    return f"{lab} {n} bars x {len(members)} members: {body}"
+
+
 def parse_regime_label(label: str) -> dict:
     """``{state: bars}`` from a canonical label; refuses any other form."""
     m = _LABEL_RE.match(label or "")
@@ -303,21 +348,33 @@ def parse_regime_label(label: str) -> dict:
             "composition (`join_regime_label`). A free-text label is a regime "
             "nothing can count, a bare state cannot say it was causal, and a "
             "label without its labeller cannot say which threshold made it.")
+    members = int(m.group(3)) if m.group(3) is not None else 1
+    if m.group(3) is not None and members < 2:
+        raise TrialRegistryMisuse(
+            f"regime_label {label!r}: a pooled label names at least 2 members; one member is the "
+            "single-instrument form, so one window has one canonical label")
     out = {}
-    for part in m.group(3).split(", "):
+    for part in m.group(4).split(", "):
         state, bars = part.rsplit(" ", 1)
         if state in out:
             raise TrialRegistryMisuse(f"regime_label repeats {state}")
         out[state] = int(bars)
-    if sum(out.values()) != int(m.group(2)) or min(out.values()) < 1:
+    if sum(out.values()) != int(m.group(2)) * members or min(out.values()) < 1:
         raise TrialRegistryMisuse(
             f"regime_label {label!r}: the state counts do not sum to its bar "
-            "count")
+            "count" + (" x members" if members > 1 else ""))
     if list(out) != sorted(out):
         raise TrialRegistryMisuse(
             f"regime_label {label!r}: states out of name order — two writers "
             "of one window must write identical bytes")
     return out
+
+
+def regime_label_members(label: str) -> int:
+    """How many instruments a canonical label's window pooled: 1 for the single-instrument form, M for the
+    pooled form (CL-758). A reader converting member-bars to days divides by this."""
+    parse_regime_label(label)
+    return int(_LABEL_RE.match(label).group(3) or 1)
 
 
 def labeller_of(label: str) -> str:
@@ -335,6 +392,11 @@ def regimes_examined(label: Optional[str], *, minimum_bars: int) -> tuple:
     slice below it is thin (`regime_performance.MIN_SLICE_ROWS`), and whether
     a thin slice counts as a look is the reader's declaration, never a
     default here. A blank label returns ``()`` — no measurement, not "none".
+
+    *Dated note, 2026-11-17 (CL-758, RATIFIED, ledger note 09c2797a):* on a POOLED label the counts are
+    member-bars, and a regime is examined when its MEMBER-BARS reach `minimum_bars` (R-SUM). That is the
+    same comparison as below, unchanged. R-MEAN (member-bars / members) was rejected because it
+    undercounts looks. A reader that wants days divides by `regime_label_members` itself.
     """
     if label is None:
         return ()

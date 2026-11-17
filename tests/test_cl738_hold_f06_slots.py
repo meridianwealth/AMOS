@@ -133,7 +133,10 @@ def test_the_gate_counts_an_unlabelled_hold_registration():
 
 
 def test_a_basket_nomination_carries_the_keys_and_no_label(stage):
-    """The stated limit: a basket has no one instrument's labels. It still carries F06's cluster."""
+    """~~The stated limit: a basket has no one instrument's labels.~~ *(CL-758, 2026-11-17: a basket of OBSERVED
+    members now carries the pooled label, `tests/test_cl758_pooled_label.py`.)* These members were never
+    observed, so no labels exist to pool and the slot is left blank (the blank-not-stop convention). It
+    still carries F06's cluster."""
     n = 120
     dates = [f"2011-{1 + i // 28:02d}-{1 + i % 28:02d}" for i in range(n)]
     dev_n = 90
