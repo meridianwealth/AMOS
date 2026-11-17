@@ -342,3 +342,46 @@ before any rerun.
 
 Script: `scripts/mc_cl758_basket_labels.py --oracle --run-on 2026-11-17`. Record:
 `artifacts/mc_cl758_basket_oracle_2026-11-17.json`.
+
+## Results of the oracle run (written after it; no departure from the second pre-registration, b2e167f7)
+
+`scripts/mc_cl758_basket_labels.py --oracle --run-on 2026-11-17 --twice`. Record:
+`artifacts/mc_cl758_basket_oracle_2026-11-17.json` (it cites b2e167f7). The run is not void: I1 0 bad,
+I2 identical, I3 0 bad (POOLED-sum equals the oracle on every trial).
+
+FWER, and against the oracle as b / c / pass:
+
+| seed, q | ORACLE | POOLED-sum | POOLED-mean | MODE (plant) | POOLED-mean looks per counted look |
+|---|---|---|---|---|---|
+| 7, 0.3 (seen) | **0.077** | 0.077 · 0/0 pass | 0.077 · 0/0 pass | 0.383 · 92/0 FAIL | 1.00 |
+| 7, 0.8 (seen) | 0.060 | 0.060 · 0/0 pass | 0.067 · 2/0 pass | 0.077 · 5/0 FAIL | 1.03 |
+| 11, 0.3 (seen) | 0.063 | 0.063 · 0/0 pass | 0.063 · 0/0 pass | 0.383 · 96/0 FAIL | 1.00 |
+| 11, 0.8 (seen) | 0.057 | 0.057 · 0/0 pass | 0.060 · 1/0 pass | 0.067 · 3/0 pass | 1.03 |
+| 4242, 0.3 (UNSEEN) | 0.050 | 0.050 · 0/0 pass | 0.050 · 0/0 pass | 0.407 · 107/0 FAIL | 1.00 |
+| 4242, 0.8 (UNSEEN) | 0.033 | 0.033 · 0/0 pass | 0.040 · 2/0 pass | 0.043 · 3/0 pass | 1.05 |
+
+**The rule, applied (R758b):**
+- **MODE fails against the oracle** in the q = 0.3 world on every seed, the unseen one included (92-107 extra
+  claimed worlds in 300; looks undercounted 1.9-2.4x). It is the plant, caught; its first-run 0.38 is
+  recorded as its plant result. MODE is not a candidate.
+- **POOLED-sum passes every case:** it is the oracle by construction (I3).
+- **POOLED-mean also passes every case.** Where members agree (q = 0.8) it adds 1-2 claimed worlds in 300
+  over the oracle, from a 3-5% undercount of looks; within 2 SE_paired.
+- **Both pass, so the choice between them goes to Hussain as a FINDING, with these undercount figures.**
+  The build waits for his word on the form. Nothing is decided here.
+
+**The oracle exceeded 0.0752 on one case** (seed 7, q 0.3: 0.077). As pre-registered, that is the
+reader's calibration, not a label verdict. It is logged through the door as **CL-766** (K00:measured, F06):
+the D1 reader's pooled t-test runs above nominal with an exact count. It is marginal: one case of six, and
+over the three q = 0.3 seeds the oracle averages 0.063 against an SE of 0.0126. The first run's apparent
+label failures were this.
+
+**The finding for Hussain, in plain terms:**
+- **POOLED-sum** counts every member-day in a regime. It records exactly the looks a regime-by-regime
+  reading takes, so it never undercounts. Its counts are large (member-days), so any reader applying a
+  minimum slice must read them as member-days.
+- **POOLED-mean** (the station-3 recommendation) divides by the number of members, so a slice reads in
+  days. Where members mostly share one regime it undercounts by 3-5%, and lets 1-2 more false claims in 300
+  through. That is not significant here.
+- **Recommendation as found: POOLED-sum.** It is exact, and the mean's small undercount buys only
+  readability. Both are defensible, so it is put to him rather than taken.

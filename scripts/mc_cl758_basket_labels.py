@@ -69,8 +69,9 @@ def run_world(rng, q):
     PA = np.array([[code[x] for x in p] for p in paths], dtype=np.int8)
     RA = np.array(rets)
     slices = collections.defaultdict(list)
-    counts = {k: collections.Counter() for k in SEMS}
+    counts = {k: collections.Counter() for k in SEMS + ("ORACLE",)}
     i1_bad = 0
+    i3_bad = 0
     for _k in range(TRIALS):
         end = rng.randrange(WINDOW, SERIES)
         idx = range(end - WINDOW, end)
@@ -90,16 +91,101 @@ def run_world(rng, q):
             if set(tr.regimes_examined(lab, minimum_bars=MIN)) != ex["POOLED-mean"]:
                 i1_bad += 1
         X = RA[:, end - WINDOW:end] * np.array(pos)[None, :] / M
+        looked = set()
         for i, s in enumerate(STATES):                     # the FIXED reader
             sl = X[P == i]
             if sl.size >= MIN:
                 slices[s].append(f06._p_one_sided(f06._t_stat(sl.tolist()), int(sl.size)))
+                counts["ORACLE"][s] += 1
+                looked.add(s)
+        if looked != ex["POOLED-sum"]:
+            i3_bad += 1
     hit = {}
-    for sem in SEMS:
+    for sem in SEMS + ("ORACLE",):
         hit[sem] = any(min(ps) <= ALPHA / (max(counts[sem][s], 1) * len(STATES))
                        for s, ps in slices.items())
     looks = {sem: [len(ps) / max(counts[sem][s], 1) for s, ps in slices.items()] for sem in SEMS}
+    RUN_WORLD_I3.append(i3_bad)
     return hit, looks, i1_bad
+
+
+RUN_WORLD_I3: list = []
+ORACLE_SEEDS = [7, 11, 4242]          # second pre-registration (b2e167f7): 4242 unseen
+
+
+def run_oracle(seed, q):
+    """Each semantic against the ORACLE on the same worlds (second pre-registration, b2e167f7)."""
+    rng = random.Random(seed * 1000 + int(q * 100))
+    worlds = WORLDS if q != 1.0 else 20
+    bc = {k: [0, 0] for k in SEMS}
+    hits = {k: 0 for k in SEMS + ("ORACLE",)}
+    looks = {k: [] for k in SEMS}
+    i1 = 0
+    del RUN_WORLD_I3[:]
+    for _w in range(worlds):
+        h, lk, b = run_world(rng, q)
+        i1 += b
+        for k in hits:
+            hits[k] += h[k]
+        for k in SEMS:
+            looks[k].extend(lk[k])
+            if h[k] and not h["ORACLE"]:
+                bc[k][0] += 1
+            elif h["ORACLE"] and not h[k]:
+                bc[k][1] += 1
+    out = {"worlds": worlds, "fwer": {k: v / worlds for k, v in hits.items()},
+           "looks_per_counted_look_median": {k: st.median(v) if v else None for k, v in looks.items()},
+           "i1_bad_trials": i1, "i3_bad_trials": sum(RUN_WORLD_I3), "vs_oracle": {}}
+    for k, (b, c) in bc.items():
+        ex = (b - c) / worlds
+        se = math.sqrt(max((b + c) / worlds - ex ** 2, 0.0)) / math.sqrt(worlds)
+        out["vs_oracle"][k] = {"b": b, "c": c, "excess": round(ex, 4), "se_paired": round(se, 4),
+                               "pass": (b + c == 0) or ex <= 2 * se}
+    return out
+
+
+def main_oracle(run_on: str, twice: bool) -> int:
+    def everything():
+        out = {f"{s}|{q}": run_oracle(s, q) for s in ORACLE_SEEDS for q in QS}
+        out["I1_joint_twin"] = run_oracle(ORACLE_SEEDS[0], 1.0)
+        return out
+
+    rec = everything()
+    bar = ALPHA + 2 * math.sqrt(ALPHA * (1 - ALPHA) / WORLDS)
+    failed = []
+    if rec["I1_joint_twin"]["i1_bad_trials"]:
+        failed.append("I1")
+    if any(v["i3_bad_trials"] for k, v in rec.items() if "|" in k):
+        failed.append("I3")
+    if twice and json.dumps(everything(), sort_keys=True) != json.dumps(rec, sort_keys=True):
+        failed.append("I2")
+    cases = [k for k in rec if "|" in k]
+    passes = {k: all(rec[c]["vs_oracle"][k]["pass"] for c in cases) for k in SEMS}
+    sum_twin_ok = passes["POOLED-sum"]
+    mode_red = any(not rec[f"{s}|0.3"]["vs_oracle"]["MODE"]["pass"] for s in ORACLE_SEEDS)
+    oracle_over = [c for c in cases if rec[c]["fwer"]["ORACLE"] > bar]
+    if passes["POOLED-mean"] and sum_twin_ok:
+        finding = "both pass: the choice between POOLED-mean and POOLED-sum goes to Hussain with the undercount figures"
+    elif sum_twin_ok:
+        finding = "POOLED-mean fails, POOLED-sum passes: station 3 tilts to POOLED-sum, a finding for Hussain"
+    else:
+        finding = "VOID: POOLED-sum (the twin) failed against the oracle"
+    void = bool(failed) or not sum_twin_ok
+    rec["decision"] = {"bar": round(bar, 4), "passes_vs_oracle": passes, "MODE_plant_red": mode_red,
+                       "oracle_over_bar_cases": oracle_over,
+                       "reader_door_row_owed": bool(oracle_over), "finding": finding,
+                       "failed_invariants": failed, "void": void}
+    verdict = "GREEN" if not void and mode_red else "RED"
+    print(json.dumps(rec, indent=1))
+    print(f"\n{verdict}: {finding}; MODE plant {'RED (caught)' if mode_red else 'NOT caught'}; "
+          f"oracle over the bar on {oracle_over or 'no case'}; invariants {failed or 'OK'}")
+    from adaptive_apex.governance import gate_report
+    name = f"artifacts/mc_cl758_basket_oracle_{run_on}.json"
+    gate_report.write_record(json.dumps({"run_on": run_on, "record": rec, "verdict": verdict,
+                                         "pre_registration": "research/R-CL758-basket-regime-label.md, second (b2e167f7)"},
+                                        indent=1, sort_keys=True), name)
+    print(f"record {name}")
+    return 0 if verdict == "GREEN" else 1
 
 
 def run(seed, q):
@@ -123,7 +209,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--twice", action="store_true")
+    ap.add_argument("--oracle", action="store_true")
     a = ap.parse_args()
+    if a.oracle:
+        return main_oracle(a.run_on, a.twice)
     seeds = R24["seeds"]["fixed"] + R24["seeds"]["fresh"]
 
     def everything():
