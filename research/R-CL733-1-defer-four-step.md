@@ -256,3 +256,46 @@ An absent series (the instrument left `PAIRS`) is a short window like any other.
 
 **What the simulation must show for S4 to be recommended** goes in the pre-registration (step 4),
 committed before the script runs.
+
+## 4. Pre-registration (committed with the script, BEFORE it is run)
+
+**Script:** `scripts/mc_cl733_1_stopped_series.py`. Every policy is read through the SHIPPED
+`milestone_score.rule_a_class` (sign test, `RULE_A_MIN_OCCASIONS = 5`, `KC4_SIGNIFICANCE_LEVEL`).
+S2-S4 change only which rows it is given, and S1 replays the old sweep's burn.
+
+**Worlds (all chosen a priori):** weekly sweeps for 52 weeks from 2026-10-09 (the record's first
+sweep), 0, 1, 1 or 2 proposals per sweep, H in {63, 126} (the two on record). Each proposal is a WIN
+with probability q: q = 0.50 is the null (the proposals are not worse, so Rule A should come to MET)
+and q = 0.30 is "worse" (it should not read MET). Stop: marginal s in {0, 0.10, 0.25}. s = 0.25
+brackets our cache's 93 of 354 (26%) and s = 0.10 a universe kept clean. Coupling k = 1 (MCAR) or
+k = 3 (MNAR: a LOSS three times as likely to stop as a WIN; the cache's 25% vs 7% halvings is about
+3.5). p_late in {0.1, 0.3}. 300 worlds a cell. Read at the year's end, 2027-10-08.
+
+**Invariants** (R24 in the script): I1, S4's wrong MET <= S3's + 0.02; I2, S4's false NOT_MET <= S2's
++ 0.02. Both hold BY CONSTRUCTION, because S4 reads through S2 and S3, so they are code checks, not
+evidence. I3: S4 stuck UNMEASURED < S0's at q 0.50, s 0.10, k 1. I4 (healthy): at s = 0, S0, S2, S3
+and S4 agree on every world. **Plant** `--plant-s4-voids` (S4 built as S2) must turn I1 RED, which
+happens only if D1 below holds. Seeds: fixed 7331, fresh 20261117.
+
+**Decision legs (the evidence), each read as the worst cell over its worlds:**
+- **D1**, against S2: S2's wrong-MET rate exceeds S4's by more than 0.02 in some MNAR worse world.
+- **D2**, against S3: S3's false NOT_MET rate exceeds S4's by more than 0.02 in some null world
+  with stops.
+- **D3**, against S0: S0's stuck UNMEASURED rate exceeds S4's by more than 0.02 in some null world
+  with stops.
+- **D4**, S4's own cost: its `STOPPED_SERIES` rate in the null worlds at s = 0.10. Above 0.5 it is
+  material and is reported as the price of S4.
+- S1 is reported, not legged: steps 1-2 already broke it on a definition, not on a rate.
+
+**Decision rule.** If D1, D2 and D3 all hold on both seeds, S4 is recommended as the answer to
+R-CL733-1, with D4 stated beside it. If any leg fails, the policy it compares against is not
+dominated on these worlds. The recommendation then becomes a stated choice between S4 and that
+policy for Hussain, with the failing leg's numbers. **A flip after the run is not allowed:** if the
+legs disagree with step 3's recommendation, the result is written as a disagreement, never as a new
+recommendation that "followed the simulation".
+
+**Scenarios the research covers that the worlds must not miss:** lateness (p_late), a permanent
+stop (s), a stop tied to the outcome (k = 3), an instrument leaving `PAIRS` (the same as a permanent
+stop to the reader: an absent series is a short window). **Not covered, and said so:** a series that
+stops and then REVIVES after its bound. S4's reading withdraws "stopped" on revival by construction,
+so the only cost is a reading that changes later, which the worlds do not count.
