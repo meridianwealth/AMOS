@@ -269,14 +269,22 @@ def _wants_lock(full: str) -> bool:
 
 def sync_worktree(repo: str, path: str, base_txt: Optional[str],
                   committed_txt: str, *,
-                  lock_timeout: float = SYNC_LOCK_TIMEOUT_S) -> SyncResult:
+                  lock_timeout: float = SYNC_LOCK_TIMEOUT_S,
+                  committed_raw: Optional[bytes] = None) -> SyncResult:
     """Merge a landed blob commit (`base_txt` -> `committed_txt`) into the
     working-tree file, keeping whatever the file holds that the commit did
     not touch (another session's uncommitted lines). `git merge-file`'s exit
     status is the number of conflicts; a conflict is never written. A clean
     result is written only if it carries every line the commit added AND
     every line the working copy added (by multiset), and only if the file is
-    byte-identical to what was read when the merge began."""
+    byte-identical to what was read when the merge began.
+
+    F21 / CL-820: `committed_raw` is the committed path as git checks it out
+    (`safe_commit._checkout_bytes`). A line the merge brings in from the commit
+    takes ITS ending from those bytes, so the copy agrees with HEAD on every line
+    it did not hold before. Without it, such a line took the copy's majority
+    ending, and the shared ledger read 103 lines re-terminated against HEAD
+    (7d45fd94, 2026-11-17), which the zero-tolerance EOL guard then refuses."""
     from adaptive_apex.runtime import durable_replace as DR
     full = os.path.join(repo, path)
     if not os.path.isfile(full):
@@ -344,7 +352,8 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
     # measured on 4db40ed0 -> 660b60e5), and it must be a RAW-line superset of
     # the working copy it replaces, less only what the commit removed — blank
     # and lone-CR lines included, which the check above skips.
-    out_bytes, lost = _encode_preserving(before, ours, merged, base, committed_txt, crlf)
+    out_bytes, lost = _encode_preserving(before, ours, merged, base, committed_txt, crlf,
+                                     committed_raw=committed_raw)
     if lost:
         return SyncResult(path, "UNVERIFIED",
                           f"the merge would lose {lost[0]} line(s) of the working copy "
@@ -372,12 +381,15 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
 
 
 def _encode_preserving(before: bytes, ours: str, merged: str, base: str,
-                       committed: str, crlf: bool) -> Tuple[bytes, Optional[Tuple[int, str]]]:
+                       committed: str, crlf: bool, *,
+                       committed_raw: Optional[bytes] = None) -> Tuple[bytes, Optional[Tuple[int, str]]]:
     """F21 / CL-755: (the bytes to write, None) or (b"", (count, example)).
 
     Each merged line aligned to an unchanged line of the working copy keeps
-    that line's raw terminator; a line the merge brought in takes the file's
-    majority ending (what the whole file was re-encoded to before). Then the
+    that line's raw terminator. A line the merge brought in takes the ending
+    the COMMIT gave it, read from `committed_raw` (F21 / CL-820); only with no
+    committed bytes, or for a line neither side holds, does it take the file's
+    majority ending (what CL-755 shipped for every merged-in line). Then the
     proof: every raw line of `before` (text AND terminator) is in the result as
     often as before, except as many lines of a text as the commit removed from
     `base` — counted over every line, blank ones included."""
@@ -386,6 +398,16 @@ def _encode_preserving(before: bytes, ours: str, merged: str, base: str,
     m_text = merged.split("\n")
     dominant = b"\r\n" if crlf else b"\n"
     ends = [dominant] * len(m_text)
+    if committed_raw is not None:
+        c_text, c_ends = SC.raw_lines(committed_raw)
+        # aligned on line TEXT, not required to equal `committed` whole: the
+        # route reads its committed text in universal-newline mode, where a
+        # lone-CR line splits in two, so an exact compare would never hold on
+        # the ledger. A line with no text match takes no ending from here.
+        for i0, j0, k_n in SC.align(c_text, m_text)[0]:
+            for k in range(k_n):
+                if c_ends[i0 + k]:
+                    ends[j0 + k] = c_ends[i0 + k]
     for i0, j0, k_n in SC.align(o_text, m_text)[0]:
         for k in range(k_n):
             if o_ends[i0 + k]:

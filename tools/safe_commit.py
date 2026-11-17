@@ -276,7 +276,8 @@ def main(argv=None, repo: str = None) -> int:
     CG.clear_pin(repo, a.session)
     for pp in p.paths:
         if pp.source.startswith("blob:") and pp.text is not None:
-            r = CG.sync_worktree(repo, pp.path, pp.head_text, pp.text)
+            r = CG.sync_worktree(repo, pp.path, pp.head_text, pp.text,   # CL-820: the commit's own endings
+                                 committed_raw=SC._checkout_bytes(repo, f"{new}:{pp.path}"))
             print(f"  working tree {pp.path}: {r.state}{' - ' + r.detail if r.detail else ''}")
             if r.state not in ("CURRENT", "MERGED", "MERGED_UNION"):
                 wt = ""

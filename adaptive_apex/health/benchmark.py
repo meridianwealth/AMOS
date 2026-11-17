@@ -2148,6 +2148,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a research commit's new mc_ script imports milestone_score unread by the
     # firewall; the route runs no reader census
     "CL-821": "K12",
+    # merge-forward re-terminates merged-in lines; the copy and HEAD disagree
+    # on endings
+    "CL-820": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

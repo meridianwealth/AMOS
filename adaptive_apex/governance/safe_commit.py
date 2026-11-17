@@ -645,7 +645,7 @@ def bring_shared_path(main: str, path: str, new: str, texts: tuple) -> Tuple[str
         return "KEPT", "the shared copy differs from what the commit deleted; left as it is (untracked)"
     if text is None:
         return "SKIPPED", "no text to merge (binary or untracked source)"
-    res = CG.sync_worktree(main, path, head_txt, text)
+    res = CG.sync_worktree(main, path, head_txt, text, committed_raw=after)   # CL-820
     return res.state, res.detail
 
 

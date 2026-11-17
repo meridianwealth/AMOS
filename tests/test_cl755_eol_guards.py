@@ -144,7 +144,11 @@ def test_plant_the_merge_forward_keeps_each_lines_own_ending(repo):
     assert code == 0 and f"working tree {DOC}: MERGED" in out, out
     got = Path(repo, DOC).read_bytes()
     assert got.startswith(b"peer line\r\n" + MIXED), got
-    assert got.count(b"\r") == MIXED.count(b"\r") + 2, got           # two new CRLF lines
+    # ~~+ 2, two new CRLF lines~~ (struck 2026-11-17, F21 / CL-820, A5: "+2" pinned
+    # the defect: the commit's LF line came back CRLF, the copy's majority. The
+    # merged-in line now keeps the commit's own LF, so only the peer's CRLF adds one.)
+    assert got.count(b"\r") == MIXED.count(b"\r") + 1, got
+    assert got.endswith(b"my line\n"), got
 
 
 def test_plant_a_lone_cr_line_survives_the_merge_forward(repo):
