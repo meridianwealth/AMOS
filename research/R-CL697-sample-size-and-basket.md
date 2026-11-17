@@ -796,3 +796,33 @@ Step 4 (pre-registered simulation) follows. It measures what condition (a) prote
   - fx 2 (EURUSD + CHFZAR).
   - No basket for commodity or other non-US equities.
   - No crypto lane.
+
+*Dated addition, 2026-11-17 (session A3), THE BUILD of the ratified basket lane (ledger note c4fe9d04, Hussain "yes"): part 1 landed, part 2 mapped.*
+
+**Part 1: 60d2fb95, `adaptive_apex/research/basket_lane.py`.**
+- **What it builds:**
+  - R-a selection;
+  - the fixed fx pair;
+  - each member's cost at N/B;
+  - the common calendar;
+  - the basket's net return series. Each member runs the same rule through `run_specifications.single_returns` with its own cost, and the bars are averaged.
+- **The trial key carries the member set,** so a re-application that changes the set is a new trial.
+- **Tests:** `tests/test_cl697_basket_lane.py`, 13 collected, 13 passed.
+  - Plants: the sector step; the member-notional pricing (CL-765's mechanism); a misaligned calendar.
+  - Green twins: R-a on the live universe and registry returns AMD, LIN, COST; on a common calendar with one cost, the basket equals `single_returns` to 1e-12.
+- **What it does that the check does not require (R3):** it refuses a member without a cost (no default, no silent zero). It also makes a changed member set a new trial, which is c4fe9d04's counting rule.
+
+**Part 2, the wiring: not started.** The creation loop reads ONE series per cell at these sites of `scripts/loop_background.py`, each of which must take the basket's members:
+- the background sweep's net (`{inst_key: series}`, about line 2271);
+- `judge_survivor`'s gross and the kill-criteria fill path (about 2467 and 2487);
+- `trades_for` (about 2802);
+- `run_cell_pipeline`'s toll gate, screen and pilot calls (about 3842, 3856, 4013).
+
+Beyond those sites, one-instrument readers sit outside this file:
+- the F12 station builder;
+- the fill plan (`fill_convention`, one per instrument);
+- the regime `labels`;
+- the data gate and F29's `data` block;
+- the cost block.
+
+`InstrumentCell` (about 3562) is the seam: a basket cell needs its members' aligned series and costs, and its `sym` is the trial key. Part 2 claims `run_cell_pipeline`, `judge_survivor` and `main`. A peer holding any of them is a wait, by the claim rules.
