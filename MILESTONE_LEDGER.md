@@ -103878,6 +103878,7 @@ F168's three rows are built. The fold of CL-683, CL-684 and CL-685 is next.
 FILES. `config/delegation_interval.yaml`, `adaptive_apex/governance/earned_authority.py`, `adaptive_apex/alerts/rulings.py`, `tests/test_cl684_earned_authority.py`, `scripts/mc_cl684_earned_authority.py`, `artifacts/mc_cl684_earned_authority.json`, `research/R-CL684-earned-authority.md` (bc584827); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-17 (session A5) - CL-683, CL-684 and CL-685 FOLDED (5413aa21).* CL_DISPOSITION gains "683", "684" and "685" as FOLDED_DONE, and FOLDED_CL_IDS gains them. The unfolded ratchet moves from 55 to 52 at vault 7c56b85, MEASURED with `tools/ratchet_pin.py` after the edit (left since the pin 751a46f: CL-683, CL-684, CL-685; arrived: none); A7's pin is struck in place. Vault cells: CL-685 82f97b46, CL-683 40daa08d, CL-684 7c56b855. Tests: `tests/test_one_register.py`, `tests/test_id_registry.py`, `tests/test_cl683_trading_constraint.py`, `tests/test_cl684_earned_authority.py` and `tests/test_cl685_trading_headline.py`, 108 collected, 108 passed; `tools/fold_clusters.py --check` OK. F168-TRADING-FIRST's three rows are built and folded. LEFTOVERS: none
+LEFTOVERS: none
 
 ## Addendum 1269 — F53 / CL-740, CL-745 and CL-747 FIXED: S1-7 is read by Rule A as ruled, a changed criterion now has to move the criteria version, and S1-4's gate is re-run every week instead of only by hand (session A10, worktree wt-A10; 2026-11-17)
 
