@@ -145,7 +145,8 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
           cost: float, labels: Mapping, warmup: int,
           weighting: str = se.WEIGHTING, line: float = se.MERGE_LINE,
           merge_span: str = "development", fills=None,
-          registered: Optional[Sequence[Mapping]] = None) -> StationBuild:
+          registered: Optional[Sequence[Mapping]] = None,
+          charge=None) -> StationBuild:
     """Build the station over the family's whole pre-registered grid.
 
     The merge reads the members' GROSS label-filtered returns on the
@@ -156,7 +157,12 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
     `registered` (F147 / CL-584): the family's whole pre-registered grid, as
     the caller read it. Where `grid` is that set and has one point, the
     station states `ONE_POINT_OMISSION` (`grid_omission`); otherwise the
-    ensemble is called exactly as before."""
+    ensemble is called exactly as before.
+
+    `charge` (F12, CL-361 (a+), ratified 2026-11-17): what each change of
+    p-bar is charged at, per order at the station's running equity
+    (`cell_cost.RegistryCharge` for a registry-priced cell); None is
+    `ProportionalCharge(cost)`."""
     if merge_span not in ("development", "full"):
         raise se.EnsembleMisuse(f"merge_span {merge_span!r}")
     dates = [series[i][0] for i in range(warmup, len(series))]
@@ -193,7 +199,8 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
     single = se.merge_members(gross_span, line=line, linkage="single")
     station = priced(se.ensemble(positions, dates=dates, logret=logret,
                                  cost=cost, bets=bets, weighting=weighting,
-                                 omitted=grid_omission(grid, registered)),
+                                 omitted=grid_omission(grid, registered),
+                                 charge=charge),
                      split)
     dated = tuple((dates[i], station.net[i]) for i in keep)
     dated_gross = tuple((dates[i], station.gross[i]) for i in keep)
@@ -211,22 +218,27 @@ def priced(st: se.Station, split) -> se.Station:
     decided one date back ``b[i]``, and c/2 * |delta p-bar| is charged on the
     date the fill lies in — `run_specifications.single_returns` under the same
     plan, `fill_convention.earned` with weights. ``split`` None returns the
-    station unchanged (the same close)."""
+    station unchanged (the same close).
+
+    *(2026-11-17, F12, CL-361 (a+) and CL-362 (a), ratified:)* each leg earns
+    the constant mix of its position (`se.constant_mix`), and the change is
+    charged by the station's own `charge` at its running equity at the start
+    of the bar the fill lies in (`se.charged`), exactly as `ensemble` does."""
     if split is None:
         return st
     from dataclasses import replace
     sa, sb = split
     if len(sa) != len(st.dates) or len(sb) != len(st.dates):
         raise se.EnsembleMisuse("the fill split and dates differ in length")
-    half = st.cost / 2.0
-    net, gross = [], []
+    changes, gross = [], []
     prev2 = prev = 0.0
     for i, p in enumerate(st.positions):
-        g = (prev2 * sa[i] if prev2 else 0.0) + (prev * sb[i] if prev else 0.0)
-        gross.append(g)
-        net.append(g - half * abs(prev - prev2))
+        gross.append(se.constant_mix(prev2, sa[i]) + se.constant_mix(prev, sb[i]))
+        changes.append(prev - prev2)
         prev2, prev = prev, p
-    return replace(st, net=tuple(net), gross=tuple(gross))
+    charge = st.charge if st.charge is not None else se.ProportionalCharge(st.cost)
+    net, ruined_at = se.charged(gross, changes, charge)
+    return replace(st, net=net, gross=tuple(gross), ruined_at=ruined_at)
 
 
 # --------------------------------------------------------------- the doors
@@ -264,7 +276,8 @@ def leave_one_bet_out(b: StationBuild, *, labels: Mapping,
         nb = priced(se.ensemble(members, dates=st.dates,
                                 logret=list(b.logret), cost=st.cost,
                                 bets=rest, weighting=st.weighting,
-                                omitted={"/".join(bet): "left out: plateau neighbour"}),
+                                omitted={"/".join(bet): "left out: plateau neighbour"},
+                                charge=st.charge),
                     b.split)
         dev = [nb.net[i] for i in keep][:b.dev_n]
         if len(dev) < min_bars:

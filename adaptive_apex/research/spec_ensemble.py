@@ -50,6 +50,33 @@ challenger (one weight per merged member) earned adoption; `WEIGHTING` says
 which, and `research/R-F12-station-build.md` §0 fixed the rule before the
 measurement.
 
+THE STATION'S RETURN AND CHARGE, AS RE-RULED 2026-11-17 (F12)
+==============================================================
+*Dated note, 2026-11-17 (session A8, F12-ENSEMBLE-STATION).* Two clauses
+above are superseded by ruling, and kept as written for the record:
+
+* **CL-362, RATIFIED (ledger 8e7c4dc9, "yes" to R-CL362-1 (a)):** the station
+  earns the CONSTANT-MIX return ``ln(1 + p̄ · (e^r − 1))`` on the bar, not
+  ``p̄ · r``. Identical at p̄ ∈ {0, 1} (computed exactly there, so a 0/1 path
+  is ``single_returns`` bit for bit); between them the old form was biased by
+  about ``½ p̄(1 − p̄)σ²`` a bar, a stream no book earns (Booth & Fama 1992;
+  Merton 1969; measured on 135 cells, research/R-F12-station-four-step.md §8).
+* **CL-361, RATIFIED (ledger 3070381a, "yes" to R-CL361-1 (a+)), replacing
+  814's "c/2 x the change ... and never more":** each change d of p̄ is ONE
+  order of value ``|d| x E``, E the station's OWN running equity at the start
+  of the bar (the creation notional compounded by its own net stream, never
+  the book's and never this bar's), charged at the cost the charge resolves
+  for that order's own value (`charge.fraction`). A registry-priced cell
+  resolves the registry per order (`cell_cost.RegistryCharge`; a two-point
+  decomposition failed R8 and is not used). A cost with no size structure
+  (`ProportionalCharge`, every cell the registry cannot price) charges
+  ``c/2 · |d|`` exactly, which is the old arithmetic. With E frozen at the
+  notional the charge is (a) (I6); it reads only past bars (I7).
+* **The ruin floor** (`RUIN_FLOOR`) is part of (a+) as pre-registered and
+  ratified (research/R-F12-station-four-step.md §9.1): an equity-dependent
+  charge on a vanishing equity is undefined, so at or below the floor the
+  station books the loss to the floor and earns nothing after.
+
 `average_streams` keeps the old arithmetic — the mean of member return
 streams — because 803 and the 772 table measured it and their records must
 reproduce. It is not the station: net of cost it overcharges (CL-326).
@@ -190,6 +217,85 @@ LINKAGES = ("complete", "single")
 WEIGHTINGS = ("members", "bets")
 WEIGHTING = "members"
 
+#: CL-362 (RATIFIED, ledger 8e7c4dc9): the station's return form, carried on
+#: the judged object so two Sharpes from two forms are never compared blind
+#: (research/R-F12-station-open-rows.md §10's pre-mortem).
+RETURN_FORM = "constant_mix"
+
+#: CL-361 (a+), RATIFIED with the option (ledger 3070381a): the station is
+#: ruined at 0.1% of its starting equity. Chosen a priori in the harness the
+#: ruling was measured on (research/R-F12-station-four-step.md §1 and §9.1:
+#: "the ruin floor applies to E as it does to the book (0.1% of N)"). Read
+#: only where the charge depends on equity; it decides no pass by itself (a
+#: station there has lost 99.9%).
+RUIN_FLOOR = 1e-3
+
+
+class ProportionalCharge:
+    """A cost with no size structure: per side, half the round trip of the
+    order's value. ``fraction`` is ``round_trip/2 · |d|`` exactly — the
+    arithmetic the station used before (a+) — because an order's cost that is
+    proportional to its value is the same fraction of equity at any equity."""
+
+    kind = "proportional"
+    equity_dependent = False
+
+    def __init__(self, round_trip: float):
+        if round_trip < 0:
+            raise EnsembleMisuse("a negative cost is a rebate nobody registered")
+        self.round_trip = float(round_trip)
+        self._half = self.round_trip / 2.0
+
+    def fraction(self, d: float, equity_multiple: float) -> float:
+        return self._half * abs(d)
+
+    def record(self) -> dict:
+        return {"kind": self.kind, "round_trip": self.round_trip}
+
+    # A value: two stations charged the same rate are the same station
+    # (`Station` is a frozen dataclass compared field by field).
+    def __eq__(self, other) -> bool:
+        return (isinstance(other, ProportionalCharge)
+                and other.round_trip == self.round_trip)
+
+    def __hash__(self) -> int:
+        return hash((self.kind, self.round_trip))
+
+
+def constant_mix(p: float, r: float) -> float:
+    """CL-362: the log return of a constant mix holding fraction ``p`` of a
+    bar whose log return is ``r``. Exact at 0 and 1 (no rounding), so a 0/1
+    path earns exactly its log return."""
+    if p == 0:
+        return 0.0
+    if p == 1:
+        return r
+    return math.log1p(p * math.expm1(r))
+
+
+def charged(gross: Sequence[float], changes: Sequence[float], charge) -> tuple:
+    """The station's net stream: bar i earns ``gross[i]`` and pays for the
+    change ``changes[i]`` filled in it, at the station's equity at the START
+    of bar i (CL-361 (a+)). Returns ``(net, ruined_at)``; ``ruined_at`` is the
+    index of the bar the floor was reached on, or None."""
+    net, m, ruined_at = [], 1.0, None
+    log_floor = math.log(RUIN_FLOOR)
+    log_m = 0.0
+    for i, (g, d) in enumerate(zip(gross, changes)):
+        if ruined_at is not None:
+            net.append(0.0)
+            continue
+        c = charge.fraction(d, m) if d else 0.0
+        x = g - c
+        if charge.equity_dependent and log_m + x <= log_floor:
+            net.append(log_floor - log_m)
+            ruined_at = i
+            continue
+        net.append(x)
+        log_m += x
+        m = math.exp(log_m)
+    return tuple(net), ruined_at
+
 
 @dataclass(frozen=True)
 class Station:
@@ -198,7 +304,12 @@ class Station:
     `positions[i]` is p̄ DECIDED on `dates[i]`; `net[i]` and `gross[i]` are
     what the station EARNS on `dates[i]`: the bar's log return times
     `positions[i-1]` (flat before the first date), less c/2 · |Δp̄| — exactly
-    `run_specifications.single_returns`' alignment."""
+    `run_specifications.single_returns`' alignment.
+
+    *(2026-11-17, F12:)* the bar's return is now the constant mix of
+    `positions[i-1]` (CL-362) and the change is charged by `charge` at the
+    station's running equity (CL-361 (a+)); see the module's re-ruled
+    section."""
 
     dates: tuple
     positions: tuple
@@ -210,6 +321,13 @@ class Station:
     weights: Mapping
     weighting: str
     omitted: tuple
+    #: CL-361 (a+): what each change was charged at (`ProportionalCharge` or
+    #: `cell_cost.RegistryCharge`); None reads as proportional at `cost`.
+    charge: object = None
+    #: CL-362: the return form the stream was computed in.
+    return_form: str = RETURN_FORM
+    #: the index of the bar the ruin floor was reached on, or None
+    ruined_at: Optional[int] = None
 
     def turnover(self, upto: Optional[int] = None) -> float:
         """Σ|Δp̄| over the first `upto` dates (all by default), from flat."""
@@ -239,6 +357,11 @@ class Station:
             "linkage": "complete",
             "cost": self.cost,
             "omitted": [list(o) for o in self.omitted],
+            # F12 (CL-361 (a+), CL-362 (a), ratified 2026-11-17)
+            "return_form": self.return_form,
+            "charge": (self.charge.record() if self.charge is not None
+                       else ProportionalCharge(self.cost).record()),
+            "ruined_at": self.ruined_at,
         }
 
 
@@ -309,8 +432,12 @@ def ensemble(member_positions: Mapping[str, Sequence], *,
              dates: Sequence, logret: Sequence[float], cost: float,
              bets: Optional[Sequence[Sequence[str]]] = None,
              weighting: str = WEIGHTING,
-             omitted: Mapping = ()) -> Station:
+             omitted: Mapping = (), charge=None) -> Station:
     """THE STATION: one averaged position carried forward (CL-326, ruled).
+
+    `charge` (CL-361 (a+)) prices each change of p̄ as one order; without it
+    the cost has no size structure and is `ProportionalCharge(cost)`. The
+    return is the constant mix (CL-362).
 
     `member_positions` maps member key -> its position on each of `dates`
     (truthy = long, as `single_returns` reads `held`); `logret[i]` is the bar
@@ -353,21 +480,23 @@ def ensemble(member_positions: Mapping[str, Sequence], *,
         weights = {k: 1.0 / len(members) for k in members}
     else:
         weights = {k: 1.0 / (len(bets) * len(b)) for b in bets for k in b}
-    half = cost / 2.0
-    pbar, net, gross = [], [], []
+    if charge is None:
+        charge = ProportionalCharge(cost)
+    pbar, changes, gross = [], [], []
     prev = 0.0
     for i in range(n):
         p = sum(weights[k] for k in members if member_positions[k][i])
-        g = prev * logret[i]
-        gross.append(g)
-        net.append(g - half * abs(p - prev))
+        gross.append(constant_mix(prev, logret[i]))
+        changes.append(p - prev)
         pbar.append(p)
         prev = p
+    net, ruined_at = charged(gross, changes, charge)
     return Station(
-        dates=tuple(dates), positions=tuple(pbar), net=tuple(net),
+        dates=tuple(dates), positions=tuple(pbar), net=net,
         gross=tuple(gross), cost=cost, members=members, bets=bets,
         weights=dict(weights), weighting=weighting,
-        omitted=tuple(sorted((k, v) for k, v in dict(omitted).items())))
+        omitted=tuple(sorted((k, v) for k, v in dict(omitted).items())),
+        charge=charge, ruined_at=ruined_at)
 
 
 def bet_trial_counts(bets: Sequence[Sequence[str]],

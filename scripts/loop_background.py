@@ -2129,8 +2129,13 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
                    prior_rows=None, judged_object="candidate", fill_plan=None,
-                   fold_select=None):
+                   fold_select=None, order_charge=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `order_charge` (F12 / CL-361 (a+), RATIFIED 2026-11-17, ledger
+    3070381a): what the STATION charges each change of p-bar, one order at
+    its running equity (`cell_cost.order_charge`); None charges `cost` as a
+    rate, the old arithmetic.
 
     `fold_select` (F176 / CL-697, RULED f5c169cc): the pipeline's own
     selection (toll gate, cost band, screen, window feasibility) re-asked on
@@ -2329,6 +2334,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         _sb = _sd.build(series, rs.SINGLE[family], grid, cost=cost,
                         labels=labels, warmup=rs.WARMUP,
                         registered=_conv.grid,  # F147 / CL-584
+                        charge=order_charge,    # F12 / CL-361 (a+)
                         fills=fill_plan)
         if ([d for d, _ in _sb.dated] != [d for d, _ in dated]
                 or _sb.dev_n != dev_n):
@@ -4447,6 +4453,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                                + " on the training span")
             return True, ""
 
+        from adaptive_apex.research import cell_cost as _ccs
         final, row = judge_survivor(
             strategy.strategy_id, family, sym, series, labels,
             cost, trips, candidate, use_run_on, pool_ids,
@@ -4470,7 +4477,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # F12 (CL-51): the averaged rule is the judged object (814)
             judged_object=JUDGED_OBJECT,
             # CL-476 (R-CL476-1): the venue-executable fill, built above
-            fill_plan=_fill_plan)
+            fill_plan=_fill_plan,
+            # F12 / CL-361 (a+), RATIFIED (ledger 3070381a): a registry-priced
+            # cell's station pays the registry per order at its running
+            # equity; any other source's scalar is charged as a rate.
+            order_charge=_ccs.order_charge(
+                sym, as_of=run_on, round_trip=cost,
+                share_price_usd=(series[-1][1] if series else None))
+            if cost_source == _ccs.REGISTRY else None)
         # F10 (CL-06, and the health estate's ask item 1, *"the charged cost
         # per judged cell, bps and basis, as the judge used them"*): the cost
         # the doors were judged at, its source, and whether the ORDER EDGE can
@@ -4483,6 +4497,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # shares with its frozen record and its KC4 row, so a fold by route
         # (`creation_route.fold_judged`) reads a field and never prose.
         row["route"] = strategy.route
+        # F12 / CL-783 (I30 (3), HC-PERSIST-ASK): the weight form the judged
+        # strategy was FROZEN with, read off the strategy and never a literal,
+        # on the failure and the pass row alike, so K02's constant-field rule
+        # can see it (the trial row carries the same, trial_registry V3).
+        row["w_form"] = strategy.w_form
         # F176 / CL-697: the day this judgement was MADE (the pass's own
         # `run_on`, threaded from `main`), which keys its ISO week's BHY
         # batch. A row's `run_on` is the cell's DATA date in continuous mode

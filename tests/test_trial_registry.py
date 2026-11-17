@@ -114,13 +114,18 @@ def test_every_row_carries_every_field(log):
     "written before version 2", read by key presence and never as None."""
     register(log, _trial())
     import json
-    from adaptive_apex.research.trial_registry import RECORD_FIELDS_V2
+    from adaptive_apex.research.trial_registry import (RECORD_FIELDS_V2,
+                                                       RECORD_FIELDS_V3)
     row = json.loads(log.read_text(encoding="utf-8").splitlines()[0])
-    assert set(row) == set(RECORD_FIELDS_V2), (
+    # ~~assert set(row) == set(RECORD_FIELDS_V2)~~ *(struck 2026-11-17, F12 /
+    # CL-783: the CURRENT version is now V3, V2 plus `w_form`, added exactly as
+    # `route` was; V2's checks below stand unchanged)*
+    assert set(row) == set(RECORD_FIELDS_V3), (
         "a field absent from a row is a question never asked, and must be "
         "distinguishable from an answer of None")
-    assert set(RECORD_FIELDS) < set(RECORD_FIELDS_V2)
+    assert set(RECORD_FIELDS) < set(RECORD_FIELDS_V2) < set(RECORD_FIELDS_V3)
     assert RECORD_FIELDS_V2[-1] == "route" and len(RECORD_FIELDS_V2) == len(RECORD_FIELDS) + 1
+    assert RECORD_FIELDS_V3 == RECORD_FIELDS_V2 + ("w_form",)
 
 
 def test_a_row_missing_a_field_is_refused_on_read(log):

@@ -249,6 +249,106 @@ def registry_cost(symbol: str, *, as_of, share_price_usd: Optional[float] = None
     return RegistryCost(True, rt_bps / 1e4, basis, "", sched)
 
 
+class RegistryCharge:
+    """F12 / CL-361 (a+), RATIFIED 2026-11-17 (ledger 3070381a): the station's
+    per-order charge on a registry-priced cell.
+
+    Each change d of p-bar is one order of value ``|d| x E`` (E the station's
+    running equity, starting at `notional`), charged the registry's own
+    per-side cost FOR THAT VALUE — BUY for an increase, SELL_TO_CLOSE for a
+    decrease, the schedule the dial matched at the creation notional. It is
+    the registry resolved per order, never a decomposition of it: a two-point
+    ``F + k·v`` failed R8 on the US names (USD 0.068 an order,
+    research/R-F12-station-four-step.md §8), and a second copy of a rate is
+    what R-002 forbids. Resolutions are memoised on the cent, the registry's
+    display precision, so one value is resolved once."""
+
+    kind = "registry"
+    equity_dependent = True
+
+    def __init__(self, *, registry, instrument: str, venue: str,
+                 account_class: str, on: date, known_by: date,
+                 share_price_usd: Optional[float], schedule: str,
+                 notional: float = CREATION_NOTIONAL_USD):
+        if notional is None or float(notional) <= 0:
+            raise CellCostMisuse("a positive notional is required")
+        self.registry = registry
+        self.instrument = instrument
+        self.venue = venue
+        self.account_class = account_class
+        self.on = on
+        self.known_by = known_by
+        self.share_price_usd = share_price_usd
+        self.schedule = schedule
+        self.notional = float(notional)
+        self._bps: dict = {}
+
+    def side_bps(self, value_usd: float, buy: bool) -> float:
+        key = (round(value_usd, 2), buy)
+        if key not in self._bps:
+            est = self.registry.resolve(
+                instrument_id=self.instrument, venue_id=self.venue,
+                account_class=self.account_class,
+                side="BUY" if buy else "SELL_TO_CLOSE",
+                size_usd=max(key[0], 0.01), as_of_timestamp=self.on,
+                known_by=self.known_by, share_price_usd=self.share_price_usd)
+            self._bps[key] = float(est.total_bps)
+        return self._bps[key]
+
+    def usd(self, value_usd: float, buy: bool) -> float:
+        """The per-side cost of an order of `value_usd`, in USD."""
+        if value_usd <= 0:
+            return 0.0
+        return self.side_bps(value_usd, buy) * 1e-4 * value_usd
+
+    def fraction(self, d: float, equity_multiple: float) -> float:
+        """The charge for change `d` as a fraction of the station's equity,
+        ``notional x equity_multiple`` at the start of the bar."""
+        e = self.notional * equity_multiple
+        return self.usd(abs(d) * e, d > 0) / e
+
+    def record(self) -> dict:
+        return {"kind": self.kind, "schedule": self.schedule,
+                "venue": self.venue, "account_class": self.account_class,
+                "instrument": self.instrument, "as_of": str(self.on),
+                "known_by": str(self.known_by),
+                "share_price_usd": self.share_price_usd,
+                "notional": self.notional}
+
+
+def order_charge(symbol: str, *, as_of, round_trip: float,
+                 share_price_usd: Optional[float] = None,
+                 notional_usd: float = CREATION_NOTIONAL_USD, registry=None):
+    """The station's charge for a cell (F12 / CL-361 (a+)).
+
+    A cell the registry prices gets `RegistryCharge`, the registry per order.
+    Any other cell (a venue block, the declared interim) has one scalar
+    round trip and no size structure the estate has measured, so it gets
+    `spec_ensemble.ProportionalCharge(round_trip)`: the old arithmetic,
+    exactly. *Provisional reading (S10), surfaced in the F12 hand-off:* the
+    ruling names the registry; where there is none the scalar is charged as a
+    rate, never given a minimum nobody registered."""
+    from adaptive_apex.research.spec_ensemble import ProportionalCharge
+    from adaptive_apex.testing.cost_dial import (
+        CostDial, CostDialMisuse, resolve_cost_dial,
+    )
+    reg = registry if registry is not None else _default_registry()
+    try:
+        d = resolve_cost_dial(instrument=symbol, on=_day(as_of),
+                              notional_usd=float(notional_usd),
+                              share_price_usd=share_price_usd, registry=reg)
+    except CostDialMisuse:
+        d = None
+    if not isinstance(d, CostDial):
+        return ProportionalCharge(round_trip)
+    return RegistryCharge(
+        registry=reg, instrument=d.matched_as, venue=d.venue,
+        account_class=d.account_class, on=_day(d.as_of),
+        known_by=_day(d.known_by), share_price_usd=share_price_usd,
+        schedule=f"{d.schedule_id}@{d.schedule_version}",
+        notional=notional_usd)
+
+
 # ─────────────────────────────────────────────────────────── the fallback leg
 
 @dataclass(frozen=True)

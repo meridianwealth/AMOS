@@ -290,6 +290,10 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         regime_label=regime_label,
         # F05 (CL-43): the route as a FIELD of the row, never prose.
         route=route,
+        # F12 / CL-783 (I30 (3)): the weight form the strategy was FROZEN
+        # with, read off the strategy (never a literal), so K02's
+        # constant-field rule can see the trial row's form.
+        w_form=strategy.w_form,
         basis=(f"spawned from shape {binding.shape!r} via "
                f"{binding.map_version} (cutoff {binding.convention_cutoff}); "
                f"origin {origin}: {origin_reference}; tier {tier}"

@@ -194,6 +194,16 @@ RECORD_FIELDS = (
 #: version 1's fields is still refused.
 RECORD_FIELDS_V2 = RECORD_FIELDS + ("route",)
 
+#: F12 / CL-783 (I30 (3), HC-PERSIST-ASK; closure build order §18: *"`w_form`
+#: as the value the ensemble produced, never the default | the trial row and
+#: the pass row"*), 2026-11-17: the record's THIRD version — version 2 plus
+#: `w_form`, the weight form the spawned strategy was frozen with
+#: (`spawn.W_FORMS`), so K02's constant-field rule can see it. Read exactly as
+#: `route` is: a row written before this version carries no key and reads
+#: None; a reader that must tell "predates the field" from "not a spawn"
+#: reads the raw row's KEYS.
+RECORD_FIELDS_V3 = RECORD_FIELDS_V2 + ("w_form",)
+
 #: Shortest `basis` this module will accept.
 #:
 #: R1 — BASIS: **chosen a priori.** The ICMJE's own failure mode is not only a
@@ -477,6 +487,9 @@ class Trial:
     #: born by (`creation_route.ROUTES`); None for a trial that is not a spawn
     #: (a screen, a held-out batch) and for a row read from version 1.
     route: Optional[str] = None
+    #: F12 / CL-783: for a spawn's EPISODE trial, the weight form it was
+    #: frozen with (`spawn.W_FORMS`); None otherwise and for rows before V3.
+    w_form: Optional[str] = None
 
     @property
     def is_resolved(self) -> bool:
@@ -498,6 +511,7 @@ class Trial:
             "basis": self.basis,
             "retrospective": self.retrospective,
             "route": self.route,
+            "w_form": self.w_form,
         }
 
 
@@ -650,7 +664,9 @@ def read(path) -> tuple:
             result_summary=row["result_summary"],
             retrospective=bool(row["retrospective"]),
             # version 1 rows carry no `route` key (see RECORD_FIELDS_V2)
-            route=row.get("route"))
+            route=row.get("route"),
+            # rows before version 3 carry no `w_form` key (RECORD_FIELDS_V3)
+            w_form=row.get("w_form"))
     return tuple(folded.values())
 
 
@@ -696,5 +712,10 @@ def _append(path, row: dict) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({k: row[k] for k in RECORD_FIELDS_V2},
+        # version 3's `w_form` is read with `.get`: every row this module
+        # builds carries it (`Trial.as_row`); a version-2 row handed in by a
+        # gate's planted append (scripts/mc_cl88_pool_witness.py) writes None,
+        # which is the field's "not a spawn" value. Version 2's keys stay strict.
+        fh.write(json.dumps({**{k: row[k] for k in RECORD_FIELDS_V2},
+                             "w_form": row.get("w_form")},
                             ensure_ascii=False) + "\n")

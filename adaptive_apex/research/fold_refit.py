@@ -219,7 +219,8 @@ def station_net_on(sb, bets) -> Tuple[float, ...]:
         {k: list(v) for k, v in sb.positions.items()},
         dates=sb.station.dates, logret=list(sb.logret),
         cost=sb.station.cost, bets=bets, weighting=sb.weighting,
-        omitted=dict(sb.station.omitted) if sb.station.omitted else ()),
+        omitted=dict(sb.station.omitted) if sb.station.omitted else (),
+        charge=sb.station.charge),
         sb.split)
     keep = {d for d, _ in sb.dated}
     return tuple(st.net[i] for i, d in enumerate(st.dates) if d in keep)

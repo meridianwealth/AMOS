@@ -77,7 +77,16 @@ def test_gross_station_equals_the_average_of_gross_streams_and_net_is_never_dear
         omitted={"x": "twin"}).net)) for k, v in pos.items()}
     g = se.average_streams(gross_streams).returns
     n = se.average_streams(net_streams).returns
-    assert max(abs(st.gross[i] - g[d]) for i, d in enumerate(dates)) < 1e-12
+    # ~~assert max(abs(st.gross[i] - g[d]) for i, d in enumerate(dates)) < 1e-12~~
+    # *(Struck 2026-11-17, F12 / CL-362 RATIFIED, ledger 8e7c4dc9: the station
+    # earns the constant mix ln(1 + p(e^r - 1)), which is NOT the average of
+    # the members' log streams between 0 and 1. By concavity of the log it is
+    # never below that average, so S1 becomes an inequality plus the form.)*
+    prev = 0.0
+    for i, d in enumerate(dates):
+        assert st.gross[i] == se.constant_mix(prev, lr[i])
+        assert st.gross[i] >= g[d] - 1e-15
+        prev = st.positions[i]
     assert all(st.net[i] >= n[d] - 1e-15 for i, d in enumerate(dates))
 
 
@@ -91,14 +100,20 @@ def test_two_members_turning_in_opposite_directions_on_one_bar_pay_nothing():
         "a": dict(zip(dates, [0.0, -0.01, 0.01, 0.01])),
         "b": dict(zip(dates, [-0.01, 0.01 - 0.01, 0.0, 0.0]))}).returns
     assert st.positions == (0.5, 0.5, 0.5, 0.5)
-    assert st.net[1] == pytest.approx(0.5 * 0.01)       # no charge on d1
+    # ~~assert st.net[1] == pytest.approx(0.5 * 0.01)~~ *(struck 2026-11-17,
+    # F12 / CL-362 RATIFIED, ledger 8e7c4dc9: the half-long bar earns the
+    # constant mix; the CL-326 mechanism, no charge on d1, is unchanged)*
+    assert st.net[1] == se.constant_mix(0.5, 0.01)       # no charge on d1
     assert st.net[1] > old["d1"]
 
 
 def test_the_station_has_no_performance_parameter():
     params = set(inspect.signature(se.ensemble).parameters)
+    # *(2026-11-17, F12 / CL-361 (a+) RATIFIED, ledger 3070381a:)* `charge`
+    # joins the set. It is the cost model (the registry per order, or a rate)
+    # and reads no return, rank or score, so it is not a performance knob.
     assert params == {"member_positions", "dates", "logret", "cost", "bets",
-                      "weighting", "omitted"}
+                      "weighting", "omitted", "charge"}
     assert se.WEIGHTINGS == ("members", "bets")
 
 

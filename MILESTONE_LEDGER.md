@@ -105016,3 +105016,63 @@ FILES.
 *Dated note, 2026-11-17 (session amos-assistant) - three rulings by Hussain in the assistant session, "taking your recommendation cl729 split, register question and adoption of s4".* (1) CL-729 RE-CLUSTERED: CL-729 (R-CL729-1, the attention index's terms, still unruled and sent back for the four steps) is split out of F183-SHADOW-COMPARATOR-DEPLETION into its own cluster, so F183 holds the ruled CL-718 (re-ruled 13089836) and its build is no longer ruling-blocked; A2 asked it because fold_claim refused F183 as ruling-blocked by CL-729, and the two are separate rulings on separate code (A2's research 8b4f970e: CL-718's build does not touch attention_index's terms). (2) Register question NEW-req1117-1 APPROVED, "Is any OPEN item in any live fault or open-items register owned by nobody?", counted three ways (an OPEN CL row in no cluster; an OPEN non-CL item no OPEN clustered CL row carries; an OPEN hand whose holding session no longer runs), as proposed by live-review (governance/question_register/proposals/r20261111-b88fad4-NEW-unowned-open-items.md, landed 4fa2d460); live-review enters it by the register's own route. (3) R-CL733-1 RULED, option S4 (A4, F32; research/R-CL733-1-defer-four-step.md, steps 6d508076, f381505a, f70657a6, pre-registration 767b9a30 with the script frozen in it, results 7d45fd94): a due regime proposal whose series never covers its scoring window is bounded by its own window length H past its horizon; Rule A reads NOT_MET if the observed proposals alone fail, MET only if it still passes with every stopped proposal counted a loss, otherwise UNMEASURED naming them. Limits stated to him: the results artifact does not quote the pre-registration hash (the commits prove the order); under a steady flow at a 10% stop rate the bound reads UNMEASURED in about 78% of fair worlds; A4's unbounded tipping-point candidate is not break-tested and comes back as its own item. This replaces the defer-for-ever provisional. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-17 (session amos-assistant) - STANDING SPLIT RULE given by Hussain in the assistant session, "yes".* Where a ruling-pending row joined a live cluster by the F202 / CL-771 sweep (CL-772..816, 2026-11-17) leaves that cluster ruling-blocked while its other open rows are ruled or need no ruling, the row is split out into its own cluster through the door's helpers, citing this note, and left unheld (pooled); its ruling still comes to him through the four steps. Known cases today: CL-780 out of F32-REGIME-LOOPS-NOT-RUNNING (blocks A4's S4 build of R-CL733-1, 0ba0a135); CL-778 and CL-779 out of F128-UNPRICED-T2-REGISTRATIONS; CL-774 out of F01-JUDGE-VALIDATION-SET. Raised by A4 after A2's CL-729 split of F183 (same note 0ba0a135, item 1). A split is a re-cluster only: no row, cell or ruling changes. Tests: none run, a ledger note only.
+
+## Addendum 1291 — F12 / CL-361 (a+) and CL-362 (a) BUILT as Hussain ratified: the ensemble station earns the constant mix and pays each change of p-bar as one order at the registry for its own value at the station's running equity; CL-783 BUILT: `w_form` persisted on the trial row (record V3) and the judged row (session A8, worktree wt-A8)
+
+**What was ruled, and is now built.**
+- CL-361, RATIFIED (ledger 3070381a, "yes" to R-CL361-1 (a+)). Each change d of p-bar is ONE order of value |d| x E, where E is the station's own running equity at the start of the bar: the creation notional compounded by its own net stream. It is charged at the cost the registry resolves for that order's own value, per side (BUY or SELL_TO_CLOSE). This replaces addendum 814's "c/2 x the change ... and never more" for the station's net stream.
+- CL-362, RATIFIED (ledger 8e7c4dc9, "yes" to R-CL362-1 (a)). The station earns `ln(1 + p-bar (e^r - 1))`, computed exactly at p-bar 0 and 1, so a 0/1 path is `single_returns` bit for bit.
+- CL-559, RATIFIED (ledger 05878d63, "keep it"). 814 stands. Nothing is built for it; the re-read fires at 8 or more priced instruments in a family, on this ruled object.
+- CL-783 (I30 (3), HC-PERSIST-ASK; closure build order §18: "`w_form` as the value the ensemble produced, never the default | the trial row and the pass row"). Joined to F12 by amos-assistant on 2026-11-17.
+
+**Gap (R3), named before the build.**
+- Before this build the station charged a partial step a fraction of the minimum, where the market and the forward stage (R-F102-2) charge the whole minimum.
+- It also scored `p ln(1+r)`, which no book earns.
+- No store carried the strategy's `w_form`, so K02's constant-field rule could not see the form.
+- What the mechanism does that no check requires: it resolves the order edge's own registry per order at the size the station would trade at that moment, and it records on the judged object which charge and which return form the stream was computed under.
+
+**The build.**
+- `adaptive_apex/research/spec_ensemble.py`:
+  - `constant_mix`, exact at 0 and 1.
+  - `ProportionalCharge`: a cost with no size structure, charged as `round_trip/2 x |d|`, the old arithmetic exactly. It is a value, so two stations at one rate compare equal.
+  - `charged`: the net stream at the station's running equity, with `RUIN_FLOOR` = 0.1%. The floor was chosen a priori and pre-registered in research/R-F12-station-four-step.md §1 and §9.1. It is ratified with (a+) and read only where the charge depends on equity.
+  - `ensemble` takes `charge`.
+  - `Station` gains `charge`, `return_form` and `ruined_at`, and `record()` carries all three.
+- `adaptive_apex/research/cell_cost.py`:
+  - `RegistryCharge`: the registry resolved per order and per side, memoised on the cent. It is never a two-point decomposition, because R8 failed it at USD 0.068 an order on the US names.
+  - `order_charge`: a cell the registry prices gets `RegistryCharge`.
+- `adaptive_apex/research/station_doors.py`: `build(charge=)`. `priced` (CL-476's fill split) earns the constant mix per leg and charges the change at the running equity at the start of the fill's bar. `leave_one_bet_out` neighbours carry the station's charge.
+- `adaptive_apex/research/fold_refit.py`: `station_net_on` carries it too.
+- `scripts/loop_background.py`:
+  - `judge_survivor(order_charge=)` passes the charge to the station build.
+  - `run_cell_pipeline` passes `cell_cost.order_charge` for a `cost_source == "registry"` cell, and None (charged as a rate) for any other.
+  - It writes `row["w_form"] = strategy.w_form` beside `row["route"]`.
+- `adaptive_apex/research/trial_registry.py`: `RECORD_FIELDS_V3` = V2 + `w_form`, added exactly as `route` was. Rows before V3 read None.
+- `adaptive_apex/research/spawn.py`: the EPISODE trial carries `strategy.w_form`, read off the strategy and never a literal.
+
+**Proof.**
+- `tests/test_f12_station_aplus.py`: 12 collected, 12 passed. Run against `git archive HEAD` (no checkout), 11 fail and the 0/1 twin passes. Two of the 11 fail on the old arithmetic itself: the fractional-p plant, where the constant mix differs from p r, and the partial-change minimum. The other nine fail because the mechanism is absent on HEAD.
+- What the tests pin:
+  - the registry charge reproduces the cell's scalar exactly for a whole round trip at USD 5,000 (I1);
+  - I6 (frozen equity is (a));
+  - I7 (each charge is registry(|d| x E_{k-1}) / E_{k-1}, recomputed from the emitted stream);
+  - the ruin floor;
+  - the fill split;
+  - the plateau neighbours;
+  - the V3 trial row and the V2 twin.
+- Registry lookups were measured at about 20 µs each (5,000 fresh resolutions in 0.09 to 0.14 s), so a per-order charge costs the judge nothing material.
+- Tests moved by ruling, each edited by function identity with a dated strike:
+  - `tests/test_f12_station.py`: S1's gross equality becomes the form plus Jensen's inequality, since the constant mix is never below the average of log streams. The opposite-directions bar earns the constant mix, and the no-charge mechanism is unchanged. `charge` joins the parameter set: it is a cost model and reads no return. 32 collected before and after (with `tests/test_cl584_one_point_station.py`).
+  - `tests/test_trial_registry.py::test_every_row_carries_every_field`: the current version is V3. 25 collected before and after.
+- `tests/test_fill_convention.py`'s source pin `fills=fill_plan)` holds unchanged: the code orders its keywords to keep it, and the pin was not edited.
+- Focused (`tools/suite_time.py focused --run`, 9 changed paths): 2,275 collected, 2,272 passed, 2 failed, 1 skipped. The two failures were the trial-record pin and the fill-plan pin above; both were fixed, and their five files re-run read 115 collected, 115 passed. The baseline focused run overlapped the edits and is not counted as a before.
+
+**Provisional (S10), for Hussain through amos-assistant.** The ruling names the registry. On a cell the registry cannot price (a venue block or the declared interim, 94.6% of judged rows, R-F12-station-open-rows §6 M-B), the scalar is charged as a rate, `ProportionalCharge`, and no minimum is invented. So those cells change only by CL-362's form. Recommendation: keep it. A minimum on an unregistered instrument would be a new number in a decision path, and the interim is declared UNMEASURED (R4 clause (c)).
+
+**Owed, not yet run: the pre-registered re-judge** (research/R-F12-station-open-rows.md §9: the 3 G1 passes and the 25 one-door rows under the ruled charge, with flips reported both ways, adopted regardless of count). It is the next step on this hand. The harness is `scripts/counterfactual_cost_rejudge.py`'s sandbox and fence, adapted to judge the STATION at the row's own cost source. The rows stay unmarked until it is recorded.
+
+**Drill steps.** Steps 2-10 and 13-15 are in research/R-F12-station-open-rows.md and research/R-F12-station-four-step.md (pre-registrations 4c3cd391, 1883c458, 48444b77 corrected c36fb1a4; results a9335a96, 69e83194, a652d813). Plants and twins were run directly.
+
+RULINGS: three ratified by Hussain 2026-11-17 (CL-361 (a+) 3070381a; CL-362 (a) 8e7c4dc9; CL-559 keep 814 05878d63); none asked; one provisional, the unregistered-cell rate reading above, to amos-assistant.
+
+FILES: adaptive_apex/research/spec_ensemble.py (module docstring, `RETURN_FORM`, `RUIN_FLOOR`, `ProportionalCharge`, `constant_mix`, `charged`, `Station`, `ensemble`); adaptive_apex/research/cell_cost.py (`RegistryCharge`, `order_charge`); adaptive_apex/research/station_doors.py (`build`, `priced`, `leave_one_bet_out`); adaptive_apex/research/fold_refit.py (`station_net_on`); adaptive_apex/research/trial_registry.py (`RECORD_FIELDS_V3`, `Trial`, `read`, `_append`); adaptive_apex/research/spawn.py (`spawn`); scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`); tests/test_f12_station_aplus.py; tests/test_f12_station.py; tests/test_trial_registry.py; `MILESTONE_LEDGER.md` (this addendum).
