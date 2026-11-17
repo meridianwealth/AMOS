@@ -543,3 +543,43 @@ Nothing changes in the judge until he rules.
   2. The cell's next live judgement is its only route to a pass, linked to the refused row and deflated for it.
   3. CL-759 becomes moot under this rule, and a test pins it.
   4. Unchanged: weekly BHY at q 0.05, and the closed decision stands.
+
+*Dated addition, 2026-11-17 (session A3), CONDITION (b) MEASURED: the basket's net power after each member's own fee, on the cost registry (ruling f5c169cc, condition b).*
+
+- **Pre-registration.** `scripts/mc_cl697_basket_net_cost.py` was committed BEFORE its first run, smoke included: 1b8c545f (sha256 1846322b…5d87). One construction fix after the smoke, before any full run: `--quick`'s edge pool 60 -> 80 (a pi 0.10 batch draws 61 edges without replacement), commit 512f533b (sha256 683bf7d5…f1ff). The full sizes, gates, plants and decision rule are unchanged. The artifact `artifacts/mc_cl697_basket_net_cost.json` (sha256 d14a568f…7067) carries the script sha 683bf7d5.
+- **What a member pays** (derived from data: `cell_cost.registry_cost` at USD 5,000/B, default registry as of 2026-11-17, US names at the last cached close; median per group; DOL.TO, IMO.TO, STN.TO, TIH.TO unpriced and left out):
+
+  | Group | B=1 | 2 | 3 | 4 | 5 | 7 | 10 (bps round trip per member) |
+  |---|---|---|---|---|---|---|---|
+  | us_equity (29) | 21.2 | 22.6 | 24.0 | 25.4 | 26.8 | 29.6 | 33.8 |
+  | other_equity | 64.9 | 71.0 | 80.5 | 86.5 | 91.9 | 110.2 | 138.6 |
+  | fx (4) | 14.7 | 22.7 | 30.7 | 38.7 | 46.7 | 62.7 | 86.7 |
+  | commodity (1) | 17.5 | 25.5 | 33.5 | 41.5 | 49.5 | 65.5 | 89.5 |
+  | crypto (2) | 180.0 | flat | | | | | 180.0 |
+
+- **How often it is paid** (derived from data: the live judge's own `cost_speed_limit` door, tau = SR drag a year per unit round trip, over 843 daily rows of `bg_failures.jsonl` and `bg_passes.jsonl`, sorted-values sha 5ecc5c09): p50 55.71, p90 106.72. So at p50 a single US name loses 0.12 SR a year to its fee, at B=4 0.14; an fx member 0.08 at B=1 and 0.22 at B=4; other equities 0.36 and 0.48; crypto 1.00 at every B.
+- **Runs.**
+
+  | Run | G1 gross B* (rho .1 / .2; parent 4 / 4) | G2 | G3 | exit |
+  |---|---|---|---|---|
+  | fixed 20261117 | 3 / 4 | holds | holds | 0 GREEN |
+  | fresh 20261118 | 3 / 4 | holds | holds | 0 GREEN |
+  | `--plant-full-notional` | 3 / 4 | **RED**, 4 groups flat in B | holds | 1 (RED, as planted) |
+  | `--plant-gross` | 3 / 5 | holds | **RED**, 5 groups | 1 (RED, as planted) |
+
+- **The pre-registered verdict (tau p50, gross s 0.5, pi 0.10), identical on both seeds: NOT VIABLE for every group.** No B <= 10 reaches true pass 0.80 at either rho. The rule's own second question: a single name is also far below 0.80 net (0.00-0.09 on both seeds, against 0.15-0.16 gross at B=1), so a Sharpe-0.5 edge is lost to its fee whether or not it is basketed. A daily rule at the median turnover loses 0.08-0.12 SR a year to its fee unbasketed. **The basket still helps where the fee barely scales:** us_equity climbs to 0.715 at B=10 (rho 0.1). **Where the flat fee dominates, it does not:** fx and commodity peak at B 2-3 (0.10-0.22) and fall after, because each added member's fee grows faster than diversification gains.
+- **Reported beside, deciding nothing.**
+  - At gross s 0.75 (tau p50, pi 0.10): B*_net is **2 at both rho** for us_equity, fx and commodity, on both seeds. None for other_equity and crypto.
+  - At tau p90 or pi 0.02, s 0.5: None everywhere.
+  - The `--plant-full-notional` run is also the counterfactual of a fee that does NOT scale with the order: fx and commodity would reach 0.80 at B 5 (rho 0.1), US at 10. The per-member fee is what removes them. That run is a plant and decides nothing; it says the size of condition (b)'s effect.
+- **Break-test (the seven items).**
+  1. Reused holdout: unchanged from the parent; nothing new is read.
+  2. Hindsight labels: none, the truth is planted.
+  3. Small N: 300 edge cells per config (se about 0.023 at 0.80). The best net true pass at s 0.5 (fixed seed) is us_equity 0.715 at B=10 (rho 0.1) and 0.434 (rho 0.2); fx 0.22 at B=3 and 0.13 at B=2; commodity 0.16 and 0.10 at B 3 and 2; other_equity and crypto about 0. **us_equity at rho 0.1 is near the line**, three se short, and is the one verdict a larger B or a cheaper fee could move.
+  4. Uncounted trials: the groups are the registry's priced instruments, not a chosen basket; condition (a) still governs choice.
+  5. Cost differences: this IS the cost leg. Its limits: impact at USD 5,000/B is the registry's model, not a measurement; turnover per member is taken equal to the single cell's; nulls carry no fee (conservative for power).
+  6. A settled ruling it re-opens: the size 4 of f5c169cc was conditional on this measurement; the condition is what is reported, not a re-ask.
+  7. An existing module it duplicates: none; it imports the parent's worlds, reading and step-up, and `cell_cost.registry_cost`.
+- **Against.** Frazzini, Israel & Moskowitz (2018), B, AQR sells factor funds whose viability is that paper's conclusion: real costs "an order of magnitude smaller than previous studies suggest". Its own scope (FIM 2012 p.12) is a large liquidity-providing arbitrageur, and Chen & Velikov (2023), A, reply that limit orders carry adverse selection; neither moves a small taker account's per-order minimum. Quoted via `research/F10-literature-leg.md`; not re-read this session. Novy-Marx & Velikov (2016), A, supports charging by turnover, which is the door's formula used here.
+- **Agreement:** code (the live door's tau and the registry's fee at N/B), the ruling (size 4 from gross worlds) and the research (costs scale with turnover; per-order minimums bite at small size) agree that the gross size does not survive fees at s 0.5. Where they disagree is the cause: the gross research treats breadth as free, and the registry shows it is nearly free for US names (+4 bps at B=4) and not for fx or commodity (x2.6 at B=4), so the lane's worth is per group, never pooled.
+- **The ask (one, to amos-assistant).** Condition (b) reads NOT VIABLE at the ruled edge size for every group, and it is the fee structure, not the lane. Recommendation: do not adopt 4; adopt **B = 2** for us_equity, fx and commodity (net power 0.80 for a gross 0.75 edge, both seeds), and no basket for other_equity and crypto at the creation notional. A larger basket notional (fees amortize) is named and not measured. Nothing in the judge changes until he rules.
