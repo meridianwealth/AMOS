@@ -103774,3 +103774,64 @@ LEFTOVERS: CL-631's J8 cause not located — `CL-631`
 
 RULINGS: none owed. CL-753's cell reads eng, no.
 FILES: adaptive_apex/governance/promotion.py; tools/carried.py; tests/test_cl753_carried_follows_fold.py; config/promotion_carried.json; research/R-CL753-carried-follows-fold.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1267 — F149 CL-616 role 4 of 7, the RESEARCH LEG, ENTERED in the registry as Hussain ruled it ("yes", ledger 7ed71b49), and rendered as the ONE definition file `research-leg.md` that a builder calls by name; placing it under .claude/agents is Hussain's act (session A1, worktree wt-A1; 2026-11-17)
+
+**The ruling, carried, not restated.** The dated note of 2026-11-17 (ledger 7ed71b49) rules role 4's definition: `research/R-CL616-role-4-research-leg.md` section 5. It adds, from Hussain's question "but whats their name and how do they get called?", three things:
+- the role is named research-leg;
+- it is invoked by that name from ONE shared definition file holding these rules (none exists today), so a builder writes only the four-part brief;
+- it stays a helper inside the builder's session, with no board place and no memory.
+
+The build is A1's, under F149: the definition file and the role register entry.
+
+**What was built (commit 81be6c4d).**
+- **`adaptive_apex/governance/agent_roles.py`.**
+  - `RESEARCH_LEG_BRIEF` carries section 5's rules as the leg's instruction:
+    - one question, informs and never decides, writes nothing;
+    - the caller's four-part brief, with the leg naming any missing part before it starts;
+    - retrieval, never memory: "cite a source only if it was fetched in this run, with its URL";
+    - depth, the addendum 411 grade, the figure with its conditions, the verbatim sentence and the scope for every source;
+    - a source against, or "none found, searched: <queries>";
+    - a second-hand figure flagged, and "unsourced: <why>";
+    - "State no confidence";
+    - primary sources first;
+    - no recommendation to adopt, and the eight HALT classes.
+  - **Left out on purpose:** the caller's duty to re-fetch a citation before a decision rests on it. That is section 9's decision 2, not yet ruled.
+  - The `research_leg` entry:
+    - tools: read, search, list and web; writes nothing; HALT on all eight classes;
+    - tier `review`, runner `in_session`, replay `RP-RES-1`. These are the note's stated defaults for decisions 3 and 4, not yet ruled, so the role reads **PROVISIONAL** (S10).
+  - `RP-RES-1` is registered as proposed, from section 6, with no bar. So `assign` refuses every model, and the rendered file says `model: inherit`: the caller's model, as the ruled definition says.
+  - `research_leg` leaves `NAMED_UNDEFINED`.
+  - **What it does that no check requires (R3): a ruled web grant, not an exemption by name.** `web` is a WRITE tool in this registry, because a fetch can carry data out, and a read-only role holding it was refused.
+    - A new field, `AgentRole.web_ruling`, cites the ruling that grants `web`. `validate` admits `web` alone, and only when that field is set.
+    - Every other write tool stays refused, and a read-only role with web and no cited ruling is still refused.
+    - This is the trifecta guard of role 6's note (section 7), held in code: the leg reads our files and the web, and it has no write channel but its reply.
+- **`adaptive_apex/governance/role_adapters.py` and `tools/agent_roles.py`.** `render` and `check` take `--role`, repeatable, to render or check ONE role's file. The stamp's digest is still the whole registry's, so a placed file reads STALE whenever any role moves.
+
+**The definition file (rendered, not placed).** `py -3.14 tools/agent_roles.py render --vendor claude --role research_leg --out <dir>` writes `research-leg.md`. Its frontmatter, verbatim:
+- `name: research-leg`
+- `tools: Read, Grep, Glob, WebFetch, WebSearch`
+- `disallowedTools: Write, Edit, Bash, PowerShell, NotebookEdit, Agent`
+- `model: inherit`
+- `permissionMode: dontAsk`
+
+`check` reads it "MATCHES the registry". Claude Code finds a sub-agent by name from `.claude/agents/`. A file there is live for every running session at once, so the module refuses to write there (addendum 980's precedent), and placing it is **Hussain's typed act**. Two commands do it, in this tree:
+1. `py -3.14 tools/agent_roles.py render --vendor claude --role research_leg --out .tmp_rl`, then copy `.tmp_rl/research-leg.md` to `.claude/agents/research-leg.md`;
+2. `py -3.14 tools/agent_roles.py check --vendor claude --role research_leg --out .claude/agents`, which must read "MATCHES the registry".
+
+The file is then committed through `tools/safe_commit.py`, which brings it to every worktree on its next sync. **Until he places it, a builder cannot call research-leg by name.**
+
+**Tests.**
+- `tests/test_cl616_research_leg.py`, new, 7 tests: four plants and three twins, all seven RED on HEAD before the entry.
+- `tests/test_cl616_role_registry.py`: 67 collected and passed before. One test was edited by function identity, `test_every_registered_role_is_sound_and_read_only`: its non-coordinate read-only clause now admits `web` only where `web_ruling` is set. That is the invariant the ruling changed, and the test is not relaxed for any other tool.
+- After the edit: 74 collected and passed across the two files.
+- `scripts/mc_cl616_role_registry.py`: "0 clause(s) fail".
+- Focused (FIX_DRILL 2026-11-13, `tools/suite_time.py focused` with scanners, 44 files for the 5 changed paths): 862 collected, 862 passed.
+
+**A slip, recorded (step 23).** The first focused run was started on a selector list my `grep` read as empty, because the selector indents its lines. An empty argument list makes pytest run the WHOLE suite: the trap in session memory ("sed empty match runs whole suite"). It was stopped with TaskStop at once, and no worker survived (checked by command line). The re-run aborts unless the list holds the selector's 44 files.
+
+**Not done here, stated.** Role 3, the monitor and analyst, is ruled whole (e7e94174, 61821c88), but it was not asked to be entered in this hand. Entering it is the same shape (`live_review`, separate_session, RP-MON-1 at no bar) and is ready when asked.
+
+RULINGS: none asked. Decisions 2 to 4 of role 4 follow through amos-assistant, one at a time. PROVISIONAL: tier review, runner in_session and RP-RES-1, each the note's stated default, until decisions 3 and 4 are ruled.
+
+FILES. `adaptive_apex/governance/agent_roles.py`, `adaptive_apex/governance/role_adapters.py`, `tools/agent_roles.py`, `tests/test_cl616_research_leg.py`, `tests/test_cl616_role_registry.py` (one test, by identity), `MILESTONE_LEDGER.md` (this addendum).
