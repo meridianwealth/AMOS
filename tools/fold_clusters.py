@@ -1544,7 +1544,7 @@ CLUSTERS = (
     Cluster(
         key="F119-S28-RELEASE-FLOW",
         mechanism="ARCH-06 section 28 v1.7 integration and release flow: the live-ready line and its promotion gate, the session-to-tree binding and the route refusals naming 28.F, the one worktree tool, and the nightly readers that detect what one account cannot prevent",
-        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737"),
+        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737", "767"),
         founded_on=("426", "427", "428", "429"),
         files=("adaptive_apex/governance/promotion.py", "tools/promote.py", "tools/release.py", "adaptive_apex/governance/session_binding.py", "tools/assignments.py", "tools/safe_commit.py", "tools/fold_claim.py", "adaptive_apex/governance/live_root.py", "adaptive_apex/governance/worktrees.py", "tools/worktree.py", "adaptive_apex/health/release_promotion.py"),
         tier=1,
@@ -1562,7 +1562,7 @@ CLUSTERS = (
     Cluster(
         key="F121-AGENT-LAW-HOOKS",
         mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
-        rows=("446", "447", "448", "451", "458", "763"),
+        rows=("446", "447", "448", "451", "458"),
         founded_on=("446", "447", "448"),
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,
@@ -1796,9 +1796,9 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630", "690"),
+        rows=("616", "618", "619", "630", "690", "763"),
         founded_on=("616",),
-        files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents"),
+        files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py"),
         tier=2,
         note="Hussain 2026-11-10 'yes' to logging and handing it; held for his named session. PARKED UNTIL STAGE 1 EXITS (Hussain 2026-11-12, ledger note of that date): agent passports, one OS-enforced identity per role (an AppContainer per daily role, the throwaway Hyper-V VM kept for the untrusted-code replay, and the rule that code an agent wrote never runs wider than its writer), research/R-AGENT-PASSPORTS.md; not expanded further now, to be taken up after Stage-1 exit. DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree; this declares what a role may do and at which model tier, whichever tree it runs in; F121-AGENT-LAW-HOOKS: F121 enforces forbidden shell forms for every session alike; this defines per-role authority, tools and model tiers, vendor-neutral; F144-BUILDER-OF-CARRY: F144 is who builds a carried row; this is the registry of roles and their qualifying tests, not the carry route.",
     ),

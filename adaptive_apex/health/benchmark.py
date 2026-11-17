@@ -2036,6 +2036,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's own significance test runs above its nominal size with the true
     # count
     "CL-766": "K00:measured",
+    # a parked terminal (registry parkedJobId) was never designed into the
+    # namesake reading
+    "CL-767": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
