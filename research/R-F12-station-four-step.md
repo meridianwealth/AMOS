@@ -287,7 +287,7 @@ The sources were re-read 2026-11-17. Full text: AMKS 2015 (arXiv 1306.2802), Chr
   - Evidence: closer to the units-held book on 114 of 135 cells, biased on 19 against today's 62, and identical at 0/1.
   - (b) ties creation to R-F102-1 and copies the book's arithmetic. (c) keeps a conservative bias of -7.75 bp a year in the median.
   - Built together with CL-361, on one stream.
-- **R-CL559-1: recommend leaving 814 standing**, with the re-read at 8 or more priced instruments a family **run on the ruled object with (a) and (a)**, after 361 and 362 are ruled. This run shows that today's charge moves the station by about the size of the effect M2c/M11 measured.
+- **R-CL559-1: recommend leaving 814 standing**, with the re-read at 8 or more priced instruments a family **run on the ruled object with (a) and (a)**, after 361 and 362 are ruled. ~~This run shows that today's charge moves the station by about the size of the effect M2c/M11 measured.~~ *(struck 2026-11-17, before section 7's run: addendum 814's effect is a COST LINE, pooling overtaking the ensemble at 24 bps, not a return shift in bp a year, so the two were never comparable. Section 7 measures the shift itself, descriptively.)*
 
 ## 6. Pre-mortem, Agreement, Simulation
 
@@ -299,3 +299,89 @@ The sources were re-read 2026-11-17. Full text: AMKS 2015 (arXiv 1306.2802), Chr
   - CL-362: the sim and Booth & Fama agree. Hallerbach bounds the claim, and 19 residual cells are its trace.
   - CL-559: unchanged. A measurement of another object at another charge cannot overturn 814.
 - **Simulation leg:** done, as pre-registered (section 0), with the departures in section 1.
+
+## 7. Second pre-registration: the REFINED set of section 5, simulated after break-test, research and refine
+
+*Dated 2026-11-17, written and committed BEFORE `scripts/mc_f12_station_refined.py` first runs. Hussain's
+order for the four-step method is break-test, research at the breaks, refine, THEN simulate the refined set
+(amos-assistant relaying it, 2026-11-17). Sections 0-2 simulated the options BEFORE sections 3-5 broke and
+refined them, so section 5's proposals were never simulated as refined. This section does that. It is not
+edited after its commit except by dated strike.*
+
+### 7.1 The refined set, as simulated
+
+- **R-CL361-1 refined = (a), the per-change charge, in the form a build would run:** each change of p-bar
+  is one order. It is charged a DECOMPOSED per-side cost `C(v) = F + k x v`. F and k are derived per
+  instrument and side from the registry at two sizes, USD 1,000 and USD 12,500 (the estate's cited
+  extremes, section 0.1). The minimum is charged once, inside F, never again inside k. This is section
+  6's pre-mortem ("the build must decompose the cost ... and pin it") made into the thing tested.
+  The registry resolved at each order's own value, `(a)reg`, is run beside it as the reference.
+- **R-CL362-1 refined = (a), the constant mix `ln(1 + p-bar x r)`**, now on ONE stream with CL-361's
+  charge, as section 5 says the build would be ("built together with CL-361, on one stream").
+  The joint refined judge is **J = (a)reg + constant mix**: the proposal's substance, charged at the
+  registry at each order's value. **Jd = (a)-decomposed + constant mix** is the build's form. The rules
+  below decide on J; Jd's figures are reported beside it, and R8 decides which form the build may use. Today's joint judge is **T = (c) linear at the
+  5,000 all-in rate + `p ln(1+r)`**.
+- **(b), the band, is NOT simulated.** Section 3 dropped it from the ask and recorded it as a possible E.
+  Stated before the run.
+- **The refinement "(a) is exact at the size it is told"** (section 3) is tested directly: J judged at
+  notional N against the book at N, for every N.
+- **CL-559** is not an option to simulate: it is "leave 814 standing, re-read later". Its one measurable
+  sentence is reported descriptively as M10, with no decision on it.
+
+### 7.2 Data, harness, and what is inherited from section 1 (declared before the run, so not departures)
+
+- **Cells and sizes:** section 0.1's cells, sizes and run day (2026-11-17), the live cache read-only.
+- **The book:** R-F102-1's units-held book, each order charged at the registry at its own value.
+- **Inherited from section 1 and fixed here before the run:**
+  - the ruin floor (0.1% of start; the book books the loss to the floor and stops);
+  - the held-weight path carried one entry past the end;
+  - I2 skips a ruined book;
+  - the `--plant-skip-small` threshold of 0.30.
+
+  Each is part of the harness from the start of this run. None is a departure.
+- **No departure is allowed after the run.** If the clean run crashes or reads RED for a harness reason,
+  that run is VOID: it is recorded as void in section 8, and a new dated pre-registration is committed
+  before any rerun. No threshold, plant or rule below is changed after any figure has been seen.
+
+### 7.3 Metrics and decision rules, fixed now
+
+- **M1-J (CL-361 and CL-362 together, primary).** At N = 5,000 on the 108 IBKR cells, J and T against
+  the book, scored by section 0.3's M1 pass rule and its M2 flips.
+  **Rule RJ:** recommend the joint refined set (J) if J passes on at least T's count plus 5, and has no
+  more lenient flips than T. Otherwise the ask says the refined set does not clear today's, with the
+  figures.
+- **M7 told-size exactness (the refinement's claim).** For each N in {1,000; 2,500; 5,000; 12,500}: J
+  judged at notional N against the book at N, on the cells whose book at N is NOT ruined.
+  **Rule R7:** the claim "(a) is exact at the size it is told" stands at N if J passes M1 on at least 95%
+  of those cells AND the median |shortfall| is at most 1 bp a year. If it fails at any N, the claim is
+  withdrawn from the ask at that N, and the ask says so.
+- **M8 decomposition (the build's form).** For every order Jd places, on every cell and size, the gap
+  |C(v) - registry(v)| in USD.
+  **Rule R8:** the decomposed form is sound for the build if the maximum gap is at most USD 0.01 an order
+  (a cent, chosen a priori as the registry's own display precision) on every instrument. Otherwise the ask
+  says the build must resolve the registry at each order's value, not decompose, and names the
+  instrument and the largest gap.
+- **Jd beside J:** M1-J and M7 are also computed and reported for Jd. No rule reads them.
+- **M6 (CL-362), re-run unchanged** from section 0.3 on all 135 cells, with **R362** unchanged.
+- **M9 ruin.** Books ruined per size, unbanded only. A stated finding, no decision.
+- **M10 (CL-559, descriptive only).** At N = 5,000, per IBKR cell, J's annualised net mean minus T's, in
+  bp a year: the median and the inter-quartile range. Nothing is decided on it, and it is compared with
+  no figure from addendum 814 (struck above).
+
+### 7.4 Invariants and plants (each plant must turn its check RED)
+
+- **I1 the 0/1 twin:** on each cell's cited 0/1 path at N = 5,000, J equals T to 1e-12 a bar. A whole
+  order costs registry(5,000) either way, and the two forms agree at 0/1. Jd is NOT held to I1: its gap is
+  R8's question.
+  Plant `--plant-cm-form`, as before.
+- **I2 order count:** J counts exactly the book's orders at 5,000 on every non-ruined cell.
+  Plant `--plant-skip-small` (0.30).
+- **I4 determinism:** `--twice` reads identically.
+- **I5 decomposition gate:** R8 is computed by the script. Plant `--plant-double-min`: C(v) charges F
+  twice. R8 must read FAIL under the plant, and the clean run's R8 is whatever the data says.
+- There is no randomness and there are no seeds, as in section 0.4.
+
+Script: `scripts/mc_f12_station_refined.py --run-on 2026-11-17 --cache-dir <live cache>`.
+Record: `artifacts/mc_f12_station_refined_2026-11-17.json`.
+
