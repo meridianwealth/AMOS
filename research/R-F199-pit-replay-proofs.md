@@ -469,3 +469,81 @@ straddles F. For O1, O2 and R1, measure how biased the replay figure is in the
 span each labels ADMISSIBLE, against the world's known truth. Also measure R1's
 power at the unseen-span lengths we will actually have (60, 120, 250 bars). The
 bar for "the label is honest" is fixed in the pre-registration, before the run.
+
+### Step 4a — PRE-REGISTRATION (committed BEFORE `scripts/mc_f199_cl59_admissibility.py` exists)
+
+**Script:** `scripts/mc_f199_cl59_admissibility.py`, with an `R24` literal.
+**Seeds:** a fixed seed 20261117 and a fresh seed 20261118. Both are reported,
+and a verdict must hold on both.
+
+**Worlds.** 2,000 daily bars each, log-normal, daily sigma 0.012 (chosen a
+priori: the order of an equity daily volatility; the label question does not
+depend on it). Two world kinds, 200 worlds of each per seed:
+
+- NULL: drift 0;
+- EDGE: a trend regime in which ts_momentum has a true positive edge (drift
+  0.0004 in alternating 250-bar up and down regimes).
+
+The reserved window is the last 25% (bars 1500 to 1999), matching §46.9.
+
+**Design (the selection CL-59 is about).** At fix bar F, a "designer" picks the
+best of K = 12 ts_momentum lookbacks (20, 30, 40, 60, 80, 100, 126, 150, 189,
+210, 230, 252) by Sharpe on bars [0, F). That is family-level selection on the
+history up to F, the reserved window included. F = 2000 - U, for the unseen
+lengths U in {60, 120, 250}. **Truth:** the chosen rule's Sharpe on a fresh
+20,000-bar continuation of the same process (the world's known future).
+
+**The replay figure** is the annualised Sharpe of the chosen rule's paper
+returns, computed through the SHIPPED engine `pit_replay.replay_window` /
+`step_paper` on the span each policy labels ADMISSIBLE, so the simulation runs
+on the shipped path.
+
+**Policies, each giving the span it labels ADMISSIBLE:**
+
+- **O1:** the shipped `pit_replay.admissibility`, with the reservation written
+  at the cell's first visit (CL-721), which is the design look. ADMISSIBLE =
+  the whole reserved window.
+- **O2:** O1 with `reserved_on` required to be at or before the family's fix.
+  The reservation is written after the fix, as in the estate, so the span is
+  empty.
+- **R1:** bars after the family's LAST fix, that is [F, 2000).
+
+**Pre-registered verdicts:**
+
+- **V1, honesty.** A policy's label is HONEST iff, over EDGE and NULL worlds
+  pooled, the mean of (replay Sharpe on its span) minus (truth) lies within
+  +/- 0.10 annualised Sharpe, AND its 95% interval (mean +/- 1.96 standard
+  errors) contains 0. The 0.10 is CHOSEN A PRIORI: one tenth of the 1.0 order
+  of a passing cell's Sharpe (`R-CL57-59-pit-replay.md` §2's pass cells, +0.32
+  to +1.21), small enough that a label passing it adds no material
+  overstatement. An empty span is reported as **UNINFORMATIVE**, not honest.
+- **Expected, written down so the run cannot move it:** O1 DISHONEST (biased
+  upward, because selection was done on the window); O2 UNINFORMATIVE; R1
+  HONEST at every U.
+- **V2, power (reported, no bar):** for R1 at each U, the fraction of EDGE
+  worlds whose unseen-span replay Sharpe is above 0, and the same fraction for
+  NULL worlds.
+- **V3, E1 sanity (reported, no bar):** the mean of (seen-span Sharpe minus
+  unseen-span Sharpe) per world kind. It should be positive where selection
+  happened, which is the decay S3 measures.
+
+**Plants (each must read RED on the run):**
+
+- **P1, a fix git cannot see:** a REDESIGN at F2 = F + U/2, re-picking the
+  best lookback on data up to F2, while R1 is fed the FIRST fix F. R1's span
+  then holds U/2 bars the redesign saw, and V1 must read DISHONEST. This is
+  pre-mortem (i) of step 3: the case where R1's fix is too early.
+- **P2, the two-clock O1:** O1 with a data-dated look on a vendor-stopped
+  series (the look dated at the series' last bar, earlier than the wall-dated
+  reservation). It must read CONTAMINATED for a reason that is not the order
+  of design and window: the step-1 B1a defect, reproduced on the shipped
+  `admissibility`.
+
+**Green twin:** R1 with the last fix (F2) on the same P1 worlds reads HONEST.
+
+**Scenario check after the run:** each break of steps 1 and 2 (B1a, B1b, B2b,
+B3a) is checked against the worlds for whether it is represented. A break no
+world represents is named as uncovered.
+
+**Nothing in this pre-registration changes after the run.** Results are
+appended as step 4b.
