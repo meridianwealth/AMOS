@@ -611,3 +611,41 @@ Carried from earlier sections: item 4 (a basket chosen after returns is an uncou
 - US worlds need rho 0.3 (the measured p75 is 0.37), and fx worlds rho 0.0;
 - the deciding quantity must not lean on one chosen edge size. The next pre-registration decides on the smallest gross Sharpe each option makes findable at 0.80, not on power at a single s;
 - larger notional is simulated as a reported arm that cannot be chosen.
+
+*Dated addition, 2026-11-17 (session A3), THE REPLACEMENT SIZE, step 4: the pre-registered decision run.* The script `scripts/mc_cl697_basket_size_decide.py` was committed before its first run, smoke included: 18a2471d (sha256 bf3866d6…9766). Its artifact `artifacts/mc_cl697_basket_size_decide.json` cites `prereg_commit` 18a2471d, and the fresh seed's artifact (written to the scratchpad) does too. No construction change was made after the smoke.
+
+- **Runs:**
+  - fixed seed 20261117 GREEN (exit 0);
+  - fresh seed 20261118 GREEN (exit 0);
+  - `--plant-full-notional` RED (G2: us_equity and fx fees flat in B);
+  - `--plant-untradeable` RED (G3: 4 fx admitted, want 2).
+  - G1 held: with no fee, US MDS80 at rho 0.3 falls 0.8, 0.7, 0.6, 0.6, 0.6, 0.5, 0.5 for B = 1, 2, 3, 4, 5, 7, 10.
+- **MDS80, the smallest gross Sharpe findable at 0.80 net** (WFR/BHY, pi 0.10, deciding rho), fixed seed / fresh seed:
+
+  | Group (rho) | B=1 | 2 | 3 | 4 | 5 | 7 | 10 | Decided |
+  |---|---|---|---|---|---|---|---|---|
+  | us_equity (0.3) | 0.9 / 1.0 | 0.8 / 0.8 | 0.8 / 0.8 | **0.7 / 0.7** | 0.7 | 0.7 | 0.7 | **B = 4** (tie to the smaller) |
+  | fx (0.1) | 0.9 / 0.9 | **0.7 / 0.7** | — | — | — | — | — | **B = 2** (EURUSD + CHFZAR) |
+  | commodity (0.1) | 0.9 / 1.0 | — | | | | | | **B = 1** (no basket exists) |
+  | other_equity (0.1) | 1.2 / 1.2 | — | | | | | | **B = 1** |
+  | crypto (0.1) | none <= 1.2 | — | | | | | | **no lane** at 180 bps |
+
+- **Reading.**
+  - The ruled 4 HOLDS for US names under the s-free criterion, at the measured, higher correlation. A basket of 4 makes a gross 0.7 edge findable where a single name needs 0.9-1.0. Beyond 4, the fee eats what diversification adds, at this grid's resolution.
+  - fx can basket only its 2 tradeable crosses, and that basket lowers the findable edge from 0.9 to 0.7.
+  - The larger-notional arm (reported, it cannot be chosen) moves no decided MDS80 by more than one grid step (US B=3: 0.8 to 0.7; fx at rho 0: 0.7 to 0.6). Leaving the ratified band buys little at this resolution.
+- **Seven items, on this run.**
+  1. Holdout: unchanged.
+  2. Labels: planted.
+  3. Small N: 300 edge cells per config, and the grid step of 0.1 is the resolution of every MDS80 figure (stated in the docstring).
+  4. Trials: fx's basket is the only one possible, so condition (a) is met; US needs condition (a)'s stated rule before returns.
+  5. Cost: this run's subject.
+  6. Ruling re-opened: none. The US 4 is the ruled size; the per-group sizes refine it where it cannot exist or does not survive.
+  7. Duplication: none; it imports the parent's worlds and the net-cost pricing.
+- **Agreement:** the code (fees at N/B, the door's tau), the ruling (4) and the research (breadth helps until the per-order fee outgrows it) agree for US. They disagree for the groups where the ruled 4 cannot exist (fx 2 tradeable, commodity 1) or detects nothing (crypto), and the reason is the tradeable universe, not the statistics.
+- **The ask (one, to amos-assistant):** CL-697's basket per group:
+  - US equities 4 (as ruled);
+  - fx 2 (EURUSD + CHFZAR, the only tradeable pair);
+  - no basket for commodity and other non-US equities (single names stand);
+  - no lane for crypto at the creation notional.
+  - Condition (a) is still owed for US: which 4 names, by a rule stated before returns.
