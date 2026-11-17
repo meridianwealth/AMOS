@@ -3313,9 +3313,24 @@ def main() -> None:
                                     ensure_ascii=False) + "\n")
             log(f"batch control {_wc.week}: {_wc.control.summary()}; "
                 f"{len(_wc.promoted)} promoted, {len(_wc.refused)} refused")
-        if _due.late:
-            log(f"batch control: {len(_due.late)} pending pass(es) dated into "
-                "a closed week wait for the next week to close")
+        # QUARANTINE (CL-697 (b), CL-759; ruled 389323d5): a judgement dated
+        # into a closed week is never evidence. Its pending copy is REFUSED_LATE
+        # to FAILURES, every late row is named once beside the week records,
+        # and its cell goes on the re-judge list for one fresh on-time look.
+        for _r in _due.quarantined:
+            STATE.mkdir(parents=True, exist_ok=True)
+            with FAILURES.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
+        for _r in _due.rejudge:
+            with (STATE / _bc.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
+        if _due.quarantine_record is not None:
+            with BATCH_CONTROL.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_due.quarantine_record, ensure_ascii=False)
+                         + "\n")
+            log(f"batch control: {len(_due.quarantine_record['quarantined'])} "
+                "row(s) judged into a closed week QUARANTINED (never evidence; "
+                "cell queued for one fresh judgement)")
     except Exception as exc:                            # noqa: BLE001
         log(f"batch control UNAVAILABLE ({type(exc).__name__}: {exc}); "
             "pending passes stay PENDING, none promoted")

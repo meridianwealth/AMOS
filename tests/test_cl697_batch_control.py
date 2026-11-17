@@ -105,19 +105,25 @@ def test_a_resolved_pending_row_is_never_closed_again():
     assert again.closes == () and again.late == ()
 
 
-def test_a_late_row_joins_the_next_week_to_close():
+def test_a_late_row_is_quarantined_not_joined_to_the_next_week():
+    """Replaces `test_a_late_row_joins_the_next_week_to_close`, which pinned
+    provisional (b) of addendum 1251 as built; Hussain sent (b) back and
+    ruled QUARANTINE (ledger note 389323d5). Same planted world: the late row
+    is refused at once, never promoted, and the next week's m holds only its
+    own row (1, not 2)."""
     ctl = [{"week": bc.week_of(MON)}]
     late = _row(7, 1e-9, run_on=MON)
     wait = bc.close_due(run_on=NEXT, pending=[late], passes=[], failures=[],
                         controls=ctl)
-    assert wait.closes == () and len(wait.late) == 1
+    assert wait.closes == () and wait.late == ()
+    assert [r["batch_control"]["decision"] for r in wait.quarantined] == [bc.REFUSED_LATE]
+    ctl = ctl + [wait.quarantine_record]
     nxt = _row(8, 1e-9, run_on=NEXT)
     due = bc.close_due(run_on="2026-11-23", pending=[late, nxt], passes=[],
-                       failures=[], controls=ctl)
+                       failures=list(wait.quarantined), controls=ctl)
     wc = due.closes[0]
-    assert wc.week == bc.week_of(NEXT) and wc.control.m == 2
-    assert any(r.get("batch_late_from") == bc.week_of(MON)
-               for r in wc.promoted)
+    assert wc.week == bc.week_of(NEXT) and wc.control.m == 1
+    assert not any(r.get("batch_late_from") for r in wc.promoted)
 
 
 def test_week_of_is_iso():

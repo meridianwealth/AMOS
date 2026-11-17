@@ -41,11 +41,30 @@ LEVEL: q = `look_ledger.PHASE_FDR_LEVEL` (0.05), the level Hussain ruled for
 this batch in f5c169cc. ISO week: Monday to Sunday, by the judgement's own
 `run_on` (S8: never the wall clock).
 
-KNOWN LIMIT, stated so it is checkable: a row dated into a week already
+~~KNOWN LIMIT, stated so it is checkable: a row dated into a week already
 closed (the continuous mode's per-cell date can lag) cannot reopen it.
 Such a row joins the earliest week that closes next and is counted once in
 that week's m (`batch_late_from` names its own week). The closed decision
-stands. Until such a week closes, `close_due` reports the row as `late`.
+stands. Until such a week closes, `close_due` reports the row as `late`.~~
+*(Struck 2026-11-17, session A3: provisional (b) of addendum 1251, SENT BACK
+and replaced by the ruling below.)*
+
+LATE ROWS: QUARANTINE (CL-697 condition (b) and CL-759; RATIFIED by Hussain,
+"yes", ledger note 389323d5): *"A judgement dated into a closed week is never
+evidence; the cell is judged once afresh as an ordinary on-time row in the
+next live week."* `close_due` resolves every row judged into an already
+closed week, pending or failed alike, at once:
+  * a late PENDING row becomes `REFUSED_LATE` (`final_pass` False) and is
+    never promoted;
+  * no late row enters any week's m, so whether it passed cannot decide
+    whether it is counted (CL-759: a late FAILED row was counted nowhere,
+    while a late PENDING row joined the next family, a selection on p);
+  * every late row is named once in a quarantine record (`quarantine_record`,
+    written beside the week records), so each one is accounted for;
+  * its cell goes on the re-judge list (`rejudge`), linked by the late row's
+    `batch_id`, for one fresh judgement as an ordinary on-time row.
+The measured live rate is 0: under the `judged_on` key only a one-shot rerun
+with a past `--run-on` produces a late row (the research note, 2026-11-17).
 
 Pure: the stores are passed in as rows and the writes are the caller's.
 """
@@ -64,6 +83,10 @@ CONTROL_BASENAME = "bg_batch_control.jsonl"
 #: R1 — BASIS: **ruled**, Hussain, ledger note f5c169cc ("BHY at q 0.05").
 Q = ll.PHASE_FDR_LEVEL
 PROCEDURE = "BHY (Benjamini & Yekutieli 2001, Thm 1.3), q 0.05, weekly"
+REFUSED_LATE = "REFUSED_LATE"
+#: R1 — BASIS: **ruled**, Hussain, ledger note 389323d5 (QUARANTINE).
+QUARANTINE_RULING = "389323d5"
+REJUDGE_BASENAME = "bg_rejudge.jsonl"
 
 
 class BatchControlMisuse(Exception):
@@ -174,8 +197,15 @@ def close_week(week: str, pending: Sequence[Mapping],
 @dataclass(frozen=True)
 class Due:
     closes: Tuple[WeekClose, ...]
-    #: pending rows dated into a week already closed (cannot reopen it)
+    #: ~~pending rows dated into a week already closed~~ always empty since
+    #: QUARANTINE (389323d5): a late row is resolved at once, never left open
     late: Tuple[Mapping, ...]
+    #: late PENDING rows resolved REFUSED_LATE (copies, for the failures store)
+    quarantined: Tuple[Mapping, ...] = ()
+    #: one record naming every newly quarantined batch_id, or None
+    quarantine_record: Optional[dict] = None
+    #: the cells to judge once afresh, one per quarantined row
+    rejudge: Tuple[Mapping, ...] = ()
 
 
 def close_due(*, run_on: str, pending: Sequence[Mapping],
@@ -195,18 +225,46 @@ def close_due(*, run_on: str, pending: Sequence[Mapping],
             late.append(r)
         elif w < now:
             by_week.setdefault(w, []).append(r)
+    # QUARANTINE (389323d5): every row judged into a closed week, pending or
+    # failed, is never evidence and joins no m; each is named once.
+    already = set()
+    for c in controls:
+        already.update(c.get("quarantined") or ())
+    late_fail = [f for f in failures
+                 if (f.get("judged_on") or f.get("run_on"))
+                 and judged_week(f) in closed_weeks
+                 and not (f.get("batch_control") or {}).get("decision")
+                 and f.get("batch_id")]
+    quarantined, named, rejudge = [], [], []
+    for r in late + late_fail:
+        bid = r.get("batch_id")
+        if not bid or bid in already or bid in named:
+            continue
+        named.append(bid)
+        if r in late:
+            row = dict(r)
+            row["batch_control"] = {"decision": REFUSED_LATE, "week": judged_week(r),
+                                    "procedure": PROCEDURE, "m": None,
+                                    "p": r.get("door_p"),
+                                    "ruling": QUARANTINE_RULING}
+            row["final_pass_before_batch"] = row.get("final_pass")
+            row["final_pass"] = False
+            quarantined.append(row)
+        rejudge.append({"late_batch_id": bid, "judged_week": judged_week(r),
+                        "strategy_id": r.get("strategy_id"),
+                        "instrument": r.get("instrument"),
+                        "interval": r.get("interval"),
+                        "family": r.get("family"), "requested_on": run_on,
+                        "ruling": QUARANTINE_RULING})
+    qrec = ({"kind": "quarantine", "closed_on": run_on, "quarantined": named,
+             "ruling": QUARANTINE_RULING} if named else None)
+    late = []
     closes = []
-    if late and by_week:
-        # a late row joins the earliest week now closing: tested once, in a
-        # family it was judged beside, never left open and never dropped
-        first = min(by_week)
-        by_week[first] = by_week[first] + [dict(r, batch_late_from=judged_week(
-            r)) for r in late]
-        late = []
     for w in sorted(by_week):
         judged = [f for f in failures
                   if (f.get("judged_on") or f.get("run_on"))
                   and judged_week(f) == w
                   and not (f.get("batch_control") or {}).get("decision")]
         closes.append(close_week(w, by_week[w], judged))
-    return Due(tuple(closes), tuple(late))
+    return Due(tuple(closes), tuple(late), tuple(quarantined), qrec,
+               tuple(rejudge))
