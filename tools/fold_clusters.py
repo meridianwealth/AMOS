@@ -753,7 +753,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123", "195", "733", "739", "780", "821"),
+        rows=("123", "195", "733", "739", "821"),
         founded_on=("123",),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
@@ -1626,7 +1626,7 @@ CLUSTERS = (
     Cluster(
         key="F128-UNPRICED-T2-REGISTRATIONS",
         mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
-        rows=("504", "694", "778", "779"),
+        rows=("504", "694"),
         founded_on=("504",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
@@ -2252,6 +2252,33 @@ CLUSTERS = (
         files=("adaptive_apex/prospecting/attention_index.py",),
         tier=3,
         note="Split out of F183-SHADOW-COMPARATOR-DEPLETION by Hussain's word, ledger note 0ba0a135 (2026-11-17, \"taking your recommendation cl729 split\"), session A2: CL-718 (the shadow challenge's comparator, re-ruled 13089836) and CL-729 (the index's own terms) are separate rulings on separate code. CL-729 is still unruled and SENT BACK for the four steps (R-CL729-1): research, not a build; left unheld (pooled). Research on record: research/R-CL729-index-terms.md, research/R-F183-tenure-under-d.md. DECLINED PROPOSALS at intake — F183-SHADOW-COMPARATOR-DEPLETION: its mechanism is which quantity the shadow challenge compares (the challenger), this is what the index itself measures (the incumbent).",
+    ),
+    Cluster(
+        key="F211-REGIME-STALL-UNGRADED",
+        mechanism="a stalled cross-asset panel and a long regime seed gap are recorded by `scripts/regime_loop.py` (seed_gap_days) and `scripts/cross_asset_loop.py` (panel-stalled) and graded or alerted by nothing; the daemon policy is still provisional (register row L24 (b)-(d), CR-REGIME-LIFECYCLE)",
+        rows=("780",),
+        founded_on=("780",),
+        files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
+        tier=3,
+        note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F32-REGIME-LOOPS-NOT-RUNNING ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
+    ),
+    Cluster(
+        key="F212-KRAKEN-TIER-ROUTE",
+        mechanism="Kraken's 60 bps taker tier is not reached: the operator act and the choice between the assets-on-platform and volume routes are undecided, so the registry charges 80 (register row X17, CP-KRAKEN-TIER)",
+        rows=("778",),
+        founded_on=("778",),
+        files=("adaptive_apex/execution/cost_registry.py",),
+        tier=2,
+        note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F128-UNPRICED-T2-REGISTRATIONS ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
+    ),
+    Cluster(
+        key="F213-PRICEABLE-SPAN",
+        mechanism="history before 2026-05-31 cannot be costed: how much priced span research needs, and whether the operator registers backward, are both undecided (register row G39, CP-PRICEABLE-SPAN)",
+        rows=("779",),
+        founded_on=("779",),
+        files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/research/backtest_costs.py"),
+        tier=2,
+        note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F128-UNPRICED-T2-REGISTRATIONS ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
     ),
 )
 
