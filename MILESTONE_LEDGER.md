@@ -105302,3 +105302,48 @@ LEFTOVERS: the census red at tests/test_cl750_sitting_root.py:86 and :103 is A2'
 RULINGS: none owed. d and its constants are RULED (13089836, through f98b5b4d), and the split is ruled (0ba0a135). PROVISIONAL: none.
 
 FILES. `adaptive_apex/prospecting/focus_allocator.py`, `adaptive_apex/prospecting/presence.py`, `adaptive_apex/prospecting/presence_seeding.py`, `adaptive_apex/prospecting/attention_index.py`, `adaptive_apex/prospecting/cold_start.py`, `scripts/run_prospecting.py`, `adaptive_apex/health/learning_health.py`, `adaptive_apex/reporting/failure_learning.py`, `data/prospecting/shadow_preregistration.md`, `tests/test_cl718_comparator_d.py`, `tests/test_f170_shadow_promotion_applied.py`, `tests/test_prospecting_allocation.py`, `research/R-CL718-comparator-d-build.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1296 — F176 `MULTI-INSTRUMENT-LANE` and F96 `SUITE-WRITES-REPO-CACHE` (session A3, worktree wt-A3, 2026-11-17): CL-697 part 2a BUILT (the loop reads the re-judge list, 113224f5); part 2b's six basket R legs taken through the four steps (ruling asked); CL-829 FIXED (c98e9f8d); CL-776 FIXED (eda401ee)
+
+**1. CL-697 part 2a: the re-judge list is READ (113224f5).** Addendum 1289's first LIMIT ("nothing READS `bg_rejudge.jsonl` yet") is closed.
+- Measured first, not assumed: a natural re-judgement is not guaranteed. In the live stores (`bg_failures.jsonl` and `bg_passes.jsonl`, 6,488 judged rows), 1,061 of 3,964 cells were judged more than once, and 3,156 were not judged in the 14 days before the newest judgement.
+- `batch_control.open_rejudges`, `rejudge_cell_key` and `admitted_row`: each listed cell is admitted ONCE, under its own key, past the continuous re-ask gate. The admission is written when the cell RUNS, never when it is deferred. The judged row carries `rejudge_of`, and it is an ordinary on-time row in its own week's m.
+- Focused: 1,686 collected, 1,685 passed, 1 skipped.
+- **LIMIT:** a listed cell whose instrument is in no sweep's queue is never admitted; it stays open and is logged each pass.
+
+**2. CL-697 part 2b: the basket's six R legs, four steps each (research only; `research/R-CL697-sample-size-and-basket.md`, PART 2b additions).**
+- Step 1, 7c07a50f: every reading broken alone. Step 2, af438bfe: sources fetched and quoted. Steps 3-4: pre-registration be87b8c6, crash fix 4e536597, results c74731dd.
+- Settled by steps 1-2:
+  - the F12 station is a station per member;
+  - capture per trip pools gross over trips against the trip-weighted N/B cost (an identity; the construction check held);
+  - g4 reads a member's venue clock, and a mixed-clock or intraday basket is refused.
+- Simulated:
+  - permutation timing: joint time blocks on both seeds (Gonçalves 2011, A). The per-member alternative's predicted over-rejection did NOT show.
+  - cross-rule pool: P-basket held its gate, but its plant was NOT seen, so the gate showed no power and P-basket rests on steps 1-2. A basket must get `PoolUnavailable`, never an empty `RulePool`: an empty pool is `not_consulted` and lets own-grid KC4 decide alone (found in step 2).
+  - kill criteria: NOT decided robustly. The rule gave K-b on one seed and K-a on the other. K-a loosens the criteria at rho 0, and the fx pair's measured correlation is -0.011 (derived from data, `data/cache/fx_candles/`, 4,201 days).
+- The ask is with Hussain (amos-assistant msg 73966e4a). Its recommendation is post-hoc and marked so: K-a for US, fx refused at the kill criteria.
+
+**3. CL-829 FIXED (c98e9f8d; door abee6fe1, vault e5302e55). Found by A2's focused run, relayed by amos-assistant.**
+- **Gap:** CL-765's build (3a63595e) wrote the basket member's gross hold returns as `round_trip_cost=0.0` in `premium_stage.py`. That is a cost rate in a second owner (R-002's mechanism), and `test_cost_registry_conformance` t1b was RED at HEAD.
+- **Build:** `hold_route.gross_hold_returns` is the one named gross form, and `hold_returns` charges its fee on it.
+- **What it does that the check does not require:** the gross is a named quantity, so no later edit can turn a zero into a fee, and `hold_returns`' arithmetic is one copy.
+- **Tests:** `tests/test_cl829_gross_hold_returns.py`, 4. The scanner finds 1 hit in HEAD's bytes and 0 after the fix. The twin: gross equals net with the end charges removed. A guard checks that the literal did not move into `hold_route`. Focused: 222 collected, 222 passed.
+- **Correction of my own (drill step 23):** my first plant run on HEAD failed on its own import, not on the literal, so it proved nothing; it was re-proved against HEAD's bytes. **The step skipped was step 12's "seen to fail" for the right reason:** a plant's failure message must be read.
+
+**4. CL-776 FIXED (eda401ee), carrying register row I32 `HC-BOUNDARY-EXEMPT`.**
+- **Gap:** CL-587 (F118) had already moved `test_l_metamorphic`'s between-builds append onto an estate of its own. But `conftest.LIVE_HEALTH_EXEMPT` still admitted that test to write the live `watcher_cadence.jsonl`, so a regression back to the live store would have passed silently.
+- **Build:** the exemption is shrunk to none, which its own docstring allows ("it may shrink"). The struck entry stays in a dated comment.
+- **Test edits (S2), by function identity:** `test_the_one_named_exception_is_one_and_covers_no_other_test` now pins `()`, and `test_the_formerly_exempted_test_is_refused_the_live_store` is new. Boundary file: 14 collected / 9 passed before, 15 / 10 after.
+- **Results:**
+  - Plants: RED on HEAD's conftest.
+  - Twin: the formerly exempted test PASSES in the live lane with no exemption.
+  - Wider check over `tests/test_l_*.py` and `tests/test_health_*.py`:
+    - default lane: 895 collected, 894 passed, 1 PEER red. CL-823 has a vault row and no `FAULT_CLASS` at the live head; it is not this change.
+    - live lane: 27 failed, the identical 27 with HEAD's conftest (this worktree holds no live stores), and no `LiveHealthStoreWrite` anywhere.
+- I32's own done-criterion now holds: "the proof perturbs a temporary store, and the named exception in the guard is removed".
+
+RULINGS: one open, the basket R legs (amos-assistant msg 73966e4a, with its recommendation and seven-item check in c74731dd). None new beyond it.
+
+FILES. `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (113224f5); `research/R-CL697-sample-size-and-basket.md`, `scripts/mc_cl697_basket_r_legs.py`, `artifacts/mc_cl697_basket_r_legs.json`, `artifacts/mc_cl697_basket_r_legs_seed20261118.json`; `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/premium_stage.py`, `tests/test_cl829_gross_hold_returns.py`; `conftest.py`, `tests/test_health_write_boundary.py`; `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (CL-829's door lines); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the basket cells run through the judge, M legs and the ruled R legs — `CL-697`
