@@ -66,17 +66,28 @@ NOT_RELEVANT, CLEAN, REFUSED, UNMEASURED = "NOT_RELEVANT", "CLEAN", "REFUSED", "
 
 _GUARD = re.compile(r"""^if\s+__name__\s*==\s*["']__main__["']\s*:""", re.M)
 
+#: CL-764: the reading goes to a FILE named by argv[1], never to stdout. An
+#: imported module may rebind or close `sys.stdout` (two scripts wrapped
+#: `sys.stdout.buffer` at import; the second rebinding closed the buffer), and
+#: the importer then died writing its reading, read as a time-out. The file is
+#: opened only after every import, by a path no imported module knows.
 _IMPORTER = r"""
 import importlib, json, sys, traceback
 out = {}
-for m in sys.argv[1:]:
+for m in sys.argv[2:]:
     try:
         importlib.import_module(m)
         out[m] = "OK"
     except BaseException as e:
         out[m] = (type(e).__name__ + ": " + str(e))[:240]
-sys.stdout.write("\n" + json.dumps(out) + "\n")
+with open(sys.argv[1], "w", encoding="utf-8") as fh:
+    fh.write(json.dumps(out))
 """
+
+#: CL-764: why a run gave no reading. A time-out and a dead importer are
+#: different facts and the route must never print one as the other.
+TIMED_OUT = "timed out"
+NO_READING = "no reading"
 
 
 @dataclass
@@ -201,28 +212,46 @@ def targets(root: Path, landed: Sequence[str]) -> Tuple[List[str], List[str]]:
 
 def import_status(root: Path, rels: Sequence[str], budget_s: float) -> Optional[Dict[str, str]]:
     """{path: "OK" | the exception} from ONE isolated interpreter rooted at
-    the export, or None when it ran past the budget or printed no reading."""
+    the export, or None when it ran past the budget or gave no reading
+    (`run_importer` says which)."""
+    return run_importer(root, rels, budget_s)[0]
+
+
+def run_importer(root: Path, rels: Sequence[str],
+                 budget_s: float) -> Tuple[Optional[Dict[str, str]], str]:
+    """CL-764: (the reading, "") or (None, why): `TIMED_OUT`, or `NO_READING`
+    with the importer's exit code and the tail of its stderr."""
     if not rels:
-        return {}
+        return {}, ""
     env = {k: v for k, v in git_env.scrubbed().items() if not k.upper().startswith("PYTHON")}
     env["AMOS_NO_LIVE_CLAUDE"] = "1"
     mods = [module_name(r) for r in rels]
+    fd, out_path = tempfile.mkstemp(prefix="landed_imports_reading_", suffix=".json")
+    os.close(fd)
     try:
-        r = subprocess.run([sys.executable, "-I", "-c",
-                            f"import sys; sys.path.insert(0, {str(root)!r})\n" + _IMPORTER, *mods],
-                           cwd=str(root), env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=budget_s)
-    except subprocess.TimeoutExpired:
-        return None
-    import json
-    for line in reversed(r.stdout.splitlines()):
-        if line.startswith("{"):
-            try:
-                got = json.loads(line)
-            except ValueError:
-                return None
-            return {rel: got.get(module_name(rel), "no reading") for rel in rels}
-    return None
+        try:
+            r = subprocess.run([sys.executable, "-I", "-c",
+                                f"import sys; sys.path.insert(0, {str(root)!r})\n" + _IMPORTER,
+                                out_path, *mods],
+                               cwd=str(root), env=env, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=budget_s)
+        except subprocess.TimeoutExpired:
+            return None, TIMED_OUT
+        import json
+        try:
+            with open(out_path, encoding="utf-8") as fh:
+                got = json.loads(fh.read() or "null")
+        except (OSError, ValueError):
+            got = None
+        if not isinstance(got, dict):
+            tail = " ".join((r.stderr or "").strip().splitlines()[-2:])[:240]
+            return None, f"{NO_READING}: the importer exited {r.returncode}" + (f" ({tail})" if tail else "")
+        return {rel: got.get(module_name(rel), "no reading") for rel in rels}, ""
+    finally:
+        try:
+            os.remove(out_path)
+        except OSError:
+            pass
 
 
 def compile_status(root: Path, rels: Sequence[str]) -> Dict[str, str]:
@@ -252,10 +281,13 @@ def check(repo, expected: str, planned: Dict[str, Tuple[str, Optional[str]]], *,
         new = export(repo, tree, work / "new")
         libs, comp = targets(new, [p for p in landed if planned[p][1] is not None])
         left = budget_s - (time.monotonic() - t0)
-        now = import_status(new, libs, left) if left > 0 else None
+        now, why = run_importer(new, libs, left) if left > 0 else (None, TIMED_OUT)
         if now is None:
+            # CL-764: say WHICH: a dead importer is not a slow one
             return Reading(UNMEASURED, checked=len(libs), seconds=time.monotonic() - t0,
-                           note=f"the import check ran past its {budget_s:.0f} s budget; nothing refused")
+                           note=(f"the import check ran past its {budget_s:.0f} s budget; nothing refused"
+                                 if why == TIMED_OUT else
+                                 f"the import check gave {why}; nothing refused"))
         now.update(compile_status(new, comp))
         failing = {r: why for r, why in now.items() if why != "OK"}
         reading = Reading(CLEAN, checked=len(now))
@@ -263,10 +295,12 @@ def check(repo, expected: str, planned: Dict[str, Tuple[str, Optional[str]]], *,
             old = export(repo, expected, work / "old")
             fl = [r for r in failing if r not in comp and (old / r).is_file()]
             left = budget_s - (time.monotonic() - t0)
-            before = import_status(old, fl, left) if (fl and left > 0) else {}
+            before, why = run_importer(old, fl, left) if (fl and left > 0) else ({}, "")
             if before is None:
                 return Reading(UNMEASURED, checked=len(now), seconds=time.monotonic() - t0,
-                               note="the HEAD side of the import check ran past its budget; nothing refused")
+                               note=("the HEAD side of the import check ran past its budget; nothing refused"
+                                     if why == TIMED_OUT else
+                                     f"the HEAD side of the import check gave {why}; nothing refused"))
             before.update(compile_status(old, [r for r in failing if r in comp]))
             for r, why in sorted(failing.items()):
                 if before.get(r, "OK") != "OK":

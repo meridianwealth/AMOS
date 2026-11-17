@@ -2028,6 +2028,9 @@ FAULT_CLASS: Dict[str, str] = {
     # late failed rows of a closed week are counted in no week's BHY m
     # (batch_control.close_due)
     "CL-759": "K15",
+    # the landed-tree import check cannot reject when an imported module
+    # closes stdout; it reports a budget overrun (CL-533 follow-up)
+    "CL-764": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

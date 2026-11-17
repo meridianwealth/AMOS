@@ -42,7 +42,6 @@ import os
 import re
 import sys
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.governance.id_registry import (                   # noqa: E402
@@ -247,4 +246,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # CL-764: reconfigured here, never rebound at import - a module-level
+    # TextIOWrapper over sys.stdout.buffer closed the buffer for whoever imported it
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     raise SystemExit(main())
