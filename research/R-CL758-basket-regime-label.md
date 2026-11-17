@@ -280,3 +280,65 @@ calibration. It would add an ORACLE count (the true number of slices examined) a
 against the oracle's FWER, not against nominal. It is not run here: the rule said the build waits, and a
 second experiment is a new act with its own pre-registration. Until then CL-758 stays OPEN, and its record
 is this finding.
+
+## Second pre-registration: each label against an ORACLE count, written and committed BEFORE any code for it
+
+*Dated 2026-11-17, session A8. Directed by amos-assistant: "run it now", with four conditions, each met
+below. Not edited after its commit except by dated strike. Every results artifact cites this commit's hash.*
+
+**Why.** The first run's rule judged each label's FWER against nominal (0.0752). POOLED-sum's count was
+exact, yet it exceeded once, so a nominal bar mixes the label's count with the reader's own calibration.
+This run judges each label against an ORACLE: the same reader, Bonferroni-deflated by the TRUE number of
+looks.
+
+**The oracle.** For regime s, ORACLE count_s is the number of trials whose pooled reader slice for s has at
+least `MIN_SLICE` observations, which is exactly the slices the reader examined.
+
+**A design fact, stated before the run:** under this reader a pooled slice's size IS the window's
+member-bars in s, so POOLED-sum's count equals the oracle's by construction. Its comparison is a twin
+(invariant I3 below), not evidence. The informative comparisons are POOLED-mean against the oracle, and
+MODE against the oracle as the plant.
+
+**World, reader and constants:** unchanged from the first pre-registration (5b307e27): M = 8,
+q in {0.3, 0.8}, F06 D1's constants and the same reader.
+
+**Seeds.** Fixed 7 and 11 (the gate's R24 seeds), both already SEEN in the first run. Plus one UNSEEN fresh
+seed, **4242**, named now. The unseen seed is the out-of-sample check, so no rule rests on seen worlds
+alone.
+
+**Pass rule against the oracle (paired, the same worlds):**
+- For each semantic and case, b = the worlds where the semantic claims and the oracle does not;
+  c = the reverse; W = 300.
+- Excess = (b - c) / W.
+- SE_paired = sqrt((b + c) / W - ((b - c) / W)^2) / sqrt(W).
+- **A semantic PASSES a case if excess <= 2 x SE_paired**, or if b + c = 0.
+- It **passes the run if it passes all 6 cases**: both worlds on seeds 7, 11 and 4242.
+
+**If the oracle itself runs above 0.0752 on any case**, that is the READER's calibration and not a label
+verdict. A fault row is logged through the door (`tools/log_fault.py`) for the reader:
+- the pooled t-test of `mc_cl758_basket_labels` and F06 D1's `_t_stat` / `_p_one_sided` reader;
+- each label is still judged relative to the oracle;
+- the row says which cases the oracle exceeded.
+
+**Rule R758b:**
+- **MODE** is the plant: it must FAIL against the oracle in the q = 0.3 world on at least one seed. Its first
+  run (0.38, about 2x undercount) is recorded as the plant result; MODE is not a candidate.
+- **POOLED-sum** must pass (the twin). If it does not, the run is VOID: the harness is wrong.
+- **POOLED-mean** passes or fails as found.
+- **What goes to Hussain, as a FINDING and not decided here:**
+  - if POOLED-mean fails and POOLED-sum passes, the station-3 recommendation tilts from POOLED-mean to
+    POOLED-sum, with the figures;
+  - if both pass, the choice between them is put to him with the undercount figures (looks per counted
+    look);
+  - in either case the build waits for his word on the form.
+
+**Invariants:**
+- I1, the joint twin at q = 1, as before.
+- I2, `--twice` identical.
+- **I3: POOLED-sum's count equals the oracle's** on every trial.
+
+**Void rule:** unchanged. A crash, or a RED on I1-I3, voids the run; a new pre-registration is committed
+before any rerun.
+
+Script: `scripts/mc_cl758_basket_labels.py --oracle --run-on 2026-11-17`. Record:
+`artifacts/mc_cl758_basket_oracle_2026-11-17.json`.
