@@ -119,6 +119,10 @@ _PRED_SEAM = None
 #: prepared instrument, `sweep_end` once. None until main() builds it; a build
 #: failure logs and the sweep runs without the hold route, never a stop.
 _PREMIUM = None
+#: F176 / CL-697 part 2: the re-judge list's open entries,
+#: {(instrument, interval, family): late batch_id}, loaded by `main` after
+#: the quarantine is written and consumed by `run_cell_pipeline` once each.
+_REJUDGE: dict = {}
 _CONVENTIONS = None
 #: F15 (CL-46): the member of each pending (family, bucket) quota row that
 #: carries the look, chosen by `presence.choose_quota_member` from the
@@ -3331,6 +3335,14 @@ def main() -> None:
             log(f"batch control: {len(_due.quarantine_record['quarantined'])} "
                 "row(s) judged into a closed week QUARANTINED (never evidence; "
                 "cell queued for one fresh judgement)")
+        # F176 / CL-697 part 2: the list is READ. Each open entry's cell is
+        # admitted once by `run_cell_pipeline`, under its own key, as an
+        # ordinary on-time judgement (389323d5).
+        global _REJUDGE
+        _REJUDGE = _bc.open_rejudges(_rows(STATE / _bc.REJUDGE_BASENAME))
+        if _REJUDGE:
+            log(f"re-judge list: {len(_REJUDGE)} cell(s) open for one fresh "
+                "judgement")
     except Exception as exc:                            # noqa: BLE001
         log(f"batch control UNAVAILABLE ({type(exc).__name__}: {exc}); "
             "pending passes stay PENDING, none promoted")
@@ -3941,6 +3953,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 else f"{sym}|{eff_name}|@{hunt_iv}")
         cell = (f"{base}|{data_date}" if args.continuous
                 else base)
+        # F176 / CL-697 part 2 (QUARANTINE, 389323d5): a cell on the re-judge
+        # list runs once under its own key, past the re-ask gate below (its
+        # late look's key and the dated keys cannot swallow it).
+        _rj = _REJUDGE.get((sym, hunt_iv, family))
+        if _rj is not None:
+            from adaptive_apex.research import batch_control as _bcm
+            cell = _bcm.rejudge_cell_key(cell, _rj)
         # F04 (CL-44, CL-11, CL-23): the closed set per theme, then where
         # the family's mechanism and data apply; a stale feed parks. Before
         # the re-ask logic, so a withheld cell is never seeded or marked.
@@ -3948,7 +3967,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     sym=sym, interval=hunt_iv, data_date=data_date,
                     cell=cell) is not None:
             continue
-        if args.continuous:
+        if args.continuous and _rj is None:
             # A cell re-runs ONLY when its data has genuinely
             # advanced past every date already asked — including
             # the first sweep's undated legacy cells, which are
@@ -4011,6 +4030,15 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             _quota_pending.discard(_qkey)
             _quota_spent.append(list(_qkey))
         cells_run += 1
+        if _rj is not None:
+            # the entry is consumed when the cell RUNS, never when deferred
+            STATE.mkdir(parents=True, exist_ok=True)
+            with (STATE / _bcm.REJUDGE_BASENAME).open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_bcm.admitted_row(
+                    late_batch_id=_rj, cell=cell, run_on=run_on),
+                    ensure_ascii=False) + "\n")
+            _REJUDGE.pop((sym, hunt_iv, family), None)
+            log(f"  re-judge admitted: {cell} (late batch {_rj})")
         # Item 5: the expectation, ON DISK before the cell's first
         # computation. Refused-by-the-ledger or failed writes are
         # logged and the cell runs unpredicted — never skipped.
@@ -4461,6 +4489,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # (`cell_run_on`), which measured 427 of 6,601 rows into an earlier
         # week than one already written (lag up to 1,696 days).
         row["judged_on"] = run_on
+        if _rj is not None:
+            row["rejudge_of"] = _rj     # the late batch_id this answers
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)

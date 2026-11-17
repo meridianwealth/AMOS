@@ -841,3 +841,35 @@ Beyond those sites, one-instrument readers sit outside this file:
 **What changes.** One sentence of c7f369a6 overstated a source: Zrnic et al.'s "relocating". It was an argument within NEXT's hindsight break, which is a break of an option NOT chosen. Its other support stands: the quoted conflict-set pessimism, and the measured hindsight effect in the simulation. The choice of QUARANTINE does not rest on that sentence. QUARANTINE refuses the late judgement and routes the cell to a fresh re-judgement, and the sources that bear on it (BH's procedure; online control's need for independent nulls) are supported as quoted.
 
 **Pre-registration c7f369a6 and results 6d27c76a stand with no re-run.**
+
+*Dated addition, 2026-11-17 (session A3), PART 2: the re-judge list is READ (built), and the basket legs mapped and classified before any of them is built.*
+
+**The re-judge admission (built, this tree).** 1289 left `bg_rejudge.jsonl` written and unread. The research's own break (QUARANTINE, "existing module duplicated", above) said: if the live loop already re-judges a cell on its own, QUARANTINE is a link, not a scheduler. **Measured, not assumed** (live stores `data/loop_state/bg_failures.jsonl` + `bg_passes.jsonl`, 2026-11-17, 6,488 judged rows with a `batch_id`): 1,061 of 3,964 (instrument, interval, family) cells were ever judged more than once; consecutive-judgement gaps median 2 days, p90 27, max 73; **3,156 cells were not judged in the 14 days before the newest judgement.** A natural re-judgement is not guaranteed, so the list is read:
+- `batch_control.open_rejudges` names each listed cell not yet admitted; an `admitted` row consumes its entry, so each entry runs ONCE; two late looks of one cell are admitted in turn.
+- `main` loads the open list after the quarantine is written; `run_cell_pipeline` runs the cell under its own key (`|rejudge-<late batch_id>`), past the continuous re-ask gate, and writes the admission when the cell RUNS (after every deferral), never when deferred.
+- The judged row carries `rejudge_of`, the late batch_id it answers; it is an ordinary on-time row in its own week's m.
+- **Limit:** a listed cell whose instrument is not in a sweep's queue is never admitted; it stays open and is logged each pass. A fresh look on unchanged data reads the same bars as the late look; `_prior_cell_reads` deflates it for that read (the overlap gap carried above stands).
+
+**The basket legs.** `single_returns` is already an equal-weight multi-instrument engine, but with ONE cost; the basket's own (`basket_lane.basket_returns`) runs it per member at each member's N/B cost. Every site that reads ONE series is a leg. Each is classified: **M** = mechanical (the same quantity of the judged object, the basket's per-bar return on the common calendar, so it follows from `basket_returns` with nothing chosen); **R** = a reading choice (a single-instrument quantity with more than one honest basket form), which takes the four steps before it is built; **N** = recorded-only, read by no verdict, so it is recorded as not applicable to a basket with its reason.
+
+| Leg (site) | Class | Basket reading |
+|---|---|---|
+| sweep grid net (`judge_survivor`, the variant loop) | M | `basket_returns` per params |
+| gross stream (`judge_survivor`, cost 0) | M | `basket_returns` with every member cost 0 |
+| toll gate, screen, pilot (`run_cell_pipeline`) | M for the returns; **R** for capture per trip | per-member trips differ; capture per trip of a basket = mean member capture (one of two readings) |
+| dated, dev, held, door p, sample door, SPA, g2 | M | follow from `dated` |
+| labels (date filter) | M | intersection of members' label dates (no family judged reads a label, CL-719) |
+| fill plans (CL-476) | M | per-member plans; `basket_returns` takes `fills` |
+| cost record, registration need | M | each member's N/B fee, recorded per member |
+| F12 station (`judged_object == "station"`) | **R** | per-member station averaged, OR the station's grid run on the basket series |
+| kill criteria (trades, closes) | **R** | pooled member trades (B times the count: the breadth the lane is for, but KC thresholds were set per instrument) |
+| permutation timing (`_timing`) | **R** | per-member (date, pos, ret) pooled, permuted within member, OR date-blocked |
+| instrument's own return (`_bh`, drift class, KC1 benchmark) | M | equal-weight member buy-and-hold, the basket's own |
+| cross-rule pool (CL-219) | **R** | needs a pool of OTHER rules on the same basket; none exists yet |
+| g4 held-book split (`_g4_disaggregate`) | **R** | basket clock vs held book |
+| paper replay (CL-721, recorded only) | N | the live paper engine is one instrument; recorded "not replayed: basket" |
+| stale-share shadow, fingerprint (F29) | M | per member, recorded as a list |
+| prior looks, F04 looks, prior reads | M | keyed by `Basket.trial_key` (c4fe9d04's counting) |
+| cell construction (`prepare_instrument`) | M | `prepare_instrument` per member, then `basket_lane.align` and `member_cost` at N/B |
+
+**What this means for the build order.** The M legs and the N leg are built first, behind a basket `InstrumentCell` carrying its members. The six R legs each take the four steps (break each reading alone, pre-register, simulate, decide) before they are built, and a basket cell is REFUSED at the first R leg it meets until that leg is built, recorded and never read as a pass: a basket is never judged with a single-instrument reading silently standing in.

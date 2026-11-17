@@ -268,3 +268,45 @@ def close_due(*, run_on: str, pending: Sequence[Mapping],
         closes.append(close_week(w, by_week[w], judged))
     return Due(tuple(closes), tuple(late), tuple(quarantined), qrec,
                tuple(rejudge))
+
+
+# ---------------------------------------------------------- the re-judge list
+#: F176 / CL-697 part 2: the kind of the row that consumes a re-judge entry.
+#: A listed row has no `kind`; an admission row says ADMITTED and names the
+#: late batch_id it consumed, so each entry is admitted ONCE (389323d5).
+ADMITTED = "admitted"
+
+
+def open_rejudges(rows: Iterable[Mapping]) -> dict:
+    """{(instrument, interval, family): late_batch_id} — the cells on the
+    re-judge list (`REJUDGE_BASENAME`) not yet admitted, in list order.
+
+    One entry per cell at a time: a cell listed twice (two late looks) is
+    admitted for its first open entry, and for the next once that is
+    consumed. Why the loop reads this and does not wait for the cell's data
+    to advance: measured 2026-11-17 on the live stores, 1,061 of 3,964 cells
+    were ever judged twice and 3,156 not in the 14 days before the newest
+    judgement, so a natural re-judgement is not guaranteed (R-CL697)."""
+    rows = list(rows)
+    used = {r.get("late_batch_id") for r in rows if r.get("kind") == ADMITTED}
+    out: dict = {}
+    for r in rows:
+        if r.get("kind") or not r.get("late_batch_id"):
+            continue
+        if r["late_batch_id"] in used:
+            continue
+        key = (r.get("instrument"), r.get("interval") or "1d", r.get("family"))
+        out.setdefault(key, r["late_batch_id"])
+    return out
+
+
+def rejudge_cell_key(cell: str, late_batch_id: str) -> str:
+    """The admission's own cell key: neither the late look's key nor the
+    continuous re-ask gate's dated keys can be in the done set under it."""
+    return f"{cell}|rejudge-{late_batch_id}"
+
+
+def admitted_row(*, late_batch_id: str, cell: str, run_on: str) -> dict:
+    """The row that consumes a re-judge entry, written when the cell RUNS."""
+    return {"kind": ADMITTED, "late_batch_id": late_batch_id, "cell": cell,
+            "admitted_on": run_on, "ruling": QUARANTINE_RULING}
