@@ -423,3 +423,70 @@ yes.
 | Q2 | V1 against V6 | Deterministic; measured above |
 | Q3-Q6 | none | The record is the evidence, and Q5's limit is analytic |
 | Q7/Q8 | replay | E1 and G4 on git's record, and CL-820's fix on the shared-tree merge, once CL-820 is built |
+
+---
+
+## Step 4a — PRE-REGISTRATION (committed before any simulation code exists; 2026-11-17 ~18:00Z)
+
+**A correction to step 3, Q3, before the pre-registration.** Step 3 said "with the six readings
+applied, class 4 reads ELIGIBLE". Class 4's six unread are CL-249, CL-284, CL-380, CL-560,
+CL-565 and CL-718. His 13089836 reading covers five of them as accepts. **CL-718 was RE-RULED in
+the same note** (comparator d adopted) rather than read as an accept. So the figure holds only
+if the re-ruling's answer reads as an accept once it reaches the vault's newest disposition.
+Stated, not assumed.
+
+### What is simulated: Q1 only
+
+The other questions are deterministic or analytic (step 3's table).
+
+**The rules compared** (`trading_constraint.falling`'s contract: a series of weekly counts in,
+a bool out):
+- **F1** (shipped): the last 4 records strictly decreasing.
+- **R1d** (refined): the last 4 records all below the minimum of the 4 before them. With fewer
+  than 8 records, F1.
+- References, expected to fail: **F2**, non-strict 4 with a net fall; **F3**, week-on-week.
+
+A week is SCORED only when its newest count is non-zero, because "zero" names the stage first
+in `constraint` whatever the falling rule does.
+
+**The worlds.** Each run is 34 weekly records, Poisson counts, with 4,000 runs per cell:
+
+| World | Truth | Scored on |
+|---|---|---|
+| W1 flat | rate λ ∈ {2, 4, 6, 10} throughout | weeks 9-34: every flag is FALSE |
+| W2 held step | λ for weeks 1-16, λ/2 from week 17, held | detection = any flag in weeks 17-22 |
+| W3 linear decline | λ for weeks 1-16, falling linearly to λ/2 by week 24, held | detection = any flag in weeks 17-26 |
+| W4 burst | λ throughout, except week 16 at 3λ | false alarm = any flag in weeks 17-24 |
+| W5 stock | a STOCK: legs enter Poisson(1)/week, each leaves w.p. q/week; q = 0.05 throughout (healthy) / q = 0.25 from week 17 (losing) | healthy: weeks 9-34 flags are false; losing: detection = any flag in weeks 17-24 |
+| W6 the record | the back-measured stage 1 and stage 3 series, W16..W46 (step 1) | flags counted and reported, not gated |
+
+The seeds are 7, 11 and 683, plus one FRESH seed drawn when the script is first run and recorded
+in the artifact.
+
+**The decision rule** (chosen a priori, grade E; FALSE_MAX 0.10 is carried from
+`scripts/mc_cl683_trading_constraint.py`). R1d is ADOPTED only if ALL of the following hold on
+EVERY seed:
+1. W1: R1d's false-alarm rate per scored week is ≤ 0.10 at every λ, and ≤ F1's + 0.01.
+2. W4: R1d's burst false alarm is ≤ F1's + 0.02 at every λ.
+3. W2: R1d's held-step detection is ≥ F1's + 0.20 at λ ∈ {4, 6, 10}.
+4. W3: R1d's decline detection is ≥ F1's at every λ.
+5. W5: R1d's loss detection is ≥ F1's, and its healthy false alarm is ≤ 0.10.
+
+Otherwise F1 stays as built, and the note says which clause failed.
+
+**The gate must be able to say no.** F3 is the plant: on W1 it must read RED, with a
+false-alarm rate above 0.10 at some λ, on every seed. If it does not, the gate is broken and its
+verdict is void.
+
+**The scenario-coverage check after the run:** each break in step 1 maps to a world.
+- held step → W2
+- slow decline → W3
+- burst / regression to the mean → W4
+- stock vs flow → W5
+- the ruling's own example and the real series → W6 (checked deterministically in step 3)
+- ties at small λ → W1 at λ = 2
+
+No break of step 1 is left without a world.
+
+**The artifact:** `artifacts/mc_f168_falling_rule.json`; the script:
+`scripts/mc_f168_falling_rule.py`. Results are reported in step 4b, citing this commit's hash.
