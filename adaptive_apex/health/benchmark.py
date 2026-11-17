@@ -2017,6 +2017,9 @@ FAULT_CLASS: Dict[str, str] = {
     # F06's regime_label blank on the bucket route's multi-name trials (basket
     # nominations, bucket screens)
     "CL-758": "K16",
+    # late failed rows of a closed week are counted in no week's BHY m
+    # (batch_control.close_due)
+    "CL-759": "K15",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
