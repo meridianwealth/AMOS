@@ -656,3 +656,45 @@ any rerun. Nothing is changed after a figure is seen.
 
 Script: `scripts/mc_cl758_dependence.py --run-on 2026-11-17 --twice`. Record:
 `artifacts/mc_cl758_dependence_2026-11-17.json`.
+
+## Step 4 (redo) results: the dependence run (written after it; no departure from bf422976)
+
+`scripts/mc_cl758_dependence.py --run-on 2026-11-17 --twice`. Record:
+`artifacts/mc_cl758_dependence_2026-11-17.json` (it cites bf422976). The run is not void: I1 (EFF = SUM at
+ρ = 0), I2 (twice identical) and I4 (MEAN ⊆ EFF ⊆ SUM on every trial) all hold. There were 18 cases: seeds
+7, 11 and 9001 (unseen), q in {0.3, 0.8}, ρ in {0, 0.5, 0.9}, 300 worlds each.
+
+**Rule R758d, applied: R-SUM RECOMMENDED.**
+- R-SUM's under = 0 on all 18 cases: it never missed a regime the exact rule examined.
+- Its FWER equals the oracle's on every case (b = c = 0).
+- Its cost, the count ratio against the exact rule (median): 1.000 at ρ = 0, 1.004 at ρ = 0.5, 1.013 at
+  ρ = 0.9 (at most 1.029). It overcounts by about 1-3% where members share both regime and return.
+
+**R-MEAN, as found:**
+- It undercounts on EVERY case: 0.5-0.8% of the exact looks where members' regimes differ (q = 0.3), and
+  4.5-7.5% where they agree (q = 0.8).
+- Its FWER excess against the oracle stays within 2 SE_paired here (at most 3 extra claimed worlds in 300).
+  So its undercount is real, and too small to show as harm at these sizes.
+- **A prediction of mine, wrong and kept as such:** step 3 said R-MEAN's undercount would "grow with ρ". It
+  SHRINKS: at q = 0.8 the median is 0.074 at ρ = 0, 0.066 at 0.5 and 0.050 at 0.9. As ρ goes to 1 the exact
+  rule approaches R-MEAN (D_eff approaches m*), so R-MEAN is nearest exact in the pure-time-effect case.
+  That is Petersen's Fama-MacBeth point, which step 2 quoted. The bound itself, MEAN ⊆ EFF ⊆ SUM, held on
+  every trial (I4).
+
+**MODE (the plant), caught:** it fails against the oracle at q = 0.3 on every seed and every ρ (76-117 extra
+claimed worlds in 300; it misses about half of the exact looks).
+
+**The reader, for CL-766:** with the cluster-robust per-date reader, the oracle's FWER is at most 0.067 on all
+18 cases, under the 0.0752 bar. The naive pooled t-test of the earlier runs read 0.077. This supports
+CL-766's diagnosis: the excess was the reader treating member-days as independent. That is a reading across
+two worlds, not a controlled comparison, stated.
+
+**The answer to step 3's restated question, and the recommendation for Hussain:**
+- **Store** the pooled form (member-bars per state x M).
+- **Count looks by R-SUM**, which never undercounts. Its reason comes from the bound and the sources (step 2),
+  and this pre-registered run confirmed it under within-date dependence.
+- Its cost is a 0-3% overcount, the conservative direction.
+- **R-EFF** stays the exact refinement, owing ρ.
+- **R-MEAN** is not recommended: it undercounts, if mildly.
+- **No consumer reads the rule today** (step 1's search), so the choice moves no decision until a
+  regime-by-regime reader exists.

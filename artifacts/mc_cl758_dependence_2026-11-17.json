@@ -1,0 +1,923 @@
+{
+ "decision": {
+  "MEAN_under_median_by_rho": {
+   "0.0": 0.03785,
+   "0.5": 0.0343,
+   "0.9": 0.0263
+  },
+  "MODE_plant_red": true,
+  "R758d": "R-SUM recommended",
+  "SUM_over_ratio_median_by_rho": {
+   "0.0": 1.0,
+   "0.5": 1.0039,
+   "0.9": 1.0125
+  },
+  "failed_invariants": [],
+  "void": false
+ },
+ "pre_registration": "research/R-CL758-basket-regime-label.md, step 4 (bf422976)",
+ "record": {
+  "11|0.3|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.06666666666666667,
+    "MEAN": 0.06666666666666667,
+    "MODE": 0.4,
+    "SUM": 0.06666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.993,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.007
+    },
+    "MODE": {
+     "b": 100,
+     "c": 0,
+     "excess": 0.3333,
+     "over_ratio": 0.5122,
+     "pass": false,
+     "se_paired": 0.0272,
+     "under": 0.4878
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "11|0.3|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04666666666666667,
+    "MEAN": 0.04666666666666667,
+    "MODE": 0.3433333333333333,
+    "SUM": 0.04666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9934,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0066
+    },
+    "MODE": {
+     "b": 89,
+     "c": 0,
+     "excess": 0.2967,
+     "over_ratio": 0.5226,
+     "pass": false,
+     "se_paired": 0.0264,
+     "under": 0.4774
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "11|0.3|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.06666666666666667,
+    "MEAN": 0.06666666666666667,
+    "MODE": 0.3333333333333333,
+    "SUM": 0.06666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9922,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0078
+    },
+    "MODE": {
+     "b": 80,
+     "c": 0,
+     "excess": 0.2667,
+     "over_ratio": 0.531,
+     "pass": false,
+     "se_paired": 0.0255,
+     "under": 0.469
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0001,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "11|0.8|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.056666666666666664,
+    "MEAN": 0.06,
+    "MODE": 0.06333333333333334,
+    "SUM": 0.056666666666666664
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.9249,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.0751
+    },
+    "MODE": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.8653,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.1347
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "11|0.8|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03666666666666667,
+    "MEAN": 0.043333333333333335,
+    "MODE": 0.05,
+    "SUM": 0.03666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.9343,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.0657
+    },
+    "MODE": {
+     "b": 4,
+     "c": 0,
+     "excess": 0.0133,
+     "over_ratio": 0.8786,
+     "pass": false,
+     "se_paired": 0.0066,
+     "under": 0.1214
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0078,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "11|0.8|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04666666666666667,
+    "MEAN": 0.05,
+    "MODE": 0.05,
+    "SUM": 0.04666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.9503,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.0497
+    },
+    "MODE": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.8959,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.1041
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0272,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.3|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.06333333333333334,
+    "MEAN": 0.06333333333333334,
+    "MODE": 0.4533333333333333,
+    "SUM": 0.06333333333333334
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9938,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0062
+    },
+    "MODE": {
+     "b": 117,
+     "c": 0,
+     "excess": 0.39,
+     "over_ratio": 0.5067,
+     "pass": false,
+     "se_paired": 0.0282,
+     "under": 0.4933
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.3|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03333333333333333,
+    "MEAN": 0.03333333333333333,
+    "MODE": 0.32666666666666666,
+    "SUM": 0.03333333333333333
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9922,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0078
+    },
+    "MODE": {
+     "b": 88,
+     "c": 0,
+     "excess": 0.2933,
+     "over_ratio": 0.539,
+     "pass": false,
+     "se_paired": 0.0263,
+     "under": 0.461
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.3|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.02,
+    "MEAN": 0.02,
+    "MODE": 0.2733333333333333,
+    "SUM": 0.02
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9926,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0074
+    },
+    "MODE": {
+     "b": 76,
+     "c": 0,
+     "excess": 0.2533,
+     "over_ratio": 0.5407,
+     "pass": false,
+     "se_paired": 0.0251,
+     "under": 0.4593
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0001,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.8|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04,
+    "MEAN": 0.04,
+    "MODE": 0.043333333333333335,
+    "SUM": 0.04
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9279,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0721
+    },
+    "MODE": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.8802,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.1198
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.8|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04666666666666667,
+    "MEAN": 0.056666666666666664,
+    "MODE": 0.056666666666666664,
+    "SUM": 0.04666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 3,
+     "c": 0,
+     "excess": 0.01,
+     "over_ratio": 0.9392,
+     "pass": true,
+     "se_paired": 0.0057,
+     "under": 0.0608
+    },
+    "MODE": {
+     "b": 3,
+     "c": 0,
+     "excess": 0.01,
+     "over_ratio": 0.894,
+     "pass": true,
+     "se_paired": 0.0057,
+     "under": 0.106
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0112,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "7|0.8|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03333333333333333,
+    "MEAN": 0.03333333333333333,
+    "MODE": 0.04,
+    "SUM": 0.03333333333333333
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.95,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.05
+    },
+    "MODE": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.899,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.101
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0249,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.3|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03,
+    "MEAN": 0.03,
+    "MODE": 0.38333333333333336,
+    "SUM": 0.03
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9947,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0053
+    },
+    "MODE": {
+     "b": 106,
+     "c": 0,
+     "excess": 0.3533,
+     "over_ratio": 0.505,
+     "pass": false,
+     "se_paired": 0.0276,
+     "under": 0.495
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.3|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.056666666666666664,
+    "MEAN": 0.056666666666666664,
+    "MODE": 0.35333333333333333,
+    "SUM": 0.056666666666666664
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9935,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0065
+    },
+    "MODE": {
+     "b": 89,
+     "c": 0,
+     "excess": 0.2967,
+     "over_ratio": 0.5131,
+     "pass": false,
+     "se_paired": 0.0264,
+     "under": 0.4869
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.3|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04666666666666667,
+    "MEAN": 0.04666666666666667,
+    "MODE": 0.4,
+    "SUM": 0.04666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9947,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0053
+    },
+    "MODE": {
+     "b": 106,
+     "c": 0,
+     "excess": 0.3533,
+     "over_ratio": 0.5071,
+     "pass": false,
+     "se_paired": 0.0276,
+     "under": 0.4929
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.8|0.0": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03666666666666667,
+    "MEAN": 0.03666666666666667,
+    "MODE": 0.04,
+    "SUM": 0.03666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 0.9313,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0687
+    },
+    "MODE": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.8792,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.1208
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.8|0.5": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.04666666666666667,
+    "MEAN": 0.05,
+    "MODE": 0.05333333333333334,
+    "SUM": 0.04666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "over_ratio": 0.9281,
+     "pass": true,
+     "se_paired": 0.0033,
+     "under": 0.0719
+    },
+    "MODE": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.8766,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.1234
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0104,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  },
+  "9001|0.8|0.9": {
+   "bad": {
+    "I1": 0,
+    "I4": 0
+   },
+   "fwer": {
+    "EFF": 0.03666666666666667,
+    "MEAN": 0.043333333333333335,
+    "MODE": 0.043333333333333335,
+    "SUM": 0.03666666666666667
+   },
+   "vs_oracle": {
+    "EFF": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.0,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    },
+    "MEAN": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.9552,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.0448
+    },
+    "MODE": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "over_ratio": 0.9058,
+     "pass": true,
+     "se_paired": 0.0047,
+     "under": 0.0942
+    },
+    "SUM": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "over_ratio": 1.029,
+     "pass": true,
+     "se_paired": 0.0,
+     "under": 0.0
+    }
+   }
+  }
+ },
+ "run_on": "2026-11-17",
+ "verdict": "GREEN"
+}
