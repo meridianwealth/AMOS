@@ -2874,6 +2874,8 @@ CL_DISPOSITION: dict = {
     "559": FOLDED_DONE,
     # F12: CL-783 w_form persisted on the judged row and the trial row, record V3 (2a3f3a9c; vault 4a2bb5c)
     "783": FOLDED_DONE,
+    # F183: CL-718 the shadow challenge decides on comparator d, (a) recorded beside it deciding nothing (f78a2f37, addendum 1295; vault 18f677f)
+    "718": FOLDED_DONE,
 }
 
 
