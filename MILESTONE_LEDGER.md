@@ -105085,7 +105085,7 @@ FILES: adaptive_apex/research/spec_ensemble.py (module docstring, `RETURN_FORM`,
 
 The register Status cells are at vault 4a2bb5c: CL-361, CL-362 and CL-783 FIXED; CL-559 RULED. The fold of the four ids waits for amos-assistant's turn.
 
-LEFTOVERS: the S10 reading for unregistered cells (charged as a rate) is provisional with Hussain; the re-judge recommends the interim re-derived per order — `LIMIT — provisional S10 with Hussain`
+LEFTOVERS: the S10 reading for unregistered cells (charged as a rate) is provisional with ~~Hussain;~~ Hussain, the re-judge recommends the interim re-derived per order — `LIMIT — provisional S10 with Hussain`
 LEFTOVERS: AZN.US and TSM.US stoch_rsi, recorded G1 passes, re-judge FAILED under the old arithmetic on today's inputs, cause not identified — `LIMIT — unexplained non-reproduction, not yet routed`
 LEFTOVERS: four targets could not be re-judged (BKNG and DECK not hermetic, HLTOY and JD StopIteration on auxiliary-series families) — `LIMIT — harness reach`
 
