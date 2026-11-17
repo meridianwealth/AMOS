@@ -2000,6 +2000,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-751": "K05",
     # dead raw-hash seed branch trips the salted-hash census
     "CL-752": "K05",
+    # promotion carries not retired when their fault closes; every promotion
+    # refused
+    "CL-753": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
