@@ -105347,3 +105347,43 @@ RULINGS: one open, the basket R legs (amos-assistant msg 73966e4a, with its reco
 FILES. `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (113224f5); `research/R-CL697-sample-size-and-basket.md`, `scripts/mc_cl697_basket_r_legs.py`, `artifacts/mc_cl697_basket_r_legs.json`, `artifacts/mc_cl697_basket_r_legs_seed20261118.json`; `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/premium_stage.py`, `tests/test_cl829_gross_hold_returns.py`; `conftest.py`, `tests/test_health_write_boundary.py`; `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (CL-829's door lines); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: the basket cells run through the judge, M legs and the ruled R legs — `CL-697`
+
+## Addendum 1297 — F74 / CL-512 and CL-757 FOLDED; CL-752 FIXED, and CL-833 logged and FIXED: the salted-hash census reads green; CL-825 and CL-826 reclassed off K17
+
+Session A6, worktree wt-A6, 2026-11-17. This follows addendum 1277. The F74 claim was taken WITHOUT `--no-ruling-check`
+once CL-512 was ratified (5cf43e63, per amos-assistant).
+
+**THE FOLD OF CL-512 AND CL-757.** Status cells FIXED at vault 6852f05c. `CL_DISPOSITION` "512" and "757" are
+FOLDED_DONE, in 20fcda2e. The unfolded ratchet moves from 105 to 104, pinned at vault 6852f05 (left: CL-512, CL-757;
+arrived: CL-832), measured with `tools/ratchet_pin.py`.
+
+**CL-752 (the gap, R3).** `scripts/mc_rl023_forward_expectation.py` `run_seed` seeded its generator through
+`[seed, abs(hash(wname)) % (2 ** 31)] if False else seed * 1000 + ...`. The dead arm called the salted builtin `hash()`,
+and the salted-hash census refused it on every close that selected it. The dead arm is deleted, leaving the seed
+every run already used. **Measured:** `run_seed` serialised output is IDENTICAL before and after on the gate's fixed
+seeds 7 and 11 (`research/R-F74-cl322-cl752-plan.md`).
+
+**CL-833 (logged through the door this session, K05, vault 7733d48d, door lines c29aa084).** Removing CL-752's site
+exposed a SECOND unexplained site at HEAD: `adaptive_apex/research/spec_ensemble.py` line 262,
+`ProportionalCharge.__hash__`, added by F12 (2a3f3a9c, A8, 2026-11-17). It is a value object's hash, consistent with
+its `__eq__`, so that a frozen `Station` holding a charge can sit in a set. It is never stored, never seeds
+anything, and `record()` writes the fields, not the hash. The census is right to refuse it until it is explained.
+`salted_hash_scan.ALLOWED` now carries that reason. CL-752 and CL-833 are built in 4c58fa2d.
+`tests/test_cl134_salted_hash_seeds.py`: 15 collected, 15 passed; before the fix it failed on each site in turn.
+Status cells FIXED at vault 3545b2ef. Folded in d15ee993: the ratchet stays 104, pinned at vault 3545b2e (left:
+CL-752; arrived: CL-834; CL-833 arrived and folded inside the window). `test_one_register.py`: 19 collected and 19
+passed at each fold.
+
+**THE K17 PIN (PEER, fixed here at amos-assistant's request).** `test_protocol_lens` read red at HEAD because A4's
+door rows (13a0d9db) classed CL-825 and CL-826 as K17. Neither is an item of `config/protocol_reference.yaml`. Both
+are reclassed `K00:design` in 96e071f4. `test_protocol_lens` and `test_health_benchmark`: 139 collected, 139
+passed.
+
+**STILL OPEN IN F74.** CL-322: steps 1 and 3 next, then O5's pre-registered replay, then ONE ask
+(`research/R-CL322-scope-results.md`). Also open: CL-341, CL-364, CL-508 to CL-511, CL-513 and CL-832.
+
+RULINGS: none owed. Every row here is class `eng`; CL-512's classification was ratified at 5cf43e63.
+
+FILES. `scripts/mc_rl023_forward_expectation.py` and `adaptive_apex/governance/salted_hash_scan.py` (4c58fa2d); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (20fcda2e, d15ee993); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (c29aa084, 96e071f4); vault `05-build/open-items.md` (6852f05c, 7733d48d, 3545b2ef); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none.
