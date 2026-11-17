@@ -71,6 +71,13 @@ ALLOWED: Dict[Tuple[str, str], str] = {
     ("scripts/mc_cl134_salted_seeds.py", "hash(sym)"):
         "a PLANT: this fold's gate rebuilds mc_decay_predictors' old salted "
         "cell seed on purpose to prove I1 goes RED across interpreters",
+    ("adaptive_apex/research/spec_ensemble.py", "hash((self.kind, self.round_trip))"):
+        "`ProportionalCharge.__hash__` (F12, 2a3f3a9c): a value object's hash, "
+        "consistent with its `__eq__`, so a frozen `Station` holding a charge can "
+        "sit in a set or key a dict. It is never stored, never seeds anything and "
+        "never orders output: `record()` writes the fields, not the hash, and "
+        "`__eq__` settles every collision, so the salt cannot change a result. "
+        "Explained 2026-11-17 by A6 (F74 / CL-833)",
 }
 
 

@@ -172,7 +172,9 @@ def score(est: np.ndarray, truth: np.ndarray) -> dict:
 def run_seed(seed: int, cells: int, cands=CANDIDATES) -> dict:
     out = {}
     for wname, P in WORLDS.items():
-        rng = np.random.default_rng([seed, abs(hash(wname)) % (2 ** 31)] if False else seed * 1000 + list(WORLDS).index(wname))
+        # F74 / CL-752: the seed every run used; a dead `if False` arm that called the
+        # salted builtin hash() was deleted (the census refused it, rightly)
+        rng = np.random.default_rng(seed * 1000 + list(WORLDS).index(wname))
         figs, truth, passed = world(rng, cells, P)
         cand = candidates(figs)
         n = int(passed.sum())
