@@ -134,10 +134,23 @@ def main(argv=None) -> int:
                          remote_head_after=p.remote_head_after, error=p.error, outgoing=g.outgoing)
         row["pushes"].append(entry)
 
+    # 3b. the remote restore drill (CL-749), on the copy drill's ruled monthly
+    # cadence (863): each remote the record says acknowledged a head is cloned
+    # back and that head found in it. A read, never a send; push nights only.
+    rdue = a.drill == "always" or (a.drill == "due" and B.drill_due(rows, stamp, a.drill_every_days,
+                                                                     key="remote_drill_ok"))
+    expect = B.remote_expectations(row["pushes"], rows) if a.push and rdue else {}
+    if expect:
+        with tempfile.TemporaryDirectory(prefix="amos_rdrill_") as scratch:
+            res = [B.remote_drill(t, expect[t.name], scratch, ssh=ssh) for t in ts if t.name in expect]
+        row["remote_drill"] = [{"target": d.target, "ok": d.ok, "s": d.seconds, "head": d.head,
+                                "problems": d.problems[:5]} for d in res]
+        row["remote_drill_ok"] = all(d.ok for d in res)
+
     # 4. the record, always
     B.append_record(row, rec_path)
     print(json.dumps(B.reading(B.read_records(rec_path), now, drill_every_days=a.drill_every_days), indent=1))
-    bad = (row["copy_ok"] is False or row.get("drill_ok") is False
+    bad = (row["copy_ok"] is False or row.get("drill_ok") is False or row.get("remote_drill_ok") is False
            or any(p.get("refused") or (p.get("attempted") and not p.get("matches")) for p in row["pushes"]))
     return 1 if bad else 0
 

@@ -33,10 +33,14 @@ is read once, by `scripts/run_backup.py`):
   `restore_drill` the copy restored into a scratch directory: each bundle
                   cloned and every recorded head and tree compared, every store
                   re-hashed against the manifest.
+  `remote_drill`  (CL-749) the off-site remote restored: the declared ref
+                  cloned BACK from the declared URL, the acknowledged head
+                  found and reachable in it, every object re-hashed by fsck.
   `prune`         grandfather-father-son retention; never the newest verified
                   copy, never a directory this module did not write.
   `reading`       the record's verdict for the watcher: OK, NEVER_RUN, STALE,
-                  REFUSED, FAILED, REMOTE_MISMATCH, DRILL_FAILED.
+                  REFUSED, FAILED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED,
+                  DRILL_FAILED, DRILL_OVERDUE, REMOTE_DRILL_OVERDUE.
 
 WHAT IT DOES THAT THE ROW'S CHECK DOES NOT REQUIRE (R3). (1) G5(b) and G5(c):
 the 2026-10-22 poisoning (fb81af0, author `t <t@t>`) was REPAIRED inside the same
@@ -785,9 +789,87 @@ def restore_drill(copy_dir: str, scratch: str) -> DrillResult:
     return DrillResult(stamp, not probs, round(time.perf_counter() - t0, 2), checked, probs)
 
 
-def drill_due(rows: Sequence[dict], today: str, every_days: int = DRILL_EVERY_DAYS) -> bool:
-    """A drill is due when no drill is on record, or the newest is `every_days` old."""
-    drilled = [r.get("stamp") for r in rows if r.get("kind") == "run" and r.get("drill_ok") is not None]
+@dataclass
+class RemoteDrillResult:
+    target: str
+    ok: bool
+    seconds: float
+    head: Optional[str] = None
+    problems: List[str] = field(default_factory=list)
+
+
+def remote_drill(target: Target, expected: str, scratch: str, *, ssh: Optional[str] = None,
+                 timeout: float = 1800.0) -> RemoteDrillResult:
+    """F104 / CL-749: RESTORE the off-site copy, not only push to it. Clone the
+    declared ref back from the declared URL (the URL is the claim, not the
+    local remote's config) into `scratch` as a bare repository; the head the
+    record says the remote acknowledged (`expected`) must be in the clone and
+    reachable from the cloned head (a remote that moved ON passes, one rewound
+    or rewritten past it fails); `git fsck` re-hashes every object. `ls-remote`
+    proves only that the remote's ref NAMES the sha; this proves the remote can
+    give the history back, with the credentials the nightly runs under.
+    Measured 2026-11-17 on the real remotes: trunk 15 s clone + 20 s fsck,
+    167 MB; vault 4 s, 11 MB (research/R-CL749-remote-restore-drill.md)."""
+    t0 = time.perf_counter()
+    probs: List[str] = []
+    if not target.ref.startswith("refs/heads/"):
+        return RemoteDrillResult(target.name, False, 0.0, None, [f"{target.ref} is not a branch ref"])
+    branch = target.ref[len("refs/heads/"):]
+    dst = os.path.join(scratch, target.name + ".git")
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    os.makedirs(scratch, exist_ok=True)
+    env = git_env.scratch_env(dst, GIT_TERMINAL_PROMPT="0",
+                              GIT_SSH_COMMAND=ssh or "ssh -o BatchMode=yes")
+
+    def run(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", env=env, timeout=timeout)
+
+    try:
+        r = run("clone", "-q", "--bare", "--single-branch", "--branch", branch, target.url, dst)
+        if r.returncode != 0:
+            probs.append(f"clone from {target.url} failed: {r.stderr.strip()[-200:]}")
+            return RemoteDrillResult(target.name, False, round(time.perf_counter() - t0, 2), None, probs)
+        head = run("-C", dst, "rev-parse", "--verify", "-q", target.ref).stdout.strip() or None
+        if head is None:
+            probs.append(f"{target.ref} absent from the restored clone")
+        elif run("-C", dst, "cat-file", "-e", f"{expected}^{{commit}}").returncode != 0:
+            probs.append(f"the acknowledged head {expected[:10]} is not in the restored clone (head {head[:10]})")
+        elif run("-C", dst, "merge-base", "--is-ancestor", expected, head).returncode != 0:
+            probs.append(f"the acknowledged head {expected[:10]} is not reachable from the restored head {head[:10]}")
+        f = run("-C", dst, "fsck", "--no-dangling", "--no-progress")
+        if f.returncode != 0:
+            probs.append(f"fsck of the restored clone failed: {(f.stderr or f.stdout).strip()[-200:]}")
+    except subprocess.TimeoutExpired as exc:
+        probs.append(f"timed out after {exc.timeout:.0f} s")
+        head = None
+    return RemoteDrillResult(target.name, not probs, round(time.perf_counter() - t0, 2), head, probs)
+
+
+def remote_expectations(this_run: Sequence[dict], rows: Sequence[dict]) -> Dict[str, str]:
+    """The head each remote should hold: what THIS run's push saw it acknowledge,
+    else the newest head an earlier run saw acknowledged. A target never
+    acknowledged is owed nothing (nothing was claimed of it)."""
+    out: Dict[str, str] = {}
+    for r in rows:
+        if r.get("kind") != "run":
+            continue
+        for p in r.get("pushes", []):
+            if p.get("pushed") and p.get("matches", True) and p.get("remote_head_after"):
+                out[p["target"]] = p["remote_head_after"]
+    for p in this_run:
+        if p.get("pushed") and p.get("matches", True) and p.get("remote_head_after"):
+            out[p["target"]] = p["remote_head_after"]
+    return out
+
+
+def drill_due(rows: Sequence[dict], today: str, every_days: int = DRILL_EVERY_DAYS,
+              key: str = "drill_ok") -> bool:
+    """A drill is due when no drill is on record, or the newest is `every_days`
+    old. `key` names which drill: the copy's (`drill_ok`) or, since CL-749, the
+    remote's (`remote_drill_ok`), on the same ruled monthly cadence (863)."""
+    drilled = [r.get("stamp") for r in rows if r.get("kind") == "run" and r.get(key) is not None]
     if not drilled:
         return True
     return (date.fromisoformat(today) - date.fromisoformat(max(drilled))).days >= every_days
@@ -864,8 +946,9 @@ def read_records(path: str) -> List[dict]:
 def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STALE_HOURS,
             drill_every_days: int = DRILL_EVERY_DAYS) -> dict:
     """The record's verdict. `state` is one of OK, NEVER_RUN, STALE, REFUSED,
-    FAILED, REMOTE_MISMATCH, DRILL_FAILED, DRILL_OVERDUE; `severity` RED for a secret refused
-    or a remote that does not hold what was pushed, AMBER otherwise, None for
+    FAILED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED, DRILL_FAILED, DRILL_OVERDUE,
+    REMOTE_DRILL_OVERDUE; `severity` RED for a secret refused or a remote that
+    does not hold, or cannot give back, what was pushed, AMBER otherwise, None for
     OK. A run that pushed nothing because push was not enabled is a COPY-only
     run, not a failure: whether to push nightly is Hussain's (859)."""
     runs = [r for r in rows if r.get("kind") == "run"]
@@ -883,6 +966,13 @@ def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STAL
     if mism:
         return {"state": "REMOTE_MISMATCH", "severity": "RED",
                 "why": f"{last.get('stamp')}: the remote head after the push differs from the head pushed: {mism}"}
+    if last.get("remote_drill_ok") is False:
+        # CL-749: RED like REMOTE_MISMATCH (chosen a priori): both say the
+        # off-site copy does not hold what the record claims it holds.
+        bad = [d.get("target") for d in last.get("remote_drill", []) if not d.get("ok")]
+        return {"state": "REMOTE_DRILL_FAILED", "severity": "RED",
+                "why": f"{last.get('stamp')}: the remote could not be restored {bad}: "
+                       f"{str([d.get('problems') for d in last.get('remote_drill', [])])[:200]}"}
     if last.get("drill_ok") is False:
         return {"state": "DRILL_FAILED", "severity": "AMBER",
                 "why": f"{last.get('stamp')}: the restore drill failed: {str(last.get('drill_problems'))[:200]}"}
@@ -904,5 +994,12 @@ def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STAL
     if now_epoch - (max(drills) if drills else first) > grace:
         return {"state": "DRILL_OVERDUE", "severity": "AMBER",
                 "why": "no passing restore drill within " + f"{drill_every_days + 2} days"}
+    pushing = [float(r.get("epoch") or 0) for r in runs if any(p.get("pushed") for p in r.get("pushes", []))]
+    if pushing:
+        rdrills = [float(r.get("epoch") or 0) for r in runs if r.get("remote_drill_ok") is True]
+        if now_epoch - (max(rdrills) if rdrills else min(pushing)) > grace:
+            return {"state": "REMOTE_DRILL_OVERDUE", "severity": "AMBER",
+                    "why": "the remote is pushed to but no passing remote restore drill within "
+                           f"{drill_every_days + 2} days (CL-749)"}
     return {"state": "OK", "severity": None, "why": f"{last.get('stamp')}: copy verified"
             + ("; pushes matched" if pushes else "; push not enabled")}
