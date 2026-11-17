@@ -348,3 +348,55 @@ a16689c1 at 11:36:31, but the checker ran for 154 s.*
 3. **Runner `in_session`, only through the placed `research-leg.md`;** tier `review`. **Recommended: yes.**
 4. **RP-RES-1, refined** as in 10.3: about 90k tokens a case, measured (USD cost not reported by the harness;
    UNMEASURED in USD), a 3-case pilot first, the bar Hussain's.
+
+### 10.6 Research at the break that decides (d'): a duty skipped under pace (added 2026-11-17)
+
+*Dated addition, session A1, on amos-assistant's second audit: 10.2 ran no new search, and this is the break that
+decides decision 2.* A research leg, with no shell and confirming it used none, fetched the following. Some
+primary pages refused it (NEJM 403, PubMed and PMC cookie walls); each row says where a secondary page stands in.
+
+| # | Source | Depth | Grade | Figure and conditions | Verbatim | Scope |
+|---|---|---|---|---|---|---|
+| R1 | ISMP, [hierarchy of effectiveness](https://home.ecri.org/blogs/ismp-alerts-and-articles-library/implement-high-leverage-and-layered-risk-reduction-strategies-using-ismp-s-hierarchy-of-effectiveness), 2026 | PRIMARY | B (a safety non-profit; a framework, not a measurement) | forcing functions and automation rank high; checklists medium; rules and education low | rules and policies are "important but frequently violated and therefore unreliable" | Medication safety; silent on how forcing functions fail |
+| R2 | Degani and Wiener, [NASA CR-177549](https://ntrs.nasa.gov/citations/19910017830) | ABSTRACT | B (NASA-funded field study) | none | "the interaction between production pressures and checklist usage" | Flight-deck normal checklists |
+| R3 | Brown et al., [BMJ Open Quality 2021](https://researchnow.flinders.edu.au/en/publications/surgical-safety-checklist-audits-may-be-misleading-improving-the-/) | ABSTRACT | E (PR), one site | **observed compliance 3.5% against 100% documented**; 63% after four improvement cycles | "compliance of only 3.5%" … "despite a documented compliance of 100%" | **The artefact produced without the act** |
+| R4 | Urbach et al., NEJM 2014, with Leape's editorial, via [a blog quoting both](https://theincidentaleconomist.com/wordpress/?p=54007) | SECONDARY | A for the outcome data (about 216k procedures); E for Leape's reading | a mandated checklist, 98% reported compliance; mortality 0.71% to 0.65% (P=0.13), not significant | "If a checklist is required, the person responsible for documentation will ensure that all boxes are ticked." | **Argues the other way on checklists:** a mandate without real compliance moved nothing |
+| R5 | Haynes et al., NEJM 2009, via [EurekAlert](https://www.eurekalert.org/news-releases/823095) | SECONDARY | E (PR), before-and-after; R4 did not reproduce it under a mandate | complications 11% to 7%, deaths 1.5% to 0.8%, 8 hospitals | as the figure | **Argues FOR checklists**, where locally implemented |
+| R6 | Koppel et al., JAMIA 2008, via [ScienceDaily](https://www.sciencedaily.com/releases/2008/07/080701083525.htm) | SECONDARY | E (PR), five hospitals | bar-code overrides for 4.2% of patients and 10.3% of medications charted; 15 workaround types | staff affixed "extra copies of patient ID barcodes on desks, scanning machines, clipboards, supply room, and doorjambs" | **A forcing function defeated by producing its artefact without its act** |
+| R7 | Poon et al., NEJM 2010, via [Pharmacy Times](https://www.pharmacytimes.com/view/pharmacytechnews-0510) | SECONDARY | E (PR), one centre | "a 41% relative reduction in errors" | as the figure | A forcing function that worked |
+| R8 | van der Sijs, [thesis](https://repub.eur.nl/pub/16936) | ABSTRACT | E | "Drug safety alerts were overridden in 90% of cases" (no denominator in the abstract) | low specificity and "unnecessary workflow disruptions" cause override | An overridable check becomes habitually overridden |
+
+**What it says about (d'):**
+- **(d') as written is a duty of the caller,** the lowest rung of R1's hierarchy. It is the same shape that broke on
+  its first occasion (10.1).
+- **A gate in the commit route** that refuses a note without a re-fetch record moves the check up a rung. But
+  R3 and R6 show the risk: the artefact can then be produced without the check being done, by the party the
+  gate constrains. A record the author writes about the author's own sources is that artefact.
+- **What R3 to R6 point to:** the check survives where it is done by the party that holds the gate, on its own
+  run, so the act and its record are produced by the same independent hand.
+- **R8 adds a limit:** a check that fires on everything is overridden. So it should fire only on what a decision
+  rests on: the external rows of an ask.
+
+### 10.7 Decision 2 refined again: (d'')
+
+**(d'') replaces (d').** The re-fetch check is not the author's duty. It is a step of the PRESENTATION.
+- Before the coordinator presents an ask, it runs the re-fetch checker itself on the ask's external citation rows,
+  passed as text, web only. This is the same act in which it already runs the figure checker on the draft.
+- It records the verdict counts beside the figure-checker verdicts.
+- It returns any PARTIAL, ABSENT or MISATTRIBUTED row to the author before presenting.
+
+**Why the presenter:**
+- the coordinator holds the gate (nothing reaches Hussain except through it);
+- its run produces the record, so the author cannot produce one without the check (R3, R6);
+- it fires only on asks (R8).
+
+**What this changes beyond role 4:** the coordinator's ruled brief (role 2, "run the figure checker on the
+draft") gains one act. That is an amendment to a RULED role, so it is Hussain's (section 9's flag, carried). The
+alternative that leaves role 2 untouched is (d'), with the author's duty, which 10.1 shows is skipped.
+
+**A code gate in the commit route is NOT proposed.** A commit cannot re-fetch, so it could check only that a
+record exists, which is the artefact R3 and R6 show being faked.
+
+**Revised decision 2 (replaces 10.5's item 2):** **(d'')**, the coordinator runs the re-fetch checker at
+presentation on the ask's external rows, which amends role 2's brief by one act. **Recommended: yes.** The
+measured cost is about 85k tokens and 2.5 minutes per 22 rows (10.4). It also answers role 6's decision 2.
