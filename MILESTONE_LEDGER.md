@@ -104624,3 +104624,38 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles
 *Dated note, 2026-11-17 (session amos-assistant) — CL-697 RATIFIED.* CL-697 RATIFIED by Hussain in the assistant session, *"yes"*, to the combined ask that satisfies condition (a) of his ruling under addendum 1243 and sets the basket size: US baskets of 3 members, chosen by rule R-a (the cheapest eligible name per sector at a fixed USD 100 price, today AMD, LIN, COST), re-applied only when eligibility changes, each re-application counted as a trial; fx baskets of 2 (EURUSD and CHFZAR); no basket for gold or for other non-US equities; no crypto lane. It replaces the earlier US size of 4 (8464447c, sent back the same day). Four steps by A3 (F176): step 1 a01aeb27; step 2 d8a817d1 (CFA Institute eq. A14, grade B, commercial interest stated; Statman 1987 against); step 3 54b8f83f (rho re-measured on the 10 eligible names, median 0.323); pre-registration a694437a, a gate correction after the first full runs df915f43 (a plant not seen; the first runs' own records, 1a261fa9, also chose 3), results 6439c35c; condition (a) at B = 3 pre-registered fd5fef95, results 4d7fceeb. Limits stated to him: the 0.1 grid cannot separate 3 from 4; under the rho+0.1 stress 3 slips one step on one seed. Before ruling he asked whether cross-asset gold baskets (gold, miners, gold-backed coins) are worth making; measured in the session on the cache (750 weekdays to 2026-11-16): breadth 1.05 to 1.17, so not as baskets; a miners-against-gold spread is a separate strategy idea, not logged. Condition (b) (QUARANTINE, f9dcf1d4) and CL-765's cluster remain open. Assigned to A3 (F176). Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-17 (session amos-assistant) — CL-765 RE-CLUSTERED.* CL-765 RE-CLUSTERED by Hussain in the assistant session, *"yes"*: CL-765 (a hold basket charged each member's round trip at the whole basket's notional, flat fees understated by a factor of B) moves from F10-LOOP-COST-INPUT, whose owning session adaptive-apex-oneclick-prod-8a no longer runs, to F176-MULTI-INSTRUMENT-LANE for A3, beside the basket lane he ratified the same day (CL-697). Presented with the mechanism case for staying in F10 (a cost-input fault) and the reason against (F10 has no live owner, and the ruled basket lane cannot be priced honestly without the fix). Tests: none run, a ledger note only.
+
+## Addendum 1285 — F06 / CL-758 FIXED: a multi-name hold trial carries F06's POOLED regime label (member-bars per state x M members), counted by R-SUM, as Hussain ratified; CL-766 logged (session A8, worktree wt-A8)
+
+**The ruling it builds.** CL-758 RATIFIED by Hussain, *"yes"* (amos-assistant, ledger note 09c2797a under addendum 1284): store the pooled form and count looks by R-SUM; R-MEAN rejected. It was SENT BACK once before that for the four steps in order. They were redone, each in its own commit: break each reading rule alone (4a7c77bd), sources fetched and quoted (f939393c), refine and restate (66e3ba85), and a pre-registered run (bf422976, before any code; results 77ca6b13, the artifact citing the hash).
+
+**The limits he was given, carried as he was told:**
+1. The four steps were committed within about 3 minutes of one another, and the break test was not blind to the earlier runs (4d0836ab, 04e61359).
+2. The no-undercount guarantee assumes members are not anti-correlated on a date. Measured since it was cheap: the median same-date correlation of members' daily returns on the proxy baskets is +0.419 for crypto (14,706 pairs, 0.9% negative, min -0.076) and +0.153 for equity (78,606 pairs, 8.4% negative, min -0.266). Kish's design effect uses the average, which is positive, so the bound holds at basket level on these data.
+3. No production reader applies the rule today: `regimes_examined` has no production caller, and the G6-2 look count and the BHY batch do not read `regime_label`.
+
+**Built (69b437ad).**
+- `adaptive_apex/research/trial_registry.py`:
+  - `join_pooled_regime_label`: each member is joined by `join_regime_label`, so every refusal holds; the result is summed into member-bars. At least 2 members, one labeller.
+  - `parse_regime_label`: accepts ` x M members`, checks that the counts sum to bars x M, and refuses M < 2.
+  - `regime_label_members`.
+  - `regimes_examined`: unchanged in code, since comparing the stored member-bars with the minimum IS R-SUM; it gains a dated note.
+- `adaptive_apex/research/premium_stage.py`: a `BUCKET-SCREEN-` look carries the pooled label of its development window, and a `HOLD-BASKET-` nomination that of its held window. A member fed a set of dates (the contract asks only `d in labels`) leaves the slot blank, the blank-not-stop convention. CL-738's stated limit is struck in the module docstring.
+
+**Proof.**
+- `tests/test_cl758_pooled_label.py`: 5 plants RED on HEAD and 2 twins GREEN on both; 7 collected, 7 passed after.
+- `scripts/mc_f06_trial_slots.py --run-on 2026-11-17`: GREEN, 16 checks, labels on 70 of 70.
+- The focused set first read 22 red: three test modules pass `observe` a set of dates, and the first build subscripted it. That was fixed in the same build, and focused (`tools/suite_time.py focused --run`, test-select-4, 39 files) reads 642 collected, 642 passed.
+- `tests/test_cl738_hold_f06_slots.py`: one docstring re-pointed by function identity; 9 collected before and after.
+
+**Logged on the way: CL-766** (K00:measured, F06; vault e78d582b, repo a70e5a32, in id order). The D1 reader's pooled t-test runs above nominal with an exact look count (0.077 at seed 7, q 0.3). With a cluster-robust per-date reader the oracle stays at or under 0.067 on all 18 dependence cases: a reading across two worlds, stated. It is open in F06.
+
+**Drill steps not run, and why.** `scripts/fix_loop.py` contract, blind read and prove (steps 11, 16, 18): CL-758 is a fold row with no fix-loop row. Plants and twins were run directly.
+
+**Learn (step 23).** Hussain sent this row back because the break test of each option, the quoted sources and the recommendation came after the simulation, and the recommendation then followed it (mean, then sum). The step skipped was step 8's order: break each option ALONE and quote the sources BEFORE step 13. Recorded in the session memory as a standing order.
+
+LEFTOVERS: the D1 reader's test runs above nominal; open in F06 — `CL-766`
+
+RULINGS: one ratified by Hussain 2026-11-17, "yes", ledger note 09c2797a (CL-758, pooled form counted by R-SUM); none asked; none self-resolved.
+
+FILES: adaptive_apex/research/trial_registry.py (`join_pooled_regime_label`, `parse_regime_label`, `regime_label_members`, `regimes_examined`); adaptive_apex/research/premium_stage.py (module docstring, `PremiumStage`: `observe`, `_pooled_label`, `_judge_nominated`, `sweep_end`); tests/test_cl758_pooled_label.py; tests/test_cl738_hold_f06_slots.py; scripts/measure_cl758_basket_labels.py; research/R-CL758-basket-regime-label.md.
