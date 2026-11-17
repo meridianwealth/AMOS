@@ -648,3 +648,66 @@ Three arms differ ONLY in the station's arithmetic:
 Script (to be written after this commit): `scripts/mc_f12_station_rejudge.py --run-on 2026-11-17`.
 Record: `artifacts/mc_f12_station_rejudge_2026-11-17.json`, citing build 2a3f3a9c and this section's
 commit.
+
+## 12. Results of section 11's run (written after it)
+
+`scripts/mc_f12_station_rejudge.py --run-on 2026-11-17 --twice --workers 8`. Record:
+`artifacts/mc_f12_station_rejudge_2026-11-17.json`. Build 2a3f3a9c, pre-registration 7c623f77.
+- The judge ran from the live tree, after `code_equals_head` proved all 9 judge-path files blob-equal to
+  HEAD; the proof is on the record.
+- Plants: `.planted-old_as_new.json` and `.planted-skip_min.json`.
+
+**Departures, each stated.**
+- (1) A harness trial on 2 targets first wrote its record into `artifacts/`. That file was uncommitted
+  and was moved out before any full run. `--limit` runs now write to `C:/t` only.
+- (2) The check `interim_moves_some_door_value` was ADDED after the clean run and before either plant
+  ran. Section 11.3 says skip-min must collapse "the P-versus-I magnitudes", but the check written first
+  (`interim_minimum_seen`) reads the size function, which the plant does not touch.
+  - The clean record predates the added check.
+  - Computed from that record's own rows, it is GREEN: P and I differ on 2 rows (below).
+  - No threshold, rule or row changed.
+
+**Clean run.** It does not VOID, and `--twice` reads identically.
+- Checks: `mix_moves_some_door_value` OK; `interim_minimum_seen` OK.
+- **V0 reproduced 26 of 32** (the bar is 24). Excluded by name:
+  - AZN.US stoch_rsi and TSM.US stoch_rsi: recorded as G1 passes, they re-judge FAILED under arm O on
+    today's inputs. The cause is not identified, because the harness keeps no door for a passed row.
+    This is a finding, not explained (R4 clause (b)).
+  - BKNG.US breakout and DECK.US divergence: NOT HERMETIC (the fence refused a write).
+  - HLTOY.US volume_spike and JD.US opex_week: StopIteration in the judge, on families that read
+    auxiliary series.
+
+**Flips (M1), on the 26 reproduced rows.**
+- **O→P: one row, K.TO seasonality (S-BG-24740).** cost_speed_limit goes FAILED→PASSED, and with it G1
+  FAILED→PASSED. The door's recorded threshold moves from 0.0616 to 0.0744: the constant mix raises
+  the station's gross development Sharpe, which sets the ceiling (CL-362). Adopted regardless, as
+  pre-registered. Later gates (KC4, gate 4) decide that cell in the loop.
+- **O→I: the same one row.**
+- **P→I: none.**
+- Sample sufficiency flips nowhere. Its MinTRL falls from O to P on every row with a finite figure (for
+  example SIVR.US divergence 4h from 224,825 to 99,870 bars, and RL.US rsi2_trend from 28,430 to
+  18,455), and no row crosses its available bars.
+
+**P versus I (M2).** No G1 or door verdict differs. Door values differ on exactly the two KRW-listed
+cells, where the interim's KRW 4,000 minimum binds at the orders the station places:
+- 068270.KO stretch_reversion: MinTRL 24,664 (P) against 44,193 (I);
+- 207940.KO stretch_reversion: MinTRL 5,139 (P) against 6,646 (I).
+
+Every other cell's interim is proportional at the orders placed, so P equals I there to the last digit.
+
+**Plants.**
+- `--plant-old-as-new`: `mix_moves_some_door_value` FAILS (O→P 0 moves). RED, exit 1.
+- `--plant-skip-min`: `interim_moves_some_door_value` FAILS (P→I 0 moves). RED, exit 1.
+
+**The rule, applied (section 11.3).**
+- No G1 verdict differs between P and I. So the ask states that the two readings agree on every
+  re-judged verdict, and recommends **I**: it charges a minimum the estate already derives
+  (`kind_interim`) instead of dropping it. The magnitudes are the two KRW cells above.
+- CL-361 and CL-362 stand, as ratified. The one flip, K.TO, is CL-362's, toward PASSED, and is reported
+  rather than undone.
+
+**Agreement:**
+- Code, ruling and measurement agree that the constant mix raises MinTRL-relevant Sharpe and moves no
+  sufficiency verdict on these rows.
+- They DISAGREE on one row (K.TO): CL-362 moves a door from FAILED to PASSED. This is exactly the
+  direction R-F12-station-open-rows §9 named as a possibility ("could move them either way").
