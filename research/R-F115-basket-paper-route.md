@@ -274,3 +274,123 @@ and that daily rebalancing is unaffordable on crypto.
 
 Research complete to station 3. CL-401 is ruling-blocked on R-CL401-1.
 Build, simulation and fold follow the ruling.
+
+---
+
+## Dated addition, 2026-11-17 — the cadence through the four steps (session A10)
+
+Hussain's method for every ask, relayed by amos-assistant on 2026-11-17: break-test each option, research
+at the breaks, refine, then simulate the refined set. "Simulation (step 13)" above was owed and not run,
+and (b)(2) against (c) could not be separated on our one window. So R-CL401-1 was not ready. This addition
+runs the four steps on the cadence. Membership, removal, the judge object and R-CL-27's reading are
+unchanged.
+
+### Step 1 — break-test each cadence
+
+- **BH, held (option (c)).**
+  - It drifts from the object the verdict claimed. Measured above: crypto's top member reached 11.7%
+    against 1/N of 2.4%.
+  - A buy-and-hold basket becomes a bet on its winners, not a bucket-wide one.
+  - It also forgoes any rebalancing return where members mean-revert across the cross-section.
+- **M21, every 21 bars (option (b)(2)).**
+  - **Break 1, timing luck:** the result depends on which of the 21 days is the rebalance day, a choice
+    nothing justifies.
+  - **Break 2, cost:** it pays turnover on a calendar, whether or not the weights have drifted.
+- **D1, every bar.**
+  - **Break: cost.** It pays 15.7% in fees over 2.4 years on crypto (measured above).
+
+### Step 2 — research at the breaks
+
+- **Timing luck.** Hoffstein, Sibears and Faber (2020), *Rebalance Timing Luck*: grade B (Newfound
+  Research and Cambria sell tranche-rebalanced funds). They show the dispersion that the choice of
+  rebalance day causes, and that splitting the book into tranches rebalanced on staggered days removes
+  it without changing the cadence. That conclusion is arithmetic: an average of the 21 phases.
+- **Calendar against drift.**
+  - Leland (1999) and Donohue and Yip (2003), grade A: under proportional cost, the optimal policy is a
+    no-trade BAND around the target, not a calendar.
+  - Arguing the other way: the band's width is itself a parameter, and the optimum depends on volatility
+    and cost, which differ between equity and crypto by about 3x and 15x.
+- **Whether rebalancing pays at all.** Chambers and Zdanowicz (2014), grade A (cited above): only under
+  cross-sectional mean reversion; otherwise it trades away the winners' compounding.
+
+### Step 3 — refine
+
+Two refinements join the three cadences:
+
+- **BAND25:** trade a member back to 1/N only when it is outside 1/N x (1 ± 0.25), checked every bar.
+  0.25 is chosen a priori.
+- **TR21:** M21 split into 21 tranches, each rebalanced on its own day of the 21.
+
+### Step 4 — simulate the refined set
+
+`research/R-F115-cadence-sim.py`, the shape pre-registered in "Simulation (step 13)":
+
+- planted worlds of N members (6, 20, 80);
+- with and without cross-sectional reversion (idiosyncratic OU, phi 1 against 0.995);
+- equity and crypto volatility and side cost (5.51 and 80 bps);
+- 1,000 bars, 400 worlds a cell, seeds 20261117 and 20261118, which agree.
+
+The judged object J is `bucket_verdict`'s mean of member log returns.
+
+**A correction of my own, made before any reading.** On the first run TR21 read a Sharpe of 54. A
+(W, 1) tranche broadcast into every member. Fixed, and the comment marks it in the script.
+
+Seed 20261117, mean net Sharpe, with in brackets the share of worlds beating BH and the largest weight
+at the end as a multiple of 1/N:
+
+| Cell | BH | M21 | D1 | BAND25 | **TR21** |
+|---|---|---|---|---|---|
+| equity, no reversion, N 80 | 0.751 (—, 2.9x) | 0.751 (53%, 1.1x) | 0.735 (27%) | 0.752 (56%) | **0.753 (58%, 1.1x)** |
+| equity, reversion, N 80 | 0.596 (—, 1.4x) | 0.739 (100%) | 0.732 (100%) | 0.732 (100%) | **0.741 (100%)** |
+| crypto, no reversion, N 6 | 0.679 (—, 2.9x) | 0.685 (57%) | 0.517 (11%) | 0.681 (57%) | **0.708 (63%, 1.1x)** |
+| crypto, no reversion, N 80 | **0.822** (—, **10.6x**) | 0.784 (32%) | 0.576 (0%) | 0.733 (9%) | 0.812 (51%, 1.3x) |
+| crypto, reversion, N 20 | 0.473 (—, 2.0x) | 0.745 (100%) | 0.568 (100%) | 0.730 (100%) | **0.772 (100%)** |
+| crypto, reversion, N 80 | 0.467 | 0.762 (100%) | 0.574 (100%) | 0.726 (100%) | **0.789 (100%)** |
+
+**The plants.**
+- **P1 holds.** With no reversion at crypto cost, D1 beats BH in at most 11% of worlds (0% at N 80).
+- **P2 holds.** J's log growth reads below every rebalanced basket's by about half the cross-sectional
+  variance. M21 is 6.8 against 7.9 bps a day on crypto at N 80, and 1.08 against 1.11 on equity. So the
+  judge understating every investable basket (reading (1) above) is the variance drag.
+
+**What it shows.**
+- **TR21 is the best or within 0.01 of the best in every cell but one.**
+  - In that one, crypto with no reversion at large N, BH leads by 0.01-0.02 Sharpe. It gets there by
+    letting one member reach 10.6x its 1/N weight, which is no longer the bucket the verdict judged.
+  - TR21 keeps the largest weight within 1.3x.
+- **M21 is TR21 less 0.00-0.04 Sharpe:** the cost of the timing luck.
+- **The band refinement fails on crypto:** at 0.25 the band trips too often at crypto volatility (0.733
+  against 0.784 for M21 at N 80, no reversion). Dropped. A width per class would be a new fitted number.
+- **D1 is refused on crypto** as before.
+- **Under reversion, every rebalanced cadence beats BH in 100% of worlds.**
+
+### The refined ask, R-CL401-1 (b), with (2) restated
+
+**(b)(2), restated: rebalance to 1/N every 21 bars in 21 staggered tranches**, each tranche on its own
+day.
+- It is the cadence the A sources test, without the arbitrary choice of a rebalance day.
+- It is the best or near-best on every planted world, and it holds the basket near the object the verdict
+  judged (largest weight 1.3x 1/N).
+- The rest of (b) is unchanged.
+- **Build cost:** 21 sub-books per basket in the paper engine's state.
+
+**Alternatives.**
+- Plain M21: simpler, 0.00-0.04 Sharpe lower in simulation.
+- (c) BH: ahead only on crypto without reversion, at a 10x concentration.
+- (a): no paper route.
+
+**Break-test of the restated recommendation.**
+- **Reused holdout:** none. Planted worlds only, and the development-window measurement above is not
+  re-read.
+- **Small N per cell:** 400 worlds a cell.
+- **Uncounted trials:** five cadences were simulated and TR21 is chosen. It is chosen on dominance across
+  all 12 cells (up to the one BH cell), not on one cell's best, and the band arm is reported as dropped.
+- **Cost differences:** the flat side cost here; a build uses the registry's per-member schedule (stated
+  above).
+- **A settled ruling it re-opens:** none.
+- **An existing module it duplicates:** `averaged_position.rebalance` is reused per tranche; TR21 adds
+  state, not a new engine.
+
+**Still untested:** the real cross-sectional reversion of our buckets. Our one development window cannot
+estimate phi. That is the build's first measurement, and it decides only how large TR21's advantage over
+BH is, not its sign under reversion.
