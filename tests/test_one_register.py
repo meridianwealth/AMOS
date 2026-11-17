@@ -1274,8 +1274,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "bd4bcd58fcea6eef41e7fc6fe7921208cdc66ed8"~~   # its pin, struck 2026-11-17 by the F91 / CL-750 fold below
 #: ~~UNFOLDED_CL_BASELINE = 49   # 2026-11-17 by the F91 / CL-750 fold (A2, ledger addendum 1272; left since the pin bd4bcd5: CL-750; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7220412~~   # struck 2026-11-17 by the F104 / CL-749 fold below
 #: ~~UNFOLDED_CL_VAULT = "7220412d672f731f8414b70e16c6d001e904021e"~~   # its pin, struck 2026-11-17 by the F104 / CL-749 fold below
-UNFOLDED_CL_BASELINE = 49   # 2026-11-17 by the F104 / CL-749 fold (A4, ledger addendum 1274; left since the pin 7220412: CL-749; arrived: CL-757) MEASURED with tools/ratchet_pin.py at vault d6b5aa6
-UNFOLDED_CL_VAULT = "d6b5aa67f607e3f03ca84ade12eca88fe71ebd75"
+#: ~~UNFOLDED_CL_BASELINE = 49   # 2026-11-17 by the F104 / CL-749 fold (A4, ledger addendum 1274; left since the pin 7220412: CL-749; arrived: CL-757) MEASURED with tools/ratchet_pin.py at vault d6b5aa6~~   # struck 2026-11-17 by the F53 / CL-746 fold below
+#: ~~UNFOLDED_CL_VAULT = "d6b5aa67f607e3f03ca84ade12eca88fe71ebd75"~~   # its pin, struck 2026-11-17 by the F53 / CL-746 fold below
+UNFOLDED_CL_BASELINE = 48   # 2026-11-17 by the F53 / CL-746 fold (A10, ledger addendum 1276; left since the pin d6b5aa6: CL-746; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8edcefa
+UNFOLDED_CL_VAULT = "8edcefa67ef24f78945f2b4a051bda233a56b48e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1841,6 +1843,7 @@ FOLDED_CL_IDS = frozenset({
     "740",    # FOLDED_DONE - S1-7 read by Rule A as ruled (F53, addendum 1269, 84c4265d)
     "745",    # FOLDED_DONE - the section 42 criteria version checked against a fingerprint (F53, addendum 1269, 84c4265d)
     "747",    # FOLDED_DONE - the M14 gate re-run weekly into data/gate (F53, addendum 1269, 84c4265d)
+    "746",    # FOLDED_DONE - the three section 42 instruments read as ruled (F53, addendum 1276, 7c20d02f)
     "738",    # FOLDED_DONE - every hold trial carries F06's two slots; CL-612's exclusions removed (F06, addendum 1273, 3f252a88)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)

@@ -2576,6 +2576,7 @@ CL_DISPOSITION: dict = {
     "740": FOLDED_DONE,   # F53: S1-7 read by Rule A as ruled (84c4265d, addendum 1269; vault fa9e9ec)
     "745": FOLDED_DONE,   # F53: the section 42 criteria version checked against a fingerprint (84c4265d, addendum 1269; vault fa9e9ec)
     "747": FOLDED_DONE,   # F53: the M14 gate re-run weekly into data/gate (84c4265d, addendum 1269; vault fa9e9ec)
+    "746": FOLDED_DONE,   # F53: the three section 42 instruments (S1-1, S1-5, S1-6) read as ruled (7c20d02f, addendum 1276; vault 8edcefa)
     "738": FOLDED_DONE,   # F06: every hold trial carries F06's regime label and one-member cluster; CL-612's two by-name exclusions removed (3f252a88, addendum 1273; vault 9391298)
     "750": FOLDED_DONE,   # F91: the rulings sitting read at the live root by the claim route, the board, the dispatcher and assignment health; a behind tree is told to sync (cb7dae30, addendum 1272; vault bd4bcd5)
     "749": FOLDED_DONE,   # F104: the off-site remote restored monthly, not only pushed to: cloned back, the acknowledged head found, every object fsck'd (82eea8fa, addendum 1274; vault c19b24b7)
