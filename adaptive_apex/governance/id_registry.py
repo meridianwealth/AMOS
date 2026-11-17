@@ -2859,6 +2859,9 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-17, A9, addendum 1281): CL-754 the test index's parse is kept by content across processes and
     # files_at_head asks git in batches; the submit pre-flight 23.6 s to 3.2 s warm (d998a297; vault 9686b36a)
     "754": FOLDED_DONE,
+    # F21 (2026-11-17, A5, addendum 1292): CL-820 a line the merge-forward brings in takes the commit's checkout
+    # ending, so the shared copy agrees with HEAD on every line it did not hold (9d83837d; vault e66994ff)
+    "820": FOLDED_DONE,
 }
 
 
