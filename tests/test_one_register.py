@@ -1270,8 +1270,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7c56b855f2fa4fb2e923914694689c7771a961aa"~~   # its pin, struck 2026-11-17 by the F53 fold below
 #: ~~UNFOLDED_CL_BASELINE = 51   # 2026-11-17 by the F53 fold (A10, ledger addendum 1269; left since the pin 7c56b85: CL-740, CL-745, CL-747; arrived: CL-755, CL-756) MEASURED with tools/ratchet_pin.py at vault 9b90107~~
 #: ~~UNFOLDED_CL_VAULT = "9b90107559f8c1dee9cc96af4193e90d9b379d13"~~   # its pin, struck 2026-11-17 by the F06 fold below
-UNFOLDED_CL_BASELINE = 50   # 2026-11-17 by the F06 fold (A8, ledger addendum 1273; left since the pin 9b90107: CL-738; arrived: none) MEASURED with tools/ratchet_pin.py at vault bd4bcd5
-UNFOLDED_CL_VAULT = "bd4bcd58fcea6eef41e7fc6fe7921208cdc66ed8"
+#: ~~UNFOLDED_CL_BASELINE = 50   # 2026-11-17 by the F06 fold (A8, ledger addendum 1273; left since the pin 9b90107: CL-738; arrived: none) MEASURED with tools/ratchet_pin.py at vault bd4bcd5~~   # struck 2026-11-17 by the F91 / CL-750 fold below
+#: ~~UNFOLDED_CL_VAULT = "bd4bcd58fcea6eef41e7fc6fe7921208cdc66ed8"~~   # its pin, struck 2026-11-17 by the F91 / CL-750 fold below
+UNFOLDED_CL_BASELINE = 49   # 2026-11-17 by the F91 / CL-750 fold (A2, ledger addendum 1272; left since the pin bd4bcd5: CL-750; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7220412
+UNFOLDED_CL_VAULT = "7220412d672f731f8414b70e16c6d001e904021e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1892,6 +1894,7 @@ FOLDED_CL_IDS = frozenset({
     "694",    # FOLDED_DONE - the 32 hold-route instruments registered as R-CL694-1 ruled; S1-3 counts only hunted members (F128, addendum 1252, d6118f40)
     "733",    # FOLDED_DONE - the regime-proposal sweep reads the ruled data layer, defers an uncovered window, and runs once a run day (F32, addendum 1265, 36fc351c)
     "739",    # FOLDED_DONE - the live regime loop seeds through the sweep's own reader (F32, addendum 1265, 7078e727)
+    "750",    # FOLDED_DONE - the rulings sitting read at the live root by every reader; a behind tree is told to sync (F91, addendum 1272, cb7dae30)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)
