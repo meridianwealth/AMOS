@@ -103999,3 +103999,47 @@ LEFTOVERS: the adopted nightly still runs pre-CL-756 code until a release is ado
 RULINGS: none owed.
 
 FILES: adaptive_apex/governance/assignments.py (`RELEASE_MARK`, `is_release`, `Assignment`, `fold`, `release`, `reopen`, `scoreboard`); adaptive_apex/health/assignment_health.py (`assess`); tools/assignments.py (`main`); tests/test_cl756_release_is_not_a_close.py; research/R-CL756-release-is-not-a-close.md.
+
+## Addendum 1272 — F91 / CL-750 FIXED: the rulings sitting's readers read it at the LIVE root, as the sitting itself does. A claim from a worktree behind master is no longer refused by a ruling its own refusal reads RULED, and the release's dispatcher no longer reads four ruled rows as blocked (session A2, worktree wt-A2, 2026-11-17)
+
+**Asked for.** F91-SESSION-ACCOUNTABILITY, row CL-750 (K05, door lines b5ca0201), handed to A2 under batch B-4. The note is research/R-CL750-sitting-root.md.
+
+**Route (R4).** Steps 4 and 5 answered it. tools/fold_clusters.py ruling_queue_ids, at ebd07830, read `RL.queue(str(REPO), vault)`, where REPO is the tree the code runs from, yet its docstring says it reads "the rulings sitting". The sitting itself reads the live root: scripts/loop_alerts.py `_live_root_default` returns `live_root(ROOT)`. Two owners read two ledgers. By clause (a), that contradiction is the finding.
+
+**The gap (R3).** What was missing: one root for the sitting, shared by the sitting and every reader of it. F119 / CL-428 had moved the claims ledger to the live root, and the sitting's root was left behind. What the system did without it:
+- **From a worktree behind master:** a RULED row whose ruling note postdated the tree read as queued. The claim was refused "ruling-blocked", while the refusal's own clause, read from the live vault, said RULED. That is the row: wt-A4, CL-694, 2026-11-16.
+- **From the release:** the dispatcher (governance/dispatcher.py) and assignment health's waiting_on_ruling read the release's frozen ledger. The row did not name this.
+- Nothing told a session its tree was behind.
+
+**Measured (derived from data: the live vault register and four ledgers, read only, Appendix A of the note).**
+- Live: 168 items.
+- A ledger at wt-A4's dc1cb645: 168 items, wrongly queuing CL-718 and CL-736 and missing ADD-1268.
+- The current release (b88fad4, ledger to addendum 1126): **154 items**. It wrongly queues CL-656, CL-697, CL-718 and CL-736, and misses 18 ledger items (ADD-1127 to ADD-1268).
+
+CL-694 itself no longer reproduces, because later addenda ruled it.
+
+**Built (cb7dae30).**
+- `fold_clusters.sitting_root()` returns `live_root(REPO)`. `ruling_queue_ids` and the board's two inline readers (`--blockers`, `--owed`) read through it, so the claim route, the dispatcher and assignment health read the sitting the sitting reads.
+- `fold_claim._block_cells` reads the live ledger's addenda, so the refusal's two halves read one record.
+- `fold_claim._behind_note` runs on every claim, granted or refused, before the verdict. A tree behind the live head is told how many commits behind it is and to run `py -3.14 tools/worktree.py sync`. A position that cannot be read is said, not left silent (R4(b)).
+
+**What the mechanism does that the check does not require (R3).** The row asked for a refusal that does not contradict itself and prints the sync route. The build also:
+- moves the one resolver, which corrects the two standing-loop readers the row never named;
+- tells a behind tree on GRANTED claims too, because a behind tree builds on old code whether or not a ruling is involved.
+
+**Proof.**
+- **Plants:** tests/test_cl750_sitting_root.py, 8 tests. On ebd07830, 7 are RED (code tree read, 3 inline readers, stale addenda, no behind note) and the root twin is GREEN. Built, 8 of 8 pass, and again on the landed tree.
+- **No Monte Carlo:** no figure, threshold or policy moves.
+- **Break-test:** no statistic. It re-opens no ruling: it extends CL-428's own move, and CL-244 freezes code, not the record. It duplicates nothing: it reuses `live_root` and `_git_head`. Hermeticity, argued the other way in the note, governs code, not a question about the present.
+
+**Suite.** Focused (`tools/suite_time.py focused --scanners`, 39 files): **735 collected, 735 passed** after. Before: 727 in the same files, derived (no other test file changed, and the 8 are new).
+
+**Learn (step 23).** CL-428 moved one live reader and not its sibling, and each topology ruling since (worktrees, releases) widened the gap unseen. A reader whose docstring says "live" and whose root is `REPO` is the shape to look for; `sitting_root` now carries that reason in its docstring.
+
+**Release.** The dispatcher and assignment-health half goes live at Hussain's next adoption. Until then the release keeps reading its frozen ledger.
+
+LEFTOVERS: the CL-750 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-750`
+
+RULINGS: none owed. Engineering: the register row reads "eng | no".
+
+FILES. `tools/fold_clusters.py`, `tools/fold_claim.py`, `tests/test_cl750_sitting_root.py`, `research/R-CL750-sitting-root.md`, `MILESTONE_LEDGER.md` (this addendum).
