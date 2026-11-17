@@ -583,3 +583,31 @@ Nothing changes in the judge until he rules.
 - **Against.** Frazzini, Israel & Moskowitz (2018), B, AQR sells factor funds whose viability is that paper's conclusion: real costs "an order of magnitude smaller than previous studies suggest". Its own scope (FIM 2012 p.12) is a large liquidity-providing arbitrageur, and Chen & Velikov (2023), A, reply that limit orders carry adverse selection; neither moves a small taker account's per-order minimum. Quoted via `research/F10-literature-leg.md`; not re-read this session. Novy-Marx & Velikov (2016), A, supports charging by turnover, which is the door's formula used here.
 - **Agreement:** code (the live door's tau and the registry's fee at N/B), the ruling (size 4 from gross worlds) and the research (costs scale with turnover; per-order minimums bite at small size) agree that the gross size does not survive fees at s 0.5. Where they disagree is the cause: the gross research treats breadth as free, and the registry shows it is nearly free for US names (+4 bps at B=4) and not for fx or commodity (x2.6 at B=4), so the lane's worth is per group, never pooled.
 - **The ask (one, to amos-assistant).** Condition (b) reads NOT VIABLE at the ruled edge size for every group, and it is the fee structure, not the lane. Recommendation: do not adopt 4; adopt **B = 2** for us_equity, fx and commodity (net power 0.80 for a gross 0.75 edge, both seeds), and no basket for other_equity and crypto at the creation notional. A larger basket notional (fees amortize) is named and not measured. Nothing in the judge changes until he rules.
+
+*Dated addition, 2026-11-17 (session A3), THE REPLACEMENT SIZE, step 1 of four: each option break-tested ALONE (amos-assistant, 2026-11-17: "break-test B=2, B=3, none, and a larger notional each on its own, research, refine, then pre-register a rule that decides and simulate"). The B=2 recommendation of the addition above is WITHDRAWN as an ask: it rested on the s 0.75 arm, which that run's rule says decides nothing.*
+
+Measured on this tree, 2026-11-17 (derived from data):
+- **Group sizes, tradeable.** The registry prices 29 US names, 10 other equities, 4 fx crosses, 1 commodity (XAUUSD) and 2 crypto. Of the fx crosses, CHFSGD and MXNZAR are RESEARCH-ONLY (register G26, addendum 488: they do not exist at IBKR). So **2 tradeable fx (EURUSD, CHFZAR) and 1 commodity**.
+- **Correlation**, daily close-to-close, weekdays 2021-11-17 to 2026-11-17, from the live cache. These are price correlations, an upper proxy for a timing rule's return correlation (the rule is out of the market part of the time, an a priori argument, grade E):
+  - US pairs (406): p25 0.16, p50 0.26, p75 0.37. The median is ABOVE the ruling's upper rho of 0.2.
+  - Other equities (36): p50 0.15.
+  - EURUSD-CHFZAR (1,303 days): -0.02.
+  - The 4-cross fx median of 0.001 is not usable: MXNZAR's daily sd is 19% because of its known 1000x unit step on 2025-05-02 (ledger addendum ~94979, CL-308 leftovers). It is not a new fault.
+- **Single-name net power** (the arm `none`; fixed seed, tau p50, pi 0.10, rho 0.1 / 0.2):
+  - gross s 0.75: US 0.53 / 0.53, fx 0.66 / 0.56, commodity 0.48 / 0.57, other equities 0.01 / 0.04.
+  - gross s 0.5: 0.00-0.09 everywhere.
+
+| Option | Breaks (each found on the stores, not by simulation) |
+|---|---|
+| **B = 2** | **Commodity: no 2-member basket exists** (1 tradeable). fx: exactly one basket exists (EURUSD+CHFZAR), so condition (a) is met trivially, but the batch counts one fx basket a week at most. US: the measured median rho of 0.26 lies outside the rho grid the size was set on. It rests on the s 0.75 arm. |
+| **B = 3** | **fx and commodity impossible** (2 and 1 tradeable). US only: rho 0.26 is again outside the grid. The fee rises 21.2 to 24.0 bps per member, which is small. |
+| **none (B = 1)** | Gives up breadth, the gap CL-697 exists to close. At s 0.5 it detects 0-9% net, and at s 0.75 only 48-66%. It re-opens nothing and costs nothing. |
+| **larger notional** (each member at USD 5,000, basket B x 5,000) | **Re-opens a ratified ruling:** the creation notional sits inside the ratified framework's new-cell band (USD ~680-6,550, `cell_cost.py`'s R1 block), and a basket of B x 5,000 leaves it from B = 2. It cannot be made honest inside a build; at most it can be measured and named, never chosen here (seven-item check, item 6). |
+
+Carried from earlier sections: item 4 (a basket chosen after returns is an uncounted trial) and item 5 (cost) stand for every option. Item 1 (a reused holdout) is unchanged.
+
+**What step 1 changes for the simulation** (step 3, refine):
+- the options become PER GROUP and bounded by the tradeable count: US B in {1, 2, 3, 4, 5, 7, 10}; fx B in {1, 2}; commodity, other equities and crypto B = 1 only;
+- US worlds need rho 0.3 (the measured p75 is 0.37), and fx worlds rho 0.0;
+- the deciding quantity must not lean on one chosen edge size. The next pre-registration decides on the smallest gross Sharpe each option makes findable at 0.80, not on power at a single s;
+- larger notional is simulated as a reported arm that cannot be chosen.
