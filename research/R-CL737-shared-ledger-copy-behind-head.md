@@ -320,3 +320,165 @@ copy behind  (P+peer), landing A->B                        -> CONFLICT  1 confli
 copy behind  (P), no peer edit, landing A->B               -> CONFLICT  1 conflicting hunk(s) that are not insertions on both sides; the worki
 copy current (P+peer), landing P->A  [A3's own landing]    -> MERGED_UNION
 ```
+
+---
+
+## 12. Dated addition, 2026-11-17 ~17:40Z: STEP 1 of four, each option broken ALONE
+
+*amos-assistant routed CL-737 to a build ahead of CL-767 (message of 2026-11-17: "Take CL-737 through the four steps and build it (O1 contained merge base + O5, and record_unsynced on the worktree path) BEFORE CL-767 ... On A3's f1e56c93 landing state: read it as part of step 1"). The four steps are: break each option alone; fetch and quote sources at the breaks; refine and restate; then a pre-registered simulation committed before its first run. Each step is its own commit. This section is step 1.*
+
+### 12.1 The open fact, read: A3's landing most likely RACED
+
+A3 cannot give the printed line: "I piped both ledger landings ... through grep for COMMITTED/REFUSED/Nothing only, so the line for the shared tree's MILESTONE_LEDGER.md was discarded unread. I won't guess it." (A3 to the assistant, 2026-11-16). This is the trap in the memory note "Keep safe_commit output".
+
+The shared-file watcher's copy index answers it instead: `data/governance/shared_watch/ledger/index.jsonl` in the live tree, one row per content change, recorded at 1 s polling.
+
+| Copy at (Z) | bytes | lines | Reading |
+|---|---|---|---|
+| 18:34:52 | 9,188,313 | 103,121 | after my 690782cd (MERGED) |
+| 18:41:33 | **9,190,213** | **103,123** | **byte-equal to `git cat-file --filters d5efdabe:MILESTONE_LEDGER.md`** (9,190,213 bytes, 103,123 CRLF lines). The copy was CURRENT when A3 landed |
+| (18:44:53) | — | — | A3 lands f1e56c93 (+36 lines, addendum 1251). The shared-copy sync starts |
+| 18:45:53 | 9,191,902 | **103,125** | **+2 lines, not +36**: the assistant's note (e44a4864 commits exactly +2). The ONLY change between 18:41:33 and 18:48 |
+| 18:48:52 | 9,195,679 | 103,161 | = 103,123 + 36 + 2: the copy is now HEAD at e44a4864 (the hand repair) |
+
+**Timing, measured on this tree today.** `sync_worktree` for A3's exact landing (base d5efdabe, commit f1e56c93, copy = d5efdabe's bytes) returns MERGED in **62.0 s**. Of that, one `_added` (difflib `SequenceMatcher` over 103k lines) takes **31.6 s**, and it runs twice. The pre-CL-755 code (`4d7969bf^`) also returns MERGED on the same inputs. So the sync code itself was not the seed.
+
+**Inference (D, our own measurement; not a printed line):**
+- The copy was equal to the sync's base when it started. That rules out CONFLICT: the replay merges.
+- The sync wrote nothing, or a +36 copy would exist.
+- The one other write landed at 18:45:53, inside the window 18:44:53 + 62 s = 18:45:55.
+- The sync compares the file with what it read 62 s earlier, finds it changed, and returns **RACED**: "left as the other writer made it".
+- LOCKED would need the append lock held for 60 s, and no appender holds it that long.
+
+**This widens the gap (R3: a gap misidentified is the finding).** The cascade has a SEED as well as a PROPAGATION:
+
+- **S (seed).** The sync is slow: ~62 s on the ledger, quadratic-ish in its line count, and growing as the ledger grows. Any append in that window makes it RACED, and RACED leaves the copy behind. The census holds 11 RACED of 332.
+- **P (propagation).** Once the copy is behind, every later sync merges with the wrong base and CONFLICTs (§5), until a hand repair.
+
+An option that fixes P alone still repairs at the next landing. An option that fixes S alone still leaves CONFLICT seeds (a peer's real edit of a base line) to propagate. **Both are owed.**
+
+### 12.2 The options, now seven, each broken alone
+
+Each option was tried against the seven-item checklist and the pre-mortem (§7). "Breaks" names what breaks it. "Survives as" says what is left after the fix, or "dropped".
+
+**O1 — contained base.** Merge with base = the newest commit on the path's history whose lines the copy holds.
+- **B1.1 — membership by set.**
+  - Measured over the last 150 ledger commits (`b12.py`, Appendix C): a SET test ("every line the commit added is somewhere in the copy") is fooled by **1 of 150** commits, a commit whose added lines all already occur elsewhere.
+  - A MULTISET test with the commit's FULL counts (`copy[l] >= C[l]` for each line `l` C added) cannot be fooled by the parent: the parent holds `C[l] - k` copies by construction.
+  - **Fix:** the full-count multiset.
+- **B1.2 — a wrong base fails SAFE, never silently.**
+  - Base too new (the copy lacks a line the base has): the copy reads as a deletion, giving CONFLICT, which is today's state and no loss.
+  - Base too old: the commit's changes between that base and the true sync point are already in the copy, and diff3 takes an identical change on both sides as no conflict.
+  - Either way, `_exact_combination` and the raw-line superset check (`_encode_preserving`) still guard the write.
+  - **Not a break:** it is the reason O1 is safe to adopt.
+- **B1.3 — cost.** Each candidate merge is ~62 s on the ledger, so a walk that MERGES per candidate is out.
+  - **Fix:** choose the candidate by the multiset test (one `git show` and one Counter per candidate, milliseconds), then run ONE merge.
+  - The walk bound K is a figure owed under R1 (step 3). It sits outside a decision path.
+- **B1.4 — a struck line (pre-mortem 2).**
+  - A commit after the copy's true point strikes line L into ~~L~~.
+  - The contained base holds L, the copy holds L, the commit holds ~~L~~. That is one-sided, so the strike applies. Correct.
+  - A peer's UNCOMMITTED strike of the same L, where the commit also changes L, gives a real conflict, refused. Correct.
+  - **Not a break.**
+- **B1.5 — it does nothing for the seed S.** O1 repairs at the NEXT landing, so the copy is still behind between landings, where record_ruling reads it. At ~100 ledger landings a day the gap is minutes. **Not fatal, but not alone.**
+- **B1.6 — duplicates a module?** No. It is a base choice inside `sync_worktree`.
+- **B1.7 — reopens a ruling?** No. CL-238's merge-forward and its proofs are unchanged.
+- **Survives as:** a full-count multiset over candidate commits, then one merge.
+
+**O2 — record the sync point, and re-sync from it.**
+- **B2.1 — the record can lie.** A hand repair, Obsidian, or `git show HEAD:... > MILESTONE_LEDGER.md` (A3's own habit, 12.1) changes the copy without touching the record. A stale record names a wrong base: safe by B1.2, but it must then be VALIDATED, and the validation is O1's containment test. So O2 is O1 plus state that can drift.
+- **B2.2 — trigger.** "Re-sync at the next landing of ANY path" puts a 62 s ledger merge on every landing, including non-ledger ones.
+- **Survives as:** nothing separate. **Dropped:** O1 is O2 with the record derived from the copy each time, which cannot drift (jj records it, R3; we can compute it).
+
+**O3 — refuse the landing when the shared sync would not be clean.**
+- **B3.1:** one behind copy then blocks EVERY peer's ledger landing until a hand repair. The cost moves from one note to all landings.
+- **B3.2:** the prediction runs before `update-ref` and goes stale within the 62 s window (the S race).
+- **Dropped:** it cannot be made honest. The ref moves before the shared copy can be written, and refusing in advance trades a stale copy for a blocked estate.
+
+**O4 — readers read HEAD.**
+- **B4.1:** per consumer. `record_ruling`, `verify_citations`, the dated-note tools, `ledger_stage` and the tests that read the NEWEST addendum each need it. The list is open-ended, and the copy is still what writers append to, so the cascade continues.
+- **Dropped** as a fix. `close_queue` keeps its HEAD read as defence.
+
+**O5 — the worktree path records unsynced lines.**
+- **B5.1 — where the record lives.** `_stale_file(repo, path)` resolves `git rev-parse --git-dir` of the repo it is given. From a worktree that is `.git/worktrees/wt-X`, which the shared tree's commits never read. **Fix:** record under the SHARED tree (`main`), which is where `unsynced_hits` is read for its working-tree commits.
+- **B5.2 — cost.** `record_unsynced` needs `_added` (31.6 s) on a non-clean sync only. Acceptable, and paid only on failure.
+- **B5.3 — redundancy with CL-103.** `ledger_stage` already refuses a whole-ledger commit missing a HEAD line. For the LEDGER, O5 adds the commit that landed the lines to the refusal's text. For OTHER shared paths (the vault is its own repo; `CLAUDE.md`, `POINTERS.md`), it is the only guard.
+- **Survives as:** recording under `main`.
+
+**O6 (new, from 12.1) — make the sync fast, so the race window shrinks.**
+- Replace the two `difflib.SequenceMatcher` passes in `_added` with a linear count: lines added = the multiset difference, side minus base, which is what the callers compare against. Or use `git diff --numstat`-class tooling.
+- **B6.1 — is the multiset difference the same set as `_added`?** `_added` counts insert and replace lines from an alignment. A multiset difference misses a line moved within the file, which counts as added in an alignment but not by count. Every caller asks "does the merge keep every line this side added?". A moved line is still present by count, so the count test is the SAFER reading of that question. To be shown on real bytes in step 4.
+- **B6.2 — the race is shrunk, not removed.** A write inside a sub-second window is still RACED. That is why O7 exists.
+- **Survives**, pending step 4's equivalence check.
+
+**O7 (new) — on RACED, redo the merge from the new bytes.**
+- Re-read the copy and merge again, bounded to N attempts.
+- **B7.1 — livelock.** With an appender writing every few seconds and a 62 s merge, every attempt races. That is the S finding again. O7 is honest only with O6.
+- **B7.2 — duplicates?** `locked_append` serialises appenders but not this read-merge-compare. No duplicate.
+- **Survives** with O6. The bound N is chosen a priori in step 3.
+
+### 12.3 Where step 1 leaves the build
+
+- **O1 + O5 (routed) stand**, with three fixes: the full-count multiset (B1.1), choosing the candidate before merging (B1.3), and recording under `main` (B5.1).
+- **Step 1 adds O6 + O7 for the seed.** Without them, O1 repairs at the next landing while the window that made A3's sync RACE grows with the ledger.
+- **O2, O3 and O4 are dropped**, each for the reason above.
+- Step 2 fetches and quotes sources at B1.2, B1.3 (base choice in the literature), B6.1 (multiset against alignment) and B7.1 (optimistic retry and livelock).
+
+### Appendix C — step 1's scripts, verbatim
+
+`b12.py` (output: "150 commits: set test fooled 1, multiset test fooled 1". The multiset line there tests the PARENT's count against the ADDED count, `par[l] >= k`. That is the mis-specified test B1.1 replaces with the commit's full count, under which the parent cannot pass.)
+
+```python
+"""B1.2: of the last N ledger commits, how many add ONLY lines (non-blank, CR-folded) that the
+parent already carries (so a set test 'copy holds the added lines' passes WITHOUT the commit),
+and how many under a multiset test (count of each added line in copy >= count in the commit)?"""
+import subprocess, collections, sys
+R = r"C:/dev/AdaptiveApex/wt-A10"; N = int(sys.argv[1])
+def g(*a): return subprocess.run(["git","-C",R,*a],capture_output=True).stdout.decode("utf-8","replace")
+shas = g("log","--format=%H",f"-{N}","--","MILESTONE_LEDGER.md").split()
+set_fool = ms_fool = 0
+for c in shas:
+    par = collections.Counter(l for l in g("show",f"{c}^:MILESTONE_LEDGER.md").replace("\r\n","\n").split("\n") if l.strip())
+    cur = collections.Counter(l for l in g("show",f"{c}:MILESTONE_LEDGER.md").replace("\r\n","\n").split("\n") if l.strip())
+    added = cur - par
+    if not added: continue
+    if all(par[l] > 0 for l in added): set_fool += 1
+    if all(par[l] >= k for l, k in added.items()): ms_fool += 1
+print(f"{len(shas)} commits: set test fooled {set_fool}, multiset test fooled {ms_fool}")
+```
+
+`timing.py` (output: "_added once: 31.6 s", "sync_worktree: MERGED in 62.0 s")
+
+```python
+"""Wall time of today's sync_worktree for A3's landing (d5efdabe -> f1e56c93) into a copy equal to d5efdabe, split by phase."""
+import os, subprocess, sys, tempfile, time
+R = r"C:/dev/AdaptiveApex/wt-A10"; sys.path.insert(0, R)
+from adaptive_apex.governance import commit_guard as CG
+def show(rev): return subprocess.run(["git","-C",R,"show",f"{rev}:MILESTONE_LEDGER.md"],capture_output=True).stdout.decode("utf-8").replace("\r\n","\n")
+def raw(rev): return subprocess.run(["git","-C",R,"cat-file","--filters",f"{rev}:MILESTONE_LEDGER.md"],capture_output=True).stdout
+base, theirs, copy = show("d5efdabe"), show("f1e56c93"), raw("d5efdabe")
+t = time.perf_counter(); CG._added(base.split("\n"), theirs.split("\n")); print(f"_added once: {time.perf_counter()-t:.1f} s", flush=True)
+d = tempfile.mkdtemp(); subprocess.run(["git","init","-q",d]); open(os.path.join(d,"MILESTONE_LEDGER.md"),"wb").write(copy)
+t = time.perf_counter(); r = CG.sync_worktree(d, "MILESTONE_LEDGER.md", base, theirs, lock_timeout=5)
+print(f"sync_worktree: {r.state} in {time.perf_counter()-t:.1f} s", flush=True)
+```
+
+`seed.py` (output: "copy bytes 9190213 CRLF 103123 LF 103123 lone CR 0", "pre-CL-755 -> MERGED", "today -> MERGED". Its argument is `git show 4d7969bf^:adaptive_apex/governance/commit_guard.py` saved to a file.)
+
+```python
+"""Seed of the 2026-11-16 18:44Z run: A3's landing d5efdabe -> f1e56c93 into a shared copy
+equal to d5efdabe's checkout bytes (the ledger as 393c3618 left it), under the sync code
+BEFORE CL-755 (4d7969bf^) and under today's."""
+import importlib.util, os, subprocess, sys, tempfile
+R = r"C:/dev/AdaptiveApex/wt-A10"; sys.path.insert(0, R)
+from adaptive_apex.governance import commit_guard as NEW
+spec = importlib.util.spec_from_file_location("old_cg", sys.argv[1]); OLD = importlib.util.module_from_spec(spec); sys.modules["old_cg"] = OLD; spec.loader.exec_module(OLD)
+def show(rev): return subprocess.run(["git","-C",R,"show",f"{rev}:MILESTONE_LEDGER.md"],capture_output=True).stdout.decode("utf-8").replace("\r\n","\n")
+def raw(rev): return subprocess.run(["git","-C",R,"cat-file","--filters",f"{rev}:MILESTONE_LEDGER.md"],capture_output=True).stdout
+base, theirs, copy = show("d5efdabe"), show("f1e56c93"), raw("d5efdabe")
+print("copy bytes", len(copy), "CRLF", copy.count(b"\r\n"), "LF", copy.count(b"\n"), "lone CR", copy.count(b"\r")-copy.count(b"\r\n"), flush=True)
+for name, mod in (("pre-CL-755", OLD), ("today", NEW)):
+    d = tempfile.mkdtemp(); subprocess.run(["git","init","-q",d])
+    open(os.path.join(d,"MILESTONE_LEDGER.md"),"wb").write(copy)
+    r = mod.sync_worktree(d, "MILESTONE_LEDGER.md", base, theirs, lock_timeout=5)
+    print(f"{name:11s} -> {r.state}  {r.detail[:110]}", flush=True)
+```
