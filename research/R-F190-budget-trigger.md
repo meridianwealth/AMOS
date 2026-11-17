@@ -169,3 +169,100 @@ The store explains it (three pre-fix cumulative rows), so the row's figure, not 
   is the ruling's to set.
 - The three cumulative rows of 2026-10-05 still sit in asks.jsonl (append-only). They over-count
   that day's `spent_today`. That is historical, with no live effect.
+
+---
+
+## 6. Dated addition, 2026-11-17 — the ceiling options through the four steps (session A10)
+
+Hussain's method for every ask, relayed by amos-assistant on 2026-11-17: break-test each option, research
+at the breaks, refine, then simulate the refined set. Section 4's policy leg simulated the day trigger only,
+so the parked ask was not ready. The figures stay ruling (c)'s: USD 1.00 a run (RUN) and USD 10.00 a day
+(DAY). Throughout, H = 0.12 is the largest later response and F = 0.5453 the largest first response, both
+derived from data (section 4).
+
+### 6.1 Step 1 — break-test each option
+
+- **A, headroom under the run trigger (trigger RUN - H).**
+  - It holds a run under RUN, because once the first response is under the trigger the crossing response
+    is a LATER one, at most H.
+  - **Break 1: the day is untouched.** The day gate is still checked only before a run, so the day still
+    overshoots by up to a whole run.
+  - **Break 2: H is the maximum of 14 asks** (small N). A later response above 0.12 crosses RUN.
+- **B, a day trigger (trigger min(RUN, DAY - spent)), the earlier recommendation (b).**
+  - **Break 1: it is not a ceiling.** When DAY - spent is below the first response (0.43-0.55), the run
+    still pays a whole first response and stops after it. That is the 0.53 in section 4.
+  - **Break 2: such a run is a STUB.** It pays a whole first response and returns nothing useful.
+  - **Break 3: it does not hold a run under RUN.**
+- **C, A and B combined.** It inherits B's stub runs and B's floor problem, only smaller.
+- **A break common to all three: concurrency.** Checked in the code, it does not apply to the bot.
+  `AskQueue._drain` runs asks one at a time (`alerts/ask.py`, the queue's single drain thread). The other
+  `--max-budget-usd` callers (`alerts/rulings.py`, `governance/blind_read_runner.py`) are not counted in
+  `spent_today` and are out of this ask's scope.
+
+### 6.2 Step 2 — research at the breaks
+
+- **The mechanism (A source, the CLI documentation already cited in section 2).** The budget is checked
+  after each response. So no option set from outside the CLI can stop a response that has started.
+  The only lever on a single response is not to START a run that could cross.
+- **That is a reservation, the admission-control pattern of rate limiters and cloud budget guards
+  (grade B, general practice; no vendor interest is load-bearing here).** Reserve the worst case before
+  admitting work, and release the unused part after. A guard that charges after the fact can only
+  report an overshoot, never prevent one.
+- **The cost of the reservation:** budget left unused at the end of a day on which demand exceeds supply.
+  At most RUN + H, the worst case of one run.
+
+### 6.3 Step 3 — refine
+
+- **D, reserve before start.** Start a run only if DAY - spent >= RUN + H, with the trigger at RUN. While
+  H holds, the day cannot be crossed, and no stub runs occur. A run can still exceed RUN by up to H.
+- **D2, D with A's headroom.** Start only if DAY - spent >= RUN, with the trigger at RUN - H. Both the run
+  and the day become ceilings while the bounds hold. It holds back less unused budget than D, because
+  the reservation is RUN rather than RUN + H.
+
+### 6.4 Step 4 — simulate the refined set
+
+`research/R-F190-ceiling-options-sim.py` runs on the shipped model's own `world`. It covers 2,000 days a
+cell, 14 and 25 asks a day, and a STRESS arm in which the responses exceed their measured maxima (first
+0.43-0.75, later 0.07-0.20). It ran on seeds 20261117 and 20261118, and the two seeds agree to within
+sampling. Seed 20261117:
+
+| Policy | 14/day: days over, worst | 25/day: days over, worst | 25/day: runs over RUN | Stub runs (25/day) | Unused when refused | Stress 25/day: days over, worst |
+|---|---|---|---|---|---|---|
+| gate (today) | 1,258, 1.08 | 2,000, 1.10 | 9,551 | 0 | 0 | 2,000, 1.14 |
+| A | 961, 0.97 | 2,000, 0.96 | 0 | 0 | 0 | 2,000, 1.03 |
+| B (earlier rec) | 1,280, 0.53 | 2,000, 0.54 | 8,594 | 1,043 | 0 | 2,000, 0.74 |
+| C | 460, 0.42 | 938, 0.41 | 0 | 1,109 | 0.04 | 1,171, 0.62 |
+| D | **0, 0** | **0, 0** | 8,425 | 0 | 0.69 | 4, 0.04 |
+| **D2** | **0, 0** | **0, 0** | **0** | **0** | **0.60** | **7, 0.05** |
+
+**What it shows.**
+- Only the reservation policies make the day a ceiling. D2 also holds every run under RUN.
+- Its cost is about USD 0.60 a binding day left unspent (6% of DAY), and about 6% fewer runs served than
+  A on a 25-asks day (26,608 against 29,516).
+- When the bounds are WRONG by up to 60% (the stress arm), D2 crosses the day on 7 days in 2,000, by at
+  most USD 0.05. The other options cross by USD 0.6-1.1.
+- **B, the earlier recommendation (b), never makes the day a ceiling.** It halves the overshoot (section
+  4), and it adds about 1,000 stub runs at 25 asks a day.
+
+**Scenarios the research covers that this misses.**
+- A cost estimate that differs from the bill: out of scope. Ruling (c) reads `total_cost_usd`.
+- H drifting as models or prompts change. D2's reservation and headroom read H, so H must be re-measured.
+  The section 5 pre-registration (28 days of `over_trigger_usd`) is exactly that measurement, and it
+  should set H rather than leave it fixed.
+
+### 6.5 The refined ask, for Hussain through amos-assistant
+
+**Recommendation: D2.**
+- Start an ask only while at least a whole run (USD 1.00) of the day remains.
+- Stop each run at USD 0.88, which is RUN - H.
+- The run and the day become true ceilings, at the cost of up to USD 1.00 of the day left unused on a
+  busy day.
+- H = 0.12 starts as the measured maximum and is re-set from the 28-day overshoot record of section 5.
+
+**Alternatives.**
+- Keep today's trigger semantics: overshoot up to about USD 1.10 a day.
+- D: the day becomes a ceiling, and a run may exceed USD 1.00 by up to H.
+- **(b) is withdrawn as the recommendation:** it does not give a ceiling.
+
+**Classification.** Money in a decision path (drill step 6), so this is his to rule. No figure of ruling
+(c) changes; what changes is how the existing two figures are enforced.
