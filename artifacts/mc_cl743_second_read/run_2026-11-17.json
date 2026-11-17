@@ -1,0 +1,120 @@
+{
+ "run_on": "2026-11-17",
+ "R24": {
+  "red": [
+   "--plant-no-margin: R3 with its margin removed, so any non-MOVED final read counts as reassurance (the wording R-CL693-1 used). Its wrong reassurance at Delta 15 must exceed 10% (I2 RED)."
+  ],
+  "healthy": "Delta = 0: R3 calls harm at most 10% of the time (I1).",
+  "invariants": {
+   "I1": "R3 false harm at Delta 0 <= 0.10 at every n2",
+   "I2": "R3 wrong reassurance at Delta 15 <= 0.10 at every n2 (the margin protects)",
+   "I3": "R1 and R2 are scored and reported, never gated: the decision rule reads them"
+  },
+  "seeds": {
+   "fixed": [
+    743
+   ]
+  }
+ },
+ "plant": false,
+ "results": {
+  "743": {
+   "n2=78 delta=0.00": {
+    "R1_harm": 0.017,
+    "R1_reassure": 0.94,
+    "R2_harm": 0.033,
+    "R2_reassure": 0.913,
+    "R3_harm": 0.017,
+    "R3_reassure": 0.57
+   },
+   "n2=78 delta=0.10": {
+    "R1_harm": 0.17,
+    "R1_reassure": 0.823,
+    "R2_harm": 0.273,
+    "R2_reassure": 0.72,
+    "R3_harm": 0.177,
+    "R3_reassure": 0.14
+   },
+   "n2=78 delta=0.15": {
+    "R1_harm": 0.373,
+    "R1_reassure": 0.627,
+    "R2_harm": 0.51,
+    "R2_reassure": 0.49,
+    "R3_harm": 0.41,
+    "R3_reassure": 0.05
+   },
+   "n2=78 delta=0.25": {
+    "R1_harm": 0.753,
+    "R1_reassure": 0.247,
+    "R2_harm": 0.893,
+    "R2_reassure": 0.107,
+    "R3_harm": 0.79,
+    "R3_reassure": 0.0
+   },
+   "n2=150 delta=0.00": {
+    "R1_harm": 0.02,
+    "R1_reassure": 0.967,
+    "R2_harm": 0.027,
+    "R2_reassure": 0.947,
+    "R3_harm": 0.02,
+    "R3_reassure": 0.707
+   },
+   "n2=150 delta=0.10": {
+    "R1_harm": 0.163,
+    "R1_reassure": 0.837,
+    "R2_harm": 0.34,
+    "R2_reassure": 0.66,
+    "R3_harm": 0.23,
+    "R3_reassure": 0.147
+   },
+   "n2=150 delta=0.15": {
+    "R1_harm": 0.307,
+    "R1_reassure": 0.693,
+    "R2_harm": 0.56,
+    "R2_reassure": 0.44,
+    "R3_harm": 0.393,
+    "R3_reassure": 0.047
+   },
+   "n2=150 delta=0.25": {
+    "R1_harm": 0.8,
+    "R1_reassure": 0.2,
+    "R2_harm": 0.96,
+    "R2_reassure": 0.04,
+    "R3_harm": 0.897,
+    "R3_reassure": 0.0
+   },
+   "n2=270 delta=0.00": {
+    "R1_harm": 0.027,
+    "R1_reassure": 0.943,
+    "R2_harm": 0.033,
+    "R2_reassure": 0.933,
+    "R3_harm": 0.027,
+    "R3_reassure": 0.717
+   },
+   "n2=270 delta=0.10": {
+    "R1_harm": 0.15,
+    "R1_reassure": 0.847,
+    "R2_harm": 0.307,
+    "R2_reassure": 0.69,
+    "R3_harm": 0.207,
+    "R3_reassure": 0.2
+   },
+   "n2=270 delta=0.15": {
+    "R1_harm": 0.357,
+    "R1_reassure": 0.643,
+    "R2_harm": 0.637,
+    "R2_reassure": 0.363,
+    "R3_harm": 0.517,
+    "R3_reassure": 0.03
+   },
+   "n2=270 delta=0.25": {
+    "R1_harm": 0.7,
+    "R1_reassure": 0.3,
+    "R2_harm": 0.917,
+    "R2_reassure": 0.083,
+    "R3_harm": 0.873,
+    "R3_reassure": 0.007
+   }
+  }
+ }
+}

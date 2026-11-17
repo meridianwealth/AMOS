@@ -178,3 +178,59 @@ For R1, the first read alone is scored, as the record would be read: a non-MOVED
    recommended.
 
 **Agreement:** to be written after the run (section 5).
+
+## 5. The simulation's result (appended 2026-11-17, after the run; sections 1 to 4 unchanged)
+
+**Runs** (`scripts/mc_cl743_second_read.py`, record `artifacts/mc_cl743_second_read/run_2026-11-17.json`):
+- fixed seed 743: GREEN;
+- fresh seed 20261117: GREEN;
+- plant `--plant-no-margin`: RED. Without its margin, R3's wrong reassurance at Delta = 15 is 0.57 to 0.77.
+
+**At the projected n2 = 270 (seed 743, with the fresh seed in brackets):**
+
+| Policy | False harm, Delta 0 | Harm found, Delta 15 | Harm found, Delta 25 | Wrong reassurance, Delta 15 | Useful reassurance, Delta 0 |
+|---|---|---|---|---|---|
+| R1 close now (first read) | 0.027 (0.017) | 0.357 (0.337) | 0.700 (0.757) | **0.643 (0.663)** | 0.943 (0.940) |
+| R2 naive second read | 0.033 (0.033) | **0.637 (0.647)** | 0.917 (0.950) | 0.363 (0.353) | 0.933 (0.920) |
+| R3 non-inferiority read | 0.027 (0.020) | 0.517 (0.467) | 0.873 (0.900) | **0.030 (0.043)** | 0.717 (0.737) |
+
+**Read against the rule committed in section 4:**
+- **Rule 1 holds, so R3 is preferred over R1.** R3's false harm is 0.027 (at most 0.10), its wrong
+  reassurance at Delta 15 is 0.030 (at most 0.10), and its useful reassurance is 0.717 (at least 0.50).
+- **Rule 2 also holds.** R2 finds a 15-point harm more often than R3 does (0.637 against 0.517) with
+  false harm of 0.033. **So, as written, rule 2 recommends R2 for detecting harm.**
+- **Rule 3** forbids "no change" without R3's non-inferiority. R2's own reassurance is wrong 36% of
+  the time at Delta 15, so R2 cannot supply the "no change".
+- **Taken together, the committed rules recommend one final read on 2026-11-27 that is judged two
+  ways:**
+  - *harm:* the shipped rule at either look (R2's arm);
+  - *"not worse by more than 15 points":* R3's one-sided bound (R3's arm);
+  - *otherwise:* "unanswered at this power".
+
+  This combination is what rules 2 and 3 jointly require. **It was not itself a pre-registered
+  option, and it is labelled so.** Its false harm is R2's 0.033 per measure. Across the four M2
+  measures that is about 13% that at least one reads harm by chance (not simulated; derived as
+  1 - 0.967^4). The read reports it with the same "not corrected" wording section 3 of R-F171 uses.
+- **Rule 4 is triggered.** R1's real wrong-reassurance rate at a 15-point harm is 0.64 to 0.69, above
+  0.50. **R-CL693-1's "no detectable change" would have reassured wrongly about two times in three
+  had a 15-point harm been real.** That is the finding that its wording was wrong, whatever is ruled.
+- **Not covered by the simulation, and named here.** The worlds hold confounds still: no drift, no
+  new tools landing. The real after window has drift (section 1, O2), which biases a later read in an
+  unknown direction. The simulation scores the statistics only, not attribution. Section 6 of
+  R-F171 (the same-build replay) remains the only test of cause.
+
+**Agreement:**
+- **Where the legs agree:** the A sources (Altman and Bland; Schuirmann and Lakens), the simulation
+  and our own counts agree on four things:
+  - the first read's "no detectable change" is not evidence of no harm (R1 is wrong two times in
+    three at a 15-point harm);
+  - a pre-stated margin is what makes reassurance honest (R3 is wrong 3 to 4% of the time);
+  - the fixed 66-session before window floors any read at about 16 points;
+  - a 15-point margin is the tightest this design can support.
+- **Where they disagree:**
+  - Gelman and Loken argue that the honest act may be to stop reading. The simulation says one
+    pre-registered final look, with its error stated, finds a 15-point harm about two times in
+    three that a closure would miss.
+  - Drift, which the A source on interrupted time series raises, is not in the simulation at all.
+  - The committed rules chose a combination (R2's harm arm with R3's reassurance arm) that was not
+    one of the three options. That is said, not hidden.
