@@ -30,14 +30,16 @@ def test_every_registered_role_is_sound_and_read_only():
     # Every role is sound. Every role is read-only EXCEPT a coordinate one: Hussain ruled the coordinator a
     # role that writes records through routes (CL-616, 0828be04), and its writes are held by
     # `test_the_coordinator_*` below. No other tier may write. A read-only role may hold `web` only where a
-    # ruling grants it and is cited in `web_ruling` (role 4, the research leg, 7ed71b49); no other write tool.
+    # ruling grants it and is cited in `web_ruling` (role 4, the research leg, 7ed71b49), and a narrowed `shell`
+    # only where `shell_ruling` cites one and `shell_commands` lists it (role 3, live-review, e7e94174).
     for r in AR.ROLES.values():
         assert AR.validate(r) == [], r.agent_role
         if r.tier != "coordinate":
-            ruled_web = {"web"} if r.web_ruling.strip() else set()
-            assert r.writes == () and not (set(r.tools) & set(AR.WRITE_TOOLS)) - ruled_web, r.agent_role
-        # authority and tier are Hussain's (CL-616); only role 2 is ruled whole (a8038cde)
-        assert r.status == ("RULED" if r.agent_role == "coordinator" else "PROVISIONAL"), r.agent_role
+            ruled = ({"web"} if r.web_ruling.strip() else set()) | ({"shell"} if r.shell_ruling.strip() else set())
+            assert r.writes == () and not (set(r.tools) & set(AR.WRITE_TOOLS)) - ruled, r.agent_role
+        # authority and tier are Hussain's (CL-616); roles 2 (a8038cde) and 3 (e7e94174, 61821c88) are ruled whole
+        assert r.status == ("RULED" if r.agent_role in ("coordinator", "live_review") else "PROVISIONAL"), \
+            r.agent_role
         assert set(r.halt) == set(AR.HALT_CLASSES)
 
 

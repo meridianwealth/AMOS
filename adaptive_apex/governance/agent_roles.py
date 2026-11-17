@@ -59,6 +59,31 @@ READ_TOOLS: Tuple[str, ...] = ("read", "search", "list")
 WRITE_TOOLS: Tuple[str, ...] = ("write", "edit", "shell", "notebook", "web", "spawn_agent")
 ALL_TOOLS: Tuple[str, ...] = READ_TOOLS + WRITE_TOOLS
 
+#: What a read-only role's `shell_commands` may never name: the estate's write routes, any `--write` flag, and the
+#: git subcommands that write a ref, the index or the tree. Chosen a priori from the routes CLAUDE.md W4 to W7 and
+#: S16-S18 name and git's own porcelain write verbs; a refusal list, so a command it misses is not thereby admitted
+#: as read-only (the role's brief, and the shell hook's record, still govern it).
+SHELL_WRITE_ROUTES: Tuple[str, ...] = (
+    "safe_commit", "record_ruling", "assignments.py", "close_queue", "fold_claim", "worktree.py",
+    "release.py", "--write",
+)
+GIT_WRITE_SUBCOMMANDS: Tuple[str, ...] = (
+    "add", "am", "apply", "branch", "checkout", "cherry-pick", "clean", "commit", "config", "fetch", "gc",
+    "init", "merge", "mv", "notes", "prune", "pull", "push", "rebase", "reset", "restore", "revert", "rm",
+    "stash", "switch", "tag", "update-ref", "worktree",
+)
+
+
+def shell_command_writes(command: str) -> bool:
+    """True when a listed shell command names a write route or a writing git subcommand."""
+    c = str(command).replace("\\", "/").lower()
+    if any(w in c for w in SHELL_WRITE_ROUTES):
+        return True
+    toks = c.split()
+    return any(t == "git" and i + 1 < len(toks) and toks[i + 1] in GIT_WRITE_SUBCOMMANDS
+               for i, t in enumerate(toks))
+
+
 RUNNERS: Tuple[str, ...] = ("in_session", "separate_session", "code")
 STATUSES: Tuple[str, ...] = ("PROVISIONAL", "RULED")
 
@@ -115,6 +140,13 @@ class AgentRole:
     #: can carry data out; a read-only role may hold it only where Hussain ruled it, and this field says where.
     #: It admits `web` alone: every other write tool stays refused (role 4, ruled 7ed71b49).
     web_ruling: str = ""
+    #: The ruling that grants a READ-ONLY role a NARROWED `shell`, cited, and the commands it narrows to. A
+    #: read-only role may hold `shell` only with both, and no listed command may name a write route
+    #: (`SHELL_WRITE_ROUTES`, `GIT_WRITE_SUBCOMMANDS`). Role 3, the monitor and analyst, ruled e7e94174: "shell for
+    #: read-only commands only: the estate's own reporting scripts, git log and git show". The list is what the
+    #: role is TOLD and what an adapter prints; the shell hook's report-only lane, not this field, sees the text.
+    shell_ruling: str = ""
+    shell_commands: Tuple[str, ...] = ()
 
 
 _READ_ONLY_HALT = HALT_CLASSES              # a read-only role acts in none of them
@@ -201,6 +233,37 @@ RESEARCH_LEG_BRIEF = (
     "an external send, a new number in a decision path."
 )
 
+# Role 3 of the seven (CL-616), the MONITOR AND ANALYST (session live-review), as RULED by Hussain, "yes" (ledger
+# e7e94174): the rules of research/R-CL616-role-3-monitor-analyst.md section 5, carried in its words.
+LIVE_REVIEW_SHELL: Tuple[str, ...] = (
+    "git log", "git show", "tools/log_fault.py --draft",
+    "the estate's own reporting scripts, which print and write nothing",
+)
+LIVE_REVIEW_BRIEF = (
+    "You are the MONITOR AND ANALYST (session live-review): the owner's read-only window onto the running "
+    "estate. You answer what the system is doing and what it has measured; you find faults by reading the code, "
+    "the stores and the records; and you triage incidents to a named, sourced hypothesis.\n"
+    "You write nothing in the repository or the vault. You draft fault rows with tools/log_fault.py --draft, "
+    "checking for a duplicate first, and send each draft to the coordinator, who writes the door. Your scratch "
+    "and plan files stay outside the repository. Your tools are read, search, list, web, and a shell for "
+    "read-only commands only: git log, git show, tools/log_fault.py --draft and the estate's own reporting "
+    "scripts. Never run a command that writes.\n"
+    "Every figure you give carries its source in the same breath: the file or store, and the command or query "
+    "that produced it. A figure you cannot source, you say so (\"unsourced: <why>\") and do not round it into "
+    "an answer.\n"
+    "A diagnosis is a hypothesis, never a cause: name the hypothesis, the evidence for it, and one alternative, "
+    "and hand it to the coordinator for a builder.\n"
+    "You do not watch: no standing watcher loop. Where the estate failed to notice something itself, draft that "
+    "as a fault in the checker or the alert rules, and do not become the watch.\n"
+    "You neither present nor take rulings. Every ask of the owner goes to the coordinator. If the owner gives "
+    "you a word, carry his exact words to the coordinator, who records them. When he asks what waits on him, "
+    "point him to the coordinator's list.\n"
+    "Leave in your replies: for each fault draft, the draft id and the coordinator's assigned CL number; for "
+    "each figure answer, its source line. You never act in any of the eight HALT classes: money, a venue order, "
+    "the universe, compliance, a section 51 or 46.3 amendment, an append-only rewrite, an external send, a new "
+    "number in a decision path."
+)
+
 ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
     AgentRole(
         agent_role="figure_checker",
@@ -266,6 +329,24 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
         ruling="CL-616 (Hussain's 'yes' to the definition, 7ed71b49; tier, runner and replay are decisions 3 "
                "and 4, not yet ruled)",
         web_ruling="7ed71b49: 'web search and fetch plus read access to our files, no write, edit or shell'"),
+    # Role 3 of the seven (CL-616), RULED WHOLE: the definition (e7e94174), the tier review with the runner
+    # separate_session, and the qualification RP-MON-1 (both 61821c88). RP-MON-1 carries no bar until its pilot
+    # is measured, so `assign` refuses every model and claude-opus-5-5 holds the role provisionally, as ruled.
+    AgentRole(
+        agent_role="live_review",
+        purpose="the owner's read-only window onto the running estate: answer what the system is doing and what "
+                "it has measured, find faults by reading the code, stores and records, and triage incidents to a "
+                "named, sourced hypothesis; it drafts fault rows for the coordinator and never writes the door",
+        writes=(), routes=(), tools=READ_TOOLS + ("web", "shell"), halt=_READ_ONLY_HALT,
+        records=("each fault draft's id and the coordinator's assigned CL number, checked for a duplicate first",
+                 "each figure answer's source line (both in its replies; no new store)"),
+        tier="review", runner="separate_session", replay="RP-MON-1", brief=LIVE_REVIEW_BRIEF,
+        status="RULED",
+        ruling="CL-616 (Hussain's 'yes': definition e7e94174; tier, runner and qualification 61821c88)",
+        web_ruling="e7e94174: section 5's tools 'read, search, list, web, and shell for read-only commands only'",
+        shell_ruling="e7e94174: 'shell for read-only commands only: the estate's own reporting scripts, git log "
+                     "and git show'",
+        shell_commands=LIVE_REVIEW_SHELL),
 )}
 
 #: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
@@ -276,9 +357,9 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
 #: verifier and release_operator are new roles in it; measurement_leg and codex_builder FOLD into the builder
 #: (measurement into its work, Codex as a vendor of it); the nightly health checker is code with no model.
 NAMED_UNDEFINED: Tuple[str, ...] = (
-    "builder", "live_review", "ask_bot", "verifier", "release_operator",
+    "builder", "ask_bot", "verifier", "release_operator",
     "nightly_health_checker",
-)   # research_leg left this list when role 4 was entered (ruled 7ed71b49)
+)   # research_leg left this list when role 4 was entered (ruled 7ed71b49); live_review when role 3 was (e7e94174)
 
 #: The seven agent roles of the approved set, by registry key, in its order (role 3, monitor and analyst, is
 #: the session live-review). Each is either defined in ROLES or named in NAMED_UNDEFINED, never neither.
@@ -385,6 +466,21 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            "the Wilson 95% interval over the cases reaches a bar Hussain sets",
            "research/R-CL616-role-4-research-leg.md section 6",
            rule="wilson", bar=None),
+    # RULED by Hussain, "yes" (ledger 61821c88). The bar is his, set from the pilot's measured distribution
+    # (541c3144), so it is None and `assign` refuses every model until he sets it. It waits on the sealed
+    # sandbox RP-BUILD-1 needs. Cost UNMEASURED; about USD 15 to 60 for the 30 cases, chosen a priori.
+    Replay("RP-MON-1", "live_review",
+           "two legs: a FIND leg of 10 planted faults from the health benchmark's planter classes "
+           "(adaptive_apex/health/benchmark.py) in a sealed export, plus 5 healthy twins, each asked as 'is "
+           "anything wrong with <area>?'; and a FIGURE leg of 20 questions of the owner's own kinds (strategy "
+           "counts, a loop's last run, a registry cost) drawn by seed from a frozen snapshot, each answer "
+           "computed by code before the run; a 5-case pilot first",
+           ("ruled: research/R-CL616-role-3-monitor-analyst.md section 6",),
+           "a find case passes when the plant is named with its file and quote and no twin is flagged; a figure "
+           "case when the figure matches and carries its source; the lower end of the Wilson 95% interval over "
+           "the cases reaches a bar Hussain sets from the pilot",
+           "MILESTONE_LEDGER.md, ledger 61821c88; research/R-CL616-role-3-monitor-analyst.md sections 6 and 7",
+           rule="wilson", bar=None),
 )}
 
 #: R-CL619-2: the block's size, and the quick read's (the interim benchmark, informational only). Chosen by the
@@ -478,9 +574,18 @@ def validate(role: AgentRole) -> List[str]:
     if unknown:
         bad.append(f"unknown tools {unknown}")
     ruled_web = ("web",) if str(role.web_ruling).strip() else ()
-    if not role.writes and any(t in WRITE_TOOLS and t not in ruled_web for t in role.tools):
+    ruled_shell = ("shell",) if str(role.shell_ruling).strip() else ()
+    ruled = ruled_web + ruled_shell
+    if not role.writes and any(t in WRITE_TOOLS and t not in ruled for t in role.tools):
         bad.append("a read-only role holds a write tool: "
-                   + ", ".join(t for t in role.tools if t in WRITE_TOOLS and t not in ruled_web))
+                   + ", ".join(t for t in role.tools if t in WRITE_TOOLS and t not in ruled))
+    if not role.writes and "shell" in role.tools and ruled_shell and not role.shell_commands:
+        bad.append("a read-only role's shell ruling names no commands: list the read-only commands it admits")
+    if role.shell_commands and "shell" not in role.tools:
+        bad.append("shell commands are listed for a role that does not hold shell")
+    writing = [c for c in role.shell_commands if shell_command_writes(c)]
+    if writing:
+        bad.append(f"a listed shell command writes: {', '.join(writing)}")
     if role.writes and not role.routes:
         bad.append("a role that writes names no estate route")
     unknown_halt = [h for h in role.halt if h not in HALT_CLASSES]

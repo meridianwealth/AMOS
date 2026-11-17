@@ -70,6 +70,10 @@ def qualified_model(role: AR.AgentRole,
     return None
 
 
+def _shell_line(role: AR.AgentRole) -> str:
+    return f"shell read-only: {'; '.join(role.shell_commands)} (ruling {role.shell_ruling.split(':', 1)[0]})"
+
+
 def _stamp(digest: str) -> str:
     return f"{STAMP_KEY} {digest} by {GENERATOR} — do not hand-edit; change the registry and re-render"
 
@@ -87,8 +91,11 @@ def render_claude(role: AR.AgentRole, digest: str,
              "---",
              f"<!-- {_stamp(digest)} -->",
              f"<!-- tier {role.tier}; status {role.status}; ruling {role.ruling}; "
-             f"model {'QUALIFIED ' + model if model else 'UNQUALIFIED: no exact model has passed ' + role.replay} -->",
-             "", role.brief, ""]
+             f"model {'QUALIFIED ' + model if model else 'UNQUALIFIED: no exact model has passed ' + role.replay} -->"]
+    if role.shell_commands:
+        # The tool names cannot narrow a shell; the narrowing is printed beside them (CL-616 role 3, e7e94174).
+        lines.append(f"<!-- {_shell_line(role)} -->")
+    lines += ["", role.brief, ""]
     return "\n".join(lines)
 
 
@@ -118,7 +125,10 @@ def render_codex(roles: Dict[str, AR.AgentRole], digest: str) -> str:
                   f"- May write: {', '.join(r.writes) or 'nothing (read-only)'}",
                   f"- Routes: {', '.join(r.routes) or 'none'}",
                   f"- Tools: {', '.join(r.tools)}; never: {', '.join(t for t in AR.ALL_TOOLS if t not in r.tools)}",
-                  f"- HALT classes it never acts in: {', '.join(r.halt)}",
+                  f"- HALT classes it never acts in: {', '.join(r.halt)}"]
+        if r.shell_commands:
+            lines += [f"- {_shell_line(r)}"]
+        lines += [
                   f"- Runner: {r.runner}; qualifying replay: {r.replay}",
                   "", "Instruction:", "", "> " + r.brief.replace("\n", "\n> "), ""]
     return "\n".join(lines)
@@ -130,6 +140,7 @@ def render_local(role: AR.AgentRole, digest: str,
            "status": role.status, "system_prompt": role.brief, "tools": list(role.tools),
            "forbidden_tools": [t for t in AR.ALL_TOOLS if t not in role.tools],
            "runner": role.runner, "qualifying_replay": role.replay,
+           "shell_commands": list(role.shell_commands),
            "model": qualified_model(role, quals)}
     return json.dumps(cfg, indent=1, sort_keys=True) + "\n"
 
