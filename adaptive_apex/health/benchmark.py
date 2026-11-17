@@ -2161,9 +2161,13 @@ FAULT_CLASS: Dict[str, str] = {
     # a receipt grading against a ruling state six weeks stale
     "CL-824": "K04",
     # Rule A blocks MET under steady in-wait proposals
-    "CL-825": "K17",
+    # (K17 -> K00:design 2026-11-17 by A6 for amos-assistant: not an item of
+    # config/protocol_reference.yaml; K17 is pinned to its reference rows)
+    "CL-825": "K00:design",
     # no verb corrects a row_moved target
-    "CL-826": "K17",
+    # (K17 -> K00:design 2026-11-17 by A6 for amos-assistant: not an item of
+    # config/protocol_reference.yaml; K17 is pinned to its reference rows)
+    "CL-826": "K00:design",
     # a judged G1 verdict does not replay on byte-identical data; the row
     # lacks the inputs to attribute it
     "CL-827": "K06",
