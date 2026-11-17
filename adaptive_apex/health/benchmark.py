@@ -2188,6 +2188,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a new __hash__ site in spec_ensemble reds the salted-hash census,
     # unexplained
     "CL-833": "K05",
+    # r24_conformance crashes on a non-dict R24 (mc_f168_falling_rule) instead
+    # of naming it malformed
+    "CL-835": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
