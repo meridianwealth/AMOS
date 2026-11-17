@@ -2008,6 +2008,9 @@ FAULT_CLASS: Dict[str, str] = {
     # safe_commit's blob guards compare lines CR-blind, so a wholesale EOL
     # rewrite of the ledger lands as '+1 -0'
     "CL-755": "K01",
+    # release writes a failed close that the nightly reopens: no hand can
+    # return to the pool
+    "CL-756": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
