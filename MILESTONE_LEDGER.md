@@ -104389,3 +104389,85 @@ FILES. `adaptive_apex/governance/landed_imports.py`, `scripts/mc_register_row_sh
 
 LEFTOVERS:
 - whether a dead importer (NO_READING) should refuse a landing; four steps (break-test both forms, research, refine, replay over past landings) before it goes to Hussain `LIMIT — NO_READING refusal policy, four steps before the ask`
+
+## Addendum 1280 — F182 / CL-742: the live-disk watch through the four steps; the original pre-registration re-run unchanged is RED, a refined option O4 is built and held OFF by its own decision rule, and the watch has never run (session A5, worktree wt-A5, 2026-11-17)
+
+**SENT BACK.** Hussain, 2026-11-16, "send all the thin ones back so they go through the four step method". CL-742's
+row: R-CL717-1 was adopted after its pre-registered I3 and I4 were amended following RED runs, and two plants were
+retired for not firing.
+
+**FOUND BEFORE ANY SIMULATION (R4 step 5).** The row says "The watch is live as built". It is not.
+- `releases/current/RELEASE.json` reads `"commit": "b88fad4a8ba03c6b6244def0832c34553a1d2c8b"`, the release adopted
+  2026-11-11. `disk_watch.py` first exists on 2026-11-13 (0070d78b), and no release folder carries it.
+- The store `observe` writes (`disk_watch.STORE_REL`, under the live root) does not exist in the live tree, while the alerts loop is
+  alive (heartbeat 2026-11-17 12:49Z).
+- This is the release model as ruled (code reaches the loops on adoption), not a new fault. But the live disk has been
+  unwatched throughout, and the register cell is wrong. C: today: 2,014 GB free of 4,000 (50.35 %).
+
+**THE ORIGINAL PRE-REGISTRATION, RE-RUN UNCHANGED, IS RED** (`research/R-CL742-disk-watch-four-step.md` section 2).
+- I3 as written ("no page on a STEADY world above 5 %") fails on 2 worlds whose own bursts take free under 5 %.
+- I4 as written fails on 4 CLEANUP worlds that never raised a P1, and so were never freed.
+- `window-6h` was a MALFORMED plant: a 6 h window under the 12 h minimum span never predicts. It is re-planted as
+  `window-6h-span`.
+- `no-gate` changed nothing on those worlds. On a fast leak the gate IS load-bearing, against the build.
+
+**THE FOUR STEPS.**
+- **(1) Break each option alone** (the mixin as published, CL-717 as built, floors only) on the original kinds plus
+  four break kinds: FAST, STEPWRITE, LONGBURST, NEARFLOOR. The build broke three ways, each traced to a mechanism:
+  - **B1:** the 40 % gate costs lead on a 300-600 GB/day leak.
+  - **B2:** a one-day churn reserve forgets a burst two days old.
+  - **B3:** a write that stopped reads as a fall, and pages 15 of 30 healthy disks until it ages out.
+- **(2) Research at the breaks**, graded in the note's section 4:
+  - the SRE Workbook's multiwindow alerting (B; Google sells cloud monitoring);
+  - Killick, Fearnhead & Eckley 2012 (A);
+  - Brazil, Robust Perception (C);
+  - Ewaschuk's "My Philosophy on Alerting" (B), the source that argues the other way: page on symptoms. Its own
+    exception covers disk.
+- **(3) Refine:** O4 has three-part persistence of the fall, a week's recovered-dip reserve with a reserve floor, and
+  no P1 gate.
+- **(4) A pre-registered simulation:** 4d549c4c, committed before any O4 code existed.
+
+**RESULT** (`scripts/mc_cl742_disk_watch_redo.py`; seeds 20261113, 717, 182 and the fresh 20261117; 320 worlds per
+option; runs 1-3 identical; all six plants RED).
+- O4 has 0 failures on I1, I2, I1F, I7 and I8. O2 (the build) had I2 3, I1F 3 and I5 21 of 40.
+- O4's median P1 lead is 150.8 h, against O2's 100.8 h.
+- **O4 FAILS rule (a) on I5 in 2 of 40 step worlds.** In both, the step landed at a burst's tail and the envelope's
+  descent spanned all three parts. The cause is traced; the parameters were not tuned.
+- **No option passes the original I3.** Even floors-only fails it, so the clause asks silence of a disk that is under
+  its floor.
+
+**BUILT (b4220894).**
+- `health/disk_watch.py` gains `parts_falling`, `recovered_dips`, the reserve floor and the constant set `REFINED`.
+  The DEFAULTS are CL-717's: 46,080 assessments identical to 624b1aa2's module. Rule (c) holds the build as it stood
+  because O4 failed (a).
+- `describe` names "a step, not a leak".
+
+**What the mechanism does that the check does not require:** the digest says which part of the window is not
+falling, and the reserve is a dated, recovered measure it can print.
+
+**TESTS.**
+- `tests/test_cl742_disk_watch_redo.py`: 11 collected, 11 passed. The three plants (step, fast leak, three-day burst)
+  are RED on 624b1aa2's module by assertion, and their twins are GREEN.
+- `tests/test_cl717_disk_watch.py`: 16 collected, 16 passed, unchanged.
+- Focused (`tools/suite_time.py focused`, loop census included): 81 collected, 81 passed.
+
+**PROVISIONAL, surfaced:** the CL-742 four-step note's constants, all CHOSEN A PRIORI (note section 5):
+- 3 parts;
+- 10 GB/day;
+- 7 days;
+- I1F's T3/2.
+
+RULINGS:
+- R-CL742-1 to Hussain via amos-assistant: adopt O4, i.e. make `DW.REFINED` the defaults. Recommended now, with the
+  2-of-40 residual; a fix for the burst-tail step owes pre-registration 3.
+- R-CL742-2 (a §46.3 repair of the check, never in the same act as a build):
+  - I3 to read "no page on a STEADY world whose free never falls under 5 %";
+  - CLEANUP to free at a fixed trigger rather than at the first P1.
+- Neither runs until a release carrying `disk_watch` is adopted, which is Hussain's act.
+
+FILES. `adaptive_apex/health/disk_watch.py`, `scripts/mc_cl742_disk_watch_redo.py`, `tests/test_cl742_disk_watch_redo.py`, `research/R-CL742-disk-watch-four-step.md` (4d549c4c, b4220894), `artifacts/mc_cl742_disk_watch_redo/gate_options_20261113_717_182_20261117.json`, `artifacts/mc_cl742_disk_watch_redo/gate_plants_20261113_717_182.json` (b4220894); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL742-1 and R-CL742-2 wait on Hussain `RULING CL-742`
+- the burst-tail step (2 of 40 STEPWRITE worlds) owes pre-registration 3 `LIMIT — consistent-rate persistence, pre-registration 3`
+- the watch runs only once a release carrying disk_watch is adopted `LIMIT — the release model, adoption is Hussain's`
