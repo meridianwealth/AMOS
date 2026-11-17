@@ -2145,6 +2145,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the orientation file and its path audit disagree on what a backticked
     # token is
     "CL-819": "K05",
+    # a research commit's new mc_ script imports milestone_score unread by the
+    # firewall; the route runs no reader census
+    "CL-821": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
