@@ -1,0 +1,129 @@
+{
+ "R24": {
+  "green": [
+   "POOLED-mean, or else POOLED-sum, at or below 0.05 + 2 SE in both worlds on all seeds."
+  ],
+  "red": [
+   "MODE in the q = 0.3 world: FWER above 0.05 + 2 SE on at least one fixed seed (the plant)."
+  ],
+  "same_path": "every semantic reads the same worlds, trials and reader; only the count differs.",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": [
+    20261117
+   ]
+  }
+ },
+ "pre_registration": "research/R-CL758-basket-regime-label.md (5b307e27)",
+ "record": {
+  "11|0.3": {
+   "fwer": {
+    "MODE": 0.38333333333333336,
+    "POOLED-mean": 0.06333333333333334,
+    "POOLED-sum": 0.06333333333333334
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.935483870967742,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "11|0.8": {
+   "fwer": {
+    "MODE": 0.06666666666666667,
+    "POOLED-mean": 0.06,
+    "POOLED-sum": 0.056666666666666664
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0344827586206897,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "20261117|0.3": {
+   "fwer": {
+    "MODE": 0.37,
+    "POOLED-mean": 0.056666666666666664,
+    "POOLED-sum": 0.056666666666666664
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 2.0689655172413794,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "20261117|0.8": {
+   "fwer": {
+    "MODE": 0.09666666666666666,
+    "POOLED-mean": 0.08666666666666667,
+    "POOLED-sum": 0.07333333333333333
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0526315789473684,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "7|0.3": {
+   "fwer": {
+    "MODE": 0.38333333333333336,
+    "POOLED-mean": 0.07666666666666666,
+    "POOLED-sum": 0.07666666666666666
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.875,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "7|0.8": {
+   "fwer": {
+    "MODE": 0.07666666666666666,
+    "POOLED-mean": 0.06666666666666667,
+    "POOLED-sum": 0.06
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0344827586206897,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 300
+  },
+  "I1_joint_twin": {
+   "fwer": {
+    "MODE": 0.1,
+    "POOLED-mean": 0.1,
+    "POOLED-sum": 0.1
+   },
+   "i1_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1121593291404612,
+    "POOLED-mean": 1.1121593291404612,
+    "POOLED-sum": 1.0
+   },
+   "worlds": 20
+  },
+  "decision": {
+   "MODE_plant_red": true,
+   "R758": "none: finding recorded, the build waits",
+   "bar": 0.0752,
+   "failed_invariants": []
+  }
+ },
+ "run_on": "2026-11-17",
+ "verdict": "GREEN"
+}

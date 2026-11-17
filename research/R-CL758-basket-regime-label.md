@@ -234,3 +234,49 @@ pre-registration is committed before any rerun. Nothing is changed after a figur
 
 Script: `scripts/mc_cl758_basket_labels.py --run-on 2026-11-17`. Record:
 `artifacts/mc_cl758_basket_labels_2026-11-17.json`.
+
+## Results of the basket D1 simulation (written after the run; no departure)
+
+`scripts/mc_cl758_basket_labels.py --run-on 2026-11-17 --twice`, pre-registered at 5b307e27. Record:
+`artifacts/mc_cl758_basket_labels_2026-11-17.json`.
+- I1 (the joint twin): 0 bad trials over 20 worlds at q = 1.
+- I2: `--twice` identical.
+- The arithmetic was vectorised with numpy before the first run; no figure had been seen, and the
+  pre-registered quantities are unchanged.
+
+FWER (bar = 0.05 + 2 x 0.0126 = **0.0752**); in brackets, looks per counted look (above 1 means
+undercounting):
+
+| seed, q | POOLED-mean | POOLED-sum | MODE |
+|---|---|---|---|
+| 7, 0.3 | **0.077** (1.00) | **0.077** (1.00) | 0.383 (1.88) |
+| 7, 0.8 | 0.067 (1.03) | 0.060 (1.00) | 0.077 (1.11) |
+| 11, 0.3 | 0.063 (1.00) | 0.063 (1.00) | 0.383 (1.94) |
+| 11, 0.8 | 0.060 (1.03) | 0.057 (1.00) | 0.067 (1.11) |
+| 20261117, 0.3 | 0.057 (1.00) | 0.057 (1.00) | 0.370 (2.07) |
+| 20261117, 0.8 | **0.087** (1.05) | 0.073 (1.00) | 0.097 (1.11) |
+
+**The rule, applied: R758 = none. No pooled form is recommended, and the build waits.**
+- POOLED-mean exceeds the bar on 2 of 6 cases.
+- POOLED-sum exceeds it on 1 (0.077 against 0.0752).
+- The MODE plant is caught: 0.38 in the q = 0.3 world, undercounting looks by about 2x.
+
+**The finding, as R3 requires when a build does not move the verdict.** POOLED-sum's count is EXACT on
+every case (1.00 looks per counted look), and it still exceeds the bar once. So the excess is not the
+label's count: it is the fixed reader's own test, a t-test on a pooled slice whose observations are
+heteroskedastic (two volatilities) and share one persistent position per date. F06's own D1 read 0.070 on
+seed 7 with the single-instrument COMPOSITION count, the same reader effect at a smaller size.
+POOLED-mean also undercounts slightly where members agree (1.03-1.05 at q = 0.8), which POOLED-sum does not.
+
+**What this changes in station 3's recommendation, stated and not acted on:**
+- The measurement and this run agree that MODE is wrong (minority regimes erased; about 2x undercount).
+- They now favour POOLED-sum over POOLED-mean on the count itself. Station 3's per-member mean
+  undercounts where members share a regime.
+- But no pooled form clears the pre-registered bar, because the reader's test is liberal at about the
+  bar's size.
+
+**The honest next step** is a second pre-registration that separates the label's count from the reader's
+calibration. It would add an ORACLE count (the true number of slices examined) and judge each semantic
+against the oracle's FWER, not against nominal. It is not run here: the rule said the build waits, and a
+second experiment is a new act with its own pre-registration. Until then CL-758 stays OPEN, and its record
+is this finding.
