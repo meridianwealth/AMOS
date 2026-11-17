@@ -46,6 +46,11 @@ _HIT_PREFIXES = ("judged:", "pilot:")
 #: judge's refusal to look again is not a look, so it asks no presence question.
 _EXCLUDED_PREFIXES = ("toll gate:", "infeasible window", "no data",
                       "gate:", "seeded:", "holdout discipline:")
+#: F183 / CL-718 (ruled d, ledger note 13089836): of the hits, the JUDGED
+#: PASSES the shadow challenge's comparator d counts. The same outcome rows,
+#: the same scan; attempts and hits are unchanged. A gate outcome, never a
+#: performance quantity (P-R35; P-R40's pass unit).
+_PASS_PREFIX = "judged: PASSED"
 
 
 class SeedingMisuse(Exception):
@@ -80,14 +85,17 @@ def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]
                 f"unrecognised outcome {outcome!r} — the pre-registration "
                 "enumerates the vocabulary; a new outcome kind is a "
                 "re-registration, never a silent guess")
-        attempts, hits = counts.get((family, instrument), (0, 0))
-        counts[(family, instrument)] = (attempts + 1, hits + (1 if hit else 0))
+        attempts, hits, passes = counts.get((family, instrument), (0, 0, 0))
+        counts[(family, instrument)] = (
+            attempts + 1, hits + (1 if hit else 0),
+            passes + (1 if outcome.startswith(_PASS_PREFIX) else 0))
 
     records = []
-    for (family, instrument), (attempts, hits) in sorted(counts.items()):
+    for (family, instrument), (attempts, hits, passes) in sorted(counts.items()):
         records.append(PresenceRecord(
             family=family, instrument=instrument,
             present=hits > 0, n_hits=hits, n_attempts=attempts,
+            n_passes=passes,
             first_attempt_on=recut_on, last_attempt_on=recut_on,
             data_snapshot_hash=snapshot, tier="recut",
             trial_ids=(f"kc4-pool:cells {instrument}|{family} (already "

@@ -29,19 +29,25 @@ ZERO = {k: 0.0 for k in BUDGET_TYPES}
 
 
 def _evidence(with_semis=True):
+    # F183 / CL-718: the challenge decides on comparator d (judged passes per
+    # attempt, class-shrunk), so each patch carries its pass counts; semis
+    # converts (9 in 500) where the weakest focused, health, has none.
     ev = [
         PatchEvidence(patch_id="crypto/global/spot-route", looks=40,
-                      finds=12.0, spend=10.0, trials_in_cluster=0),
+                      finds=12.0, spend=10.0, trials_in_cluster=0,
+                      passes=0, pass_attempts=900),
         PatchEvidence(patch_id="equity/US/tech", looks=40, finds=6.0,
-                      spend=10.0, trials_in_cluster=0),
+                      spend=10.0, trials_in_cluster=0,
+                      passes=3, pass_attempts=600),
         PatchEvidence(patch_id="equity/US/health", looks=40, finds=1.0,
-                      spend=10.0, trials_in_cluster=0),
+                      spend=10.0, trials_in_cluster=0,
+                      passes=0, pass_attempts=600),
     ]
     if with_semis:
-        # Crowding crushes its index, not its yield: it wins the challenge.
+        # Crowding crushes its index, not its passes: it wins the challenge.
         ev.append(PatchEvidence(patch_id="equity/EU/semis", looks=40,
                                 finds=20.0, spend=10.0, trials_in_cluster=0,
-                                crowding=0.9))
+                                crowding=0.9, passes=9, pass_attempts=500))
     return ev
 
 
@@ -150,7 +156,8 @@ def test_a_promoted_patch_already_focused_by_the_index_changes_nothing(tmp_path)
     _tick(ledger, "t1")
     ev = _evidence()
     ev[3] = PatchEvidence(patch_id="equity/EU/semis", looks=40, finds=20.0,
-                          spend=10.0, trials_in_cluster=0)  # crowding gone
+                          spend=10.0, trials_in_cluster=0,
+                          passes=9, pass_attempts=500)  # crowding gone
     t2 = _tick(ledger, "t2", evidence=ev)
     assert "equity/EU/semis" in t2.focus
     assert t2.applied is None

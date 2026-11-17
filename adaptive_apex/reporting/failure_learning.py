@@ -133,6 +133,29 @@ def shadow_line(fabric: Optional[List[dict]]) -> Optional[dict]:
                      "waiting on the first challenge", "waiting",
                      "data/prospecting/fabric_ledger.jsonl")
     last = pr[-1] if pr else None
+    # F183 / CL-718: from the first challenge decided by comparator d the
+    # share is the d era's, with the (a) era beside it, never pooled (the
+    # same split H32 reads, learning_health.shadow_eras).
+    from adaptive_apex.health.learning_health import shadow_eras
+    era = shadow_eras(fabric)
+    if era["d"] is not None:
+        d_ch, d_pr = era["d"]
+        a_ch, a_pr = era["a"]
+        win = 1.0 - d_pr / d_ch
+        failed = (f"the learned index lost {d_pr} of {d_ch} shadow challenges "
+                  f"under comparator d since {str(era['since'])[:10]}")
+        effect = (f"incumbent win share {win:.0%} over {d_ch} challenges under "
+                  f"comparator d (measured); (a) era before it: "
+                  + (f"{1.0 - a_pr / a_ch:.0%} over {a_ch}" if a_ch
+                     else "no challenge"))
+        response = ("each loss promoted the shadow patch over the one it displaced"
+                    + (f" (last: {last.get('patch_id')} over "
+                       f"{last.get('displaced_patch_id')} on "
+                       f"{str(last.get('occurred_at'))[:10]})" if last else
+                       " (no promotion yet)"))
+        return _line("prospecting", "LO", "shadow", failed, response, effect,
+                     "learned", "data/prospecting/fabric_ledger.jsonl",
+                     str((pr or ch)[-1].get("occurred_at"))[:10])
     win = 1.0 - len(pr) / len(ch)
     failed = f"the learned index lost {len(pr)} of {len(ch)} shadow challenges"
     response = ("each loss promoted the shadow patch over the one it displaced"

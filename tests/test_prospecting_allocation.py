@@ -108,17 +108,24 @@ def test_starvation_guard_flags_entries_unvisited_a_full_phase():
 # --- allocator ------------------------------------------------------------
 
 def _evidence():
+    # F183 / CL-718: the challenge decides on comparator d, so each patch
+    # carries judged passes per recut attempt.
     return [
         PatchEvidence(patch_id="crypto/global/spot-route", looks=40,
-                      finds=12.0, spend=10.0, trials_in_cluster=0),
+                      finds=12.0, spend=10.0, trials_in_cluster=0,
+                      passes=0, pass_attempts=900),
         PatchEvidence(patch_id="equity/US/tech", looks=40, finds=6.0,
-                      spend=10.0, trials_in_cluster=0),
+                      spend=10.0, trials_in_cluster=0,
+                      passes=3, pass_attempts=600),
         PatchEvidence(patch_id="equity/US/health", looks=40, finds=1.0,
-                      spend=10.0, trials_in_cluster=0),
-        # The shadow candidate: yield far above the weakest focused patch.
+                      spend=10.0, trials_in_cluster=0,
+                      passes=0, pass_attempts=600),
+        # The shadow candidate: it converts (9 passes in 500) where the
+        # weakest focused patch has none.
         PatchEvidence(patch_id="equity/EU/semis", looks=40, finds=20.0,
                       spend=10.0, trials_in_cluster=0,
-                      crowding=0.9),  # crowding crushes its index, not its yield
+                      crowding=0.9,  # crowding crushes its index, not its passes
+                      passes=9, pass_attempts=500),
     ]
 
 
@@ -145,8 +152,8 @@ def test_every_decision_lands_in_the_ledger_with_ev_and_basis(tmp_path):
 
 def test_shadow_promotion_is_at_most_one_and_names_the_displaced(tmp_path):
     result, ledger = _allocate(tmp_path)
-    # equity/EU/semis: crowding 0.9 keeps it out of focus, yield 2.0 beats
-    # the weakest focused (0.1) by far more than the pre-registered margin.
+    # equity/EU/semis: crowding 0.9 keeps it out of focus; under comparator d
+    # (F183 / CL-718) its 9 passes in 500 beat the weakest focused's 0 in 600.
     assert result.promoted == "equity/EU/semis"
     assert result.displaced == "equity/US/health"
     rows = FabricLedger.read_all(ledger.path)

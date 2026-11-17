@@ -39,6 +39,7 @@ priors start things, measurements finish them).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Mapping, Sequence
 
 from adaptive_apex.prospecting.attention_index import PatchEvidence
@@ -86,17 +87,16 @@ def seeded(evidence: Sequence[PatchEvidence]) -> list:
         if seed_finds <= 0:
             out.append(ev)
             continue
-        out.append(PatchEvidence(
-            patch_id=ev.patch_id,
+        # F183 / CL-718: `replace`, not a field-by-field rebuild, so every
+        # other field (the judged passes among them) reaches the allocator
+        # as measured: a rebuild dropped any field it did not list to its
+        # default. The seed touches looks, finds and spend only; passes are
+        # NEVER seeded (a pseudo-pass would be a fabricated gate outcome).
+        out.append(replace(
+            ev,
             looks=ev.looks + int(SEED_LOOKS),
             finds=ev.finds + seed_finds,
             spend=ev.spend + SEED_LOOKS,
-            trials_in_cluster=ev.trials_in_cluster,
-            long_leg_share=ev.long_leg_share,
-            life_remaining=ev.life_remaining,
-            diversification=ev.diversification,
-            capacity=ev.capacity,
-            crowding=ev.crowding,
         ))
     return out
 

@@ -319,9 +319,17 @@ def main() -> int:
                 n.instrument for n in snapshot.all_nodes}
             patch_att: dict = {}
             patch_hits: dict = {}
+            # F183 / CL-718: the judged passes comparator d decides on, from
+            # the same recut rows. A patch absent here (no store, or no recut
+            # row) carries passes None: UNMEASURED, never zero.
+            patch_pass: dict = {}
             try:
                 pr = _json.loads((OUT / "presence_records.json"
                                   ).read_text(encoding="utf-8"))
+                from adaptive_apex.prospecting.presence import patch_pass_counts
+                patch_pass = patch_pass_counts(
+                    pr.get("records", []),
+                    lambda i: inst_patch.get(research_to_inst.get(i)))
                 for r in pr.get("records", []):
                     if r.get("tier") != "recut":
                         continue
@@ -343,7 +351,9 @@ def main() -> int:
                     finds=float(finds + patch_hits.get(p, 0)),
                     spend=float(looks + patch_att.get(p, 0)),
                     trials_in_cluster=patch_att.get(p, 0),
-                    capacity=capacity_of.get(p))
+                    capacity=capacity_of.get(p),
+                    passes=patch_pass.get(p, (None, None))[0],
+                    pass_attempts=patch_pass.get(p, (None, None))[1])
                 for p, (looks, finds) in sorted(per_patch.items())])
             gov = BudgetGovernor(Envelope.load(OUT / "envelope_phase1.json"))
             spend = BudgetGovernor.spend_from_ledger(ledger.path)

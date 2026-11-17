@@ -109,6 +109,11 @@ class PresenceRecord:
     #: R1 — the pre-registered statistic and threshold this record used.
     statistic_basis: str = ""
     note: str = ""
+    #: F183 / CL-718: of the hits, how many were JUDGED and passed (an outcome
+    #: starting "judged: PASSED"). An integer gate-outcome count, P-R35-clean.
+    #: None = UNMEASURED: a store written before CL-718, or a tier that does
+    #: not count passes (documented, fresh). Never read as zero (R4 (c)).
+    n_passes: Optional[int] = None
 
     def __post_init__(self):
         if self.tier not in TIERS:
@@ -117,6 +122,11 @@ class PresenceRecord:
             raise PresenceMisuse(
                 f"{self.family}/{self.instrument}: {self.n_hits} hits of "
                 f"{self.n_attempts} attempts is not a countable record")
+        if self.n_passes is not None and not (0 <= self.n_passes <= self.n_hits):
+            raise PresenceMisuse(
+                f"{self.family}/{self.instrument}: {self.n_passes} passes of "
+                f"{self.n_hits} hits is not a countable record (a pass is a "
+                "judged hit)")
         for name in ("family", "instrument", "first_attempt_on",
                      "last_attempt_on", "data_snapshot_hash",
                      "statistic_basis"):
@@ -330,6 +340,7 @@ def save_records(records, path) -> int:
         "trial_ids": list(r.trial_ids),
         "source_citation": r.source_citation,
         "statistic_basis": r.statistic_basis, "note": r.note,
+        "n_passes": r.n_passes,
     } for r in records]
     payload = {"store_version": STORE_VERSION,
                "record_count": len(rows), "records": rows}
@@ -353,3 +364,27 @@ def load_records(path) -> tuple:
         raise PresenceMisuse(f"{p}: record census disagrees with rows")
     return tuple(PresenceRecord(**{**d, "trial_ids": tuple(d.get("trial_ids") or ())})
                  for d in rows)
+
+
+def patch_pass_counts(rows, patch_of) -> dict:
+    """F183 / CL-718: the judged-pass evidence of each patch, folded from the
+    store's RECUT rows (raw dicts, as the allocator reads them).
+
+    `patch_of(instrument)` maps a record's instrument to its patch, or None to
+    leave the record out (an instrument not in today's universe, exactly as
+    the allocator's hit fold leaves it out). Returns
+    {patch: (passes or None, attempts)}. ONE record without a count makes its
+    whole patch's passes None, UNMEASURED: a partial sum would read the
+    missing records as zero passes, R4 clause (c)'s silent zero."""
+    out: dict = {}
+    for r in rows:
+        if r.get("tier") != "recut":
+            continue
+        patch = patch_of(r.get("instrument"))
+        if patch is None:
+            continue
+        passes, attempts = out.get(patch, (0, 0))
+        n = r.get("n_passes")
+        passes = None if (passes is None or n is None) else passes + int(n)
+        out[patch] = (passes, attempts + int(r["n_attempts"]))
+    return out

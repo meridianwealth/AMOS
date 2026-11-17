@@ -129,6 +129,12 @@ class PatchEvidence:
     capacity: Optional[float] = None
     #: Crowding score in [0,1]; None = unmeasured (0.0, gap declared).
     crowding: Optional[float] = None
+    #: F183 / CL-718: judged passes and the recut attempts they came from,
+    #: for the shadow challenge's comparator d (focus_allocator). None =
+    #: UNMEASURED. NOTHING IN THIS INDEX READS THEM: the index's own terms
+    #: are CL-729's (F208), unruled, and are not changed here.
+    passes: Optional[int] = None
+    pass_attempts: Optional[int] = None
 
 
 @dataclass(frozen=True)

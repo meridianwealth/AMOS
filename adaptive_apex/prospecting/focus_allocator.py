@@ -62,10 +62,41 @@ PROVISIONAL, and the alternatives are simulated in
 Nothing about the challenge itself changed: slice, margin, the one-per-tick
 cap and the comparator (the lowest-ranked focused patch) are as
 pre-registered.
+
+F183 / CL-718 (2026-11-17, session A2): THE CHALLENGE DECIDES ON d
+==================================================================
+*Dated note: the F170 paragraph's "the comparator ... as pre-registered"
+stood until this build; the QUANTITY compared has changed, by ruling. The
+slice, the one-per-tick cap, the weakest-focused patch as the opponent and
+F170's one-tick tenure are unchanged.*
+
+The gap: the challenge compared RAW HIT YIELD, which the hunt's own judged
+outcomes contradict across classes (crypto fires its screen readily and
+converted 2 hits in 5,071 attempts; equity 28 in 10,074), so drained or
+non-converting patches won promotions (A8, research/R-F183-shadow-comparator.md).
+The ruling, ledger note 13089836 (Hussain, "yes"): the comparator is **d**,
+the class-shrunk posterior pass rate, adopted now, and beside every
+challenge the choice the pre-registered (a) would have made is RECORDED,
+deciding nothing.
+  * d: P(v_shadow > v_weakest) >= D_PROB, each side's Beta posterior on
+    judged passes per recut attempt, centred on its class's pooled rate
+    (`class_of`, the id's first segment) with strength D_PRIOR_ATTEMPTS;
+    no margin (PROB replaces it, as ruled).
+  * Either side UNMEASURED (no pass count reached the allocator, e.g. a
+    presence store written before this build) promotes nothing, and the
+    row says so; d never falls back to (a).
+  * Each SHADOW_CHALLENGE row carries both verdicts and both sides' finds,
+    passes and attempts, so a disagreement, and any move in how hits
+    convert to passes, can be read later without re-scanning bg_progress.
+    READING that record to re-rule the comparator is a NEW KC4 trial, its
+    count fixed before the read (data/prospecting/shadow_preregistration.md,
+    dated section 2026-11-17).
+The build note is research/R-CL718-comparator-d-build.md.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Mapping, Optional, Sequence, Tuple
 
@@ -91,6 +122,19 @@ SHADOW_MARGIN = 0.20
 #: R-CL-14's in-force opening split, KK/KU/UU. Read from the ruling, not
 #: chosen here; re-ruled each phase from survival counts, never by this code.
 TIER_SPLIT = {"KK": 0.50, "KU": 0.35, "UU": 0.15}
+
+#: F183 / CL-718, comparator d's constants, RULED with d (ledger note
+#: 13089836, "as presented" through research/R-F183-shadow-comparator.md
+#: f98b5b4d). Each is CHOSEN A PRIORI in scripts/mc_f183_shadow_comparator.py
+#: (N0, PROB and `_post`'s floor), and tests/test_cl718_comparator_d.py pins
+#: these to that script's values and this arithmetic to its `_beats("d")`.
+#:   * the class prior's strength, in attempts;
+#:   * the posterior-probability bar P(shadow > weakest) must reach;
+#:   * the class-rate floor (one pass per 10,000 attempts), so a class with
+#:     no pass yet keeps a proper prior.
+D_PRIOR_ATTEMPTS = 500.0
+D_PROB = 0.80
+D_CLASS_RATE_FLOOR = 1e-4
 
 
 class AllocatorMisuse(Exception):
@@ -174,6 +218,81 @@ def pending_promotion(ledger_path) -> Optional[PendingPromotion]:
 
 def _yield_of(ev: PatchEvidence) -> float:
     return ev.finds / ev.spend if ev.spend > 0 else 0.0
+
+
+def class_of(patch_id: str) -> str:
+    """A patch's asset class: its id's first segment, the convention
+    cold_start.seeded already uses."""
+    return patch_id.split("/", 1)[0]
+
+
+def _measured(ev: PatchEvidence) -> bool:
+    return ev.passes is not None and ev.pass_attempts is not None
+
+
+def class_pass_rates(evidence: Sequence[PatchEvidence]) -> dict:
+    """F183 / CL-718: each class's pooled judged-pass rate per attempt, over
+    the MEASURED evidence only (an unmeasured patch is left out, never
+    counted as zero passes). A class with no attempts pools to 0.0, which
+    d's floor then lifts to a proper prior."""
+    num: dict = {}
+    den: dict = {}
+    for ev in evidence:
+        if not _measured(ev):
+            continue
+        c = class_of(ev.patch_id)
+        num[c] = num.get(c, 0) + ev.passes
+        den[c] = den.get(c, 0) + ev.pass_attempts
+    return {c: (num[c] / den[c] if den[c] else 0.0) for c in num}
+
+
+def d_probability(s_passes: int, s_attempts: int, s_class_rate: float,
+                  k_passes: int, k_attempts: int, k_class_rate: float) -> float:
+    """Comparator d (ruled, ledger note 13089836): P(v_shadow > v_weakest)
+    under each side's Beta posterior on its pass rate per attempt, prior
+    centred on its class's pooled rate (floored) with strength
+    D_PRIOR_ATTEMPTS; the normal approximation, deterministic. The same
+    arithmetic as scripts/mc_f183_shadow_comparator.py `_beats("d")`."""
+    def post(passes, attempts, rate):
+        m = max(rate, D_CLASS_RATE_FLOOR)
+        return (m * D_PRIOR_ATTEMPTS + passes,
+                (1 - m) * D_PRIOR_ATTEMPTS + attempts - passes)
+    a1, b1 = post(s_passes, s_attempts, s_class_rate)
+    a2, b2 = post(k_passes, k_attempts, k_class_rate)
+    m1, m2 = a1 / (a1 + b1), a2 / (a2 + b2)
+    v1 = a1 * b1 / ((a1 + b1) ** 2 * (a1 + b1 + 1))
+    v2 = a2 * b2 / ((a2 + b2) ** 2 * (a2 + b2 + 1))
+    z = (m1 - m2) / math.sqrt(v1 + v2) if v1 + v2 > 0 else 0.0
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def _counts(side: str, ev: PatchEvidence) -> str:
+    passes = "UNMEASURED passes" if ev.passes is None else f"{ev.passes} passes"
+    attempts = ("?" if ev.pass_attempts is None else str(ev.pass_attempts))
+    return f"{side} finds {ev.finds:g}, {passes} in {attempts} attempts"
+
+
+def _d_verdict(shadow: PatchEvidence, weakest: PatchEvidence,
+               rates: Mapping[str, float]) -> Tuple[bool, str]:
+    """d's verdict on one challenge, and its clause for the row. Either side
+    unmeasured, or a shadow with no counted attempt, promotes nothing and
+    says why; it NEVER falls back to (a)."""
+    missing = [side for side, ev in (("shadow", shadow), ("weakest", weakest))
+               if not _measured(ev)]
+    if missing:
+        return False, ("comparator d: UNMEASURED (" + " and ".join(missing)
+                       + " has no pass count): no promotion")
+    if shadow.pass_attempts < 1:
+        return False, ("comparator d: UNMEASURED (the shadow has no counted "
+                       "attempt): no promotion")
+    p = d_probability(
+        shadow.passes, shadow.pass_attempts,
+        rates.get(class_of(shadow.patch_id), 0.0),
+        weakest.passes, weakest.pass_attempts,
+        rates.get(class_of(weakest.patch_id), 0.0))
+    beats = p >= D_PROB
+    return beats, (f"comparator d: P(shadow > weakest) {p:.3f} vs bar "
+                   f"{D_PROB:.2f}: {'BEATS' if beats else 'does not beat'}")
 
 
 def allocate_attention(*, evidence: Sequence[PatchEvidence],
@@ -278,18 +397,29 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
                   for i in range(min(n_shadow, len(rest_sorted)))]
         weakest_ev, weakest_iv = focus[-1]
         weakest_yield = _yield_of(weakest_ev)
+        rates = class_pass_rates(evidence)
         for ev, iv in chosen:
             shadow_ids.append(ev.patch_id)
-            beats = (_yield_of(ev) > weakest_yield * (1.0 + SHADOW_MARGIN)
-                     and ev.spend > 0)
+            # F183 / CL-718: d DECIDES; (a), the pre-registered raw-yield
+            # comparator, is computed and RECORDED beside it, deciding
+            # nothing (ledger note 13089836). (a)'s choice lives only in this
+            # row's text, never as a SHADOW_PROMOTION, so the F170 applier,
+            # H32 and the failure-learning line cannot read it as a win.
+            a_beats = (_yield_of(ev) > weakest_yield * (1.0 + SHADOW_MARGIN)
+                       and ev.spend > 0)
+            beats, d_clause = _d_verdict(ev, weakest_ev, rates)
             ledger.append(FabricEntry(
                 entry_id=f"{tick_id}-shadow-{ev.patch_id}",
                 event=FabricEvent.SHADOW_CHALLENGE, recorded_on=on,
                 occurred_at=on, patch_id=ev.patch_id,
                 findings=(f"shadow yield {_yield_of(ev):.4f} vs weakest "
-                          f"focused {weakest_yield:.4f}, margin "
-                          f"{SHADOW_MARGIN:.0%} pre-registered: "
-                          f"{'BEATS' if beats else 'does not beat'}")))
+                          f"focused {weakest_yield:.4f}; {d_clause}; "
+                          f"(a) raw yield, recorded, decides nothing: "
+                          f"{'BEATS' if a_beats else 'does not beat'} at the "
+                          f"pre-registered {SHADOW_MARGIN:.0%} margin; "
+                          f"{_counts('shadow', ev)}; "
+                          f"{_counts('weakest', weakest_ev)} "
+                          f"({weakest_ev.patch_id})")))
             if beats and promoted is None:  # at most one per tick
                 promoted, displaced = ev.patch_id, weakest_ev.patch_id
                 ledger.append(FabricEntry(
@@ -297,8 +427,9 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
                     event=FabricEvent.SHADOW_PROMOTION, recorded_on=on,
                     occurred_at=on, patch_id=ev.patch_id,
                     displaced_patch_id=weakest_ev.patch_id,
-                    findings=(f"promoted over {weakest_ev.patch_id} by the "
-                              f"pre-registered {SHADOW_MARGIN:.0%} margin")))
+                    findings=(f"promoted over {weakest_ev.patch_id} by "
+                              f"comparator d (P(shadow > weakest) at or "
+                              f"above the ruled bar {D_PROB:.2f})")))
 
     frontier = Frontier(as_of=on, entries=tuple(
         FrontierEntry(patch_id=ev.patch_id, last_index=iv.value,

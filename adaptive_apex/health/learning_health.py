@@ -437,6 +437,32 @@ def analyze_creation_learning(run_on: str, root: str = ".",
     return receipts, stats
 
 
+#: F183 / CL-718: the marker a challenge row decided by comparator d carries
+#: (focus_allocator writes it; ledger note 13089836).
+D_ERA_MARKER = "comparator d"
+
+
+def shadow_eras(rows) -> Dict[str, object]:
+    """Split the fabric ledger's shadow rows at the first challenge decided
+    by comparator d (F183 / CL-718). Returns {"a": (challenges, promotions),
+    "d": (challenges, promotions) or None, "since": the first d row's
+    occurred_at or None}. File order is the record's order; a promotion is
+    in the era of the rows before it."""
+    a = [0, 0]
+    d = None
+    since = None
+    for x in rows:
+        ev = x.get("event")
+        if ev == "SHADOW_CHALLENGE":
+            if d is None and D_ERA_MARKER in str(x.get("findings") or ""):
+                d, since = [0, 0], x.get("occurred_at")
+            (d if d is not None else a)[0] += 1
+        elif ev == "SHADOW_PROMOTION":
+            (d if d is not None else a)[1] += 1
+    return {"a": tuple(a), "d": tuple(d) if d is not None else None,
+            "since": since}
+
+
 def analyze_fabric_learning(run_on: str, root: str = ".",
                             ) -> Tuple[List[CheckReceipt], Dict[str, object]]:
     """H32 for the fabric's learners (attention index & router credits;
@@ -492,15 +518,30 @@ def analyze_fabric_learning(run_on: str, root: str = ".",
           "challenges (the no-learning counterfactual has not run)",
           "fabric_ledger")
     else:
-        win = 1.0 - len(promotions) / len(challenges)
-        stats["shadow_challenges"] = len(challenges)
+        # F183 / CL-718: from the first challenge decided by comparator d,
+        # "the index lost" means a different quantity, so the verdict reads
+        # the d era alone and the (a) era is reported beside it, never
+        # pooled with it.
+        era = shadow_eras(rows)
+        if era["d"] is None:
+            ch_n, pr_n, tail = len(challenges), len(promotions), ""
+        else:
+            ch_n, pr_n = era["d"]
+            a_ch, a_pr = era["a"]
+            a_win = (1.0 - a_pr / a_ch) if a_ch else None
+            tail = ("; comparator d since " + str(era["since"])
+                    + "; (a) era before it: "
+                    + (f"{a_win:.0%} of {a_ch} ({a_pr} promotions)"
+                       if a_win is not None else "no challenge"))
+        win = 1.0 - pr_n / ch_n
+        stats["shadow_challenges"] = ch_n
         stats["incumbent_win_share"] = round(win, 3)
         r("improving", "GREEN" if win > 0.5 else "AMBER",
           f"learned index beat its shadow in {win:.0%} of "
-          f"{len(challenges)} challenges ({len(promotions)} promotions)"
+          f"{ch_n} challenges ({pr_n} promotions)" + tail
           + ("" if win > 0.5 else " — losing to a shadow more often than "
              "not is not learning"),
-          f"challenges={len(challenges)}")
+          f"challenges={ch_n}")
 
     # not_frozen: index motion across the last three recorded days.
     by_day: Dict[str, list] = _dd(list)
