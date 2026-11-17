@@ -40,13 +40,19 @@ from adaptive_apex.scenarios.gate_scorer import PER_SCENARIO_FLOOR
 #: Where a gate run lands, relative to the repo root.
 GATE_ARTIFACT_DIR = Path("artifacts") / "gate"
 
+#: F53 / CL-747 (2026-11-17): where a SCHEDULED gate run lands, a live store
+#: out of git like every other one, so a weekly run never leaves an untracked
+#: file in the committed evidence folder. A hand run still writes
+#: `GATE_ARTIFACT_DIR`; `milestone_score.read_stage1_gate` reads both.
+GATE_REFRESH_DIR = Path("data") / "gate"
+
 #: Bump when a field's MEANING changes, never on an addition. A reader that
 #: meets an unknown field can ignore it; one that meets a familiar field
 #: meaning something new cannot.
 ARTIFACT_SCHEMA = 1
 
 
-def artifact_path(run_date: str, root=None) -> Path:
+def artifact_path(run_date: str, root=None, directory=None) -> Path:
     """Dated filename. A new run gets a new file, never an overwrite.
 
     Gate runs are evidence and `artifacts/` is append-only under the standing
@@ -55,7 +61,8 @@ def artifact_path(run_date: str, root=None) -> Path:
     it.
     """
     root = Path(root) if root is not None else Path.cwd()
-    return root / GATE_ARTIFACT_DIR / f"m14_gate_run_{run_date}.json"
+    where = Path(directory) if directory is not None else GATE_ARTIFACT_DIR
+    return root / where / f"m14_gate_run_{run_date}.json"
 
 
 def declines_block(outcomes=()) -> dict:
@@ -187,12 +194,15 @@ def gate_run_artifact(gate, outcomes=(), demonstration=None, *,
 
 
 def write_gate_run_artifact(gate, outcomes=(), demonstration=None, *,
-                            run_date: str, root=None) -> Path:
-    """Serialise the run and return where it landed."""
-    path = artifact_path(run_date, root=root)
+                            run_date: str, root=None, directory=None) -> Path:
+    """Serialise the run and return where it landed. Written whole through
+    `durable_replace.write_text` (F53 / CL-747: a scheduled run can be killed
+    mid-write, and a torn run would read as a reader error)."""
+    from adaptive_apex.runtime.durable_replace import write_text
+    path = artifact_path(run_date, root=root, directory=directory)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = gate_run_artifact(gate, outcomes, demonstration,
                                 run_date=run_date)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-                    encoding="utf-8")
+    write_text(str(path), json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+               encoding="utf-8")
     return path

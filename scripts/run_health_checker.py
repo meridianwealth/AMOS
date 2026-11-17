@@ -576,6 +576,13 @@ def main() -> int:
     # UNMEASURED with the reason and the distance; rows, never a tally. The
     # receipt's colour is the SCORER's soundness against the contract, never
     # the distance. Born in shadow (H68). Appends data/health/milestone_scores.jsonl.
+    # F53 / CL-747 (2026-11-17): S1-4's evidence is the M14 gate run, which
+    # nothing scheduled ever produced, so S1-4 aged past its shelf life and
+    # stayed STALE. Re-run it (out of process) when the newest run is a week
+    # old, before the scorer reads it; every attempt is a row of
+    # data/gate/refresh_log.jsonl and a failure never stops the nightly.
+    from adaptive_apex.scenarios.gate_refresh import refresh as _gate_refresh
+    _gate_refresh(".", run_on)
     from adaptive_apex.health.milestone_score import milestone_receipt
     receipts.append(milestone_receipt(
         run_on, ".", shadow="HC.milestone.stage_exit" in in_shadow)[0])

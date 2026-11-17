@@ -959,12 +959,14 @@ def redirect_records(repo: Union[str, os.PathLike] = REPO, sources=None) -> List
 #: 12 of 22 sampled new members able to write under the folder). It may only
 #: SHRINK: `tests/test_cl255_census_reach.py` fails on a source that joins it and
 #: on one that has left it.
+#: Dated 2026-11-17 (F53 / CL-747, session A10): `scenarios/gate_artifact.py`
+#: LEFT the set: its writer now goes through `durable_replace.write_text`.
 LEGACY_RECORD_WRITERS = frozenset((
     'adaptive_apex/alerts/ask.py', 'adaptive_apex/config.py', 'adaptive_apex/governance/evidence_snapshot.py',
     'adaptive_apex/governance/gate_report.py', 'adaptive_apex/governance/live_stores.py', 'adaptive_apex/health/backfill.py',
     'adaptive_apex/health/benchmark.py', 'adaptive_apex/health/checkers/architecture.py', 'adaptive_apex/research/pool_witness.py',
     'adaptive_apex/run_strategy_tester.py', 'adaptive_apex/runtime/cross_asset_panel.py', 'adaptive_apex/runtime/reconcile.py',
-    'adaptive_apex/scenarios/apex_harness.py', 'adaptive_apex/scenarios/apex_harness_m11.py', 'adaptive_apex/scenarios/gate_artifact.py',
+    'adaptive_apex/scenarios/apex_harness.py', 'adaptive_apex/scenarios/apex_harness_m11.py',
     'scripts/break_broker_paper_twin.py', 'scripts/break_impact_answer.py', 'scripts/break_invariance_depth.py',
     'scripts/break_paper_cost_fix.py', 'scripts/break_paper_defects_3_to_13.py', 'scripts/break_t1_paper.py',
     'scripts/build_breadth_series.py', 'scripts/build_cross_asset_panel.py', 'scripts/counterfactual_cost_rejudge.py',

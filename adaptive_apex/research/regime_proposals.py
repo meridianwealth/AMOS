@@ -1464,9 +1464,12 @@ def summarise(rows: Sequence[Mapping]) -> dict:
             "considered": sum(1 for r in rows if r.get("kind") == "considered"),
         },
         "open_ids": open_ids,
-        # `n_scored` on the no_change head is what `milestone_score` reads for
+        # ~~`n_scored` on the no_change head is what `milestone_score` reads for
         # measure 7, so the key name matches the universe class's: one reader,
-        # two records, the same shape.
+        # two records, the same shape.~~ (struck 2026-11-17, F53 / CL-740: the
+        # milestone scorer no longer reads this key. S1-7 is Rule A, scored on
+        # the proposal's OWN claim by `milestone_score.regime_claim` from the
+        # `raised` and `resolved` rows. The key stays for the campaign report.)
         "skill": dict(skill, n_scored=skill["no_change"]["n_scored"],
                       no_change=skill["no_change"]["skill"]),
         "classes": classes,

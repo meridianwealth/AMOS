@@ -285,3 +285,8 @@ data/governance/backup/
 # (`adaptive_apex/research/loop_record.py`), an E store born untracked, so it
 # is outside the generated CL-167 block; snapshotted like every E store.
 /data/loop_state/bg_events.jsonl
+
+# F53 / CL-747 (2026-11-17): the scheduled M14 gate re-run and its attempt log
+# (`adaptive_apex/scenarios/gate_refresh.py`), born untracked like bg_events above;
+# a hand run still writes the committed artifacts/gate.
+/data/gate/

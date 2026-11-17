@@ -253,7 +253,12 @@ def test_a_d7_class_without_a_generator_holds_measure_seven_unmeasured(tmp_path,
     _proposals(root, 3, 3)
     r = _reading(M.score(root, RUN_ON), "scored adaptation-proposal record for the testable classes")
     assert (r.state, r.reason) == ("UNMEASURED", "NO_INSTRUMENT")
-    assert "no proposal generator" in r.detail and "3 scored" in r.detail
+    # Dated 2026-11-17 (F53 / CL-740, Rule A RULED, ledger 03c8f3b0): the
+    # campaign's no-change n_scored is no longer read, so "3 scored" is no
+    # longer in the detail; the subject (a class with no generator holds the
+    # measure NO_INSTRUMENT) is unchanged. Rule A is pinned in
+    # tests/test_cl740_cl745_rule_a.py.
+    assert "no proposal generator" in r.detail
 
 
 def test_measure_seven_moves_the_day_both_classes_have_a_generator(tmp_path, monkeypatch):
@@ -264,9 +269,28 @@ def test_measure_seven_moves_the_day_both_classes_have_a_generator(tmp_path, mon
     key = "scored adaptation-proposal record for the testable classes"
     _proposals(root, 0, 0)
     assert _reading(M.score(root, RUN_ON), key).reason == "NO_OCCASION"
-    _proposals(root, 2, 0)
-    assert _reading(M.score(root, RUN_ON), key).reason == "AWAITING_HORIZON"
-    _proposals(root, 2, 2)
+    # Dated 2026-11-17 (F53 / CL-740, Rule A RULED, ledger 03c8f3b0): a
+    # campaign's raised/n_scored totals no longer move the measure, so the
+    # two struck steps below planted a state the reader no longer reads.
+    # The subject stands: with both generators wired, the measure is read
+    # from the records and reaches MET on Rule A's own evidence (the plants
+    # and twins are tests/test_cl740_cl745_rule_a.py).
+    # ~~_proposals(root, 2, 0) -> AWAITING_HORIZON; _proposals(root, 2, 2) -> MET~~
+    from adaptive_apex.research.shadow_proposals import RECORD_REL as REL
+    rows = []
+    for i, day in enumerate(("2026-10-01", "2026-10-02", "2026-10-03",
+                             "2026-10-04", "2026-10-05")):
+        pid = f"SP-{day}"
+        # One record serves both classes here (the monkeypatch), so each row
+        # carries both claims: the regime's shares and the universe's floor.
+        rows += [{"kind": "raised", "proposal_id": pid, "run_on": day,
+                  "horizon_tick": 0, "declared_share": 0.30},
+                 {"kind": "resolved", "proposal_id": pid, "run_on": day,
+                  "scores": {"no_change": {"actual_share": 0.10},
+                             "if_applied": {"class": "AS_EXPECTED",
+                                            "passes_floor": 2,
+                                            "actual_share": 0.28}}}]
+    _w(root, REL, rows)
     assert _reading(M.score(root, RUN_ON), key).state == "MET"
 
 
@@ -320,6 +344,9 @@ ALLOWED_READERS = {
     "scripts/run_health_checker.py",
     "scripts/score_milestone.py",
     "scripts/mc_f53_milestone_score.py",
+    # dated 2026-11-17 (F53 / CL-740): the Rule A simulation, which calls
+    # `rule_a_class` on synthetic worlds and reads no store; like the F53 one
+    "scripts/mc_cl740_rule_a.py",
     # the fold's one-off register writer: it NAMES the store in the row text
     # it writes and reads nothing — declared, so the pattern stays strict
     "tools/fold_pending/F53_apply_fold.py",

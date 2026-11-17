@@ -137,6 +137,10 @@ def main(argv=None) -> None:
     ap.add_argument(
         "--artifact-root", metavar="DIR", default=str(REPO_ROOT),
         help="Repo root the artifact path resolves against.")
+    ap.add_argument(
+        "--out-dir", metavar="DIR", default=None,
+        help="Folder under --artifact-root to write into (F53 / CL-747: the "
+             "scheduled refresh writes data/gate). Default artifacts/gate.")
     args = ap.parse_args(argv)
     if args.run_date and not RUN_DATE_RE.match(args.run_date):
         ap.error("--run-date must be YYYY-MM-DD")
@@ -198,7 +202,8 @@ def main(argv=None) -> None:
         # by id, which a declined scenario never matches.
         path = write_gate_run_artifact(
             g, list(outcomes) + _declined_outcomes(), demonstration,
-            run_date=args.run_date, root=Path(args.artifact_root))
+            run_date=args.run_date, root=Path(args.artifact_root),
+            directory=args.out_dir)
         print(f"\nartifact         : {path}")
     else:
         print("\nartifact         : NOT WRITTEN — pass --run-date YYYY-MM-DD "

@@ -79,7 +79,7 @@ import os
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import date
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .ledger import CheckReceipt
@@ -90,7 +90,24 @@ HISTORY_REL = os.path.join("data", "health", "milestone_scores.jsonl")
 
 #: Bumped whenever a reader's criterion changes. Every history row carries it,
 #: so a reading under a new criterion is never pooled with one under the old.
-CRITERIA_VERSION = 1
+#:
+#: *Dated note, 2026-11-17 (F53 / CL-745, session A10):* d6118f40 (2026-11-16)
+#: changed measure 3's criterion to R-F53-3 (b) and left this at 1, which is
+#: the pooling its own comment forbids. The bump was a hand act with nothing to
+#: catch its omission, so the constant is now CHECKED: `criteria_fingerprint`
+#: hashes every reader's own criterion text, `CRITERIA_FINGERPRINTS` pins the
+#: hash each version was landed with, and `score` reads AMBER when the two
+#: disagree. Version 2 = R-F53-3 (b) for measure 3 and Rule A (CL-740) for
+#: measure 7. MEASURED on the live store before landing: the newest history row
+#: is 2026-11-13, so no row was written under (b) carrying version 1.
+CRITERIA_VERSION = 2
+
+#: version -> the 16-hex criteria fingerprint it was landed with. Version 1
+#: predates the fingerprint and is not reproducible from this module. A new
+#: criterion text is a new version and a new entry here, in the same act.
+CRITERIA_FINGERPRINTS: Dict[int, str] = {
+    2: "21a3712ab2045d2a",
+}
 
 #: R-F53-2, CHOSEN A PRIORI: one quarter. The DoD guidebook's experts put a
 #: readiness rating's shelf life at 1 to 6 months; a quarter is the same
@@ -118,6 +135,8 @@ PASSES_REL = os.path.join("data", "loop_state", "bg_passes.jsonl")
 G3_RECORD_REL = os.path.join("data", "forward", "g3_resolutions.jsonl")
 T2_STATUS_REL = os.path.join("data", "tester", "t2_status.json")
 GATE_RUN_GLOB = os.path.join("artifacts", "gate", "m14_gate_run_*.json")
+#: F53 / CL-747: the scheduled re-run's store (`scenarios/gate_refresh.py`).
+GATE_REFRESH_GLOB = os.path.join("data", "gate", "m14_gate_run_*.json")
 
 #: T-R7: *"promote only on the full gate"*. The T2 states a strategy reaches
 #: only after the paper gate passed (`scripts/t2_live_run.py`).
@@ -486,13 +505,18 @@ def read_stage1_gate(root: str, run_on: str, measure: str) -> Reading:
     crit = ("M14 (vault 05-build/milestone-plan.md): the §46 gate scorer's "
             "verdict passed, against a >= 300-labelled-positive ground truth")
     runs = []
-    for p in glob.glob(os.path.join(root, GATE_RUN_GLOB)):
-        m = _GATE_DATE.search(p.replace("\\", "/"))
-        if m and m.group(1) <= run_on:
-            runs.append((m.group(1), p))
+    # CL-747: a hand run (artifacts/gate) and a scheduled one (data/gate) are
+    # the same script's output, seeded; the newest date wins, and on a tie
+    # `max` takes the larger path (data/gate), the same run's twin.
+    for g in (GATE_RUN_GLOB, GATE_REFRESH_GLOB):
+        for p in glob.glob(os.path.join(root, g)):
+            m = _GATE_DATE.search(p.replace("\\", "/"))
+            if m and m.group(1) <= run_on:
+                runs.append((m.group(1), p))
     if not runs:
         return Reading(measure, UNMEASURED, "NO_RECORD", None, None,
-                       (GATE_RUN_GLOB,), crit, f"no gate run on or before {run_on}")
+                       (GATE_RUN_GLOB, GATE_REFRESH_GLOB), crit,
+                       f"no gate run on or before {run_on}")
     as_of, path = max(runs)
     rel = os.path.relpath(path, root).replace("\\", "/")
     with open(path, encoding="utf-8") as fh:
@@ -510,55 +534,197 @@ def read_stage1_gate(root: str, run_on: str, measure: str) -> Reading:
                    f"gate run {as_of} passed")
 
 
+#: Rule A's floor, RULED (ledger note 03c8f3b0): 5 is the smallest number of
+#: occasions at which a one-sided sign test can reach 0.05 (0.5**5 = 0.031).
+RULE_A_MIN_OCCASIONS = 5
+
+WIN, LOSS, TIE = "win", "loss", "tie"
+
+
+def sign_test_p(losses: int, wins: int) -> float:
+    """One-sided exact sign test: P(X >= losses), X ~ Bin(losses + wins, 1/2).
+    Ties are dropped before it, as the test requires."""
+    from math import comb
+    n = losses + wins
+    if n == 0:
+        return 1.0
+    return sum(comb(n, k) for k in range(losses, n + 1)) / 2.0 ** n
+
+
+def regime_claim(raised: Mapping, resolved: Mapping) -> Tuple[Optional[str], str]:
+    """Rule A on a REGIME proposal: its own claim is that the proposed
+    `vol_quantile` brings the tail share nearer the declared share than the
+    current value does, on the SAME labelled bars after its last input
+    (`regime_proposals._score` scores both heads on exactly those bars). The
+    target is the declared share — `restoring_quantile`'s own target. Returns
+    (WIN | LOSS | TIE, why) or (None, why) when the claim was not scored."""
+    sc = resolved.get("scores") or {}
+    nc, ia = sc.get("no_change") or {}, sc.get("if_applied") or {}
+    if nc.get("actual_share") is None or ia.get("actual_share") is None:
+        return None, "a head was not scored (INCONCLUSIVE)"
+    try:
+        target = float(raised["declared_share"])
+    except (KeyError, TypeError, ValueError):
+        return None, "the raised row carries no declared share"
+    gain = abs(float(nc["actual_share"]) - target) - abs(float(ia["actual_share"]) - target)
+    if gain > 1e-12:
+        return WIN, ""
+    if gain < -1e-12:
+        return LOSS, ""
+    return TIE, ""
+
+
+def universe_claim(raised: Mapping, resolved: Mapping) -> Tuple[Optional[str], str]:
+    """Rule A on a UNIVERSE proposal: its own claim is `if_applied` — passes
+    at or above the no-change median floor once applied. It counts only when
+    it CAN fail: a floor of 0 cannot (Rule A names it), and an unapplied
+    proposal is UNRESOLVABLE (`shadow_proposals`' own class)."""
+    ia = ((resolved.get("scores") or {}).get("if_applied")) or {}
+    floor = ia.get("passes_floor",
+                   ((raised.get("forecasts") or {}).get("if_applied") or {}).get("passes_floor"))
+    if ia.get("class") not in ("AS_EXPECTED", "WORSE"):
+        return None, f"claim {ia.get('class') or 'unscored'}"
+    if not floor or int(floor) <= 0:
+        return None, "passes_floor 0 cannot fail"
+    return (WIN if ia["class"] == "AS_EXPECTED" else LOSS), ""
+
+
+def _class_ticks(cls_index: int):
+    """Each class's own calendar tick, from the module that owns it."""
+    if cls_index == 0:
+        from adaptive_apex.research.regime_proposals import tick_of
+    else:
+        from adaptive_apex.research.shadow_proposals import tick_of
+    return tick_of
+
+
+def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
+                 claim: Callable[[Mapping, Mapping], Tuple[Optional[str], str]],
+                 tick_of: Callable[[str], int],
+                 alpha: Optional[float] = None) -> dict:
+    """Rule A on ONE D7 class's record, as of `run_on`. Pure.
+
+    Returns {"state", "reason", "as_of", "detail"} — state MET / NOT_MET /
+    UNMEASURED with a REASONS class. The ruled clauses, each in order:
+    every proposal past its horizon resolved; only a claim that can fail
+    counts; one sweep date is one occasion (the mean of its outcomes, by
+    sign); at least RULE_A_MIN_OCCASIONS; NOT_MET when the proposals lose to
+    the current value significantly often at KC4_SIGNIFICANCE_LEVEL.
+    Freshness is read by the caller on the class's own `as_of`."""
+    if alpha is None:
+        from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
+        alpha = KC4_SIGNIFICANCE_LEVEL
+    rows = [r for r in rows if str(r.get("run_on", "")) <= run_on]
+    if not rows:
+        return {"state": UNMEASURED, "reason": "NO_RECORD", "as_of": None,
+                "detail": f"no record on or before {run_on}"}
+    as_of = max(str(r.get("run_on")) for r in rows)
+    raised = {r["proposal_id"]: r for r in rows
+              if r.get("kind") == "raised" and r.get("proposal_id")}
+    resolved = {r["proposal_id"]: r for r in rows
+                if r.get("kind") == "resolved" and r.get("proposal_id")}
+    if not raised:
+        n = sum(1 for r in rows if r.get("kind") == "considered")
+        return {"state": UNMEASURED, "reason": "NO_OCCASION", "as_of": as_of,
+                "detail": f"0 raised in {n} sweeps considered"}
+    now = tick_of(run_on)
+    due_open = sorted(pid for pid, r in raised.items()
+                      if pid not in resolved and int(r.get("horizon_tick") or 0) <= now)
+    occasions: Dict[str, List[float]] = {}
+    uncounted: Dict[str, int] = {}
+    for pid, res in resolved.items():
+        if pid not in raised:
+            continue
+        out, why = claim(raised[pid], res)
+        if out is None:
+            uncounted[why] = uncounted.get(why, 0) + 1
+            continue
+        day = str(raised[pid].get("run_on", ""))[:10]
+        occasions.setdefault(day, []).append({WIN: 1.0, LOSS: -1.0, TIE: 0.0}[out])
+    signs = [sum(v) / len(v) for v in occasions.values()]
+    wins = sum(1 for s in signs if s > 0)
+    losses = sum(1 for s in signs if s < 0)
+    p = sign_test_p(losses, wins)
+    tally = (f"{len(raised)} raised, {len(resolved)} resolved; {len(signs)} "
+             f"occasion(s) counted ({wins} won, {losses} lost against the "
+             f"current value)"
+             + ("; not counted: " + ", ".join(f"{k} {v}" for k, v in sorted(uncounted.items()))
+                if uncounted else ""))
+    if len(signs) >= RULE_A_MIN_OCCASIONS and p < alpha:
+        return {"state": NOT_MET, "reason": "FAILED", "as_of": as_of,
+                "detail": f"{tally}; worse than the current value, sign test "
+                          f"p {p:.4f} < {alpha}"}
+    if due_open:
+        return {"state": UNMEASURED, "reason": "AWAITING_HORIZON", "as_of": as_of,
+                "detail": f"{tally}; {len(due_open)} past the horizon and not "
+                          f"resolved: {', '.join(due_open[:4])}"}
+    if len(signs) < RULE_A_MIN_OCCASIONS:
+        return {"state": UNMEASURED, "reason": "BELOW_FLOOR", "as_of": as_of,
+                "detail": f"{tally}; {len(signs)} of {RULE_A_MIN_OCCASIONS} occasions"}
+    return {"state": MET, "reason": "MET", "as_of": as_of,
+            "detail": f"{tally}; not significantly worse (sign test p {p:.4f})"}
+
+
 def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
-    """R-F53-3 (provisional): at least one SCORED proposal in each of D7 §4's
-    two Stage-1 classes. Today one class has a generator, the universe
-    response (`research/shadow_proposals.py`), raised only on starvation."""
-    crit = ("R-F53-3 (provisional): at least one scored proposal in each of "
-            "D7 §4's Stage-1 classes: " + "; ".join(D7_STAGE1_CLASSES))
+    """~~R-F53-3 (provisional): at least one SCORED proposal in each of D7
+    §4's two Stage-1 classes.~~ *(struck 2026-11-17, F53 / CL-740, session
+    A10:)* **Rule A, RULED by Hussain 2026-11-16** (ledger note 03c8f3b0,
+    "yes but we need to make s1-7 scorable as well"). The struck reader
+    counted the NO-CHANGE head's `n_scored`, not the proposal's own claim, had
+    no NOT_MET path, and took `as_of` across both classes. Now each class is
+    read by `rule_a_class` on its own claim (`regime_claim`,
+    `universe_claim`), with its own freshness on the shelf life. Stated limit,
+    carried with the ruling: Rule A proves the loop HONEST, not skilled; Rule B
+    (a sign test of a win rate above one half) is registered for G6-4."""
+    from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
+    crit = ("Rule A, RULED 2026-11-16 (ledger 03c8f3b0), in each of D7 §4's "
+            "Stage-1 classes (" + "; ".join(D7_STAGE1_CLASSES) + "): only a "
+            "proposal's own claim that can fail counts, scored on bars after "
+            "its last input against the current value on the same target; "
+            "every proposal past its horizon resolved; each class fresh within "
+            f"{SHELF_LIFE_DAYS} days; one sweep date is one occasion; at least "
+            f"{RULE_A_MIN_OCCASIONS} occasions per class; NOT_MET when "
+            "significantly worse than the current value (one-sided sign test "
+            f"at {KC4_SIGNIFICANCE_LEVEL})")
+    claims = (regime_claim, universe_claim)
     parts: List[str] = []
-    reasons: List[str] = []
+    states: List[Tuple[str, str]] = []
     dates: List[str] = []
     sources: List[str] = []
-    for cls in D7_STAGE1_CLASSES:
+    for i, cls in enumerate(D7_STAGE1_CLASSES):
         rel = proposal_generators().get(cls)
         if rel is None:
             parts.append(f"'{cls}': no proposal generator")
-            reasons.append("NO_INSTRUMENT")
+            states.append((UNMEASURED, "NO_INSTRUMENT"))
             continue
         sources.append(rel)
-        rows = [r for r in _jsonl(os.path.join(root, rel))
-                if str(r.get("run_on", "")) <= run_on]
-        dates.extend(str(r.get("run_on")) for r in rows)
-        camps = [r for r in rows if r.get("kind") == "campaign"]
-        if not camps:
-            parts.append(f"'{cls}': no record on or before {run_on}")
-            reasons.append("NO_RECORD")
-            continue
-        last = camps[-1]
-        scored = int(((last.get("skill") or {}).get("n_scored")) or 0)
-        raised = int((last.get("totals") or {}).get("raised") or 0)
-        considered = sum(1 for r in rows if r.get("kind") == "considered")
-        if scored:
-            parts.append(f"'{cls}': {scored} scored")
-        elif raised:
-            parts.append(f"'{cls}': {raised} raised, none scored yet")
-            reasons.append("AWAITING_HORIZON")
-        else:
-            why = sorted({d.get("why", "") for r in rows if r.get("kind") == "considered"
-                          for d in (r.get("declined") or [])} - {""})
-            parts.append(f"'{cls}': 0 raised in {considered} sweeps considered "
-                         f"({'; '.join(why[:2]) or 'no reason recorded'})")
-            reasons.append("NO_OCCASION")
-    as_of = max(dates, default=None)
-    sources = tuple(dict.fromkeys(sources))
-    if not reasons:
-        return Reading(measure, MET, "MET", "SHADOW", as_of, sources, crit,
-                       "; ".join(parts))
-    order = ("NO_INSTRUMENT", "NO_RECORD", "NO_OCCASION", "AWAITING_HORIZON")
-    reason = min(reasons, key=order.index)
-    return Reading(measure, UNMEASURED, reason, "SHADOW", as_of, sources, crit,
-                   "; ".join(parts))
+        got = rule_a_class(_jsonl(os.path.join(root, rel)), run_on,
+                           claim=claims[i], tick_of=_class_ticks(i))
+        if got["as_of"] and _age_days(got["as_of"], run_on) > SHELF_LIFE_DAYS:
+            got = {"state": UNMEASURED, "reason": "STALE", "as_of": got["as_of"],
+                   "detail": f"newest row {got['as_of']} is past the "
+                             f"{SHELF_LIFE_DAYS}-day shelf life (was: "
+                             f"{got['state']}: {got['detail']})"}
+        if got["as_of"]:
+            dates.append(got["as_of"])
+        parts.append(f"'{cls}': {got['state'] if got['state'] != UNMEASURED else got['reason']}"
+                     f" — {got['detail']}")
+        states.append((got["state"], got["reason"]))
+    # The binding date is the OLDEST class's: the reading is no fresher than
+    # its stalest half (the struck reader took the newest, across both).
+    as_of = min(dates, default=None)
+    sources_t = tuple(dict.fromkeys(sources))
+    text = "; ".join(parts)
+    if any(s == NOT_MET for s, _ in states):
+        return Reading(measure, NOT_MET, "FAILED", "SHADOW", as_of, sources_t, crit, text)
+    if all(s == MET for s, _ in states):
+        return Reading(measure, MET, "MET", "SHADOW", as_of, sources_t, crit, text)
+    order = ("NO_INSTRUMENT", "NO_RECORD", "STALE", "NO_OCCASION",
+             "AWAITING_HORIZON", "BELOW_FLOOR")
+    reason = min((r for s, r in states if s == UNMEASURED), key=order.index)
+    # A class-level STALE is already in the reading; the whole-reading shelf
+    # check in `_stale` passes UNMEASURED through untouched.
+    return Reading(measure, UNMEASURED, reason, "SHADOW", as_of, sources_t, crit, text)
 
 
 Reader = Callable[[str, str, str], Reading]
@@ -586,8 +752,24 @@ CLAUSE_ENFORCEMENT: Dict[str, str] = {
     "simulation/replay evidence alone": "milestone mode rule: COMPLETE needs a MET on PAPER or better",
     "recall gates waived": "measure 4's reader admits only a gate run whose verdict passed; no waiver path exists",
     "baseline comparison": "measures 1, 5 and 6 read NO_INSTRUMENT until the §42 instrument exists",
-    "adaptation record missing": "measure 7 requires a scored proposal in each D7 Stage-1 class",
+    "adaptation record missing": "measure 7 requires Rule A met in each D7 Stage-1 class (CL-740)",
 }
+
+
+def criteria_fingerprint(readers: Optional[Dict[str, Reader]] = None) -> str:
+    """16 hex of sha256 over every reader's own criterion text (CL-745).
+
+    Each reader is run on an EMPTY directory, where every one returns its
+    criterion with an absence reading, so the hash depends on the criteria
+    alone and never on a store. A changed criterion moves it."""
+    import hashlib
+    import tempfile
+    readers = READERS if readers is None else readers
+    with tempfile.TemporaryDirectory() as empty:
+        crits = {k: fn(empty, "2000-01-01", k).criterion
+                 for k, fn in sorted(readers.items())}
+    blob = json.dumps(crits, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()[:16]
 
 
 def measure_key(text: str) -> str:
@@ -641,6 +823,14 @@ def score(root: str, run_on: str,
         readings.append(_stale(r, run_on))
     for key in sorted(set(readers) - seen):
         integrity.append(f"reader '{key}' has no measure in contract v{version}")
+    if readers is READERS:
+        fp = criteria_fingerprint()
+        if CRITERIA_FINGERPRINTS.get(CRITERIA_VERSION) != fp:
+            integrity.append(
+                f"criteria changed without a version: fingerprint {fp} is not "
+                f"the one criteria v{CRITERIA_VERSION} was landed with "
+                f"({CRITERIA_FINGERPRINTS.get(CRITERIA_VERSION)}); bump "
+                "CRITERIA_VERSION and pin the new fingerprint (CL-745)")
     clause = str(line.get("negative_clause", ""))
     frags = [f.strip() for f in re.split(r",\s*not\s+|:\s*not\s+", clause)[1:] if f.strip()]
     for frag in frags:
@@ -669,6 +859,7 @@ def history_row(ms: MilestoneScore) -> dict:
     return {"run_on": ms.run_on, "milestone": ms.milestone,
             "contract_version": ms.contract_version,
             "criteria_version": ms.criteria_version,
+            "criteria_fingerprint": CRITERIA_FINGERPRINTS.get(ms.criteria_version),
             "exit_evidence_complete": ms.exit_evidence_complete,
             "integrity": list(ms.integrity),
             "readings": [asdict(r) for r in ms.readings]}
