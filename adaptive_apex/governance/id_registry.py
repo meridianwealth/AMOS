@@ -2876,6 +2876,10 @@ CL_DISPOSITION: dict = {
     "783": FOLDED_DONE,
     # F183: CL-718 the shadow challenge decides on comparator d, (a) recorded beside it deciding nothing (f78a2f37, addendum 1295; vault 18f677f)
     "718": FOLDED_DONE,
+    # F176: CL-829 the gross hold returns are a named quantity, no cost rate outside the registry (c98e9f8d, addendum 1296; vault 30a1921)
+    "829": FOLDED_DONE,
+    # F96: CL-776 the live health write boundary's exemption shrunk to none (eda401ee, addendum 1296; vault 30a1921)
+    "776": FOLDED_DONE,
 }
 
 
