@@ -2841,6 +2841,9 @@ CL_DISPOSITION: dict = {
     # F15 (2026-11-16, A10, addendum 1264): CL-744 a bucket verdict below its 750-bar domain is no look: a domain_wait
     # row, no trial; read once in the domain; a legacy below-domain spend takes one -INDOMAIN look (7d1d5097; vault 34c00ff)
     "744": FOLDED_DONE,
+    # F21 (2026-11-17, A5, addendum 1278): CL-755 the commit route reads BYTES: a kept line re-terminated is refused
+    # unless named; the merge-forward keeps each line's own ending (4d7969bf; vault 31c03c94)
+    "755": FOLDED_DONE,
 }
 
 

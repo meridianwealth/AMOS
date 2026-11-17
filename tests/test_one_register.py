@@ -1276,8 +1276,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7220412d672f731f8414b70e16c6d001e904021e"~~   # its pin, struck 2026-11-17 by the F104 / CL-749 fold below
 #: ~~UNFOLDED_CL_BASELINE = 49   # 2026-11-17 by the F104 / CL-749 fold (A4, ledger addendum 1274; left since the pin 7220412: CL-749; arrived: CL-757) MEASURED with tools/ratchet_pin.py at vault d6b5aa6~~   # struck 2026-11-17 by the F53 / CL-746 fold below
 #: ~~UNFOLDED_CL_VAULT = "d6b5aa67f607e3f03ca84ade12eca88fe71ebd75"~~   # its pin, struck 2026-11-17 by the F53 / CL-746 fold below
-UNFOLDED_CL_BASELINE = 48   # 2026-11-17 by the F53 / CL-746 fold (A10, ledger addendum 1276; left since the pin d6b5aa6: CL-746; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8edcefa
-UNFOLDED_CL_VAULT = "8edcefa67ef24f78945f2b4a051bda233a56b48e"
+#: ~~UNFOLDED_CL_BASELINE = 48   # 2026-11-17 by the F53 / CL-746 fold (A10, ledger addendum 1276; left since the pin d6b5aa6: CL-746; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8edcefa~~   # struck 2026-11-17 by the F21 / CL-755 fold below
+#: ~~UNFOLDED_CL_VAULT = "8edcefa67ef24f78945f2b4a051bda233a56b48e"~~   # its pin, struck 2026-11-17 by the F21 / CL-755 fold below
+UNFOLDED_CL_BASELINE = 48   # 2026-11-17 by the F21 / CL-755 fold (A5, ledger addendum 1278; left since the pin 8edcefa: CL-755; arrived: CL-758) MEASURED with tools/ratchet_pin.py at vault 791a2e0
+UNFOLDED_CL_VAULT = "791a2e03104f99e4ac3325c633bcd612fedfb218"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2497,6 +2499,7 @@ FOLDED_CL_IDS = frozenset({
     "707",    # FOLDED_DONE - the board's --waves and --status read the dispatcher's held set, a deferred cluster never shown ready (F35, addendum 1195)
     "708",    # FOLDED_DONE - the write trap refuses one path under two names: a for over literal pairs, tuple and plain bindings (F150 / CL-708, A2, addendum 1196, b3ba5815)
     "744",    # FOLDED_DONE - a bucket verdict below its 750-bar domain is no look: the wait is recorded and the bucket read once in the domain (F15, addendum 1264, 7d1d5097)
+    "755",    # FOLDED_DONE - the commit route reads bytes: a kept line re-terminated is refused unless named; the merge-forward keeps each line's ending (F21, addendum 1278, 4d7969bf)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
