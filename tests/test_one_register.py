@@ -1294,8 +1294,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "56492ba47b1aaaf81f97a790f729671f88ebbab4"~~   # its pin, struck 2026-11-17 by the F21 / CL-820 fold below
 #: ~~UNFOLDED_CL_BASELINE = 104   # 2026-11-17 by the F21 / CL-820 fold (A5, ledger addendum 1292; left since the pin 56492ba: none, CL-820 arrived and folded inside the window; arrived: CL-817, CL-818, CL-819, CL-821, CL-823) MEASURED with tools/ratchet_pin.py at vault e66994f~~   # struck 2026-11-17 by the F32 / CL-821 fold below
 #: ~~UNFOLDED_CL_VAULT = "e66994ff53a54d44d9351718d782a7d9338b9bab"~~   # its pin, struck 2026-11-17 by the F32 / CL-821 fold below
-UNFOLDED_CL_BASELINE = 105   # 2026-11-17 by the F32 / CL-821 fold (A4, ledger addendum 1294; left since the pin e66994f: CL-821; arrived: CL-822, CL-824) MEASURED with tools/ratchet_pin.py at vault 21f8e8a
-UNFOLDED_CL_VAULT = "21f8e8a6c3ef0d0b06cd122b0945e7f5bb49bb4a"
+#: ~~UNFOLDED_CL_BASELINE = 105   # 2026-11-17 by the F32 / CL-821 fold (A4, ledger addendum 1294; left since the pin e66994f: CL-821; arrived: CL-822, CL-824) MEASURED with tools/ratchet_pin.py at vault 21f8e8a~~
+#: ~~UNFOLDED_CL_VAULT = "21f8e8a6c3ef0d0b06cd122b0945e7f5bb49bb4a"~~   # its pin, struck 2026-11-17 by the F12 fold below
+UNFOLDED_CL_BASELINE = 105   # 2026-11-17 by the F12 fold of CL-361, CL-362, CL-559, CL-783 (A8, ledger addendum 1291; left since the pin 21f8e8a: CL-361, CL-362, CL-559, CL-783; arrived: CL-825, CL-826, CL-827, CL-828) MEASURED with tools/ratchet_pin.py at vault 7b30e74
+UNFOLDED_CL_VAULT = "7b30e744771bdfb8415a81fd8593ddc209d64667"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2525,6 +2527,10 @@ FOLDED_CL_IDS = frozenset({
     "754",    # FOLDED_DONE - the test index parse kept by content; files_at_head batched (F140, addendum 1281, d998a297)
     "820",    # FOLDED_DONE - merged-in lines take the commit's checkout ending, not the copy's majority (F21, addendum 1292, 9d83837d)
     "821",    # FOLDED_DONE - the stopped-series simulation declared a reader of the readout (F32, addendum 1294, 493d2f04)
+    "361",    # FOLDED_DONE - one order per change of p-bar at the registry for |d| x running equity (F12, addendum 1291, 2a3f3a9c)
+    "362",    # FOLDED_DONE - the station earns the constant mix (F12, addendum 1291, 2a3f3a9c)
+    "559",    # FOLDED_DONE - RULED keep 814, nothing to build (F12, ledger 05878d63)
+    "783",    # FOLDED_DONE - w_form on the judged row and the trial row (F12, addendum 1291, 2a3f3a9c)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

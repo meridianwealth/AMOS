@@ -2865,6 +2865,15 @@ CL_DISPOSITION: dict = {
     # F32 (2026-11-17, A4, addendum 1294): CL-821 the R-CL733-1 simulation, which reads no store, declared in the
     # F53 firewall's ALLOWED_READERS (493d2f04; vault 21f8e8a6)
     "821": FOLDED_DONE,
+    # F12 (2026-11-17, A8, addendum 1291): CL-361 (a+) the station pays each change of p-bar as one order at the
+    # registry for |d| x its running equity, ratified 3070381a; re-judge ab39b642 (2a3f3a9c; vault 4a2bb5c)
+    "361": FOLDED_DONE,
+    # F12: CL-362 the station earns the constant mix ln(1 + p(e^r - 1)), ratified 8e7c4dc9 (2a3f3a9c; vault 4a2bb5c)
+    "362": FOLDED_DONE,
+    # F12: CL-559 RULED keep 814 (05878d63), nothing to build; re-read at 8+ priced instruments a family (vault 4a2bb5c)
+    "559": FOLDED_DONE,
+    # F12: CL-783 w_form persisted on the judged row and the trial row, record V3 (2a3f3a9c; vault 4a2bb5c)
+    "783": FOLDED_DONE,
 }
 
 
