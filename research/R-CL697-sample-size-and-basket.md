@@ -934,3 +934,16 @@ Beyond those sites, one-instrument readers sit outside this file:
 - **R-4:** C-pool rests on our identity alone, because the break-even formula was not verified from a primary source. It stays as stated: a construction check, not evidence.
 
 **CORRECTION to step 1, R-5 (7c07a50f), found by reading `cross_rule_door.evaluate` (lines 368-400) and `apply` (lines 466-475).** Step 1 said P-none means the lane "can never pass". That holds only for `PoolUnavailable`. **An EMPTY `RulePool` (no series, no unseen rules, prior_looks 0) returns `not_consulted`, whose `gates` is False, so `apply` leaves `final` as it was: own-grid KC4 then decides alone.** Wiring a basket with an empty pool would therefore be exactly the silent single-instrument reading that the leg map forbids: the basket's other families were tried on its members and would go uncounted (White's "naive" p). **The build must pass `PoolUnavailable` for a basket until R-5 is built, never an empty pool,** and it carries a test that the empty pool is refused.
+
+*Dated addition, 2026-11-17 ~18:40Z (session A3), PART 2b STEP 3 (brainstorm: can we do better than the readings?) and STEP 4's PRE-REGISTRATION: `scripts/mc_cl697_basket_r_legs.py`, committed in this same commit, BEFORE its first run.* Its docstring carries the world, the gates, the decision rules and the R1 basis of every figure; none of these moves after a result. Every artifact cites this commit through `--prereg`.
+
+**Step 3, ideas beyond the readings, each with why it is or is not simulated.**
+- **R-2: K-a with the per-member KCs recorded (MOP's practice).** This is adopted as a record, read by no verdict. It needs no simulation, because it decides nothing.
+- **R-2: a volatility-scaled basket (MOP's 40% target per position).** Not taken: it changes the ratified equal-weight object (c4fe9d04) and would be a settled ruling re-opened.
+- **R-3: a studentised statistic (mean over its bootstrap se) in place of the raw sum.** Not taken now. The shipped one-instrument test uses the raw sum, and changing it for baskets alone makes the two lanes' p-values incomparable. Named as a separate item if T-joint's power proves poor.
+- **R-5: Romano-Wolf stepwise in place of the single-step maximum.** Not taken: it gains power, not validity (step 2), and the single-step door is ratified (addendum 715).
+- **R-5: the basket's pool also carrying each member's single-instrument rules as UNSEEN entries, so the count is honest even where their series cannot be aligned.** This is plausible, but it is a counting rule of ours with no source. Held as an alternative for the ask if P-basket fails its gate; not simulated first.
+
+**What is simulated, and what decides.** R-2 (K-a against K-b, with the ratified criteria on a single instrument as the reference), R-3 (T-joint against T-within, size and power) and R-5 (P-basket's size under the shipped door), with one plant each. R-4's C-pool is a construction check (exit 2 if the identity ever fails). The plants: `--plant-kc-comparator`, `--plant-timing-within`, `--plant-pool-partial`.
+
+**One deviation, stated before the run:** R-5 uses 1,000 bootstrap resamples, not the shipped 10,000, for run time. This adds Monte Carlo noise to each p, symmetric about the shipped p, and the gate's 2 se carries it.
