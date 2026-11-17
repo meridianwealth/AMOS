@@ -104860,3 +104860,50 @@ RULINGS: none owed; the re-clusters are under Hussain's "yes" (f33d2db7). PROVIS
 FILES. `tools/fold_clusters.py`, `tests/test_cl770_open_by_status.py`, `research/R-CL770-open-by-status.md`, vault `05-build/open-items.md` (35fcfd4), `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-17 (session amos-assistant) - PROVISIONALS triaged by Hussain in the assistant session.* Asked whether the open provisionals had been solved by the four-step method, he was told none had (each came under addendum 718 with one break test). Triaged at his word: (I) RATIFIED as faithful readings of his ruled words, *"yes for 1-4"*: CL-683 (a), each stage read on its own weekly count (R-CL683-1 (1), b8fb8f98); CL-683 (d), the 60% floor counts every hand from the first weekly record's Monday (R-CL683-1 (3)-(4)); Rule A's two readings in addendum 1269 (a regime proposal is scored against its declared share; one sweep date is one occasion, read by the sign of its mean; 03c8f3b0). (II) SENT BACK for the four steps in order, *"send the rest for four step method"*: CL-683 (b) and CL-684's provisional (A5, F168); A6's P1 (EB_HC recorded in verdicts, refitted; F184); A10's Rule A power 0.33 at the 5-occasion floor and addendum 1276's P1-P5 (F53); CL-683 (c), a tie between pipeline and estate is estate, tests, mc_ gates and config do not vote (A5); REFRESH_DAYS = 7 for the S1-4 gate (A10, addendum 1269); R-CL733-1, a due proposal whose window the series does not cover is deferred (A4, addendum 1265); and the F21 pair, zero EOL tolerance and a drifted copy refused (A5, CL-755). Each sent-back provisional stays in force until he rules. Tests: none run, a ledger note only.
+
+## Addendum 1289 — F176 `MULTI-INSTRUMENT-LANE`: CL-697 condition (b) QUARANTINE BUILT, and CL-759 FIXED with it (4a1fceec). A judgement dated into a closed week is never evidence and joins no week's m; its cell is queued for one fresh on-time judgement (session A3, worktree wt-A3; 2026-11-17)
+
+**What was ruled.** Hussain, "yes" (ledger note 389323d5): QUARANTINE. *A judgement dated into a closed week is never evidence; the cell is judged once afresh as an ordinary on-time row in the next live week.*
+- Evidence: `research/R-CL697-sample-size-and-basket.md`: the four-step redo, pre-registration c7f369a6, results 6d27c76a, step 2 redone with fetched and quoted sources at bd2750b6.
+- CL-759 is built with it, as directed.
+
+**The gap (R3).**
+- Provisional (b) of addendum 1251 let a late PENDING row join the next closing week's family.
+- A late FAILED row was counted in no week's m and named nowhere (CL-759).
+- So whether a late row was counted depended on whether it passed, which is a selection on p.
+
+**The build: 4a1fceec.**
+- `batch_control.close_due` now resolves every row judged into an already closed week at once:
+  - a late pending row becomes `REFUSED_LATE` (`final_pass` False) and is never promoted;
+  - no late row, pending or failed, enters any week's m;
+  - each late row is named once in a quarantine record, so it is accounted for;
+  - each late row puts its cell on the re-judge list, `bg_rejudge.jsonl`, linked by `batch_id`.
+- `main()` writes the three: the refused copies to FAILURES, the re-judge rows, and the quarantine record beside the week records.
+- The module's provisional KNOWN LIMIT is struck in place, and the ruling's text stands after it.
+
+**What it does that the check does not require.**
+- **Idempotence:** a row already named in a quarantine record is not quarantined again.
+- **The re-judge link:** the cell's identity and the late `batch_id` that sent it.
+
+**A test retired by ruling, not to suit the build (S2).**
+- `tests/test_cl697_batch_control.py::test_a_late_row_joins_the_next_week_to_close` pinned provisional (b) as built. Hussain sent (b) back and ruled QUARANTINE.
+- It is replaced, by function identity, with `test_a_late_row_is_quarantined_not_joined_to_the_next_week` on the same planted world: m is 1, not 2, and the late row is never promoted.
+- Collected 14 before, 14 after.
+
+**Tests.**
+- `test_cl697_quarantine`: 6 collected. 5 plants RED on HEAD 09fa3b09, now 6 passed; the green twin (on-time rows close as before) passed before and after.
+- Batch-control tests: 20/20.
+- `tools/suite_time.py select` closure set over the 4 changed paths (156 files): 2,557 collected, 2,554 passed, 1 skipped, 2 failed, neither mine:
+  - `test_cl134_salted_hash_seeds` reds on `scripts/mc_rl023_forward_expectation.py:175 hash(wname)`, already logged as CL-752 under F74 (A6's hand); A7 confirmed it sits in a dead branch.
+  - `test_done_index::test_a_misdated_claim_is_refused_with_the_surviving_commit_named` passes alone: a load flake.
+- The selector's own run died on the shared `pytest-current` folder (another session's lock), and its counts are the run's own summary line.
+
+**LIMITS.**
+- **Re-judge list not read:** nothing READS `bg_rejudge.jsonl` yet. The loop admitting a re-judge cell once is part 2's wiring, with the basket cells (sites mapped at 8753ab9e). Until then a quarantined cell is re-judged only when its data advances, as any cell is.
+- **Live rate is 0:** under the `judged_on` key only a one-shot rerun with a past `--run-on` produces a late row, and the batch control is not yet in the running release.
+
+RULINGS: none new. Every F176 ruling is now given (c4fe9d04, d4f63f7a, 389323d5).
+
+FILES. `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (`main`), `tests/test_cl697_quarantine.py`, `tests/test_cl697_batch_control.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the loop admits a re-judge cell once, and the basket cells run through the judge — `CL-697`
