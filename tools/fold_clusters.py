@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -2407,6 +2407,7 @@ CARRIES: dict = {
     "814": ("CR-DATA-GATE",),                 # station 1 (1), (2)
     "815": ("CR-DATA-GATE",),                 # station 1 (3)
     "816": ("CR-DATA-ACTS",),                 # L58 (i)-(iii) (class K00:design)
+    "824": ("HC-GOV-INTERVAL",),          # I52: governance_interval receipt grades X24 as unratified (A5, 2026-11-17)
 }
 
 

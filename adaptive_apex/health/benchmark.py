@@ -2156,6 +2156,8 @@ FAULT_CLASS: Dict[str, str] = {
     # merge-forward re-terminates merged-in lines; the copy and HEAD disagree
     # on endings
     "CL-820": "K05",
+    # a receipt grading against a ruling state six weeks stale
+    "CL-824": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
