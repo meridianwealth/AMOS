@@ -1941,7 +1941,7 @@ CLUSTERS = (
     Cluster(
         key="F168-TRADING-FIRST",
         mechanism="build capacity is allocated toward the trading pipeline on a measured basis, routine decisions are delegated by class, and one weekly headline reports edge and paper trades",
-        rows=("683", "684", "685"),
+        rows=("683", "684", "685", "817"),
         founded_on=("683",),
         files=("adaptive_apex/governance/dispatcher.py", "tools/fold_clusters.py"),
         tier=2,

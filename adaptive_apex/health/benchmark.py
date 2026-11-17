@@ -2140,6 +2140,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CR-DATA-ACTS residue (F202 / CL-771); K00:design, not K17 (not an item
     # of config/protocol_reference.yaml; test_protocol_lens pins K17)
     "CL-816": "K00:design",
+    # an undated admission row read as present in every past week
+    "CL-817": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
