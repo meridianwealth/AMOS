@@ -94,7 +94,7 @@ def _run_perturbation(monkeypatch):
         f"one fill moved {moved} — expected exactly ['fills', 'recon']")
 
 
-def test_a_loop_writing_between_the_two_builds_cannot_move_a_key():
+def test_a_loop_writing_between_the_two_builds_cannot_move_a_key(tmp_path, monkeypatch):
     """F25's own proof: the freeze is what makes 'same inputs' true.
 
     A store is appended to BETWEEN the two builds - which is exactly what the
@@ -102,26 +102,55 @@ def test_a_loop_writing_between_the_two_builds_cannot_move_a_key():
     in four days. Inside the freeze the second build must still see the first
     build's bytes, so the two remain identical but for seq. Without the
     freeze this test is the flake, deliberately reproduced.
-    """
-    import os
-    from tests.frozen_stores import frozen_stores
 
-    store = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                         "data", "health", "watcher_cadence.jsonl")
-    if not os.path.exists(store):
-        pytest.skip("watcher cadence store absent on this machine")
-    before = open(store, "rb").read()
-    try:
-        with frozen_stores():
-            a = l_emitter.build_l(now=NOW)
-            with open(store, "a", encoding="utf-8") as fh:      # a loop writes
-                fh.write(json.dumps({"epoch": 1.0, "day": "2026-01-01",
-                                     "alarms": 99, "note": "F25 perturbation"}) + "\n")
-            b = l_emitter.build_l(now=NOW)
-        assert a is not None and b is not None
-        assert json.dumps(_strip_seq(a), sort_keys=True) == \
-            json.dumps(_strip_seq(b), sort_keys=True), \
-            "a write between the builds moved a key — the freeze is not holding"
-    finally:
-        with open(store, "wb") as fh:
-            fh.write(before)
+    CL-587 (F118, 2026-11-17): the "loop" wrote the LIVE
+    `data/health/watcher_cadence.jsonl` and restored it from a copy taken
+    before. The sealed suite's write fence refused that (a test may not write
+    a live store), and in the live tree the restore would erase any row the
+    real watcher appended in between: it writes every 5 minutes. The
+    perturbation now goes to an estate of the test's own (`_cadence_estate`),
+    frozen by the same freeze, so the property is proved without touching a
+    live store.
+    """
+    moved = _moved_by_a_write_between_builds(tmp_path, monkeypatch, freeze=True)
+    assert moved == [], \
+        f"a write between the builds moved {moved} — the freeze is not holding"
+
+
+#: The cadence rows of the test's own estate: a watcher on its 5-minute beat.
+_CADENCE_ROWS = [{"epoch": NOW - 300.0 * (12 - i), "day": "2026-09-14", "alarms": 0}
+                 for i in range(12)]
+
+
+def _cadence_estate(tmp_path):
+    """An estate root holding only the watcher's cadence store (CL-587)."""
+    store = tmp_path / "estate" / "data" / "health" / "watcher_cadence.jsonl"
+    store.parent.mkdir(parents=True)
+    store.write_text("".join(json.dumps(r) + "\n" for r in _CADENCE_ROWS), encoding="utf-8")
+    return tmp_path / "estate", store
+
+
+def _moved_by_a_write_between_builds(tmp_path, monkeypatch, *, freeze: bool):
+    """Build L twice over the test's own estate with a loop's append between
+    the builds; the keys that moved. The freeze covers the estate's `data/`."""
+    import contextlib
+    import os
+    import tests.frozen_stores as FS
+    root, store = _cadence_estate(tmp_path)
+    monkeypatch.setattr(FS, "DATA", os.path.join(str(root), "data") + os.sep)
+    with (FS.frozen_stores() if freeze else contextlib.nullcontext()):
+        a = l_emitter.build_l(root=str(root), now=NOW)
+        with open(store, "a", encoding="utf-8") as fh:          # a loop writes
+            fh.write(json.dumps({"epoch": NOW + 3600.0, "day": "2026-09-14",
+                                 "alarms": 99, "note": "F25 perturbation"}) + "\n")
+        b = l_emitter.build_l(root=str(root), now=NOW)
+    assert a is not None and b is not None
+    return sorted(k for k in set(a) | set(b) if k != "meta" and
+                  json.dumps(a.get(k), sort_keys=True) != json.dumps(b.get(k), sort_keys=True))
+
+
+def test_cl587_plant_without_the_freeze_the_same_write_moves_alive(tmp_path, monkeypatch):
+    """RED plant (CL-587): the perturbation is one the comparison CAN see -
+    unfrozen, the loop's append moves the `alive` key - so the frozen test's
+    empty answer is the freeze holding, not a write nothing reads."""
+    assert _moved_by_a_write_between_builds(tmp_path, monkeypatch, freeze=False) == ["alive"]

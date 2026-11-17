@@ -123,11 +123,103 @@ def _external_owner(tok: str):
     return None
 
 
-def _expand(tok: str) -> Path:
+#: How CLAUDE.md spells the vault. CL-587 (F118, 2026-11-17): the spelling is
+#: resolved through the vault resolver, never through `~`: the sealed suite's
+#: live lane points HOME at its own folder and AMOS_VAULT at a vault COPY, so
+#: `expanduser` named a folder that is not the vault and test_a read the vault
+#: path as missing while the vault was there.
+VAULT_SPELLING = "~/Documents/AMOS-vault"
+
+
+def _expand(tok: str, vault: Path = None) -> Path:
     """`~/Documents/AMOS-vault/` is how a human writes it and how CLAUDE.md
     writes it. Without expansion it resolves to a literal `~` directory and
-    assertion (a) reports a real path as missing."""
+    assertion (a) reports a real path as missing. The vault spelling resolves
+    to the vault the resolver names (`vault_path.vault_root`), which is the
+    default folder on this machine and the copy inside a sealed run."""
+    if tok == VAULT_SPELLING or tok.startswith(VAULT_SPELLING + "/"):
+        root = vault if vault is not None else EXTERNAL_ROOTS["vault"][0]
+        rest = tok[len(VAULT_SPELLING):].lstrip("/")
+        return Path(root) / rest if rest else Path(root)
     return Path(tok).expanduser()
+
+
+def _command_paths(tok: str) -> list:
+    """CL-819 (F164, 2026-11-17): the paths a backticked span PROMISES.
+
+    A span with whitespace is a COMMAND (`py -3.14 tools/where.py <words>`);
+    since the F164 split CLAUDE.md carries five, and test_a read each whole
+    command as one path that does not exist, in every tree. A command
+    promises the files it runs, so each word shaped like a repository path is
+    checked, and placeholders (`<N>`), variables (`$HOME`), options (`-q`)
+    and quoted words are not paths. A span that is a slash command
+    (`/build-method`) promises its skill file. Anything else is one path."""
+    if re.match(r"^/[a-z0-9][a-z0-9-]*$", tok):
+        return [f".claude/skills/{tok[1:]}/SKILL.md"]
+    if not re.search(r"\s", tok):
+        return [tok]
+    out = []
+    for w in tok.split():
+        if w[:1] in "-<$\"'" or any(c in w for c in "<>$\"'"):
+            continue
+        if re.search(r"\.(py|md|ya?ml)$", w) or ("/" in w and not w.startswith("/")):
+            out.append(w)
+    return out
+
+
+def _excluded_here(root: Path = None) -> tuple:
+    """The trees THIS tree's release stamp says its export left out (CL-587).
+
+    The sealed suite's live lane runs in an export (`release.export`), which
+    carries no `legend/` and records that in its stamp's `excluded`. A path
+    under a declared exclusion cannot be checked here, exactly as a path in
+    an absent grant cannot (open item #49): UNVERIFIABLE, never missing. The
+    live tree and a worktree carry no stamp, so nothing is excused there."""
+    from adaptive_apex.governance import live_root as _LR
+    st = _LR.stamp(root if root is not None else REPO_ROOT) or {}
+    return tuple(str(e).strip("/") for e in (st.get("excluded") or ()))
+
+
+def _audit_paths(text: str, repo_root: Path = None, vault: Path = None,
+                 excluded: tuple = None) -> tuple:
+    """(missing, unverifiable) over every backticked span of `text`: test_a's
+    whole judgement, a function so the plants below can run it on a world of
+    their own (CL-587, CL-819)."""
+    repo_root = repo_root if repo_root is not None else REPO_ROOT
+    roots = ([repo_root, repo_root / "adaptive_apex"]
+             + [p for p, _ in EXTERNAL_ROOTS.values()] + [repo_root.parent])
+    vault_dir = Path(vault) if vault is not None else EXTERNAL_ROOTS["vault"][0]
+    excluded = _excluded_here(repo_root) if excluded is None else excluded
+    tokens = set(re.findall(r"`([^`\n]+)`", text))
+    missing, unverifiable = [], []
+    for span in sorted(tokens):
+        if span in NOT_A_PATH:
+            continue
+        if not re.search(r"\.(py|md|ya?ml)$", span) and "/" not in span:
+            continue
+        for tok in _command_paths(span):
+            p = _expand(tok, vault_dir)
+            # a RELATIVE token is read under the roots only: read bare it
+            # resolved against the process's working directory, which is
+            # whatever tree pytest was started in, not the tree audited
+            if tok.endswith("/"):          # directory reference
+                found = (p.is_absolute() and p.is_dir()) or any((r / tok).is_dir() for r in roots)
+            else:
+                found = (p.is_absolute() and p.exists()) or any((r / tok).exists() for r in roots)
+            if found:
+                continue
+            top = tok.strip("/").split("/")[0]
+            owner = _external_owner(tok)
+            if top in excluded:
+                unverifiable.append(f"{tok} (excluded by this export's stamp)")
+            elif owner is not None and not (vault_dir if owner == "vault"
+                                            else EXTERNAL_ROOTS[owner][0]).exists():
+                # The grant is not present here, so this path cannot be checked.
+                # Open item #49: NOT a claim that it is missing.
+                unverifiable.append(f"{tok} (needs {owner})")
+            else:
+                missing.append(tok if tok == span else f"{tok} (in `{span}`)")
+    return missing, unverifiable
 
 # Not paths, and each is here for a stated reason rather than because it was
 # inconvenient. Anything added to this list weakens assertion (a).
@@ -187,32 +279,87 @@ def test_a_every_file_path_mentioned_exists():
     # Backtick spans must not cross a newline: `[^`]+` across a whole document
     # matches everything between two unrelated backticks and produces garbage
     # "paths". Caught by the first run of this test against the real file.
-    tokens = set(re.findall(r"`([^`\n]+)`", _text()))
-    missing, unverifiable = [], []
-    for tok in sorted(tokens):
-        if tok in NOT_A_PATH:
-            continue
-        if not re.search(r"\.(py|md|ya?ml)$", tok) and "/" not in tok:
-            continue
-        p = _expand(tok)
-        if tok.endswith("/"):          # directory reference
-            found = p.is_dir() or any((r / tok).is_dir() for r in SEARCH_ROOTS)
-        else:
-            found = p.exists() or any((r / tok).exists() for r in SEARCH_ROOTS)
-        if found:
-            continue
-        owner = _external_owner(tok)
-        if owner is not None and not EXTERNAL_ROOTS[owner][0].exists():
-            # The grant is not present here, so this path cannot be checked.
-            # Open item #49: NOT a claim that it is missing.
-            unverifiable.append(f"{tok} (needs {owner})")
-        else:
-            missing.append(tok)
+    # The judgement is `_audit_paths` (CL-587, CL-819), so the plants below
+    # can run it on worlds of their own.
+    missing, unverifiable = _audit_paths(_text())
 
     assert not missing, (
         "CLAUDE.md names paths that do not exist: " + ", ".join(missing)
         + (f"  [unverifiable here: {', '.join(unverifiable)}]"
            if unverifiable else ""))
+
+
+def _world(tmp_path):
+    """A repository and a vault of the plants' own: `tools/real.py`, the
+    skill `/real-skill`, `legend/` absent, and a vault holding one note."""
+    repo = tmp_path / "repo"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "tools" / "real.py").write_text("", encoding="utf-8")
+    (repo / ".claude" / "skills" / "real-skill").mkdir(parents=True)
+    (repo / ".claude" / "skills" / "real-skill" / "SKILL.md").write_text("", encoding="utf-8")
+    vault = tmp_path / "a vault copy"
+    (vault / "05-build").mkdir(parents=True)
+    (vault / "05-build" / "note.md").write_text("", encoding="utf-8")
+    return repo, vault
+
+
+def test_cl819_plant_a_command_naming_a_missing_script_reads_missing(tmp_path):
+    """RED plant (CL-819): a command whose script does not exist is a stale
+    claim, and the script is what is named, not the whole command."""
+    repo, vault = _world(tmp_path)
+    missing, _ = _audit_paths("`py -3.14 tools/gone.py <words or a path>`", repo, vault, ())
+    assert missing == ["tools/gone.py (in `py -3.14 tools/gone.py <words or a path>`)"]
+    missing, _ = _audit_paths("`/gone-skill`", repo, vault, ())
+    assert missing == [".claude/skills/gone-skill/SKILL.md (in `/gone-skill`)"]
+
+
+def test_cl819_twin_a_command_naming_a_real_script_is_clean(tmp_path):
+    """GREEN twin: the same shapes, naming files that exist, are not stale —
+    placeholders, variables, options and arguments are not paths."""
+    repo, vault = _world(tmp_path)
+    text = ("`py -3.14 tools/real.py <words or a path>` `tools/real.py check` "
+            "`python tools/real.py \"$HOME/Documents/AMOS-vault\" backlinks <N>` "
+            "`tools/real.py select --base <your base> --run` `/real-skill`")
+    assert _audit_paths(text, repo, vault, ()) == ([], [])
+
+
+def test_cl587_plant_a_path_the_export_did_not_exclude_still_reads_missing(tmp_path):
+    """RED plant (CL-587): an export's stamp excuses ONLY the trees it names;
+    a missing path outside them is missing in an export as everywhere."""
+    repo, vault = _world(tmp_path)
+    missing, unver = _audit_paths("`legend/` `notes/`", repo, vault, ("legend",))
+    assert missing == ["notes/"]
+    assert unver == ["legend/ (excluded by this export's stamp)"]
+
+
+def test_cl587_twin_without_a_stamp_legend_absent_is_missing(tmp_path):
+    """GREEN twin's mirror: a tree with no stamp excludes nothing, so an
+    absent `legend/` is reported — the excuse is the export's, never ours."""
+    repo, vault = _world(tmp_path)
+    assert _excluded_here(repo) == ()
+    missing, _ = _audit_paths("`legend/`", repo, vault)
+    assert missing == ["legend/"]
+
+
+def test_cl587_the_vault_spelling_resolves_through_the_resolver(tmp_path):
+    """CL-587: `~/Documents/AMOS-vault/...` is checked in the vault the
+    resolver names (a copy inside a sealed run), not under `~`."""
+    repo, vault = _world(tmp_path)
+    note, gone = f"{VAULT_SPELLING}/05-build/note.md", f"{VAULT_SPELLING}/05-build/gone.md"
+    assert _audit_paths(f"`{note}`", repo, vault, ()) == ([], [])
+    missing, _ = _audit_paths(f"`{gone}`", repo, vault, ())
+    assert missing == [gone]
+    _, unver = _audit_paths(f"`{gone}`", repo, tmp_path / "no vault here", ())
+    assert unver == [f"{gone} (needs vault)"]
+
+
+def test_cl587_an_export_stamp_names_what_it_excluded(tmp_path):
+    """The excuse is read from the stamp `release.export` writes."""
+    import json as _json
+    repo, _ = _world(tmp_path)
+    (repo / "RELEASE.json").write_text(_json.dumps({"excluded": ["data", "legend"]}),
+                                       encoding="utf-8")
+    assert _excluded_here(repo) == ("data", "legend")
 
 
 def test_b_every_line_citation_resolves_to_a_real_line():

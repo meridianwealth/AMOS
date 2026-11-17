@@ -267,11 +267,57 @@ def test_the_baseline_root_is_separate_and_seeded_once_from_the_old_copy(tmp_pat
     assert AppendOnlyMonitor(root=str(old), baseline_root=str(new)).check_and_update(str(led)) == "RED"
 
 
+def _expected_baseline(root) -> str:
+    """Where the estate's default monitor must keep its baseline when it runs
+    in `root`: under the git directory of the tree `root` ANSWERS FOR, one
+    folder per tree (`live_tree.home`).
+
+    CL-587 (F118, 2026-11-17): this test asked git about its own folder. In
+    the sealed suite's live lane that folder is a release EXPORT, which has no
+    `.git` and answers for the live tree its stamp names (CL-244), so the
+    monitor rightly kept its baseline under the LIVE tree's git directory and
+    the test read that as "in the tree". The expectation is now the same
+    resolver's answer, so it holds in the live tree and in an export alike."""
+    from adaptive_apex.governance import live_tree as LT
+    return os.path.join(LT.home(str(root)), "append_only")
+
+
 def test_the_estates_default_monitor_keeps_its_baseline_out_of_the_tree():
     mon = AppendOnlyMonitor()
-    common = git(REPO, "rev-parse", "--git-common-dir").stdout.strip()
-    assert os.path.abspath(mon.base).startswith(os.path.abspath(os.path.join(REPO, common))) or \
-        os.path.abspath(mon.base).startswith(os.path.abspath(common))
+    assert os.path.normcase(os.path.abspath(mon.base)) == \
+        os.path.normcase(os.path.abspath(_expected_baseline(REPO)))
+    common = git(LS._live_tree_of(str(REPO)), "rev-parse", "--git-common-dir").stdout.strip()
+    assert os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(mon.base)))) \
+        == "amos-live-stores"
+    assert common, "the tree this one answers for must be a git working tree"
+
+
+def test_cl587_plant_an_export_keeps_no_baseline_of_its_own(repo, tmp_path, monkeypatch):
+    """RED plant (CL-587): run in a release export, the default monitor's
+    baseline is the LIVE tree's, under the live tree's git directory, and
+    never inside the export (which has no git directory to hold one)."""
+    import json as _json
+    export = tmp_path / "releases" / "r1"
+    export.mkdir(parents=True)
+    (export / "RELEASE.json").write_text(_json.dumps({"live_root": str(repo),
+                                                      "excluded": ["data", "legend"]}),
+                                         encoding="utf-8")
+    monkeypatch.chdir(export)
+    mon = AppendOnlyMonitor()
+    base = os.path.normcase(os.path.abspath(mon.base))
+    assert base == os.path.normcase(os.path.abspath(_expected_baseline(export)))
+    assert base.startswith(os.path.normcase(str(repo / ".git")))
+    assert not base.startswith(os.path.normcase(str(export)))
+
+
+def test_cl587_twin_the_live_tree_keeps_its_baseline_under_its_own_git_dir(repo, monkeypatch):
+    """GREEN twin: run in the live tree itself, the same expectation is the
+    tree's own git directory, as before CL-587."""
+    monkeypatch.chdir(repo)
+    mon = AppendOnlyMonitor()
+    base = os.path.normcase(os.path.abspath(mon.base))
+    assert base == os.path.normcase(os.path.abspath(_expected_baseline(repo)))
+    assert base.startswith(os.path.normcase(str(repo / ".git")))
 
 
 # ------------------------------------------------------------------ the route

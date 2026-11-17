@@ -871,11 +871,18 @@
    "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
   },
   "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key": {
-   "basis": "measured",
+   "basis": "read",
    "reads": [
-    "data/health/watcher_cadence.jsonl"
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)"
    ],
-   "reason": "without live content it reads SKIPPED: watcher cadence store absent on this machine"
+   "reason": "without live content it reads FAILED: `build_l` returns None without the charter sibling (no contract version). CL-587 (F118, session A7, 2026-11-17): it no longer reads or writes data/health/watcher_cadence.jsonl; its perturbation goes to a cadence store of the test's own under tmp_path, so the only live input left is the charter"
+  },
+  "tests/test_l_metamorphic.py::test_cl587_plant_without_the_freeze_the_same_write_moves_alive": {
+   "basis": "read",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None without the charter sibling (no contract version); CL-587's plant for the test above, on the same estate of its own (session A7, 2026-11-17, read from the test's code)"
   },
   "tests/test_l_metamorphic.py::test_one_extra_fill_moves_exactly_fills_and_recon": {
    "basis": "measured",
