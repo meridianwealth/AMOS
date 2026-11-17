@@ -779,3 +779,20 @@ Step 4 (pre-registered simulation) follows. It measures what condition (a) prote
   - The grid step of 0.1 is the resolution, so B = 3 and B = 4 differ by less than it can show.
   - These figures decide nothing under the rule, and the ask carries them.
 - **Consequence.** Condition (a)'s run (da583f48) chose the 4 names, so it is re-run at B = 3, as the send-back required. R-a at B = 3 gives AMD, LIN, COST.
+
+*Condition (a) RE-RUN AT B = 3 (the US size redo moved 4 to 3).* `scripts/mc_cl697_basket_selection_b3.py` was pre-registered at fd5fef95, before its smoke; its artifact `artifacts/mc_cl697_basket_selection_b3.json` cites it. The worlds, measure and rule are the B = 4 run's, imported.
+
+| Run | RA (AMD LIN COST, rho 0.285) null / TP | C (AMD COST DE, rho 0.218) | E (AVGO DE AMD) | SNOOP | Chosen | exit |
+|---|---|---|---|---|---|---|
+| fixed 20261117 | 0.0520 / 0.917 | 0.0510 / 0.923 | 0.0525 / 0.883 | **0.2015** / 0.987 | RA | 0 GREEN |
+| fresh 20261118 | 0.0493 / 0.918 | 0.0473 / 0.917 | 0.0480 / 0.900 | **0.1857** / 0.986 | RA | 0 GREEN |
+| `--plant-snoop` | **0.2015** (G1 RED) | | | | | 1 (RED, as planted) |
+
+- **RA and C tie within 2 se on both seeds.** The pre-registered tie-break goes to the lower fee: RA at 18.17 bps against C at 19.08.
+- C's lower correlation (0.218) does not buy a separable gain at B = 3. C also carries step 1's survivorship break.
+- A basket chosen on returns passes nulls at 0.19-0.20.
+- **The combined ask, which replaces the per-group size ask of 8464447c and the condition (a) ask of da583f48:**
+  - **US basket 3, chosen by R-a: today AMD, LIN, COST.** Re-applied only when eligibility changes, each re-application counted in m.
+  - fx 2 (EURUSD + CHFZAR).
+  - No basket for commodity or other non-US equities.
+  - No crypto lane.
