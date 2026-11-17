@@ -103876,3 +103876,61 @@ RULINGS: none outstanding for CL-684, which is built as R-CL684-1 was ruled. PRO
 F168's three rows are built. The fold of CL-683, CL-684 and CL-685 is next.
 
 FILES. `config/delegation_interval.yaml`, `adaptive_apex/governance/earned_authority.py`, `adaptive_apex/alerts/rulings.py`, `tests/test_cl684_earned_authority.py`, `scripts/mc_cl684_earned_authority.py`, `artifacts/mc_cl684_earned_authority.json`, `research/R-CL684-earned-authority.md` (bc584827); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1269 — F53 / CL-740, CL-745 and CL-747 FIXED: S1-7 is read by Rule A as ruled, a changed criterion now has to move the criteria version, and S1-4's gate is re-run every week instead of only by hand (session A10, worktree wt-A10; 2026-11-17)
+
+**Handed** by amos-assistant, 2026-11-16: F53-MILESTONE-UNSCORED, hand #3, rows CL-740, CL-745, CL-746 and CL-747. The research note is `research/R-F53-cl740-745-746-747.md`. Section A covers CL-740 and CL-745, and section B covers CL-747. Each section has Route, Differential, Gap, Classification, Pre-mortem, graded sources (with one against), Reconciliation, our own measurement, Simulation, Break-test and an Agreement line. Built in 84c4265d.
+
+**CL-740, the gap (R3), with its file and quote (R4).** `adaptive_apex/health/milestone_score.py` `read_adaptation_record` read *"scored = int(((last.get("skill") or {}).get("n_scored")) or 0)"*. That counts the no-change head, i.e. the incumbent's base rate, not the proposal's own claim. The reader had no NOT_MET path, and it took its date from whichever class was newer. Rule A was RULED by Hussain on 2026-11-16 (ledger note 03c8f3b0, *"yes but we need to make s1-7 scorable as well"*), but the code was still running the provisional R-F53-3 criterion. **What the system did without the mechanism:** a proposer whose every claim lost read MET, because its incumbent head had been scored at least once.
+
+**CL-740, built.**
+- `rule_a_class` applies Rule A to one class's record. It checks these clauses in order:
+  - every proposal past its horizon is resolved;
+  - only a claim that can fail is counted;
+  - one sweep date counts as one occasion, scored by the sign of the mean outcome on that date;
+  - there are at least 5 occasions (`RULE_A_MIN_OCCASIONS`, as ruled);
+  - the reading is NOT_MET when an exact one-sided sign test (`sign_test_p`) falls below KC4_SIGNIFICANCE_LEVEL.
+- `regime_claim` counts a win when the proposed value's tail share lands nearer the DECLARED share than the current value's does, on the same bars strictly after the proposal's last input.
+- `universe_claim` reads the if_applied head, and counts it only when its floor is above 0 and the proposal was applied.
+- Freshness is read per class on the 90-day shelf life, and the OLDER class dates the reading.
+- The comment in `regime_proposals.summarise` saying that the scorer reads n_scored is struck in place.
+
+**CL-745, the gap.** `milestone_score.py:93` read *"CRITERIA_VERSION = 1"*, under the comment *"Bumped whenever a reader's criterion changes"*. Yet d6118f40 changed measure 3 to R-F53-3 (b) and did not touch it. The bump was a manual step that nothing checked. **Built:** CRITERIA_VERSION is now 2, covering (b) for S1-3 and Rule A for S1-7. `criteria_fingerprint` hashes every reader's own criterion text, read on an empty directory. `CRITERIA_FINGERPRINTS` pins the hash each version was landed with (v2 = 21a3712ab2045d2a). `score` reads AMBER on a mismatch, and every history row carries the fingerprint. **Measured on the live store:** the milestone history has 36 rows, the newest dated 2026-11-13, all at version 1. So no row was written under (b) while still marked version 1, and nothing pooled has to be re-labelled.
+
+**CL-747, the gap.** `scripts/m14_gate_score.py` is the only producer of S1-4's record, and nothing scheduled it. Its one run (`artifacts/gate/m14_gate_run_2026-08-08.json`) went STALE on 2026-11-07. **Measured on this tree, 2026-11-17:** a fresh run takes 14.7 s and reads 147 scenarios, with three below the per-scenario floor (E1-3, E2-3, E2-4) and an effective N of 66.82. The stale record says two below and 35.0, so it was both old and wrong. **Built:**
+- `adaptive_apex/scenarios/gate_refresh.py` re-runs the gate's own script out of process (with a 1,800 s timeout) into the live store data/gate, which git ignores. It runs when the newest run in either folder is `REFRESH_DAYS` = 7 or more days older than the run date.
+- The 7 is chosen a priori, with this basis: one run costs about 15 s, and a 7-day cadence leaves a margin of twelve missed runs inside the 90-day shelf life. It schedules a reading and decides nothing.
+- Every attempt is one row of the refresh log in that store.
+- `scripts/run_health_checker.py` calls it just before the milestone scorer, and the reader reads both folders.
+- `gate_artifact.write_gate_run_artifact` now writes through the kill-safe `durable_replace.write_text`. It therefore left the `LEGACY_RECORD_WRITERS` set in `adaptive_apex/governance/gate_report.py`, which the commit route required in the same commit.
+- Run for real in this worktree, S1-4 read **NOT_MET** on that run instead of STALE.
+
+**What the mechanisms do that the checks do not require (R3).**
+- Rule A names every uncounted claim and why it was not counted.
+- The criteria version can no longer be skipped silently.
+- A gate refresh that stops working is a row in the log, not a silence, and if refreshes stop, STALE comes back for S1-4 on its own.
+
+**Simulation.** `scripts/mc_cl740_rule_a.py` runs on the shipped `rule_a_class`. It is GREEN on seeds 1-4 and on a fresh seed 9. At a win rate of 0.5, NOT_MET comes out between 0.019 and 0.045 (I1), and nothing reads NOT_MET below 5 occasions (I3). The plant, the struck reader, is RED: its NOT_MET rate is 0 in every world.
+- **A correction of my own, made before landing:** my first I2 bar (more than 0.5 caught at p 0.2 with n of 8 or more) was RED, at 0.48-0.49. The exact sign test at n 8 needs 7 losses, and its analytic power there is 0.503, so the bar was wrong arithmetic on my part. I2 now matches the analytic power. The drill step I skipped was 13's: derive the invariant before running it.
+- **A finding for Hussain (no ruling owed):** against a proposer that loses 80% of the time, Rule A's analytic power is 0.33 at 5 occasions, 0.50 at 8 and 0.93 at 23. Against one that loses 65% of the time it is 0.12, 0.17 and 0.41. At its floor, Rule A catches only a badly harmful proposer, and that only a third of the time. This is the ruled limit ("honest, not skilled") put into numbers.
+- The worlds are independent. The research against (Diebold and Mariano 1995) warns that dependence between consecutive sweeps overstates the evidence, and that is carried as a stated limit.
+
+**Live readings, from this tree's code on the live stores, 2026-11-17.**
+- S1-7 reads UNMEASURED BELOW_FLOOR: 0 of 5 occasions in each class. The four regime proposals are unresolved. The one universe resolution is UNRESOLVABLE, so it is not counted. The reading is dated 2026-10-09.
+- S1-4 reads STALE in the live tree until the first nightly that runs this code makes a run.
+
+**Tests.**
+- `tests/test_f53_milestone_score.py`: 23 collected before and after. Two tests were edited by function identity, each with a dated note, because the campaign totals no longer move S1-7. The Monte Carlo script was declared in the firewall's allowed readers.
+- New: `tests/test_cl740_cl745_rule_a.py` (11) and `tests/test_cl747_gate_refresh.py` (7).
+  - The CL-740 plant was RED on 6f571e7e: the struck reader read MET for 5 losses out of 5. The CL-745 plant was RED there too, because the version was not checked.
+- Focused (`tools/suite_time.py` focused, run, loop census added): **541 collected, 541 passed**. Also `tests/test_cl255_census_reach.py`, 40 passed after the LEGACY set shrank.
+
+LEFTOVERS: CL-746, the three section 42 instruments (S1-1, S1-5, S1-6), is not built in this hand — `CL-746`
+
+LEFTOVERS: S1-7 cannot leave BELOW_FLOOR until the regime sweep resolves proposals on a current price file, which is F32's (addendum 1265) — `CL-195`
+
+LEFTOVERS: S1-4's first scheduled run happens at the first nightly that runs this code, which is the next release adoption — `LIMIT — adoption is Hussain's (CL-244)`
+
+RULINGS: none owed. Rule A is built as ruled (03c8f3b0), and Rule B is not built because it is registered for G6-4. PROVISIONAL, for Hussain through amos-assistant: two readings of the ruled text (the regime claim's target is the declared share, and one occasion is read by the sign of its mean), plus REFRESH_DAYS = 7. Each one's basis is in the research note.
+
+FILES: adaptive_apex/health/milestone_score.py (CRITERIA_VERSION, CRITERIA_FINGERPRINTS, criteria_fingerprint, score, history_row, GATE_REFRESH_GLOB, read_stage1_gate, RULE_A_MIN_OCCASIONS, sign_test_p, regime_claim, universe_claim, _class_ticks, rule_a_class, read_adaptation_record, CLAUSE_ENFORCEMENT); adaptive_apex/research/regime_proposals.py (summarise, comment only); adaptive_apex/scenarios/gate_refresh.py (new); adaptive_apex/scenarios/gate_artifact.py (GATE_REFRESH_DIR, artifact_path, write_gate_run_artifact); adaptive_apex/governance/gate_report.py (LEGACY_RECORD_WRITERS); scripts/m14_gate_score.py (the out-dir option); scripts/run_health_checker.py (step 6w); scripts/mc_cl740_rule_a.py (new); .gitignore (the data/gate line); tests/test_f53_milestone_score.py; tests/test_cl740_cl745_rule_a.py (new); tests/test_cl747_gate_refresh.py (new); research/R-F53-cl740-745-746-747.md; MILESTONE_LEDGER.md (this addendum).
