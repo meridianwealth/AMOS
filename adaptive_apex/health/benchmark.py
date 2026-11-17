@@ -2178,6 +2178,9 @@ FAULT_CLASS: Dict[str, str] = {
     # tester cycle passes the live REPO root to the shadow writer, not its own
     # root
     "CL-831": "K00:design",
+    # five gates red or timing out at head with no fault row; closes read them
+    # UNKNOWN
+    "CL-832": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
