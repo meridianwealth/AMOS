@@ -947,3 +947,36 @@ Beyond those sites, one-instrument readers sit outside this file:
 **What is simulated, and what decides.** R-2 (K-a against K-b, with the ratified criteria on a single instrument as the reference), R-3 (T-joint against T-within, size and power) and R-5 (P-basket's size under the shipped door), with one plant each. R-4's C-pool is a construction check (exit 2 if the identity ever fails). The plants: `--plant-kc-comparator`, `--plant-timing-within`, `--plant-pool-partial`.
 
 **One deviation, stated before the run:** R-5 uses 1,000 bootstrap resamples, not the shipped 10,000, for run time. This adds Monte Carlo noise to each p, symmetric about the shipped p, and the gate's 2 se carries it.
+
+*Dated addition, 2026-11-17 ~19:40Z (session A3), PART 2b STEP 4 RESULTS: `scripts/mc_cl697_basket_r_legs.py`, pre-registered be87b8c6, with the crash fix 4e536597 (R-2's `kc3_curve` returned the curve without `n_in_market`; the first run died before writing anything, and no gate changed).* Records: `artifacts/mc_cl697_basket_r_legs.json` (seed 20261117) and `artifacts/mc_cl697_basket_r_legs_seed20261118.json` (fresh). Both cite `--prereg be87b8c6`, and their `script_sha256` is the fixed script's.
+
+| Study | Seed 20261117 | Seed 20261118 | Plant |
+|---|---|---|---|
+| R-2 kill criteria | **K-b** (K-a breached at B 2, rho 0: 0.105 against reference 0.061 + 2 se, bound about 0.085) | **K-a** (admissible everywhere; B 2, rho 0: 0.0825 against 0.0625) | `--plant-kc-comparator` **RED** as planted: false pass 0.40-0.58 |
+| R-3 permutation timing | **T-joint** (null size 0.005-0.028) | **T-joint** (0.015-0.02) | `--plant-timing-within` **NOT SEEN**: T-within's size is 0.0075-0.045 and 0.0175-0.0525, inside the gate |
+| R-5 cross-rule pool | **P-basket** (PASSED 0.040 at B 3, 0.067 at B 2; single 0.020) | **P-basket** (as decided) | `--plant-pool-partial` **NOT SEEN**: 0.053 and 0.067 |
+| R-4 construction check | holds (0 sign mismatches) | holds | none |
+
+**What is decided, and what is not.**
+- **R-3: T-joint, on both seeds.** But step 1's break of T-within, "over-rejects in proportion to signal correlation", is NOT borne out at B = 2-3 and rho up to 0.6: its size stays inside the gate. T-joint stands by the pre-registered rule (T-within never beat it on power by 2 se everywhere) and by Gonçalves (A). T-within is NOT shown to be invalid here. That was a predicted mechanism that did not show, recorded as R3's "the build did not move the verdict" kind of finding.
+- **R-5: P-basket, on both seeds, but its gate has SHOWN NO POWER.** The partial-pool plant was not seen: in this world, the two other rules (ROC 60, breakout 100) are close enough to the SMA grid that dropping them does not move the door. **The simulation is therefore no evidence for P-basket.** It rests on step 1 (the only survivor) and on step 2 (White; STW: the pool must hold every rule considered). A stronger plant, more rules and less correlated ones, is offered as a follow-up, not run.
+- **R-2: NOT DECIDED ROBUSTLY. The pre-registered rule gives K-b on one seed and K-a on the other.** Read together:
+  - At rho 0, K-a's NULL pass rate is ABOVE the single-instrument reference on both seeds and at both B: 0.105/0.0825 at B 2 and 0.090/0.0825 at B 3, against references of 0.05-0.06. That is an excess of about 0.02-0.045, crossing 2 se on one seed.
+  - At rho 0.285 and 0.6, K-a sits within about 0.01 of the reference on both seeds.
+  - **K-b barely ever passes a real edge:** its EDGE pass rate is 0.000-0.040, against the single reference's 0.12-0.16 and K-a's 0.19-0.32. Under K-b, the lane would almost never pass the kill criteria.
+  - **Own measurement (derived from data, `data/cache/fx_candles/`, EURUSD and CHFZAR daily closes, 2010-01-04 to 2026-10-16, 4,201 common days):** the fx pair's daily log-return correlation is **-0.011** (halves +0.013 / -0.048). **The cell where K-a loosens the criteria is the fx basket's actual world.** The US basket's measured 0.285 is where K-a holds.
+- **Settled readings, from steps 1-2 (with their limits):** R-1 is a station per member; R-4 is C-pool; R-6 is a member's clock with a mixed-clock refusal; R-5 is P-basket with `PoolUnavailable` until it is built (never an empty pool).
+
+**Seven-item check on what is recommended.**
+1. Reused holdout: none; every world is fresh.
+2. Hindsight labels: none.
+3. Small N per cell: R-2 has 400 reps per cell (se about 0.011-0.015), which is why the seeds split at rho 0. That is stated, not repaired.
+4. Uncounted trials: two seeds, both reported.
+5. Cost differences: C_MEMBER 0.0018 against C_SINGLE 0.0012 is chosen a priori in CL-765's direction.
+6. A settled ruling re-opened: none. The KC criteria and thresholds are unchanged; only the object they read is chosen.
+7. An existing module duplicated: K-a is built on `_result_from_curves` and T-joint on the shipped bootstrap's form.
+
+**The ask (one, to amos-assistant for Hussain).** Recommended:
+- **(1)** R-1 S1, R-4 C-pool, R-6 G-member, R-3 T-joint and R-5 P-basket as above, with R-5's no-power limit and R-3's not-shown mechanism carried.
+- **(2) R-2 split by measured correlation: K-a for the US basket** (rho 0.285; admissible on both seeds; edge pass 0.21-0.28 against single 0.14). **The fx basket is REFUSED at the kill criteria and recorded, never judged**, because at its measured rho (-0.011) K-a loosens the ratified criteria by about 0.02-0.045 and K-b passes almost nothing. **This split is NOT what the pre-registered rule produces** (the rule picks one reading for every cell and split across the seeds). It is a recommendation made after seeing the results, from the cells at each basket's measured correlation, and it is marked as such. The alternative is K-b everywhere, which keeps the criteria, but the lane then passes about 1% of real edges.
+- **(3) Offered, not adopted:** a pre-registered larger-rep run at rho -0.011, B 2, to settle the fx cell; and a stronger R-5 plant.
