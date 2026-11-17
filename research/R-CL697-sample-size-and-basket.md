@@ -368,3 +368,66 @@ Nothing changes in the judge until he rules.
   - `batch_control.judged_week` keys on `judged_on`, falling back to `run_on` for rows written before the stamp.
   - Plants: `test_plant_the_week_is_the_judgement_day_not_the_cells_data_date` and `test_plant_the_pipeline_stamps_the_judgement_day`, RED on f1e56c93.
 - **What it means for (b).** With the key on the judgement day, a late row can only come from a one-shot rerun with a past `--run-on` flag. The frequency question (b) asked is now about reruns, and it is measured as part of (b)'s research, not here.
+
+*Dated addition, 2026-11-17 (session A3), PROVISIONAL (b) RESEARCHED, as sent back: which family does a row judged into an already-closed week join?*
+
+- **Route (R4) and the claim.** The claim is "a late row joining the next week's family is wrong". The code says it does: `adaptive_apex/research/batch_control.py`, KNOWN LIMIT, "Such a row joins the earliest week that closes next and is counted once in that week's m". Steps 1-6 answer how often it happens (step 5, the stores) and what the code does (step 2). Step 7, the literature, answers which family is right.
+- **Measured on our stores (live tree, read-only, 2026-11-17).**
+  - `data/loop_state/bg_events.jsonl`: since the journal began on 2026-10-13 there are 327 creation-loop `run_start` events. 326 are `--continuous`. One is a one-shot, `--run-on 2026-11-11`, started 2026-11-11: a lag of 0, not a past week.
+  - No judge event comes from a superseded run after a newer `run_start`. Overlapping processes are therefore 0, which rules out the other way a stamped-last-week row could land after a close.
+  - Only `scripts/loop_background.py` `main` writes judged rows. `cost_sensitivity_weekly.py`, `counterfactual_cost_rejudge.py` and `loop_tester.py` only read them.
+  - **The measured late rate under the `judged_on` key is 0.** The question is about a hand-run past rerun, not the daemon.
+  - Also measured: no live row carries `judged_on` yet, and `bg_pending.jsonl` does not exist. The batch control (6e6cec9b, 5b99ac4f) is built but not in the running release; adopting a release is Hussain's act (CL-244).
+- **Defect found while measuring, logged CL-759 (K15).** As built, a late FAILED row is counted in no week's m: `close_due` gathers `judged_week(f) == w` failures for the closing week only. Only late PENDING rows join, so whether a late row enters m depends on whether it door-passed. That is a selection on p, and it contradicts the docstring's own claim.
+- **Sources, graded.**
+
+| Source | Grade | What it says here |
+|---|---|---|
+| Benjamini & Yekutieli (2001), Ann. Statist. 29(4), Thm 1.3 | A | BHY controls FDR at q for the family as defined, under any dependence. It does not say which family a late test belongs to: the family has to be fixed without regard to the p-values. |
+| Javanmard & Montanari (2018), "Online rules for control of FDR and false discovery exceedance", Ann. Statist. 46(2) 526-554, doi 10.1214/17-AOS1559 | A | In online FDR a hypothesis is tested when it ARRIVES, against the wealth spent so far. A test's place in the stream is its arrival, not the date of its data. This supports NEXT. |
+| Zrnic, Jiang, Ramdas & Jordan (2020), "The power of batching in multiple hypothesis testing", AISTATS, PMLR 108:3806-3815 (BatchBH) | A | BH runs per batch, with the level adjusted by earlier discoveries, and batches arrive online. A test belongs to the batch it is submitted with, which supports NEXT. **The other way, for the settled ruling:** BatchBH's cross-batch guarantee needs that adjustment, so fixed-q BH per batch does not, by itself, control FDR over the union of batches. Recorded and NOT re-opened: f5c169cc ruled "BHY at q 0.05 per weekly batch", and §9 measured the weekly figure. |
+| Zrnic, Ramdas & Jordan (2021), "Asynchronous online testing of multiple hypotheses", JMLR 22(33):1-39 | A (argues the other way) | Tests that start and finish out of order need "conflict sets": a decision must allow for tests still running whose outcomes may depend on it. A late row whose rerun was CHOSEN because related looks were promising is that kind of dependent test. Joining it to an unrelated week's family does not remove the dependence; only refusing it, or modelling the conflict, does. |
+
+- **Pre-registered MC: `scripts/mc_cl697_late_row_family.py`.** The gates were written before the first run.
+  - The world: m 613 a week (§9), pi in {0.02, 0.10}, MU 3.5, 26 weeks x 200 reps, lag 1-4 weeks.
+  - The late fraction f is in {0 (measured), 0.001, 0.01, 0.065 (the worst rate ever measured, under the old key), 0.20 (stress, not gated)}.
+  - Two worlds: **random** (an honest rerun from the same mixture) and **selective** (nulls with p ~ U(0, 0.05), an operator re-running exactly the cells that will door-pass on noise).
+  - Five policies over the same draws: NEXT (as specified), NEXT_AB (as built), REFUSE, REOPEN and OWN.
+  - Runs, file sha256 in the artifact:
+
+| Run | Result | Exit |
+|---|---|---|
+| Fixed seed 20261117 | GREEN | 0 |
+| Fresh seed 20261118 | GREEN | 0 |
+| `--plant-own-family` | RED, 12 breaches | 1 |
+| `--plant-reopen` | RED, 12 breaches | 1 |
+
+| f (gated) | NEXT FDR, random / selective, pi 0.02 | REFUSE FDR | REOPEN retractions/yr (pi 0.10, random) | OWN late-family FDR (random, pi 0.02) | power lost by REFUSE (pi 0.02, random) |
+|---|---|---|---|---|---|
+| 0 | 0.0071 / 0.0074 | same | 0 | none | 0 |
+| 0.001 | 0.0069 / 0.0072 | 0.0069 / 0.0069 | 0.36 | 0.726 | 0.000 |
+| 0.01 | 0.0070 / 0.0078 | 0.0070 / 0.0068 | 3.16 | 0.722 | 0.003 |
+| 0.065 | 0.0077 / 0.0148 | 0.0077 / 0.0074 | 9.52 | 0.709 | 0.019 |
+| 0.20 (stress) | 0.0072 / 0.0280 | 0.0075 / 0.0072 | 18.65 | 0.718 | 0.050 |
+
+- **What the MC shows.**
+  - OWN is the uncounted-trials failure: m = 1 is the per-test level. In the selective world every late discovery under OWN is false.
+  - REOPEN breaks "the closed decision stands": it retracts promotions that readers may already have acted on.
+  - NEXT and REFUSE both control FDR at every f, gated or stress. The fresh seed's maximum at a gated f is 0.0141.
+  - In the selective world every late discovery NEXT admits is false (late FDR 1.000). BHY dilution keeps the count small (36 late discoveries over 200 reps x 26 weeks at f 0.01), but none is real. REFUSE admits none.
+  - REFUSE costs power only if honest reruns carry real edges. At the measured f = 0 that cost is 0.
+- **Break-test (the seven items) of the two survivors.**
+  - **Reused holdout.** Where the cell was already judged, a past rerun is a second look at it. REFUSE gives that look no family to pass in; NEXT gives it a new family. Whether `_prior_cell_reads` stops such a rerun before it judges is NOT verified here.
+  - **Hindsight labels.** Under NEXT, the rerun is chosen after the operator has seen the week's results (the selective world). REFUSE is immune.
+  - **Small N per cell.** Not engaged.
+  - **Uncounted trials.** NEXT as built drops late failures (CL-759). NEXT as specified counts every late row. REFUSE counts no late row in m, and none can be a discovery, so leaving them out cannot raise FDR. The subset excluded is chosen by lateness, which in the random world does not depend on p.
+  - **Cost differences.** None; FDR control does not touch costs.
+  - **Settled ruling re-opened.** None. Both options keep f5c169cc's procedure, level and weekly family; REOPEN would contradict "the closed decision stands".
+  - **Existing module duplicated.** None; both are a branch inside `close_due`.
+- **Agreement:**
+  - The code (a late pending row joins NEXT, a late failure is dropped), the vault (f5c169cc rules weekly BHY at q 0.05 and says nothing on late rows) and the research (online FDR places a test at its arrival, which favours NEXT; the asynchronous paper warns that a chosen rerun is a dependent test, which favours REFUSE) **agree on rejecting OWN and REOPEN**.
+  - **They disagree on NEXT against REFUSE.** The disagreement is about whether a past rerun is an honest new test or a chosen one, and the stores cannot tell the two apart (no late row has ever occurred).
+  - Under indistinguishable states, the estate's rule is to hold the conservative side.
+- **Recommendation for the one ask: REFUSE.** A row judged into a closed week is written to failures with `batch_control.decision` `refused_late` and counted in no m. A real edge it carried is judged again in its own live week by the daemon, which re-keys every cell by its newest bar.
+  - This moots CL-759's NEXT-only defect. CL-759 is then fixed by stating the excluded set and pinning it with a test.
+  - **Break-test of the recommendation itself:** at a measured f = 0 it changes nothing today. It is wrong if one-shot past reruns become a normal way to judge (f > 0 and honest). The figure to watch is the `run_start` lines without `--continuous` in `bg_events.jsonl`, and the MC above prices the power cost at each f.
