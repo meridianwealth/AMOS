@@ -497,3 +497,66 @@ for name, mod in (("pre-CL-755", OLD), ("today", NEW)):
 | B5.1, where the record lives | git-worktree(1), local Git for Windows docs | B (primary docs) | "git worktree add /path/other/test-next next creates the linked worktree in /path/other/test-next and also creates a $GIT_DIR/worktrees/test-next directory ... Within a linked worktree, $GIT_DIR is set to point to this private directory" | Confirms B5.1. A record written from a worktree with `_stale_file(worktree, ...)` lands where the shared tree's commits never look. Write it with the SHARED tree's root |
 
 **The source that argues the other way, at the breaks.** Kung & Robinson's own conclusion is that optimistic methods suit only "systems where transaction conflict is highly unlikely". The census measured 11 RACED and 59 CONFLICT out of 332 (§5), so contention on the ledger copy is NOT unlikely. Read straight, the paper argues for pessimistic locking of the whole sync from the start, not for retrying. Step 3 weighs it: with O6 making the merge short, holding the appenders' lock for the whole read-merge-write costs an appender a short wait. That is K&R's locking remedy, taken as the first move rather than the last.
+
+---
+
+## 14. Dated addition, 2026-11-17 ~18:20Z: STEP 3 of four, refined and restated
+
+### 14.1 The gap, restated
+
+After a landing, the shared copy of a synced path can be left behind HEAD in two ways:
+
+- **Seed.** The sync takes ~62 s on the ledger and races any appender in that window (RACED). A peer's real edit of a base line also leaves it behind (CONFLICT).
+- **Propagation.** Once the copy is behind, every later sync merges against the landing's own parent. That is the wrong base, so it CONFLICTs until someone repairs the copy by hand.
+
+Without the fix, the copy stays behind. Readers (`record_ruling`, the dated-note tools) read a ledger that is not the committed one. The next shared-tree writer is refused and must hand-build a blob and re-sync under the lock.
+
+### 14.2 The design, restated: four parts, each traced to its break and source
+
+**D1, the propagation fix (from O1; B1.1–B1.4; git-merge-base and Khanna et al).**
+
+When the merge with the landing's parent as base returns CONFLICT, walk the path's history back from that parent, newest first, bounded by K. Take the NEWEST commit C for which, for every non-blank line l that C added against C^, `ours[l] >= count_C[l]`. That commit is the copy's best common ancestor with HEAD. Merge again with C's text as base. Every existing proof still runs unchanged on the result: the diff3 hunk rule, `_exact_combination`, the added-lines check, `_encode_preserving`'s raw-line superset, and the locked compare.
+
+- No such C within K: CONFLICT, as today.
+- `count_C` is exact without reading C whole. Start from the committed text's counts and subtract, commit by commit, what each walked commit added and removed (its `git diff -U0`). This is the B1.3 fix: milliseconds per candidate, one merge in total.
+- The walk runs only on CONFLICT, so the clean path costs nothing.
+
+**D2, the seed fix (from O6; B6.1; the difflib docs, Myers, CL-755).**
+
+`_added` and `_removed` align with the common head and tail trimmed in O(n) first, using CL-755's `safe_commit.align` technique. Only the middle goes to `SequenceMatcher`. Its semantics on the middle are unchanged, so the multiset rewrite B6.1 considered is NOT taken. That is one less reading to defend: an existing technique is reused rather than a second definition of "added" introduced.
+
+- A landing appends at the end, so its middle is a few lines.
+- A copy with a peer's uncommitted strike mid-file has a long middle. Step 4 measures that cost.
+
+**D3, the race fix (from O7; B7.1; Kung & Robinson §3 and §6).**
+
+For a file whose appenders take `<path>.lock` (`_wants_lock`: the ledger always), the WHOLE read, merge and write of the sync runs under that lock. Locked appenders wait for it and no longer race it. This is K&R's locking remedy, made affordable by D2.
+
+- A writer that takes no lock (Obsidian, a hand `write_text`) can still race. Redo the sync from the new bytes at most N = 2 times, then return RACED as today. N = 2 is chosen a priori: one redo absorbs one stray write, and a second write inside a seconds-long window means an active unlocked writer that must not be fought.
+- The lock is held for the sync's duration, which must stay well under the appenders' 60 s bound (`SYNC_LOCK_TIMEOUT_S`). Step 4 measures it, and the pre-registration (§15) states the ceiling.
+
+**D4, the guard (from O5; B5.1; git-worktree).**
+
+`after_worktree_landing` records the committed lines a non-clean shared sync could not write, with `record_unsynced` keyed to the SHARED tree's root, exactly as the in-tree path does. The shared tree's next working-tree commit that drops one is then refused as UNSYNCED. A later D1 repair prunes the record, through `unsynced_hits`' existing pruning.
+
+### 14.3 Figures, each with its basis (R1)
+
+- **K = 120 ledger commits** (the base-walk bound): derived from data. The busiest day since 2026-10-15 carried 106 ledger commits (2026-11-13; 105 on 2026-11-16). The longest measured non-clean run spans 25 ledger commits (2026-11-03, 12:00–17:15). So 120 covers a copy left behind for a full busiest day. Outside any decision path.
+- **N = 2 redos on RACED**: chosen a priori (above).
+- **No other new figure.** The 60 s lock bound is the appenders' own, unchanged.
+
+### 14.4 What the mechanism does that the check does not require (R3)
+
+The row's check is "the shared ledger copy is not behind HEAD when the next writer reads it". The mechanism goes further:
+
+- it repairs ANY blob-synced shared path, not only the ledger;
+- it repairs at that path's next landing, with no command to run;
+- it removes the race window for every locked appender;
+- it makes a still-behind copy refuse loudly, through D4, on the worktree path too.
+
+### 14.5 Dropped, with reasons (for the record)
+
+- **O2** (record the sync point): its record can drift; D1 derives the same base from the copy instead.
+- **O3** (refuse the landing): one stale copy would block every landing.
+- **O4** (readers read HEAD): per consumer, and it leaves the cascade in place.
+- **The multiset `_added`**: superseded by D2's trimmed alignment, which keeps the semantics unchanged.
