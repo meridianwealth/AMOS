@@ -105076,3 +105076,64 @@ FILES.
 RULINGS: three ratified by Hussain 2026-11-17 (CL-361 (a+) 3070381a; CL-362 (a) 8e7c4dc9; CL-559 keep 814 05878d63); none asked; one provisional, the unregistered-cell rate reading above, to amos-assistant.
 
 FILES: adaptive_apex/research/spec_ensemble.py (module docstring, `RETURN_FORM`, `RUIN_FLOOR`, `ProportionalCharge`, `constant_mix`, `charged`, `Station`, `ensemble`); adaptive_apex/research/cell_cost.py (`RegistryCharge`, `order_charge`); adaptive_apex/research/station_doors.py (`build`, `priced`, `leave_one_bet_out`); adaptive_apex/research/fold_refit.py (`station_net_on`); adaptive_apex/research/trial_registry.py (`RECORD_FIELDS_V3`, `Trial`, `read`, `_append`); adaptive_apex/research/spawn.py (`spawn`); scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`); tests/test_f12_station_aplus.py; tests/test_f12_station.py; tests/test_trial_registry.py; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1292 — F21 / CL-820 FIXED: a line the merge-forward brings in takes the COMMIT's ending, so the shared copy agrees with HEAD on every line it did not already hold (session A5, worktree wt-A5, 2026-11-17)
+
+**THE GAP (R3).** CL-755 (addendum 1278) made the merge-forward keep each EXISTING line's own ending. But
+`commit_guard._encode_preserving` still gave every line the merge BROUGHT IN the working copy's majority ending, in
+its own docstring's words: *"a line the merge brought in takes the file's majority ending"*. This contradicts the
+claim in 1278 that the drift was stopped *"at its source"*; the contradiction is the finding (R4 clause a).
+Measured 2026-11-17 ~17:00Z on the shared tree, HEAD 7d45fd94: `MILESTONE_LEDGER.md` differed from HEAD by 103 line
+endings and no text (`git diff --numstat` 103/103). 102 of those lines blame to A1's 6ae57594 (CL-771 CARRIES),
+stored LF and written CRLF. The zero-tolerance guard (1278) refuses that copy's next working-tree commit. Logged by
+A5 through the door: vault c352f587, FAULT_CLASS K05. It was found while break-testing the CL-755 pair for the F168
+four-step redo (research/R-F168-four-step-redo.md, step 1, Q8).
+
+**BUILT (9d83837d).**
+- `_encode_preserving` takes `committed_raw`, the committed path's bytes as git itself checks them out
+  (`safe_commit._checkout_bytes`). Each merged-in line takes its terminator from those bytes. Lines are aligned on
+  TEXT, because the route reads committed text in universal-newline mode, where a lone-CR line splits in two; an
+  exact whole-file compare, the first version, never held on the route test. A line the copy already held keeps its
+  own ending (1278's half).
+- `safe_commit.bring_shared_path` (the shared tree after a worktree landing) and `tools/safe_commit.py`'s own
+  blob-commit sync pass the bytes.
+
+**What the mechanism does that the check does not require:** it uses git's CHECKOUT bytes, not the stored blob. So on
+an autocrlf machine a merged-in line of an LF-stored file takes the CRLF git would write, and the copy equals a fresh
+checkout byte for byte. The guard compares blobs after the clean filter and would pass either way; `git diff` would
+not be clean.
+
+**MEASURED (research/R-CL820-merged-line-endings.md §8).** The incident replayed on git's own record: the copy is
+6ae57594's parent's ledger bytes, merged forward over 6ae57594. With the fix the result is 6ae57594's bytes exactly.
+With 1278's majority rule, 100 or more lines are re-terminated, against 102 measured live.
+
+**ONE EXISTING ASSERTION CORRECTED, by function identity:**
+`tests/test_cl755_eol_guards.py::test_plant_the_merge_forward_keeps_each_lines_own_ending` asserted `+ 2` CR ("two
+new CRLF lines"), which pinned this defect: the commit's LF line came back CRLF. It now asserts `+ 1` and the line's
+own LF. The old text is struck in a comment beside it. Collected before: 13. Collected after: 13.
+
+**TESTS.**
+- `tests/test_cl820_merged_line_endings.py`: 8 collected, 8 passed.
+  - On HEAD 5e3a4aa5's code, in a `git archive` export: 6 fail (the plants, plus the unit twins on the new
+    keyword), the route twin `test_twin_a_crlf_line_through_the_route_stays_crlf` passes, and the incident replay
+    skips (no object store there).
+- With `tests/test_cl755_eol_guards.py`: 21 collected, 21 passed, after the sync.
+- Focused: 1012 collected, 1012 passed. That is the 45 files `tools/suite_time.py focused` selected, loop census
+  included. They were run by pytest with `--basetemp C:/t/a5-820`, because the verb's own run crashed in pytest's
+  temp cleanup (`PermissionError` on `pytest-current`) before reporting any count.
+
+**BREAK-TEST (§11).** No parameter, so no fitting. Two designs were tried and both are reported (exact-text-guarded
+failed; aligned is shipped). It reopens no ruling: CL-755's zero tolerance (sent back for the four steps, in force
+until he rules) is untouched, and this removes a false refusal it caused. It duplicates nothing: it reuses
+`_checkout_bytes`, `raw_lines` and `align`.
+
+**HOW IT WAS CLAIMED.** F21 claims ALONE (CL-701). The claim waited on A8/F12 and A7/F118 while the build, the plants
+and the focused set ran in the working copy. It was granted on re-claim, synced over the peers' CL-821 door lines,
+dry-run again, and landed in one commit.
+
+RULINGS: none outstanding for CL-820. It is a defect fix within the delegation interval: no new number, no
+append-only rewrite (it writes fewer re-terminations, never more).
+
+FILES. `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/safe_commit.py`, `tools/safe_commit.py`, `tests/test_cl820_merged_line_endings.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL820-merged-line-endings.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (9d83837d); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
