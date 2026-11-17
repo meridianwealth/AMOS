@@ -186,6 +186,29 @@ earned_authority:
     most harmful policy of four — six times plain human-in-the-loop — and is
     the 737 MAX shape (authority delegated to the regulated party, exercised
     in production, no shadow, a captured reviewer).
+  # AMENDED 2026-11-16 by Hussain, "yes" to R-CL684-1 (CL-684, F168; ledger
+  # note under addendum 1250, commit 393c3618), with the count bar at 30. This
+  # is HIS act under §51's route; the agent transcribed it as ruled. Read by
+  # adaptive_apex/governance/earned_authority.py, which REFUSES a malformed
+  # block (nothing is delegated while it is unreadable).
+  graduation:
+    granularity: "per function: a NARROW sub-class, never a HALT class reworded"
+    granularity_basis: "Parasuraman, Sheridan & Wickens 2000 (grade A)"
+    min_rulings: 30                       # this file's own floor: overturn.on_resolution.recorded_as, skill "reads UNMEASURED below 30 decisions"
+    changes_allowed: 0                    # (ii) none of those rulings overturned or redirected the recommendation
+    reversible_in_repo: required          # (iii) the act can be undone inside the repository
+    unread_answers: "an answer the reader cannot class as a plain accept blocks graduation until read (ambiguity: HALT)"
+    never_graduate: [1, 2, 3, 6]          # money, a venue order, universe or compliance, an external send: whatever their record
+  audit:
+    one_in: 5                             # grade E, PROVISIONAL, chosen a priori against automation complacency (Parasuraman & Manzey 2010, grade A)
+    draw: "sha256(salt + item id): fixed per item, not chosen by the agent, no clock"
+    salt: "R-CL684-1"
+  # The classes HE has graduated. EMPTY on 2026-11-16: on that day's register
+  # no class met the bar. Adding an entry is his act, and the reader refuses an
+  # entry in a never_graduate class. Entry shape:
+  #   - id: "<name>"            halt_class: <1-8 or null>   pattern: "<regex over the item's text>"
+  #     since: "<YYYY-MM-DD>"   ruled: "<ledger cite>"      reversible_in_repo: true
+  graduated: []
 
 # -------------------------------------------------------------- research grades
 # ONE canonical definition. Notes CITE this; they do not restate it.

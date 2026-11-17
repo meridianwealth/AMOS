@@ -1,0 +1,398 @@
+{
+ "gate": "mc_cl684_earned_authority",
+ "seeds": [
+  7,
+  11,
+  684,
+  20261117
+ ],
+ "ps": [
+  0.0,
+  0.02,
+  0.05,
+  0.1
+ ],
+ "worlds": 400,
+ "pre": 120,
+ "post": 200,
+ "leak_max": 5.0,
+ "wrong_max": 0.1,
+ "unread_share": 0.16216216216216217,
+ "results": {
+  "7": {
+   "shipped": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.505,
+     "mean_leaks": 2.1534653465346536,
+     "returned": 0.5396039603960396
+    },
+    "0.05": {
+     "graduated": 0.1725,
+     "mean_leaks": 3.463768115942029,
+     "returned": 0.855072463768116
+    },
+    "0.1": {
+     "graduated": 0.045,
+     "mean_leaks": 2.2222222222222223,
+     "returned": 1.0
+    }
+   },
+   "bar-20": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.6925,
+     "mean_leaks": 1.96028880866426,
+     "returned": 0.5740072202166066
+    },
+    "0.05": {
+     "graduated": 0.3325,
+     "mean_leaks": 3.0676691729323307,
+     "returned": 0.8947368421052632
+    },
+    "0.1": {
+     "graduated": 0.12,
+     "mean_leaks": 3.0833333333333335,
+     "returned": 1.0
+    }
+   },
+   "no-audit": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.535,
+     "mean_leaks": 4.0607476635514015,
+     "returned": 0.0
+    },
+    "0.05": {
+     "graduated": 0.2325,
+     "mean_leaks": 10.021505376344086,
+     "returned": 0.0
+    },
+    "0.1": {
+     "graduated": 0.0475,
+     "mean_leaks": 19.894736842105264,
+     "returned": 0.0
+    }
+   },
+   "unread-as-accept": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.7125,
+     "mean_leaks": 2.024561403508772,
+     "returned": 0.5684210526315789
+    },
+    "0.05": {
+     "graduated": 0.4775,
+     "mean_leaks": 3.397905759162304,
+     "returned": 0.8534031413612565
+    },
+    "0.1": {
+     "graduated": 0.2075,
+     "mean_leaks": 3.963855421686747,
+     "returned": 0.9759036144578314
+    }
+   }
+  },
+  "11": {
+   "shipped": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.5625,
+     "mean_leaks": 2.2266666666666666,
+     "returned": 0.52
+    },
+    "0.05": {
+     "graduated": 0.245,
+     "mean_leaks": 3.5306122448979593,
+     "returned": 0.8673469387755102
+    },
+    "0.1": {
+     "graduated": 0.05,
+     "mean_leaks": 3.9,
+     "returned": 1.0
+    }
+   },
+   "bar-20": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.67,
+     "mean_leaks": 2.1343283582089554,
+     "returned": 0.5783582089552238
+    },
+    "0.05": {
+     "graduated": 0.3275,
+     "mean_leaks": 3.816793893129771,
+     "returned": 0.8549618320610687
+    },
+    "0.1": {
+     "graduated": 0.1275,
+     "mean_leaks": 3.843137254901961,
+     "returned": 0.9803921568627451
+    }
+   },
+   "no-audit": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.575,
+     "mean_leaks": 3.756521739130435,
+     "returned": 0.0
+    },
+    "0.05": {
+     "graduated": 0.2225,
+     "mean_leaks": 10.168539325842696,
+     "returned": 0.0
+    },
+    "0.1": {
+     "graduated": 0.02,
+     "mean_leaks": 19.125,
+     "returned": 0.0
+    }
+   },
+   "unread-as-accept": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.6875,
+     "mean_leaks": 2.109090909090909,
+     "returned": 0.5636363636363636
+    },
+    "0.05": {
+     "graduated": 0.41,
+     "mean_leaks": 3.573170731707317,
+     "returned": 0.8658536585365854
+    },
+    "0.1": {
+     "graduated": 0.21,
+     "mean_leaks": 4.416666666666667,
+     "returned": 1.0
+    }
+   }
+  },
+  "684": {
+   "shipped": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.535,
+     "mean_leaks": 2.2289719626168223,
+     "returned": 0.5373831775700935
+    },
+    "0.05": {
+     "graduated": 0.2175,
+     "mean_leaks": 2.8275862068965516,
+     "returned": 0.9195402298850575
+    },
+    "0.1": {
+     "graduated": 0.06,
+     "mean_leaks": 3.2916666666666665,
+     "returned": 1.0
+    }
+   },
+   "bar-20": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.655,
+     "mean_leaks": 2.1374045801526718,
+     "returned": 0.5458015267175572
+    },
+    "0.05": {
+     "graduated": 0.35,
+     "mean_leaks": 3.5785714285714287,
+     "returned": 0.8285714285714286
+    },
+    "0.1": {
+     "graduated": 0.1,
+     "mean_leaks": 4.95,
+     "returned": 0.975
+    }
+   },
+   "no-audit": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.5525,
+     "mean_leaks": 3.9592760180995477,
+     "returned": 0.0
+    },
+    "0.05": {
+     "graduated": 0.2075,
+     "mean_leaks": 10.180722891566266,
+     "returned": 0.0
+    },
+    "0.1": {
+     "graduated": 0.035,
+     "mean_leaks": 17.785714285714285,
+     "returned": 0.0
+    }
+   },
+   "unread-as-accept": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.745,
+     "mean_leaks": 2.0604026845637584,
+     "returned": 0.5805369127516778
+    },
+    "0.05": {
+     "graduated": 0.5,
+     "mean_leaks": 3.575,
+     "returned": 0.865
+    },
+    "0.1": {
+     "graduated": 0.24,
+     "mean_leaks": 3.5520833333333335,
+     "returned": 0.9895833333333334
+    }
+   }
+  },
+  "20261117": {
+   "shipped": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.5675,
+     "mean_leaks": 2.039647577092511,
+     "returned": 0.5726872246696035
+    },
+    "0.05": {
+     "graduated": 0.2275,
+     "mean_leaks": 3.7032967032967035,
+     "returned": 0.8241758241758241
+    },
+    "0.1": {
+     "graduated": 0.05,
+     "mean_leaks": 2.05,
+     "returned": 1.0
+    }
+   },
+   "bar-20": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.685,
+     "mean_leaks": 2.2481751824817517,
+     "returned": 0.6240875912408759
+    },
+    "0.05": {
+     "graduated": 0.35,
+     "mean_leaks": 2.6785714285714284,
+     "returned": 0.9071428571428571
+    },
+    "0.1": {
+     "graduated": 0.0925,
+     "mean_leaks": 3.2432432432432434,
+     "returned": 1.0
+    }
+   },
+   "no-audit": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.515,
+     "mean_leaks": 3.9757281553398056,
+     "returned": 0.0
+    },
+    "0.05": {
+     "graduated": 0.225,
+     "mean_leaks": 9.1,
+     "returned": 0.0
+    },
+    "0.1": {
+     "graduated": 0.0275,
+     "mean_leaks": 19.727272727272727,
+     "returned": 0.0
+    }
+   },
+   "unread-as-accept": {
+    "0.0": {
+     "graduated": 1.0,
+     "mean_leaks": 0.0,
+     "returned": 0.0
+    },
+    "0.02": {
+     "graduated": 0.7125,
+     "mean_leaks": 2.4526315789473685,
+     "returned": 0.5263157894736842
+    },
+    "0.05": {
+     "graduated": 0.49,
+     "mean_leaks": 3.3877551020408165,
+     "returned": 0.8622448979591837
+    },
+    "0.1": {
+     "graduated": 0.225,
+     "mean_leaks": 4.0,
+     "returned": 0.9444444444444444
+    }
+   }
+  }
+ },
+ "fails": [
+  "seed 7 p 0.05: no-audit plant NOT RED (10.02)",
+  "seed 11 p 0.05: no-audit plant NOT RED (10.17)",
+  "seed 20261117 p 0.05: no-audit plant NOT RED (9.10)"
+ ],
+ "verdict": "RED",
+ "R24": {
+  "red": [
+   "bar-20: the rejected alternative's count graduates a redirecting class more often than 30",
+   "no-audit: a graduated class is never asked again, so a degraded one leaks without bound",
+   "unread-as-accept: an unclassable answer counted as an accept lets a redirecting class graduate"
+  ],
+  "green": "bar 30, zero changes, unread held until read, 1-in-5 audit, first change returns the class",
+  "decision": "adopt iff wrong graduation <= bar-20 at every p>0 and <= WRONG_MAX at p=0.10; leaks <= LEAK_MAX; no-audit leaks >= 3x; unread-as-accept wrong >= 2x at p=0.10; a p=0 class graduates >= 95%"
+ }
+}

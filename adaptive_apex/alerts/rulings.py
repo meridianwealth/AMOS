@@ -1061,7 +1061,8 @@ def session_scoreboard_text(repo: str = ".") -> str:
     return "session scoreboard:\n" + "\n".join(lines)
 
 
-def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True) -> List[Item]:
+def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True,
+          informed: Optional[list] = None) -> List[Item]:
     vault = vault or DEFAULT_VAULT            # resolved at call time, so a test or a daemon can point it elsewhere
     reg, unblocks = _register_items(vault)
     items = reg + _fault_log_items(vault, unblocks, repo) + _ledger_items(repo, vault) + _input_items(repo)
@@ -1073,6 +1074,25 @@ def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: boo
     if exclude_ticketed:
         ticketed, deferred = settled_items(repo)
         out = [it for it in out if it.id not in ticketed and it.id not in deferred]
+    # CL-684 (R-CL684-1): an item in a class HE graduated, not drawn for the audit, is engineering's to take
+    # and report after (collected into `informed`, shown by /tickets); everything else is asked. An unreadable
+    # file or no graduated class asks everything: nothing is delegated by default
+    from adaptive_apex.governance import earned_authority as EA
+    try:
+        spec = EA.load_spec()
+    except EA.SpecUnavailable:
+        spec = None
+    if spec is not None and spec.graduated:
+        ds = EA.decisions_from_vault(vault)
+        kept = []
+        for it in out:
+            how, why = EA.route(it.id, " ".join([it.title, it.waits_on, it.proposed]), one_way=it.one_way,
+                                spec=spec, decisions=ds)
+            if how == "ask":
+                kept.append(it)
+            elif informed is not None:
+                informed.append((it, why))
+        out = kept
     return order(out)
 
 
@@ -1469,7 +1489,7 @@ def tickets_text(repo: str) -> str:
     rows = open_tickets(repo)
     am = applied_map(repo)
     if not rows and not am:
-        return "no tickets on the record"
+        return "\n".join(["no tickets on the record"] + earned_lines(repo))
     lines = [f"{r['ticket']} {r['item']} [{r['disposition']}] awaiting a session: {str(r.get('formulation') or '')[:90]}"
              + (f" (supersedes {r['supersedes']})" if r.get("supersedes") else "") for r in rows[-10:]]
     if am:
@@ -1480,4 +1500,24 @@ def tickets_text(repo: str) -> str:
     lines.append("/amend RT-n changes a ruling (a new ticket supersedes it); /reopen <item> returns it to the queue")
     rung, why = authority_rung(repo)
     lines.append(f"authority {rung}: {why}")
+    lines.extend(earned_lines(repo))
     return "\n".join(lines)
+
+
+def earned_lines(repo: str) -> List[str]:
+    """CL-684 (R-CL684-1): what the sitting is told about earned authority: which classes HE graduated, how
+    near the nearest HALT class is to the ruled bar, and the items taken under a graduated class and reported
+    after. Shown with or without tickets, so the route is visible from its first day."""
+    from adaptive_apex.governance import earned_authority as EA
+    try:
+        spec = EA.load_spec()
+    except EA.SpecUnavailable as e:
+        return [f"earned authority: UNREADABLE, nothing is delegated ({e})"]
+    out = EA.report_lines(EA.decisions_from_vault(DEFAULT_VAULT), spec)
+    if spec.graduated:
+        inf: list = []
+        queue(repo, DEFAULT_VAULT, informed=inf)
+        if inf:
+            out.append("taken under earned authority, reported after: "
+                       + ", ".join(f"{it.id} ({cls})" for it, cls in inf[:10]))
+    return out
