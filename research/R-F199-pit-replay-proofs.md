@@ -565,3 +565,78 @@ script does not yet exist). Session A1, two changes:*
    worlds of each seed: the Sharpe must agree within 1e-6, or the run STOPS and
    reports.** That keeps the simulation on the shipped path at the cost of
    5,000 shipped replays a seed (measured: 0.07 s for 5,000 bars).*
+
+### Step 4b — RESULT (appended after the run; 4a was committed in 679cd7e3 and the script in ab793e80 before it)
+
+Artifacts: `artifacts/mc_f199_cl59_admissibility/run_2026-11-17_seed20261117.json` and
+`..._seed20261118.json`. 2,500 worlds of each kind per seed. **I0 OK on both seeds** (50 checks,
+max |diff| 6.6e-15 and 1.0e-14 against the shipped `replay_window`).
+
+**V1: mean bias of the ADMISSIBLE-span Sharpe against the truth, annualised (standard error in brackets):**
+
+| policy @ U | seed 20261117 | seed 20261118 | verdict on both |
+|---|---|---|---|
+| O1 @ 60 | +0.185 (0.010) DISHONEST | +0.174 (0.010) DISHONEST | **DISHONEST, as expected** |
+| O1 @ 120 | +0.149 (0.010) DISHONEST | +0.141 (0.010) DISHONEST | **DISHONEST, as expected** |
+| O1 @ 250 | +0.078 (0.010) DISHONEST | +0.072 (0.011) DISHONEST | **DISHONEST, as expected** (within the 0.10 but the interval excludes 0) |
+| O2 @ all | empty span | empty span | **UNINFORMATIVE, as expected** |
+| R1 @ 60 | −0.150 (0.033) DISHONEST | −0.120 (0.034) DISHONEST | **DISHONEST, NOT as expected** |
+| R1 @ 120 | −0.058 (0.024) DISHONEST | −0.031 (0.024) HONEST | **SPLIT across seeds** |
+| R1 @ 250 | +0.034 (0.016) DISHONEST | +0.042 (0.016) DISHONEST | **DISHONEST, NOT as expected** (within the 0.10 but the interval excludes 0) |
+
+**Plants.**
+
+- **P2: RED on both seeds, as pre-registered.** The shipped `admissibility` reads
+  WINDOW-CONTAMINATED for a reservation written BEFORE the design, because the look is
+  data-dated. B1a is reproduced on the shipped code.
+- **P1 (R1 fed the first fix): RED at U = 120 and 250 on both seeds (+0.11 to +0.19), but GREEN at
+  U = 60 on both (+0.009, +0.034).** At U = 60 the redesign falls 30 bars after F, and a 30-bar
+  difference in the design history rarely changes the chosen lookback, so the plant barely moves
+  the span. **The plant is insensitive at U = 60. Named, not re-run.**
+- **P1's green twin (R1 fed the last fix): NOT green.** It has the same negative bias as R1
+  (−0.22 / −0.14 at 60, −0.15 / −0.12 at 120, −0.05 / −0.02 at 250).
+
+**V2, power (fraction with the unseen-span Sharpe above 0), EDGE against NULL:** at 60 bars,
+0.50 / 0.52 against 0.44 / 0.43; at 120 bars, 0.55 / 0.56 against 0.43 / 0.43; at 250 bars,
+0.60 / 0.61 against 0.42 / 0.43. A post-fix span of months separates an edge from none by
+**about 7 to 19 points.** S4's "years" is borne out.
+
+**V3, seen minus unseen:** EDGE −0.46 / −0.50, NULL +0.36 / +0.39. The EDGE sign is the
+OPPOSITE of the decay expected. Read in the worlds: the EDGE drift alternates in 250-bar regimes
+counted from bar 0, so the seen and unseen spans sit in different regimes by construction. **V3 is
+an artefact of the world design, not evidence about decay, and is not used.**
+
+**Against the pre-registration, plainly:**
+
+1. **O1 is confirmed DISHONEST**, biased UPWARD by the selection CL-59 names (+0.07 to +0.19),
+   on both seeds and every span. This is the robust result.
+2. **O2 is confirmed UNINFORMATIVE.**
+3. **R1 is NOT confirmed honest.** It fails V1 at 60 and 250 on both seeds and splits at 120. Its
+   bias is the opposite sign of O1's: NEGATIVE at short spans (−0.12 to −0.15 at 60), crossing
+   zero near 120, and small and positive at 250 (+0.03 to +0.04). R1 removes the upward selection
+   bias, but its short-span figure is not unbiased against the long-run truth.
+4. **A hypothesis for R1's sign, NOT tested (post hoc, labelled as such):** each R1 span starts
+   FLAT and pays an entry cost the long-run truth amortises over 10,000 bars. And a span whose rule
+   never trades has no Sharpe and is dropped (n falls from 5,000 to between 3,932 and 4,874), which
+   is a selection on the outcome. Both are properties of a SHORT replay figure, not of the label
+   rule. **They are untested here, and the verdict stands as read.**
+
+**What the result changes in step 3's recommendation:**
+
+- **R3 stands on DIRECTION:** O1 overstates and R1 does not.
+- **It does NOT stand on the pre-registered honesty bar.** An R1 figure on a span of months is
+  biased low and has little power (V2).
+- R1's label is therefore only usable with its span length and its never-traded count recorded
+  beside it, and with no reading of the figure below a span set by a measurement that does not
+  exist yet. That measurement (a like-for-like truth: the same span length, also started flat)
+  would need its own pre-registration. It is NOT run in this act, by the rule that nothing about
+  the check moves to fit the result.
+
+**Scenario check.**
+
+- B1a: represented (P2).
+- B1b: represented (design across lookbacks on the history up to F, family level).
+- B2b: represented (O1, and O2's empty span).
+- B3a: represented (U at 60, 120 and 250; V2).
+- **Not represented, named:** several instruments per family (the worlds have one instrument
+  each), and a vendor-stopped series inside a replay window.

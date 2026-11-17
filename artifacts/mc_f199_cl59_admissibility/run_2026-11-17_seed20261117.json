@@ -1,0 +1,129 @@
+{
+ "I0": {
+  "checked": 50,
+  "max_abs_diff": 6.5503158452884236e-15,
+  "status": "OK"
+ },
+ "P2": {
+  "note": "reservation written 2026-10-20, design look on 2026-10-25 (wall), the look dated by a stopped series' last bar: CONTAMINATED for a reason that is not the order",
+  "red": true,
+  "state": "WINDOW-CONTAMINATED"
+ },
+ "R24": {
+  "green": [
+   "R1 fed the last fix F2 on the P1 worlds reads HONEST."
+  ],
+  "plants": [
+   "P1: a redesign at F2 = F + U/2 that git cannot see; R1 fed the first fix F must read DISHONEST.",
+   "P2: the shipped admissibility with a data-dated look (a stopped series) and a wall-dated reservation written BEFORE the design must read CONTAMINATED: the two-clock defect."
+  ],
+  "question": "CL-59 ruling 1: which ADMISSIBLE span is honest when the rule family was chosen on history that includes the reserved window",
+  "same_path": "the span figures and the truth use one fast engine checked against the SHIPPED pit_replay.replay_window by invariant I0 (1e-6) on the first 50 worlds; P2 calls the shipped pit_replay.admissibility"
+ },
+ "V1": {
+  "O1@120": {
+   "mean_bias": 0.1488,
+   "n": 4970,
+   "se": 0.0101,
+   "verdict": "DISHONEST"
+  },
+  "O1@250": {
+   "mean_bias": 0.0781,
+   "n": 4973,
+   "se": 0.0104,
+   "verdict": "DISHONEST"
+  },
+  "O1@60": {
+   "mean_bias": 0.1845,
+   "n": 4967,
+   "se": 0.01,
+   "verdict": "DISHONEST"
+  },
+  "O2@120": {
+   "n": 0,
+   "verdict": "UNINFORMATIVE"
+  },
+  "O2@250": {
+   "n": 0,
+   "verdict": "UNINFORMATIVE"
+  },
+  "O2@60": {
+   "n": 0,
+   "verdict": "UNINFORMATIVE"
+  },
+  "P1_R1_first_fix@120": {
+   "mean_bias": 0.1136,
+   "n": 4598,
+   "se": 0.0228,
+   "verdict": "DISHONEST"
+  },
+  "P1_R1_first_fix@250": {
+   "mean_bias": 0.1777,
+   "n": 4853,
+   "se": 0.0154,
+   "verdict": "DISHONEST"
+  },
+  "P1_R1_first_fix@60": {
+   "mean_bias": 0.0091,
+   "n": 4291,
+   "se": 0.0332,
+   "verdict": "HONEST"
+  },
+  "P1_twin_R1_last_fix@120": {
+   "mean_bias": -0.1499,
+   "n": 4329,
+   "se": 0.0334,
+   "verdict": "DISHONEST"
+  },
+  "P1_twin_R1_last_fix@250": {
+   "mean_bias": -0.0462,
+   "n": 4663,
+   "se": 0.0228,
+   "verdict": "DISHONEST"
+  },
+  "P1_twin_R1_last_fix@60": {
+   "mean_bias": -0.2206,
+   "n": 3932,
+   "se": 0.0503,
+   "verdict": "DISHONEST"
+  },
+  "R1@120": {
+   "mean_bias": -0.0579,
+   "n": 4648,
+   "se": 0.0235,
+   "verdict": "DISHONEST"
+  },
+  "R1@250": {
+   "mean_bias": 0.0339,
+   "n": 4874,
+   "se": 0.0158,
+   "verdict": "DISHONEST"
+  },
+  "R1@60": {
+   "mean_bias": -0.1499,
+   "n": 4329,
+   "se": 0.0334,
+   "verdict": "DISHONEST"
+  }
+ },
+ "V2_power_R1_unseen_sr_above_0": {
+  "60": {
+   "EDGE": 0.5015371102327624,
+   "NULL": 0.4361598440545809
+  },
+  "120": {
+   "EDGE": 0.55,
+   "NULL": 0.4263668430335097
+  },
+  "250": {
+   "EDGE": 0.5959183673469388,
+   "NULL": 0.4249174917491749
+  }
+ },
+ "V3_seen_minus_unseen_mean": {
+  "EDGE": -0.45533967554207405,
+  "NULL": 0.362889397282562
+ },
+ "seed": 20261117,
+ "worlds_per_kind": 2500
+}
