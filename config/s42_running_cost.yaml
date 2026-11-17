@@ -1,0 +1,13 @@
+# S1-6 (continuation economics): the full monthly running cost, a DATED input read by
+# adaptive_apex/health/s42_instruments.py (F53 / CL-746). Never a constant: when a subscription changes,
+# APPEND a row with its effective date and basis; never edit a row in place.
+#
+# Per-trade broker fees are NOT here: they are charged trade by trade through
+# adaptive_apex/execution/cost_registry.py (ledger note 513b23c6).
+costs:
+  - effective: "2026-11-16"
+    gbp_per_month: 100.0
+    hourly_rate_gbp: 0.0
+    basis: >-
+      Hussain 2026-11-16, "monthly cost we only pay for eodhd which is 100 GBP a month" (ledger note
+      513b23c6); hourly rate 0, "for now keep the hourly rate at 0" (ledger note 3aba9aa8)

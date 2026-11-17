@@ -68,6 +68,14 @@ their success criteria the owner's pre-registration, and no §42 instrument
 exists. `CRITERIA_VERSION` rides on every history row so a change of criterion
 is visible rather than silent.
 
+*Dated note, 2026-11-17 (F53 / CL-746, session A10):* the sentence above,
+"Measures 1, 5 and 6 have none ... no §42 instrument exists", was true when
+written and is false since 2026-11-16: Hussain pre-registered all three
+(ledger notes 334496a8, e58697b6, 45e874a0, a3de973a, 3aba9aa8, 513b23c6).
+They are read through `health/s42_instruments.py` (CRITERIA_VERSION 3).
+Engineering's choices in them (P1-P5) are provisional; research note
+`research/R-F53-cl740-745-746-747.md` §C.
+
 DETERMINISM: no clock; `run_on` is threaded. No randomness.
 """
 
@@ -100,13 +108,16 @@ HISTORY_REL = os.path.join("data", "health", "milestone_scores.jsonl")
 #: disagree. Version 2 = R-F53-3 (b) for measure 3 and Rule A (CL-740) for
 #: measure 7. MEASURED on the live store before landing: the newest history row
 #: is 2026-11-13, so no row was written under (b) carrying version 1.
-CRITERIA_VERSION = 2
+#: ~~CRITERIA_VERSION = 2~~ *(2026-11-17, F53 / CL-746: version 3 = the three ruled §42
+#: criteria for measures 1, 5 and 6, read by `health/s42_instruments.py`.)*
+CRITERIA_VERSION = 3
 
 #: version -> the 16-hex criteria fingerprint it was landed with. Version 1
 #: predates the fingerprint and is not reproducible from this module. A new
 #: criterion text is a new version and a new entry here, in the same act.
 CRITERIA_FINGERPRINTS: Dict[int, str] = {
     2: "21a3712ab2045d2a",
+    3: "25e2d634784f0790",   # CL-746: S1-1, S1-5, S1-6 read as ruled
 }
 
 #: R-F53-2, CHOSEN A PRIORI: one quarter. The DoD guidebook's experts put a
@@ -180,7 +191,8 @@ def proposal_generators() -> Dict[str, str]:
 #: process, no-action and a simple baseline). None: it does not exist —
 #: `data/health/findings.jsonl` F-VAULT-ARCH-S42, *"cited by no code, no test
 #: and no register package"*. Set when it is built, and its reader with it.
-S42_INSTRUMENT: Optional[str] = None
+#: ~~None~~ *(2026-11-17, F53 / CL-746: built, the three readers with it.)*
+S42_INSTRUMENT: Optional[str] = "adaptive_apex/health/s42_instruments.py"
 
 #: M14's ground-truth set (>= 300 labelled positives). None: not built
 #: (ledger, M14 status: *"Ground-truth set, ≥300 labelled positives. NOT DONE."*).
@@ -284,24 +296,171 @@ _S42 = ("§42: \"Pre-register the user problem, decision, baseline, expected "
         "pre-registration, none exists")
 
 
+# ~~read_value_proposition, read_reliance and read_continuation returned
+# _no_instrument(...) whatever the stores held, under the criterion _S42 ("none
+# exists").~~ *(Struck 2026-11-17, F53 / CL-746, session A10: Hussain
+# pre-registered all three on 2026-11-16, ledger notes 334496a8, e58697b6,
+# 45e874a0, a3de973a, 3aba9aa8 and 513b23c6. Each reader below reads its ruled
+# criterion through `health/s42_instruments.py`; research note
+# research/R-F53-cl740-745-746-747.md §C.)*
+
+T1_STATE_REL = os.path.join("data", "tester", "t1_state.jsonl")
+REGISTRY_REL = os.path.join("data", "tester", "registry.jsonl")
+RELEASE_ACTS_REL = os.path.join("data", "governance", "release_acts.jsonl")
+
+_S11 = ("334496a8 + e58697b6 (RULED): the net return of the paper book over a "
+        "pre-registered 63-period window against cash and equal-weight "
+        "buy-and-hold of the same instruments; MET when the lower 95% bound of "
+        "the net excess over the better of the two is above 0. Window from the "
+        "first book date after 2026-11-16, bound mean - Z_95 sd/sqrt(n) with ties "
+        "kept, void legs out (P1-P3, provisional)")
+_S15 = ("45e874a0 + a3de973a (RULED): in each of capital, adoption and rulings, "
+        ">= 80% of recommendations acted on without override and a median <= 2 "
+        "days to decide, over S1-1's window; activates once S1-1 has one window. "
+        "Per class, an unread answer never an accept, time read only from a "
+        "dated ask (P4, provisional)")
+_S16 = ("3aba9aa8 + 513b23c6 (RULED): the lower bound of S1-1's monthly "
+        "improvement over the better comparator, at the deployed capital, must "
+        "exceed the running cost (GBP 100 a month, rate 0, a dated input); a "
+        "zero-edge book is NOT_MET at any cost. Capital is the venue book's GBP "
+        "equity (P5, provisional)")
+
+
+def _cache_name(symbol: str) -> str:
+    from adaptive_apex.data_vendors.market_data import cache_path
+    return cache_path(symbol, "1d").name
+
+
+def _closes(root: str, symbol: str, run_on: str) -> Optional[Dict[str, float]]:
+    """The cached daily closes of `symbol` dated on or before `run_on`, read as
+    one pair (CL-359). None when the cache holds no file: never fetched here."""
+    from adaptive_apex.data_vendors.market_data import read_pair
+    p = os.path.join(root, "data", "cache", _cache_name(symbol))
+    if not os.path.exists(p):
+        return None
+    out: Dict[str, float] = {}
+    for line in read_pair(p).text.splitlines()[1:]:
+        parts = line.strip().split(",")
+        if len(parts) >= 2 and parts[0][:10] <= run_on[:10]:
+            try:
+                out[parts[0][:10]] = float(parts[1])
+            except ValueError:
+                continue
+    return out
+
+
+def s1_1_windows(root: str, run_on: str):
+    """(complete windows, book dates counted, legs left out with why). Points
+    dated after `run_on` are not seen."""
+    from adaptive_apex.health import s42_instruments as S
+    from adaptive_apex.testing.forward_exposure import bar_path, bar_returns
+    from adaptive_apex.testing.forward_holds import voided
+    from adaptive_apex.testing.t0_parity import research_symbol
+    state = []
+    for r in _jsonl(os.path.join(root, T1_STATE_REL)):
+        be = r.get("bar_equity")
+        if isinstance(be, list):
+            r = dict(r, bar_equity=[x for x in be if isinstance(x, (list, tuple))
+                                    and len(x) == 2 and str(x[0])[:10] <= run_on[:10]])
+        elif str(r.get("last_date", ""))[:10] > run_on[:10]:
+            continue
+        state.append(r)
+    void = voided(root)
+    legs, comps, out = {}, {}, []
+    for reg in _jsonl(os.path.join(root, REGISTRY_REL)):
+        sid = str(reg.get("strategy_id", ""))
+        if not sid or sid in void or sid in legs:
+            continue
+        rets = bar_returns(state, sid)
+        if not rets:
+            continue
+        syms = list(reg.get("instruments") or []) or [reg.get("instrument")]
+        # the series T1 replays the leg on (F47 / CL-147's one reader), never the registry key
+        series = [_closes(root, research_symbol(str(s))[0], run_on) for s in syms if s]
+        if not series or any(c is None for c in series):
+            out.append(f"{sid} (no cached series)")
+            continue
+        legs[sid] = rets
+        comps[sid] = S.leg_comparator_returns([d for d, _ in bar_path(state, sid)], series)
+    ser = S.book_series(legs, comps)
+    return S.windows(ser), len(ser), out
+
+
+def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
+    from adaptive_apex.health import s42_instruments as S
+    return Reading(measure, UNMEASURED, "AWAITING_HORIZON", None, None,
+                   (T1_STATE_REL,), criterion,
+                   f"{what}{n} of {S.WINDOW} book dates after "
+                   f"{S.WINDOW_START_AFTER} recorded")
+
+
 def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
-    return _no_instrument(
-        measure, "no §42 comparison record exists: nothing compares "
-        "estate-assisted decisions with the current process, no-action and "
-        "a simple baseline (findings F-VAULT-ARCH-S42)", _S42)
+    ws, n, left = s1_1_windows(root, run_on)
+    if not ws:
+        return _awaiting(measure, n, _S11, "")
+    w = ws[-1]
+    note = f"; left out: {', '.join(left)}" if left else ""
+    detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
+              f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
+              f"{w.better} {w.excess_mean:+.5f}, lower 95% {w.lower:+.5f}{note}")
+    return Reading(measure, MET if w.met else NOT_MET, MET if w.met else "FAILED",
+                   "PAPER", w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
+                   _S11, detail)
+
+
+def s42_decisions(root: str, run_on: str):
+    """His decisions in the three ruled classes, decided on or before
+    `run_on`: rulings and capital from the register's ruled rows
+    (`earned_authority.decisions_from_vault`; capital is HALT class 1 by its
+    keyword, grade D), adoption from the release chain's adopt and rollback
+    acts, each read with `earned_authority.answer_kind`."""
+    from adaptive_apex.governance import earned_authority as EA
+    from adaptive_apex.health import s42_instruments as S
+    out = []
+    for d in EA.decisions_from_vault():
+        if d.day and d.day <= run_on[:10]:
+            k = "capital" if 1 in EA.halt_classes_of(d.text) else "rulings"
+            out.append(S.Decision(k, d.id, d.day, EA.answer_kind(d.his_words)))
+    for r in _jsonl(os.path.join(root, RELEASE_ACTS_REL)):
+        if r.get("kind") in ("release_adopt", "release_rollback") and str(r.get("t", ""))[:10] <= run_on[:10]:
+            ev = r.get("event") or {}
+            q = (ev.get("authority") or {}).get("quote") or ""
+            out.append(S.Decision("adoption", str(ev.get("release_id", "")), str(r["t"])[:10],
+                                  EA.answer_kind(q)))
+    return out
 
 
 def read_reliance(root: str, run_on: str, measure: str) -> Reading:
-    return _no_instrument(
-        measure, "no §42 reliance record exists; §42 orders it tested "
-        "\"only after evidence is available\"", _S42)
+    from adaptive_apex.health import s42_instruments as S
+    ws, n, _ = s1_1_windows(root, run_on)
+    if not ws:
+        return _awaiting(measure, n, _S15, "activates once S1-1 has one window: ")
+    rel = S.reliance(s42_decisions(root, run_on), S.read_asks(root, run_on), ws[-1])
+    reason = rel.state if rel.state != UNMEASURED else "NO_RECORD"
+    return Reading(measure, rel.state, "FAILED" if rel.state == NOT_MET else reason, None,
+                   ws[-1].end, (RELEASE_ACTS_REL, S.ASKS_REL, "vault register"), _S15, rel.detail)
 
 
 def read_continuation(root: str, run_on: str, measure: str) -> Reading:
-    return _no_instrument(
-        measure, "no programme-level record compares improvement with "
-        "\"implementation, complexity and governance cost\" (§42); "
-        "per-trade economics are not it", _S42)
+    from adaptive_apex.health import s42_instruments as S
+    ws, n, _ = s1_1_windows(root, run_on)
+    if not ws:
+        return _awaiting(measure, n, _S16, "")
+    w = ws[-1]
+    equity = None
+    st = os.path.join(root, T2_STATUS_REL)
+    if os.path.exists(st):
+        with open(st, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if str(doc.get("as_of", ""))[:10] <= run_on[:10]:
+            vals = [((v or {}).get("reading") or {}).get("equity_gbp")
+                    for v in ((doc.get("framework") or {}).get("book") or {}).values()]
+            vals = [float(x) for x in vals if isinstance(x, (int, float)) and not isinstance(x, bool)]
+            equity = sum(vals) if vals else None
+    c = S.continuation(w, equity_gbp=equity, cost=S.cost_on(S.read_costs(root), w.end))
+    reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
+    return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
+                   w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16, c.detail)
 
 
 def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
@@ -751,7 +910,9 @@ READERS: Dict[str, Reader] = {
 CLAUSE_ENFORCEMENT: Dict[str, str] = {
     "simulation/replay evidence alone": "milestone mode rule: COMPLETE needs a MET on PAPER or better",
     "recall gates waived": "measure 4's reader admits only a gate run whose verdict passed; no waiver path exists",
-    "baseline comparison": "measures 1, 5 and 6 read NO_INSTRUMENT until the §42 instrument exists",
+    # ~~"measures 1, 5 and 6 read NO_INSTRUMENT until the §42 instrument exists"~~ (CL-746, 2026-11-17)
+    "baseline comparison": "measure 1 is MET only on a lower 95% bound above 0 against cash and "
+                           "equal-weight buy-and-hold; 5 and 6 activate only on measure 1's window (CL-746)",
     "adaptation record missing": "measure 7 requires Rule A met in each D7 Stage-1 class (CL-740)",
 }
 
