@@ -2158,6 +2158,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-820": "K05",
     # a receipt grading against a ruling state six weeks stale
     "CL-824": "K04",
+    # Rule A blocks MET under steady in-wait proposals
+    "CL-825": "K17",
+    # no verb corrects a row_moved target
+    "CL-826": "K17",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
