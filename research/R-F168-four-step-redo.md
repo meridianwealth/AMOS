@@ -108,15 +108,12 @@ ACCEPT, 19 as UNREAD and 4 as CHANGE. Class 4 (gates and checks) has n = 45, wit
 
 | Option | Class 4 verdict | Break |
 |---|---|---|
-| A1 (shipped): UNREAD blocks until a person reads it | NEEDS_READING | **His reading cannot reach the code.** He read class 4's six as accepts (ledger 13089836), but `earned_authority` reads only the vault's quotes, so class 4 stays NEEDS_READING however often he reads. **The UNREAD pile is partly the reader's error:** of the 19, three are empty or not his words ("three routes open — the hold/premium route (CL-74)" quotes a document; "proposed values"; "ruled"), because the reader takes the FIRST quotation in the disposition. |
+| A1 (shipped): UNREAD blocks until a person reads it | NEEDS_READING | **His reading cannot reach the code.** He read class 4's six as accepts (ledger 13089836), but `earned_authority` reads only the vault's quotes, so class 4 stays NEEDS_READING however often he reads. ~~**The UNREAD pile is partly the reader's error:** of the 19, three are empty or not his words ("three routes open — the hold/premium route (CL-74)" quotes a document; "proposed values"; "ruled"), because the reader takes the FIRST quotation in the disposition.~~ *(struck 2026-11-17 ~17:35Z, step 3, A5: re-read each answer in its vault disposition. CL-74's, CL-89's and CL-249's quotes ARE his words, read UNREAD because they are not plain accepts; the two empty ones are rulings with no quotation, UNREAD by the module's own documented rule. No answer was misattributed.)* |
 | A2: UNREAD dropped from n (count only what was read) | ELIGIBLE (39 read ≥ 30) | A hidden redirect inside an unread answer ("yes with two conditions", "yes. but who displays that headline?") is never weighed, and the class graduates on a record that contains it. |
 | A3: UNREAD counted as accept | ELIGIBLE | Same as A2, and worse: a conditional "yes" counts as evidence FOR delegation. |
 | A4: UNREAD counted as change | NOT_ELIGIBLE | Reader errors ("", "ruled") and plain-with-action accepts ("yes and log that fault as well", "keep it") become overturns, and no class ever graduates. |
 
-**A break common to all four (the reader, not the rule):** the CHANGE detector is a keyword list
-too. CL-577's *"i shouldnt be deciding these things..."* is a request to delegate, and it reads
-as an OVERTURN ("shouldnt"), which makes its classes NOT_ELIGIBLE for good. No option above
-lets a person correct a misread.
+~~**A break common to all four (the reader, not the rule):** the CHANGE detector is a keyword list too. CL-577's *"i shouldnt be deciding these things..."* is a request to delegate, and it reads as an OVERTURN ("shouldnt"), which makes its classes NOT_ELIGIBLE for good. No option above lets a person correct a misread.~~ *(struck 2026-11-17 ~17:35Z, step 3, A5: CL-577's full answer, "i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added", REDIRECTS the recommendation's form, which the ruling's "overturned or redirected" counts. Reading it as a CHANGE is defensible, not shown to be a misread.)*
 
 ### Q4 — one decision, several classes (CL-684 (b))
 
@@ -136,8 +133,8 @@ measured instead.
 
 | Option | Break |
 |---|---|
-| C1 (shipped): a CHANGE on or after `since` returns it; an UNREAD does not | **The return signal is SAMPLED.** After graduation he sees only the 1-in-5 audit, so a change is seen at a fifth of the rate. A redirect hidden in an unread answer is never weighed. Of the 4 changes on record, at least 1 (CL-577) is a misread, which as built would also RETURN a class wrongly (a safe-side error). |
-| C2: an UNREAD after `since` also returns it | Reader noise returns a class: 3 of the 19 unread are empty or not his words. |
+| C1 (shipped): a CHANGE on or after `since` returns it; an UNREAD does not | **The return signal is SAMPLED.** After graduation he sees only the 1-in-5 audit, so a change is seen at a fifth of the rate. A redirect hidden in an unread answer is never weighed. ~~Of the 4 changes on record, at least 1 (CL-577) is a misread, which as built would also RETURN a class wrongly (a safe-side error).~~ *(struck 2026-11-17 ~17:35Z, step 3, A5: CL-577's full answer, "i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added", REDIRECTS the recommendation's form, which the ruling's "overturned or redirected" counts. Reading it as a CHANGE is defensible, not shown to be a misread.)* |
+| C2: an UNREAD after `since` also returns it | ~~Reader noise returns a class: 3 of the 19 unread are empty or not his words.~~ *(struck 2026-11-17 ~17:35Z, step 3, A5: re-read each answer in its vault disposition. CL-74's, CL-89's and CL-249's quotes ARE his words, read UNREAD because they are not plain accepts; the two empty ones are rulings with no quotation, UNREAD by the module's own documented rule. No answer was misattributed.)* Corrected break: a terse but real accept ("ruled", "proposed values") after graduation would return the class. |
 | C3: a change anywhere in the record returns it (no `since`) | The same as C1 in practice: a class with an earlier change is NOT_ELIGIBLE and cannot have been put to him. It differs only if he graduates a class against its own record. |
 | C4: C1, plus every post-graduation item is put to him in shadow for the first K | It needs a NEW number (K), HALT 7, and it spends his sitting, which is what graduation was for. |
 
@@ -189,7 +186,7 @@ clean filter folds. `git diff --numstat` reads 2/0, 1/1 and 42/0, so they are no
 **Step 1 closes with these candidates for step 2's research:**
 - Q1: the stock/flow split and the small-count power limit.
 - Q2: table gaps against rule effects, and the no-vote clusters.
-- Q3-Q5: the reader's misreads, and a route by which his reading reaches the code.
+- Q3-Q5: ~~the reader's misreads,~~ *(struck in step 3: none shown)* and a route by which his reading reaches the code.
 - Q4: the evidence/route asymmetry.
 - Q7/Q8: the route making its own drift (CL-820), and G4.
 
@@ -234,8 +231,7 @@ Kerr 1975 (class derived, never labelled) is RULED in R-CL683-1 (2) and is not r
 | **NOT READ** | Parasuraman & Riley 1997, "Humans and Automation: Use, Misuse, Disuse, Abuse", Human Factors 39(2) | not quoted: restricted access | Named; not used. |
 
 No source was found and read on reading a free-text ruling by machine. The reader is grade D,
-our own, and step 1 measured its error directly: 3 of 19 UNREAD are not his words, and 1 of 4
-CHANGE is a request to delegate. **That measurement is the evidence for Q3-Q5.**
+our own, and ~~step 1 measured its error directly: 3 of 19 UNREAD are not his words, and 1 of 4 CHANGE is a request to delegate.~~ *(struck in step 3: see the corrections under Q3 and Q5; the reader's errors were not shown)* **That record, 92 / 19 / 4, is the evidence for Q3-Q5.**
 
 ### For Q6 (the file's version)
 
@@ -258,6 +254,172 @@ CHANGE is a request to delegate. **That measurement is the evidence for Q3-Q5.**
 |---|---|
 | Q1 | The sources agree with the measurement: a 4-point run rule is quiet and weak (NIST, ProUCL). An accumulator sees a held step (NIST, CUSUM). Stocks and flows are different objects (Little). |
 | Q2 | Proportion is the literature's measure (Bird et al.), but an order still needs a class. |
-| Q3-Q5 | The evidence is our own measured misreads. The one source read (Dietvorst) warns against over-reacting to one error. That bears on what counts as an error, not on the ruled demotion. |
+| Q3-Q5 | The evidence is ~~our own measured misreads~~ *(struck in step 3: none shown)* his own record, 92 / 19 / 4. The one source read (Dietvorst) warns against over-reacting to one error. That bears on what counts as an error, not on the ruled demotion. |
 | Q6 | A version with no consumer is empty (semver). |
 | Q7/Q8 | Git ships both reject and warn. The IETF's current guidance is against tolerating faulty input. Git's own normalisation remedy is deferred as HALT 5. |
+
+---
+
+## Step 3 — refine, and recommend with the reason from steps 1-2 (2026-11-17 ~17:40Z)
+
+**A correction first (R4 clause a, against my own step 1).** Step 1 said the CL-684 reader
+misattributes answers and that CL-577 was a misread. Both claims are struck in place above.
+Re-reading each answer in its own disposition shows the quotes ARE his words: CL-74 *"three
+routes open..."*, CL-89 *"proposed values"*, CL-249 *"ruled"*. CL-577 REDIRECTS the
+recommendation, so it counts as a change.
+
+The step I skipped was R4 step 5, *the store that records what actually happened*: I read the
+reader's output, not the disposition it read. **So no fault is logged for the reader.** The
+UNREAD pile is non-accept answers, and the reader is doing what it was built to do.
+
+### Q1 — "falling across four weeks"
+
+**A new option from the breaks, R1d: the last FOUR records are ALL BELOW the lowest of the FOUR
+before them.** Until eight records exist, F1 stands.
+
+| Break (step 1 or 2) | F1 (shipped) | R1d |
+|---|---|---|
+| A held step (10,10,10,10 → 5,5,5,5; 6,6,6,6 → 3,3,3,3) | silent (ties) | **fires** |
+| A slow decline (10, 9, ..., 3) | fires | fires |
+| The ruling's noise example 4,3,2,2,2,6 | silent | **silent** |
+| One burst week (4,4,4,4,4,4,12,4,4,4,4) | silent | **silent**: a burst raises the window's max, not its min |
+| The real stage 1 and stage 3 series W16..W46 | silent | **silent** |
+| A new number | none | **none**: "four" is ruled, and the comparison has no constant |
+| Blind start | none | first 8 records (F1 covers them) |
+
+Why R1d is put forward:
+- It reads the ruled words literally: four weeks, falling below the four before.
+- Under no change, for i.i.d. continuous counts, P(four new all below four old) = 4!·4!/8! =
+  1/70 ≈ 0.014 per week, below F1's 1/24 ≈ 0.042. It is a precedence statistic, chosen a
+  priori, grade E until simulated.
+- It accumulates across a whole window, as NIST's CUSUM does, without CUSUM's two new numbers.
+
+F5, F6 and CUSUM are dropped. Each needs a new number (HALT 7), and F6 is underpowered at these
+counts.
+
+**Stock against flow (Little).** R1d serves both without a second rule:
+- For a STOCK, "falling" means legs LOST and none regained.
+- For a FLOW, it means fewer arrivals.
+- **Stage 2's stock is unmeasurable until CL-817 is built.**
+
+**Recommendation: R1d with the F1 fallback, IF step 4's pre-registered simulation confirms it.**
+Otherwise F1 stays.
+
+### Q2 — a tie, and who votes
+
+**The votes stay as built** (tests, `mc_` gates and config abstain). V4 makes 13 ties and V5
+counts a reader twice (step 1), and nothing in step 2 argues the other way.
+
+**Two of the five ties are TABLE GAPS.** `scripts/run_live_loop.py` (the live loop's script) is
+missing from `STAGE_PATHS`; with it added, F204 is pipeline. The module's own limit says the
+table *"needs an entry when a pipeline module lands outside it"* (R-CL683 §14), so this is
+maintenance inside the ruling, built later with a test. A further gap: a locus written with a
+line suffix (`scripts/plant_strategies.py:180-181`, row 85) does not match its exact table entry.
+
+**A new option, V6: a tie is broken by the cluster's OWN ROWS.** Each CL row's owner module (the
+first backticked path of its Where cell, suffix stripped) votes. It is still derived from paths
+and never chosen by the builder (R-CL683-1 (2)). Measured on the five ties:
+
+| Tie | Rows' loci: stage / estate / no vote | V6 | V1 |
+|---|---|---|---|
+| F06 (2 hands) | 3 stage 1 / 0 / 3 | **pipeline** | estate |
+| F22 (2) | 6 / 18 / 11 | estate | estate |
+| F165 (2) | 0 / 1 / 0 | estate | estate |
+| F203 (6) | 2 / 4 / 0 | estate | estate |
+| F204 (1) | 1 stage 3 / 0 / 0 | **pipeline** | estate |
+
+The share moves 0.478 → 0.497. The two clusters V6 moves are the two whose defects, by their own
+rows, sit in pipeline modules: F06 is the trial registry and the hold route; F204 is the kill
+switch.
+
+V3 (fractional) is NOT recommended for the floor share. The floor and the order would then read
+two different classes, which is one fact in two places (K05).
+
+The 7 no-vote clusters are estate by default under every option. The dispatcher's line should
+name them.
+
+**Recommendation:** break a tie by its rows' loci (V6); a tie that remains is estate; the votes
+stay as built; add `scripts/run_live_loop.py` to stage 3; name the no-vote clusters.
+
+### Q3 — an answer that is not a plain accept (CL-684 (a))
+
+**Recommendation: A1 as built (unread blocks), plus a ROUTE for his reading.** Today his reading
+cannot reach the code: ledger 13089836 read class 4's six as accepts, and class 4 still reads
+NEEDS_READING.
+
+The route is a `readings:` list in the AMENDED block of `config/delegation_interval.yaml`. Each
+entry holds a decision id, his reading (`accept` or `change`) and the ledger note it was given
+in, and `earned_authority` applies it before `answer_kind`. Writing the list is HIS act through
+the assistant, like every edit of that block; the module only reads it.
+
+A2 and A3 are rejected: a conditional "yes" would count FOR delegation. A4 is rejected: "ruled"
+would count as an overturn.
+
+Measured: with the six readings applied, class 4 reads ELIGIBLE (45 ruled, 0 changes, 0 unread),
+matching his reading. ELIGIBLE means a narrow function would be put to him; nothing graduates.
+
+### Q4 — one decision in several classes (CL-684 (b))
+
+**Recommendation: B1 as built for the class SCREEN** (it is wide, and errs toward asking),
+**plus symmetry at the moment of graduation.** When a narrow function is PUT TO HIM, its record
+is counted on SINGLE-class decisions only. Only those match items that `route` could ever
+delegate, since a multi-class item is always asked.
+
+Measured: class 4 has 13 single-class decisions and class 7 has 12. Neither is at 30, so no
+graduation is near; that is the honest figure.
+
+B2 is rejected because its class is an artifact of keyword order. B4 is rejected because it
+delegates combinations he never ruled on as combinations.
+
+### Q5 — what returns a graduated class (CL-684 (c))
+
+**Recommendation: C1 as built.** The FIRST change on or after `since` returns the class, as RULED
+in R-CL684-1. Dietvorst argues the other way, but against a ruled word, so it is recorded and not
+applied.
+
+An UNREAD after graduation does not return the class (C2 is rejected: "ruled" would return it).
+It waits for his reading through Q3's route, and a reading of `change` then returns the class by
+C1.
+
+Stated as a limit: the return signal is SAMPLED at the ruled 1-in-5 audit. At a true change rate
+p, the expected number of acted items before the first audited change is 5/p, which is about 50
+at p = 0.1. This is analytic.
+
+### Q6 — the file's version (CL-684 (d))
+
+**Recommendation: D1 as built, with one line added under `version:`.** The line says that no
+reader reads the number and that the dated AMENDED blocks are the record of change. Semver's own
+precondition ("MUST declare a public API") means a version number carries nothing without a
+consumer, and a bump is G1's act, which the ruling did not name. Nothing to simulate.
+
+### Q7 — zero EOL tolerance (CL-755)
+
+**Recommendation: E1 as built.** It is git's strict mode, and what RFC 9413 §2.1 and §4.2 ask
+for. On the census it caught 7 of 9 accidents, and each of the 2 deliberate changes cost one
+flag. There have been 0 committed rewrites in the 103 commits since.
+
+The others fail:
+- E2 is what landed 660b60e5.
+- E3 needs a number above 71.
+- E4 leaves code files to a warning.
+- E5 commits bytes nobody saw.
+
+**The false refusal is CL-820, a defect, and it is fixed there, not by loosening E1.**
+
+### Q8 — a drifted copy (CL-755)
+
+**Recommendation: G4, which is G1 plus the remedy WRITTEN.** The refusal stands (RFC 9413), and
+it is what surfaced CL-820. On refusing, the route also writes the healed HEAD-plus-mine blob and
+prints the exact `--blob PATH=FILE --base SHA` line. The committer sees the bytes and re-runs.
+
+G2 and G3 are rejected (step 1). G4 is a small build on the refusal path, after CL-820, for his
+yes.
+
+### What step 4 simulates
+
+| Q | Treatment | Why |
+|---|---|---|
+| Q1 | **F1 against R1d**, with F2 and F3 as known-bad references | Monte Carlo |
+| Q2 | V1 against V6 | Deterministic; measured above |
+| Q3-Q6 | none | The record is the evidence, and Q5's limit is analytic |
+| Q7/Q8 | replay | E1 and G4 on git's record, and CL-820's fix on the shared-tree merge, once CL-820 is built |
