@@ -105242,3 +105242,63 @@ LEFTOVERS: the board has no verb to correct a row_moved target, so the three cor
 LEFTOVERS: tests/test_cost_coverage.py's registered-count pin, 18 to 50 after CL-694, written uncommitted in wt-A4 and waiting for this session's clear (F128) — `CL-823`
 LEFTOVERS: a raised row with no horizon_bars is never bounded, so the universe class waits as before and resolves UNRESOLVABLE at its horizon — `LIMIT — by design, fail closed`
 LEFTOVERS: S4 reads UNMEASURED in about 78% of fair worlds at a 10% stop rate, stated to Hussain with the ruling — `LIMIT — a measured price, ruled with S4 (0ba0a135)`
+
+## Addendum 1295 — F183 / CL-718 BUILT: the shadow challenge decides on comparator d, the class-shrunk posterior pass rate, and records beside every challenge what the raw-yield comparator (a) would have chosen, deciding nothing (session A2, worktree wt-A2, 2026-11-17)
+
+**Ruled.** Hussain, "yes" (ledger note 13089836), superseding the 2026-11-16 reading of "adopt d" (f5f4aa0a). His words: *"the shadow challenge's comparator is d (the class-shrunk posterior pass rate), adopted NOW, and beside every challenge the choice the pre-registered raw-yield comparator (a) would have made is RECORDED, deciding nothing ... the builder break-tests it."* CL-729 was split out of F183 into F208-ATTENTION-INDEX-SURROGATE (Hussain, ledger note 0ba0a135; landed by amos-assistant, 9bfe70df), which let this build take its claim. The research that chose d is A8's research/R-F183-shadow-comparator.md (f98b5b4d). The build's own note is research/R-CL718-comparator-d-build.md (8b4f970e).
+
+**Route (R4).** Step 6, the ledger, answered it. d was ruled on 2026-11-16 and re-ruled on 2026-11-17, and the live loop still promoted on (a): focus_allocator compared *"_yield_of(ev) > weakest_yield * (1.0 + SHADOW_MARGIN)"*. This is an unbuilt ruled intent.
+
+**The gap (R3).** Missing: a judged-pass count that travels with each patch's evidence, and a comparator that uses it. Without it the system promoted on raw hit yield, and 20 of the 26 live promotions went to crypto patches (A8 M1), a class that converted 2 hits in 5,071 attempts.
+
+**Built (f78a2f37).**
+- `focus_allocator`:
+  - `d_probability` gives P(v_shadow > v_weakest). Each side has a Beta posterior on its judged passes per recut attempt, with the prior centred on its class's pooled rate. The class is the id's first segment, and only measured evidence is pooled.
+  - The constants are N0 500 attempts, the bar 0.80 and a class-rate floor of 1e-4. Each was chosen a priori in scripts/mc_f183_shadow_comparator.py and ruled with d. A test pins them, and this arithmetic, to that script's `_beats("d")`.
+  - If either side is UNMEASURED, or the shadow has no counted attempt, nothing is promoted and the row says so. d never falls back to (a).
+- Each SHADOW_CHALLENGE row carries:
+  - d's verdict;
+  - (a)'s recorded verdict;
+  - both sides' finds, passes and attempts.
+
+  (a) lives only in that text. It is never written as a SHADOW_PROMOTION, so the F170 applier, H32 and the failure-learning line cannot read it as a win. The row keeps the substring "shadow yield X vs weakest focused Y" that research/measure_f183_comparators.py parses.
+- Plumbing:
+  - `PresenceRecord.n_passes`. None means UNMEASURED, and a store written before this build loads as None. STORE_VERSION is unchanged, since the field is additive.
+  - The recut counts outcomes starting "judged: PASSED". Attempts and hits are unchanged.
+  - `presence.patch_pass_counts` folds passes per patch. One record without a count makes the whole patch UNMEASURED.
+  - `PatchEvidence.passes` and `pass_attempts` are read by nothing in the index. CL-729's terms are untouched.
+  - `run_prospecting`'s fold carries the passes.
+  - `cold_start.seeded` now uses `dataclasses.replace`. Its field-by-field rebuild had dropped any field it did not list (pre-mortem 1 of the note). Passes are never seeded.
+- H32 (`learning_health.shadow_eras`) and `failure_learning.shadow_line` now read the share since the first d row, with the (a) era beside it, never pooled.
+- `data/prospecting/shadow_preregistration.md` gains a dated d section: the constants with their R1 basis, the (a) record, and the KC4 rule. Adopting d is one trial. Reading the recorded disagreement to re-rule the comparator is a NEW trial, its count fixed before the read.
+
+**What the mechanism does that the check does not require (R3).** Each challenge row keeps both sides' counts, not just the two verdicts. So a later reader can see conversion move in any patch, and see the N under any rate, without re-scanning bg_progress at that tick's state. No test needs this; the ruling's "visible" does.
+
+**Measured (derived from data).** The new recut, run read-only on the live root's data/loop_state/bg_progress.jsonl, gives 8,353 records, 19,703 attempts, 13,971 hits and **40 passes**. That matches the note's §3, which counted 40 passes in 17,885 mapped attempts plus 1,794 attempts on unmapped instruments, with the rows added since. The note's hindsighted re-decision stands: d and (a) disagree on 36 of 98 past challenges, and in 66 of 98 neither side has a pass, so d is mostly the class prior today. The ruling accepted that.
+
+**Proof.**
+- **Plants:** tests/test_cl718_comparator_d.py, 18 tests. They are RED on 9bfe70df (the new API did not exist) and GREEN after. The plant/twin pairs:
+  - d refuses the crypto shadow (a) promotes, and promotes the converting equity shadow;
+  - the seed carries passes, and still seeds only looks, finds and spend;
+  - an old store reads UNMEASURED, and the recut counts passes;
+  - an (a)-only win is never applied next tick, and a d win is;
+  - the shipped verdict equals the sim's `_beats("d")` on 400 random draws.
+- **Two fixtures moved, by function identity, so they still exercise promotion under d:** `test_f170_shadow_promotion_applied._evidence` and `test_prospecting_allocation._evidence` gain pass counts. The semis patch converts 9 in 500 where the weakest has 0. The same file's `test_a_promoted_patch_already_focused_by_the_index_changes_nothing` gains the same counts on its in-test PatchEvidence. No test was removed: the affected set read 63 collected and 63 passed before, and 81 and 81 after (18 new).
+- **No new simulation:** the constants were chosen and ruled in A8's sim, and the shipped path is pinned to it. The break-test of the ADDED record is the note's §7. Its one break: verdicts alone would invite re-ruling from a rate on N = 0. It was fixed by carrying the counts and naming the reading a future KC4 trial.
+
+**Suite.** Focused (`tools/suite_time.py focused --scanners`, test-select-4 direct, 68 files, with the loop census): **1119 collected, 1117 passed, 2 failed**. Both failures are red at HEAD in files this build does not touch:
+- `tests/test_git_env_census.py::test_no_unscrubbed_git_site_and_no_git_dir_setter_in_the_tree`: SCRATCH_UNSCRUBBED at scripts/mc_cl737.py:96 (A10), tests/test_cl754_submit_cost.py:23, tests/test_cl755_eol_guards.py:85 and :128, and tests/test_cl750_sitting_root.py:86 and :103. The last file is A2's own, from the CL-750 build (cb7dae30).
+- `tests/test_cost_registry_conformance.py::test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory`: a cost rate in adaptive_apex/research/premium_stage.py, A3's 3a63595e under F176.
+
+Both are reported to amos-assistant for the door.
+
+**Live.** The standing loops run the release, so d decides only after Hussain's next adoption. The first tick on the new code writes n_passes into the presence store, in parallel with that tick's own allocation. So that one tick reads the old store and promotes nothing, with every challenge row saying UNMEASURED. That is by design, and it is never zero.
+
+**Learn (step 23).** The seed's field-by-field rebuild would have silently dropped the new counts before the allocator saw them. Any new field on a dataclass that a helper rebuilds needs a plant on the carry, not only on the reader.
+
+LEFTOVERS: the CL-718 fold turn (CL_DISPOSITION 718, FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-718`
+LEFTOVERS: the census red at tests/test_cl750_sitting_root.py:86 and :103 is A2's own, from CL-750, not yet logged through the door — `CL-750`
+
+RULINGS: none owed. d and its constants are RULED (13089836, through f98b5b4d), and the split is ruled (0ba0a135). PROVISIONAL: none.
+
+FILES. `adaptive_apex/prospecting/focus_allocator.py`, `adaptive_apex/prospecting/presence.py`, `adaptive_apex/prospecting/presence_seeding.py`, `adaptive_apex/prospecting/attention_index.py`, `adaptive_apex/prospecting/cold_start.py`, `scripts/run_prospecting.py`, `adaptive_apex/health/learning_health.py`, `adaptive_apex/reporting/failure_learning.py`, `data/prospecting/shadow_preregistration.md`, `tests/test_cl718_comparator_d.py`, `tests/test_f170_shadow_promotion_applied.py`, `tests/test_prospecting_allocation.py`, `research/R-CL718-comparator-d-build.md`, `MILESTONE_LEDGER.md` (this addendum).
