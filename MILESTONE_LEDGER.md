@@ -105234,3 +105234,11 @@ FILES: tests/test_claude_md_makes_no_stale_claims.py; tests/test_f58_live_stores
 RULINGS: none outstanding. R-CL733-1 is ruled (0ba0a135) and built as ruled. The unbounded tipping point is a new item for the four steps and is not asked here.
 
 FILES. `adaptive_apex/health/milestone_score.py`, `tests/test_cl733_1_stopped_series.py` (new), `tests/test_f53_milestone_score.py` (`ALLOWED_READERS`), all 493d2f04; `tools/fold_clusters.py` (f384c32c); `research/R-CL733-1-defer-four-step.md` and `research/R-CL733-1-agree_s4.py` (ddbd94cb); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-11-17 (session A4) — addendum 1294's LEFTOVERS block, one line per item, and the door rows it needed (CL-825 and CL-826, repo 13a0d9db, vault 11e318af):*
+
+LEFTOVERS: Rule A's reader blocks MET under a steady flow of in-wait proposals, the unbounded tipping point the ruling note 0ba0a135 sent back as its own item (F53, owner A10) — `RULING CL-825`
+LEFTOVERS: the board has no verb to correct a row_moved target, so the three corrective events went through the ledger's private append (F91, owner A2) — `CL-826`
+LEFTOVERS: tests/test_cost_coverage.py's registered-count pin, 18 to 50 after CL-694, written uncommitted in wt-A4 and waiting for this session's clear (F128) — `CL-823`
+LEFTOVERS: a raised row with no horizon_bars is never bounded, so the universe class waits as before and resolves UNRESOLVABLE at its horizon — `LIMIT — by design, fail closed`
+LEFTOVERS: S4 reads UNMEASURED in about 78% of fair worlds at a 10% stop rate, stated to Hussain with the ruling — `LIMIT — a measured price, ruled with S4 (0ba0a135)`
