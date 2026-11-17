@@ -361,6 +361,20 @@ NAMED_UNDEFINED: Tuple[str, ...] = (
     "nightly_health_checker",
 )   # research_leg left this list when role 4 was entered (ruled 7ed71b49); live_review when role 3 was (e7e94174)
 
+#: F149 / CL-763: a session's DECLARED name -> the agent role it runs, for the roles whose session has a fixed name
+#: in its ruling. The shell hook reads it to record a write form the role may not run
+#: (`shell_law.role_breaches`). One entry per ruling that names the session: live-review is role 3's own words,
+#: "the MONITOR AND ANALYST (session live-review)" (e7e94174). A declared name is not an identity (ARCH-06 §28.G):
+#: a session renamed records nothing. A role is added here when its ruling names its session, never by guess.
+SESSION_ROLES: Dict[str, str] = {
+    "live-review": "live_review",
+}
+
+
+def role_of_session(name: Optional[str]) -> Optional[str]:
+    """The agent role a declared session name runs, or None when no ruling maps it."""
+    return SESSION_ROLES.get(str(name).strip()) if name else None
+
 #: The seven agent roles of the approved set, by registry key, in its order (role 3, monitor and analyst, is
 #: the session live-review). Each is either defined in ROLES or named in NAMED_UNDEFINED, never neither.
 ROLE_SET: Tuple[str, ...] = (

@@ -95,11 +95,53 @@ def heartbeat(live, event: dict, *, now: _dt.datetime, marker_dir=None) -> None:
         pass
 
 
+def _vault_root():
+    try:
+        from adaptive_apex.governance import vault_path
+        return str(vault_path.vault_root())
+    except Exception:                       # noqa: BLE001 - no vault: its paths are not judged
+        return None
+
+
+def role_lane(event: dict, *, command: str, cwd: str, live: str, vault, env, sessions_dir, at: str,
+              tool: str) -> list:
+    """F149 / CL-763: the rows recording each write form the calling session's agent ROLE may not run, already
+    appended. Report-only, by role 3's ruling (e7e94174): this lane never sets the exit code. The session is
+    resolved only when the command writes, so a read costs a tokenize. Its own failure is counted as a hook
+    error and never touches the judgement."""
+    try:
+        from adaptive_apex.governance import agent_roles as AR, shell_law as SL
+        forms = SL.write_forms(command, cwd, live=live, vault=vault)
+        if not forms:
+            return []
+        session, source = SL.declared_session(event, env, sessions_dir=sessions_dir)
+        key = AR.role_of_session(session)
+        if key is None or key not in AR.ROLES:
+            return []
+        breaches = SL.role_breaches(forms, AR.ROLES[key])
+        if not breaches:
+            return []
+        rows = SL.role_rows(breaches, agent_role=key, command=command, at=at, session=session,
+                            session_id=event.get("session_id"), session_source=source, tree=_toplevel(cwd),
+                            cwd=cwd, tool=tool)
+        SL.append_rows(live, rows)
+        return rows
+    except Exception as e:                  # noqa: BLE001 - the lane records; it never stops a call
+        try:
+            from adaptive_apex.governance import shell_law as SL
+            SL.append_rows(live, [SL.hook_error_row(at=at, error="role_lane:" + type(e).__name__, tool=tool,
+                                                    session_id=event.get("session_id"))])
+        except Exception:                   # noqa: BLE001
+            pass
+        return []
+
+
 def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_dir=None,
-           estate=None, marker_dir=None) -> tuple:
+           estate=None, marker_dir=None, vault=None) -> tuple:
     """(exit code, stderr text, rows written). Pure but for the record appends.
     `estate` is the estate's live tree, by default the one this script is in.
-    Every call inside the estate beats first (F151 / CL-633)."""
+    Every call inside the estate beats first (F151 / CL-633). `vault` is the
+    vault's root for the role lane, by default the resolver's."""
     from adaptive_apex.governance import live_root, shell_law as SL
     env = os.environ if env is None else env
     sessions_dir = SL.SESSIONS_DIR if sessions_dir is None else sessions_dir
@@ -123,8 +165,11 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
         j = SL.Judgement()
     j.matches.extend(SL.trap_judgement(tool, tool_input, on=at[:10],
                                        read_file=lambda p: _read_source(p, cwd)).matches)
+    lane = role_lane(event, command=command, cwd=cwd, live=live,
+                     vault=_vault_root() if vault is None else vault, env=env, sessions_dir=sessions_dir,
+                     at=at, tool=tool) if tool in SHELL_TOOLS else []
     if not j.matches:
-        return 0, "", []
+        return 0, "", lane
     mode = SL.mode_for(j, at[:10])
     session, source = SL.declared_session(event, env, sessions_dir=sessions_dir)
     rows = SL.rows_for(j, command=command, mode=mode, at=at, session=session,
@@ -135,8 +180,8 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
     except Exception:                       # noqa: BLE001 - a lost row never unblocks a refusal
         pass
     if mode == SL.REFUSE:
-        return 2, SL.refusal_text(j, mode), rows
-    return 0, "", rows
+        return 2, SL.refusal_text(j, mode), rows + lane
+    return 0, "", rows + lane
 
 
 def count_error(exc: BaseException, event, now: _dt.datetime, live=None) -> None:

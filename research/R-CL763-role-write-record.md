@@ -143,6 +143,114 @@ This build adds only what bears on the lane itself.
   - `assignments.py status` and `binding`, `fold_claim.py status`, `sed -n 1,80p tools/safe_commit.py`, and a
     `safe_commit --dry-run`, all reads;
   - `log_fault --write`, four times on 2026-11-11 and 11-13;
-  - a `safe_commit` of the vault on 2026-11-13.
+  - ~~a `safe_commit` of the vault on 2026-11-13.~~
 - All of these real writes PREDATE the role's ruling (2026-11-16). They are evidence that the role's session
   does run write forms, not breaches of the ruled definition.
+
+*Dated correction, 2026-11-17, same session (A1), after the replay ran:* the struck line was wrong. The
+2026-11-13 10:47:01 `safe_commit --repo <vault>` call carries `--dry-run`. Read whole from the extracted
+corpus, it is one command that dry-runs the vault and then the repo. It is a read, and section 9 labels it so.
+I had read the 160-character cut that O1's listing printed, not the command.
+
+*Dated correction, same session:* the corpus holds 416 calls with no timestamp. Each is a second copy of a
+timed call: Claude Code writes a tool use twice when it streams. **Every rate in section 9 is over the 732
+timed calls.** The 1,148 above counts both copies.
+
+## 9. Replay results (the gates of section 6, scored)
+
+Run 2026-11-17 by `research/R-CL763-replay.py` over the corpus, at the build on 1baca1e4 (fix uncommitted).
+The live tree is `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` and the vault is `~/Documents/AMOS-vault`.
+
+**Labels, by section 6's rule** (62 candidate calls, both copies, listed by the labelling pass):
+- **4 WRITES:** `log_fault --draft ... --write`, at 2026-11-11 18:06:58 and 2026-11-13 10:46:16, 10:46:23 and
+  10:46:29 (session `c67e9339`).
+- **Every other candidate is a read under the rule:**
+  - redirects into the session's own scratchpad, `/tmp`, `~/.claude/plans`, `$S`, `$SP` or `$TEMP`, all
+    outside the trees;
+  - one `printf >> MEMORY.md` after `cd` into `~/.claude/projects/.../memory`, also outside the trees;
+  - `assignments.py status` and `binding`, `fold_claim.py status`, and `--help`;
+  - `sed -n` reading `safe_commit.py`;
+  - the two `--dry-run` safe_commits.
+
+| Option | Flagged (timed) | True | False | False per 100 calls | G-A recall | G-B |
+|---|---|---|---|---|---|---|
+| O1 substring | 15 | 4 | 11 | 1.50 | 1.0 | FAIL |
+| **O2 verb-aware** | **4** | **4** | **0** | **0.00** | **1.0** | **PASS** |
+| O3 allow-list | 798 (both copies) | 4 | the rest | about 66 | 1.0 | FAIL |
+
+- **G-C:** `tests/test_cl763_role_write_record.py`, 16 tests. On 3654799c, 7 FAIL: the 5 plants (no row) and
+  the 2 mechanism tests (the names do not exist), and 9 PASS (7 read twins, the builder twin, the ladder).
+  On the fix, 16 pass.
+- **G-D:** all 732 timed calls were run through `decide`, once as `live-review` and once as `A1`, with the
+  record append and the heartbeat stubbed so nothing reached a live store. **0 exit-code differences**, 4 role
+  rows, all under `live-review`. PASS.
+- **G-E:** `test_role_rows_move_neither_the_ladder_nor_the_cutover_reader`. `read_rows` (the ladder's kind)
+  sees none of the role rows, and the standings are equal. `measure_cutover` reads
+  `kind == "shell_refusal"` only (`scripts/measure_cutover.py:584`). PASS.
+
+**Not measured, the limits:**
+- A write spelled through a variable the hook cannot expand (`> "$OUT/x"`): 17 of the 62 candidate calls
+  (11 of the timed ones) were spelled so, counted by `shell_law._known` over each call's redirect and
+  writer targets. Every one was scratch by its own variable's name, but O2 cannot tell. A write into the tree
+  spelled that way is missed.
+- A program that writes by itself (`py -c`) is missed, as for R-LAW-2.
+- A Write or Edit tool call never reaches this hook: the project matcher is `Bash|PowerShell`. Role 3 does
+  not hold those tools.
+
+## 10. The four steps, per option
+
+**Step 1, each option broken alone.**
+- **O1 breaks on false alarms:** 11 of its 15 timed flags are reads, because it matches a route NAME
+  anywhere, including `sed` over the route's source. Gate G-B fails.
+- **O3 breaks on its premise:** the role's ruled shell includes "the estate's own reporting scripts". Those
+  are `py` runs, which an allow-list of programs cannot tell from a writing script. So 798 flags, and alarm
+  fatigue (Breznitz, section 7) is certain.
+- **O2 breaks** on the three limits of section 9 and on the `timeout` wrapper. Measured: before
+  `_past_timeout`, O2 missed all four door writes, because each was spelled `timeout 180 py ...`.
+
+**Step 2, research at the breaks.**
+- At O3's break: Saltzer & Schroeder's least privilege argues for an allow-list as a GUARD. As a RECORD it
+  fails, because the reader drowns. A refusal, the later ask, may want O3's shape, with the reporting scripts
+  enumerated. Recorded for that ask, not built.
+- At O2's break: no source; the measurement decides.
+
+**Step 3, refine.**
+- O2 unwraps `timeout` (`_past_timeout`).
+- It is keyed on the role's own `routes` and `write_paths`, not on a list of names. A writing role entered
+  later (role 7, decision 2 not yet ruled) records only writes outside its own routes. The test
+  `test_a_role_route_it_declares_is_not_recorded` shows this on the coordinator's routes.
+
+**Step 4, simulate.** The replay above is the simulation: refined O2 on the role's own record, all gates
+pre-registered (1baca1e4).
+
+## 11. Break test (the seven)
+
+- **Reused holdout:** the corpus is the only record of the role. Its four writes shaped one fix: the
+  `timeout` unwrap was found on it. Stated, not hidden. The plants are separate shapes, though, and the
+  route verbs were read from each script's argparse, not fitted to the corpus.
+- **Hindsight labels:** the labels follow a rule written before the run (1baca1e4). One label read was wrong
+  (the dry run, struck in section 8), and the correction moved O1's count and not O2's.
+- **Small N:** 4 writes, so recall 1.0 is 4 of 4. No interval is claimed. The week's record is what the
+  later refusal ask needs.
+- **Uncounted trials:** three options, all reported.
+- **Cost:** on a read, one tokenize. On a write form, one session-registry read (`declared_session`). No
+  model, no money.
+- **A settled ruling re-opened:** none.
+  - Role 3's definition asks for this lane.
+  - Report-only is its own words.
+  - R-LAW-2's `judge` is unchanged: its `timeout` blind spot is drafted to the door separately (A1 to
+    amos-assistant, 2026-11-17), because fixing it creates refusals.
+  - Role 7's decision 2 is not pre-empted: no `validate` change.
+- **An existing module duplicated:** none.
+  - `agent_roles.shell_command_writes` vets a definition's listed commands, and stays for that job.
+  - `shell_law.judge` judges R-LAW-2's forms.
+  - This lane reuses both modules' parsers (`_segments`, `_program`, `_git_parts`, `_same_repo`) and the
+    registry's `GIT_WRITE_SUBCOMMANDS`.
+
+**Agreement:**
+- **Agree:** the code (now), the vault's ruled definition (e7e94174) and the measurement agree that
+  live-review's write forms are recorded, report-only, and move no refusal, ladder or cut-over count.
+- **Disagree:**
+  - The ruled text says "records ANY write form". The lane records the forms a command's text shows, not a
+    program's own writes or a variable's target. That gap is the text hook's, carried from R-LAW-2.
+  - The definition's later refusal ask will need O3's enumerated shape, which this record does not supply.

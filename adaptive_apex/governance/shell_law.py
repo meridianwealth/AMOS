@@ -523,6 +523,272 @@ def mode_on(on: str) -> str:
     return REFUSE if on >= ENFORCE_FROM else REPORT
 
 
+# ------------------------------------------------------------------ the role lane (F149 / CL-763)
+#: Role 3's ruled definition (e7e94174) names this lane as its enforcement: "the PreToolUse hook's report-only
+#: lane (R-LAW-2) records any write form from this role, for the week's record. Making that a refusal is a later
+#: ask." So a role row is ALWAYS mode REPORT, never joins `Judgement.matches` (whose mode is REFUSE since
+#: ENFORCE_FROM) and is its own KIND: the sanction ladder and `scripts/measure_cutover.py` read `shell_refusal`
+#: rows only, and a recorded write must move neither. `research/R-CL763-role-write-record.md` carries the replay.
+ROLE_WRITE_KIND = "role_write"
+ROLE_CLAUSE = ("CL-763; role definitions in agent_roles.ROLES, role 3 e7e94174: the report-only lane records any "
+               "write form a role may not run")
+
+#: The estate's write routes and the verbs of each that WRITE. A route script not listed writes only through its
+#: own `--write` flag. Read from each script's own argparse on 2026-11-17 (A1); `None` means every call writes
+#: unless it is a `--dry-run`.
+_ROUTE_VERBS = {
+    "safe_commit.py": None,
+    "fold_claim.py": ("claim", "release", "reverify"),
+    "assignments.py": ("hand", "rebind", "bind", "report", "release", "ruled", "withdraw", "move"),
+    "close_queue.py": ("submit", "cancel", "run"),
+    "worktree.py": ("add", "remove", "rebind", "sync", "clear", "gate"),
+    "release.py": ("build", "verify", "inventory", "adopt", "rollback", "genesis"),
+    "fix_loop.py": ("take", "prove", "diagnose", "contract", "read", "record", "progress"),
+}
+#: Programs that write the paths they are given, and the PowerShell options that name such a path.
+_FILE_WRITERS = {"tee", "rm", "rmdir", "mv", "cp", "mkdir", "touch", "set-content", "sc", "out-file",
+                 "add-content", "ac", "remove-item", "ri", "del", "erase", "new-item", "ni", "copy-item", "cpi",
+                 "copy", "move-item", "mi", "move"}
+_PS_PATH_OPTS = {"-path", "-filepath", "-literalpath", "-destination"}
+#: git subcommands whose READ forms share the verb: (the flags that make it read, whether a bare call reads).
+_GIT_READ_FORMS = {"branch", "tag", "stash", "config", "worktree", "notes", "remote"}
+
+
+@dataclass(frozen=True)
+class WriteForm:
+    form: str               # "git", "route" or "file"
+    what: str               # the git subcommand, the route script, or the written path
+    segment: str
+
+
+_DURATION = re.compile(r"^\d+(\.\d+)?[smhd]?$")
+
+
+def _past_timeout(prog: Optional[str], args: List[str]) -> Tuple[Optional[str], List[str]]:
+    """`timeout [-k D] [-s SIG] DURATION cmd ...` runs `cmd`: measured, live-review wrapped 35 of its 732
+    timed shell calls this way, all four of its door writes among them (CL-763 replay). `_program`'s wrappers do not take an argument, so this one is
+    unwrapped here (CL-763; `judge` has the same blind spot, drafted to the door as its own row)."""
+    while prog == "timeout":
+        k = 0
+        while k < len(args) and args[k].startswith("-"):
+            k += 2 if args[k] in ("-k", "-s", "--kill-after", "--signal") else 1
+        if k < len(args) and _DURATION.match(args[k]):
+            k += 1
+        prog, args = _program(args[k:])
+    return prog, args
+
+
+def _py_script(args: List[str]) -> Tuple[Optional[str], List[str]]:
+    for k, a in enumerate(args):
+        if a.endswith((".py", ".pyw")) and not a.startswith("-"):
+            return a.replace("\\", "/"), args[k + 1:]
+        if a in ("-c", "-m") or a == "-":
+            return None, []
+    return None, []
+
+
+def _route_writes(script: str, args: List[str]) -> bool:
+    if any(a in ("--help", "-h") for a in args):
+        return False
+    name = script.rsplit("/", 1)[-1].lower()
+    verbs = _ROUTE_VERBS.get(name, ())
+    if verbs is None:
+        return "--dry-run" not in args
+    if verbs:
+        first = next((a for a in args if not a.startswith("-")), None)
+        return first in verbs
+    return "--write" in args
+
+
+def _git_writes(sub: str, rest: List[str]) -> bool:
+    from adaptive_apex.governance.agent_roles import GIT_WRITE_SUBCOMMANDS
+    if sub not in GIT_WRITE_SUBCOMMANDS and sub != "remote":
+        return False
+    if sub not in _GIT_READ_FORMS:
+        return True
+    flags = [a for a in rest if a.startswith("-")]
+    pos = [a for a in rest if not a.startswith("-")]
+    if sub == "branch":
+        if any(f in ("-d", "-D", "--delete", "-m", "-M", "--move", "-c", "-C", "--copy", "-f", "--force",
+                     "-u", "--set-upstream-to", "--unset-upstream") for f in flags):
+            return True
+        listing = any(f in ("-l", "--list", "-a", "--all", "-r", "--remotes", "-v", "-vv", "--show-current",
+                            "--contains", "--merged", "--no-merged", "--points-at") or f.startswith("--format")
+                      for f in flags)
+        return bool(pos) and not listing
+    if sub == "tag":
+        if any(f in ("-d", "--delete", "-a", "-s", "-f", "--force", "-m", "-F") for f in flags):
+            return True
+        return bool(pos) and not any(f in ("-l", "--list", "--contains", "--points-at") for f in flags)
+    if sub == "config":
+        if any(f.startswith(("--get", "--list")) or f == "-l" for f in flags):
+            return False
+        return len(pos) >= 2 or any(f.startswith(("--unset", "--add", "--replace", "--edit", "-e",
+                                                   "--rename-section", "--remove-section")) for f in flags)
+    if sub == "remote":                     # bare `git remote` and `-v` list; show and get-url read
+        return bool(pos) and pos[0].lower() not in ("show", "get-url")
+    reads = {"stash": ("list", "show"), "worktree": ("list",), "notes": ("list", "show")}[sub]
+    if not pos:                             # a bare `git stash` pushes; bare worktree and notes read
+        return sub == "stash"
+    return pos[0].lower() not in reads
+
+
+def _inside(path: str, root: Optional[str]) -> bool:
+    if not root:
+        return False
+    p, r = _canon(path), _canon(root)
+    return p == r or p.startswith(r.rstrip("\\/") + os.sep)
+
+
+def _in_trees(path: str, here: str, live: Optional[str], vault: Optional[str]) -> bool:
+    """Whether a written path lies in the live tree, a worktree of it, or the vault. A path spelled through a
+    variable the hook cannot expand is not judged (the limit carried with R-LAW-2's `_known`)."""
+    if not path or not _known(path) or path.lower() in ("/dev/null", "nul", "$null", "null"):
+        return False
+    full = os.path.join(here, os.path.expanduser(path.replace("\\", "/")))
+    if _inside(full, live) or _inside(full, vault):
+        return True
+    d = os.path.dirname(os.path.abspath(full))
+    while d and not os.path.isdir(d):
+        up = os.path.dirname(d)
+        if up == d:
+            return False
+        d = up
+    return _same_repo(d, live)
+
+
+def _redirect_targets(segment: str) -> List[str]:
+    """Each file an output redirection in `segment` writes (`> f`, `>> f`, `1>f`); `2>&1` and the null device
+    write nothing."""
+    try:
+        toks = shlex.split(segment.replace(chr(92), "/"), posix=True)
+    except ValueError:
+        return []
+    out = []
+    for k, t in enumerate(toks):
+        m = re.match(r"^(\d*)(>>?)(.*)$", t)
+        if not m or m.group(1) == "2" or m.group(3).startswith("&"):
+            continue
+        target = m.group(3) or (toks[k + 1] if k + 1 < len(toks) else "")
+        if target and not target.startswith("&"):
+            out.append(target)
+    return out
+
+
+def _file_targets(prog: str, args: List[str]) -> List[str]:
+    if prog == "sed":
+        if not any(a == "-i" or (a.startswith("-i") and not a.startswith("--")) or a.startswith("--in-place")
+                   for a in args):
+            return []
+        return [a for a in args if not a.startswith("-")][1:]
+    if prog not in _FILE_WRITERS:
+        return []
+    low = [a.lower() for a in args]
+    named = [args[k + 1] for k, a in enumerate(low) if a in _PS_PATH_OPTS and k + 1 < len(args)]
+    if named:
+        return named
+    skip, pos = False, []
+    for a in args:
+        if skip:
+            skip = False
+            continue
+        if a.startswith("-"):
+            skip = a.lower() in ("-value", "-itemtype", "-encoding", "-t", "--target-directory")
+            continue
+        pos.append(a)
+    if prog in ("cp", "copy", "copy-item", "cpi"):
+        return pos[-1:]
+    return pos
+
+
+def write_forms(command: str, cwd: str, *, live: Optional[str], vault: Optional[str] = None,
+                depth: int = 0) -> List[WriteForm]:
+    """Every WRITE form in `command`, read as the shell would run it from `cwd`: an estate route run with a
+    writing verb, a writing git subcommand on the live tree, a worktree of it or the vault, and a file written
+    by redirect or by a writing program inside those trees. Role-agnostic: `role_breaches` keys it on a role.
+    A program that writes by itself (`py -c "open(p, 'w')"`) is invisible here, as it is to `judge`."""
+    out: List[WriteForm] = []
+    here = str(cwd)
+    live = str(live) if live is not None else None
+    for _sep, seg in _segments(_without_bodies(command or "")):
+        toks = _tokens(seg)
+        if toks is None:
+            toks = seg.split()
+        prog, args = _past_timeout(*_program(toks))
+        if prog is None:
+            continue
+        if prog in ("cd", "set-location", "sl", "pushd", "chdir") and args:
+            here = os.path.join(here, os.path.expanduser(args[-1]))
+            continue
+        cut = seg[:SEGMENT_CHARS]
+        for target in _redirect_targets(seg):
+            if _in_trees(target, here, live, vault):
+                out.append(WriteForm("file", target, cut))
+        if prog == "git":
+            where, sub, rest = _git_parts(args, here)
+            if sub and _git_writes(sub, rest) and _known(where) and \
+                    (_same_repo(where, live) or _inside(_toplevel(where) or "", vault)):
+                out.append(WriteForm("git", sub, cut))
+        elif prog in ("python", "python3", "py", "pythonw") or prog.startswith("python3."):
+            script, rest = _py_script(args)
+            if script and _route_writes(script, rest):
+                out.append(WriteForm("route", script, cut))
+        else:
+            for target in _file_targets(prog, args):
+                if _in_trees(target, here, live, vault):
+                    out.append(WriteForm("file", target, cut))
+        if depth < 3:
+            for inner in _inner_scripts(prog, args):
+                out.extend(write_forms(inner, here, live=live, vault=vault, depth=depth + 1))
+    return out
+
+
+def role_breaches(forms: Sequence[WriteForm], role) -> List[WriteForm]:
+    """The write forms `role` (an `agent_roles.AgentRole`) may not run: every one, except a route the role
+    itself declares in `routes`, or a file under one of its `write_paths`. A read-only role declares neither,
+    so every write form it runs is a breach (role 3, e7e94174)."""
+    routes = [str(r).replace("\\", "/").lower() for r in (role.routes or ())]
+    paths = [str(p).replace("\\", "/").lower().rstrip("/") for p in (role.write_paths or ())]
+    out = []
+    for f in forms:
+        what = f.what.replace("\\", "/").lower()
+        if f.form == "route" and any(what == r or what.endswith("/" + r) or r.endswith("/" + what) for r in routes):
+            continue
+        if f.form == "file" and any(what == p or what.startswith(p + "/") or ("/" + p + "/") in what
+                                    for p in paths):
+            continue
+        out.append(f)
+    return out
+
+
+def role_rows(breaches: Sequence[WriteForm], *, agent_role: str, command: str, at: str, session: Optional[str],
+              session_id: Optional[str], session_source: str, tree: Optional[str], cwd: str,
+              tool: str) -> List[dict]:
+    digest = hashlib.sha256((command or "").encode("utf-8")).hexdigest()
+    return [{"kind": ROLE_WRITE_KIND, "at": at, "on": at[:10], "mode": REPORT, "clause": ROLE_CLAUSE,
+             "agent_role": agent_role, "session": session, "session_id": session_id,
+             "session_source": session_source, "tree": tree, "cwd": cwd, "tool": tool,
+             "form": f.form, "what": f.what[:SEGMENT_CHARS], "segment": f.segment, "command_sha256": digest,
+             "id": f"{digest[:12]}-r{k}"} for k, f in enumerate(breaches)]
+
+
+def read_role_rows(live, *, since: str = "") -> List[dict]:
+    p = record_path(live)
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    out = []
+    for line in _jsonl_rows.lines(text.splitlines()):
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("kind") == ROLE_WRITE_KIND and str(r.get("on") or "") >= since:
+            out.append(r)
+    return out
+
+
 def refusal_text(j: Judgement, mode: str) -> str:
     """The stderr a refused command returns to the model: the clause, never a
     command to run instead beyond the rule's own route."""

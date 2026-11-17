@@ -104560,3 +104560,61 @@ LEFTOVERS: CL-676 steps 3 to 5 (the runner step, the close-runner identity, the 
 RULINGS: none owed. CL-676 is ruled (ledger 1493bd2b).
 
 FILES: adaptive_apex/governance/fold_apply.py; tests/test_cl676_fold_apply.py; research/R-CL676-close-does-the-fold.md (section "Step 2 BUILT").
+
+## Addendum 1284 — F149 CL-763 FIXED: the shell hook now RECORDS a write form run by a role that may not run it. live-review's write forms leave a `role_write` row, report-only as role 3's definition rules, and move no refusal, ladder or cut-over count (session A1, worktree wt-A1; 2026-11-17)
+
+**The row.** CL-763 (K09), re-clustered into F149 by Hussain ("yes for 2 as well", ledger 5cf43e63; board 3654799c). Role 3's ruled definition (e7e94174) names "the PreToolUse hook's report-only lane (R-LAW-2) records any write form from this role" as its enforcement. Until now nothing read the calling session's role.
+
+**The gap (R3), two halves, both needed** (research/R-CL763-role-write-record.md sections 2-3):
+- G1: no role input. Nothing mapped a declared session name to its agent role.
+- G2: no write-form judgement for a live command. `agent_roles.shell_command_writes` vets a definition's listed commands by substring, and that is its only job.
+- G3 refuted: live-review runs in the live tree under the name it was given, so the hook sees its calls.
+
+**What was built.**
+- `agent_roles.SESSION_ROLES` and `role_of_session`. Its one entry is live-review to live_review, the ruled definition's own words. A role is added only when its ruling names its session.
+- `shell_law.write_forms`: role-agnostic, per parsed segment. It finds:
+  - an estate route run with a WRITING verb, the verbs read from each route's own argparse;
+  - a writing git subcommand on the live tree, a worktree of it, or the vault, with the read forms of branch, tag, config, stash, worktree, notes and remote kept apart;
+  - a file written inside those trees, by redirect or by a writing program.
+  It unwraps `timeout N`.
+- `shell_law.role_breaches`: keyed on the ROLE. A route the role declares in `routes`, or a file under its `write_paths`, is its job. Everything else is recorded.
+- `role_rows`, `read_role_rows`.
+- `tools/hooks/pre_tool_use.role_lane`: resolves the session only when a command writes. It appends kind `role_write`, mode REPORT, never joins `Judgement.matches` and never sets the exit code. Its own failure is a `shell_hook_error` row.
+
+**What the mechanism does that the check does not require:**
+- It judges any role the map names by that role's own routes. So a writing role entered later records only writes outside its routes, without a code change (shown on the coordinator's routes in a test).
+- It is its own kind, so the sanction ladder (REFUSE rows) and `measure_cutover` (`shell_refusal` rows) are unmoved.
+
+**Pre-registered, then measured.** The gates were committed in 1baca1e4 before the replay ran. Corpus: live-review's own transcripts, 732 timed shell calls (416 untimed lines are stream duplicates). Truth labels by the stated rule: 4 writes, all `log_fault --write`, all before the role was ruled.
+
+| Option | Flagged | True | False per 100 | Gates |
+|---|---|---|---|---|
+| O1 registry substring | 15 | 4 | 1.50 | G-B FAIL |
+| **O2 verb-aware (built)** | **4** | **4** | **0.00** | **pass** |
+| O3 program allow-list | 798 (both copies) | 4 | about 66 | G-B FAIL |
+
+- G-D: 0 exit-code differences over all 732 calls, with the role attached against without.
+- G-E: ladder standings equal, and `read_rows` sees no role row.
+- Found on the way: before `_past_timeout`, O2 missed all four door writes, because each was spelled `timeout 180 py ...`.
+
+**Correction of my own, step named.** The pre-registered note's section 8 called a 2026-11-13 vault `safe_commit` a write. Read whole, the command carries `--dry-run`. I had read a 160-character cut, which is R4 step 5 skipped: the store that records what happened was there and I read a slice of it. Struck in place, with a dated correction.
+
+**Limits, stated** (note section 9):
+- A write to a path spelled through a variable is not judged: 11 of the timed candidates, all scratch by name.
+- A program's own write (`py -c`) is invisible, as for R-LAW-2.
+- Write and Edit tool calls never reach the hook (matcher `Bash|PowerShell`), and role 3 holds neither.
+- A declared name is not an identity (§28.G).
+
+**Tests.** `tests/test_cl763_role_write_record.py`, 16 tests:
+- On 3654799c, 7 failed: the 5 plants (door write, vault commit, git commit, claim, redirect into the live tree), plus the 2 mechanism tests.
+- On the fix, 16 passed. Twins: 7 reads the substring test misreads, plus a builder's commit, which leaves no row.
+- Focused (`tools/suite_time.py focused --run`, loop census included, 17 files): 406 collected, 406 passed.
+
+**Found, NOT fixed here, LOGGED by amos-assistant as CL-768 (K09, F121-AGENT-LAW-HOOKS, pooled; repo 2005174a):** R-LAW-2's own `judge` does not see a forbidden form wrapped in `timeout`. Measured: `timeout 60 git stash` gives no match, and `timeout 60 taskkill /IM python.exe` gives no match. Fixing it creates refusals, so it is its own row and not this build's.
+
+**Role 7.** Decision 1's hold was "until CL-763 is built". This landing lifts it. Entering role 7 still waits on its decision 2 (tier coordinate and the `validate` change for a writing role's listed routes), which is unruled. This build does not touch `validate`.
+
+RULINGS: none asked. Report-only is role 3's ruled words; no figure or threshold in a decision path moved.
+LEFTOVERS: R-LAW-2 judge blind to `timeout`-wrapped forms, logged and pooled for a hand `CL-768`
+LEFTOVERS: role 7 entry waits on its decision 2 (tier and the writing-role validate change), unruled `RULING CL-616`
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/shell_law.py; tools/hooks/pre_tool_use.py; tests/test_cl763_role_write_record.py; research/R-CL763-role-write-record.md; research/R-CL763-replay.py.
