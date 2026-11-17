@@ -729,3 +729,23 @@ Step 4 (pre-registered simulation) follows. It measures what condition (a) prote
 | CFA Institute, "Technical Appendix to Analysis of Active Portfolio Management" (curriculum reading, 2015 PDF, cfainstitute.org), p.3, eq. A14 | B. CFA Institute sells the CFA programme this reading belongs to; it is a textbook restatement of Grinold & Kahn, not new evidence | Fetched; text extracted from the PDF: "A slightly more complex case is the constant correlation model of Elton and Gruber (1973), where all the off-diagonal elements of the correlation matrix are the same value, ρ." Under it, breadth in A8 is (A14, N over 1 plus N-1 times rho), "so that for positive values of ρ, breadth is lower than the number of assets." | Breadth B/(1+(B-1)rho) saturates at 1/rho: at rho 0.27 four members give an effective 2.2, at 0.56 (two semis) only 1.5. **The size must be set at the correlation of the members the rule actually picks, not a universe median.** |
 | Statman (1987), *JFQA* 22(3) 353-363, "How Many Stocks Make a Diversified Portfolio?" | A | Abstract, RePEc: "a well-diversified portfolio of randomly chosen stocks must include at least 30 stocks for a borrowing investor and 40 stocks for a lending investor. This contradicts the widely accepted notion that the benefits of diversification are virtually exhausted when a portfolio contains approximately 10 stocks." | **Argues the other way:** more members than ten, not four. Its frame is risk reduction against a low-cost index fund, with smaller portfolios charged no trading cost (the search's secondary reading; not re-verified in the paper body), so it does not price a per-member fee, which is our binding constraint. It bounds our claim: 4 is a detection-power optimum under OUR fees, not a diversification optimum. |
 | Grinold (1989), *JPM*, the fundamental law (section 6, A) | A | Cited, not quoted, as before | The square-root breadth law the size run's worlds embody. |
+
+*Step 3 of the US size redo: re-measured on the ELIGIBLE names, and the size rule refined.* Measured on this tree (derived from data: daily price correlation 2021-11-17 to 2026-11-17, from the frozen `artifacts/mc_cl697_basket_selection_rho10.json`; fees from `cell_cost.registry_cost` at USD 5,000/B and own share prices, as of 2026-11-17):
+- **The 10 eligible names, 45 pairs:** mean 0.342, median 0.323, p75 0.410, max 0.707. The size run (8464447c) decided US at rho 0.3 from the 29-name median of 0.26. **The eligible median, 0.323, lies above that grid's top value.** The send-back's concern is measured: AMD-AVGO 0.564, AMD-LRCX 0.707, AVGO-LRCX 0.647.
+- **The members R-a actually picks at each B** (cheapest per sector at the fixed USD 100 price, then the cheapest overall once the 6 sectors are used):
+
+  | B | Members | Mean pairwise rho | Median member fee at N/B (bps) |
+  |---|---|---|---|
+  | 1 | AMD | — | 13.9 |
+  | 2 | + LIN | 0.272 | 16.0 |
+  | 3 | + COST | 0.285 | 18.2 |
+  | 4 | + DE | **0.269** | 20.0 |
+  | 5 | + MSFT | 0.289 | 21.9 |
+  | 6 | + TJX | 0.300 | (measured by the run) |
+  | 7 | + AAPL | **0.329** | (measured by the run) |
+  | 10 | + AVGO, CAT, LRCX | **0.342** | (measured by the run) |
+
+  R-a's sector rule keeps the co-moving semis apart up to B = 6. Beyond 6 a second name per sector enters, and rho rises above the size run's 0.3.
+- **Why 8464447c does not answer it, stated rather than argued around.** It modelled every B at one rho (0.3, reported at 0.2) and one fee median over 29 names. The truth is a rho and a fee that move with B, and for B 7 and 10 the rho is outside its grid. A written case would have to argue the direction of two moving inputs at once. A fresh run is cheaper and checkable.
+- **The refined US size rule.** US B = the option in {1, 2, 3, 4, 5, 6, 7, 10} with the smallest MDS80 (WFR, BHY q 0.05, pi 0.10), each B read at ITS OWN R-a member set's measured mean rho and ITS OWN median member fee at N/B; ties go to the smaller B. **Stress arm, reported and deciding nothing:** each B's rho + 0.1, for a timing rule whose returns co-move more than prices do.
+- fx (2) and commodity (1) are unchanged: forced by what is tradeable, not by rho.
