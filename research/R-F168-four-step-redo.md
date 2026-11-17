@@ -490,3 +490,72 @@ No break of step 1 is left without a world.
 
 **The artifact:** `artifacts/mc_f168_falling_rule.json`; the script:
 `scripts/mc_f168_falling_rule.py`. Results are reported in step 4b, citing this commit's hash.
+
+---
+
+## Step 4b — RESULTS of the pre-registered simulation (pre-registration 57fb886e; 2026-11-17 ~18:15Z)
+
+`scripts/mc_f168_falling_rule.py` was run once, as pre-registered, on seeds 7, 11 and 683 and the
+fresh seed 1870011 (`artifacts/mc_f168_falling_rule.json`).
+
+**VERDICT: KEEP F1.** The plant F3 reads RED on every seed, so the gate is valid. R1d FAILS
+clause 3 (held-step detection ≥ F1's + 0.20) at λ = 4 and λ = 6 on all four seeds, and passes
+every other clause on every seed. Seed 7 below; the other seeds agree to about ±0.02.
+
+| λ | Rule | flat false / week | held step caught | decline caught | burst false |
+|---|---|---|---|---|---|
+| 2 | F1 | 0.003 | 0.005 | 0.017 | 0.043 |
+| 2 | R1d | 0.005 | 0.054 | 0.065 | 0.040 |
+| 4 | F1 | 0.014 | 0.079 | 0.119 | 0.144 |
+| 4 | R1d | **0.007** | 0.208 (**+0.13, below +0.20**) | 0.181 | **0.065** |
+| 6 | F1 | 0.019 | 0.164 | 0.218 | 0.172 |
+| 6 | R1d | **0.008** | 0.333 (**+0.17, below +0.20**) | 0.260 | **0.068** |
+| 10 | F1 | 0.023 | 0.267 | 0.307 | 0.202 |
+| 10 | R1d | **0.009** | 0.530 (+0.26) | 0.393 | **0.076** |
+
+The stock world (W5):
+
+| Rule | healthy false / week | loss caught |
+|---|---|---|
+| F1 | 0.009 | 0.552 |
+| R1d | 0.020 | 0.841 |
+
+References: F2's flat false alarm is 0.07-0.08 and its burst false alarm 0.39-0.44. F3's flat
+false alarm is 0.32-0.46, which is the RED plant. W6 (the record): F1 and R1d flag nothing on
+stage 1, stage 3 or the ruling's example, while F2 and F3 flag the same weeks as step 1.
+
+**What this says, stated without re-deciding it.** On these worlds R1d is BETTER than F1 on
+every other measure:
+- about half the flat false-alarm rate at λ ≥ 4;
+- about half the burst false alarm;
+- more declines caught;
+- 0.84 against 0.55 on a losing stock.
+
+It catches more held steps everywhere, but not by the +0.20 margin chosen a priori at λ 4 and 6.
+**The pre-registered rule says KEEP F1, and that stands.** Lowering the margin now would be
+fitting the gate to the result, an uncounted trial (break-test item 4).
+
+**What goes to Hussain on Q1:**
+- F1 stays as built, by the pre-registered verdict.
+- R1d is recorded as a candidate that beat F1 on four of five clauses and missed the fifth's
+  margin.
+- If he wants R1d considered, that is a NEW pre-registration with its own reasoned margin,
+  counted as a second trial. It is never a re-read of this run.
+- Separately, whatever rule stands, stage 2 cannot be read until CL-817 is built.
+
+**The scenario-coverage check:** every step-1 break has a world, and each world returned a
+measurement on every seed. Nothing the research covered is missing. NIST's CUSUM was dropped
+in step 3 for its new numbers, so it is a dropped option, not an unsimulated one.
+
+### The redo's recommendations, all eight (for Hussain through amos-assistant, one by one)
+
+| Q | Recommendation | Moves the built behaviour? |
+|---|---|---|
+| Q1 CL-683 (b) | **Keep F1**, as built (step 4b). R1d is recorded as a candidate. | no |
+| Q2 CL-683 (c) | Votes as built. **A tie is broken by its rows' own loci (V6)**, then estate. Add `scripts/run_live_loop.py` to stage 3. Name the no-vote clusters in the dispatcher's line. | yes: the share 0.478 → 0.497 |
+| Q3 CL-684 (a) | Unread blocks, as built, **plus a `readings:` list** by which his reading reaches the code. | yes: a new route; nothing graduates by itself |
+| Q4 CL-684 (b) | The B1 screen as built, **plus single-class counting at the moment a function is put to him**. | yes: at the graduation ask only |
+| Q5 CL-684 (c) | C1 as built (RULED first-change). An unread waits for his reading. The 1-in-5 sampling limit is stated: 5/p items. | no |
+| Q6 CL-684 (d) | `version` stays 1, with one line saying no reader reads it. | a comment only |
+| Q7 CL-755 | Zero tolerance as built. The false refusal it caused was CL-820, fixed at the source. | no |
+| Q8 CL-755 | **G4**: refuse as built, AND write the healed blob and print the exact `--blob` line. | yes: the refusal path |
