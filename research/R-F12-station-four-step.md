@@ -472,3 +472,52 @@ own pre-registration and run before it can enter an ask (Hussain's order: refine
 - **R-CL559-1:** leave 814 standing, unchanged. M10 says today's charge flatters the station by a median of
   2.9 bp and by over 60 bp on a quarter of cells; this is descriptive, and it is the reason the re-read uses
   the ruled object.
+
+## 9. Third pre-registration: (a+), the per-change charge at the judge's running equity
+
+*Dated 2026-11-17, written and committed BEFORE any code for (a+) exists and before it runs. It refines
+section 8.1's finding, as amos-assistant directed ("option 2": run the known refinement before the asks
+go to Hussain). Not edited after its commit except by dated strike.*
+
+### 9.1 The option
+
+- **J+ = (a+) + the constant mix.** Each change d of p-bar after bar k is one order of value
+  `v = |d| x E_k`, charged `registry(v) / E_k` (per side, at the order's own value, as J).
+- E_k is the judge's OWN running equity: `E_0 = N`, then `E_k = E_{k-1} x exp(net_k)`, where net_k is the
+  judge's own net log return of bar k. It reads only the judge's own stream, never the book's, and only
+  bars up to k.
+- The ruin floor applies to E as it does to the book (0.1% of N): at or below it, the judge books the loss
+  to the floor and stops.
+- J (section 7) and T run beside it unchanged, on the same harness and cells, run day 2026-11-17, with the
+  live cache read-only.
+
+### 9.2 Metrics and decision rules, fixed now
+
+- **M1+ at 5,000 (108 IBKR cells):** J+, J and T against the book, by section 0.3's pass rule and flips.
+- **M7+:** J+ judged at N against the book at N for each N in {1,000; 2,500; 5,000; 12,500}, non-ruined
+  books, by R7's criterion: a pass share of at least 95% and a median |shortfall| of at most 1 bp a year.
+- **R9 (which is recommended to Hussain): (a+) over (a)** if ALL of these hold:
+  - at N = 5,000, J+'s M7 passes are at least J's + 5;
+  - J+'s median |shortfall| at 5,000 is lower than J's;
+  - J+'s M1+ lenient flips are no more than J's.
+
+  Otherwise **(a)** is recommended, with J+'s figures reported.
+- **RJ+:** J+ against T by section 7's RJ (at least T + 5 passes, no more lenient flips).
+- **R7+:** the claim "exact at the book's running size" is made for J+ at an N only if M7+ meets R7's
+  criterion there. Otherwise it is not made.
+
+### 9.3 Invariants and plants
+
+- **I1** (section 7's: J equals T on the 0/1 path) and **I2** (J's orders equal the book's) carried, with
+  their plants (`--plant-cm-form`, `--plant-skip-small` at 0.30).
+- **I6 frozen twin:** J+ with E held at N on every bar equals J to 1e-12 a bar.
+- **I7 causal charge:** each of J+'s per-bar charges equals `registry(|d| x E_{k-1}) / E_{k-1}`
+  recomputed independently from J+'s own emitted stream, to 1e-12. Plant `--plant-peek`: the charge uses
+  E_k, the equity after the bar it is charged in. I7 must read RED.
+- **I4** `--twice` identical. No randomness, no seeds.
+- **Void rule (section 7.2), unchanged:** a crash or a harness RED on the clean run voids it. It is
+  recorded, and a new dated pre-registration is committed before any rerun. Nothing is changed after a
+  figure is seen.
+
+Script: `scripts/mc_f12_station_refined.py --aplus --run-on 2026-11-17 --cache-dir <live cache>`.
+Record: `artifacts/mc_f12_station_aplus_2026-11-17.json`.
