@@ -2011,6 +2011,14 @@ FAULT_CLASS: Dict[str, str] = {
     # release writes a failed close that the nightly reopens: no hand can
     # return to the pool
     "CL-756": "K05",
+    # Sharia business-exclusion table has no known-case test set
+    "CL-760": "K00:design",
+    # silent paper-book day (zero fills or signals) noticed by nothing
+    "CL-761": "K07",
+    # declared delay sweep never built: signal decay unmeasured before T2
+    "CL-762": "K00:design",
+    # a ruled enforcement record, role-aware shell write report, never built
+    "CL-763": "K09",
     # mc_spawn_provenance --plant-new-field crashes on CL-544's reader refusal
     # instead of reading I6 RED
     "CL-757": "K05",

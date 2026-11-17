@@ -1562,7 +1562,7 @@ CLUSTERS = (
     Cluster(
         key="F121-AGENT-LAW-HOOKS",
         mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
-        rows=("446", "447", "448", "451", "458"),
+        rows=("446", "447", "448", "451", "458", "763"),
         founded_on=("446", "447", "448"),
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,
@@ -2116,6 +2116,33 @@ CLUSTERS = (
         files=("adaptive_apex/health/gate_measurement.py", "adaptive_apex/health/full_assurance.py"),
         tier=2,
         note="logged by amos-assistant 2026-11-16 from live-review batch 2 DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: its mechanism is the promotion line and session-to-tree binding; this is an unwired health measurement that shares only the full_assurance inventory; F86-WORK-ORDER-RETIREMENT: its mechanism is retiring health work orders; this is a measurement that never runs.",
+    ),
+    Cluster(
+        key="F194-SCREEN-KNOWN-CASES",
+        mechanism="the Sharia screen's business-exclusion table has no pinned known-case test set, so a regression in it passes every test",
+        rows=("760",),
+        founded_on=("760",),
+        files=("tests/test_instrument_screening.py", "adaptive_apex/compliance/equity_screen.py"),
+        tier=2,
+        note="logged by amos-assistant 2026-11-17 from live-review batch 3 (LF12.10), by Hussain's 'log those three as a fault'",
+    ),
+    Cluster(
+        key="F195-SILENT-BOOK-DAY",
+        mechanism="no health reading notices a day on which the paper book makes no fill or signal, so a book that stops trading reads healthy",
+        rows=("761",),
+        founded_on=("761",),
+        files=("adaptive_apex/health/store_liveness.py", "adaptive_apex/alerts/activity.py", "adaptive_apex/alerts/rules.py"),
+        tier=2,
+        note="logged by amos-assistant 2026-11-17 from live-review batch 2 (LF21.07), by Hussain's 'log those three as a fault' DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is the creation loop's cost input; this is a missing health reading on the paper book; F116-RECEIPT-CHAIN-WATCH: its mechanism is the receipt chain's integrity watch; this is a silent-trading watch; F129-TELEGRAM-ACTIVITY-FEED: it built the information feed that decides nothing; this is a detecting health reading.",
+    ),
+    Cluster(
+        key="F196-SIGNAL-DELAY-UNMEASURED",
+        mechanism="no sweep measures how a strategy's edge decays as entry is delayed, a gap the F28 block itself declares",
+        rows=("762",),
+        founded_on=("762",),
+        files=("adaptive_apex/research/creation_feedback.py",),
+        tier=2,
+        note="logged by amos-assistant 2026-11-17 from live-review batch 3 (LF02.07), by Hussain's 'log those three as a fault' DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward path: the paper running score is computed on an oversampled series, and forward evidence cannot tell a quiet strategy from a stuck engine. This row is a pre-T2 research measurement that does not exist: no sweep reads how much edge survives a delayed entry. No forward or paper series is involved..",
     ),
 )
 
