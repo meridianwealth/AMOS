@@ -401,3 +401,143 @@ an authority is bound to its artefact, and the code does that.
 
 **Sources:** each is linked in section 3's table. R-F109's and R-GIT-MULTI-AGENT's sources are cited in those
 notes, not here.
+
+## 10. The four-step method, run (2026-11-17, before any presentation)
+
+*Dated addition, 2026-11-17 (session A1).* amos-assistant's audit found that sections 1 to 9 ran only the
+break test, and only on the proposed definition. The other three steps of Hussain's order were never run:
+research at the breaks, refine, then simulate (the memory rule of 2026-11-14 behind CL-718, ledger a1a58fce).
+This section runs all four, option by option. **Where it changes section 9, section 10.5 governs.** Sections 1
+to 9 are left as they were written.
+
+### 10.1 Break test, each option on its own
+
+| Decision | Option | Where it breaks | Found by |
+|---|---|---|---|
+| 1 Definition | status quo: the owner asks | the cadence slips (10 and 13 days against weekly); NEW reds have no owner | section 2, rows 4 to 6 |
+| 1 | O1: the coordinator holds it | an hour-long build blocks its messages; its ruled definition excludes building | section 1 and Differential |
+| 1 | O2: a builder holds it | one cluster per session; a builder checks its own work | Differential |
+| 1 | O3: the role as proposed | **"the red split is read by code" is false for release gates**: on `r20261111-b88fad4`, 95 nodes failed and the carried set named only 22 of them; every earlier release had no carried set (it was ABSENT or empty before 2026-11-09). Of that release's 27 new-since-base failures, 1 is named by node in any fault row of the 2026-11-11 CL table. **So "known or new" is a judgement over prose for 73 of 95 nodes**, which is S9's risk exactly | `scripts/mc_cl616_role7_replay.py`, SP; a node-id lookup over the vault's `05-build/open-items.md` at `c7104693` |
+| 2 Tier | `coordinate` | passes (a) to (e) except one point. **The narrowed-shell check this session added in `3a92b327` refuses a writing role's own routes** (`tools/release.py build`, `adopt`). That check was written for read-only roles | `agent_roles.validate` on a draft entry, run 2026-11-17 |
+| 2 | a new tier, `operate` | changes the ruled tier list, a settled ruling (0828be04) | the record |
+| 3 Rollback | (a) on the owner's word only | never rolls back by itself: a real regression waits for him | the rule |
+| 3 | (b) break-glass on a P0 naming the current release | **every one of the 139 P0 pages on record is "daemon not running", 134 resolved within 10 minutes (median 3.6), and 59 name a release; only 4 fall within 48 h of an adoption. (b) would have rolled back on 59 transient pages, about 46 per 30 days in the bootstrap** | replay RB(b) |
+| 4 RP-REL-1 | as proposed | its classify truth must come from the CL table at each date, and before 2026-11-09 no carried set exists, so the truth is "NEW" for nearly every red. The cases test reading prose, not the role | replay SP |
+
+### 10.2 Research at the breaks
+
+A research leg, briefed with no shell and confirming it used none, fetched every source below in its run. It
+also listed the sources our CL-244 notes already hold, and did not re-grade them: Rothermel and Harrold,
+Thorve et al., Memon et al., Gligoric et al., Lam et al., and addendum 869's named-quarantine rule.
+
+**Break A: what may trigger a rollback.**
+
+| # | Source | Depth | Grade | Figure and conditions | Verbatim | Scope |
+|---|---|---|---|---|---|---|
+| A1 | Google SRE Workbook ch. 5, [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) | PRIMARY | B (Google practice; Google sells cloud) | Page at 14.4x burn over 1 h with a 5 min short window, or 6x over 6 h with a 30 min short window | "A good guideline is to make the short window 1/12 the duration of the long window." | A paging rule, not a rollback rule. It needs a SUSTAINED signal confirmed by a short window, never one event |
+| A2 | Google SRE Workbook ch. 16, [Canarying Releases](https://sre.google/workbook/canarying-releases/) | PRIMARY | B (same) | none | "The source of changes in the observed metrics should be clearly attributable to the change we are canarying"; on failure, "pause and roll back the deployment, or perhaps contact a human to help troubleshoot" | The rollback trigger is the canary against a control, not an absolute alert. A human is named as the alternative |
+| A3 | Google Cloud blog, [Canary analysis lessons](https://cloud.google.com/blog/products/devops-sre/canary-analysis-lessons-learned-and-best-practices-from-google-and-waze) | PRIMARY | B (vendor blog; promotes Spinnaker and GCP) | at least 50 points per metric; analysis "can last several hours" | "Don't compare the canary to production instances." It also keeps a "Manual Judgment After Canary Analysis" stage | Attribution needs a concurrent BASELINE. It advises running the analysis non-blocking first, to measure its false positives |
+| A4 | Google SRE Book ch. 6, [Monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) | PRIMARY | B | none | "Could the action be safely automated?" | Automate a response only where it is safe to |
+| A5 | Google Cloud CRE, [Reliable releases and rollbacks](https://cloud.google.com/blog/products/gcp/reliable-releases-and-rollbacks-cre-life-lessons/) | PRIMARY | B (vendor blog, 2017) | none | "When an error is found or reasonably suspected in a new release, the releasing team rolls back first and investigates the problem second." | **Argues for fast rollback**, done by people, on an error tied to the release |
+| A6 | AWS Well-Architected [DL.ADS.2](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.ads.2-implement-automatic-rollbacks-for-failed-deployments.html) | PRIMARY | B (vendor guidance; sells AWS) | none | rollback "prioritizes customer impact mitigation even before identifying whether the new deployment is the cause"; "Incorporate a waiting period after a deployment to closely monitor the system." | **Argues for automatic rollback before the cause is known**, but ties it to a bake period after the deploy |
+
+- **The false-positive cost of alert-triggered automation is unsourced.** The leg found no figure.
+- **The sources agree in direction:**
+  - a rollback trigger is tied to the RELEASE: a bake window after the deploy (A6), and attribution against a
+    baseline (A2, A3);
+  - it is SUSTAINED, not a single event (A1).
+- **The two that argue the other way (A5, A6) still tie the trigger to the release.** Neither speaks to transient
+  restarts, which are 134 of our 139 pages. RB(b) fails every one of these conditions.
+
+**Break B: known against new failures.**
+
+| # | Source | Depth | Grade | Figure and conditions | Verbatim | Scope |
+|---|---|---|---|---|---|---|
+| B1 | Meta Engineering, [Probabilistic flakiness](https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/) | PRIMARY | B (practitioner, self-published) | unit tests "well below 1 percent" flaky; some end-to-end suites "10 percent" | "we create a ticket for the declared owner of the test, whether it's a person or a team." | Marked per test, by a score, with an owner and a ticket |
+| B2 | Fowler, [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | PRIMARY | B (a consultancy author) | caps, e.g. "only allow 8 tests in quarantine", "no longer than a week" | "A danger here is that tests keep getting thrown into quarantine and forgotten" | A practitioner essay |
+| B3 | Habchi et al., arXiv [2112.04919](https://ar5iv.labs.arxiv.org/html/2112.04919) | PRIMARY | E (a preprint as fetched) | 14 interviews; 2 of 14 said flakiness hides buggy features | "Some practitioners may falsely label buggy and non-deterministic features as flaky tests" | Qualitative. **Argues against quarantine itself** (P6: "a potential bug is being disregarded") |
+| B4 | Haben et al., arXiv [2111.03382](https://ar5iv.labs.arxiv.org/html/2111.03382), Chromium CI | PRIMARY | E (a preprint as fetched) | false alerts are 81% of failures; a classifier recalls 92-93% of the legitimate ones | developers "stop considering failures even if some of them are caused by real faults" | One project's CI |
+| B5 | Rahman and Rigby, ESEC/FSE 2018 | SECONDARY, figures **second-hand** | E (PR) | median crash reports: 2 for builds with all tests passing, 508 for builds with any failing test (Firefox Beta) | not fetched verbatim | Correlational |
+| B6 | Micco, [Flaky Tests at Google](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html), comment thread | PRIMARY for the comment only | B | none read first-hand | "We do not currently keep accurate count of the number of times that flaky tests are really masking bugs in the code." | The rate at which flaky tests mask real bugs is unmeasured, by Google's own word |
+
+- **They agree:**
+  - a known-failure list marks EXACT tests, each with an OWNER and a ticket (B1);
+  - the list is CAPPED in size and in time (B2);
+  - a labeller under load files real failures as noise (B3, B4).
+- **None measures prose-based judging against an exact-id list.** S9 (ImpossibleBench) is the nearest
+  evidence: under pressure, an agent alters the evidence it can reach.
+
+### 10.3 Refined options
+
+- **Decision 1, refined, O3' (supersedes section 5's "Reading the reds").**
+  - A red is KNOWN only where the carried set (`config/promotion_carried.json`) names its exact node with an
+    open fault id, which is the 28.B rule the promotion gate already applies. Every other red is NEW.
+  - The operator has no judgement to make on the split. Its act on a NEW red is a fault draft to the
+    coordinator. The carried-set entry is then made by a builder or the coordinator through a reviewed commit,
+    never by the operator (S9).
+  - What this costs: on the latest release, 73 nodes need a draft or an entry before the split reads clean.
+    That is a one-time seeding; the set is shrink-only after the first promotion.
+  - **From 10.2 (B1, B2):** this is the shape practice converges on. Each entry is an exact node, and its fault
+    id carries the owner and the ticket.
+  - The one addition the research suggests is a time cap, B2's "no longer than a week". **Not proposed:** the
+    shrink-only rule and the fault's own owner already bound the list, and a time cap is a new number in a
+    gate (HALT class). It is listed here so Hussain can ask for it.
+- **Decision 2, refined.** `coordinate`, plus one registry change at entry: a WRITING role may list a shell
+  command that names a write route only if that route is one of its own declared `routes`. A read-only role
+  stays refused, as built.
+- **Decision 3, refined, option (c).** A rollback ASK, never the act. It is raised when a P0 page on one daemon
+  stays unresolved for 30 minutes AND began within 48 hours after an adoption. The ask goes to the coordinator
+  for the owner's word. Both numbers are chosen a priori in the replay script's constants.
+  - **From 10.2, the three conditions practice puts on a rollback trigger:**
+    - tied to the release by a window after the deploy (A6): the 48 h;
+    - SUSTAINED (A1): the 30 minutes. A1's 6 h burn pairs with a 30-minute short window, the same order;
+    - ATTRIBUTED against a baseline (A2, A3).
+  - **(c) has the first two and lacks the third.** So (c') adds a baseline condition: that daemon paged more in
+    the 48 h after the adoption than in its average 48 h on the previous release.
+  - (c') can only fire where (c) fires, and (c) fires on no page in the record. So on the record (c') also fires
+    on none, by construction. Its own plant is owed when it is built.
+  - **The ask, never the act, stands.** A2 names "contact a human" as the alternative, and A3 keeps a manual
+    judgement after the analysis.
+- **Decision 4, refined.** RP-REL-1's classify leg is replaced by a check that the operator reads SP(x)
+  mechanically and drafts every NEW red: an exact-match task with a computed truth. The five binding cases
+  stand. A case is added for rollback ask (c): a persistent page after an adoption.
+
+### 10.4 Simulation
+
+The simulation is `scripts/mc_cl616_role7_replay.py`. Each option is applied as a RULE to the live stores: P0
+pages, adoptions, release stamps, and the carried set as committed on each build day. There is also a
+2,000-run bootstrap of 30-day periods, resampled from the record's own page delays and adoption gaps. Plants P1
+to P4 and their twins hold. It was run on the fixed seed 616 and the fresh seed 9173.
+
+| Option | On the record | Bootstrap, pages fired per 30 days (p10, median, p90), seed 616 / 9173 |
+|---|---|---|
+| RB(a) owner's word | 0 | (0, 0, 0) / (0, 0, 0) |
+| RB(b) P0 naming the release | **59** | (39, 46, 52) / (39, 46, 53) |
+| RB(c) 30 min unresolved within 48 h of an adoption | 0 | (0, 0, 1) / (0, 0, 1) |
+
+- **TR, the weekly rule against the owner's request:** the weekly rule would have raised the ask on 2026-10-27
+  and on 2026-11-06. That is 2 and 5 days before the adoptions that ended those spans.
+- **SP(x), the exact split:** KNOWN 0 on the first eight releases (no carried set). On `r20261111-b88fad4`,
+  KNOWN 22 and NEW 73; of the gate's 27 new-since-base failures, 1 reads KNOWN.
+
+**What the simulation does NOT show:**
+- **RB(c)'s recall on a real release regression.** The record holds none, so P1 is synthetic. RB(c) firing on
+  nothing over the record is a false-alarm result, not evidence that it would catch anything.
+- **Its two parameters are a priori**, and 10.2 is where they meet the research.
+
+### 10.5 Decisions, revised (these replace section 9 for presentation)
+
+1. **The definition**, section 5 with O3''s exact split. Recommended: yes, held until the shell law records a
+   role's writes (the K09 F121 draft).
+2. **Tier `coordinate`**, with the registry change of 10.3 built at entry. Recommended: yes.
+3. **Rollback.** Two options are left:
+   - (a) the owner's word only;
+   - (c') a rollback ASK, never the act, on a P0 page that is unresolved for 30 minutes, began within 48 h after
+     an adoption, and comes from a daemon paging above its rate on the previous release.
+
+   (b) is withdrawn: the replay shows it fires on transient pages (59 on the record), and every source in 10.2
+   ties the trigger to the release.
+
+   **Recommended: (c').** Its 30 minutes and 48 h are chosen a priori, set against A1's and A6's practice. Its
+   recall on a real regression is unmeasured, because the record has none.
+4. **RP-REL-1, refined** as in 10.3. Pilot cost as section 6, chosen a priori.
