@@ -174,14 +174,25 @@ def admissible_class(asset_class: str) -> Tuple[bool, str]:
         asset_class, f"asset class {asset_class!r} carries no documented holding premium")
 
 
+def gross_hold_returns(series: Sequence[Tuple[str, float]]) -> list:
+    """[(date, log return)] of buying at the first bar and holding to the
+    last, with NO fee charged: the gross form `hold_returns` charges.
+
+    CL-829 (F176): a caller that needs the gross path (CL-765's basket member,
+    whose own N/B fee is charged separately) reads this, never `hold_returns`
+    with a zero rate written in, which is a cost rate outside the registry
+    (R-002's mechanism; the cost conformance scan)."""
+    if len(series) < 3:
+        raise HoldRouteMisuse("a hold needs at least three prices")
+    return [(series[i][0], math.log(series[i][1] / series[i - 1][1]))
+            for i in range(1, len(series))]
+
+
 def hold_returns(series: Sequence[Tuple[str, float]], *, round_trip_cost: float
                  ) -> list:
     """[(date, log return)] of buying at the first bar and holding to the last,
     one round trip charged half at each end (BATCH-006's convention)."""
-    if len(series) < 3:
-        raise HoldRouteMisuse("a hold needs at least three prices")
-    out = [(series[i][0], math.log(series[i][1] / series[i - 1][1]))
-           for i in range(1, len(series))]
+    out = gross_hold_returns(series)
     d0, r0 = out[0]
     dn, rn = out[-1]
     out[0] = (d0, r0 - round_trip_cost / 2)

@@ -355,7 +355,8 @@ class PremiumStage:
         if len(dated) < 60:
             return None
         self._dated[sym] = dated
-        self._gross[sym] = [(d, r) for d, r in hr.hold_returns(series, round_trip_cost=0.0)
+        # CL-829: the named gross form, not a cost rate of 0.0 written here
+        self._gross[sym] = [(d, r) for d, r in hr.gross_hold_returns(series)
                             if d in labels]
         self._last_px[sym] = float(series[-1][1])
         # `observe`'s contract asks only `d in labels`; a caller that passes a set of dates has no
