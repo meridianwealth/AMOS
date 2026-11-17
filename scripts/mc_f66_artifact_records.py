@@ -89,7 +89,8 @@ _GIT_ENV = git_env.scrubbed(GIT_AUTHOR_DATE="2026-10-12T00:00:00+00:00",
 
 
 def git(repo, *a):
-    subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True, env=_GIT_ENV)
+    # F118 / CL-550: the harness's OWN git (`git add -A` exited 128 under load), retried on a held file
+    git_env.run_scratch(["git", *a], cwd=repo, check=True, env=_GIT_ENV)
 
 
 def new_repo(root: Path) -> Path:
@@ -399,11 +400,16 @@ def main() -> int:
     ap.add_argument("--record", default=None, help="a NEW record path under artifacts/")
     a = ap.parse_args()
     seeds = a.seed or R24["seeds"]["fixed"]
-    with tempfile.TemporaryDirectory(prefix="mc_f66_") as t:
-        tmp = Path(t)
-        report = {"gate": "mc_f66_artifact_records", "seeds": seeds,
-                  "sim": {str(s): arm_sim(tmp, s, a.worlds) for s in seeds},
-                  "plants": arm_plants(tmp), "writer": arm_writer(tmp), "replay": arm_replay()}
+    try:
+        with tempfile.TemporaryDirectory(prefix="mc_f66_") as t:
+            tmp = Path(t)
+            report = {"gate": "mc_f66_artifact_records", "seeds": seeds,
+                      "sim": {str(s): arm_sim(tmp, s, a.worlds) for s in seeds},
+                      "plants": arm_plants(tmp), "writer": arm_writer(tmp), "replay": arm_replay()}
+    except git_env.ScratchGitError as e:   # F118 / CL-550: the harness failed, no check was decided
+        from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+        print(str(e), flush=True)
+        return HARNESS_ERROR_RC
     ok = (all(v["ok"] for v in report["sim"].values()) and report["plants"]["ok"]
           and report["writer"]["ok"] and report["replay"]["ok"])
     p = report["plants"]

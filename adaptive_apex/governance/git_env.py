@@ -166,6 +166,78 @@ def pointed(git_dir, work_tree, base: Optional[Mapping[str, str]] = None, *, liv
     return scrubbed(base, GIT_DIR=os.fspath(git_dir), GIT_WORK_TREE=os.fspath(work_tree), **extra)
 
 
+# ------------------------------------------------- a harness's OWN scratch git (F118 / CL-550, CL-627)
+#: THE GAP (R3). A gate or test that drives git in its OWN scratch repository read a git failure there as a
+#: code RED or a crash with no verdict: `unable to write file .git/objects/..: Permission denied` (mc_cl368,
+#: mc_f66, test_backup, test_commit_guard) and `git add` / `git tag` exiting 128 (mc_f21, mc_git_promotion),
+#: only under close and promotion load, GREEN alone. Git for Windows retries a held file itself for only
+#: about 71 ms (compat/mingw.c, `delay[] = { 0, 1, 10, 20, 40 }` in `retry_ask_yes_no`, read 2026-11-17),
+#: then fails when no terminal can answer its "Should I try again?". `run_scratch` gives the harness's own
+#: call a bounded retry on exactly that signature, and when the retries are spent raises `ScratchGitError`,
+#: which a gate's `main` catches, prints and turns into `release_gates.HARNESS_ERROR_RC` (read ERROR,
+#: attributed ENV, never RED; imported by the gate, not here, so no standing loop's closure grows).
+#: NEVER for the code under test's own git: a fault there is the verdict. Research:
+#: `research/R-CL550-627-scratch-git-retry.md`.
+#: The waits between attempts, seconds (chosen a priori: about 100 times git's own 71 ms series in total,
+#: doubling as git's does; 7.5 s at most per call, small beside a gate's 900 s budget, and the observed
+#: failures were single calls in runs of thousands, research note section 3).
+SCRATCH_RETRY_DELAYS_S = (0.5, 1.0, 2.0, 4.0)
+#: The stderr marks of a write or rename refused on a held file: the two texts the CL-550 record quotes, and
+#: the two real git printed when this build held `.git/index` and `.git/refs/heads/main` open during a
+#: `git add` and a `git commit` (exit 128 each; measured 2026-11-17, Git for Windows, research note section 2;
+#: CL-627's own stderr was never kept). `index.lock': File exists` is deliberately NOT here: it means a
+#: second git in the same repository, differential (b), which a retry would hide.
+TRANSIENT_MARKS = ("Permission denied", "unable to write file", "unable to write new index file",
+                   "couldn't set 'refs/")
+
+
+class ScratchGitError(subprocess.CalledProcessError):
+    """A harness's own scratch git failed, after `run_scratch`'s retries where the failure was transient.
+    A `CalledProcessError`, so a caller that caught the plain error before still catches it."""
+
+    def __init__(self, returncode, cmd, output=None, stderr=None, attempts: int = 1,
+                 transient: bool = False):
+        super().__init__(returncode, cmd, output, stderr)
+        self.attempts, self.transient = attempts, transient
+
+    def __str__(self) -> str:
+        err = self.stderr.decode("utf-8", "replace") if isinstance(self.stderr, bytes) else (self.stderr or "")
+        kind = "transient (held file), retries spent" if self.transient else "not transient"
+        return (f"HARNESS: scratch git {self.cmd[1:]!r} exited {self.returncode} after {self.attempts} "
+                f"attempt(s), {kind}: {err.strip()[-300:]}")
+
+
+def is_transient(stderr) -> bool:
+    text = stderr.decode("utf-8", "replace") if isinstance(stderr, bytes) else (stderr or "")
+    return any(m in text for m in TRANSIENT_MARKS)
+
+
+def run_scratch(argv: List[str], *, check: bool = True, delays=SCRATCH_RETRY_DELAYS_S,
+                sleep=None, log=None, **kw) -> "subprocess.CompletedProcess":
+    """`subprocess.run(argv, capture_output=True, **kw)` for a harness's OWN scratch git, retried after each
+    of `delays` while it fails with a `TRANSIENT_MARKS` text. Returns the run; raises `ScratchGitError` when
+    `check` and it failed, and ALWAYS when the retries were spent on a transient failure (a held file says
+    nothing about the repository, so even a caller reading the exit code must not read it). Each retry is
+    written to `log` (default stderr), so a retried run is never silent."""
+    import sys
+    import time
+    sleep = time.sleep if sleep is None else sleep
+    kw["capture_output"] = True
+    attempts = 0
+    while True:
+        r = subprocess.run(argv, **kw)
+        attempts += 1
+        transient = r.returncode != 0 and is_transient(r.stderr)
+        if transient and attempts <= len(delays):
+            print(f"SCRATCH GIT RETRY {attempts} of {len(delays)}: {argv[1:]!r} exited {r.returncode} "
+                  f"on a held file; waiting {delays[attempts - 1]} s", file=log or sys.stderr)
+            sleep(delays[attempts - 1])
+            continue
+        if r.returncode != 0 and (check or transient):
+            raise ScratchGitError(r.returncode, argv, r.stdout, r.stderr, attempts=attempts, transient=transient)
+        return r
+
+
 def _git(args: List[str], cwd, env) -> str:
     r = subprocess.run(["git", *args], cwd=os.fspath(cwd), capture_output=True, text=True,
                        encoding="utf-8", errors="replace", env=env)

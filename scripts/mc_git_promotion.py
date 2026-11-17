@@ -81,8 +81,10 @@ assert list(FIXED_SEEDS) == R24["seeds"]["fixed"], "the R24 literal must name th
 
 
 def _g(repo, *a):
-    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=True,
-                          env=git_env.scratch_env(repo)).stdout.strip()
+    # F118 / CL-627: the harness's OWN git (`git tag` exited 128 under close load), retried on a held file;
+    # the promotion module under test (P) runs its own git, never through here
+    return git_env.run_scratch(["git", "-C", str(repo), *a], text=True, check=True,
+                               env=git_env.scratch_env(repo)).stdout.strip()
 
 
 def _repo(base: Path) -> Path:
@@ -311,7 +313,12 @@ def main(argv=None):
     ap.add_argument("--worlds", type=int, default=2 * len(SCENARIOS))
     ap.add_argument("--record", action="store_true")
     a = ap.parse_args(argv)
-    res = run(list(FIXED_SEEDS) + (a.seed or []), a.worlds)
+    try:
+        res = run(list(FIXED_SEEDS) + (a.seed or []), a.worlds)
+    except git_env.ScratchGitError as e:   # F118 / CL-627: the harness failed, no check was decided
+        from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+        print(str(e), flush=True)
+        return HARNESS_ERROR_RC
     text = json.dumps(res, indent=1, default=str, ensure_ascii=False)
     print(text)
     if a.record:

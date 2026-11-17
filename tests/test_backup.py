@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
@@ -23,8 +22,10 @@ from adaptive_apex.governance import git_env
 def _g(repo, *a, who=("s", "s@s")):
     env = git_env.scratch_env(repo, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1],
                               GIT_COMMITTER_NAME=who[0], GIT_COMMITTER_EMAIL=who[1])
-    r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", env=env)
+    # F118 / CL-550: the test's OWN scratch git, retried on a held file ("unable to write file ...:
+    # Permission denied" under close load); a failure that is not transient still fails the test
+    r = git_env.run_scratch(["git", "-C", str(repo), *a], check=False, text=True, encoding="utf-8",
+                            errors="replace", env=env)
     assert r.returncode == 0, r.stderr
     return r.stdout
 
@@ -43,9 +44,9 @@ def world(short):
     tmp_path = short
     remote, local = tmp_path / "remote.git", tmp_path / "local"
     env = git_env.scratch_env(tmp_path)
-    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], env=env, check=True)
+    git_env.run_scratch(["git", "init", "-q", "--bare", "-b", "main", str(remote)], env=env, check=True)
     _g(remote, "config", "receive.denyNonFastForwards", "true")
-    subprocess.run(["git", "init", "-q", "-b", "main", str(local)], env=env, check=True)
+    git_env.run_scratch(["git", "init", "-q", "-b", "main", str(local)], env=env, check=True)
     _g(local, "config", "core.autocrlf", "false")
     for i in range(30):
         (local / f"f{i}.txt").write_text(f"file {i}\n")
@@ -114,7 +115,7 @@ def test_a_secret_is_refused_even_when_the_remote_has_diverged(world, short):
     local, remote, t = world
     tmp_path = short
     other = tmp_path / "other"
-    subprocess.run(["git", "clone", "-q", t.url, str(other)], env=git_env.scratch_env(other), check=True)
+    git_env.run_scratch(["git", "clone", "-q", t.url, str(other)], env=git_env.scratch_env(other), check=True)
     (other / "theirs.txt").write_text("x\n")
     _g(other, "add", "-A"); _g(other, "commit", "-q", "-m", "theirs"); _g(other, "push", "-q", "origin", "main")
     (local / "cfg.txt").write_text("KRAKEN_SECRET=" + "Qw3rTy" * 5 + "\n")
@@ -163,14 +164,14 @@ def estate(short):
     (live / "data" / "s" / "x.json").write_text('{"x": 1}')
     (live / "data" / "cache" / "SER.csv").write_text("c\n")
     (live / "data" / ".env").write_text("K=v\n")
-    subprocess.run(["git", "init", "-q", "-b", "main", str(live)], env=git_env.scratch_env(live), check=True)
+    git_env.run_scratch(["git", "init", "-q", "-b", "main", str(live)], env=git_env.scratch_env(live), check=True)
     (live / ".gitignore").write_text("data/\n.env\n")
     (live / "code.py").write_text("1\n")
     _g(live, "add", "-A"); _g(live, "commit", "-q", "-m", "c")
     (live / "code.py").write_text("2\n")
     (live / ".env").write_text("SECRET=v\n")
     vault = tmp_path / "vault"
-    subprocess.run(["git", "init", "-q", "-b", "master", str(vault)], env=git_env.scratch_env(vault), check=True)
+    git_env.run_scratch(["git", "init", "-q", "-b", "master", str(vault)], env=git_env.scratch_env(vault), check=True)
     (vault / "n.md").write_text("n\n"); _g(vault, "add", "-A"); _g(vault, "commit", "-q", "-m", "v")
     return str(live), {"repo": str(live), "vault": str(vault)}, tmp_path / "dest"
 

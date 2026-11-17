@@ -129,11 +129,10 @@ def _rm(p) -> None:
 def _g(repo, *a, check=True, who=("s", "s@s")):
     env = git_env.scratch_env(repo, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1],
                               GIT_COMMITTER_NAME=who[0], GIT_COMMITTER_EMAIL=who[1])
-    r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", env=env)
-    if check and r.returncode:
-        raise RuntimeError(f"git {a}: {r.stderr.strip()[:200]}")
-    return r
+    # F118 / CL-550: the harness's OWN git, retried on a held file; spent retries raise ScratchGitError,
+    # which `main` reads as a harness failure (HARNESS_ERROR_RC), never a code RED
+    return git_env.run_scratch(["git", "-C", str(repo), *a], check=check, text=True, encoding="utf-8",
+                               errors="replace", env=env)
 
 
 # ---------------------------------------------------------------- OLD (ported)
@@ -170,10 +169,10 @@ class World:
         root.mkdir(parents=True)
         self.remote, self.local = root / "remote.git", root / "local"
         env = git_env.scratch_env(root)
-        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)], env=env, check=True)
+        git_env.run_scratch(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)], env=env, check=True)
         _g(self.remote, "config", "receive.denyNonFastForwards", "true")
         _g(self.remote, "config", "receive.denyDeletes", "true")
-        subprocess.run(["git", "init", "-q", "-b", "main", str(self.local)], env=env, check=True)
+        git_env.run_scratch(["git", "init", "-q", "-b", "main", str(self.local)], env=env, check=True)
         _g(self.local, "config", "core.autocrlf", "false")
         for i in range(files):
             _put(self.local / f"f{i}.txt", f"file {i}\n")
@@ -227,7 +226,7 @@ def arm_guard(base, B):
     # diverged remote, with a secret in the local range
     w = World(base, B, "p_diverged")
     other = Path(base) / "p_diverged" / "other"
-    subprocess.run(["git", "clone", "-q", w.url, str(other)], env=git_env.scratch_env(other), check=True)
+    git_env.run_scratch(["git", "clone", "-q", w.url, str(other)], env=git_env.scratch_env(other), check=True)
     _put(other / "theirs.txt", "remote-only\n")
     _g(other, "add", "-A"); _g(other, "commit", "-q", "-m", "theirs"); _g(other, "push", "-q", "origin", "main")
     w.commit("mine.txt", "TELEGRAM_TOKEN=" + "abcdefghijklmnopqrstuvwxyz012345\n")
@@ -263,7 +262,7 @@ def arm_guard(base, B):
     case("P missing object", w, ["G3"])
     w = World(base, B, "p_url"); w.commit("x.txt", "x\n")
     elsewhere = Path(base) / "p_url" / "elsewhere.git"
-    subprocess.run(["git", "init", "-q", "--bare", str(elsewhere)], env=git_env.scratch_env(elsewhere), check=True)
+    git_env.run_scratch(["git", "init", "-q", "--bare", str(elsewhere)], env=git_env.scratch_env(elsewhere), check=True)
     _g(w.local, "remote", "set-url", "origin", str(elsewhere).replace("\\", "/"))
     case("P remote URL re-pointed", w, ["G1"])
     w = World(base, B, "p_ref"); w.commit("x.txt", "x\n")
@@ -303,7 +302,7 @@ def _live_tree(base, B):
     _put(live / "data" / "cache" / "BIG.csv", "cache\n" * 100)
     _put(live / "data" / ".env", "KRAKEN_SECRET=zzzz\n")
     env = git_env.scratch_env(live)
-    subprocess.run(["git", "init", "-q", "-b", "main", str(live)], env=env, check=True)
+    git_env.run_scratch(["git", "init", "-q", "-b", "main", str(live)], env=env, check=True)
     _g(live, "config", "core.autocrlf", "false")
     _put(live / ".gitignore", "data/\n.env\n")
     _put(live / "code.py", "print(1)\n")
@@ -313,7 +312,7 @@ def _live_tree(base, B):
     _put(live / ".env", "IBKR_PASS=zzzz\n")        # ignored, never copied
     vault = Path(base) / "vault"
     _rm(vault) if vault.exists() else None
-    subprocess.run(["git", "init", "-q", "-b", "master", str(vault)], env=git_env.scratch_env(vault), check=True)
+    git_env.run_scratch(["git", "init", "-q", "-b", "master", str(vault)], env=git_env.scratch_env(vault), check=True)
     _put(vault / "note.md", "ruled\n"); _g(vault, "add", "-A"); _g(vault, "commit", "-q", "-m", "v1")
     _put(vault / "note.md", "ruled, edited\n")
     return str(live), {"repo": str(live), "vault": str(vault)}
@@ -515,7 +514,12 @@ def main(argv=None):
     ap.add_argument("--record", action="store_true")
     a = ap.parse_args(argv)
     seeds = list(FIXED_SEEDS) + (a.seed or [])
-    res = run(seeds, a.module, a.real_copy, a.trials)
+    try:
+        res = run(seeds, a.module, a.real_copy, a.trials)
+    except git_env.ScratchGitError as e:   # F118 / CL-550: the harness failed, no check was decided
+        from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+        print(str(e), flush=True)
+        return HARNESS_ERROR_RC
     text = json.dumps(res, indent=1, default=str)
     print(text)
     if a.record:

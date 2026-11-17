@@ -34,8 +34,10 @@ REPO = Path(__file__).resolve().parents[1]
 def git(d, *a, env=None):
     e = git_env.scrubbed()
     e.update(env or {})
-    return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True,
-                          encoding="utf-8", env=e, check=True).stdout.strip()
+    # F118 / CL-550: the test's OWN scratch git, retried on a held file ("Permission denied" writing
+    # objects under close load); the guard under test (CG) runs its own git, never through here
+    return git_env.run_scratch(["git", *a], cwd=d, text=True,
+                               encoding="utf-8", env=e, check=True).stdout.strip()
 
 
 def write(d, rel, text):

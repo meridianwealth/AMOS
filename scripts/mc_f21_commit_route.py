@@ -116,8 +116,10 @@ class World:
         # CL-358: this World's init / config t / commit "base", run under an
         # inherited live GIT_DIR, was the 2026-10-22 writer (fb81af0)
         e = git_env.scrubbed(**self.env())
-        return subprocess.run(["git", *a], cwd=self.d, capture_output=True, text=True,
-                              encoding="utf-8", env=e, check=True).stdout
+        # F118 / CL-627: the World's OWN git, retried on a held file (`git add CLAUDE.md` exited 128
+        # under close load); the code under test (CG, SC, TSC) runs its own git, never through here
+        return git_env.run_scratch(["git", *a], cwd=self.d, text=True,
+                                   encoding="utf-8", env=e, check=True).stdout
 
     def read(self):
         return Path(self.d, FILE).read_text(encoding="utf-8")
@@ -390,6 +392,15 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
         pass
+    try:
+        return _main(a)
+    except git_env.ScratchGitError as e:   # F118 / CL-627: the harness failed, no check was decided
+        from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+        print(str(e), flush=True)
+        return HARNESS_ERROR_RC
+
+
+def _main(a) -> int:
     report = {"R24": R24, "worlds": a.worlds, "seeds": a.seeds, "routes": {}, "per_seed": {}}
     for route in ("OLD", "NEW"):
         tot = {"lost": 0, "unreviewed": 0, "stale": 0, "commits": 0, "refused": 0,
