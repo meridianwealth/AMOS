@@ -605,3 +605,54 @@ does it count against the exact R-EFF?
 **Does 04e61359 answer it? No.** Its member returns were drawn independently (ρ = 0 within a date), the one
 case in which R-SUM is exact by construction. It cannot show the overcount under dependence, or confirm
 that R-MEAN's undercount grows with ρ. A fresh pre-registered run is owed.
+
+## Step 4 (redo): pre-registration of the dependence run, written and committed BEFORE any code for it
+
+*Dated 2026-11-17, session A8. Answers step 3's restated question. Not edited after its commit except by
+dated strike. Every results artifact cites this commit's hash.*
+
+**World:** the basket D1 world of 5b307e27 (M = 8, q in {0.3, 0.8}, F06 D1's states, shares, run length,
+60 trials, window 500, series 6,000, 300 worlds, MIN 30, ALPHA 0.05). ONE change: the members' returns
+share a common factor on each date:
+- `r_m,t = VOL[state_m,t] x (sqrt(ρ) f_t + sqrt(1 − ρ) e_m,t)`, with f_t and e_m,t i.i.d. N(0, 1);
+- **ρ in {0, 0.5, 0.9}**, chosen a priori: independent, half, and nearly a pure time effect.
+
+**The exact look (the ORACLE, R-EFF with the true ρ).** Per trial and regime s, let m_t be the number of
+members in s on date t of the window. Kish's average cluster size is m* = Σ m_t² / Σ m_t, and
+D_eff = 1 + (m* − 1)ρ. s is examined if (member-bars in s) / D_eff >= MIN.
+
+**The reader, cluster-robust as Petersen prescribes for a time effect:** per date t with m_t >= 1,
+y_t = Σ over the members in s of pos_t x r_m,t / M. It applies a one-sided t-test to the y_t series (one
+observation per date, Fama-MacBeth style), on the regimes the oracle examined. The claim threshold is
+p <= ALPHA / (count_s x 3), where count_s is the RULE's count.
+
+**The counts compared:** R-SUM (member-bars >= MIN), R-MEAN (member-bars / M >= MIN), R-EFF (the oracle),
+and MODE (the plant).
+
+**Seeds:** fixed 7 and 11, plus a NEW unseen fresh seed, **9001**, named now.
+
+**Metrics, per rule, case and seed:**
+- FWER, and the paired excess against the oracle: b, c, excess and SE_paired as at b2e167f7;
+- under = the share of (trial, regime) pairs the oracle examined and the rule did not;
+- over = the count ratio, count_rule / count_oracle summed over regimes (the cost in power).
+
+**Rule R758d:** **R-SUM is recommended** if BOTH hold in every case:
+- under = 0, so it never undercounts;
+- its FWER excess against the oracle is <= 2 x SE_paired.
+
+Its cost is reported as the median over-ratio at each ρ. Otherwise the recommendation is withdrawn, the
+finding recorded, and the build waits.
+
+R-MEAN is reported as found; step 3 predicts under > 0 for ρ < 1. **MODE is the plant:** it must fail
+against the oracle at q = 0.3 on at least one fixed seed, or the run cannot tell rules apart (stated).
+
+**Invariants:**
+- **I1:** at ρ = 0 the oracle's examined set equals R-SUM's on every trial (D_eff = 1).
+- **I2:** `--twice` identical.
+- **I4, the bound:** on every trial, MEAN-set ⊆ EFF-set ⊆ SUM-set.
+
+**Void rule:** a crash, or a RED on I1, I2 or I4, voids the run. A new pre-registration is committed before
+any rerun. Nothing is changed after a figure is seen.
+
+Script: `scripts/mc_cl758_dependence.py --run-on 2026-11-17 --twice`. Record:
+`artifacts/mc_cl758_dependence_2026-11-17.json`.
