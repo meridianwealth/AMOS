@@ -2850,6 +2850,12 @@ CL_DISPOSITION: dict = {
     # F182 (2026-11-17, A5, addendum 1280): CL-742 the live-disk watch through the four steps: CL-717's own
     # pre-registration re-run RED, O4 built and held OFF by rule (c), R-CL742-1/2 asked (b4220894; vault 34c67eb0)
     "742": FOLDED_DONE,
+    # F140 (2026-11-17, A9, addendum 1271): CL-756 a release is not a close: the hand returns to the pool held by
+    # nobody and the nightly never reopens it; the 14 reopened releases released again (3da5a55c; vault 9686b36a)
+    "756": FOLDED_DONE,
+    # F140 (2026-11-17, A9, addendum 1281): CL-754 the test index's parse is kept by content across processes and
+    # files_at_head asks git in batches; the submit pre-flight 23.6 s to 3.2 s warm (d998a297; vault 9686b36a)
+    "754": FOLDED_DONE,
 }
 
 
