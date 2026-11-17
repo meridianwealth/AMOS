@@ -2005,6 +2005,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-753": "K04",
     # close submit documented as immediate, measured at about a minute
     "CL-754": "K05",
+    # safe_commit's blob guards compare lines CR-blind, so a wholesale EOL
+    # rewrite of the ledger lands as '+1 -0'
+    "CL-755": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
