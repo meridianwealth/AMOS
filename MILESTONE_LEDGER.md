@@ -104119,3 +104119,42 @@ FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/m
 *Dated note under addendum 1274, 2026-11-17 (session A4, worktree wt-A4):* the close pre-check reads CL-749 as an open row until it is FOLDED. The fold claim (id_registry CL_DISPOSITION, test_one_register's ratchet pin) waits on A5's ALONE reservation for F21 (fold_claim.py exit 2), so the fold is the one act left in this cluster.
 
 LEFTOVERS: the CL-749 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin), waiting on A5's ALONE claim — `CL-749`
+
+## Addendum 1275 — F118-RELEASE-GATE-CLEARING, part 10: CL-550 and CL-627 FIXED, a harness's own scratch git is retried on a held file, and a gate whose harness git cannot finish exits HARNESS_ERROR_RC, never a code RED (session A7, worktree wt-A7)
+
+**The gap (R3).** Four gates and two tests failed only under close and promotion load. Each failure was a git call in the harness's OWN scratch repository:
+- `mc_cl368_nightly_backup`, `mc_f66_artifact_records`, `test_backup` and `test_commit_guard`: *"unable to write file .git/objects/...: Permission denied"*.
+- `mc_f21_commit_route` and `mc_git_promotion`: `git add` and `git tag` exiting 128.
+Each read as a code RED or crashed with no verdict. Git for Windows retries a held file for only about 71 ms (`compat/mingw.c`, `delay[] = { 0, 1, 10, 20, 40 }`, read 2026-11-17) and then gives up, because no terminal can answer its "Should I try again?". The cause of the holds is still NOT LOCATED. The pre-registered Defender experiment was not reproduced (`research/R-CL550-627-defender-prereg.md`). The build does not need the cause.
+
+**Built (a7f181ff).**
+- **`git_env.run_scratch`.** It retries a harness's own git after 0.5, 1, 2 and 4 s (chosen a priori: about 100 times git's own series, 7.5 s at most per call). It retries only on four held-file texts:
+  - the two that CL-550's record quotes;
+  - two measured here: holding `.git/index` open makes `git add` exit 128 with *"unable to write new index file"*, and holding a ref gives *"couldn't set 'refs/..."*.
+- **Every retry is printed.** A transient failure that outlasts the retries raises `ScratchGitError` (a `CalledProcessError`), even from an unchecked call.
+- **`index.lock': File exists` is never retried.** It means two gits in one repository, and a retry would hide that.
+- **Wired into the harness helpers only.** In the four gates, `main` maps `ScratchGitError` to `release_gates.HARNESS_ERROR_RC` (CL-449's 70, read ERROR, which `red_cause` labels ENV). The two tests' helpers are wired the same way. The code under test (`commit_guard`, `safe_commit`, `promotion`, the backup module) runs its own git, never through this.
+- **No new import edge in `git_env`.** Each gate imports the exit code itself, so no standing loop's closure grows.
+
+**What it does that the check does not require.** It lets a gate REACH its verdict through a transient hold, where the check asks only that a failure not read RED. It keeps every failure other than a held file failing exactly as before, so the flaky-test literature's objection (a retry masks real faults: Luo et al. 2014; Parry et al. 2021) is met by where the retry sits, not argued away.
+
+**Proof.**
+- **`tests/test_cl550_scratch_git.py`, 13 tests, with a real held `.git/index` as the plant.** All 13 fail on a `git archive` export of ebd07830, and all 13 pass with the build.
+- **The four gates, run side by side with the build, all GREEN with zero retries.** No hold occurred, so these runs show nothing broke, not a live rescue.
+  - `mc_git_promotion`: 6 of 6, 598 s.
+  - `mc_cl368`: 7 of 7, 851 s.
+  - `mc_f66`: 5 of 5 plants, 891 s.
+  - `mc_f21`: 5 of 5 plants, 1,034 s.
+- **Focused: 1416 collected, 1416 passed.** `test_backup` and `test_commit_guard`: 47 collected before and after their helper edits.
+- **Note:** `research/R-CL550-627-scratch-git-retry.md`.
+
+**The carries stay.** The seven entries in `config/promotion_carried.json` under CL-550 and CL-627 are retired at the fold, once a promotion under load reads them GREEN; until then the faults stay unfolded. `mc_s28f_worktree_tool`, carried under CL-627 for a TIMEOUT only, is load under addendum 984's budgets and not claimed by this build.
+
+LEFTOVERS: the cause of the holds is not located; a hold longer than 7.5 s still fails, now read ERROR and labelled ENV — `LIMIT — run_scratch bounds the wait, it does not remove the cause`
+LEFTOVERS: CL-550 and CL-627's carried entries retire at the fold after a promotion under load reads them GREEN — `CL-550`
+LEFTOVERS: mc_s28f_worktree_tool's TIMEOUT under CL-627 is load, not this mechanism — `CL-627`
+LEFTOVERS: CL-587's four live-lane tests — `CL-587`
+LEFTOVERS: CL-631's J8 cause not located — `CL-631`
+
+RULINGS: none owed. CL-550 and CL-627 read eng, no. The retry series is a harness number, chosen a priori, outside every decision path.
+FILES: adaptive_apex/governance/git_env.py; scripts/mc_cl368_nightly_backup.py; scripts/mc_f21_commit_route.py; scripts/mc_f66_artifact_records.py; scripts/mc_git_promotion.py; tests/test_backup.py; tests/test_commit_guard.py; tests/test_cl550_scratch_git.py; research/R-CL550-627-scratch-git-retry.md; MILESTONE_LEDGER.md (this addendum).
