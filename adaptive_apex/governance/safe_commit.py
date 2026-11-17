@@ -204,6 +204,98 @@ def blob_text(repo: str, sha: str) -> str:
     return git(repo, "cat-file", "blob", sha).stdout.replace("\r\n", "\n")
 
 
+def raw_blob(repo: str, rev_or_sha: str) -> Optional[bytes]:
+    """The object's bytes AS STORED (no CR normalisation), or None when absent.
+    `rev_or_sha` is a blob sha or `commit:path`."""
+    r = git(repo, "cat-file", "blob", rev_or_sha, check=False, text=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def raw_lines(b: bytes) -> Tuple[List[str], List[bytes]]:
+    """CL-755: each line's TEXT exactly as `b.replace(CRLF, LF).split(LF)` gives
+    it (so a lone-CR blank line `\\r\\r\\n` reads as text `\\r`, as every other
+    guard here reads it), and each line's raw TERMINATOR: CRLF, LF, or empty for
+    the last piece."""
+    parts = b.split(b"\n")
+    text, ends = [], []
+    for i, piece in enumerate(parts):
+        if i < len(parts) - 1 and piece.endswith(b"\r"):
+            text.append(piece[:-1])
+            ends.append(b"\r\n")
+        else:
+            text.append(piece)
+            ends.append(b"\n" if i < len(parts) - 1 else b"")
+    return [t.decode("utf-8", "replace") for t in text], ends
+
+
+def align(h: List[str], n: List[str]) -> Tuple[List[Tuple[int, int, int]], int, int]:
+    """CL-755: (equal blocks `(i, j, length)` in order, lines removed, lines
+    added) of `h` -> `n`. The common head and tail are aligned in O(n) and only
+    the middle is diffed, so a 100k-line ledger append diffs a few lines (the
+    untrimmed diff did not finish a 400-commit replay in 590 s; trimmed, it did)."""
+    lo = 0
+    while lo < len(h) and lo < len(n) and h[lo] == n[lo]:
+        lo += 1
+    hi = 0
+    while hi < len(h) - lo and hi < len(n) - lo and h[-1 - hi] == n[-1 - hi]:
+        hi += 1
+    equal = [(0, 0, lo)] if lo else []
+    a = r_ = 0
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
+            None, h[lo:len(h) - hi], n[lo:len(n) - hi], autojunk=False).get_opcodes():
+        if tag == "equal":
+            equal.append((lo + i1, lo + j1, i2 - i1))
+        else:
+            r_ += i2 - i1
+            a += j2 - j1
+    if hi:
+        equal.append((len(h) - hi, len(n) - hi, hi))
+    return equal, r_, a
+
+
+@dataclass(frozen=True)
+class ByteChange:
+    """CL-755: what a commit does to one path's BYTES, beyond its line counts.
+    `eol_lines` counts lines whose text the commit keeps but whose terminator it
+    changes (CRLF <-> LF) — the change `+a -r` cannot show, because every line
+    count in this module is read with CRLF folded to LF."""
+    added: int
+    removed: int
+    eol_lines: int
+    example: str
+    bytes_head: int
+    bytes_new: int
+    cr_head: int
+    cr_new: int
+
+    def describe(self) -> str:
+        return (f"bytes {self.bytes_head:,} -> {self.bytes_new:,}, "
+                f"CR {self.cr_head:,} -> {self.cr_new:,}, "
+                f"{self.eol_lines:,} unchanged line(s) re-terminated")
+
+
+def byte_change(head_raw: Optional[bytes], new_raw: Optional[bytes]) -> ByteChange:
+    """Line counts and the EOL rewrite of `head_raw` -> `new_raw`, from ONE
+    alignment on line text. A line both sides end (neither is the file's
+    unterminated last piece) whose text is kept and whose terminator differs is
+    an EOL rewrite: git records it as a deletion and an insertion (660b60e5:
+    103,730 insertions, 103,728 deletions) while a CR-folded count reads +1 -0."""
+    h, he = raw_lines(head_raw or b"") if head_raw is not None else ([], [])
+    n, ne = raw_lines(new_raw or b"") if new_raw is not None else ([], [])
+    eol = 0
+    ex = ""
+    equal, r_, a = align(h, n)
+    for i0, j0, k_n in equal:
+        for k in range(k_n):
+            x, y = he[i0 + k], ne[j0 + k]
+            if x and y and x != y:
+                eol += 1
+                if not ex:
+                    ex = f"line {i0 + k + 1} {h[i0 + k][:50]!r} ended {x!r}, now {y!r}"
+    return ByteChange(a, r_, eol, ex, len(head_raw or b""), len(new_raw or b""),
+                      (head_raw or b"").count(b"\r"), (new_raw or b"").count(b"\r"))
+
+
 def mode_at(repo: str, commit: str, path: str) -> Optional[str]:
     out = git(repo, "ls-tree", commit, "--", path).stdout.strip()
     return out.split()[0] if out else None
@@ -244,6 +336,7 @@ class PathPlan:
     new: List[str] = field(default_factory=list)
     head_text: Optional[str] = None     # F21: the path at `expected`
     text: Optional[str] = None          # F21: what this plan commits (None = delete)
+    bytes: Optional["ByteChange"] = None  # CL-755: the change read on bytes, not folded text
 
 
 @dataclass
@@ -259,7 +352,8 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          claims_ledger: Optional[str] = None,
          untrack: Optional[List[str]] = None,
          allow_revert: Optional[List[str]] = None,
-         estate: bool = True) -> Plan:
+         estate: bool = True,
+         allow_eol_rewrite: Optional[List[str]] = None) -> Plan:
     """Everything decided BEFORE anything is written. `reasons` empty = ok.
 
     F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
@@ -274,11 +368,16 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     F21 (2026-10-17): `allow_revert` — commit shas (prefixes) whose lines this
     commit deliberately drops; any other REVERT git's record shows is refused
     (`commit_guard.revert_evidence`). `estate` False (another repository, the
-    vault) skips the live-store classes, which describe this tree's `data/`."""
+    vault) skips the live-store classes, which describe this tree's `data/`.
+
+    F21 / CL-755 (2026-11-17): every path's change is also read on BYTES
+    (`byte_change`); a line whose text is kept and whose terminator changes is
+    refused unless the path is in `allow_eol_rewrite`."""
     from adaptive_apex.governance import commit_guard as CG
     from adaptive_apex.governance import live_stores as LS
     blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
     untrack = [FCL.norm_path(u) for u in (untrack or [])]
+    allow_eol = {FCL.norm_path(x) for x in (allow_eol_rewrite or [])}
     # F119 / CL-429 (ARCH-06 §28.F v1.7): from a LINKED worktree a landing goes
     # onto the WORKING LINE — the main tree's branch — never onto the tree's
     # own `s/<session>` branch, which only ever fast-forwards behind it
@@ -360,6 +459,20 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         new_txt = blob_text(repo, sha) if sha else None
         if new_txt is not None and head_txt is not None and new_txt == head_txt:
             continue                                  # nothing to commit here
+        # CL-755: the guards above and below read text with CRLF folded to LF,
+        # so a blob that rewrites every line ending passed them as "+1 -0"
+        # (660b60e5). Read the BYTES: a kept line whose terminator changes is
+        # refused unless the path is named as a deliberate EOL rewrite.
+        bc = byte_change(raw_blob(repo, f"{expected}:{p}") if head_txt is not None else None,
+                         raw_blob(repo, sha) if sha else None)
+        if bc.eol_lines and p not in allow_eol:
+            reasons.append(
+                f"{p}: re-terminates {bc.eol_lines:,} line(s) whose text it keeps "
+                f"({bc.describe()}), e.g. {bc.example} — line counts fold CRLF to LF "
+                "and cannot show this. Build the blob from HEAD's own bytes "
+                f"(`git cat-file blob HEAD:{p}`) plus your lines, never through a "
+                "line-ending filter; if the rewrite is deliberate, name the path "
+                "with --allow-eol-rewrite")
         if base_sha is not None and base_sha != expected:
             lost = lost_lines(show(repo, base_sha, p), head_txt, new_txt)
             if lost:
@@ -394,7 +507,7 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         reasons += FCL.check_commit(st, session, p, touched, new)
         out.append(PathPlan(p, source, sha, mode_at(repo, expected, p) or "100644",
                             a, r_, sorted(touched) if touched is not None else None,
-                            sorted(new), head_txt, new_txt))
+                            sorted(new), head_txt, new_txt, bc))
     if main is not None:
         reasons += worktree_landing_reasons(repo, expected, [pp.path for pp in out])
     if not out and not reasons:

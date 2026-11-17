@@ -134,6 +134,9 @@ def main(argv=None, repo: str = None) -> int:
     ap.add_argument("--untrack-file", help="a file listing --untrack paths, one per line")
     ap.add_argument("--allow-revert", action="append", default=[],
                     help="SHA: a commit whose lines this commit deliberately drops")
+    ap.add_argument("--allow-eol-rewrite", action="append", default=[],
+                    help="PATH: a path whose line endings this commit deliberately "
+                         "rewrites on lines it keeps (CL-755; refused otherwise)")
     ap.add_argument("--allow-import-break", action="append", default=[],
                     help="PATH: a module this commit knowingly leaves failing to "
                     "import in the landed tree (CL-533); recorded in the message")
@@ -185,7 +188,8 @@ def main(argv=None, repo: str = None) -> int:
                 encoding="utf-8").splitlines() if ln.strip()]
         p = SC.plan(repo, a.paths, blobs=blobs, base=base, session=a.session,
                     claims_ledger=ledger, untrack=untrack,
-                    allow_revert=a.allow_revert, estate=estate)
+                    allow_revert=a.allow_revert, estate=estate,
+                    allow_eol_rewrite=a.allow_eol_rewrite)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1
@@ -198,6 +202,8 @@ def main(argv=None, repo: str = None) -> int:
             if pp.new:
                 fn += f"  [new: {', '.join(pp.new)}]"
         print(f"  {pp.path}  +{pp.added} -{pp.removed}  from {pp.source}{fn}")
+        if pp.bytes is not None:            # CL-755: the change on bytes, not folded text
+            print(f"    {pp.bytes.describe()}")
         if a.dry_run and pp.path in CG.PIN_REQUIRED and pp.text is not None:
             for ln in CG.shared_lines_report(pp.head_text, pp.text):
                 print(ln)
@@ -242,6 +248,9 @@ def main(argv=None, repo: str = None) -> int:
     if a.allow_revert:
         message = (message.rstrip("\n") + "\n\nAcknowledged revert(s), named with "
                    "--allow-revert: " + ", ".join(a.allow_revert) + "\n")
+    if a.allow_eol_rewrite:
+        message = (message.rstrip("\n") + "\n\nAcknowledged line-ending rewrite(s), named "
+                   "with --allow-eol-rewrite: " + ", ".join(a.allow_eol_rewrite) + "\n")
     if a.allow_import_break:
         message = (message.rstrip("\n") + "\n\nAcknowledged import break(s), named with "
                    "--allow-import-break: " + ", ".join(a.allow_import_break) + "\n")

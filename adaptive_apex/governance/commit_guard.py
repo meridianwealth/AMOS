@@ -316,7 +316,9 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
             # tests/test_commit_guard.py). The result must still be exactly
             # base + both insertions - both removals.
             d3 = _git(repo, "merge-file", "-p", "--diff3", *labels, *files)
-            merged = _insertion_only_union(_text(d3.stdout))
+            # CL-755: the inputs are already CR-folded; folding the output
+            # again turned a lone-CR line (text "\r") into an empty one
+            merged = _insertion_only_union(d3.stdout.decode("utf-8", "replace"))
             if merged is None or not _exact_combination(base, ours, committed_txt, merged):
                 return SyncResult(path, "CONFLICT",
                                   f"{r.returncode} conflicting hunk(s) that are not "
@@ -324,7 +326,7 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
                                   "as it was")
             how = "MERGED_UNION"
         else:
-            merged = _text(r.stdout)
+            merged = r.stdout.decode("utf-8", "replace")     # CL-755: no second fold
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -336,6 +338,18 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
             return SyncResult(path, "UNVERIFIED",
                               f"the clean merge drops a line {name} added, e.g. "
                               f"{short[0][:60]!r}; left as it was")
+    # F21 / CL-755: the result is written with each kept line's OWN terminator
+    # (before this the whole file was re-encoded to the majority ending, which
+    # re-terminated 212 LF lines of the mixed-ending ledger in one merge, as
+    # measured on 4db40ed0 -> 660b60e5), and it must be a RAW-line superset of
+    # the working copy it replaces, less only what the commit removed — blank
+    # and lone-CR lines included, which the check above skips.
+    out_bytes, lost = _encode_preserving(before, ours, merged, base, committed_txt, crlf)
+    if lost:
+        return SyncResult(path, "UNVERIFIED",
+                          f"the merge would lose {lost[0]} line(s) of the working copy "
+                          f"that the commit did not remove, e.g. {lost[1][:60]!r}; "
+                          "left as it was")
     # CL-453: the final compare, the write and the rename are ONE step against
     # the file's appenders. Before this the compare held no lock, so a line
     # appended under `<path>.lock` between it and the rename was replaced away
@@ -347,15 +361,62 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
                 if fh.read() != before:
                     return SyncResult(path, "RACED", "the file changed during the merge; "
                                       "left as the other writer made it")
-            out = merged.replace("\n", "\r\n") if crlf else merged
             fd, tmpf = tempfile.mkstemp(prefix=".sync_", dir=os.path.dirname(full) or ".")
             with os.fdopen(fd, "wb") as fh:
-                fh.write(out.encode("utf-8"))
+                fh.write(out_bytes)
             DR.replace(tmpf, full)
     except _NoLock:
         return SyncResult(path, "LOCKED", f"the append lock on {path} was not had in "
                           f"{lock_timeout:g} s; left as it was, nothing written unlocked")
     return SyncResult(path, how)
+
+
+def _encode_preserving(before: bytes, ours: str, merged: str, base: str,
+                       committed: str, crlf: bool) -> Tuple[bytes, Optional[Tuple[int, str]]]:
+    """F21 / CL-755: (the bytes to write, None) or (b"", (count, example)).
+
+    Each merged line aligned to an unchanged line of the working copy keeps
+    that line's raw terminator; a line the merge brought in takes the file's
+    majority ending (what the whole file was re-encoded to before). Then the
+    proof: every raw line of `before` (text AND terminator) is in the result as
+    often as before, except as many lines of a text as the commit removed from
+    `base` — counted over every line, blank ones included."""
+    from adaptive_apex.governance import safe_commit as SC
+    o_text, o_ends = SC.raw_lines(before)
+    m_text = merged.split("\n")
+    dominant = b"\r\n" if crlf else b"\n"
+    ends = [dominant] * len(m_text)
+    for i0, j0, k_n in SC.align(o_text, m_text)[0]:
+        for k in range(k_n):
+            if o_ends[i0 + k]:
+                ends[j0 + k] = o_ends[i0 + k]
+    ends[-1] = b""
+    m_raw = [t.encode("utf-8") + e for t, e in zip(m_text, ends)]
+    # the working copy's unterminated last piece may gain an ending when the
+    # commit appends after it: it is held to its TEXT, every other line to bytes
+    o_raw = [t.encode("utf-8") + e for t, e in zip(o_text[:-1], o_ends[:-1])]
+    if o_text[-1] and o_text[-1] not in m_text:
+        o_raw.append(o_text[-1].encode("utf-8") + b"\x00unterminated")
+    b_lines, c_lines = base.split("\n"), committed.split("\n")
+    removed: collections.Counter = collections.Counter()
+    pos = 0
+    for i0, _j0, k_n in SC.align(b_lines, c_lines)[0] + [(len(b_lines), 0, 0)]:
+        removed.update(b_lines[pos:i0])
+        pos = i0 + k_n
+    have = collections.Counter(m_raw)
+    short: collections.Counter = collections.Counter()
+    first: Dict[str, str] = {}
+    for raw, k in collections.Counter(o_raw).items():
+        if have[raw] < k:
+            t = raw.decode("utf-8", "replace").rstrip("\n")
+            t = t[:-1] if raw.endswith(b"\r\n") else t
+            short[t] += k - have[raw]
+            first.setdefault(t, raw.decode("utf-8", "replace"))
+    lost = {t: n - removed[t] for t, n in short.items() if n > removed[t]}
+    if lost:
+        t = next(iter(lost))
+        return b"", (sum(lost.values()), first[t])
+    return b"".join(m_raw), None
 
 
 def _insertion_only_union(diff3: str) -> Optional[str]:
