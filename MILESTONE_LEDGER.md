@@ -104474,3 +104474,42 @@ LEFTOVERS:
 
 *Dated note, 2026-11-17 (session amos-assistant) — CL-512 RATIFIED.* CL-512 RATIFIED by Hussain in the assistant session, *"yes"*: CL-512 is a section 46.3 repair of scripts/mc_spawn_provenance.py to its own declared target (the shipped path, which binds by rule under map version 2 since F04, addendum 694), NOT an amendment of I7; I7's text and criterion are unchanged and no threshold_macro convention is authored. This confirms the provisional amos-assistant self-resolved under addendum 1277 (A6, F74, built 90f577ff; research/R-CL512-spawn-provenance-i7.md). Presented alone with its limits: whether vrp_timing ever spawned before the variant cap is not traced, and I7's catch-all label (G3) is noted, not fixed. Tests: none run, a ledger note only.
 *Dated note, 2026-11-17 (session amos-assistant) — CL-763 RE-CLUSTERED by Hussain.* CL-763 (the shell hook does not record a write form run by the live-review role; logged K09 into F121-AGENT-LAW-HOOKS, which is CLOSED, so the row had no owner) moves into F149-AGENT-ROLE-REGISTRY, held by A1, by Hussain's *"yes for 2 as well"* in the assistant session, to the question "move CL-763 from F121 into F149 for A1 to build, yes or no?". Grounds as presented: role 7 (ruled 63ecf464) is HELD until CL-763 is built, and its registry change (role 7 note section 10.3, a writing role listing its own routes in shell_commands) touches the same hook, so one session builds both and the hook and the registry cannot drift; one hand kept (A1 holds only F149). F149's files gain tools/hooks/pre_tool_use.py and adaptive_apex/governance/shell_law.py. Recorded by tools/fold_clusters.py CLUSTERS and tools/assignments.py move. Tests: none run, a ledger note only.
+
+## Addendum 1281 — F140-CLOSE-COST: CL-754 FIXED. A close submit no longer re-parses the whole tree: the test index's parse is kept by CONTENT across processes, and T's static half asks git in batches, not twice per file. The submit's pre-flight went from 23.6 s to 3.2 s warm, with the same selection (session A9, worktree wt-A9; 2026-11-17)
+
+**The fault (R4 step 1 answered).**
+- `tools/close_queue.py` says *"Submit a hand-off close and be free: it runs detached"*, but A2 measured about a minute per submit on 2026-11-17.
+- Its pre-flight, `handoff_check.verify(..., static_tests=True)`, rebuilt the test index and the folder scanners from every `.py` file in every process, and asked git two questions per selected test file.
+- Under cProfile at 8abec5fe: verify took 75.2 s. The index took 30.8 s, the scanners 24.8 s, and 518 git calls 14.1 s.
+- Research: `research/R-CL754-submit-cost.md`, which builds on `research/R-F140-submit-latency.md` (dba19475).
+
+**Built.**
+- `adaptive_apex/governance/test_index_cache.py` (new). It keeps one entry per file: the file's edges, its scans and the names it uses. An entry is served only when three things are unchanged: the file's text, the tree's `.py` universe (every path under `adaptive_apex/`, `tools/`, `scripts/` and `tests/`, plus the top-level folders), and the bytes of the reader code itself.
+  - It lives under the git common dir (`amos-cache/test-index/`): a derived cache, not a store.
+  - It is OFF under pytest unless a test names a directory. `AMOS_TEST_INDEX_CACHE=0` turns it off.
+- `test_select.scan` and `test_scanners.scanners` read and write it.
+- `handoff_check.files_at_head` asks `git diff --name-only HEAD` and `git ls-files` once per 150 paths, with the per-path answer unchanged. A failing batch falls back to the per-path reading.
+- The pre-flight CL-592 (f) put at submit is kept whole. Moving it into the runner was rejected because it would re-open that design.
+
+**What the mechanism does that the check does not require.** Every reader of `test_select.scan` gains it: the close after the submit, `gate_closure`'s gate keys, `tools/suite_time.py` and the nightly's verify. A reader edited without a version bump cannot serve stale readings, because its own bytes are in the key.
+
+**Measured** (the submit's exact call, F140-CLOSE-COST): cache off 23.6 s, cold 23.6 s, warm **3.2 s**. All three select the same 250 tests (`cmp`).
+
+**Gate.** `scripts/mc_cl754_index_cache.py`: 40 seeded random repositories × 6 steps (edit, add, remove, nothing), cached against uncached through the close's own `select` and `scanners`.
+- GREEN on seeds 7, 11 and fresh 739937: 720 steps, 0 mismatches.
+- `--plant-stale-text`: RED, 10 mismatches.
+- `--plant-no-universe`: RED, 3 mismatches.
+
+**Plants.** `tests/test_cl754_submit_cost.py`:
+- 3 plants, RED on 8abec5fe: 12 files re-parsed, 3 edge reads and 6 scan reads re-done, and 42 git calls for 41 paths.
+- 3 twins, GREEN before and after.
+- 3 tests of the cache's own keys.
+- 9 collected, 9 passed after the build.
+
+**Focused** (`tools/suite_time.py focused --run`): focused: 617 collected, 617 passed (31 test files for 6 changed paths; the loop census was added because `test_index_cache.py` and `test_select.py` are in a standing loop's reach).
+
+LEFTOVERS: a warm submit still spends about 3 s on its pre-flight, and its other work (the claim read, the queue append, the dispatcher's hand) is unmeasured — `LIMIT — submit other costs unmeasured`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/test_index_cache.py; adaptive_apex/governance/test_select.py (`scan`); adaptive_apex/governance/test_scanners.py (`scanners`, `_scans_json`, `_scans_back`); adaptive_apex/governance/handoff_check.py (`files_at_head`, `_path_key`, `_files_at_head_batched`, `FILES_AT_HEAD_CHUNK`); scripts/mc_cl754_index_cache.py; tests/test_cl754_submit_cost.py; research/R-CL754-submit-cost.md.

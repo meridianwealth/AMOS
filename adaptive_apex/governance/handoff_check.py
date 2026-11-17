@@ -183,12 +183,25 @@ def files_at_head(paths: Sequence[str], repo: Path = REPO,
                   out_of_git: Optional[List[str]] = None) -> Tuple[bool, List[str]]:
     """(all equal HEAD, the ones that differ). A file absent from both is
     equal. A live store out of git by ruling (CL-400) is neither: it goes
-    into `out_of_git` when given, and the caller names it."""
+    into `out_of_git` when given, and the caller names it.
+
+    CL-754: git is asked once per `FILES_AT_HEAD_CHUNK` paths (`diff --name-only HEAD` and `ls-files`), not twice
+    per path, with the per-path answer unchanged; a failing batched call falls back to the per-path reading."""
     differ = []
+    check = []
     for p in paths:
         if (repo / p).exists() and out_of_git_by_ruling(p, repo):
             if out_of_git is not None:
                 out_of_git.append(p)
+            continue
+        check.append(p)
+    batched = _files_at_head_batched(check, repo)
+    for p in check:
+        if batched is not None:
+            changed, tracked = batched
+            k = _path_key(p)
+            if k in changed or ((repo / p).exists() and k not in tracked):
+                differ.append(p)
             continue
         if git("diff", "--quiet", "HEAD", "--", p, repo=repo).returncode != 0:
             differ.append(p)
@@ -196,6 +209,34 @@ def files_at_head(paths: Sequence[str], repo: Path = REPO,
                                           repo=repo).returncode != 0:
             differ.append(p)                     # untracked: not at HEAD
     return not differ, differ
+
+
+#: CL-754: paths per batched git call, chosen a priori to stay far below Windows' 32,767-character command line
+#: at the estate's longest test paths (about 90 characters)
+FILES_AT_HEAD_CHUNK = 150
+
+
+def _path_key(p: str) -> str:
+    k = str(p).replace("\\", "/")
+    while k.startswith("./"):
+        k = k[2:]
+    return k.casefold() if os.name == "nt" else k
+
+
+def _files_at_head_batched(paths: Sequence[str], repo: Path):
+    """(the paths that differ from HEAD in the index or the working tree, the tracked paths), each as `_path_key`,
+    or None when git cannot answer in batch (no HEAD, a refused path), so the caller reads path by path."""
+    changed: set = set()
+    tracked: set = set()
+    for i in range(0, len(paths), FILES_AT_HEAD_CHUNK):
+        chunk = list(paths[i:i + FILES_AT_HEAD_CHUNK])
+        d = git("diff", "--name-only", "-z", "HEAD", "--", *chunk, repo=repo)
+        t = git("ls-files", "-z", "--", *chunk, repo=repo)
+        if d.returncode != 0 or t.returncode != 0:
+            return None
+        changed |= {_path_key(x) for x in d.stdout.split("\0") if x}
+        tracked |= {_path_key(x) for x in t.stdout.split("\0") if x}
+    return changed, tracked
 
 
 #: A selected test file that carries ANOTHER session's uncommitted lines is

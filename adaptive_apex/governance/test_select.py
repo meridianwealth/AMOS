@@ -188,9 +188,15 @@ def direct_edges(root: Path, rel: str, src: str, tools: Set[str], scripts: Set[s
     return real(out), real(strs)
 
 
-def scan(root) -> dict:
-    """Every Python file's text and its two kinds of edge. The slow half of an Index."""
+def scan(root, cache=None) -> dict:
+    """Every Python file's text and its two kinds of edge. The slow half of an Index.
+
+    CL-754: a file's edges are read from `test_index_cache` when its text, the tree's `.py` universe and this
+    reader's own code are all unchanged, and parsed otherwise; `cache` is a `test_index_cache.Cache` for this
+    root (default: the shared one, which is off under pytest unless a test names a directory)."""
+    from adaptive_apex.governance import test_index_cache as TIC
     root = Path(root)
+    cache = cache if cache is not None else TIC.Cache(root)
     tools, scripts = _names(root, "tools"), _names(root, "scripts")
     tdir = root / "tests"
     helpers = {p.stem for p in tdir.glob("*.py") if not p.name.startswith("test_")} if tdir.is_dir() else set()
@@ -209,7 +215,13 @@ def scan(root) -> dict:
         except OSError:
             continue
         out["text"][rel] = src
+        got = cache.get(rel, src, "edges")
+        if got is not None:
+            out["imports"][rel], out["strings"][rel] = set(got[0]), set(got[1])
+            continue
         out["imports"][rel], out["strings"][rel] = direct_edges(root, rel, src, tools, scripts, helpers)
+        cache.put(rel, src, "edges", [sorted(out["imports"][rel]), sorted(out["strings"][rel])])
+    cache.save()
     return out
 
 

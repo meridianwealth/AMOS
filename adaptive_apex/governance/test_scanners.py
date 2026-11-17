@@ -110,38 +110,74 @@ def _used_names(tree: ast.AST) -> Set[str]:
     return out
 
 
-def scanners(changed: Iterable[str], root) -> Dict[str, List[str]]:
-    """{test: [the changed paths it scans]} for every test under `root`/tests that scans a changed path."""
+def _scans_json(scans: Dict[str, Set[Spec]]) -> Dict[str, list]:
+    return {o: sorted([list(f), p, r] for f, p, r in s) for o, s in scans.items()}
+
+
+def _scans_back(v: Dict[str, list]) -> Dict[str, Set[Spec]]:
+    return {o: {(tuple(f), p, bool(r)) for f, p, r in s} for o, s in v.items()}
+
+
+def scanners(changed: Iterable[str], root, cache=None) -> Dict[str, List[str]]:
+    """{test: [the changed paths it scans]} for every test under `root`/tests that scans a changed path.
+
+    CL-754: each file's scans, a test's names in use and its import edges are read from `test_index_cache` when the
+    file's text, the tree's universe (which holds the top-level folders a scan is read against) and the readers'
+    code are unchanged; `cache` as in `test_select.scan`."""
+    from adaptive_apex.governance import test_index_cache as TIC
     from adaptive_apex.governance import test_select as TS
     root = Path(root)
     changed = sorted({str(c).replace("\\", "/") for c in changed})
     if not changed:
         return {}
+    disk = cache if cache is not None else TIC.Cache(root)
     tops = {p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")}
     tools, scripts = TS._names(root, "tools"), TS._names(root, "scripts")
     tdir = root / "tests"
     helpers = {p.stem for p in tdir.glob("*.py") if not p.name.startswith("test_")} if tdir.is_dir() else set()
     cache: Dict[str, Dict[str, Set[Spec]]] = {}
 
-    def scans_of(rel: str) -> Dict[str, Set[Spec]]:
+    def scans_of(rel: str, src=None) -> Dict[str, Set[Spec]]:
         if rel not in cache:
             f = root / rel
-            cache[rel] = function_scans(f.read_text(encoding="utf-8", errors="replace"), tops) if f.is_file() else {}
+            if src is None and not f.is_file():
+                cache[rel] = {}
+                return cache[rel]
+            src = src if src is not None else f.read_text(encoding="utf-8", errors="replace")
+            got = disk.get(rel, src, "scans")
+            if got is not None:
+                cache[rel] = _scans_back(got)
+            else:
+                cache[rel] = function_scans(src, tops)
+                disk.put(rel, src, "scans", _scans_json(cache[rel]))
         return cache[rel]
 
     out: Dict[str, List[str]] = {}
     for t in sorted(tdir.glob("test_*.py")) if tdir.is_dir() else []:
         rel = t.relative_to(root).as_posix()
         src = t.read_text(encoding="utf-8", errors="replace")
-        try:
-            tree = ast.parse(src)
-        except SyntaxError:
+        used_got = disk.get(rel, src, "used")
+        if used_got is False:                           # a test that does not parse, as read before
             continue
+        if used_got is None:
+            try:
+                tree = ast.parse(src)
+            except SyntaxError:
+                disk.put(rel, src, "used", False)
+                continue
+            used = _used_names(tree)
+            disk.put(rel, src, "used", sorted(used))
+        else:
+            used = set(used_got)
         specs: Set[Spec] = set()
-        for s in scans_of(rel).values():
+        for s in scans_of(rel, src).values():
             specs |= s
-        imports, _ = TS.direct_edges(root, rel, src, tools, scripts, helpers)
-        used = _used_names(tree)
+        edges = disk.get(rel, src, "edges")
+        if edges is not None:
+            imports = set(edges[0])
+        else:
+            imports, strs = TS.direct_edges(root, rel, src, tools, scripts, helpers)
+            disk.put(rel, src, "edges", [sorted(imports), sorted(strs)])
         for m in imports:
             for owner, s in scans_of(m).items():
                 if owner != MODULE and owner in used:
@@ -149,4 +185,5 @@ def scanners(changed: Iterable[str], root) -> Dict[str, List[str]]:
         hit = [c for c in changed if any(matches(sp, c) for sp in specs)]
         if hit:
             out[rel] = hit
+    disk.save()
     return out
