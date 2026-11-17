@@ -482,7 +482,7 @@ go to Hussain). Not edited after its commit except by dated strike.*
 ### 9.1 The option
 
 - **J+ = (a+) + the constant mix.** Each change d of p-bar after bar k is one order of value
-  `v = |d| x E_k`, charged `registry(v) / E_k` (per side, at the order's own value, as J).
+  ~~`v = |d| x E_k`, charged `registry(v) / E_k`~~ `v = |d| x E_{k-1}`, charged `registry(v) / E_{k-1}`, where E_{k-1} is the equity at the start of bar k *(struck and corrected 2026-11-17, BEFORE any code for (a+) existed or ran: E_k includes net_k, which includes this very charge, so it is circular; I7 below already defined the charge on E_{k-1})* (per side, at the order's own value, as J).
 - E_k is the judge's OWN running equity: `E_0 = N`, then `E_k = E_{k-1} x exp(net_k)`, where net_k is the
   judge's own net log return of bar k. It reads only the judge's own stream, never the book's, and only
   bars up to k.
