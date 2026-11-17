@@ -53,6 +53,11 @@
    "id": "LF13.08",
    "role": "Double-down (converge)",
    "text": "List every decision class, current approver, average wait and risk; propose a delegation tier per class with conditions and audit."
+  },
+  {
+   "id": "LF13.09",
+   "role": "Probe (open)",
+   "text": "Is any OPEN item in any live fault or open-items register owned by nobody? Count three ways: (a) an OPEN CL row in no cluster; (b) an OPEN non-CL item (CR-/HC-/GOV-/CP-/M14-) that no OPEN, clustered CL row carries; (c) an OPEN hand whose holding session no longer runs. For each, does a mechanism name it on the nightly without being asked?"
   }
  ]
 }
