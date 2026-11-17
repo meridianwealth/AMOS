@@ -365,3 +365,128 @@ The resulting log-likelihoods:
 | S | 24 | 50 | 100 | 200 | 300 | 500 | 800 | 1,200 | 2,000 | 5,000 | 1e5 | 1e9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | log-lik | −239.62 | −236.86 | −235.10 | −234.17 | **−233.98** | −234.07 | −234.44 | −234.94 | −235.72 | −237.20 | −239.33 | −239.50 |
+
+## 13. STEP 1, run late: a break test of each option alone (dated addition, 2026-11-17, session A2)
+
+*Why this section exists.* On 2026-11-17 amos-assistant was holding R-CL729-1 and R-F183-T-1. It
+pointed out that Hussain's four steps run in order, and that step 1 (a break test of EACH option
+alone) was missing here. **That is right: step 1 was skipped.** Sections 8 to 11 went from A8's
+refined set straight to the simulation, and section 11 broke only the winner.
+
+Two of A8's breaks carry over:
+- A8's §3 tested raw yield as a COMPARATOR. Its breaks A2 (class confounding), A3 (inversion) and A4
+  (unshrunk) carry to `hit`.
+- A8's §4 B3 (depletion 24 is an untested prior) carries to `D = 24`.
+
+Nothing broke `post`, `sur`, `fh` or `D = 300` alone. This section runs step 1, researches at the new
+breaks, refines, and pre-registers a second simulation. Sections 8 to 12 are left as they were.
+
+### 13.1 Measured (derived from data)
+
+The script is `research/measure_cl729_step1_breaks.py` (read-only). It read a copy of the live
+bg_progress store taken 2026-11-17 at about 11:25Z, with the 2026-11-16 universe: 39 patches, 17,820
+attempts, 39 passes. The equity per-patch table and the negative-binomial fit below were computed in
+the session with the same join, and their figures are quoted.
+
+### 13.2 The breaks, option by option
+
+| option | break | evidence |
+|---|---|---|
+| **hit** (the shipped yield) | A8's A2 and A3 (class confounding, inversion) carry. M7: at D = 24 the yield barely decides | A8 §3; §3 M7 |
+| **D = 24** | B3 carries: an untested prior. M7: ρ(index, depletion) = 0.986 | A8 §4; §3 M7 |
+| **post** | **P1. It is mostly the class mean.** Of the 21 patches with ≥ 100 attempts, 13 give their own data a weight n/(n+500) below 0.5 (median 0.34), and 13 have 0 passes. Inside a class it ranks almost only on N | B1 |
+| | **P2. No within-class signal, by construction.** It drops the hit slope that M5 measures (equity ρ 0.65) | §3 M5 |
+| | **P3. Depletion is counted twice (fh too).** Its direct rate is a HISTORY average, and the index multiplies it by the CURRENT depletion again. Against the depletion-normalised rate, history over-weights the past 1.16× at 103 attempts, 1.66× at 473 and 3.14× at 1,861. Mined patches are therefore penalised beyond the measured depletion. Rank ρ = 0.952, and forex/global/majors enters the top 8 once corrected | B2 |
+| | **P4. A class with no passes is treated as a zero class (sur and fh too).** Commodity has 0 passes in 878. Its class mean floors to 1e-4 (post) or 1e-5 (fh), and sur's pass-per-hit is exactly 0. Yet the 95% upper bound is 3/878 = 0.0034, above equity's 0.0028, and a two-level estimate gives 0.0013. The first gate set commodity at 0.0010 a priori, so it never had a zero-pass class | B3 |
+| **sur** | **S1. It replaces the patch's own passes with its hits.** US/semis (9 in 503) and a 0-pass patch with the same hit yield read the same. This is T3's warning: a surrogate supplements, it does not replace | design; table below |
+| | **S2.** Same as P4: commodity reads exactly 0 | B3 |
+| **fh** | **F1. One slope for all classes.** Pooled β = 11.75 (6.75–16.25). Equity alone gives 11.25 (6.25–16.0, 26 passes). Crypto gives 33.75 (−1 to 40, 2 passes), which is uninformative, so the slope is equity's, lent to the rest. Patch bootstrap: p05 6.25, p95 34.5, 0 of 300 replicates at or below 0. **This one holds:** the sign is not in doubt | B4 |
+| | **F2. The tilt outruns the patch's own evidence.** exp(β(h−h_c)) spans 0.22 to 10.13. Example: equity/HK/unclassified has hit 0.805 and **0 passes in 190**, and its synthetic rate is 0.029. At that rate 5.6 passes are expected and P(0) = 0.004. Yet with N0 = 500, its fh yield of 0.021 ranks FIRST, above US/semis (9 in 503, 0.014). A fixed prior strength lets an extrapolated surrogate override data that contradicts it. The first gate's mixed world had a within-class hit sd of about 0.06; live equity's is about 0.10, so this case was rare there | table below |
+| | **F3.** Same as P3 and P4 | B2, B3 |
+| **D = 300** | **D1. One scale for all classes.** Equity alone is best near 100: log-lik −150.43, against −151.31 at 300 and −158.71 with no depletion. Forex alone prefers NO depletion: −56.96 with none against −58.84 at 300, LR 3.8, from one patch. Crypto is flat (2 passes) | B6 |
+| | **D2. Family order (L2) is mostly answered.** Counted WITHIN (patch, family), depletion still beats none: best at 50, −174.68 against −179.27, LR 9.2. So mining depletes within a family, not only through the order families are run. The patch-level fit stays near 300 (−234.37), because the index counts per patch | B6 |
+
+The equity patches behind F2 (≥ 100 attempts):
+
+| patch | n | hit | passes | fh synthetic rate at β 11.75 | fh (N0 500) | expected passes at the synthetic rate |
+|---|---|---|---|---|---|---|
+| US/semis | 503 | 0.716 | 9 | 0.0103 | 0.0141 | 5.2 |
+| HK/unclassified | 190 | 0.805 | **0** | 0.0294 | **0.0213** | 5.6 |
+| KR/unclassified | 205 | 0.693 | 2 | 0.0078 | 0.0084 | 1.6 |
+| US/unclassified | 5,286 | 0.607 | 12 | 0.0029 | 0.0023 | 15.2 |
+| US/tech | 617 | 0.585 | 0 | 0.0022 | 0.0010 | 1.4 |
+
+Equity by hit-yield tercile: low 0 passes in 803, mid 12 in 6,426 (0.0019), high 14 in 1,725
+(0.0081). The slope is real, as F1 says. HK is the exception F2 is about.
+
+### 13.3 Research at the new breaks (not fetched in this session)
+
+These are cited from the session's own knowledge. They were **not re-fetched**, and the quotes are
+paraphrases, not verbatim, so they carry no more weight than that until read.
+
+| # | source | grade | break | what it says (paraphrase) | used for |
+|---|---|---|---|---|---|
+| U1 | Clayton & Kaldor 1987, *Biometrics* 43:671 | A (the standard disease-mapping empirical Bayes; replicated) | F2, P1 | Rare event counts by area with covariates use Poisson-gamma empirical Bayes, with the gamma's shape fitted by marginal likelihood. Each area's own count is then weighed by how dispersed areas truly are | **A**: derive the prior strength as α / syn; do not fix N0 |
+| U2 | Charnov 1976, via S11 (Kane et al. 2017, read by A8) | A | P3 | The leave rule compares the CURRENT local rate in a patch | **E**: feed the depletion-normalised rate, so depletion × it is the current rate, not depletion × a history average |
+| U3 | McCullagh & Nelder 1989, *Generalized Linear Models* (offsets) | A (textbook) | P3 | Varying exposure enters a Poisson model as an offset | E's exposure, S ln(1 + n/S), is that offset |
+| U4 | Hanley & Lippman-Hand 1983, *JAMA* 249:1743 | A | P4 | 0 events in n trials gives a 95% upper bound near 3/n | commodity's 0 in 878 is not a rate of 0 |
+| U5 | Efron & Morris 1975 (S14, read by A8) | A | P4 | Shrink each group toward the grand mean | **C**: the class mean is itself shrunk toward the global pool |
+| U6 | **Against C:** Gelman 2006, *Bayesian Analysis* 1:515 | A | P4 | With few groups the between-group variance is poorly estimated, and a point estimate can collapse to full pooling | With four classes, τ² by moments can reach 0 and pool commodity fully. Measured τ² = 1.6e-6 (> 0), so commodity sits at 0.0013, not the global 0.0022. **Recorded as LIMIT L5** |
+| U7 | **Against A:** Pearl & Bareinboim (T6) | A | F2 | A slope fitted in one population need not hold in another | HK sits at the edge of the fitted support. A derived strength lets its own 0 in 190 pull it down, but it does not make the slope true there |
+
+### 13.4 The refined set
+
+Each refinement answers a measured break, and none adds an a-priori number.
+
+- **E (exposure)** answers P3 and F3. The direct rate uses exposure S ln(1+n/S), with the same S as
+  the index.
+- **C (two-level class mean)** answers P4, S2 and F3. τ² is estimated by moments across classes.
+- **A (derived prior strength)** answers F2. α is chosen by negative-binomial marginal likelihood on
+  a grid; the grid only spans the range, and the fit picks the value.
+  - Measured live, the NB fit gives α ≈ 2–4. That beats a Poisson-like α by about 0.85 log-lik,
+    which is weak (LR 1.7).
+  - At α = 2 the prior strength is about 690 attempts for an equity-mean patch, close to the
+    a-priori 500. For HK it is about 69, which drops HK below US/semis: 0.0077 against 0.0158.
+
+**Candidates for the second gate:**
+- `postR|300` (E + C).
+- `surR|300` (C on pass-per-hit). S1 cannot be answered inside sur, so it is carried to be measured.
+- `fhE|300`, `fhC|300` and `fhA|300`: each refinement alone, to attribute the effect.
+- `fhR|300` (E + C + A).
+- References: `fh|300` (the first gate's choice), `post|300` and the shipped `hit|24`.
+
+**Considered, not carried:**
+- A per-class depletion scale (D1). It is three new numbers, resting on one forex patch and two
+  crypto passes: small N per cell. Recorded as LIMIT L6.
+- A cap on the tilt. It would be a new a-priori number, and A answers F2 from data.
+
+### 13.5 Pre-registration of the second gate (written before its first run)
+
+The script is `scripts/mc_cl729_step1_refined.py`. It imports the first gate's worlds, State,
+estimators and fit, so its four old kinds are draw-for-draw the first gate's worlds. A one-world
+smoke run on seed 999 confirmed that every variant and world executes; its scores were discarded
+unread.
+
+**Two new worlds.**
+- **mixed_wide:** the mixed world with the within-class hit slope and noise × 1.6. Derived from data:
+  live equity hit sd is about 0.10, against the mixed world's 0.06. It is the live-like world for F2.
+- **sparse_class:** the mixed world with commodity's true mean set to equity's (0.0029) and its
+  history to 10–150 attempts, so that it mostly shows 0 passes. The range was chosen a priori. It is
+  P4's scenario.
+
+**Decision rules.**
+- **(i) Plant:** the shipped `hit|24` must read RED, with VoO in `mixed_wide` at or below the best
+  other variant's minus MATERIAL, on every seed.
+- **(ii) Qualify:** on every seed, a gain of at least MATERIAL (0.05) over shipped in `mixed`,
+  `confounded` AND `mixed_wide`, and a loss of at most NO_LOSS (0.02) in `aligned`, `mixed_flat` AND
+  `sparse_class`.
+- **(iii) Choose:** among the qualifiers, the highest mean VoO over all six kinds and seeds. Ties
+  within 0.01 go to the simpler, in the order `post|300`, `fh|300`, `postR`, `surR`, `fhE`, `fhC`,
+  `fhA`, `fhR`.
+- **(iv) The ask:** R-CL729-1's recommendation changes only if the choice is not `fh|300`.
+
+**Also reported:** for each variant, the share of focus slots held by a patch with 0 passes in at
+least 150 attempts (F2's symptom).
+
+**Seeds** are 7, 11 and 2026-11-17's ordinal, with 60 worlds per kind per seed. MATERIAL and NO_LOSS
+are as in section 8.
