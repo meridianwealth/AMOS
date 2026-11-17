@@ -35,7 +35,9 @@ GATES (R24):
   G1 the members per B are R-a's order above.
   G2 rho_B as committed in step 3 within 0.002: B2 0.272, B3 0.285, B4 0.269,
      B5 0.289, B6 0.300, B7 0.329, B10 0.342.
-  G3 fee_B strictly increasing in B (the fee is priced at N/B).
+  G3 ONE member's fee (AMD's) strictly increasing in B (it is priced at
+     N/B). CORRECTED after the first full runs, whose G3 read the set median
+     and did not see --plant-full-notional; the decision rule is unchanged.
 PLANTS:
   --plant-one-rho        every B read at rho 0.3 (the size run's 8464447c
                          construction) -> G2 RED.
@@ -138,9 +140,13 @@ def main(argv=None):
             red.append(f"G2 B={b}: rho {rho:.3f} is not step 3's {RHO_STEP3[b]}")
     if [r["members"] for r in rows.values()][-1] != list(ORDER):
         red.append("G1 members are not R-a's order")
-    fees = [rows[b]["fee_bps"] for b in OPTIONS]
+    # CORRECTED after the first full runs (the plant --plant-full-notional was
+    # NOT seen): the SET median rises with B whatever the pricing, because
+    # costlier members join. G3 now prices ONE member, ORDER[0], at N/B.
+    fees = [fee_of(ORDER[:1], b, a.plant_full_notional) * 1e4 for b in OPTIONS]
     if not all(x < y for x, y in zip(fees, fees[1:])):
-        red.append("G3 fee not strictly increasing in B: " + ", ".join(f"{x:.1f}" for x in fees))
+        red.append("G3 the first member's fee is not strictly increasing in B: "
+                   + ", ".join(f"{x:.1f}" for x in fees))
 
     pw = D.Power(a.seed, n_edge, n_null, n_b)
     for b, r in rows.items():
