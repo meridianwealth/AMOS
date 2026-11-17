@@ -264,7 +264,7 @@ def main(argv=None):
     ap.add_argument("--artifact", default=None)
     a = ap.parse_args(argv)
     planted = a.plant_full_notional or a.plant_gross
-    n_edge, n_null, n_b = (60, 650, 30) if a.quick else (300, 6000, 200)
+    n_edge, n_null, n_b = (80, 650, 30) if a.quick else (300, 6000, 200)
 
     parent_path = os.path.join(REPO, PARENT)
     tau = read_tau()
