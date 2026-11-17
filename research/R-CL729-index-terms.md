@@ -490,3 +490,64 @@ least 150 attempts (F2's symptom).
 
 **Seeds** are 7, 11 and 2026-11-17's ordinal, with 60 worlds per kind per seed. MATERIAL and NO_LOSS
 are as in section 8.
+
+## 14. Second gate results: GREEN, `fh|300` chosen again, and the ask does not change (2026-11-17)
+
+The run happened after the pre-registration landed (511d674d), on seeds 7, 11 and 739937. The record
+is `artifacts/mc_cl729_step1_refined.json`.
+
+The table gives mean VoO over the 3 seeds. The last two columns are the share of focus slots held by
+a patch with 0 passes in at least 150 attempts (F2's symptom).
+
+| variant | confounded | aligned | mixed | mixed_flat | **mixed_wide** | **sparse_class** | 0-pass focus, mixed_wide | 0-pass focus, sparse_class |
+|---|---|---|---|---|---|---|---|---|
+| hit\|24 (SHIPPED) | 0.461 | 0.594 | 0.484 | 0.393 | 0.492 | 0.492 | 0.407 | 0.376 |
+| post\|300 | **0.753** | 0.759 | 0.749 | 0.740 | 0.736 | 0.710 | 0.153 | 0.140 |
+| **fh\|300** | 0.724 | 0.884 | 0.778 | **0.802** | 0.789 | 0.743 | 0.128 | 0.127 |
+| postR\|300 | 0.743 | 0.754 | 0.743 | 0.711 | 0.737 | 0.718 | 0.171 | 0.145 |
+| surR\|300 | 0.536 | 0.781 | 0.613 | 0.549 | 0.639 | 0.591 | 0.320 | 0.301 |
+| fhE\|300 | 0.721 | **0.895** | **0.785** | 0.798 | **0.792** | 0.742 | 0.150 | 0.142 |
+| fhC\|300 | 0.719 | 0.892 | 0.774 | 0.787 | 0.788 | **0.761** | **0.123** | **0.113** |
+| fhA\|300 | 0.697 | 0.887 | 0.747 | 0.779 | 0.756 | 0.706 | 0.203 | 0.193 |
+| fhR\|300 | 0.712 | 0.895 | 0.747 | 0.780 | 0.756 | 0.730 | 0.183 | 0.169 |
+
+- **The plant is RED on every seed.** All eight non-shipped variants qualify.
+- **Rule (iii) chooses `fh|300`.** Its mean VoO is 0.787. fhE reaches 0.789 and fhC 0.787, both
+  within 0.01, so the tie goes to the simpler `fh`. **Rule (iv): the ask does not change.**
+- **What step 1 found, refinement by refinement.**
+  - **E (the double-count, P3) is real but immaterial:** +0.002 mean, +0.003 in mixed_wide. The
+    history-average bias is absorbed because both sides of every comparison carry it, and the
+    ranking moves little (live ρ 0.952). It is not adopted.
+  - **C (the zero-pass class, P4) helps where P4 bites, below MATERIAL:** +0.018 in sparse_class,
+    with the lowest zero-pass focus. It is not adopted, and is carried as a named option for the
+    build (see the ask below).
+  - **A (the derived prior strength, F2) makes things WORSE:** −0.033 in mixed_wide, −0.037 in
+    sparse_class, and the zero-pass focus share rises from 0.128 to 0.203. The fitted α (8–16 in
+    these worlds) raises the strength α/syn for every low-rate patch, so its own data counts for
+    LESS almost everywhere, while the strength falls only at the extreme tilts. **By R3, a build
+    that does not move the verdict is the finding.** F2 is real on the store (HK), but a derived
+    gamma strength is not its fix. It stays open as LIMIT L7. The live check at the first boundary
+    fit is below.
+- **F2 in proportion.** Shipped `hit|24` puts a zero-pass patch in 41% of its focus slots in
+  mixed_wide; `fh|300` puts one in 13%. The tilt case is a residue of a large improvement, not a
+  new failure.
+- **S1 (sur ignores its own passes) is confirmed as costly:** surR is last among the refined
+  variants in every kind except aligned.
+- **P1 and P2 (post has no within-class signal)** show in mixed, mixed_wide and aligned, where post
+  trails fh by 0.03–0.13. Post still leads in `confounded`, as in section 10.
+
+**LIMITs added.**
+- **L5.** Four classes estimate τ² poorly (U6).
+- **L6.** There is one depletion scale for all classes, and forex alone prefers none (D1).
+- **L7.** fh's tilt can rank a zero-pass patch first where its hit yield sits far from its class
+  (HK today: 0 in 190, expected 5.6). A derived strength does not cure it.
+
+**Agreement with section 12.** Step 1 leaves the recommendation where it was. Of the eight breaks
+found, two refinements are immaterial (E) or below the bar (C), and one is harmful (A). The fh slope
+(F1) survives its own break test. Section 12's ask stands, with two additions:
+- **(iv) LIMIT L7 is stated with it.** The first boundary fit at adoption lists every patch whose
+  synthetic rate predicts at least 3 passes where it has 0, so P(0) < 0.05 (HK today). They are
+  reported to the sitting, not acted on. This is a report, not a gate, and no number enters a
+  decision path.
+- **(v) C (two-level class means) is offered as a build-time option.** It gains 0.018 where a class
+  shows no passes, and costs nothing measurable elsewhere. Hussain may take it with fh or leave it.
