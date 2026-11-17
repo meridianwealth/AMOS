@@ -83,3 +83,9 @@ landing check goes in `tools/r24_conformance.py`.
 
 **Agreement:** the measurement and the test's own pin agree that the red is a pin never re-measured on a grown
 population. They disagree on scope (every note, or proposal notes), and that disagreement is the one ask.
+
+*Dated correction, 2026-11-17, same day (session A6):* the graded table above grades Strathern (1997) **A**. The
+no-shell research leg could read only its abstract, and it is a peer-reviewed essay, not a measurement, so its grade
+is **B**. Campbell (1979) was cited from memory and not fetched, so it is withdrawn. Both are re-graded in
+`research/R-CL322-scope-results.md`. The ~~A~~ grades in the rows above stand corrected by this note and are not
+rewritten.
