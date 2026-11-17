@@ -1280,8 +1280,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8edcefa67ef24f78945f2b4a051bda233a56b48e"~~   # its pin, struck 2026-11-17 by the F21 / CL-755 fold below
 #: ~~UNFOLDED_CL_BASELINE = 48   # 2026-11-17 by the F21 / CL-755 fold (A5, ledger addendum 1278; left since the pin 8edcefa: CL-755; arrived: CL-758) MEASURED with tools/ratchet_pin.py at vault 791a2e0~~   # struck 2026-11-17 by the F21 / CL-764 fold below
 #: ~~UNFOLDED_CL_VAULT = "791a2e03104f99e4ac3325c633bcd612fedfb218"~~   # its pin, struck 2026-11-17 by the F21 / CL-764 fold below
-UNFOLDED_CL_BASELINE = 53   # 2026-11-17 by the F21 / CL-764 fold (A5, ledger addendum 1279; left since the pin 791a2e0: none; arrived: CL-759, CL-760, CL-761, CL-762, CL-763; CL-764 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 3bdd859
-UNFOLDED_CL_VAULT = "3bdd859445736734ccadee9201fce0fb454ee7f6"
+#: ~~UNFOLDED_CL_BASELINE = 53   # 2026-11-17 by the F21 / CL-764 fold (A5, ledger addendum 1279; left since the pin 791a2e0: none; arrived: CL-759, CL-760, CL-761, CL-762, CL-763; CL-764 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 3bdd859~~   # struck 2026-11-17 by the F182 / CL-742 fold below
+#: ~~UNFOLDED_CL_VAULT = "3bdd859445736734ccadee9201fce0fb454ee7f6"~~   # its pin, struck 2026-11-17 by the F182 / CL-742 fold below
+UNFOLDED_CL_BASELINE = 54   # 2026-11-17 by the F182 / CL-742 fold (A5, ledger addendum 1280; left since the pin 3bdd859: CL-742; arrived: CL-765, CL-766) MEASURED with tools/ratchet_pin.py at vault 34c67eb
+UNFOLDED_CL_VAULT = "34c67eb0d7037c0d45d687b75e7aa4c6c4003b30"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2503,6 +2505,7 @@ FOLDED_CL_IDS = frozenset({
     "744",    # FOLDED_DONE - a bucket verdict below its 750-bar domain is no look: the wait is recorded and the bucket read once in the domain (F15, addendum 1264, 7d1d5097)
     "755",    # FOLDED_DONE - the commit route reads bytes: a kept line re-terminated is refused unless named; the merge-forward keeps each line's ending (F21, addendum 1278, 4d7969bf)
     "764",    # FOLDED_DONE - the import check reads its importer through a file no import can close; a dead importer is named, not called a time-out (F21, addendum 1279, a52594c4)
+    "742",    # FOLDED_DONE - the disk watch through the four steps; O4 built OFF by the pre-registration's rule (c), R-CL742-1/2 asked (F182, addendum 1280, b4220894)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

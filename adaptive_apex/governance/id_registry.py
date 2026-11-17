@@ -2847,6 +2847,9 @@ CL_DISPOSITION: dict = {
     # F21 (2026-11-17, A5, addendum 1279): CL-764 the landed-tree import check reads its importer through a file no
     # import can close, and names a dead importer apart from a time-out (a52594c4; vault 3bdd8594)
     "764": FOLDED_DONE,
+    # F182 (2026-11-17, A5, addendum 1280): CL-742 the live-disk watch through the four steps: CL-717's own
+    # pre-registration re-run RED, O4 built and held OFF by rule (c), R-CL742-1/2 asked (b4220894; vault 34c67eb0)
+    "742": FOLDED_DONE,
 }
 
 
