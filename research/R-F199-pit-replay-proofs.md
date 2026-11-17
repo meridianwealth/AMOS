@@ -425,3 +425,47 @@ quote. The opposing literature (S8, S4, S2) redirects part of the remedy,
 from a window label toward a correction over the whole search. Step 3 must
 therefore consider at least one option that is NOT a label: a family-level
 multiple-testing reading, built on the existing SPA and trial counts.
+
+### Step 3 — refine, and recommend BEFORE any simulation (2026-11-17, session A1)
+
+**Three refined options**, each built from the breaks of steps 1 and 2:
+
+| | refined option | what it takes from the breaks | where it can still break (for step 4 to test) |
+|---|---|---|---|
+| **R1** | **Two clocks, kept apart (S7's vintage form).** Split every replay window by each bar's MARKET time against the family's LAST FIX. That fix is the latest of: the first commit of its grid key, any later commit changing that family's grid, the effective date of any `config/family_conventions.yaml` version, and, for a spawned strategy, the date its map version took effect. Record `seen_bars` and `unseen_bars`, and the unseen span's own paper figures. ADMISSIBLE describes the UNSEEN span only. The reservation stays what it is, the BOUNDARY, and stops being read as evidence that anything was unseen | B1a: one comparison, a bar's market time against a wall fix time, as S1, S4 and S7 do. B1b: the fix is family-level, so a new cell of an old family is SEEN up to the family's fix (O1's hole). B2b: no claim that a reserved span was unseen. B3a: the short span is reported as a COUNT that grows each day, not a constant label (O2's hole) | (i) no store records the last fix today; it comes from git, and a fix git cannot see (a session's decision before any commit) makes the fix too late, never too early. (ii) Small N for months (B3a). Record-only, so it claims nothing. (iii) S5: even post-fix data is "in sample in their own experience" for markets the designers watch live. It is a floor on contamination, not a proof of none |
+| **R2** | **A correction over the whole search, no label (E2; S2, S4, S8's side).** A universe-level SPA over each family's whole grid on all instruments' reserved windows, recorded beside the per-cell replay | B1b answered the way S2 corrects it. S8: in-sample evidence is credible with data-mining-robust critical values | It does not answer B2b, because the window is still one the designers saw. It is a NEW GATE-LEVEL READING: a bar a later decision reads, so it is a new number on a decision path, Hussain's under drill step 6, and not CL-59's. It risks duplicating per-cell KC4 SPA (`hansen_spa`) and `cross_rule_door`, so a duplicate check is owed first |
+| **R3** | **R1, plus E1 pre-registered** (S3's decay design): per family, the decay of the replay's figures from the SEEN to the UNSEEN span, with its statistic and bar fixed before the unseen span holds data, and S8's low-power caution written in | Makes R1's short span useful as a measurement of how much the seen window overstates, which is S3's finding (26% average, an upper bound on data mining) asked of our own families | Low power for months (S8). E1 is a measurement, not a ruling. It is pre-registered so it cannot be fitted later |
+
+**Recommendation, with its reason from steps 1-2: R3, that is R1 as the
+meaning of ADMISSIBLE plus E1 pre-registered. R2 is surfaced as a separate
+ask, not folded in.**
+
+- **R1 is the only option no step-1 break survives against.** It removes the
+  two-clock comparison (B1a), sees the family-level selection O1 missed
+  (B1b), and claims no unseen span inside a window the designers saw (B2b,
+  four sources). It reports the honest span as a growing count, not a dead
+  label (B3a, O2's break).
+- **E1 is added because S3 shows what the short span is FOR:** measuring decay
+  from seen to unseen. That is exactly what a later gate under CL-721 "a"
+  would need to know before reading a replay.
+- **R2 is kept out of CL-59** because it is a new gate-level reading, a new
+  number on a decision path (drill step 6, Hussain's). S8 and S4 argue for it
+  seriously, so it goes to him as its own option with its argument, not as
+  part of this answer.
+- **Nothing settled is re-opened.** R-L02-2 stands: no replay is sizing
+  evidence, ADMISSIBLE or not. CL-721 "a" stands: record only. R-L02-1
+  stands. **No new number is introduced.** The fix date is derived from
+  records (git, `family_conventions.yaml`, `shape_family_map.MAP_VERSION`), and
+  E1's bar is pre-registered in step 4 before any data exists for it.
+- **The existing modules it uses, not duplicates:** `pit_replay.admissibility`
+  already takes `family_fixed_on` and `map_version` (`:137-139`) and is never
+  given them. R1 gives it them and changes what they mean. `spawn.py` already
+  records `binding.map_version` and `convention_cutoff` (`:294`).
+
+**What step 4 must test (pre-registered before any code runs):** synthetic
+worlds where a family is DESIGNED by choosing the best of K rules on each
+world's history up to a fix date F, then replayed over a reserved window that
+straddles F. For O1, O2 and R1, measure how biased the replay figure is in the
+span each labels ADMISSIBLE, against the world's known truth. Also measure R1's
+power at the unseen-span lengths we will actually have (60, 120, 250 bars). The
+bar for "the label is honest" is fixed in the pre-registration, before the run.
