@@ -2014,6 +2014,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_spawn_provenance --plant-new-field crashes on CL-544's reader refusal
     # instead of reading I6 RED
     "CL-757": "K05",
+    # F06's regime_label blank on the bucket route's multi-name trials (basket
+    # nominations, bucket screens)
+    "CL-758": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
