@@ -2576,6 +2576,7 @@ CL_DISPOSITION: dict = {
     "740": FOLDED_DONE,   # F53: S1-7 read by Rule A as ruled (84c4265d, addendum 1269; vault fa9e9ec)
     "745": FOLDED_DONE,   # F53: the section 42 criteria version checked against a fingerprint (84c4265d, addendum 1269; vault fa9e9ec)
     "747": FOLDED_DONE,   # F53: the M14 gate re-run weekly into data/gate (84c4265d, addendum 1269; vault fa9e9ec)
+    "738": FOLDED_DONE,   # F06: every hold trial carries F06's regime label and one-member cluster; CL-612's two by-name exclusions removed (3f252a88, addendum 1273; vault 9391298)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
