@@ -104909,3 +104909,106 @@ FILES. `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (
 LEFTOVERS: the loop admits a re-judge cell once, and the basket cells run through the judge — `CL-697`
 
 *Dated note, 2026-11-17 (session amos-assistant) - DEAD-SESSION HANDS POOLED by Hussain in the assistant session.* Hussain, *"yes"*: every open hand held by a session that no longer runs is released to the pool, so the dispatcher can offer it to a live session. Found while A1 built F202 / CL-771: a fault row joining such a cluster would inherit an owner that does not exist. 33 hands from ten prod-* sessions (prod-07 4, prod-18 4, prod-2f 2, prod-49 2, prod-7a 6, prod-8a 5, prod-a1 1, prod-c5 4, prod-e0 2, prod-f7 3), each released with tools/assignments.py release --by amos-assistant: F02-GATES-THAT-CANNOT-FAIL F09-LOOP-RECORD-UNTIMED F10-LOOP-COST-INPUT F101-SIZER-OMITS-DEPLOYED-FLAT F102-FORWARD-AVERAGED-TRADING F103-CACHE-PAIR-JOINT-READ F105-MONEY-PATH-ROOT-ANCHOR F107-CODE-IDENTITY F108-ENVIRONMENT-PINS F111-RULING-QUOTE-FALLBACK F116-RECEIPT-CHAIN-WATCH F124-RSI-FORM F129-TELEGRAM-ACTIVITY-FEED F131-INTRADAY-HORIZON F14-VENDOR-FETCH-AND-TIME F16-PAPER-AND-FORWARD-EVIDENCE F26-ORDER-RACE-CLASSIFIER F29-RESTATED-CACHES F43-TRUSTED-PREFIX-UNENFORCED F47-HELD-BOOK-SERIES-KEY F50-PASS-CANNOT-BE-REVOKED F65-OCCASION-SIZE-LONG-MEMORY F66-ARTIFACT-RECORDS-UNGUARDED F67-LIBRARY-RULE-FIDELITY F75-WEEKLY-JOB-RERUNS-ON-RESTART F82-NON-US-EQUITY-COST F86-WORK-ORDER-RETIREMENT F88-CREATION-E-FORM F90-METAL-CLASS-BY-SUFFIX F92-CANDIDATE-BASIS-UNSTATED F93-FX-CONVERSION-UNCHARGED F95-PAPER-FX-NOTIONAL-FREE F97-SCORECARD-TRUNCATED . No row, research or disposition changed. Tests: none run, a ledger note only.
+
+## Addendum 1290 — F202 / CL-771 BUILT: the board now sees an OPEN register item that no cluster can own. All 45 such items were read against the code: 2 closed with evidence, 1 carried by an existing row, and 45 new CL rows (CL-772..816) were joined to their mechanisms' clusters. The count was 45, not 30 (session A1, worktree wt-A1, 2026-11-17)
+
+**Asked for.** F202-NON-CL-OPEN-ROWS, row CL-771. It was logged by amos-assistant (vault 02171b0b, repo 40740009) on Hussain's word, 2026-11-17: *"i need all of these fault rows folded into clusters"*. The work had three parts:
+- read each open non-CL item against the code;
+- close each finished item with evidence, or give it a CL row through the door and join it to its mechanism's cluster;
+- make the board able to see such items in future.
+
+The note is `research/R-CL771-unowned-open-items.md`.
+
+**Route (R4).** Step 4 answered it. `tools/fold_clusters.py` `open_rows` reads `i.prefix == "CL"` only. Every board reader takes its rows from it or from `CLUSTERS[*].rows`: `--check`, `assignment_health`, the dispatcher and the close's leg R. So no reader ever saw a non-CL row that reads OPEN.
+
+Under clause (a), two records disagreed on the count:
+- addendum 1288 counted rows with *"no CL member at all"*, which gives 30;
+- the measure that matters is rows with no OPEN, clustered CL member, which gives **45**.
+
+The 15 extra rows are reopened CR summary rows whose residue CL rows were FOLDED BACK INTO the same OPEN row. For example, CR-LIVE-ORDER-PATH names its unfinished part as *"CL-176 ... CL-174 ... CL-175 ... CL-179"*, and each of those rows reads *"FOLDED 2026-10-09 as `CR-LIVE-ORDER-PATH`"*. Raised with amos-assistant, which replied *"Proceed on all 45"*.
+
+**The gap (R3).**
+- **What was missing:** any reading of a non-CL row's Status cell when deciding whether open work is owned.
+- **What the system did without it:** 45 OPEN items sat in the register and nowhere else, while `--check` said *"OK — every open fault is in exactly one cluster"*.
+
+**Built (25f3d4dd).**
+- `fold_clusters.unowned_items` reads every live register's non-CL rows. It skips the retired register (`RETIRED_REGISTERS`) and treats an unreadable Status cell as OPEN (fail-closed, via CL-770's `status_reads_open`).
+- It names each OPEN item that no OPEN CL row in a cluster carries. A row carries an item either through `CL_DISPOSITION` or through the new `CARRIES` map.
+- `--check` FAILS on any such item.
+- `assignment_health` raises `UNOWNED_ITEM` for each one on the board's nightly. It runs in shadow until the detector gate admits it.
+- **Why CARRIES and not dispositions:** a disposition is a recorded fold, and `id_registry.unfolded_cl_ids` counts it as folded. An OPEN carrier written as a disposition would read as folded again, which is CL-770's defect.
+
+**What the mechanism does that the check does not require (R3).**
+- It names the item, its register line and its closed members.
+- It reaches the nightly as well as `--check`.
+- It catches any future reopened or newly filed non-CL row, because it reads the Status cell rather than today's list of 45.
+
+**Dispositions of the 45.**
+- **Closed with evidence in the Status cell (vault d7976af5):**
+  - Z01 `M14-EVID` is DONE. Its done-when is met, measured on the live tester store through the weekly headline's own path: 49 legs, of which SIZED 1 (S-BG-0239), UNSIZED_BELOW_FLOOR 44, NON_POSITIVE 2, NO_EVIDENCE 2. **This fires G10 `CP-PAPER-SIG`'s build trigger under ruling 737.**
+  - L42 `CR-REGIME-PROPOSALS` is FIXED in code: `scripts/loop_background.py` :3456-3465 `sweep_once` (456cf8d9, addendum 1265). Its live effect waits on the adopt of a release that contains it; the current release, b88fad4a, does not.
+- **Carried by an existing open row:** L10 `CR-GOV-READINGS` (a) is carried by CL-676 (F140), now recorded in CARRIES.
+- **New rows, through the door:**
+  - CL-772..783 were logged by A1 into live hands (vault d7976af5):
+
+    | Owner | Cluster | Row | Item |
+    |---|---|---|---|
+    | A2 | F91 | CL-772 | I60 |
+    | A2 | F91 | CL-773 | I61 |
+    | A2 | F01 | CL-774 | L28 |
+    | A2 | F01 | CL-775 | L32 |
+    | A3 | F96 | CL-776 | I32 |
+    | A3 | F142 | CL-777 | L98 |
+    | A4 | F128 | CL-778 | X17 |
+    | A4 | F128 | CL-779 | G39 |
+    | A4 | F32 | CL-780 | L24 |
+    | A5 | F193 | CL-781 | I57 |
+    | A5 | F11 | CL-782 | L21 |
+    | A8 | F12 | CL-783 | I30 (3) |
+
+  - CL-784..816 were drafted by A1. The door refused them to A1 (OWNER_BUSY, one hand per session), so amos-assistant logged them in the drafts' order (repo aa9e1f0f, vault 87a81f84) and pooled each cluster.
+  - Five new clusters were created: F203-ARCH-RATIFICATIONS-UNRULED, F204-KILL-SCOPE-UNCONSULTED, F205-VENUE-IDENTITY, F206-MAKER-LIVE-PROBE and F207-TRADED-UNIVERSE-ONE-SOURCE.
+  - CL-802 (G23) and CL-816 (L58) are class K00:design, not K17. `test_protocol_lens` pins K17 to the 11 rows that `config/protocol_reference.yaml` names.
+  - CARRIES for all 33 is in this commit.
+- **R4 (a) findings inside the rows:**
+  - G38 `CP-PREVIEW-PENCE`'s register mechanism is contradicted by its code. `scripts/ibkr_cost_preview.py`:59 reads 'C8308.00' as 8308.0; it does not refuse it (CL-805).
+  - Z02 `M14-E24` cannot move with more fills, because `adaptive_apex/scenarios/apex_harness.py`:1251 hardcodes its two legs (CL-798).
+
+**Proof.**
+- **Plants:** `tests/test_cl771_unowned_items.py` reads the vault as committed at 02171b0b. On 40740009 all 6 tests written first fail, because the reader is absent: **RED**. With the build they are GREEN.
+- **Twin:** HC-ARCH-DRIFT, carried by CL-92 (open, F20), is never listed.
+- **`fold_clusters.py --check`:** OK — *"every open fault is in exactly one cluster"*, with no UNOWNED OPEN ITEMS. Open faults: 130.
+- **No Monte Carlo:** no figure, threshold or policy moves.
+- **Break-test:** it re-opens no ruling and duplicates no module. It reuses `status_reads_open`, `build_index` and `CL_DISPOSITION`.
+- `fix_loop.py take`, `diagnose` and `contract` refuse door rows, so steps 4 and 11 are in the note.
+
+**Suite.**
+- Focused (`tools/suite_time.py focused`, test-select-4, 34 files): **816 collected, 813 passed, 3 failed**. All three were this build's:
+  - `KINDS` lacked `UNOWNED_ITEM`;
+  - `test_cluster_intake_rules.py`'s synthetic world did not stub the new reader. This was edited by function identity in `_world`; the file has 11 tests before and after.
+- After the fixes, those three files: **142 collected, 142 passed**.
+- `tests/test_cl771_unowned_items.py`: 7 collected, 7 passed.
+
+**Learn (step 23).** A count that asks whether a row has members misses a member that was folded back into its own open parent. Ownership is a property of an OPEN, clustered carrier, not of membership. The skipped step was R4 step 4, *who consumes*: addendum 1288 measured the register's shape, not what the board's readers can see.
+
+LEFTOVERS: I30 item (6), stations separated from main(), was not verified by the reader — carried on `CL-786`
+LEFTOVERS: the CL-771 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-771`
+
+RULINGS: none owed by this build. The rulings the 45 items carry are written in their rows' needs-ruling cells as `**YES** — ...` and reach the sitting through the door:
+- X01 (external Sharia authority);
+- X08-X12 and X14 (i) (architecture ratifications, F203);
+- X17 and G39 (F128);
+- L44 (d), L06 (c), L19, L23 (a), L24 (d), L28 (a), L41 and L58 (ii);
+- G10 (ruling 737, condition 3).
+
+PROVISIONAL: none.
+
+FILES.
+- `tools/fold_clusters.py`
+- `adaptive_apex/health/assignment_health.py`
+- `adaptive_apex/health/benchmark.py` (door lines)
+- `tests/test_cl771_unowned_items.py`
+- `tests/test_cluster_intake_rules.py`
+- `research/R-CL771-unowned-open-items.md`
+- vault `05-build/open-items.md` (d7976af5)
+- `MILESTONE_LEDGER.md` (this addendum)

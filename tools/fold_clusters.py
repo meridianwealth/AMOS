@@ -2364,6 +2364,40 @@ CARRIES: dict = {
     "781": ("HC-LENS-RECORD",),           # I57
     "782": ("CR-REGIME-STATION-WIRE",),   # L21
     "783": ("HC-PERSIST-ASK",),           # I30 (3); (2) has its own row
+    # logged by amos-assistant from A1's drafts (aa9e1f0f, vault 87a81f84)
+    "784": ("HC-DQ-BTC-NOV2025",),            # D9
+    "785": ("HC-DQ-DECISION-KEY",),           # D10
+    "786": ("HC-PERSIST-ASK",),               # I30 (2)
+    "787": ("HC-DQ-SLO-WIRE",),               # G36
+    "788": ("CR-REGISTER-SHAPE",),            # L44 (c), (d)
+    "789": ("GOV-Q6",),                       # X01
+    "790": ("GOV-Q5",),                       # X08
+    "791": ("GOV-G3",),                       # X09
+    "792": ("GOV-G4",),                       # X10
+    "793": ("GOV-G5",),                       # X11
+    "794": ("GOV-Q2",),                       # X12
+    "795": ("GOV-Q7",),                       # X14 (i)
+    "796": ("GOV-Q7",),                       # X14 (iii)
+    "797": ("M14-E23",),                      # Y03
+    "798": ("M14-E24",),                      # Z02
+    "799": ("M14-BREADTH-RESTATED",),         # Z3
+    "800": ("CP-VENUE-IDENTITY",),            # H2
+    "801": ("CP-PAPER-SIG",),                 # G10
+    "802": ("CP-RELOOK",),                    # G23 (class K00:design)
+    "803": ("CP-POSTONLY",),                  # Y07
+    "804": ("CP-GATE-NORMALISE",),            # G35
+    "805": ("CP-PREVIEW-PENCE",),             # G38
+    "806": ("CP-UNIVERSE-TWO-SOURCES",),      # G40
+    "807": ("CR-CACHE-PAIR-WRITE",),          # L06
+    "808": ("CR-FORWARD-EXPOSURE",),          # L12 (b), (c)
+    "809": ("CR-LIVE-ORDER-PATH",),           # L19 (b)-(e)
+    "810": ("CR-LIVE-PATH-RESIDUE",),         # L23 (a), (c)-(g)
+    "811": ("CR-CROSS-ASSET-PANEL",),         # L27 (c)
+    "812": ("CR-CHECK-CAN-ANSWER",),          # L14 (a), (f)
+    "813": ("CR-ISUS-PROXY-FIDELITY",),       # L41 (b), (c)
+    "814": ("CR-DATA-GATE",),                 # station 1 (1), (2)
+    "815": ("CR-DATA-GATE",),                 # station 1 (3)
+    "816": ("CR-DATA-ACTS",),                 # L58 (i)-(iii) (class K00:design)
 }
 
 
