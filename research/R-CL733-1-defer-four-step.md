@@ -153,3 +153,52 @@ pair O1 / O3: how to end a deferral without B3.1's arbitrary number and without 
 Step 2 sources to fetch and quote: Gneiting & Raftery (2007) on proper scores and realised outcomes;
 Rubin (1976) on ignorable missingness (MCAR / MAR / MNAR); Shumway (1997) on delisting returns, which
 argues against simply dropping a stopped series; and one paper on survivorship bias in crypto data.
+
+## 2. Research at the breaks, graded and quoted
+
+Each source was fetched on 2026-11-17 and is quoted from what was read. Where only an abstract
+could be read, that is said.
+
+| Grade | Source | Read | Quoted | Bears on |
+|---|---|---|---|---|
+| A | Gneiting, T. & Raftery, A. E. (2007), "Strictly proper scoring rules, prediction, and estimation", *JASA* 102(477), 359-378 | full text (the authors' PDF, Univ. of Washington) | *"Scoring rules assess the quality of probabilistic forecasts, by assigning a numerical score based on the predictive distribution and on the event or value that materializes."* §2: *"if the forecaster quotes the predictive distribution P and the event x materializes, then his or her reward is S(P, x)."* | B2.3, B4.1, B4.2 |
+| A | Rubin, D. B. (1976), "Inference and missing data", *Biometrika* 63(3), 581-592 | NOT the full text (paywalled; the Harvard repository answered 429). Read through Seaman, Galati, Jackson & Carlin (2013), "What is meant by 'missing at random'?", *Statistical Science* 28(2), full text (arXiv 1306.2812) | Seaman et al.: *"it is often said that if data are missing at random, valid inference using likelihood approaches (including Bayesian) can be obtained ignoring the missingness mechanism."* | B3.2: whether a stop may be ignored |
+| A | Shumway, T. (1997), "The delisting bias in CRSP data", *Journal of Finance* 52(1), 327-340 | abstract only (JSTOR paywall; IDEAS/RePEc record) | *"Using over-the-counter price data, the author shows that the omitted delisting returns are large."* The abstract also says delistings for negative reasons are generally unanticipated and their returns are missing for most such stocks since 1962. | **argues the other way** for O3: a stopped series is not a neutral omission |
+| B | Ammann, M., Burdorf, T., Liebi, L. J. & Stöckl, S. (2022), "Survivorship and delisting bias in cryptocurrency markets", working paper, Univ. of St. Gallen, 19 May 2022 (not refereed; the authors sell nothing, but it is unreplicated, so B, not A) | full text (the authors' PDF) | *"We manually collect delisting returns for all 1'222 delisted cryptocurrencies. For 932, that is 76.3%, of all delisted coins, the delisting return equals -100%. This leads to an average delisting return of -77.8%."* And: *"Shumway and Warther (1999) estimate a performance-related delisting return of -55% for Nasdaq listed s[tocks]"*. | B3.2, in our own asset class |
+
+### What the research says at each break
+
+- **B2.3 / B4 (what a score is).** A proper score needs *"the event or value that materializes"*. The
+  forecast is a distribution over the bucket of the NEXT H bars' tail share (`share_forecast`). Until
+  H bars exist, that event has not materialised. INCONCLUSIVE at the horizon (O2) records a score with
+  no event; a partial window (O4) scores a different event from the one forecast. Both fail the
+  definition. **O4 is dropped**: no source offers a proper score of an H-bar forecast on k < H bars,
+  and B4.1 (the window moving with the run day) has no repair inside O4.
+- **B3.2 (may a stop be ignored?).** Ignoring missingness is valid only under MAR (Rubin, via Seaman
+  et al.). Shumway (A, equities) and Ammann et al. (B, crypto) find delisted outcomes large and
+  negative, and our cache agrees (25% vs 7% halvings before a stop, step 1). **A stop is MNAR. A VOID
+  that drops the proposal is not honest.** The field's repair is an imputed terminal return
+  (Shumway & Warther's -55%; Ammann et al.'s -77.8% average, -100% for 76.3%), not an omission.
+- **Transfer from clinical trials** (brainstormed at the break, method only, no source leaned on):
+  a participant lost to follow-up is not dropped under intention-to-treat; a worst-case imputation
+  counts the loss against the treatment as a sensitivity bound. Here the "treatment" is the
+  proposal, and Rule A's question is whether proposals lose to the current value. The worst case for
+  the proposal is a LOSS.
+- **B3.1 (the bound's number).** None of the sources gives a waiting time. Two bases already in the
+  code avoid a constant chosen a priori: (i) the proposal's OWN window length H: one more window past
+  the horizon (63 or 126 days on a 7-day crypto calendar); (ii) `SHELF_LIFE_DAYS = 90`
+  (`milestone_score.py` line 127), itself R-F53-2, chosen a priori and provisional. Measured against
+  (i): the shortest stop in our cache is 71 days old and the median about 1,460 (step 1); the ten
+  sweep series have never had a hole. A refresh outage of a day or two is far inside either bound.
+- **B5.1 stands unanswered by research** and needs none: the cache has refreshers
+  (`testing/bar_refresh.py`, the creation loop); the sweep adds no writer. O5 is dropped as an
+  option and carried only as an observation: a sweep that defers names `last_trusted` in
+  `series_read`, which is what a reader needs to see a stall.
+
+### Where the sources disagree
+
+Gneiting & Raftery support deferral (no score without a materialised event). Shumway and Ammann et
+al. say a deferral that ENDS in an omission is biased. They do not conflict: the first governs
+WHEN to score, the second governs what to record when the event will never materialise. Read
+together they give the shape of step 3: defer while the event can still materialise; at a bound,
+record a terminal outcome that is not neutral.
