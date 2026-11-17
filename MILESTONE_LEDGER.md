@@ -104513,3 +104513,30 @@ LEFTOVERS: a warm submit still spends about 3 s on its pre-flight, and its other
 RULINGS: none owed.
 
 FILES: adaptive_apex/governance/test_index_cache.py; adaptive_apex/governance/test_select.py (`scan`); adaptive_apex/governance/test_scanners.py (`scanners`, `_scans_json`, `_scans_back`); adaptive_apex/governance/handoff_check.py (`files_at_head`, `_path_key`, `_files_at_head_batched`, `FILES_AT_HEAD_CHUNK`); scripts/mc_cl754_index_cache.py; tests/test_cl754_submit_cost.py; research/R-CL754-submit-cost.md.
+
+## Addendum 1282 — F140-CLOSE-COST: CL-676 step 1 of 5 BUILT, the FOLD NOTE and its reader. A builder will declare its fold in one new file per cluster, and the close runner will apply it. Nothing applies a note yet (session A9, worktree wt-A9; 2026-11-17)
+
+**Ruled.** CL-676 was RULED by Hussain, "yes" (ledger 1493bd2b): the close runner folds a PASSED cluster and commits under its own declared name; builders commit only their fold note; every existing check on the four files is kept. The build design is in `research/R-CL676-close-does-the-fold.md`, section "RULED and the build design" (6d096d6d), in five steps, each proven before the next.
+
+**Built (step 1).**
+- `adaptive_apex/governance/fold_note.py`: the schema `fold-note-1`. Each cluster's note lives in its own file, `adaptive_apex/governance/fold_notes/<CLUSTER>.json`, holding `{schema, cluster, session, addendum, dispositions}`.
+- Its functions are `parse` (shape), `refusals` (judged against the record), `render` (canonical bytes) and `check` (the note where the runner will look, judged against `assignments` and `CL_DISPOSITION`).
+- It refuses, each with a reason:
+  - a stray or missing key;
+  - a note filed under another cluster;
+  - an empty fold;
+  - an id that is not a row of the cluster's current hand;
+  - a value that is neither `FOLDED_DONE` nor a `CR-` row;
+  - an id already folded to a DIFFERENT value.
+- A same-value re-fold is not refused, so that step 2's applier can be idempotent by id.
+- It writes nothing to `id_registry.py` or `tests/test_one_register.py`.
+
+**Chosen a priori (R1), stated in the note.** The module is named `fold_note.py`, so it never collides with the `fold_notes/` folder. The two disposition kinds are the two `CL_DISPOSITION` holds today, measured on this tree.
+
+**Plants.** `tests/test_cl676_fold_note.py`: 9 collected. All 9 are RED with the reader absent and all 9 GREEN with it (5 plants, 4 twins). Focused: 9 collected, 9 passed (`tools/suite_time.py focused --run`).
+
+LEFTOVERS: CL-676 steps 2 to 5 (the pure applier, the runner step, the close-runner identity, the vault cell for the assistant) — `CL-676 — steps 2 to 5 of the ruled design, next on this hand`
+
+RULINGS: none owed. CL-676 is ruled (ledger 1493bd2b).
+
+FILES: adaptive_apex/governance/fold_note.py; tests/test_cl676_fold_note.py; research/R-CL676-close-does-the-fold.md (section "Step 1 BUILT").

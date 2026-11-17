@@ -182,3 +182,20 @@ Break test of the proposal (the seven items):
 Each plant gets a GREEN twin.
 
 **Checks kept unchanged:** `test_a_planted_unfolded_fault_is_caught` (equality at the pin), `test_the_unfolded_fault_set_may_only_shrink`, the exact `FOLDED_CL_IDS` tests and `test_the_fault_disposition_map_does_not_invent_faults`.
+
+## Step 1 BUILT: the fold note and its reader (session A9, 2026-11-17)
+
+`adaptive_apex/governance/fold_note.py`: the schema `fold-note-1`, one file per cluster at
+`adaptive_apex/governance/fold_notes/<CLUSTER>.json`, with `parse`, `refusals`, `render` and `check`. It writes nothing
+to `id_registry.py` or `tests/test_one_register.py`; step 2 (the pure applier) and step 3 (the runner step) do.
+Two choices of my own, stated (R1, chosen a priori):
+- The reader module is named `fold_note.py`, not `fold_notes.py`, so it never shadows or is shadowed by the
+  `fold_notes/` folder of notes.
+- A disposition is `FOLDED_DONE` or a `CR-` id, because those are the two kinds of value `CL_DISPOSITION` holds
+  today (measured on this tree: 295 `DONE`, and the rest `CR-` rows).
+
+A same-value re-fold is NOT refused, so that applying a note twice is a no-op, as step 2's idempotence needs.
+`tests/test_cl676_fold_note.py`: 9 collected. All 9 are RED with the reader absent and GREEN with it: 5 plants (a
+row of another cluster, a value that is no disposition, a re-fold to a different value, a stray or missing key, a
+note filed under another cluster) and 4 twins.
+NEXT: step 2, `fold_apply.py`. It is pure, idempotent by id and byte-proved, and the pin comes from `ratchet_pin`'s own measure.
