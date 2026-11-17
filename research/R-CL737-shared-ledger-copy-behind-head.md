@@ -665,3 +665,46 @@ txt = subprocess.run(["git","-C",R,"show","bd8da1e2:MILESTONE_LEDGER.md"],captur
 c = collections.Counter(l for l in txt.split("\n") if l.strip())
 print(f"show + Counter of the full text: {time.perf_counter()-t:.2f} s")
 ```
+
+---
+
+## 16. Dated addition, 2026-11-17 ~19:20Z: STEP 4 of four, PRE-REGISTERED. The simulation is committed with this section BEFORE its first run
+
+**The script.** `scripts/mc_cl737.py`, committed in the same commit as this section and never run before it. It has been compile-checked only. Its docstring and R24 literal carry the decision rule, restated here so the results can cite this commit's hash.
+
+**The world.** Real ledger history. Per seed, a window of W = 20 consecutive ledger commits is drawn from the 400 before bd8da1e2. Each version is cut to its tail (the window's common head less 1,500 lines). The versions are committed in order into a throwaway repository, so D1's walk runs on real git. Seeds 7, 11 and 737, plus one fresh seed, 31117.
+
+**The arms.**
+- **TODAY:** `commit_guard.sync_worktree` as shipped.
+- **NEW:** the prototype of the restated D1, plus D2 and D3.
+  - D1: the base closest to the copy by multiset distance, on every sync, walked from the landing's parent. K = 120. K1 stops after 20 commits without a closer base.
+  - D2: `_added` with its head and tail trimmed.
+  - D3: the whole sync under `<path>.lock`, with at most 2 redos on RACED.
+- After the build, `--shipped` re-runs the same gate with the shipped function as NEW.
+
+**The scenarios.** S0 (current), S1 (behind 1), S2 (behind 5), S4 (a peer's strike), S5 (a real conflict), S3L and S3U (a locked and an unlocked writer during the merge), and S6, which is §15's table: strike, delete, mid-note and append, each behind by 1 and by 5.
+
+**The decision rule, every seed.**
+- **H1 [hard]:** NEW loses no line and writes no conflict marker.
+- **H2:** NEW holds every committed line in ≥ 95% of S1 and S2 cases. It also holds the missed change in EVERY S6 case.
+- **H3:** NEW is byte-equal to TODAY on S0 and S4.
+- **H4 [hard]:** S5 leaves the copy unchanged under both arms.
+- **H5:** NEW holds the committed lines, the peer's line and the injected line in ≥ 95% of S3L and S3U cases.
+- **H6 (`--timing`, full ledger bytes):** NEW takes ≤ 10 s with the copy current and ≤ 10 s with the copy behind by one.
+- **H6b:** the K1 walk on the real ledger history takes ≤ 5 s. The full K = 120 walk is REPORTED, with the count of line-ending-only commits among the 120; that count is K2's premise.
+- **H7:** the trimmed and untrimmed `_added` agree on ≥ 99% of the pairs computed, with each difference printed.
+- **H8:** K1's base equals the full walk's base in ≥ 99% of syncs.
+- **Plants (RED):** TODAY reads behind on S1, S2 and S3L, and holds the missed change in NO S6 case.
+
+**Overturn conditions, pre-registered.**
+- **H1 or H4 fails:** D1 and D3 are not built as designed; return to step 1.
+- **H8 fails:** K1 is dropped. Either the full walk is built, if H6 still holds, or K2 is taken, if the line-ending-only count shows its premise.
+- **H6 or H6b fails:** D3 builds redo-only (no whole-sync lock), and the walk bound is revisited.
+- **H7 fails:** D2 is not built, and D3 builds redo-only.
+- **A plant reads GREEN:** the scenario does not measure what it claims. It is repaired by a dated correction here before any verdict is read.
+
+**Figures** (each basis as in the script, R1):
+- W = 20, KEEP = 1,500, NPOOL = 400 and STOP = 20: chosen a priori.
+- K = 120: derived from data (§14.3).
+- REDO = 2: chosen a priori (§14.2).
+- The 10 s and 5 s ceilings: chosen a priori, as a sixth and a twelfth of the appenders' 60 s lock bound.

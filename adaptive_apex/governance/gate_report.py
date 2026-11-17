@@ -1139,6 +1139,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F119 shared-copy sync (2026-11-17, A10, CL-737): the gate's throwaway repositories and their lock
+    'scripts/mc_cl737.py': {
+        'with open(full + ".lock", "a+b") as lk:':
+            "the injected appender's sidecar lock beside the world's ledger copy, inside a tempfile.mkdtemp repository the gate removes; never a live store, never under artifacts/",
+        'with open(os.path.join(d, PATH), "w", encoding="utf-8", newline="\\n") as fh:':
+            "a ledger version or the shared copy written into one world's tempfile.mkdtemp repository (built from real ledger tails), removed by the gate; never a live store, never under artifacts/",
+    },
     # F45 root and struck citations (2026-11-16, A10, CL-397 / CL-581): the gate's planted worlds
     'scripts/mc_f45_root_and_struck.py': {
         'f.write_bytes(b"x = 1\\n")':
