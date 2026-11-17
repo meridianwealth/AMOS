@@ -105181,3 +105181,44 @@ LEFTOVERS: CL-631's J8 cause not located — `CL-631`
 
 RULINGS: none owed. CL-587 and CL-819 read eng, no. Tests only; no number in a decision path.
 FILES: tests/test_claude_md_makes_no_stale_claims.py; tests/test_f58_live_stores.py; tests/test_l_emitter_chaos.py; tests/test_l_metamorphic.py; tests/live_state_tests.json; research/R-CL587-live-lane-tree.md; MILESTONE_LEDGER.md
+
+## Addendum 1294 — F32 / R-CL733-1 BUILT as ruled (S4), and CL-821 FIXED with it. A due regime proposal whose series never covers its window no longer holds S1-7 at AWAITING_HORIZON for ever: it is STOPPED at its own window length past its horizon. Rule A then reads MET only if it still holds with every stopped proposal counted a loss; otherwise it reads UNMEASURED `STOPPED_SERIES`, naming them (session A4, worktree wt-A4, 2026-11-17)
+
+**The ruling.** R-CL733-1 was RULED S4 by Hussain in the assistant session, ledger note 0ba0a135 item (3): "taking your recommendation ... adoption of s4". The four steps are in `research/R-CL733-1-defer-four-step.md`: steps 6d508076, f381505a, f70657a6; pre-registration 767b9a30 with the script frozen in it; results 7d45fd94. The build-against-simulation agreement is ddbd94cb.
+
+**The gap (R3).** `milestone_score.rule_a_class` read NOT_MET first. After that it returned UNMEASURED `AWAITING_HORIZON` while any proposal past its horizon was unresolved, and nothing bounded that wait. A proposal on a series the vendor stopped (93 of the 354 cached `*-USD_CC` dailies were measured as vendor-stopped), or on a pair that left `PAIRS`, therefore blocked MET for ever. That held S1-7 on one dead series.
+
+**What was built** (`adaptive_apex/health/milestone_score.py`, `rule_a_class`, `REASONS`, `read_adaptation_record`'s reason order):
+- A due proposal still unresolved once `run_on`'s tick reaches `horizon_tick + horizon_bars` is STOPPED.
+- The reading goes in this order: NOT_MET on the OBSERVED proposals alone (unchanged); AWAITING_HORIZON while any due proposal is still inside its bound, naming only those; BELOW_FLOOR on observed occasions only; MET only if the sign test still passes with each stopped proposal added as a LOSS to its own sweep date's occasion; otherwise UNMEASURED `STOPPED_SERIES`, naming them.
+- `STOPPED_SERIES` joins `REASONS`, between NO_OCCASION and AWAITING_HORIZON in the whole-reading order.
+
+**What the mechanism does that the check does not require (R3).**
+- "Stopped" is a READING, never a written resolution. A series that revives is scored on its real outcome, and no trace of the stop remains.
+- A raised row without `horizon_bars` is never bounded (fail closed).
+- Each blocker is named by its own reason. This is the labelling defect the note asked a build to fix.
+
+**CL-821 FIXED.** `tests/test_f53_milestone_score.py` `ALLOWED_READERS` declares `scripts/mc_cl733_1_stopped_series.py`, a synthetic-world simulation that reads no store, on the precedent of `mc_cl740_rule_a.py`.
+
+**Proof.**
+- Plants `tests/test_cl733_1_stopped_series.py` (new, 8 nodes): 4 RED on HEAD (`test_plant_a_stopped_series_no_longer_blocks_met_for_ever`, `test_plant_stopped_proposals_that_could_tip_the_verdict_read_stopped_series`, `test_a_stopped_proposal_does_not_count_towards_the_floor`, `test_a_stopped_proposal_joins_its_own_sweep_dates_occasion`). Twins GREEN on HEAD and after.
+- Focused set (`test_cl733_1_stopped_series.py`, `test_f53_milestone_score.py`, `test_cl740_cl745_rule_a.py`): before, 42 collected, 37 passed (the 4 plants and CL-821 red); after, 42 collected, 42 passed. `test_f53_milestone_score.py` collected 23 before and after.
+- Agreement with the simulated S4 on the script's own worlds: 0 of 12,000 differ in state; 2,983 and 2,994 differ in reason only, as stated in ddbd94cb.
+
+**Stated limits, carried with the ruling.**
+- Under a steady flow at a 10% stop rate the class reads UNMEASURED in about 78% of fair worlds. Most of that is `AWAITING_HORIZON` from lateness, which is Rule A as shipped.
+- The results artifact does not quote the pre-registration hash; the commits prove the order.
+- A4's unbounded tipping-point candidate is not break-tested and comes back as its own item.
+- The universe class's raised rows carry no `horizon_bars` and are never bounded (fail closed); they resolve UNRESOLVABLE at their horizon anyway.
+- Live only once a release carrying it is adopted.
+
+**The claim, and the split that freed it.** `tools/fold_claim.py` refused the F32 claim as ruling-blocked by CL-780 (d), a row the F202 / CL-771 sweep had joined. Under the STANDING SPLIT RULE (Hussain, "yes", ledger note 2e335c1a), f384c32c split three rows into their own pooled clusters through the door's helpers, under the door lock: CL-780 into F211-REGIME-STALL-UNGRADED, CL-778 into F212-KRAKEN-TIER-ROUTE, and CL-779 into F213-PRICEABLE-SPAN. Membership and `founded_on` are unchanged, CRLF is kept, and `--allow-revert 25f3d4dd` names the undone join. Then the claim was granted normally, with no `--no-ruling-check`.
+- *Corrections to f384c32c's message, which cannot be edited.* The file has 3,747 lines, not 3,746. At landing `fold_clusters --check` named only CL-823 UNCLUSTERED, because CL-818 and CL-822 had been clustered by then.
+- *A collision, stated.* My first run, on 928681ab, issued F208 to F210 and wrote three board `row_moved` events to those keys. amos-assistant then took F208 for CL-729 (9bfe70df). The split was re-run on the new head and landed as F211 to F213; F208 to F210 stay issued and are never reissued (CL-657). Three corrective `row_moved` events, appended under the board's pair lock, re-point the moves. `AS.current(...).moved_out` reads F211, F212 and F213. `move_row` itself refuses a second move of a row already moved out.
+- *A gap this exposes, logged nowhere yet and named here:* the board has no verb to correct a `row_moved` target. The correction went through the board's own `_append`, with no holds-check.
+
+**CL-823 (F128) is NOT done in this window.** `tests/test_cost_coverage.py` pins `len(registered) == 18`, and my CL-694 build (d6118f40) made it 50. I measured on the live targeting table: no registered pair meets the 120 targeted rows, and 0 of 120 is priceable. It is a live-lane test, so a worktree's focused set deselects it; that is how d6118f40 landed it red. The pin move (18 to 50 by dated note) is written and uncommitted in wt-A4. CL-823 also has to be joined to F128 in CLUSTERS. Both wait for this session's clear, because `fold_claim` allows one cluster per context window (CL-692). Recorded here so the next window does not re-measure.
+
+RULINGS: none outstanding. R-CL733-1 is ruled (0ba0a135) and built as ruled. The unbounded tipping point is a new item for the four steps and is not asked here.
+
+FILES. `adaptive_apex/health/milestone_score.py`, `tests/test_cl733_1_stopped_series.py` (new), `tests/test_f53_milestone_score.py` (`ALLOWED_READERS`), all 493d2f04; `tools/fold_clusters.py` (f384c32c); `research/R-CL733-1-defer-four-step.md` and `research/R-CL733-1-agree_s4.py` (ddbd94cb); `MILESTONE_LEDGER.md` (this addendum).
