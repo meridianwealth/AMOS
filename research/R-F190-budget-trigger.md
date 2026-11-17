@@ -266,3 +266,60 @@ sampling. Seed 20261117:
 
 **Classification.** Money in a decision path (drill step 6), so this is his to rule. No figure of ruling
 (c) changes; what changes is how the existing two figures are enforced.
+
+### 6.6 Dated addition, 2026-11-17 — sources for the reservation pattern D2 stands on (session A10)
+
+Asked by amos-assistant. Section 6.2 rested D2's reservation on the CLI documentation and on "general
+practice, grade B", with no source fetched. This section fetches and grades five.
+
+**How the leg ran, stated as asked.** `research-leg` was placed (050fa396) after this session started, and
+agent types load at session start, so it could not be called by name. The leg was a **general-purpose
+agent, which HOLDS a shell**, given research-leg's role text verbatim. The no-shell rule therefore bound
+it only by instruction, not by the tool grant.
+
+**Whether it used a shell.**
+- The harness's record of the leg's tool use lists **WebFetch and WebSearch only** (18 calls).
+- Its transcript file was empty (0 bytes) when read, so no line-by-line check was possible. That limit is
+  stated rather than assumed away.
+- No Bash or PowerShell call appears in what the harness recorded.
+
+**Sources** (every one fetched in the leg's run; quotes verbatim as the leg returned them):
+
+| # | Source | Depth | Grade | The line it rests on | Scope |
+|---|---|---|---|---|---|
+| S1 | RFC 4006, Diameter Credit-Control (IETF Standards Track, 2005), https://www.rfc-editor.org/rfc/rfc4006 | PRIMARY, first 100k of 314k characters | A (a consensus standard) | §5.2: the first request "MUST be sent before the Diameter credit-control client allows any service event". §5.1.1: "the granted units should be allocated based on the worst-case scenario ... so that the overall reported used units would never exceed the credit reservation". §5.4: the server must "refund the reserved credit amount not used". | Telecom prepaid. The service element can stop delivery at exhaustion (§5.6.1). The cost of locking funds in a reservation is not discussed in the part read. |
+| S2 | RFC 2697, A Single Rate Three Color Marker (1999), https://www.rfc-editor.org/rfc/rfc2697 | PRIMARY | A (standard) | "If Tc(t)-B >= 0, the packet is green and Tc is decremented by B" | The unit's size B is known before admission. Ours is known only after the response. |
+| S3 | AWS Budgets user guide, https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html | PRIMARY | B (AWS sells the metered service) | "You might incur additional costs or usage that exceed your budget notification threshold before AWS Budgets can notify you" | Data updated "up to three times a day". The overshoot is unbounded on the page. |
+| S4 | Google Cloud Billing budgets and the disable-billing guide, https://docs.cloud.google.com/billing/docs/how-to/budgets and .../disable-billing-with-notifications | PRIMARY | B (Google sells the service) | "Setting an alerts-only budget doesn't automatically cap ... usage or spending." "We recommend that you set your budget amount below your available funds, to account for delays in usage reporting." "Following the steps in this example doesn't guarantee that you won't spend more than your budget." | Reporting lags by hours. Disabling billing terminates services. |
+| S5, the other side | Jamin, Danzig, Shenker and Zhang (1997), measurement-based admission control, IEEE/ACM ToN 5(1):56-70, DOI 10.1109/90.554722; companion IETF draft https://datatracker.ietf.org/doc/html/draft-ietf-intserv-control-flow-00.txt | ABSTRACT, **second-hand** for the abstract line; PRIMARY for the draft | A (peer-reviewed; replication not verified) | The draft: "Kappa of 1 provides for the worst case where a new flow may send data at a constant bit rate"; the operator sets "the level of risk the network operator is willing to take that the service requirements are occasionally violated." Second-hand abstract: measurement-based admission "enables us to achieve a high level of network utilization" | Argues that worst-case reservation wastes utilization, but only under a RELAXED commitment (occasional violation accepted). The full text was not readable. |
+
+**What they bear on.**
+- **(i) Reserving the worst case before starting.** S1 is the direct analogue and has D2's shape: reserve
+  before service starts, size the grant to the worst case so that use "would never exceed" it, and
+  refund the unused part. S2 admits only on covering tokens, but for a unit whose size is known in
+  advance.
+- **(ii) Headroom below a trigger.** S4 says set the budget "below your available funds"; S3's example
+  acts at 80%. Neither derives the headroom from the largest increment, so **neither confirms nor bounds
+  the 0.12**.
+- **(iii) Post-hoc overshoot.** S3 and S4, the two after-the-fact systems, both say outright that spend can
+  pass the threshold. S4 says even its hard-stop recipe gives no guarantee. This is the failure D2 is
+  built to avoid.
+
+**The other side, weighed.** S5 is the one source against worst-case reservation: utilization is higher
+when occasional violation is tolerated. A hard cap is not a relaxed commitment, so S5 does not reach D2. It
+does name D2's cost, the budget left unused (section 6.4: about USD 0.60 on a busy day).
+
+**Does any source change D2 or the 0.88?** **No to D2's design.** No source contradicts reserving before
+start, and S1 supports it directly.
+
+**On the 0.88, a finding, not a change.** By S1's own logic the headroom must cover the WORST increment.
+Our 0.12 is the maximum of 14 asks: an observed maximum, not a bound (R4 clause (c)). Section 6.4's stress
+arm already measures this case: with later responses up to 0.20, D2 crosses the day on 7 days in 2,000, by
+at most USD 0.05. So no re-simulation is owed.
+
+**The refinement this adds to the ask:** re-set H from the 28-day overshoot record of section 5 as its
+OBSERVED p100 plus a margin, and read the stress arm's numbers as the cost of H being wrong. The margin
+would be a new number, for his ruling, not set here.
+
+Counts: 5 sources fetched (2 A standards, 1 A paper read only through its abstract and partly second-hand,
+2 B vendor specifications), 1 arguing the other way, 0 contradicting D2.
