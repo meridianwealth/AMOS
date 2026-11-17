@@ -358,6 +358,14 @@ def _is_hold(ident) -> bool:
     return str(ident or "").startswith(HOLD_PREFIX)
 
 
+def _is_hold_nomination(row) -> bool:
+    """F06 / CL-738: a hold-route judged batch in the pool: an episode whose id carries
+    `judgement_record.HOLD_PREFIX` and is not a screen (`premium_stage`'s `HOLD-SCREEN-` look)."""
+    tid = str(row.get("trial_id") or "")
+    return (row.get("trial_type") == "episode" and _is_hold(tid)
+            and not tid.startswith("HOLD-SCREEN-"))
+
+
 def label_verdict(regs) -> dict:
     """F06's regime_label on registered trials, read on non-hold registrations only.
 
@@ -365,11 +373,16 @@ def label_verdict(regs) -> dict:
     via amos-assistant, ledger note under the newest addendum):* hold-route registrations (trial ids starting
     `judgement_record.HOLD_PREFIX`) carry no regime label; they are EXCLUDED BY NAME, listed and counted, the
     same as the judged rows' cluster keys (`judged_verdict`). A non-hold registration without a label stays
-    RED. CL-738 gives hold rows both slots and removes both exclusions."""
-    rest = [r for r in regs if not _is_hold(r.get("trial_id"))]
-    return {"labelled": sum(1 for r in rest if r.get("regime_label")), "label_targets": len(rest),
-            "hold_registrations_excluded": sorted(str(r.get("trial_id")) for r in regs
-                                                  if _is_hold(r.get("trial_id")))}
+    RED. CL-738 gives hold rows both slots and removes both exclusions.
+
+    *Dated note, 2026-11-17 (F06 / CL-738, session A8; the follow-up the same ruling named):* ~~hold-route
+    registrations ... are EXCLUDED BY NAME~~. `premium_stage` now joins F06's label on every hold screen
+    (its development window) and every single-name nomination (its held window), so the exclusion is
+    REMOVED: every registration counts, and a hold registration without a label reads RED like any other.
+    The key `hold_registrations_excluded` is kept, always empty, so a reader of an older run's output and
+    of this one reads the same field."""
+    return {"labelled": sum(1 for r in regs if r.get("regime_label")), "label_targets": len(regs),
+            "hold_registrations_excluded": []}
 
 
 def judged_verdict(judged, batch_cluster) -> dict:
@@ -381,10 +394,13 @@ def judged_verdict(judged, batch_cluster) -> dict:
     keys. They are EXCLUDED BY NAME, never skipped silently: each run lists and counts them. Any OTHER judged
     row without the keys still reads inconsistent. Hold rows carrying F06's keys is the follow-up build,
     CL-738 (F06-TRIAL-REGISTRY-BLANK-SLOTS); when it lands, this exclusion is removed.
+
+    *Dated note, 2026-11-17 (F06 / CL-738, session A8):* ~~These are EXCLUDED BY NAME~~. It landed: a hold
+    judged row carries F06's keys (`premium_stage`, a one-member partition, `NOMINAL:<trial id>:1/1`) and its
+    nomination is resolved with the same id, which `e_real_loop` reads into `batch_cluster` beside the timing
+    batches. Every judged row is now read the one way; `hold_rows_excluded` is kept, always empty.
     """
-    from adaptive_apex.research.judgement_record import HOLD_PREFIX
-    hold = [j for j in judged if str(j.get("batch_id", "")).startswith(HOLD_PREFIX)]
-    rest = [j for j in judged if not str(j.get("batch_id", "")).startswith(HOLD_PREFIX)]
+    rest = list(judged)
 
     def keyed(j):
         cid = j.get("cluster_id")
@@ -395,7 +411,7 @@ def judged_verdict(judged, batch_cluster) -> dict:
     return {"judged_rows": len(rest),
             "judged_consistent": bool(rest) and all(keyed(j) for j in rest),
             "judged_unkeyed": sorted(str(j.get("batch_id")) for j in rest if not keyed(j)),
-            "hold_rows_excluded": sorted(str(j.get("batch_id")) for j in hold)}
+            "hold_rows_excluded": []}
 
 
 def e_real_loop(seed: int, plant: bool = False) -> dict:
@@ -446,12 +462,14 @@ def e_real_loop(seed: int, plant: bool = False) -> dict:
     regs = [r for p in out.get("pool", []) for r in p
             if r["event"] == "REGISTERED" and r["trial_type"] in LABELLED_TYPES]
     out.update(label_verdict(regs))
-    regs = [r for r in regs if not _is_hold(r.get("trial_id"))]
     for r in regs:
         if r["regime_label"]:
             tr.parse_regime_label(r["regime_label"])
+    # F06 / CL-738: a hold NOMINATION is the hold route's judged batch (an episode, judged on its holdout,
+    # its id the judged row's `batch_id`), so it is read with the timing batches: clustered, scoped, and
+    # the source of its judged row's key. A hold SCREEN is a look with no partition, as a timing screen is.
     res = [r for p in out.get("pool", []) for r in p if r["event"] == "RESOLVED"
-           and r["trial_type"] in ("sweep variant", "held-out batch")]
+           and (r["trial_type"] in ("sweep variant", "held-out batch") or _is_hold_nomination(r))]
     by_scope = collections.defaultdict(set)
     unclustered = 0
     for r in res:
@@ -460,10 +478,11 @@ def e_real_loop(seed: int, plant: bool = False) -> dict:
         else:
             unclustered += 1
     out["resolved_judge_trials"], out["unclustered"] = len(res), unclustered
+    out["hold_nominations_read"] = sum(1 for r in res if _is_hold_nomination(r))
     out["scopes_consistent"] = all(
         len(ids) == tr.parse_cluster_id(next(iter(ids)))[3] for ids in by_scope.values())
     batch_cluster = {r["trial_id"]: r["cluster_id"] for r in res
-                     if r["trial_type"] == "held-out batch"}
+                     if r["trial_type"] == "held-out batch" or _is_hold_nomination(r)}
     out.update(judged_verdict(out.get("judged", []), batch_cluster))
     out.pop("pool", None)
     out.pop("judged", None)
@@ -531,7 +550,8 @@ def verdict(res: dict) -> tuple:
                    not e["unintended_diffs"]))
     checks.append((f"E twin: labels on {e['labelled']}/{e['label_targets']} registered "
                    f"trials; clusters on {e['resolved_judge_trials'] - e['unclustered']}/"
-                   f"{e['resolved_judge_trials']} resolved judge trials; scopes consistent "
+                   f"{e['resolved_judge_trials']} resolved judge trials (hold nominations among them "
+                   f"{e.get('hold_nominations_read', 0)}); scopes consistent "
                    f"{e['scopes_consistent']}; {e['judged_rows']} judged row(s) consistent "
                    f"{e['judged_consistent']}"
                    + (f" (not keyed: {e['judged_unkeyed']})" if e['judged_unkeyed'] else "")

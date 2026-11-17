@@ -81,6 +81,48 @@ the judge read (the last holdout date). The hold SCREEN is a look, not a
 judgement: it is registered and resolved in one step with no row, and is not
 journaled (research/R-CL502-hold-run-record.md).
 
+F06'S TWO SLOTS ON EVERY HOLD TRIAL — CL-738 (F06, RULED option (a))
+====================================================================
+**THE GAP, NAMED BEFORE THE BUILD (R3).** F06 (CL-55, CL-78, CL-200) gave
+every timing-route trial its regime label at registration and its measured
+cluster at resolution, and every timing judged row `cluster_id` and
+`clustering_method`. This stage registered, resolved and judged with
+neither: on the live stores of 2026-11-17, 915 hold registrations (711
+screens, 204 nominations) carried no label and 204 hold judged rows no keys.
+So the registry could not say which regimes a hold looked at, and a hold's
+deflation could not be checked against a cluster it claimed. Since CL-612's
+ruling the F06 gate excluded these rows BY NAME; Hussain ruled the
+follow-up, option (a): one bookkeeping for every judged row (ledger note
+e0f96f52 under addendum 1256, and the regime-label extension of 2026-11-16).
+
+  * **The label** is F06's own join (`trial_registry.join_regime_label`) on
+    the instrument's causal labels as the loop hands them in, over the
+    window the trial's statistic reads, exactly as the timing route: the
+    hold SCREEN reads the DEVELOPMENT window, so it carries that window's
+    composition; the NOMINATION is judged on the holdout, so it carries the
+    held window's, as a timing batch does. Both windows are fixed by dates
+    alone, so the labels are known before any return is scored.
+  * **The cluster** is F06's own partition (`trial_clustering.cluster_trials`,
+    `trial_registry.assign_cluster_ids`), scoped to the nomination's trial id,
+    over the candidates that judgement chose among. A hold has zero
+    parameters, so it chose among ONE: the clusterer reports the nominal
+    count with its reason and the id reads `NOMINAL:<trial id>:1/1`. It is
+    written at resolution and on the judged row, as F06 writes the timing
+    batch's.
+
+**WHAT MOVES, AND WHAT MUST NOT.** No count and no verdict: `pool_deflation`
+reads `cluster_id` on SWEEP VARIANTS only and counts each hold screen by id,
+and the row's `effective_trials` stays the programme's pool count. For a
+one-member partition the timing judge's own formula (`eff_n` = max(K, 2),
+then max(eff_n, pool + eff_n - max(K, 2))) gives that same pool count, which
+is the measurement CL-738 said was missing (research/R-CL738-hold-f06-slots.md).
+**WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE:** the screens carry their
+dev-window label too (no gate reads a screen's cluster), and the bucket
+route's single-name nominations carry their member's own label.
+**A LIMIT, STATED:** a BASKET nomination has no one instrument's labels; it
+carries no regime label, and neither does a `BUCKET-SCREEN-` look. Logged as
+its own row rather than labelled by a labeller calibrated on single names.
+
 DETERMINISM: `run_on` and `seed` are threaded; nothing reads a clock.
 """
 from __future__ import annotations
@@ -184,6 +226,10 @@ class PremiumStage:
         #: series as handed in — keyed by symbol so a bucket nomination at
         #: sweep end carries its member's own block.
         self._data: Dict[str, dict] = {}
+        #: CL-738: F06's regime label of each symbol's HELD window, joined at
+        #: `observe` from the labels the loop handed in; a nomination of that
+        #: symbol (the hold route's or the bucket route's) carries it.
+        self._held_label: Dict[str, Optional[str]] = {}
         self.counts = {"observed": 0, "refused_class": 0, "screened": 0,
                        "already_screened": 0, "nominated": 0, "passed": 0}
 
@@ -240,6 +286,30 @@ class PremiumStage:
         dev_n = boundary_for_dated(dated).index
         return dated[:dev_n], dated[dev_n:]
 
+    @staticmethod
+    def _window_label(labels, window) -> Optional[str]:
+        """CL-738: F06's join over `window`'s dates, or None where it cannot
+        be joined. The loop's own convention for a window that cannot be
+        joined (`loop_background`, F06): the slot is left blank rather than
+        stopping the stage, and F06's gate reads the blank."""
+        from adaptive_apex.research.trial_registry import join_regime_label
+        try:
+            return join_regime_label(labels, [d for d, _ in window])
+        except Exception:                               # noqa: BLE001
+            return None
+
+    @staticmethod
+    def _hold_cluster(tid: str, dev_dates, dev) -> Tuple[str, str]:
+        """CL-738: (clustering_method, cluster_id) of the nomination, from
+        F06's own partition over the candidates this judgement chose among —
+        one, for a hold — scoped to its trial id. What RAN is recorded:
+        `NOMINAL` with the clusterer's reason, never an invented partition."""
+        from adaptive_apex.research import trial_registry as tr
+        from adaptive_apex.research.trial_clustering import cluster_trials
+        clustered = cluster_trials({tid: dict(zip(dev_dates, dev))})
+        return tr.cluster_method(clustered), tr.assign_cluster_ids(
+            clustered, scope=tid)[tid]
+
     # ------------------------------------------------------------ per instrument
     def observe(self, *, sym: str, interval: str, series, labels, cost: float,
                 source: Optional[Mapping] = None,
@@ -273,9 +343,13 @@ class PremiumStage:
         dev, held = self._split(dated)
         from adaptive_apex.research.trial_registry import (Trial, TrialType,
                                                            register, resolve)
+        # CL-738: F06's label, the window each trial reads (module docstring).
+        dev_label = self._window_label(labels, dev)
+        self._held_label[sym] = self._window_label(labels, held)
         register(self.pool, Trial(
             trial_id=sid, date=self.run_on, trial_type=TrialType.EPISODE,
             instrument_bar_size=f"{sym} {HOLD_INTERVAL}",
+            regime_label=dev_label,
             basis=(f"hold screen ({hr.VERSION}, nominator {hr.NOMINATOR}): "
                    f"{sym}'s buy-and-hold on its DEVELOPMENT window "
                    f"({len(dev)} bars, ending {dev[-1][0]}) only; registered "
@@ -292,11 +366,13 @@ class PremiumStage:
             return {"sym": sym, "nominated": False, "psr": psr}
         return self._nominate_and_judge(
             sym=sym, members=(sym,), dev=devr, held=[r for _, r in held],
+            dev_dates=[d for d, _ in dev],
             held_dates=[d for d, _ in held], route=creation_route.HOLD_PREMIUM,
             dev_psr=psr, basis=basis, cost=cost)
 
     def _nominate_and_judge(self, *, sym, members, dev, held, held_dates, route,
-                            dev_psr, basis, cost, bucket=None) -> Optional[dict]:
+                            dev_psr, basis, cost, bucket=None,
+                            dev_dates=None) -> Optional[dict]:
         # CL-484: a single name carries its own block; a basket every member's.
         if len(members) > 1:
             data_members = {m: self._block_for(m) for m in members}
@@ -324,6 +400,7 @@ class PremiumStage:
         try:
             return self._judge_nominated(
                 j, sym=sym, members=members, dev=dev, held=held,
+                dev_dates=dev_dates,
                 held_dates=held_dates, route=route, dev_psr=dev_psr,
                 basis=basis, reg_note=reg_note, cost=cost, bucket=bucket,
                 data_block=None if len(members) > 1 else data_block,
@@ -334,13 +411,18 @@ class PremiumStage:
 
     def _judge_nominated(self, j, *, sym, members, dev, held, held_dates,
                          route, dev_psr, basis, reg_note, cost, bucket,
+                         dev_dates=None,
                          data_block, data_members) -> Optional[dict]:
         from adaptive_apex.research.trial_registry import resolve
         nom = hr.register_nomination(
             self.pool, instrument=sym, bar_size=HOLD_INTERVAL, on=self.run_on,
             route=route, dev_psr=dev_psr, basis=basis + reg_note,
             members=members if len(members) > 1 else (),
-            bucket=bucket, cut_version=self.cut_version)
+            bucket=bucket, cut_version=self.cut_version,
+            # CL-738: the held window's F06 label; a basket has no one
+            # instrument's labels and carries none (module docstring).
+            regime_label=(None if len(members) > 1
+                          else self._held_label.get(sym)))
         if nom is None:
             j.ended(final_pass=None, judgement=None,
                     not_judged="duplicate registration")
@@ -372,7 +454,13 @@ class PremiumStage:
                                held_book=self.held_book_fn(),
                                g4_clocks=(self.g4_clocks_fn(sym, held_map)
                                           if len(members) <= 1 else (None, None)))
-        resolve(self.pool, nom.trial_id, date=self.run_on,
+        # CL-738: F06's measured cluster, written at resolution and on the
+        # row as the timing batch's is. A caller that passed no dev dates
+        # (none in this module) is clustered on the bar index.
+        c_method, c_id = self._hold_cluster(
+            nom.trial_id, dev_dates if dev_dates is not None
+            else [str(i) for i in range(len(dev))], dev)
+        resolve(self.pool, nom.trial_id, date=self.run_on, cluster_id=c_id,
                 result_summary=(f"hold judge {judged['judgement']}; g2="
                                 f"{judged['g2_creation_score']:.4f}; final "
                                 f"{'PASS' if judged['final_pass'] else 'no'}")[:900])
@@ -385,6 +473,9 @@ class PremiumStage:
             "route": route, "stage": VERSION, "nominator": hr.NOMINATOR,
             "dev_psr": dev_psr, "nomination_basis": basis,
             "effective_trials": g2_n, "g2_scope": g2_pool.get("scope"),
+            # F06 / CL-738: what RAN (`NOMINAL` for a one-member partition)
+            # and the nomination's measured cluster, the timing row's keys.
+            "clustering_method": c_method, "cluster_id": c_id,
             "g2_pool": g2_pool, "cell_effective_trials": route_n,
             "holdout_first": held_dates[0] if held_dates else None,
             "holdout_note": ("the holdout is the instrument's last quarter at "
@@ -567,6 +658,7 @@ class PremiumStage:
                 mdev, mheld = self._split(self._dated[m])
                 self._nominate_and_judge(
                     sym=m, members=(m,), dev=[r for _, r in mdev],
+                    dev_dates=[d for d, _ in mdev],
                     held=[r for _, r in mheld], held_dates=[d for d, _ in mheld],
                     route=creation_route.BUCKET_VERDICT,
                     dev_psr=float(reading.basket_psr or float("nan")),
@@ -577,6 +669,7 @@ class PremiumStage:
                 self._nominate_and_judge(
                     sym=f"BASKET:{bucket}:{cls}", members=tuple(members),
                     dev=list(basket[:dev_n]), held=list(basket[dev_n:]),
+                    dev_dates=dates[:dev_n],
                     held_dates=held_dates, route=creation_route.BUCKET_VERDICT,
                     dev_psr=float(reading.basket_psr or float("nan")),
                     basis=f"bucket verdict BUCKET_WIDE in {bucket}:{cls}",
