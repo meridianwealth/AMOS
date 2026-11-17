@@ -2140,11 +2140,16 @@ FAULT_CLASS: Dict[str, str] = {
     # CR-DATA-ACTS residue (F202 / CL-771); K00:design, not K17 (not an item
     # of config/protocol_reference.yaml; test_protocol_lens pins K17)
     "CL-816": "K00:design",
+    # STOPPED_HOLDER is built in stall_reader and no nightly reads it
+    "CL-818": "K03",
     # an undated admission row read as present in every past week
     "CL-817": "K06",
     # the orientation file and its path audit disagree on what a backticked
     # token is
     "CL-819": "K05",
+    # dispatcher's printed reason (ruling-blocked) disagrees with its actual
+    # hold (ALONE building)
+    "CL-822": "K05",
     # a research commit's new mc_ script imports milestone_score unread by the
     # firewall; the route runs no reader census
     "CL-821": "K12",

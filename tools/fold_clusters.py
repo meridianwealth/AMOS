@@ -1270,7 +1270,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773", "818"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
@@ -1896,7 +1896,7 @@ CLUSTERS = (
     Cluster(
         key="F160-LIVE-DISPATCHER",
         mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
-        rows=("658", "667", "668", "669", "670", "681", "751"),
+        rows=("658", "667", "668", "669", "670", "681", "751", "822"),
         founded_on=("658",),
         files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
         tier=1,
@@ -2067,7 +2067,7 @@ CLUSTERS = (
     Cluster(
         key="F183-SHADOW-COMPARATOR-DEPLETION",
         mechanism="the shadow challenge compares raw yield, which the attention index's depletion term deliberately discounts, so drained patches win promotions",
-        rows=("718", "729"),
+        rows=("718",),
         founded_on=("718",),
         files=("adaptive_apex/prospecting/focus_allocator.py", "data/prospecting/shadow_preregistration.md"),
         tier=3,
@@ -2243,6 +2243,15 @@ CLUSTERS = (
         files=("adaptive_apex/config.py", "config/system.yaml"),
         tier=2,
         note="F202 / CL-771: CP-UNIVERSE-TWO-SOURCES (G40). DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation loop's cost input; this is the traded instrument list held in two places with no failing reconciliation; F132-LOOP-SCHEDULER: F132 schedules loops; the gap is a second source of which instruments are traded, not when anything runs; F22-HARNESS-HYGIENE: F22 is test-harness hygiene; the one-member test name is a symptom, the mechanism is the two universe sources.",
+    ),
+    Cluster(
+        key="F208-ATTENTION-INDEX-SURROGATE",
+        mechanism="`adaptive_apex/prospecting/attention_index.py` `attention_index`: the index every focus decision ranks on is shrunk rung-1 presence hit yield x depletion (scale 24, a priori), a surrogate that runs against the judged outcome across asset classes (crypto yield 0.882 with 2 judged passes in 5,054 attempts, equity 0.606 with 28 in 9,666), so the index ranks how readily the screen fires in a class, not opportunity",
+        rows=("729",),
+        founded_on=("729",),
+        files=("adaptive_apex/prospecting/attention_index.py",),
+        tier=3,
+        note="Split out of F183-SHADOW-COMPARATOR-DEPLETION by Hussain's word, ledger note 0ba0a135 (2026-11-17, \"taking your recommendation cl729 split\"), session A2: CL-718 (the shadow challenge's comparator, re-ruled 13089836) and CL-729 (the index's own terms) are separate rulings on separate code. CL-729 is still unruled and SENT BACK for the four steps (R-CL729-1): research, not a build; left unheld (pooled). Research on record: research/R-CL729-index-terms.md, research/R-F183-tenure-under-d.md. DECLINED PROPOSALS at intake — F183-SHADOW-COMPARATOR-DEPLETION: its mechanism is which quantity the shadow challenge compares (the challenger), this is what the index itself measures (the incumbent).",
     ),
 )
 
