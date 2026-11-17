@@ -1300,8 +1300,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7b30e744771bdfb8415a81fd8593ddc209d64667"~~   # its pin, struck 2026-11-17 by the F183 / CL-718 fold below
 #: ~~UNFOLDED_CL_BASELINE = 104~~   # struck 2026-11-17 by the F176 / F96 fold of CL-829 and CL-776 below; was: 2026-11-17 by the F183 / CL-718 fold (A2, ledger addendum 1295; left since the pin 7b30e74: CL-718; arrived: none) MEASURED with tools/ratchet_pin.py at vault 18f677f
 #: ~~UNFOLDED_CL_VAULT = "18f677f8e33d4656093529c102ba2566e3c1ee40"~~   # its pin, struck 2026-11-17 by the F176 / F96 fold below
-UNFOLDED_CL_BASELINE = 105   # 2026-11-17 by the F176 / F96 fold of CL-829 and CL-776 (A3, ledger addendum 1296; left since the pin 18f677f: CL-776; arrived: CL-830, CL-831; CL-829 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 30a1921
-UNFOLDED_CL_VAULT = "30a19210aa3f98275c1c3b8081bf522092631edd"
+#: ~~UNFOLDED_CL_BASELINE = 105~~   # struck 2026-11-17 by the F74 / CL-512, CL-757 fold below; was: 2026-11-17 by the F176 / F96 fold of CL-829 and CL-776 (A3, ledger addendum 1296; left since the pin 18f677f: CL-776; arrived: CL-830, CL-831; CL-829 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 30a1921
+#: ~~UNFOLDED_CL_VAULT = "30a19210aa3f98275c1c3b8081bf522092631edd"~~   # its pin, struck 2026-11-17 by the F74 fold below
+UNFOLDED_CL_BASELINE = 104   # 2026-11-17 by the F74 / CL-512, CL-757 fold (A6, ledger addendum 1277; left since the pin 30a1921: CL-512, CL-757; arrived: CL-832) MEASURED with tools/ratchet_pin.py at vault 6852f05
+UNFOLDED_CL_VAULT = "6852f05c189d2783473bab22a389f79c2bda467c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2538,6 +2540,8 @@ FOLDED_CL_IDS = frozenset({
     "718",    # FOLDED_DONE - the shadow challenge decides on comparator d, (a) recorded beside it (F183, addendum 1295, f78a2f37)
     "829",    # FOLDED_DONE - gross hold returns named, no cost rate outside the registry (F176, addendum 1296, c98e9f8d)
     "776",    # FOLDED_DONE - the live health write boundary's exemption shrunk to none (F96, addendum 1296, eda401ee)
+    "512",    # FOLDED_DONE - the spawn-provenance gate binds by rule as the loop does (F74, addendum 1277, 90f577ff)
+    "757",    # FOLDED_DONE - the gate's plants all run; a reader refusal under a plant is a breach (F74, addendum 1277, 90f577ff)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

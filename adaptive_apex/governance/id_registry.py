@@ -2880,6 +2880,12 @@ CL_DISPOSITION: dict = {
     "829": FOLDED_DONE,
     # F96: CL-776 the live health write boundary's exemption shrunk to none (eda401ee, addendum 1296; vault 30a1921)
     "776": FOLDED_DONE,
+    # F74 (2026-11-17, A6, addendum 1277): CL-512 the spawn-provenance gate binds by RULE as the loop does, so the
+    # rule-convention families spawn; no threshold_macro convention was needed (90f577ff; vault 6852f05)
+    "512": FOLDED_DONE,
+    # F74 (2026-11-17, A6, addendum 1277): CL-757 a reader refusal under a plant is that run's breach, re-raised with no
+    # plant, so --plant-new-field reads I6 RED again (90f577ff; vault 6852f05)
+    "757": FOLDED_DONE,
 }
 
 
