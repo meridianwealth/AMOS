@@ -443,3 +443,92 @@ So the choice is a reader rule over one stored form, not two forms.
 - No re-run is needed: the break test found no failure the simulation did not already measure.
 - **What goes to Hussain:** one stored form (unchanged by his choice), and one reader rule. The rule is sum,
   recommended as exact and conservative, or mean, which reads in days and undercounts slightly.
+
+## SENT BACK by Hussain (2026-11-17, "yes", via amos-assistant): the four steps again, in order
+
+*What failed, as amos-assistant's check found it and as I accept it:*
+1. Each option was not broken on its own BEFORE any simulation: POOLED was broken as one option at
+   68ff8360, and sum and mean separately only at 2d7229bf, after the oracle run.
+2. The sources were abstracts, or were carried over from R-F06 unread; nothing was quoted; and none
+   addressed the question actually asked.
+3. The recommendation moved from mean (68ff8360) to sum after the run, so it followed the simulation.
+
+What follows redoes steps 1-3, each in its own commit, then step 4. **The limit, stated:** this break test
+is not blind. The two runs (4d0836ab, 04e61359) have been seen. Each item below says whether it rests on
+code and first principles or on those runs, and no item may rest on the runs alone.
+
+## Step 1 (redo): every reading rule, broken on its own
+
+**The question, restated so it can be answered.** A multi-name trial reads M members' returns over D common
+dates. F06's label lets the registry count, per regime, the trials that looked at that regime. What is the
+SIZE of a regime slice of such a trial, for the purpose of deciding that the trial looked at it? Every
+option below stores the same thing (member-bars per state, and M) unless it says otherwise. Only the
+examined rule differs.
+
+The rules found (the five considered, plus one added in the search):
+
+- **R-SUM:** examined if member-bars in s >= MIN (30).
+- **R-MEAN:** examined if member-bars / M >= MIN.
+- **R-ANY:** examined if ANY member's own days in s >= MIN. Needs per-member counts, so it CHANGES the
+  stored form.
+- **R-UNION:** examined if the dates on which at least one member is in s number >= MIN. Needs the per-date
+  union, so it changes the form.
+- **R-EFF:** examined if the EFFECTIVE observations in s >= MIN. That is member-bars deflated by the
+  cross-sectional dependence of the pooled observations (a design effect). It needs a dependence estimate,
+  so it adds a number.
+- **R-MODE:** the per-date majority. Already excluded, and kept only as the plant.
+
+**The seven items for each, on code and first principles (a run is cited only where it confirms a
+first-principles reading):**
+
+*R-SUM.*
+- Holdout, hindsight, cost: none. Labels are members' own FILTERED states, joined from dates.
+- Small N: **breaks.** M members on the same date are not M independent observations. 30 member-bars can be
+  4 dates x 8 members, which is thin in time. If the members are correlated, the slice holds fewer
+  effective observations than 30, so "examined" overstates how much a reader could learn there.
+- Uncounted trials: the error runs to OVER-counting, the conservative side.
+- Settled ruling: none (F06's form was set on data; F60 is kept).
+- Duplicates: none.
+
+*R-MEAN.*
+- Holdout, hindsight, cost, duplicates: none.
+- Small N: survives in units, since it reads in days.
+- Uncounted trials: **breaks.** A regime in which a minority of members sat for a long time can read below
+  MIN after dividing by M, although each of those members' own slices exceeds MIN. For example, 2 of 8
+  members in s for 100 days gives 200 / 8 = 25 < 30. A per-member reader DID look at it, so the count
+  undercounts, on the lenient side.
+- The station-3 note recommended this rule, and its own pre-mortem item 1 named the cure for R-SUM's unit
+  problem, not this undercount.
+
+*R-ANY.*
+- Small N survives, per member. Uncounted trials survive: a member's own long slice is always counted.
+- **Breaks on the form.** It needs per-member counts in the registry row. That is an M-part label, which the
+  canonical one-composition form cannot carry, and a 70-member bucket makes a long row.
+- **Breaks on what is pooled.** A basket's statistic is ONE pooled return, not M separate ones. Counting it
+  examined because one member of 70 sat in s overstates what the pooled statistic learned there.
+
+*R-UNION.*
+- **Breaks on small N in the opposite direction.** A date on which one member of 70 is in s counts as a
+  date in s, so it overstates the slice whenever members disagree. Over-counting is conservative, but in
+  dispersed buckets (measured 70-83% modal agreement) nearly every regime is reached.
+- It changes the form.
+
+*R-EFF.*
+- **Breaks on a new number.** It needs the within-date dependence of the members' returns in s, estimated
+  from data: a number in the label path.
+- **Breaks on hindsight,** unless that dependence is estimated on the development window only, as the label
+  is.
+- It is the only rule that addresses R-SUM's small-N break at its cause.
+- It changes the form, which must carry the effective count or the dependence used.
+
+*R-MODE.* Excluded (per-date majority, F06's DOMINANT semantics). Kept as the plant.
+
+**What step 1 establishes before any source is read:**
+- The true quantity sits BETWEEN R-MEAN's days and R-SUM's member-days, according to how dependent the
+  members are on the same date.
+- R-SUM is right when the members are independent; R-MEAN is right when they move as one; R-EFF is the
+  principled middle at the cost of a number.
+- R-ANY, R-UNION and R-MODE each break on what the pooled statistic actually reads.
+
+Step 2 must find what the literature says a look count does with pooled, cross-sectionally dependent
+observations.
