@@ -103971,3 +103971,31 @@ LEFTOVERS:
 RULINGS: none asked. Role 3 is ruled whole. PROVISIONAL: the write-route refusal list's contents, chosen a priori as above.
 
 FILES. `adaptive_apex/governance/agent_roles.py`, `adaptive_apex/governance/role_adapters.py`, `tests/test_cl616_live_review.py`, `tests/test_cl616_role_registry.py` (one test, by identity), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1271 — F140-CLOSE-COST: CL-756 FIXED (URGENT, by Hussain's direction). A release is no longer a close: it returns the hand to the pool, held by nobody, and the nightly never reopens it onto the releaser. The ruled reopen stays for real closes (session A9, worktree wt-A9; 2026-11-17)
+
+**The fault (R4 clause (a), two owners disagreed).**
+- `tools/assignments.py release` wrote `closed` with `{"passed": False, "missing": ["released unverified, deliberately"]}` and said *"it may now be handed again"*.
+- `assignment_health`'s REOPENED rule reopens every closed assignment that does not verify.
+- On the live ledger, 20 reopens landed on releases, 15 of them on 2026-11-17. 35 reopens of real closes are the ruled act and stay.
+- Research: `research/R-CL756-release-is-not-a-close.md`.
+
+**Built.**
+- `adaptive_apex/governance/assignments.py`: `release()`, `is_release`, `RELEASE_MARK` and `Assignment.released`. `reopen()` refuses a release, and `scoreboard` stops counting one as finished.
+- `adaptive_apex/health/assignment_health.assess`: a release is named ORPHAN while rows are open and is never verified or reopened.
+- `tools/assignments.py release` calls it.
+- A release is still a `closed` row, now carrying `"release": true`, so code predating this build reads it as ended and pooled. The 199 legacy releases read as releases unchanged.
+
+**Plants.** `tests/test_cl756_release_is_not_a_close.py`: 8 RED on 37a66f85, 8 GREEN after. The twin pins the ruled reopen for a real close (addendum 665, ruling 2).
+
+**Focused** (the verb, loop census added): 740 collected, 733 passed, 7 failed, all environmental: a `PYTEST_ADDOPTS` basetemp leaked into child pytests, and a long path ran past `UNREAD_ROOM`. Re-run clean: 144 collected, 143 passed, and the last passes alone.
+
+**Limit.** Until a release carrying this build is adopted, the adopted nightly can reopen a release again. Adoption is the release route's, not this build's.
+
+LEFTOVERS: tonight's reopened releases are released again through the tool after this lands — `CL-756 — repair recorded in the next ledger note`
+
+LEFTOVERS: the adopted nightly still runs pre-CL-756 code until a release is adopted — `ROUTED — reported to amos-assistant for the release route`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/assignments.py (`RELEASE_MARK`, `is_release`, `Assignment`, `fold`, `release`, `reopen`, `scoreboard`); adaptive_apex/health/assignment_health.py (`assess`); tools/assignments.py (`main`); tests/test_cl756_release_is_not_a_close.py; research/R-CL756-release-is-not-a-close.md.

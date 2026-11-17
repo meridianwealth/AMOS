@@ -102,6 +102,11 @@ STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
 EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound", "unbound")
+#: F140 / CL-756 (2026-11-17, session A9): the words every release before this build wrote as its `closed`
+#: verdict. A `closed` row carrying them is READ as a release (`is_release`), so no ledger row is rewritten.
+#: A release is still written as a `closed` row (now also with `"release": true`) so that code built before
+#: CL-756, which the adopted release and the nightly may still run, reads it as ended and pooled, never OPEN.
+RELEASE_MARK = "released unverified, deliberately"
 #: R-F91-7's closure (addendum 3): a door event on or after this date must
 #: carry `logged_by`; an older unstamped row is LEGACY and named as such.
 LOGGER_STAMP_FROM = "2026-10-20"
@@ -150,6 +155,9 @@ class Assignment:
     added: List[str] = field(default_factory=list)
     closed_on: Optional[str] = None
     reopened: int = 0
+    #: CL-756: ended by a RELEASE, not a close: pooled, held by nobody, never reopened onto its releaser.
+    #: The state reads CLOSED (every reader of "not OPEN" stays as it was); this says which kind of end.
+    released: bool = False
     events: List[dict] = field(default_factory=list)
     close_only: bool = False            #: addendum 7: handed only to close a finished build
     built_by: Optional[str] = None      #: the session that built it (close-only hands)
@@ -173,6 +181,15 @@ class Assignment:
         out = dict.fromkeys(list(self.rows) + list(self.added)
                             + [f"CL-{r}" if r.isdigit() else r for r in self.moved_in])
         return [r for r in out if _norm(r) not in self.moved_out]
+
+
+def is_release(e: dict) -> bool:
+    """CL-756: a `closed` row written by a release: `"release": true`, or (every release before CL-756) a
+    failing verdict carrying `RELEASE_MARK`."""
+    if e.get("event") != "closed":
+        return False
+    v = e.get("verdict") or {}
+    return bool(e.get("release")) or (not v.get("passed") and RELEASE_MARK in (v.get("missing") or []))
 
 
 def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
@@ -213,9 +230,10 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
             cur.events.append(e)
         elif ev == "closed":
             cur.state, cur.closed_on = "CLOSED", e["on"]
+            cur.released = is_release(e)
             cur.events.append(e)
         elif ev == "reopened":
-            cur.state, cur.closed_on = "OPEN", None
+            cur.state, cur.closed_on, cur.released = "OPEN", None, False
             cur.reopened += 1
             cur.events.append(e)
         elif ev == "withdrawn":
@@ -583,12 +601,31 @@ def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: st
                               "on": on, "why": why})
 
 
+def release(cluster: str, *, by: str, on: str, why: str, root=None) -> dict:
+    """F140 / CL-756: end the OPEN hand WITHOUT closing it. The cluster returns to the pool, held by nobody,
+    for the dispatcher to offer and the nightly to name ORPHAN while rows are open; it is never reopened onto
+    the releaser, because nothing was claimed finished. `close` stays the act that claims a verified finish."""
+    if not why:
+        raise AssignmentRefused("release refused: say why the hand is given back")
+    p = ledger_path(root)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None or cur.state != "OPEN":
+            raise AssignmentRefused(f"{cluster} has no OPEN assignment to release")
+        return _append(root, {"event": "closed", "release": True, "cluster": cluster, "session": cur.session,
+                              "by": by, "on": on, "why": why,
+                              "verdict": {"passed": False, "missing": [RELEASE_MARK]}})
+
+
 def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:
     p = ledger_path(root)
     with pair_lock(str(p)):
         cur = current(cluster, root)
         if cur is None or cur.state != "CLOSED":
             raise AssignmentRefused(f"{cluster} is not CLOSED")
+        if cur.released:            # CL-756: the ruled reopen is for a CLOSE that no longer verifies
+            raise AssignmentRefused(f"{cluster} was RELEASED, not closed: it is pooled, never reopened "
+                                    "onto its releaser (CL-756)")
         return _append(root, {"event": "reopened", "cluster": cluster,
                               "session": cur.session, "by": by, "on": on,
                               "verdict": _brief(verdict)})
@@ -791,7 +828,7 @@ def scoreboard(state: Dict[str, List[Assignment]],
                                            "half_finished": 0, "reopened": 0})
             s["handed"] += 1
             s["reopened"] += a.reopened
-            if a.state == "CLOSED":
+            if a.state == "CLOSED" and not a.released:     # CL-756: a release is not a finish
                 s["finished"] += 1
             elif a is hist[-1] and cluster in half:
                 s["half_finished"] += 1

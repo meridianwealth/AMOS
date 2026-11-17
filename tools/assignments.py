@@ -210,9 +210,9 @@ def main(argv=None) -> int:
             refused, suffix = _carry_gate(a.cluster, a.no_note)
             if refused:
                 raise AS.AssignmentRefused(refused)
-            AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
-                     "missing": ["released unverified, deliberately"]}, why=a.why + suffix)
-            print(f"RELEASED {a.cluster} unverified ({a.why}); it may now be handed again")
+            # F140 / CL-756: a release is its own act, pooled and never reopened onto the releaser
+            AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix)
+            print(f"RELEASED {a.cluster} unverified ({a.why}); it is pooled and may now be handed again")
         elif a.cmd == "withdraw":
             refused, suffix = _carry_gate(a.cluster, a.no_note)
             if refused:

@@ -264,9 +264,14 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
         if a.state == "CLOSED":
             if open_now:
                 findings.append({"kind": "ORPHAN", "cluster": cluster, "session": a.session,
-                                 "detail": f"{cluster} was closed by {a.session} on {a.closed_on} "
+                                 "detail": f"{cluster} was {'released' if a.released else 'closed'} by "
+                                           f"{a.session} on {a.closed_on} "
                                            f"and now holds open row(s) "
                                            f"{['CL-' + r for r in open_now]} with no owner"})
+            if a.released:
+                # F140 / CL-756: a RELEASE is pooled, not finished: nothing to verify and no one to reopen
+                # it onto. Its open rows are named ORPHAN above; the dispatcher offers it.
+                continue
             v = verify_f(cluster)
             if not v.get("passed"):
                 if reopen_f is not None:
