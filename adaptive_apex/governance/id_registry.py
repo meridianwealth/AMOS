@@ -2844,6 +2844,9 @@ CL_DISPOSITION: dict = {
     # F21 (2026-11-17, A5, addendum 1278): CL-755 the commit route reads BYTES: a kept line re-terminated is refused
     # unless named; the merge-forward keeps each line's own ending (4d7969bf; vault 31c03c94)
     "755": FOLDED_DONE,
+    # F21 (2026-11-17, A5, addendum 1279): CL-764 the landed-tree import check reads its importer through a file no
+    # import can close, and names a dead importer apart from a time-out (a52594c4; vault 3bdd8594)
+    "764": FOLDED_DONE,
 }
 
 
