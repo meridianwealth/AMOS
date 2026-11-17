@@ -104158,3 +104158,55 @@ LEFTOVERS: CL-631's J8 cause not located — `CL-631`
 
 RULINGS: none owed. CL-550 and CL-627 read eng, no. The retry series is a harness number, chosen a priori, outside every decision path.
 FILES: adaptive_apex/governance/git_env.py; scripts/mc_cl368_nightly_backup.py; scripts/mc_f21_commit_route.py; scripts/mc_f66_artifact_records.py; scripts/mc_git_promotion.py; tests/test_backup.py; tests/test_commit_guard.py; tests/test_cl550_scratch_git.py; research/R-CL550-627-scratch-git-retry.md; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1276 — F53 / CL-746 FIXED: the three §42 instruments Hussain ratified on 2026-11-16 (S1-1 value proposition, S1-5 user reliance, S1-6 continuation economics) are read, each with its ruled negative case run first (session A10, worktree wt-A10; 2026-11-17)
+
+**Handed** by amos-assistant, 2026-11-16: F53-MILESTONE-UNSCORED, hand #3. CL-746 was left open by addendum 1269. Research note: `research/R-F53-cl740-745-746-747.md`, section C (95e33d60). Build 7c20d02f.
+
+**The gap (R3), with its file and quote (R4).** `adaptive_apex/health/milestone_score.py` read *"S42_INSTRUMENT: Optional[str] = None"*. Its three readers returned NO_INSTRUMENT whatever the stores held, under a docstring saying *"Measures 1, 5 and 6 have none ... no §42 instrument exists"*. That sentence has been false since the rulings: ledger notes 334496a8, e58697b6, 45e874a0, a3de973a, 3aba9aa8 and 513b23c6.
+
+**Built (7c20d02f).**
+- **`adaptive_apex/health/s42_instruments.py` (new).**
+  - S1-1 is read on the paper book (`forward_exposure.bar_returns`, with void legs left out through `forward_holds.voided`).
+  - The comparators are cash and equal-weight buy-and-hold of each leg's own instruments. Buy-and-hold is read on the series T1 replays the leg on (`t0_parity.research_symbol`), over the leg's own bar intervals.
+  - The windows are non-overlapping blocks of 63 periods.
+  - S1-1 is MET only when lower = mean − Z_95·sd/√n is above 0. Z_95 is `evidence_sizing`'s own z, and ties are kept.
+  - S1-5 is read per class (capital, adoption, rulings) with `earned_authority.answer_kind`. Its time-to-decide leg reads only a dated ask record (the module's `ASKS_REL` store, written by `record_ask` and not yet written once).
+  - S1-6 reads the monthly improvement's lower bound at the venue book's GBP equity, against the dated cost in force.
+- **`config/s42_running_cost.yaml` (new).** GBP 100 a month, effective 2026-11-16, hourly rate 0, each with its ruling quoted.
+- **`milestone_score.py`.**
+  - `read_value_proposition`, `read_reliance` and `read_continuation` read the instruments. The old stubs are struck in place.
+  - `S42_INSTRUMENT` is set, and `CLAUSE_ENFORCEMENT`'s baseline-comparison fragment is restated.
+  - **CRITERIA_VERSION is 3**, with fingerprint 25e2d634784f0790 pinned in `CRITERIA_FINGERPRINTS`.
+
+**What it does that the check does not require (R3).**
+- The better comparator is chosen over the WHOLE window, never per date.
+- A leg with no cached series is left out and named, never read as a zero.
+- An UNREAD answer never counts toward MET.
+- Time to decide is never stood in for by the register's fault dates.
+- A zero-edge book reads NOT_MET at any capital.
+
+**Simulation.** `scripts/mc_cl746.py` runs on the shipped `windows` and `continuation`. It is GREEN on seeds 7, 11 and 746 and on a fresh seed, 31117.
+- On a book with no edge, the bound reads MET this often:
+  - 1.4-2.1% at autocorrelation 0;
+  - 2.9-4.1% at autocorrelation 0.2 (the bar is 5%);
+  - 6.9-8.0% at autocorrelation 0.4. This is reported, not gated: Lo 2002 says the bound undercovers there.
+- The best-of-windows plant reads MET 10.7-11.6% of the time (RED, as it should).
+- A book identical to its baseline reads NOT_MET on every seed.
+- **Measured on the live tree:** the book's excess has a lag-1 autocorrelation of 0.027 over 61 dates, which is the autocorrelation-0 case.
+
+**Live readings, from this tree's code on the live stores, 2026-11-17.** S1-1, S1-5 and S1-6 read UNMEASURED AWAITING_HORIZON (1 of 63 book dates after 2026-11-16). The scorer's integrity check is clean, and its criteria version is 3.
+
+**Tests.**
+- `tests/test_cl746_s42_instruments.py`, new, 24 tests: the plants and their twins. 19 were RED on 95e33d60.
+- Focused (`tools/suite_time.py focused --run`): **126 collected, 126 passed**.
+
+LEFTOVERS: S1-5's time-to-decide leg fills only when asks are recorded with s42_instruments.record_ask, and the assistant's ask route does not call it yet — `LIMIT — the ask route is the assistant's to wire`
+
+LEFTOVERS: no S1-1 window completes until 63 book dates after 2026-11-16, about three months — `LIMIT — the ruled 63-period window`
+
+LEFTOVERS: S1-6's capital leg reads the venue book, which is UNMEASURED until IBKR fills are captured — `CL-286`
+
+RULINGS: none owed. All three instruments are built as ruled (334496a8, e58697b6, 45e874a0, a3de973a, 3aba9aa8, 513b23c6). PROVISIONAL, for Hussain through amos-assistant: P1 the window starts after 2026-11-16; P2 the IID bound with ties kept; P3 hold legs stay in the book; P4 S1-5 per class, with an unread answer never counted as an accept; P5 S1-6 on the venue book's equity. Each basis is in the research note, section C.
+
+FILES: adaptive_apex/health/s42_instruments.py (new); adaptive_apex/health/milestone_score.py (S42_INSTRUMENT, CRITERIA_VERSION, CRITERIA_FINGERPRINTS, CLAUSE_ENFORCEMENT, read_value_proposition, read_reliance, read_continuation, s1_1_windows, s42_decisions, _closes, _cache_name, _awaiting); config/s42_running_cost.yaml (new); scripts/mc_cl746.py (new); tests/test_cl746_s42_instruments.py (new); research/R-F53-cl740-745-746-747.md (section C).
