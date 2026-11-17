@@ -1264,8 +1264,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "34c00fffe5a7ccf07f90c83e9489c7a0103166a9"~~   # its pin, struck 2026-11-16 by the F32 / CL-733, CL-739 fold below
 #: ~~UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F32 / CL-733, CL-739 fold (A4, ledger addendum 1265; left since the pin 34c00ff: CL-733, CL-739; arrived: CL-751, CL-752) MEASURED with tools/ratchet_pin.py at vault ef1744f~~   # struck 2026-11-17 by the F118 fold below
 #: ~~UNFOLDED_CL_VAULT = "ef1744fe8102802ae5b1414e39fc0b4776929b7b"~~   # its pin, struck 2026-11-17 by the F118 fold below
-UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F118 fold (A7, ledger addendum 1266; left since the pin ef1744f: CL-469, CL-612; arrived: CL-754; CL-753 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 751a46f
-UNFOLDED_CL_VAULT = "751a46f01d5799bef1a73cf2fd65eb84fe5b9676"
+#: ~~UNFOLDED_CL_BASELINE = 55   # 2026-11-17 by the F118 fold (A7, ledger addendum 1266; left since the pin ef1744f: CL-469, CL-612; arrived: CL-754; CL-753 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 751a46f~~   # struck 2026-11-17 by the F168 fold below
+#: ~~UNFOLDED_CL_VAULT = "751a46f01d5799bef1a73cf2fd65eb84fe5b9676"~~   # its pin, struck 2026-11-17 by the F168 fold below
+UNFOLDED_CL_BASELINE = 52   # 2026-11-17 by the F168 fold (A5, ledger addendum 1268; left since the pin 751a46f: CL-683, CL-684, CL-685; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7c56b85
+UNFOLDED_CL_VAULT = "7c56b855f2fa4fb2e923914694689c7771a961aa"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1825,6 +1827,9 @@ FOLDED_CL_IDS = frozenset({
     "732",    # FOLDED_DONE - three standing-loop row readers read through jsonl_rows.lines (F98, addendum 1246, d702ec8c)
     "582",    # FOLDED_DONE - the F49 gate's I1 graded per seed, pooled over its eight worlds (F49, addendum 1245, 496c862f)
     "723",    # FOLDED_DONE - HC.store_liveness reads a record of stores retired on purpose (F34, addendum 1238, 6f7d0575)
+    "685",    # FOLDED_DONE - the Monday trading ladder at the head of the activity account (F168, addendum 1253, 11fe83fb)
+    "683",    # FOLDED_DONE - the trading constraint and the order hands go in (F168, addendum 1263, 0b24ff89)
+    "684",    # FOLDED_DONE - earned authority read and enforced; nothing graduates today (F168, addendum 1268, bc584827)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)

@@ -2570,6 +2570,9 @@ CL_DISPOSITION: dict = {
     "732": FOLDED_DONE,   # F98: three standing-loop row readers (dispatcher, focus_allocator, nightly_task) read through jsonl_rows.lines, census green (d702ec8c, addendum 1246; vault d3a3a2e)
     "582": FOLDED_DONE,   # F49: the gate's I1 graded per seed, pooled over its eight worlds as I2 already was; per-world counts recorded, not graded; plant P8 (496c862f, addendum 1245; vault c508b5f)
     "723": FOLDED_DONE,   # F34: HC.store_liveness reads a record of stores retired on purpose, in force from the adopted release carrying the retiring commit (6f7d0575, addendum 1238; vault 4ba959d)
+    "685": FOLDED_DONE,   # F168: the Monday five-count trading ladder heads the activity account, timing and hold apart (11fe83fb, addendum 1253; vault 82f97b46)
+    "683": FOLDED_DONE,   # F168: the trading constraint read from a weekly record, a path-derived pipeline class, the 60% floor (0b24ff89, addendum 1263; vault 40daa08d)
+    "684": FOLDED_DONE,   # F168: earned authority written into the delegation file, read and enforced by the rulings sitting; nothing graduates today (bc584827, addendum 1268; vault 7c56b855)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
