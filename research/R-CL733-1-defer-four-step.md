@@ -356,3 +356,32 @@ dropped, and that its worst case may withhold MET but should not assert NOT_MET.
 one point: R-CL733-1's limit called a dead series "visible, not silent", which reads as harmless.
 The run shows it is not harmless: the block it causes is structural under a steady flow of proposals,
 and a bound alone does not end it.
+
+## Dated addition, 2026-11-17 (session A4): the BUILD of S4 against the simulated S4
+
+R-CL733-1 was RULED S4 by Hussain (ledger 0ba0a135). The build is in
+`adaptive_apex/health/milestone_score.py`, `rule_a_class`. There are two places where it departs from the
+script's S4. Both are deliberate, and each follows this note's own text:
+
+- **Each blocker is named by its own reason.** This is the "labelling defect" stated above: "A built S4 must name
+  each blocker by its own reason". If an in-wait proposal and a stopped one are both open, the build
+  reads `AWAITING_HORIZON`, naming only the in-wait proposals. The script reads `STOPPED_SERIES`.
+- **The floor counts observed outcomes only**, as the break-test of S4 says: "only an observed outcome
+  counts towards it". The script's S3 leg resolves stopped proposals as LOSS rows, so its S4 could in
+  principle reach the 5-occasion floor through stopped proposals. The build reads `BELOW_FLOOR` there.
+
+**Agreement, measured** with `research/R-CL733-1-agree_s4.py` (it is kept under `research/`, so it is
+no reader the F53 firewall scans). The command was `py -3.14 research/R-CL733-1-agree_s4.py 20261117 7331`, run from the
+tree root. It ran the script's own worlds, 6,000 per seed, with `horizon_bars` written on each raised row:
+
+| seed | worlds | state differs | reason differs (both UNMEASURED) |
+|---|---|---|---|
+| 20261117 | 6000 | **0** | 2983, all script `STOPPED_SERIES` vs build `AWAITING_HORIZON` |
+| 7331 | 6000 | **0** | 2994, all script `STOPPED_SERIES` vs build `AWAITING_HORIZON` |
+
+So the verdicts the pre-registered decision was taken on are unchanged: MET, NOT_MET and UNMEASURED agree
+on every world. Only the reason label moves, and it moves in the direction this note asked for. The floor
+corner never fired on these worlds; it is pinned by `tests/test_cl733_1_stopped_series.py`
+`test_a_stopped_proposal_does_not_count_towards_the_floor`. One consequence for D4: most of S4's "78%
+UNMEASURED" now reads `AWAITING_HORIZON` when the reasons are split by blocker. That matches the breakdown
+above (S2 alone reads it in 79%).
