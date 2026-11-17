@@ -2043,6 +2043,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-768": "K09",
     # the ruled four-step method has no check before an ask reaches Hussain
     "CL-769": "K09",
+    # fold disposition says handled while the register Status cell says OPEN;
+    # 20 rows unowned
+    "CL-770": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
