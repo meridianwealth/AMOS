@@ -16,6 +16,24 @@ loop's own call site is pinned by `tests/test_spawn_provenance.py` instead.
 Measured on the clean arm: 16 families, 11 `known_unknown` and 5 `known_known`,
 and **exactly one** record citing Faber — `faber_sma`, the family it belongs to.
 
+*Dated note, 2026-11-17 (F74 / CL-512 and CL-757, session A6; a section 46.3
+repair, PROVISIONAL, self-resolved by amos-assistant under addendum 718,
+`research/R-CL512-spawn-provenance-i7.md`):* the "shipped path" above was not
+the shipped path for three families. `spawn_one` passed no `family=`, so the
+gate bound by SHAPE (map version 1) while the loop has bound by RULE since F04
+(`scripts/loop_background.py`, map version 2, addendum 694). `vrp_timing`,
+`volume_spike` and `aux_extreme` carry their own convention per rule
+(`shape_family_map.RULE_CONVENTIONS`); v1 refused all three as SPEC SILENT and
+the catch-all filed that under I7 on every close. `spawn_one` now passes the
+rule's family, exactly as the loop does. **I7's text, its criterion and every
+plant's expectation are unchanged.** Measured on the clean arm after the
+repair: 27 families, 7 `known_known` and 20 `known_unknown`, one Faber record.
+Second: since F98 / CL-544 `trial_registry.read` refuses a row missing a
+`RECORD_FIELDS` member, so `--plant-new-field` crashed the gate at the pool
+read (CL-757). `_read_pool` now reports a reader refusal UNDER A PLANT as a
+breach of that run, never skipped; with no plant it re-raises, so the clean
+arm still fails loudly on a real refusal.
+
 THE INVARIANTS:
 
   I1  TIER TRUTH       every family's frozen tier equals what the loop's own
@@ -155,10 +173,33 @@ def spawn_one(pool: str, eff_name: str, family: str, n: int) -> dict:
         instrument="BTC-USD.CC", bar_size="1d", origin=origin,
         origin_reference=f"background sweep; screen SCREEN-MC-01; {ref}",
         mechanism_stated=True, e_fields=e_fields,
+        # F74 / CL-512: the RULE's family, as the loop's own call passes it
+        # (map version 2); a shape-only bind is not the shipped path
+        family=family,
         route="harness")    # F05: a gate's planted spawn (creation_route)
     return {"eff_name": eff_name, "family": family, "truth": t,
             "frozen_tier": strategy.tier, "frozen_origin": strategy.origin,
             "frozen_reference": strategy.origin_reference}
+
+
+def _read_pool(pool: str, planted: str, breaches: list) -> list:
+    """Read the scratch pool back (F74 / CL-757).
+
+    Under a PLANT, a refusal by `trial_registry.read` is that run's evidence:
+    it is reported as an I7 breach (the pool's trials cannot be counted) and
+    never skipped, and None is returned so the caller does not overwrite that
+    statement with a count of zero. With NO plant there is nothing to excuse
+    it, so it is re-raised and the clean arm fails loudly.
+    """
+    from adaptive_apex.research.trial_registry import TrialRegistryMisuse
+    try:
+        return list(read(pool))
+    except TrialRegistryMisuse as exc:
+        if not planted:
+            raise
+        breaches.append(("I7", f"under --plant-{planted} the pool could not "
+                               f"be read back: {exc}"))
+        return None
 
 
 def run(planted: str = "") -> dict:
@@ -230,14 +271,17 @@ def run(planted: str = "") -> dict:
                                    "RECORD_FIELDS set; that is a governance "
                                    "act (trial_registry's own docstring)"))
         # I7 -- one trial per spawn, nothing re-registered
-        trials = list(read(pool))
+        trials = _read_pool(pool, planted, breaches)
+        refused = trials is None
+        trials = trials or []
         ids = [t.trial_id for t in trials]
-        if len(ids) != len(rows) or len(set(ids)) != len(ids):
+        if not refused and (len(ids) != len(rows)
+                            or len(set(ids)) != len(ids)):
             breaches.append(("I7", f"{len(rows)} spawns produced {len(ids)} "
                                    f"trial(s), {len(set(ids))} distinct"))
     # the record as it reaches DISK, parsed back out of the basis prose
     disk = []
-    for t in read(pool):
+    for t in trials:
         m = RE_BASIS.search(t.basis or "")
         if m:
             disk.append({"trial": t.trial_id, "origin": m.group(1),
