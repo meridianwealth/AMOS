@@ -5,6 +5,11 @@ r"""The agent role registry from the command line (F149 / CL-616).
     py -3.14 tools/agent_roles.py assign blind_reader claude-haiku-5-5
     py -3.14 tools/agent_roles.py render --vendor claude-json --out <dir>
     py -3.14 tools/agent_roles.py check  --vendor claude-json --out <dir>
+    py -3.14 tools/agent_roles.py render --vendor claude --role research_leg --out <dir>
+
+`--role` renders or checks ONE role's file (CL-616 role 4: the research leg is called by the name
+research-leg from one definition file, ruled 7ed71b49). Placing that file under `.claude/agents/` is
+Hussain's act; `check --vendor claude --role research_leg --out .claude/agents` reads it and writes nothing.
 
 `assign` answers whether a model may hold a role, from the recorded qualifications only, and exits 1
 with the reason when it may not. `render` writes a vendor adapter into a directory it is given; it
@@ -36,6 +41,8 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument("--vendor", required=True, choices=RA.VENDORS)
         p.add_argument("--out", required=True)
+        p.add_argument("--role", action="append", default=[],
+                       help="render or check only this role (repeatable); claude and local vendors only")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "list":
@@ -62,10 +69,10 @@ def main(argv=None) -> int:
             print(f"QUALIFIED: {AR.describe(q)}  [{q.evidence}]")
             return 0
         if a.cmd == "render":
-            for p in RA.write(a.out, a.vendor):
+            for p in RA.write(a.out, a.vendor, only=tuple(a.role)):
                 print(f"wrote {p}")
             return 0
-        bad = RA.check(a.out, a.vendor)
+        bad = RA.check(a.out, a.vendor, only=tuple(a.role))
         for b in bad:
             print(b)
         print("MATCHES the registry" if not bad else f"{len(bad)} file(s) differ")

@@ -135,14 +135,24 @@ def render_local(role: AR.AgentRole, digest: str,
 
 
 def render_all(vendor: str, roles: Optional[Dict[str, AR.AgentRole]] = None,
-               quals: Sequence[AR.Qualification] = AR.QUALIFICATIONS) -> Dict[str, str]:
-    """{relative file name: content} for one vendor."""
+               quals: Sequence[AR.Qualification] = AR.QUALIFICATIONS,
+               only: Sequence[str] = ()) -> Dict[str, str]:
+    """{relative file name: content} for one vendor. `only` renders just those roles (CL-616 role 4: the
+    research leg is called by name from ONE definition file); the stamp's digest is still the WHOLE
+    registry's, so `check` reads a file stale whenever any role moves."""
     roles = AR.ROLES if roles is None else roles
     for r in roles.values():
         bad = AR.validate(r)
         if bad:
             raise AR.RoleRefused(f"{r.agent_role}: " + "; ".join(bad))
     d = registry_digest(roles)
+    if only:
+        unknown = [k for k in only if k not in roles]
+        if unknown:
+            raise AR.RoleRefused(f"no defined agent role {unknown}")
+        if vendor in ("claude-json", "codex"):
+            raise AR.RoleRefused(f"--role renders one file per role; vendor {vendor} renders one file for all")
+        roles = {k: roles[k] for k in only}
     if vendor == "claude":
         return {f"{k.replace('_', '-')}.md": render_claude(r, d, quals) for k, r in sorted(roles.items())}
     if vendor == "claude-json":

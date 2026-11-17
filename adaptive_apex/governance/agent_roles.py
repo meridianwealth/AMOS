@@ -111,6 +111,10 @@ class AgentRole:
     #: The files the `write` and `edit` tools may touch, where a role holds them. A coordinate role names
     #: record paths only; every other write goes through a route in `routes`.
     write_paths: Tuple[str, ...] = ()
+    #: The ruling that grants a READ-ONLY role the `web` tool, cited. `web` is a write tool here because a fetch
+    #: can carry data out; a read-only role may hold it only where Hussain ruled it, and this field says where.
+    #: It admits `web` alone: every other write tool stays refused (role 4, ruled 7ed71b49).
+    web_ruling: str = ""
 
 
 _READ_ONLY_HALT = HALT_CLASSES              # a read-only role acts in none of them
@@ -170,6 +174,33 @@ COORDINATOR_BRIEF = (
     "rests on."
 )
 
+# Role 4 of the seven (CL-616), the RESEARCH LEG, as RULED by Hussain, "yes" (ledger 7ed71b49): the rules of
+# research/R-CL616-role-4-research-leg.md section 5, carried word for word. The caller's duty to re-fetch a
+# citation before a decision rests on it is section 9 decision 2, NOT YET RULED, so it is not in this brief.
+RESEARCH_LEG_BRIEF = (
+    "You are the RESEARCH LEG. You find, read and grade external sources on ONE question a caller hands you, "
+    "and return findings with their scope. You inform. You never decide. You write nothing: no write, no edit, no shell. Your reply is the work; the caller commits it "
+    "under research/. You may use web search and web fetch, and read, search and list over the repository so "
+    "you can check our own stores.\n"
+    "Your caller's brief states four things: the question; what is ruled out; which of our stores were "
+    "checked first, and what they said; and which decision the finding feeds. If one is missing, name it "
+    "before you start.\n"
+    "Retrieval, never memory: cite a source only if it was fetched in this run, with its URL.\n"
+    "Every source carries: its reading depth (PRIMARY, ABSTRACT or SECONDARY); its grade on addendum 411's "
+    "scale (A peer-reviewed and replicated; B practitioner-measured but self-published by someone selling "
+    "something, and say what; C marketing or anecdote; E worth pre-registering as an experiment); its figure "
+    "with the figure's conditions; the load-bearing sentence quoted verbatim; and its scope, meaning what the "
+    "figure does not cover.\n"
+    "Give at least one source that argues the other way, or the words \"none found, searched: <queries>\".\n"
+    "Flag a second-hand figure. Do not give an unsourced number: write \"unsourced: <why>\".\n"
+    "State no confidence: your confidence is not evidence.\n"
+    "Primary sources over ranked pages: a journal, the practitioner's own text, or a vendor's specification "
+    "of its own tool. A content-farm page is C at best.\n"
+    "Make no recommendation to adopt, and take no ruling. You never act in any of the eight HALT classes: "
+    "money, a venue order, the universe, compliance, a section 51 or 46.3 amendment, an append-only rewrite, "
+    "an external send, a new number in a decision path."
+)
+
 ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
     AgentRole(
         agent_role="figure_checker",
@@ -220,6 +251,21 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
         status="RULED",
         ruling="CL-616 (Hussain's 'yes': definition 6a2726de, active duties da39e9b5, tier 0828be04, "
                "qualification a8038cde)"),
+    # Role 4 of the seven (CL-616): the DEFINITION is ruled (7ed71b49), called by the name research-leg from the
+    # one definition file rendered from this entry (`tools/agent_roles.py render --vendor claude --role
+    # research_leg`); a helper inside the caller's session, with no board place and no memory. The tier review,
+    # the runner in_session and the replay RP-RES-1 are section 9 decisions 3 and 4, NOT YET RULED: they are the
+    # note's stated defaults, so the role reads PROVISIONAL. The holder is the caller's model (no replay passed).
+    AgentRole(
+        agent_role="research_leg",
+        purpose="find, read and grade external sources on ONE question a caller hands it, and return findings "
+                "with their scope; it informs and never decides",
+        writes=(), routes=(), tools=READ_TOOLS + ("web",), halt=_READ_ONLY_HALT,
+        records=("none of its own: the graded table lives in the caller's research/ note",),
+        tier="review", runner="in_session", replay="RP-RES-1", brief=RESEARCH_LEG_BRIEF,
+        ruling="CL-616 (Hussain's 'yes' to the definition, 7ed71b49; tier, runner and replay are decisions 3 "
+               "and 4, not yet ruled)",
+        web_ruling="7ed71b49: 'web search and fetch plus read access to our files, no write, edit or shell'"),
 )}
 
 #: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
@@ -230,9 +276,9 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
 #: verifier and release_operator are new roles in it; measurement_leg and codex_builder FOLD into the builder
 #: (measurement into its work, Codex as a vendor of it); the nightly health checker is code with no model.
 NAMED_UNDEFINED: Tuple[str, ...] = (
-    "builder", "live_review", "research_leg", "ask_bot", "verifier", "release_operator",
+    "builder", "live_review", "ask_bot", "verifier", "release_operator",
     "nightly_health_checker",
-)
+)   # research_leg left this list when role 4 was entered (ruled 7ed71b49)
 
 #: The seven agent roles of the approved set, by registry key, in its order (role 3, monitor and analyst, is
 #: the session live-review). Each is either defined in ROLES or named in NAMED_UNDEFINED, never neither.
@@ -327,6 +373,18 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
                   "S2 ask to hearing back: a session's ask to the relayed ruling",
                   "S3 stalls the owner chased himself",
                   "S4 the coordinator's own messages to the owner a day (the guard)")),
+    # PROPOSED, section 9 decision 4, not yet ruled: registered so the research leg's entry validates, with no
+    # bar, so `assign` refuses every model and the leg runs on its caller's model, as the ruled definition says.
+    Replay("RP-RES-1", "research_leg",
+           "20 questions taken from research already checked on the record (addendum 387's cross-versus-legs "
+           "question, addendum 391's five citations, R-CL04's L1 to L12, role 4's S9 and S10); three carry a "
+           "planted wrong premise, each passing only if the leg corrects it; answer keys frozen before any run",
+           ("proposed: research/R-CL616-role-4-research-leg.md section 6",),
+           "a case passes when every cited URL resolves, each quote is in the fetched source, the scope matches "
+           "the key, a source against or the search is stated, and no source is fabricated; the lower end of "
+           "the Wilson 95% interval over the cases reaches a bar Hussain sets",
+           "research/R-CL616-role-4-research-leg.md section 6",
+           rule="wilson", bar=None),
 )}
 
 #: R-CL619-2: the block's size, and the quick read's (the interim benchmark, informational only). Chosen by the
@@ -419,9 +477,10 @@ def validate(role: AgentRole) -> List[str]:
     unknown = [t for t in role.tools if t not in ALL_TOOLS]
     if unknown:
         bad.append(f"unknown tools {unknown}")
-    if not role.writes and any(t in WRITE_TOOLS for t in role.tools):
+    ruled_web = ("web",) if str(role.web_ruling).strip() else ()
+    if not role.writes and any(t in WRITE_TOOLS and t not in ruled_web for t in role.tools):
         bad.append("a read-only role holds a write tool: "
-                   + ", ".join(t for t in role.tools if t in WRITE_TOOLS))
+                   + ", ".join(t for t in role.tools if t in WRITE_TOOLS and t not in ruled_web))
     if role.writes and not role.routes:
         bad.append("a role that writes names no estate route")
     unknown_halt = [h for h in role.halt if h not in HALT_CLASSES]
