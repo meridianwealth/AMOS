@@ -1923,7 +1923,7 @@ CLUSTERS = (
     Cluster(
         key="F164-CLAUDE-MD-RESTRUCTURE",
         mechanism="the always-loaded orientation file carries rules only; pointers live behind an on-demand lookup skill",
-        rows=("679",),
+        rows=("679", "819"),
         founded_on=("679",),
         files=("CLAUDE.md", "tools/hooks/session_start.py"),
         tier=2,
