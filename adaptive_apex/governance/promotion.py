@@ -220,6 +220,20 @@ def read_carried(repo, commit: str) -> Tuple[List[dict], str]:
     return entries, ""
 
 
+def stale_carries(entries: Sequence, folded: Iterable[str]) -> List[dict]:
+    """The carried entries whose fault is FOLDED (F118 / CL-753, session A7, 2026-11-16).
+
+    `folded` is the ids with a disposition (`id_registry.CL_DISPOSITION`'s keys, bare or `CL-n`). A fold makes
+    its fault not open, and `carried_problems` then refuses every entry still citing it, so EVERY promotion of
+    the head was refused until someone noticed (CL-595's ten world tests, folded 11-11, were still carried on
+    11-16). `tests/test_cl753_carried_follows_fold.py` holds the committed set to this rule, and a fold's focused
+    set reaches that test, so a fold that leaves a stale carry fails before it lands. `tools/carried.py` retires
+    or re-points a fault's carries."""
+    f = {str(x).replace("CL-", "") for x in folded}
+    return [e for e in entries
+            if isinstance(e, dict) and str(e.get("fault", "")).replace("CL-", "") in f]
+
+
 def carried_problems(entries: Sequence, open_faults: Optional[Iterable[str]] = None) -> List[str]:
     """Every entry needs a `node` and a `fault` (`CL-n`); with `open_faults`
     given, the fault must be one of them. Duplicates are named."""
