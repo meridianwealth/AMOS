@@ -104067,3 +104067,51 @@ LEFTOVERS: CL-758's door lines and the basket and bucket-screen labels — `CL-7
 RULINGS: none asked; none self-resolved. Executes CL-612's ruled follow-up (a), ledger note e0f96f52 under addendum 1256.
 
 FILES: adaptive_apex/research/premium_stage.py (module docstring, `PremiumStage`: `observe`, `_window_label`, `_hold_cluster`, `_nominate_and_judge`, `_judge_nominated`, `sweep_end`); scripts/mc_f06_trial_slots.py (`_is_hold_nomination`, `label_verdict`, `judged_verdict`, `e_real_loop`, `verdict`); tests/test_cl738_hold_f06_slots.py; tests/test_cl612_f06_hold_rows.py; research/R-CL738-hold-f06-slots.md.
+
+## Addendum 1274 — F104 / CL-749 FIXED: the off-site remote is now RESTORED, not only pushed to. The nightly clones each pushed ref back from GitLab once a month, finds the acknowledged head in it, and re-hashes every object (session A4, worktree wt-A4, 2026-11-17)
+
+**Route (R4).** The row (vault `05-build/open-items.md`, CL-749) says *"no restore path in backup.py, run_backup.py or the CL-368 gate"*. Step 2 answered half of it: `adaptive_apex/governance/backup.py` names `restore_drill`, *"the copy restored into a scratch directory"*. Step 5, `data/governance/backup/runs.jsonl` (evidence@23ff4e35277d:data/governance/backup/runs.jsonl, 21 runs), shows the D: drill passed on 2026-10-28 (1,648 files, 13.74 s). It is monthly as ruled in addendum 863, and the next one is due 2026-11-27. The stores go to D: only, by design (859), so the row's *"the live stores can be rebuilt from [the remote]"* is ruled scope, not a gap. What survives is the remote leg. `push()` ends at `ls-remote`, which shows that the remote's ref NAMES the sha, and nothing reads the remote's objects back. The row was scoped from the push path alone.
+
+**Gap (R3).** Missing: a restore of the GitLab remote. Today, a remote that loses or corrupts objects after a push, or whose read access is lost while the ref stays, reads OK every night.
+
+**Built (82eea8fa).**
+- `backup.remote_drill(target, expected, scratch)` clones the declared ref back from the declared URL as a bare repository. The acknowledged head must be in the clone and reachable from the cloned head, so a remote that moved ON passes and one rewound or rewritten past it fails. `git fsck` re-hashes every object.
+- `backup.remote_expectations` takes the head this run's push saw acknowledged, else the newest head an earlier run saw.
+- `drill_due(..., key=)` gives the remote drill the copy drill's RULED monthly cadence (863), on its own key `remote_drill_ok`.
+- `scripts/run_backup.py` runs it on push nights only and records `remote_drill` per target and `remote_drill_ok`. A failure exits 1.
+- `reading()` gains two states:
+  - `REMOTE_DRILL_FAILED`, RED. That severity is chosen a priori, the same as `REMOTE_MISMATCH`: both say the off-site copy does not hold what the record claims.
+  - `REMOTE_DRILL_OVERDUE`, AMBER. It fires when the remote is pushed to and no remote drill has passed within the ruled cadence plus the existing 2-day grace. A copy-only estate owes none.
+- The watcher consumes the reading generically, so both states reach `WATCH.backup` unchanged.
+
+**What it does that the check does not require.** It re-hashes every object, not only the head. Ancestry, not equality, keeps a person's later push from being a false alarm. A drill that stops running is itself seen. It uses the declared URL, not the local `origin` config.
+
+**Measured on this tree.** I cloned the real remotes back by hand:
+- trunk: 15 s, 167 MB, full fsck 20 s, head `a9335a96`, which is the recorded `remote_head_after`;
+- vault: 4 s, 11 MB, head `9f393aa0`, HEAD tree `7b0b5f1f`, equal to the local vault's.
+
+The built drill then gave repo OK in 41.28 s and vault OK in 5.01 s. `reading()` on the live record stays OK, so deploying raises no alarm. The first remote drill is due now and runs on the next push night.
+
+**Research** (`research/R-CL749-remote-restore-drill.md`):
+- A: Bairavasundaram et al. (FAST 2008) and Schroeder & Gibson (FAST 2007). Silent loss is routine and only a read-back detects it.
+- B: GitLab's 2017 postmortem.
+- B, the source that argues the other way: `git-receive-pack`'s connectivity check. A successful push proves the remote HAD every object at push time.
+- B: GitLab's repository checks are documented for Self-Managed and Dedicated, not gitlab.com, so nothing on the host side is known to re-verify the remote after the push.
+
+**Simulation.** `scripts/mc_cl749_remote_restore_drill.py` runs on the shipped path with 8 fault kinds. Fixed seeds 1-3 are GREEN (24 worlds) and fresh seeds 11 and 29 are GREEN. The plant `--plant-ls-remote` (the pre-CL-749 proof) is RED: it passes all 9 object-level fault worlds.
+
+**Plants.** `tests/test_cl749_remote_restore_drill.py` has 11 tests. 9 were RED on the parent; the 2 that passed are twins of reading states that already held.
+
+**Break-test.** Nothing is fitted. There was one design and no dropped variants. The cost is about 46 s and a transient 178 MB once a month. No ruling is re-opened: 863's cadence is reused, and R-CL368-2 (a nightly drill) stays open and would move both drills. 859's *"the stores never leave the machine"* is respected. It duplicates no module: `tools/capability_inventory.py --check restore` and `--check clone` found no other clone-back of a remote.
+
+**Agreement:** the three legs agree the remote needs a read-back. They disagree on its measured value here: the counter-source shows the push itself proves completeness at push time, and our record has no incident in the window after it (n = 0). The build is insurance, not a measured loss.
+
+**The fix loop.** `fix_loop.py diagnose CL-749` refused: *"CL-749 is not a live row in the queue (state absent); only the checker opens rows"*. This is the same as CL-727 in addendum 1225. So the route, differential, gap, contract and proof are in the research note and this addendum, and `prove` was not run. `drill_note_gaps` on the note returns `[]`.
+
+**A correction (step 23).** The F104 hand's progress row of 2026-11-16 22:56Z said *"CL-727 still awaits Hussain's ruling (options 1/2/3)"*. That was stale when written: CL-727 was ruled and FIXED in addendum 1225 (build 218315e5), and the vault row says so. The step skipped was R2's *"check the record for an existing disposition"*. Corrected in a new progress row; the old row is left as written.
+
+**Tests.** Focused (`tools/suite_time.py focused --run`, test-select-4): 55 collected, 55 passed. `tests/test_backup.py` (29) is unchanged and green.
+
+RULINGS: none outstanding. One a-priori choice, stated above (REMOTE_DRILL_FAILED is RED); it is not a number in a decision path. R-CL368-2 (nightly drill) remains Hussain's, unchanged.
+
+FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/mc_cl749_remote_restore_drill.py`, `tests/test_cl749_remote_restore_drill.py`, `research/R-CL749-remote-restore-drill.md` (all 82eea8fa); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-749 status cell).
