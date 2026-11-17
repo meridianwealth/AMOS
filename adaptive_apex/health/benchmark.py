@@ -2072,6 +2072,74 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-782": "K03",
     # HC-PERSIST-ASK residue (F202 / CL-771)
     "CL-783": "K02",
+    # HC-DQ-BTC-NOV2025 residue (F202 / CL-771)
+    "CL-784": "K04",
+    # HC-DQ-DECISION-KEY residue (F202 / CL-771)
+    "CL-785": "K06",
+    # HC-PERSIST-ASK residue (F202 / CL-771)
+    "CL-786": "K08",
+    # HC-DQ-SLO-WIRE residue (F202 / CL-771)
+    "CL-787": "K03",
+    # CR-REGISTER-SHAPE residue (F202 / CL-771)
+    "CL-788": "K05",
+    # GOV-Q6 residue (F202 / CL-771)
+    "CL-789": "K00:design",
+    # GOV-Q5 residue (F202 / CL-771)
+    "CL-790": "K00:design",
+    # GOV-G3 residue (F202 / CL-771)
+    "CL-791": "K00:design",
+    # GOV-G4 residue (F202 / CL-771)
+    "CL-792": "K00:design",
+    # GOV-G5 residue (F202 / CL-771)
+    "CL-793": "K00:design",
+    # GOV-Q2 residue (F202 / CL-771)
+    "CL-794": "K00:design",
+    # GOV-Q7 residue (F202 / CL-771)
+    "CL-795": "K00:design",
+    # GOV-Q7 residue (F202 / CL-771)
+    "CL-796": "K03",
+    # M14-E23 residue (F202 / CL-771)
+    "CL-797": "K00:venue",
+    # M14-E24 residue (F202 / CL-771)
+    "CL-798": "K07",
+    # M14-BREADTH-RESTATED residue (F202 / CL-771)
+    "CL-799": "K00:measured",
+    # CP-VENUE-IDENTITY residue (F202 / CL-771)
+    "CL-800": "K05",
+    # CP-PAPER-SIG residue (F202 / CL-771)
+    "CL-801": "K09",
+    # CP-RELOOK residue (F202 / CL-771); K00:design, not K17 (not an item of
+    # config/protocol_reference.yaml; test_protocol_lens pins K17)
+    "CL-802": "K00:design",
+    # CP-POSTONLY residue (F202 / CL-771)
+    "CL-803": "K00:venue",
+    # CP-GATE-NORMALISE residue (F202 / CL-771)
+    "CL-804": "K05",
+    # CP-PREVIEW-PENCE residue (F202 / CL-771)
+    "CL-805": "K05",
+    # CP-UNIVERSE-TWO-SOURCES residue (F202 / CL-771)
+    "CL-806": "K05",
+    # CR-CACHE-PAIR-WRITE residue (F202 / CL-771)
+    "CL-807": "K10",
+    # CR-FORWARD-EXPOSURE residue (F202 / CL-771)
+    "CL-808": "K07",
+    # CR-LIVE-ORDER-PATH residue (F202 / CL-771)
+    "CL-809": "K03",
+    # CR-LIVE-PATH-RESIDUE residue (F202 / CL-771)
+    "CL-810": "K01",
+    # CR-CROSS-ASSET-PANEL residue (F202 / CL-771)
+    "CL-811": "K04",
+    # CR-CHECK-CAN-ANSWER residue (F202 / CL-771)
+    "CL-812": "K01",
+    # CR-ISUS-PROXY-FIDELITY residue (F202 / CL-771)
+    "CL-813": "K00:measured",
+    # CR-DATA-GATE residue (F202 / CL-771)
+    "CL-814": "K09",
+    # CR-DATA-GATE residue (F202 / CL-771)
+    "CL-815": "K09",
+    # CR-DATA-ACTS residue (F202 / CL-771); K00:design, not K17 (not an item
+    # of config/protocol_reference.yaml; test_protocol_lens pins K17)
+    "CL-816": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
