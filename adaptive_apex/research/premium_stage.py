@@ -154,6 +154,7 @@ CUT_BY_CLASS = True
 #: development window is below `bucket_verdict.MIN_BARS`. It is not a
 #: verdict and carries no trial id: no look was taken.
 DOMAIN_WAIT = "domain_wait"
+BASKET_REFUSED_UNPRICED = "basket_refused_unpriced"   # CL-765
 #: The words `bucket_verdict.read` puts in a below-domain reason, which the
 #: stage resolved into the pool before CL-744 (`f"bucket verdict
 #: {verdict}; {reason}"`). Only such a resolution is a spend without a look.
@@ -223,6 +224,11 @@ class PremiumStage:
                 f"bucket verdict {bv.UNMEASURED};")}
         self._dated: Dict[str, List[Tuple[str, float]]] = {}
         self._cost: Dict[str, float] = {}
+        # CL-765: each member's GROSS hold returns and last observed price, so
+        # a basket charges its OWN fee at the member notional on ITS OWN window.
+        self._gross: Dict[str, List[Tuple[str, float]]] = {}
+        self._last_px: Dict[str, float] = {}
+        self._member_fees: Dict[Tuple[str, ...], Dict[str, float]] = {}
         #: F10 / CL-503: (cost source, cost basis) per symbol, as the loop
         #: charged it (`cell_cost`); (None, None) when the caller named none.
         self._cost_src: Dict[str, Tuple[Optional[str], Optional[str]]] = {}
@@ -349,6 +355,9 @@ class PremiumStage:
         if len(dated) < 60:
             return None
         self._dated[sym] = dated
+        self._gross[sym] = [(d, r) for d, r in hr.hold_returns(series, round_trip_cost=0.0)
+                            if d in labels]
+        self._last_px[sym] = float(series[-1][1])
         # `observe`'s contract asks only `d in labels`; a caller that passes a set of dates has no
         # states to pool, so the pooled slot stays blank for it (blank-not-stop).
         self._labels[sym] = ({d: labels[d] for d, _ in dated}
@@ -542,6 +551,21 @@ class PremiumStage:
         False or True). A basket is charged its members' mean and has no
         paper route (CL-401), so T2 cannot price it whatever its members are."""
         from adaptive_apex.research import cell_cost as cc
+        fees = self._member_fees.get(tuple(members))
+        if len(members) > 1 and fees is not None:
+            n = float(cc.CREATION_NOTIONAL_USD) / len(members)
+            return {"round_trip_bps": round(float(cost) * 1e4, 6),
+                    "notional_usd": float(cc.CREATION_NOTIONAL_USD),
+                    "source": "basket-member-notional",
+                    "members": {m: {"round_trip_bps": round(fees[m] * 1e4, 6),
+                                    "notional_usd": n, "source": "registry"}
+                                for m in members},
+                    "basis": ("the mean of the members' own registry round trips "
+                              "at the member notional (USD 5,000 / B), each charged "
+                              "on the basket's first and last common dates (CL-765); "
+                              "a basket has no paper route (CL-401), so T2 cannot "
+                              "price it"),
+                    "t2_priceable": False}
         if len(members) > 1:
             return {"round_trip_bps": round(float(cost) * 1e4, 6),
                     "notional_usd": float(cc.CREATION_NOTIONAL_USD),
@@ -559,6 +583,24 @@ class PremiumStage:
                     "basis": "the caller named no cost source",
                     "t2_priceable": None}
         return cc.cost_record(cost=cost, source=src, basis=basis or "")
+
+    def _basket_member_fees(self, members: Sequence[str]
+                            ) -> Tuple[Dict[str, float], List[str]]:
+        """CL-765: {member: round trip at USD 5,000 / B} from the registry,
+        and the members it cannot price. A US name is priced at its last
+        observed close, as T2 prices a per-share schedule."""
+        from datetime import date as _date
+        from adaptive_apex.research import basket_lane as bl
+        on = _date.fromisoformat(str(self.run_on)[:10])
+        fees, unpriced = {}, []
+        for m in members:
+            px = self._last_px.get(m) if m.endswith(".US") else None
+            r = bl.member_cost(m, basket_size=len(members), on=on, share_price_usd=px)
+            if r.priced:
+                fees[m] = float(r.round_trip)
+            else:
+                unpriced.append(m)
+        return fees, unpriced
 
     def _need_for(self, row: dict) -> None:
         """F10 / CL-503: a single-name final pass T2 cannot price writes its
@@ -689,7 +731,31 @@ class PremiumStage:
                     basis=f"bucket verdict SINGLE_NAME in {bucket}:{cls}",
                     cost=self._cost[m])
             else:
-                basket = R.mean(0)
+                # CL-765: each member pays ITS OWN fee at the member notional
+                # (USD 5,000 / B, `basket_lane.member_cost`), half on the
+                # basket's first common date and half on its last, from GROSS
+                # member returns. A member the registry cannot price refuses
+                # the basket: no default, no silent zero.
+                fees, unpriced = self._basket_member_fees(members)
+                if unpriced:
+                    rec = {"kind": BASKET_REFUSED_UNPRICED, "run_on": self.run_on,
+                           "bucket": bucket, "asset_class": cls,
+                           "cut_version": self.cut_version, "trial_id": None,
+                           "members": list(members), "unpriced": unpriced,
+                           "reason": ("a member the cost registry cannot price at "
+                                      "its member notional (CL-765): the basket "
+                                      "is not judged at a default"),
+                           "stage": VERSION}
+                    self._append(self.bucket_record, rec)
+                    rows.append(rec)
+                    continue
+                gmaps = {m: dict(self._gross[m]) for m in members}
+                Rn = np.array([[gmaps[m][d] for d in dates] for m in members])
+                for i, m in enumerate(members):
+                    Rn[i, 0] -= fees[m] / 2
+                    Rn[i, -1] -= fees[m] / 2
+                basket = Rn.mean(0)
+                self._member_fees[tuple(members)] = fees
                 self._nominate_and_judge(
                     sym=f"BASKET:{bucket}:{cls}", members=tuple(members),
                     dev=list(basket[:dev_n]), held=list(basket[dev_n:]),
@@ -697,7 +763,7 @@ class PremiumStage:
                     held_dates=held_dates, route=creation_route.BUCKET_VERDICT,
                     dev_psr=float(reading.basket_psr or float("nan")),
                     basis=f"bucket verdict BUCKET_WIDE in {bucket}:{cls}",
-                    cost=float(np.mean([self._cost[m] for m in members])),
+                    cost=float(np.mean([fees[m] for m in members])),
                     bucket=bucket)
         return rows
 
