@@ -149,3 +149,153 @@ The simulation has no randomness. M5's split is deterministic. Seeds: none neede
 
 Script: `scripts/mc_f12_station_four_step.py --run-on 2026-11-17 --cache-dir <live cache>`. Record:
 `artifacts/mc_f12_station_four_step_2026-11-17.json`.
+
+## 1. Departures from section 0, each stated (written after the run)
+
+- **Ruin.** Section 0 did not foresee a book that per-order minimums ruin.
+  - The first run crashed: a USD 1,000 book's equity went negative.
+  - A book at 0.1% of its start is now ruined. It books the loss to that floor and stops trading.
+  - Counted: **37 of 108 IBKR cells at USD 1,000, 24 at 2,500, 4 at 5,000, 0 at 12,500.** These counts include the banded runs at 5,000.
+- **I2 on the clean twin.** The first clean run was RED on 11 cells, for two reasons in the harness, not in the options:
+  - 7 cells: an end effect. The book trades a change at the final close, and the judge's held-weight path stopped one entry short, so it could not see it. Fixed by carrying the path one entry past the end.
+  - 4 cells: ruined books, which stop trading. I2 now skips a ruined book.
+  - The first run's records were deleted, and every figure below is from the rerun.
+- **`--plant-skip-small` was vacuous at 0.05.** It stayed GREEN, because p-bar moves in coarser steps: M3 below shows that bands of 0.05 and 0.10 save a median of 0 orders. The plant now drops steps below 0.30.
+- **M5 is vacuous at h = 0.10.** The band changes almost nothing (M3), so both halves read a gain of zero on almost every cell, and "agreement" is 108 of 108 trivially. It is recorded as uninformative and not counted for (b).
+
+## 2. Results — `scripts/mc_f12_station_four_step.py --run-on 2026-11-17`
+
+Record: `artifacts/mc_f12_station_four_step_2026-11-17.json`.
+- Clean run: **GREEN, I1-I4**; `--twice` reads identically.
+- Plants: cm-form RED on I1, band-lag RED on I3, skip-small (at 0.30) RED on I2 on 68 cells. Records are `.planted-*.json`.
+- The cm-form and band-lag records were written by the script before the skip-small threshold changed. Only that plant's threshold and its R24 text differ.
+
+**M1 / M2, CL-361, return form `ln(1+p r)`.** The judge is always at USD 5,000. Each cell gives passes of 108, then lenient / strict flips.
+
+| Book size | (c) today | (a) per change |
+|---|---|---|
+| 1,000 | 39, 24 / 0 | 41, 16 / 0 |
+| 2,500 | 51, 19 / 0 | 54, 11 / 0 |
+| **5,000 (primary)** | **65, 9 / 0** | **74, 1 / 0** |
+| 12,500 | 96, 3 / 0 | 66, 0 / 5 |
+
+Median shortfall at 5,000:
+- (c): +14.3 bp a year. The judge flatters the book.
+- (a): 0.0. It is exact when the judge's notional and the book's notional are the same, as built.
+
+Post-hoc diagnostic, not a decision input: with the cost formula isolated on the book's own gross path, (c) overstates net returns by a median of 130 / 37 / 12.6 / 0.05 bp a year at 1,000 / 2,500 / 5,000 / 12,500. (a)'s figures are 115 / 23 / 0.0 / -15.8.
+
+**M3 / M4, CL-361 (b), the band at 5,000:**
+
+| h | cells improved | median gain | median orders saved | turned positive |
+|---|---|---|---|---|
+| 0.05 | 0 | 0 bp | 0 | 0 |
+| 0.10 | 2 | 0 bp | 0 | 0 |
+| 0.20 | 32 | 0 bp | 0 | 1 |
+
+- M4: no majority at any h.
+- (b)'s judge passes M1 on 74 / 74 / 79 cells (lenient 1 / 1 / 2). Those are (a)'s figures, because (b) charges by (a)'s formula.
+
+**M6, CL-362, 135 cells, against the units-held gross path:**
+- today's `p ln(1+r)`: biased on **62**, median **-7.75 bp a year** (it understates);
+- the constant mix: biased on **19**, median **0.0**;
+- the constant mix is closer on **114 of 135**.
+
+**The pre-registered rules, applied:**
+- **R361-a = (a):** 74 is at least 65 + 5, and 1 lenient flip is no more than 9.
+- **R361-b = not recommended:** M4 fails, and the median gain is 0.
+- **R362 = (a):** 114 is more than 67, and 19 is fewer than 62.
+
+## 3. Break-test of every option (step 1), against the seven items and at the breaks
+
+**CL-361 (c), leave linear.**
+- Breaks on cost differences. It is the lenient one at every size of 5,000 or less: 9, 19 and 24 lenient flips.
+- Its good figure at 12,500 (96 passes) is, **on this reading (an explanation, not measured)**, an accident of step size. A per-order minimum spread linearly at the 5,000 rate over |dp| of about 0.4 equals one minimum spread over 12,500. Nothing in (c) knows the book's size.
+- AMKS 2015 (read in full, A) gives the general form of the break: *"a $1 fixed cost corresponds to a proportional cost of 2.3% if the investor's wealth is $5000 but to only 0.24% if wealth is $100000"*. No single linear rate is right across sizes or positions.
+
+**CL-361 (a), per change at the creation notional.**
+- It survives cost differences at 5,000: 0 bp, and 1 lenient flip.
+- It breaks at 12,500, where it **overcharges**: 5 strict flips, median -17.6 bp. The judge charges each order the minimum spread over 5,000, while a larger book pays it spread over 12,500.
+- The break is **conservative**. It can reject a strategy a large book could carry, and it never passes one the book cannot.
+- Below 5,000, (a) is still lenient (11 and 16 flips), but less so than (c). Ruin is invisible to both. **No judge at one notional can be exact at every size. That is CL-361's G2, the scale, and it is real and separate.**
+- Refinement (step 3): (a) is exact **at the size it is told**. The remaining error is the creation notional's, which `cell_cost` fixes by its own gate (USD 5,000, derived from data). The sizer prices each strategy's cost at its own notional (`framework_deployment` `resolve_cost_dial(notional_usd=...)`). So the deployed size has its own owner. The ask says so, and asks for no second number.
+- Other checks:
+  - holdout: no reuse.
+  - hindsight: none.
+  - small N: 108 cells over 4 instruments. That is stated as the limit: four series, one venue.
+  - trials: none new.
+  - duplicates: none; it reuses R-F102-2.
+  - **the settled ruling it re-opens: 814's "c/2 x the change ... and never more"**, which is why it goes to Hussain.
+
+**CL-361 (b), (a) plus a no-trade band.**
+- It breaks on the **object**. p-bar moves in coarse steps (about 1/members), so any band narrower than a step is inert: 0 orders saved at 0.05 and at 0.10. A band wide enough to bind (0.20) skips whole member votes, which is a different averaged rule. It improves 32 of 108 cells and turns 1 positive.
+- It breaks on **trials**: the width is a new number. The literature gives no width for a signal-driven p: AMKS, Korn and Christensen et al. derive bands for a constant Merton target and a stated risk aversion. On the other side, the welfare effect of the exact width is second order (Mayerhofer 2024, citing Rogers 2004), so tuning it buys little.
+- What the sources support: every fixed-cost source (Morton & Pliska, Korn, Christensen et al., AMKS, Dybvig) puts trading in a band with trades to an **inner** target. That is real (A), but it is about a portfolio around a constant optimum, not an average of 0/1 votes.
+- Gârleanu & Pedersen (read, A) is **not** evidence for a band. Their costs are quadratic, and they say their policy *"is qualitatively different from the optimal strategy with proportional or fixed transaction costs, which exhibits periods of no trading"*.
+- Refinement: (b) is not an alternative to (a). A band still has to be charged per order, or it keeps CL-361's defect. So the honest form of (b) is a later, separately pre-registered experiment (E) on the coarsened object, if ever. It is not this row.
+
+**CL-362 (c), record the bias.**
+- It breaks on cost differences: biased on 62 of 135 cells, always in the conservative direction. By concavity, `ln(1+pr) >= p ln(1+r)`.
+- The bias does not flip any 0/1 verdict, but it penalises exactly the high-volatility fractional cells.
+
+**CL-362 (a), the constant mix.**
+- It survives: closer to the units-held book on 114 of 135 cells, biased on 19.
+- It is exact at p in {0,1} (I1), so **no 0/1 verdict and no book-point figure moves**.
+- Its break is Hallerbach (A, abstract and summary only, paywalled): a units-held book is not a constant mix. Over long holds, dispersion against volatility return can go either way, which explains the 19 residual cells.
+- The remaining gap is stated as the known limit, and is not chased in the judge.
+- No new number, no trial, no holdout reuse. 814's object is unchanged.
+
+**CL-362 (b), score the units-held path.**
+- It is exact by construction.
+- It breaks on a **settled ruling**: it ties the creation judge to R-F102-1, which is still awaiting presentation, and it would make the judge's return depend on an execution scheme that CL-361's ruling can change.
+- It also duplicates the forward book's own arithmetic inside creation, a second copy.
+- Refinement: keep (a). If R-F102-1 is later replaced, (a) needs no change.
+
+**CL-559, three options**, break-tested in the earlier note (section 9) and re-run against this one's results:
+1. **Leave 814 standing and re-read at 8 or more priced instruments a family** (0 of 18 today, measured 2026-11-16). This survives. This run adds that **the re-read must use (a)'s charge and the constant-mix form**: M1 shows (c) misjudges the station by +14 bp at 5,000, and that is exactly the size of edge M2c/M11's sign rests on.
+2. **Measure now at creation's declared charges.** This breaks on R4 (c): 94.6% `class_interim` figures, declared UNMEASURED.
+3. **Choose the object per family.** This breaks on hindsight: a choice made after seeing the split.
+
+## 4. Research at the breaks, sources re-read (step 2)
+
+The sources were re-read 2026-11-17. Full text: AMKS 2015 (arXiv 1306.2802), Christensen, Irle & Ludwig 2017 (pp. 1-4), Gârleanu & Pedersen (NBER w15205), Novy-Marx & Velikov (NBER w20721), Dybvig 2005 draft, Mayerhofer 2024 and Alcala & Fahim 2013 (introductions), and Carver's pysystemtrade `docs/backtesting.md`. **Abstract only (paywalled):** Morton & Pliska 1995, Korn 1998, Booth & Fama 1992, Hallerbach 2014. The earlier note's table stands, with these corrections and additions:
+
+| Grade | Source | At which break |
+|---|---|---|
+| A | Altarovici, Muhle-Karbe & Soner, *F&S* 19 (2015), read in full | (c) at 5,000: a fixed fee equals a wealth- and position-dependent proportional cost (2.3% at $5,000 for $1). The band width scales as (fixed cost / wealth)^(1/4) x (pi(1-pi))^(1/2), so it **narrows near 0 and 1**, where p-bar often sits |
+| A | Morton & Pliska 1995 (abstract) | correction to the earlier note: their "fixed" cost is a **fraction of wealth**, not a flat fee (Christensen p.2, AMKS section 1 *"quasi-fixed"*). Shape support for (b) only |
+| A | Gârleanu & Pedersen 2013 (read) | **removed as support for (b)**: quadratic costs, partial trading, *"qualitatively different"* from fixed-cost no-trade periods |
+| A- | Mayerhofer 2024 / Rogers 2004 (cited) | against tuning (b): the welfare effect of the band width is second order |
+| A | Novy-Marx & Velikov 2016 (read) | bands help empirically, but with hand-tuned widths and **proportional** costs. (b)'s number has no ruled value |
+| B | Carver, pysystemtrade docs (he sells four books; the code is free) | the evaluation charge should follow the traded book: *"Per trade costs ... won't be applied correctly unless roundpositions=True"*; his rule-level P&L uses a linear drag that he says misprices the buffered book. **Supports (a)'s principle** |
+| A | Booth & Fama 1992 (abstract) | CL-362 (a): the constant-mix compound return exceeds the weighted average of compounds by the variance term |
+| A | Hallerbach 2014 (abstract, summary) | CL-362's limit: the units-held book and the constant mix differ by dispersion against volatility return, with no fixed sign |
+
+**No source says outright that an evaluation charge must follow the policy as executed.** The closest is Carver (B). The A sources judge net returns on the executed policy in practice, but do not state it as a principle. So (a) rests on the estate's own ratified rule (R-F102-2) and on this run, not on a published principle.
+
+## 5. Refined proposals (step 3) — one ask per row
+
+- **R-CL361-1: recommend (a), with R-F102-1 confirmed as is.**
+  - What it does: the station charges each change of p-bar as one order at the registry's cost for that order's value, at the creation notional.
+  - Evidence: at 5,000 it is exact (0 bp) and has 1 lenient flip against (c)'s 9. Below that size it is less lenient than (c). Above it, it errs strict, never lenient.
+  - (b) is not recommended: it is inert at widths under a step, and it changes the object where it binds. It needs a new number, and its welfare effect is second order. It is recorded as a possible E.
+  - (c) is not recommended: lenient at every size of 5,000 or less, and right at 12,500 only by accident.
+  - R-F102-1 (units held, trade to p-bar at a change) is the book this was measured against. Confirming it is part of this ask.
+  - Owed at the build: the pre-registered re-judge from the earlier note (the 3 G1 passes and the 25 one-door rows).
+  - **Stated finding for the sitting, not a ruling ask:** books at USD 1,000 to 2,500 are ruined by minimums on 22-34% of these cells. No judge at one notional sees that; the sizer's per-notional cost does.
+- **R-CL362-1: recommend (a)**, `ln(1 + p-bar x r)`.
+  - Evidence: closer to the units-held book on 114 of 135 cells, biased on 19 against today's 62, and identical at 0/1.
+  - (b) ties creation to R-F102-1 and copies the book's arithmetic. (c) keeps a conservative bias of -7.75 bp a year in the median.
+  - Built together with CL-361, on one stream.
+- **R-CL559-1: recommend leaving 814 standing**, with the re-read at 8 or more priced instruments a family **run on the ruled object with (a) and (a)**, after 361 and 362 are ruled. This run shows that today's charge moves the station by about the size of the effect M2c/M11 measured.
+
+## 6. Pre-mortem, Agreement, Simulation
+
+- **Pre-mortem.**
+  - (a) is built on `cell_cost`'s scalar and charges the minimum twice. The build must decompose the cost, which this sim did through the registry at the order's value, and pin it.
+  - Someone later reads (a)'s strict flips at large sizes as a defect. This note names them as the creation notional's (G2).
+- **Agreement:**
+  - CL-361: code, vault (R-F102-2) and research (AMKS, A; Carver, B) agree that a linear charge is wrong for a fixed fee. The sim confirms (a) is exact at its notional. The legs **disagree on (b)**: the literature's band is real for a constant target, and the sim finds it inert or object-changing for p-bar. That disagreement is reported, not resolved by a number.
+  - CL-362: the sim and Booth & Fama agree. Hallerbach bounds the claim, and 19 residual cells are its trace.
+  - CL-559: unchanged. A measurement of another object at another charge cannot overturn 814.
+- **Simulation leg:** done, as pre-registered (section 0), with the departures in section 1.
