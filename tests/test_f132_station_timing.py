@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 import scripts.loop_tester as lt  # noqa: E402
+from tests.tester_cycle_stubs import stub_cycle  # noqa: E402
 
 
 class Clock:
@@ -34,39 +35,24 @@ def cycle(monkeypatch):
     clock = Clock()
     took = {"intake_sweep": 1, "t0_parity_run.py": 2, "t1_paper_run.py": 3, "t2_live_run.py": 40,
             "forward_learning": 5, "lesson_resolution": 6, "proxy_fidelity": 7,
-            "holder_restatement": 8, "receipt_events": 9, "l_render": 10}
+            "holder_restatement": 8, "regime_sizing_shadow": 11, "receipt_events": 9,
+            "l_render": 10}
 
     def station(name, ret):
         def run(*a, **k):
             clock.t += took[name]
             return ret
         return run
-    monkeypatch.setattr(lt, "intake_sweep", station("intake_sweep", {}))
-    monkeypatch.setattr(lt, "forward_learning", station("forward_learning", {}))
-    monkeypatch.setattr(lt, "_stamp_cycle", lambda *a: None)
     rows = []
-    monkeypatch.setattr(lt, "_progress", rows.append)
 
     def fake_run(argv, **k):
         clock.t += took[Path(argv[1]).name]
         return types.SimpleNamespace(returncode=0, stdout="", stderr="")
-    monkeypatch.setattr(lt.subprocess, "run", fake_run)
-    import adaptive_apex.health.freeze_board as fb
-    monkeypatch.setattr(fb, "frozen", lambda *a, **k: (False, ""))
-    import adaptive_apex.health.lineage_probe as lp
-    monkeypatch.setattr(lp, "record_cycle", lambda *a, **k: None)
-    import adaptive_apex.testing.lesson_resolution as lr
-    monkeypatch.setattr(lr, "append_resolutions", station("lesson_resolution", {}))
-    import scripts.measure_proxy_fidelity as pf
-    monkeypatch.setattr(pf, "measure_registry", station("proxy_fidelity", {}))
-    import adaptive_apex.testing.holder_restatement as hr
-    monkeypatch.setattr(hr, "measure", station("holder_restatement", {}))
-    fake_re = types.ModuleType("receipt_events")
-    fake_re.run = station("receipt_events", None)
-    monkeypatch.setitem(sys.modules, "receipt_events", fake_re)
-    import adaptive_apex.reporting.l_emitter as le
-    monkeypatch.setattr(le, "render_l", station("l_render", None))
-    monkeypatch.setattr(lt, "_TAIL", {})
+    # F214 / CL-831: every station through the ONE stub set (tests/tester_cycle_stubs.py);
+    # a station added to the cycle and missing here reds tests/test_cl831_cycle_stations_stubbed.py.
+    stub_cycle(monkeypatch, progress=rows.append, run=fake_run,
+               make=lambda name: station(name, None if name in ("receipt_events", "l_render")
+                                         else {}) if name in took else None)
     monkeypatch.setattr(lt, "_SCHEDULED", None)
     monkeypatch.setattr(lt, "_TIMING_CLOCK", None)
     return types.SimpleNamespace(clock=clock, took=took, rows=rows)
@@ -82,7 +68,8 @@ def test_each_stations_time_lands_on_its_own_name(cycle, monkeypatch):
     lt.one_cycle("2026-11-04")
     row = cycle.rows[0]
     for name in ("intake_sweep", "t0_parity_run.py", "t1_paper_run.py", "t2_live_run.py",
-                 "forward_learning", "lesson_resolution", "proxy_fidelity", "holder_restatement"):
+                 "forward_learning", "lesson_resolution", "proxy_fidelity", "holder_restatement",
+                 "regime_sizing_shadow"):
         assert _took(row, name) == cycle.took[name], name
 
 

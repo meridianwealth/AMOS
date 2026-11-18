@@ -226,36 +226,17 @@ def test_the_record_is_publication_lag_sightings():
 
 
 def test_the_tester_cycle_refreshes_before_its_stations_and_only_with_an_instant(monkeypatch):
-    import scripts.loop_tester as lt
+    # F214 / CL-831: every station through the ONE stub set (tests/tester_cycle_stubs.py),
+    # so no live store is read or written; only the refresher and the station order are this
+    # test's own.
+    from tests.tester_cycle_stubs import stub_cycle
     order = []
-    monkeypatch.setattr(lt, "intake_sweep", lambda on: {})
-    monkeypatch.setattr(lt, "forward_learning", lambda on: {})
-    monkeypatch.setattr(lt, "_stamp_cycle", lambda *a: None)
-    monkeypatch.setattr(lt, "_progress", lambda row: order.append(("row", row)))
+    lt = stub_cycle(monkeypatch, progress=lambda row: order.append(("row", row)),
+                    make=lambda name: (lambda root, now: order.append(("refresh", now))
+                                       or {"legs": 0}) if name == "bar_refresh" else None)
     monkeypatch.setattr(lt, "run_stations", lambda on: order.append(("stations",)) or {
         s: {"rc": 0, "tail": ""} for s in ("t0_parity_run.py", "t1_paper_run.py", "t2_live_run.py")})
     monkeypatch.setattr(lt, "_TIMING_CLOCK", None)
-    import adaptive_apex.testing.bar_refresh as mod
-    monkeypatch.setattr(mod, "refresh_due",
-                        lambda root, now: order.append(("refresh", now)) or {"legs": 0})
-    # the same stations `tests/test_f132_station_timing.py`'s fixture stubs, so
-    # no live store is read or written
-    import sys
-    import types
-    import adaptive_apex.health.lineage_probe as lp
-    monkeypatch.setattr(lp, "record_cycle", lambda *a, **k: None)
-    import adaptive_apex.testing.lesson_resolution as lr
-    monkeypatch.setattr(lr, "append_resolutions", lambda *a, **k: {})
-    import scripts.measure_proxy_fidelity as pf
-    monkeypatch.setattr(pf, "measure_registry", lambda *a, **k: {})
-    import adaptive_apex.testing.holder_restatement as hr
-    monkeypatch.setattr(hr, "measure", lambda *a, **k: {})
-    fake_re = types.ModuleType("receipt_events")
-    fake_re.run = lambda *a, **k: None
-    monkeypatch.setitem(sys.modules, "receipt_events", fake_re)
-    import adaptive_apex.reporting.l_emitter as le
-    monkeypatch.setattr(le, "render_l", lambda *a, **k: None)
-    monkeypatch.setattr(lt, "_TAIL", {})
     monkeypatch.setattr(lt, "_CYCLE_NOW", None)
     lt.one_cycle("2026-11-11")
     assert not [o for o in order if o[0] == "refresh"]
