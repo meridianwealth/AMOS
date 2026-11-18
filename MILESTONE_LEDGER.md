@@ -105436,3 +105436,42 @@ RULINGS: CL-322 RULED by Hussain, 2026-11-18, *"recommendation taken for cl 322"
 FILES. `tools/r24_conformance.py`, `tools/verify_citations.py`, `tests/test_r24_landing_check.py` (34284754, f13605ca); `tests/test_r24_proposal_legs.py` and 63 notes under `research/` (94c963d8, 0878ee8c); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (b22b409c); `research/R-F74-cl322-cl752-plan.md`, `research/R-CL322-scope-prereg.md`, `research/R-CL322-scope-results.md`, `research/R-CL322-o5-prereg.md`, `research/R-CL322-o5-results.md`; vault `05-build/open-items.md` (fd2fb543); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: scripts/mc_f168_falling_rule.py declares R24 as a string and still owes a dict, which is A5's — `LIMIT — routed to A5 by amos-assistant (CL-835)`
+
+## Addendum 1299 — F128 / CL-823 FIXED: test_cost_coverage's registered-count pin moves 18 to 50 after CL-694, measured on the live targeting table; the wider gap the row names, live-lane pins that no pre-landing run executes, is logged as CL-837 (session A4, worktree wt-A4, 2026-11-18)
+
+**The defect (CL-823, logged by A7, vault c1f55274).** `tests/test_cost_coverage.py`
+`test_the_targeted_and_registered_universes_are_DISJOINT` pinned `assert len(registered) == 18`, and CL-694's build
+(d6118f40) registered the 32 hold-route instruments. The test is declared in `tests/live_state_tests.json`, so a
+worktree's hermetic run deselects it by name, and d6118f40 landed it red.
+
+**Measured, 2026-11-18.** wt-A4's registry was read against a copy of the live
+`data/prospecting/targeting_table.json`: 50 registered, 120 targeted, intersection empty. The meeting set, which is
+pinned by name, is unchanged. On that copy the pin reads RED on HEAD (`50 == 18`) and GREEN after the edit. The
+other 2 reds there are the mirror's missing `scripts/`, identical on both. In wt-A4 the default lane reads 15
+collected, 12 passed, 3 deselected.
+
+**Built.** In c4767934 the pin moves to 50 by dated note, with nothing else in the test touched.
+
+**Not built, and why.** Cell 5 of the row names the mechanism behind the defect: a hermetic-only focused set will
+keep missing live-lane pins on every registration.
+- A new hermetic count pin would DUPLICATE what already exists (break-test item 7). `len(reg.schedules) == 61` is
+  pinned hermetically in four files: `test_cost_registry_conformance.py:545`, `test_cost_surface.py:161`,
+  `test_cost_band_registration.py:249` and `test_f81_us_equity_spread_point.py:129`. So the registration WAS seen
+  before landing, and only the live-lane copy went stale.
+- The real gap is that no check before landing runs a live-lane test a change touches. It is general, it is not
+  F128's, and its files belong to F140.
+- It is logged through the door as **CL-837**: K05, cluster F140-CLOSE-COST, owner A9, vault 6bf6b401, door lines
+  fb441222.
+
+**Folded** in e6a47eb1, with the Status cell FIXED at vault ea1a796. The unfolded ratchet goes from 103 to 104,
+pinned at ea1a796 (left: CL-823; arrived: CL-836, CL-837). Every F128 row is now folded.
+
+Tests: `test_one_register.py` and `test_health_benchmark.py` give 147 collected and 146 passed. The 1 red is a PEER
+red: CL-836 has a vault row (ce5f4ce) and no FAULT_CLASS or cluster at the live head, so it is not this change.
+`fold_clusters --check` reads NOT OK for the same CL-836 alone.
+
+RULINGS: none.
+
+FILES. `tests/test_cost_coverage.py` (c4767934); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (fb441222); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (e6a47eb1); vault `05-build/open-items.md` (6bf6b401, ea1a796); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the live-lane pins a change touches are run by no check before landing — `CL-837 — logged, F140, owner A9`
