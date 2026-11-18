@@ -106449,3 +106449,46 @@ LEFTOVERS: scripts/ and tools/fold_pending/ are outside the CL-853 census and we
 LEFTOVERS: the route's aligner pairs an inserted blank line with an existing one — `LIMIT — harmless with neighbour endings, and the note tool now refuses if it is not`
 LEFTOVERS: which line-ending form the ledger should carry — `LIMIT — parked with Hussain since CL-755 (2026-11-17), not reopened here`
 LEFTOVERS: whether a landed-import NO_READING should refuse a landing — `LIMIT — parked with Hussain since CL-764 (2026-11-17)`
+
+## Addendum 1318 — F01 / CL-775 FIXED: `PBOResult.stochastic_dominance` RETIRED with a before-and-after, its name reserved; CL-774 split out of F01 into F217 under the standing split rule (session A2, worktree wt-A2, 2026-11-18)
+
+**The split (09227420).** CL-774 left F01-JUDGE-VALIDATION-SET ruling-blocked: its ruling cell reads "YES — (a)'s second half: whether the timing permutation becomes the gate's criterion". CL-775 needs no ruling. Under the STANDING SPLIT RULE (Hussain, "yes", ledger note 2e335c1a, which names this case), CL-774 now has its own cluster, F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, and is left pooled. The split was made through the door's helpers under the door lock (`fault_intake.add_cluster`, number from `shared_cluster_numbers`, highest issued 216). The removal was read back by `_cluster_rows`; the membership multiset is unchanged and `founded_on` is untouched. The board records the `row_moved`. It is a re-cluster only: no row, cell or ruling changes. CL-774's ruling still comes to Hussain through the four steps.
+
+**The gap (R3).**
+- **What was missing:** a CSCV output set in which every statistic is the one its name says, and a way to read a retired field in rows already written.
+- **What the system did without it:** every judged shadow block reported `stochastic_dominance`. That field compared two MEDIANS, so it was the strict sign of `performance_degradation` under the name of the paper's fourth statistic. `summary()` printed "dominates" from it, beside the paper's real SD1/SD2, which disagree with it on about half the worlds (124 of 240, I9).
+
+**Measured before retiring it (derived from data).** `research/measure_cl775_stored_dominance.py` read the live tree's background-failures store under data/loop_state: 6,736 lines, all parsed. It is the only data store a grep found carrying the key; the judged-row slim store keeps only `max_hold_bars_raw`.
+- 1,138 blocks carry the field, all MEASURED.
+- 1,138 equal `performance_degradation > 0`; 0 differ.
+- 21 sit at a degradation of exactly 0 and read False.
+
+Retiring it loses no fact.
+
+**Built (9b741e1d).**
+- `adaptive_apex/research/pbo.py`: the field is removed from `PBOResult` and `compute`.
+- `RETIRED_FIELDS` reserves the name, with its meaning and the stored key it restated. The stores are JSON, and the Protocol Buffers guide's "Deleting fields" says to reserve a deleted field's name for JSON encodings (grade B, a vendor documenting its own format; it also argues names are safe to reuse in binary encodings, which are not ours).
+- `retired_reading` reads an old block's value against its recomputation and reports a disagreement rather than trusting it.
+- `summary()` drops the median "dominates" word. The per-split share and SD1/SD2 remain.
+- `adaptive_apex/research/selection_overfit.py` `pbo_block` no longer writes the key.
+- `scripts/mc_f01_selection_overfit.py` and `scripts/measure_f01_validators.py` follow. The F01 gate is GREEN 7/7, its artifact byte-identical.
+
+**What the mechanism does that the check does not require (R3).** The plant needs only the field gone. The reservation stops a later field from reusing the name for a different quantity while 1,138 old blocks still carry it, and `retired_reading` gives those blocks a defined, checked reading.
+
+**Classification.** Engineering's (the row's ruling cell reads "no"). No money, order, universe or compliance act, no amendment, no append-only rewrite (stored rows are untouched), and no number in a decision path: the block gates nothing (R-CL-23). Step 13 does not apply, because no figure, threshold or policy moves; the existing F01 gate was re-run instead.
+
+**Proof.**
+- Plant `tests/test_cl775_dominance_retired.py::test_no_reported_dominance_restates_the_degradation` was RED on 09227420: "restates the degradation: ['stochastic_dominance']".
+- Twin `::test_the_papers_dominance_is_not_the_sign_of_degradation` is GREEN on both heads.
+- The new file: 5 collected, 5 passed.
+- tests/test_backtest_measures.py: 39 collected, 39 passed, before and after. Two assertions on the retired field were replaced, by function identity, with SD1/SD2 and with `performance_degradation > 0` (its exact meaning).
+- tests/test_f01_selection_overfit.py: 24 collected, 24 passed, before and after. Its pin is kept by name with a dated note and now pins the retirement.
+- Focused (`tools/suite_time.py focused --scanners --run`): 988 collected, 988 passed.
+
+Note: `research/R-CL775-retire-median-dominance.md`.
+
+LEFTOVERS: the CL-775 fold turn (CL_DISPOSITION 775, FOLDED_CL_IDS, the vault Status cells of CL-775 and L32 (b), the ratchet pin) — `CL-775`
+
+RULINGS: none owed for CL-775 (eng, no). CL-774's ruling (whether the timing permutation becomes the gate's criterion) moves with it to F217, unraised. PROVISIONAL: none.
+
+FILES. `tools/fold_clusters.py` (09227420); `adaptive_apex/research/pbo.py`, `adaptive_apex/research/selection_overfit.py`, `scripts/mc_f01_selection_overfit.py`, `scripts/measure_f01_validators.py`, `tests/test_backtest_measures.py`, `tests/test_f01_selection_overfit.py`, `tests/test_cl775_dominance_retired.py`, `research/R-CL775-retire-median-dominance.md`, `research/measure_cl775_stored_dominance.py` (9b741e1d).
