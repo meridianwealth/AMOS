@@ -95,9 +95,10 @@ def test_a_date_is_the_baseline_and_loads_the_published_blocks():
     """The control. If this fails the stores have moved and every figure
     below is about something else."""
     m = _loop()
-    blocks = m.cost_blocks_for(AS_OF_DATE)
-    assert m.cost_blocks_error(AS_OF_DATE) is None
-    assert len(blocks) > 50, f"only {len(blocks)} blocks from a plain date"
+    # ~~assert len(blocks) > 50, f"only {len(blocks)} blocks from a plain date"~~
+    # R-F74-4b (F74 / CL-341, RULED by Hussain, addendum 852): the ruled reconciliation replaces the literal floor
+    from tests.cost_block_reconcile import assert_load_is_real
+    assert_load_is_real(m, AS_OF_DATE)
 
 
 @pytest.mark.parametrize("shape", PRODUCTION_SHAPES,
@@ -111,7 +112,10 @@ def test_every_run_on_shape_the_loop_can_pass_loads_without_error(shape):
         f"run_on={shape!r} ({type(shape).__name__}) made the loader fail: "
         f"{err} — every cell then falls back to CLASS_COST in silence"
     )
-    assert len(m.cost_blocks_for(shape)) > 50
+    # ~~assert len(m.cost_blocks_for(shape)) > 50~~
+    # R-F74-4b (F74 / CL-341, RULED by Hussain, addendum 852): the ruled reconciliation replaces the literal floor
+    from tests.cost_block_reconcile import assert_load_is_real
+    assert_load_is_real(m, shape)
 
 
 @pytest.mark.parametrize("shape", PRODUCTION_SHAPES,

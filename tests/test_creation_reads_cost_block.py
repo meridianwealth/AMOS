@@ -71,12 +71,11 @@ def test_the_loader_actually_loads_and_reports_no_error():
     constant.
     """
     m = _loop()
-    blocks = m.cost_blocks_for(AS_OF)
-    err = m.cost_blocks_error(AS_OF)
-    assert err is None, f"the block loader failed silently: {err}"
-    assert len(blocks) > 50, (
-        f"only {len(blocks)} blocks loaded — the loader is failing and every "
-        "cell is quietly falling back to CLASS_COST")
+    # ~~assert len(blocks) > 50, ("only ... blocks loaded — the loader is failing ...")~~
+    # R-F74-4b (F74 / CL-341, RULED by Hussain, addendum 852): the literal floor fired on a WORKING loader
+    # (48 of 48 blocks) and could not see a partial load; the ruled reconciliation replaces it.
+    from tests.cost_block_reconcile import assert_load_is_real
+    assert_load_is_real(m, AS_OF)
 
 
 def test_the_error_sentinel_can_never_be_read_as_an_instrument():
@@ -102,7 +101,13 @@ def test_a_measured_instrument_resolves_DEARER_than_the_flat_constant():
     the constant is fee-only, so any instrument with a spread costs more."""
     m = _loop()
     blocks = m.cost_blocks_for(AS_OF)
-    costed = [b for b in blocks.values() if b.get("round_trip") is not None]
+    # ~~costed = [b for b in blocks.values() if b.get("round_trip") is not None]~~
+    # CL-364 (F74), option A1 RULED by Hussain (ledger addendum 854, "yes"): the direction binds VENUE-MEASURED
+    # blocks only. A registry-priced Kraken block carries spread_bps 0.0, which the registry states is UNMEASURED
+    # (never measured at zero), so it TIES the fee-only constant and read "CHEAPER". Stated limit (addendum 854):
+    # registry-priced blocks get no direction check here; the cost-registry conformance and coverage tests pin them.
+    from tests.cost_block_reconcile import venue_measured_costed
+    costed = venue_measured_costed(blocks)
     if not costed:
         pytest.skip("no measured blocks in this environment")
     flat = m.CLASS_COST["crypto"]
