@@ -1328,8 +1328,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a8ee1096a0e7d3827e0016e29b7593bfdd73214e"~~   # its pin, struck 2026-11-18 by the F91 / CL-843 fold below
 #: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold below; was: 2026-11-18 by the F91 / CL-843 fold (A2, closed by ruling R-CL843-1 (A), ledger note 57e33e0c; left since the pin a8ee109: CL-843; arrived: CL-850) MEASURED with tools/ratchet_pin.py at vault 37d8736
 #: ~~UNFOLDED_CL_VAULT = "37d8736a1dbece6f58b466fabb99f1410fa50b13"~~   # its pin, struck 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold (A5, ledger addendum 1314; left since the pin 37d8736: CL-830, CL-848, CL-849; arrived: CL-851, CL-852) MEASURED with tools/ratchet_pin.py at vault d09fa9c
-UNFOLDED_CL_VAULT = "d09fa9cdaa99e51af73c3dcd873126cb5d4d1d91"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-18 by the F74 / CL-341, 364, 508, 509, 510, 513 fold below; was: 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold (A5, ledger addendum 1314; left since the pin 37d8736: CL-830, CL-848, CL-849; arrived: CL-851, CL-852) MEASURED with tools/ratchet_pin.py at vault d09fa9c
+#: ~~UNFOLDED_CL_VAULT = "d09fa9cdaa99e51af73c3dcd873126cb5d4d1d91"~~   # its pin, struck 2026-11-18 by the F74 fold below
+UNFOLDED_CL_BASELINE = 97   # 2026-11-18 by the F74 / CL-341, CL-364, CL-508, CL-509, CL-510, CL-513 fold (A6; left since the pin d09fa9c: those six; arrived: CL-853) MEASURED with tools/ratchet_pin.py at vault 01d1d91
+UNFOLDED_CL_VAULT = "01d1d91eab0ae32a391fec0e9747729deed0387a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2581,6 +2583,12 @@ FOLDED_CL_IDS = frozenset({
     "322",    # FOLDED_DONE - R-24 (c) binds every note (ruled O1); own grades restated, landing report, baseline 72 (F74, 94c963d8)
     "835",    # FOLDED_DONE - a non-dict R24 reads malformed, the survey cannot crash (F74, 34284754)
     "832",    # FOLDED_DONE - nine red gates read at their seams; mc_cl730 v2 as ruled (F74, addendum 1313, eccd07e5)
+    "341",    # FOLDED_DONE - cost-block floors take the ruled reconciliation, R-F74-4b (F74, 96b44b16)
+    "364",    # FOLDED_DONE - the direction test binds venue-measured blocks, RULED A1 (F74, 96b44b16)
+    "508",    # FOLDED_DONE - mc_cl199 bare is --determinism; CRLF-safe criterion hash (F74, 6c283714)
+    "509",    # FOLDED_DONE - mc_register_row_shape bare runs every plant (F74, 1a1a5b59)
+    "510",    # FOLDED_DONE - ruling_record.assign checks the owner first, wraps AssignmentRefused (F74, 22d97100)
+    "513",    # FOLDED_DONE - NOT REPRODUCED: replay gates GREEN 13 of 13 close runs (F74, vault 01d1d91)
     "823",    # FOLDED_DONE - the registered-count pin moved 18 -> 50 after CL-694, measured on the live table (F128, c4767934)
     "802",    # FOLDED_DONE - the cost relook: a parked base re-asked once on a later venue measurement (F10, d6c5da45)
     "839",    # FOLDED_DONE - the presence recut no longer raises on a cost park (F10, d6c5da45)

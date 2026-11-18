@@ -2909,6 +2909,19 @@ CL_DISPOSITION: dict = {
     # F74 (2026-11-18, A6): CL-832 nine red gates read at their own seams; eight repaired, f91 budgeted, mc_cl730 v2 as
     # RULED (a) by Hussain (R-CL832-1, addendum 1313); stale carries retired (c25bcc44, 22542abb, eccd07e5; vault a8ee109)
     "832": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-341 the eight cost-block floors take R-F74-4's reconciliation, RULED R-F74-4b (addendum 852),
+    # and CL-364 the direction test binds venue-measured blocks, RULED A1 (addendum 854) (96b44b16; vault 01d1d91)
+    "341": FOLDED_DONE,
+    "364": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-508 mc_cl199 bare is --determinism, CRLF-safe criterion hash (6c283714); CL-509
+    # mc_register_row_shape bare runs every plant (1a1a5b59); CL-510 ruling_record.assign checks the owner before it
+    # writes and wraps AssignmentRefused (22d97100); vault 01d1d91
+    "508": FOLDED_DONE,
+    "509": FOLDED_DONE,
+    "510": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-513 NOT REPRODUCED: both joint-signal replay gates GREEN in 13 of 13 close runs on record;
+    # the cause of the recorded RED is not located, and a RED in a later close re-opens it (vault 01d1d91)
+    "513": FOLDED_DONE,
     # F128 (2026-11-18, A4): CL-823 test_cost_coverage's registered-count pin 18 -> 50 after CL-694, measured on the
     # live targeting table (c4767934; vault ea1a796); the wider live-lane gap is CL-837 (F140)
     "823": FOLDED_DONE,
