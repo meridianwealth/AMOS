@@ -1158,3 +1158,83 @@ not a statistical choice, so no simulation is owed (drill step 13: no figure, th
 lookahead proof and CL-721's record-only ruling) and the research (White: selection is its own leak)
 agree that the basis must be stated. They DISAGREE on where it lives. The code states it as a constant
 in two places, the loop literal and the record constant, and those are the gap.
+
+---
+
+## Part 5 — CL-851, the engine that hides future candles: the four steps, one commit per step
+
+### Step 1 — the frame, and each option broken ALONE on our stores (2026-11-18, session A1)
+
+**The row.** CL-851 (K03), logged at Hussain's yes and relayed by amos-assistant. His specification:
+*"a replay engine that hides future candles and steps forward one bar at a time"*. **The claim,
+with its file and quote:** `adaptive_apex/testing/t0_parity.py` `_rule_signals` calls
+`fn(series, i, params, pos)` with the WHOLE series (`fn = rs.SINGLE[family]`, :226). So does
+every other engine loop (`rule_bench.positions`, `run_specifications.single_returns`). A non-causal
+family would therefore see the future in every backtest, holdout and replay. `rule_bench.causal`
+catches a price leak, but it runs only at a family's admission and never across all of
+`rs.SINGLE`.
+
+**What is already on record (R2, not re-asked).** Part 1 (39ff4975) measured the census once:
+*"moved 0 on all 27"* on one synthetic 8,000-bar walk, with five families at 0 decision bars. It was
+run with a scratchpad script that was never persisted. CL-58's ruled design (Part 1, step 3c) puts a
+per-family, per-code-fingerprint prefix proof on the replay path. Nothing below re-opens that.
+
+**Measured on this tree, 2026-11-18,** by `research/measure_f199_cl851_options.py`. The artifact is
+`artifacts/f199_cl851/step1_run1.json`. Inputs: every family in `rs.SINGLE` (28, now including
+`abnormal_fall_fx`), each at its candidate `rs.GRIDS[fam][1]`; the REAL SPY daily series from
+`rs.load_prices()` (2,500 bars, 2016-09-09..2026-08-20); a seeded log-normal walk (seed 851,
+2,500 bars); 20 cuts; and the prefix and view legs on the first 1,200 walk bars.
+
+**The options, each broken alone:**
+
+- **O1, a census test (`rule_bench.causal` over all of `rs.SINGLE`).**
+  - *Result:* 0 moved of 21-29 cuts on every family that decided, on both series.
+  - *Breaks:* (i) **Cost:** 107 s for 28 families at 20 cuts, dominated by bollinger_squeeze
+    (35.8 s real) and aux_extreme (14.1 s real). That is too slow for the focused set unless the
+    cuts or the bars are reduced, and fewer cuts is less power against a RARE leak (Part 1's plant
+    list). (ii) **UNSEEN:** dead_cat, intraday_momentum, low_vol_rank, nr7_close and vrp_timing
+    made 0 decisions on BOTH series, so the census passes them by seeing nothing. aux_extreme,
+    aux_trend, lead_lag and volume_spike decided on the real series and not on the walk. A census
+    on a walk alone leaves 9 of 28 unseen. (iii) **Aux blind:** aux inputs are read by DATE through
+    `_aux_at` / `_aux_before` (`run_specifications.py:259`, :285), and `_changed_future` changes
+    only closes. A leak in an aux read would pass. (iv) It proves today's code only; a new family or
+    an edit is unproven until the census runs again.
+- **O2, an engine that hands the rule `series[:i+1]`.**
+  - *Result:* 0 positions differ on all 28. No family's decision depends on bars after i.
+  - *Breaks:* (i) **Cost is quadratic where a rule caches a whole-series path:** vrp_timing ×365,
+    macd ×18 and ts_momentum ×11.5 at 1,200 bars. `_ema` and `_vrp_path` serve their cache only for
+    the same list object with the same length (`_series_slot`, `run_specifications.py`, CL-297 and
+    CL-655), so a fresh slice every bar misses every bar. At the 8h and 4h series lengths the
+    creation loop reads, the ratio grows with n. (ii) **Aux blind**, exactly as O1: hiding future
+    closes does not hide future aux rows, so the specification's *"hides future candles"* holds for
+    candles only. (iii) **Silent, not loud:** a leak would change positions without saying so. O2
+    makes a leak impossible on prices; it does not record that a family WOULD have leaked.
+- **O3 (appears now): a read-only view that RAISES on any read past bar i.**
+  - *Result:* refused exactly macd and vrp_timing, both at `len()` (on bar 252). Both use `len(s)`
+    to key a cache of a CAUSAL path, so these are false refusals.
+  - *Breaks:* (i) It needs those two caches re-keyed before it can run; that edit is not a no-op,
+    because CL-297's and CL-655's cache rules are pinned by their own tests. (ii) Aux blind, as O1
+    and O2. (iii) It has O2's quadratic cost only if the caches are dropped, and none if they are
+    re-keyed by bar. It is loud: a peek raises and names the bar.
+- **O4 (already designed, CL-58 step 3c): a per-family, per-code-fingerprint causal proof on the
+  replay path, run once per fingerprint and recorded.**
+  - *Breaks:* (i) It inherits O1's UNSEEN and aux blindness unless the proof's inputs supply aux and
+    intraday structure. (ii) It covers the replay; the backtest and holdout loops would read a
+    recorded proof but not run one.
+- **O5 (appears now): an aux-aware cut, which moves aux rows after the cut as well as closes.** This
+  is O1 or O4 with `_changed_future` extended to the registered aux store.
+  - *Breaks:* not yet measured. It needs a registered aux store for each aux family (the CL-699
+    hermetic seam exists: `t0_parity.hermetic_aux`). The five families with 0 decisions stay UNSEEN
+    until an input makes them decide. That is the work, not a defect of O5.
+
+**What the measurement settles, and what it does not.** On prices, at these candidates, no
+shipped family reads the future: O1 and O2 agree, 0 of 28. The specification's risk is therefore
+latent (a future or edited family), not present. **Not settled:** the 9 families a walk leaves
+unseen and the aux channel, which every price-only option misses.
+
+**Limits stated:** one candidate per family (grid points untested); one real series; prefix and
+view legs on the walk only, at 1,200 bars.
+
+NEXT: step 2, graded sources quoted from full text (backtest-engine lookahead: an event-driven
+"one bar at a time" engine against vectorised full-series computation; prefix-invariance
+testing), committed alone.
