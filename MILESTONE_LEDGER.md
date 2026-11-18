@@ -105474,4 +105474,4 @@ RULINGS: none.
 
 FILES. `tests/test_cost_coverage.py` (c4767934); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (fb441222); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (e6a47eb1); vault `05-build/open-items.md` (6bf6b401, ea1a796); `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: the live-lane pins a change touches are run by no check before landing — `CL-837 — logged, F140, owner A9`
+LEFTOVERS: the live-lane pins a change touches are run by no check before landing — ~~`CL-837 — logged, F140, owner A9`~~ (struck 2026-11-18, A4: not a tag form the close reads) `CL-837`
