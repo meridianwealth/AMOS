@@ -105739,3 +105739,59 @@ LEFTOVERS: fx 1h and 15m have no sourced structure in any permitted family — `
 LEFTOVERS: the KU_HYPS window is one number per family, 63 days, so the 8h cell's screen record states 63 for 189 bars — `LIMIT — stated in the hypothesis text`
 LEFTOVERS: fx 8h's cost Sharpe 0.91 sits near the 1.0 screen, so an FX registry move could refuse it — `LIMIT — the bench re-reads it on any re-bench`
 LEFTOVERS: whether F142 closes with CL-777 open — `CL-777`
+
+## Addendum 1306 — F91 / CL-772, CL-773 BUILT: the leftover check reads what a tag CLAIMS, and the nightly reads every LEFTOVERS block (session A2, worktree wt-A2, 2026-11-18)
+
+**Why this addendum is late.** The build landed as 0fb27406 at 15:12Z. Its addendum was drafted but not yet committed when the machine stopped hard at about 15:46Z. The wt-A2 copy of this ledger was all NUL after the stop, and amos-assistant rewrote it from HEAD at Hussain's word, so the draft was lost. This text is rewritten from the commit and from research/R-CL772-773-leftover-claims.md, the research note committed with it. amos-assistant's route for the rewrite and for the residue: "(2) GO".
+
+**Route (R4).** Steps 2 and 6 answered.
+- Step 2 is check L's own docstring: `check_leftovers` reads only a tag's shape and that its id was issued.
+- Step 6 is the ledger: addendum 700's rules 1(a), 2 and 4, and register rows I60 and I61, both ruled "yes" on 2026-10-13.
+
+The two owners do not contradict each other. The gap is an unbuilt intent.
+
+**The gap (R3).**
+- CL-772: nothing checked that a RULING tag's ask is visible to the sitting, or that a FIXED tag's fix is inside the build. A mis-tagged leftover passed check L. Measured live: CL-676 in addendum 1230.
+- CL-773: nothing read a LEFTOVERS block outside a closing addendum, ever. Measured: 59 addenda from 700 on hold such a line.
+
+**Built (0fb27406).**
+- **CL-772:** `governance/handoff_check.check_leftovers` reads the live fault log and refuses three things:
+  - an id struck since issue (`Issuance.is_active`);
+  - a RULING CL-n on an OPEN row whose Needs-a-ruling cell reads NOT_OWED, read through the sitting's own reader, `alerts/rulings.ruling_cell`;
+  - a FIXED CL-n where none of the row's Where paths is in the build's diff, meaning the commits the addendum cites plus the commit that landed it.
+- **CL-773:** `health/assignment_health` gains LEFTOVER_LOST. It names every addendum from 700 on whose block holds an untagged line or a dead id, together with the session in that addendum's heading. It runs in SHADOW, reopens nothing, and sends one receipt per addendum.
+
+**What the mechanism does that the check does not require.**
+- The RULING leg passes a tag the sitting would queue anyway (CONDITIONAL, PROVISIONAL, UNREADABLE) and refuses only an ask the sitting cannot see.
+- Each nightly finding names its owner.
+- `verify` shares one commit cache between checks A and L.
+
+**Measured (derived from data).** `research/measure_cl772_leftover_tags.py` read the ledger at eb1510a2. It found 547 blocks and 1,820 lines.
+- 112 lines are untagged, and no id is dead.
+- RULING mis-tags on OPEN rows: 1.
+- FIXED tags outside the diff: 1 of 33.
+- From addendum 1100 on, 169 blocks pass and none is newly refused.
+- No closed cluster is newly reopened.
+
+**Step 13.** No figure, threshold or policy moves. The start at 700 is primary-sourced from addendum 700 and decides only which blocks a shadow question reads. Steps 4 and 11 are recorded in the note, because `scripts/fix_loop.py` take, diagnose and contract refuse door rows, as they did for CL-701, CL-750 and CL-770.
+
+**Proof.**
+- Plants: tests/test_cl772_leftover_tags.py and tests/test_cl773_leftover_nightly.py, 20 collected. 19 were RED on eb1510a2. All 20 pass after the build, re-run on 0743822e after the stop.
+- Focused set at the build: 1114 collected, 1112 passed, 2 red.
+  - `test_fault_intake`'s door import: fixed in 0fb27406, 70 of 70 on the re-run.
+  - The git_env census: red on HEAD under CL-830, F22.
+
+**After the stop (0743822e).** A2's residue was re-verified and landed at amos-assistant's route "(1) Re-verify and land".
+- tests/test_cl750_sitting_root.py imports `git_env` by its module name, so the census reads both builders as scrubbed. The aliased-import misread is the census's own defect, CL-849 (K05, F22, owner A5). Its vault row is 948ca37. Its door lines wait on the FAULT_CLASS and CLUSTERS claims held by A4/F215.
+- The note's graded sources are restated as a first-column table, so R-24 (c) reads them. No source was added or regraded.
+- After both: test_cl750_sitting_root.py and test_r24_proposal_legs.py are green, 11 of 11. test_git_env_census.py is red only on four peer sites: scripts/mc_cl737.py:103, tests/test_cl754_submit_cost.py:23, tests/test_cl755_eol_guards.py:85 and :128.
+
+**Learn (step 23).** An addendum drafted in the working ledger and not committed does not survive a hard stop. Land the addendum in the same turn its build lands.
+
+LEFTOVERS: the CL-772 fold turn (CL_DISPOSITION 772, FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-772`
+LEFTOVERS: the CL-773 fold turn (CL_DISPOSITION 773, FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-773`
+LEFTOVERS: the CL-849 door lines in benchmark.py FAULT_CLASS and fold_clusters.py F22, waiting on A4/F215's claim — `CL-849`
+
+RULINGS: none owed. I60 and I61 were ruled 2026-10-13. CL-772 and CL-773 read eng, no. PROVISIONAL: none.
+
+FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `research/R-CL772-773-leftover-claims.md`, `research/measure_cl772_leftover_tags.py`, `tests/test_cl772_leftover_tags.py`, `tests/test_cl773_leftover_nightly.py` (0fb27406); `tests/test_cl750_sitting_root.py`, `research/R-CL772-773-leftover-claims.md` (0743822e).
