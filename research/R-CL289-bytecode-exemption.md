@@ -17,9 +17,10 @@ writes `<name>.pyc.<id>` and may `mkdir` `__pycache__` first"*. It is the one ro
     `test_a_first_compile_under_the_strict_fence_is_counted_not_refused`, with the twin
     `test_the_bytecode_exemption_is_no_wider_than_cpythons_shapes`.
 - Step 6, the ledger: addendum 775's LEFTOVERS record why the row still reads OPEN: *"stale working copies made
-  before this fold (the vault's CL-289 and CL-292 cells ...) are left as they are"*. The cell that said
+  before this fold (the vault's CL-289 and CL-292 cells ...) are left as they are"*. ~~The cell that said
   FIXED was a working-copy edit that never landed, and `CL_DISPOSITION["289"]` reads `"CR-HARNESS-HYGIENE"`
-  (the cluster's carry), never `FOLDED_DONE`.
+  (the cluster's carry), never `FOLDED_DONE`.~~ *(struck 2026-11-18, same session: wrong, see the dated
+  correction at the end.)*
 
 Clause (a): the code and git's record (fixed) disagree with the vault cell and the disposition (open). The
 finding is that the record was never written, not that the defect is alive.
@@ -34,10 +35,31 @@ Measured on this tree, 2026-11-18, HEAD f605079e:
 
 ## Gap, classification, research, simulation
 
-- Gap: none in the code. The gap is a bookkeeping one (the cell and the fold were never written), closed
-  by writing them.
+- Gap: none in the code. ~~The gap is a bookkeeping one (the cell and the fold were never written), closed
+  by writing them.~~ *(struck 2026-11-18: see the dated correction.)*
 - Classification: an engineering record, so not parked.
 - No research is owed for a recording act. No simulation either: no figure moves.
 
-**Agreement:** code, tests and git's record agree that the defect is fixed. The vault cell and the
-disposition disagree only because they were never written (the ledger names why).
+~~**Agreement:** code, tests and git's record agree that the defect is fixed. The vault cell and the
+disposition disagree only because they were never written (the ledger names why).~~ *(struck 2026-11-18: see the dated correction.)*
+
+## Dated correction, 2026-11-18, same session (A5): the record WAS written; the vault working copy is stale
+
+The struck lines above, and the Agreement line's "never written", were read from the shared vault WORKING
+COPY, not from its HEAD (R4 step 5 run on the wrong copy). The committed vault says CL-289 is FOLDED:
+e5f5803 (2026-10-16, session prod-49, *"Register: CL-289 FOLDED as CR-HARNESS-HYGIENE (row L48, addendum
+762; repo cf3a9a7 the check repair, e642268 the bookkeeping"*). `CR-HARNESS-HYGIENE` is a folded
+disposition, the cluster's summary row.
+
+Measured: the working copy's CL-289 line is byte for byte its text at e5f5803^ (the pre-fold OPEN), so it
+is residue, as addendum 775's LEFTOVERS said. Since CL-770, `fold_clusters.open_rows` counts a row open
+when its Status cell reads OPEN in the working copy, so the residue turned `handoff_check` R red for F22.
+Repair: that ONE line of the working copy was restored to HEAD's text, through `durable_replace`, by a
+script that refuses unless the line is exactly the pre-fold text. Nothing was committed: HEAD already
+says FOLDED. After it, `handoff_check F22-HARNESS-HYGIENE` reads R ok and B ok.
+
+The same residue stands for CL-292 (working copy OPEN, HEAD FIXED 2026-10-16 by 8020622). That is another
+cluster's row, so it is reported to amos-assistant and not touched here.
+
+**Agreement (replaces the line above):** code, tests, git's record and the committed vault agree that
+CL-289 is fixed and folded. Only the vault working copy disagreed, as stale residue.
