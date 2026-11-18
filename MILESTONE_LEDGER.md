@@ -105859,3 +105859,51 @@ FILES. `tests/tester_cycle_stubs.py`, `tests/test_cl831_cycle_stations_stubbed.p
 
 LEFTOVERS:
 - CL-830 the six SCRATCH_UNSCRUBBED git sites the census names (F22, my hand, queued)
+
+## Addendum 1308 — F10 / CL-845 BUILT: the standing cost read re-reads every targeted crypto pair once a day, not only the three traded majors. The majors are read FIRST, and each row is appended as soon as it is folded, so a killed cycle keeps what it measured (session A8, worktree wt-A8, 2026-11-18)
+
+**The row.** CL-845 (vault 05-build/open-items.md, logged under F10 in the CL-802 hand-off): *"130 of the 133 venue-measured instruments' costs were last measured on 2026-10-01 or 2026-10-03 and are never read again."* Handed by amos-assistant at about 15:50Z with no ruling needed. The build waited behind the estate HALT (the 15:45Z hard stop, repaired at Hussain's word) and started on the assistant's "go".
+
+**Route (R4), step 1 answered: our own store.**
+- Measured on the live store `data/health/per_instrument_cost.jsonl` on 2026-11-18, read only (evidence@0ad8f004625f:data/health/per_instrument_cost.jsonl, taken after the reading; the store is append-only): 300 rows over 136 instruments.
+- 133 of those instruments have one run day: 2026-10-01 (208 rows) or 2026-10-03 (56 rows).
+- Only BTC, ETH and SOL have rows after 10-03.
+- Ledger, step 6: addendum 970 rules the two-read rule for the MAJORS. Addendum 978 *chose* `--majors-only` for the standing loop. **No ruling makes the minors on-demand only**, so widening re-opens nothing (break-test item: a settled ruling it re-opens, none).
+
+**Gap (R3).**
+- Missing: a standing re-read of every targeted pair's own Kraken book and its per-pair fee tier.
+- Today, without it: each minor is charged from a read 46-48 days old (`cost_coverage.py` takes the newest row). A venue or account fee change reaches no minor.
+- What the mechanism does that no check requires:
+  - it reads the majors FIRST, so a cycle cut short still feeds CL-439's second read;
+  - it appends each row as folded. The old loop wrote nothing until the end, a defect the pre-mortem found: harmless at 9 calls, fatal at ~345.
+
+**Research, graded** (`research/R-CL845-noncore-cost-cadence.md`):
+- Kraken's support article says *"calling the public endpoints at a frequency of 1 per second (or less) would remain within the rate limits"*. Depth is limited per IP. Grade B: the venue sells API access.
+- The source arguing the other way is apis.io (C): a 20-point counter decaying at 0.5/s.
+- **Refuted on our IP by our own store (D):** the 2026-10-01 run read 103 instruments × 3 samples at 1.0 s, and every row has `samples_taken` 3.
+- TradeVolume is ONE private call per cycle, with every pair comma-joined, so widening adds only public reads: about 115 × 3 at 1.2 s, about 7 minutes a day.
+
+**The build** (commit 5999066e):
+- `scripts/daemon_manager.py` `LOOPS["major_cost"]`: `--majors-only` dropped. The name is kept, because the ghost pattern and the health rules key on it.
+- `scripts/measure_per_instrument_cost.py` `run_once`:
+  - the majors are read first;
+  - each row goes out by `append_line` as it is folded;
+  - the docstring's "stays on demand" is struck, with a dated correction.
+- `--majors-only` keeps its CL-439 meaning on demand.
+
+**Proof.**
+- `tests/test_cl845_cost_cadence.py` (new): 7 collected, 7 passed. On 9af1181e the 4 plants are RED (loop args, majors first, a major in the targets read once and first, kill safety) and the 3 twins are GREEN (whole cycle, one TradeVolume call, majors-only on demand).
+- `tests/test_cl439_major_second_read.py`: one assertion, in `test_the_major_read_is_a_registered_daily_standing_loop_in_the_ghost_pattern`, is corrected by function identity with a dated comment, because it pinned 978's build choice. 18 collected and 18 passed before, and 18 and 18 after.
+- Focused set (`tools/suite_time.py focused`, loop census added): 459 collected, 459 passed.
+- No mc gate: no figure, threshold or policy moves. The cadence of an existing ruled read changes.
+
+**Vault.** The CL-845 Status cell reads FIXED, at aec65343. That cell cites "ledger addendum 1306", because 1306 is A2's (8187d8f4), which landed between my read and my landing. A dated correction to 1308 follows in the vault.
+
+LEFTOVERS:
+- the read reaches the standing loop only through the next adopted release (28.C) `LIMIT — live from the next adoption, nothing else to do`
+- R6's band still needs a WIDTH (D2: 184 of 264 minor rows carry none, the rest a median 0.57 bps), so CL-802's relook stays dormant `LIMIT — G-B width half, owner the width measurement of addendum 485`
+- each minor's charge now moves daily on ONE read (the 965 rule as it stands). An S10 provisional (keep it) is HELD off Hussain's queue until its four steps land `LIMIT — four steps owed by A8, one commit each, then sent via amos-assistant`
+
+RULINGS: none asked. One S10 provisional raised and then HELD by the assistant, pending the four-step method (Hussain's instruction, relayed 2026-11-18). The 965 rule stands meanwhile.
+
+FILES: scripts/daemon_manager.py (`LOOPS`); scripts/measure_per_instrument_cost.py (docstring, `run_once`); tests/test_cl845_cost_cadence.py (new); tests/test_cl439_major_second_read.py (one test, by identity); research/R-CL845-noncore-cost-cadence.md (new); vault 05-build/open-items.md (CL-845 Status, aec65343); MILESTONE_LEDGER.md (this addendum). The research note also gains a dated addition: the legs in the form tools/r24_conformance.py reads.

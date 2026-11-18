@@ -127,3 +127,16 @@ with every pair comma-joined, so widening adds no private calls.
 They DISAGREE only on the rate limit (apis.io against Kraken). Our own 2026-10-01 store row
 settles it for 1/s. The one open judgement, single-read charging of the minors, is surfaced
 as an S10 provisional and not resolved here.
+
+## Dated addition, 2026-11-18 (A8): the legs in the form tools/r24_conformance.py reads
+
+The Research table above puts the source first. The same rows follow with the grade first, and nothing is added or changed:
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| B | Kraken support, "What are the API rate limits?" (support.kraken.com/articles/206548367) | public calls at 1/s or slower stay within the limit, and Depth is limited per IP. The seller's interest: Kraken sells API trading access |
+| B | docs.kraken.com spot-rest-ratelimits | the private counter (Starter 15, decaying at 0.33/s); TradeVolume is one call a cycle |
+| C | apis.io "Kraken · Rate Limits" | the other way: 0.5/s. Refuted on our IP by the D row |
+| D | our store, `data/health/per_instrument_cost.jsonl`, measured 2026-11-18 (evidence@0ad8f004625f) | the 2026-10-01 run: 103 instruments × 3 samples at 1.0 s, `samples_taken` 3 on every row |
+
+**Simulation leg: none run, by design.** Drill step 13 asks for a simulation where a figure, threshold or policy moves. Here none moves: the cadence of an existing ruled read changes. The plants and twins in `tests/test_cl845_cost_cadence.py` carry the proof.
