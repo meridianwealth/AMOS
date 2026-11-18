@@ -80,9 +80,16 @@ def read_r24(path: str) -> Optional[dict]:
             for t in node.targets:
                 if isinstance(t, ast.Name) and t.id == "R24":
                     try:
-                        return ast.literal_eval(node.value)
+                        val = ast.literal_eval(node.value)
                     except (ValueError, SyntaxError):
                         return {"malformed": True}
+                    # F74 / CL-835: a literal of the WRONG SHAPE (a string, a
+                    # list) is as malformed as one that will not evaluate; it
+                    # is named, never handed to `conforms` to crash the census
+                    if not isinstance(val, dict):
+                        return {"malformed": True,
+                                "not_a_dict": type(val).__name__}
+                    return val
     return None
 
 
