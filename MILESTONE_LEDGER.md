@@ -105637,3 +105637,55 @@ LEFTOVERS:
 
 LEFTOVERS:
 - the presence recut raised SeedingMisuse on a cost park, fixed in d6c5da45 `FIXED CL-839`
+
+## Addendum 1304 — F119 / CL-737 BUILT: a shared copy left BEHIND HEAD is repaired at the next landing, from the base the copy actually holds, and a stray write during the merge is redone rather than left (session A10, worktree wt-A10, 2026-11-18)
+
+**The gap (R3), with its file and quote (R4).** Register row CL-737: the shared tree's ledger copy sat behind HEAD and stayed there. `adaptive_apex/governance/commit_guard.py` `sync_worktree` merged every landing *"(`base_txt` -> `committed_txt`)"*, against the landing's own parent. A copy that had missed one landing therefore read that landing's lines as its own deletions. It CONFLICTed on every later landing, or, where the missed change was a strike, a deletion or a mid-file note, returned MERGED_UNION WITHOUT it and said nothing (research note section 15). A writer during the ~60 s merge left it RACED. Readers of the shared ledger read a ledger that was not HEAD's.
+
+**What was built.**
+- **D1:** `sync_worktree(history=(repo, landing parent))`. On every sync the base is the commit on the path's history CLOSEST to the copy by multiset distance, ties to the newer (`commit_guard.closest_base`), walked by a STREAMED `git log -p -U0`.
+  - `BASE_WALK_K = 120`: derived from data (busiest day, 106 ledger commits; note section 14.3).
+  - `BASE_WALK_STOP = 20`: chosen a priori; H8 measured its base equal to the full walk's.
+  - The walk stops at distance 0.
+- **D2:** `_added` trims the common head and tail before `SequenceMatcher`. H7: 2,512 of 2,512 pairs agree with the untrimmed form.
+- **D3:** a RACED sync is redone from the new bytes at most `SYNC_REDO = 2` times (chosen a priori, note section 14.2). This is REDO-ONLY, with no lock around the merge, because the pre-registered H6b overturn was taken (below).
+- **D4:** `safe_commit.after_worktree_landing` records what a non-clean SHARED sync lacks, through `commit_guard.record_lacking`, now shared with the in-tree path in `tools/safe_commit.py`. The shared tree's UNSYNCED refusal now covers worktree landings.
+- **Wiring:** `tools/safe_commit.py` passes `history=(repo, new^)` and `safe_commit.bring_shared_path` passes `history=(main, new^)`. CL-820's `committed_raw` (9d83837d) is kept on both paths.
+
+**What the mechanism does that the check does not require (R3).**
+- It repairs any synced path, not only the ledger.
+- It repairs at the next landing with no command, from any depth up to K.
+- It applies a missed strike, deletion or note that the old union merge dropped silently.
+- It absorbs one or two stray writes without a lock.
+- It records, on the worktree path, what a still-behind shared copy lacks.
+
+**The four steps and the gate** (research note `research/R-CL737-shared-ledger-copy-behind-head.md`, sections 12 to 20).
+- **Pre-registration:** `scripts/mc_cl737.py`, pre-registered at 800bc5ee.
+- **First run: RED on hard gate H1 alone.** All 19 "lost" lines were committed removals by landings the stale copy had missed: the gate scored copies behind by one and by five landings against the wrong base. The correction plus two new H1 plants was committed BEFORE the re-run (4ecdf9ea). **P-737-H1, CONFIRMED by Hussain**, "recommendation taken for f87-1,58,722,737-h1", ledger note abc46336.
+- **Re-run: GREEN** (73879337, `artifacts/gate/mc_cl737_run2_4ecdf9ea.json`). **H6 passed** (1.1 s, 1.5 s). **H6b FAILED** (8.5 s against 5 s). Its pre-registered overturn was TAKEN: D3 is redo-only, and the walk bound was revisited by measurement (a streamed walk takes 1.5 s against 8.5 s read whole).
+- **First `--shipped` run:** every NEW gate held. One PLANT read GREEN, because TODAY's arm called the built function, which redoes. It was repaired by the pre-registered route before any verdict was read (7963516d; record `artifacts/gate/mc_cl737_shipped1_plant_green.json`).
+- **`--shipped` re-run: GREEN on seeds 7, 11, 737 and 31117** (`artifacts/gate/mc_cl737_shipped2_7963516d.json`). H1 lost 0 lines and its plants were caught 30/30 per seed. H2 held 15/15 plus every S6 case. H3 30/30, H4 15/15, H5 15/15 under redo-only. TODAY's plants were RED throughout.
+- **H6b on the shipped walk:** 0.24 to 1.74 s.
+
+**Found by the build's own first landing, and fixed (230e9dfe).** dfe17201 landed through the route it built and printed "base 9d83837d8 ... not the landing's parent" on every merged path. The walk's first commit carries the parent's own text under another sha. The merges were right and the detail was wrong. The sync now names an older base only when its text differs, pinned by a twin. The fix's own landing printed plain MERGED.
+
+**Triangulation.** Code, vault and research agree that the defect is the base. They DISAGREE on D3's lock: K&R favour it once it is affordable; our H6b overturn chose redo-only. The shipped walk's 0.24 to 1.74 s may make the lock affordable now. That is RECORDED and not acted on, since adopting it would re-open a pre-registered overturn.
+
+**Drill steps not run, and why.** `fix_loop.py prove`, the contract and the blind read (steps 11, 16 and 18) were not run. CL-737 is a fold row with no fix-loop row: `fix_loop.py show CL-737` reads "held by None", and the queue shows 0. The plants and twins were run directly in `tests/test_cl737_shared_copy_sync.py`: on the code before the build, the 4 RED plants failed and the twins passed; on the build, all pass.
+
+**Also logged: CL-836** (549d2008, vault ce5f4ceb, K04, joins F119, OPEN). The claim's build-start re-verify diffs the claiming tree, not the live head, so a behind worktree reads "unchanged since research" for a surface file a peer changed. It was measured here on 9d83837d.
+
+**Learn (step 23).**
+- The gate's hard gate H1 had no plant of its own. Its accounting was wrong in a way only a real run exposed. That is step 12 (plant first) skipped for the GATE: every hard gate needs a plant that must be caught. H1's plants were added at 4ecdf9ea.
+- A gate whose TODAY arm calls the shipped function measures the build after it ships. TODAY must pin the pre-build behaviour explicitly.
+
+**Suite.**
+- Focused, `tools/suite_time.py focused --run` over the changed paths: **526 collected, 526 passed**. The first focused run read 3 failed; each failure was traced and repaired on the test side:
+  - the race test in `tests/test_commit_guard.py` pins the single attempt with `redo=0` (18 collected before and after);
+  - the `store_write_census` declared site moved with the code from `sync_worktree` to `_sync_once`.
+- After the 230e9dfe fix: `tests/test_cl737_shared_copy_sync.py` 13 collected, 13 passed; `tests/test_commit_guard.py` 18 collected, 18 passed.
+- PEER: `tests/test_cl699_hermetic_aux.py` was red on A1's `mc_f199_cl59_admissibility`, fixed by A1 in de1a5137.
+
+RULINGS: one given and recorded: P-737-H1 CONFIRMED (abc46336). None owed. The H6b overturn was pre-registered and is applied, not asked.
+
+FILES. `adaptive_apex/governance/commit_guard.py` (`_added`, `closest_base`, `BASE_WALK_K`, `BASE_WALK_STOP`, `SYNC_REDO`, `sync_worktree`, `_sync_once`, `SYNCED_STATES`, `record_lacking`), `adaptive_apex/governance/safe_commit.py` (`after_worktree_landing`, `bring_shared_path`, `_SYNC_NOT_LANDED`), `tools/safe_commit.py`, `adaptive_apex/governance/store_write_census.py` (`DECLARED_SITES`), `tests/test_commit_guard.py`, `tests/test_cl737_shared_copy_sync.py` (new), research note sections 19 and 20, `artifacts/gate/mc_cl737_shipped2_7963516d.json`, all dfe17201. `adaptive_apex/governance/commit_guard.py` and `tests/test_cl737_shared_copy_sync.py` again in 230e9dfe. Gate and note: 800bc5ee, 4ecdf9ea, 73879337, 7963516d. CL-836: 549d2008, vault ce5f4ceb. `MILESTONE_LEDGER.md` (this addendum).
