@@ -977,3 +977,73 @@ means on success.
 - NOW − PIT bootstraps NOW independently of PIT, so its CI ignores the overlap between the two
   rosters. That makes it conservative in width but not in sign.
 - The NOW arm is a proxy for the certified snapshot, not the snapshot itself.
+
+### Step 3c — RULED, and the build design (2026-11-18, session A1)
+
+*Dated note, 2026-11-18 (session A1) — CL-58 survivorship RULED.* Hussain ruled option (b),
+*"recommendation taken for f87-1,58,722,737-h1"*, relayed by amos-assistant in ledger note abc46336
+(under addendum 1299). Each replay row carries its selection label and its family's measured bound.
+Beside it, for the four trend families on US equities, sits a point-in-time COMPANION replay over the
+index members at window start, including those later delisted or removed (`index_membership`,
+`delisted_join`). Build the label (a) first, in the same build, record-only under CL-721 "a". The
+judge-holdout discount is NOT ruled and is not opened. `record_ruling.py --addendum 1299` refuses,
+because the note's head does not name CL-58. The ruling therefore binds through this build's own
+addendum, whose RULINGS line names CL-58. The build waits on the F199 claim, which is still blocked by
+CL-59.
+
+**Design, before any code (drill step 17), each part reusing what exists.**
+
+1. **The label (a), in `replay_judged`'s block, always written:**
+   - `selection`: `INDEX_TODAY` for an equity admitted through `catalogue_discovery` (certified-index
+     snapshot), `LISTED_TODAY` for crypto (Kraken listing feed), and `HAND` for the hand file. It is
+     read from the instrument's asset class and its universe record, not declared by the caller.
+   - `selection_reading`: `hold_selection.classify(instrument, window_start)`, reused. It reads
+     HINDSIGHT on every replay today, by its own rule.
+   - `survivorship_bound`: the family's measured inflation from `artifacts/f199_cl58_survivorship/run1.json`.
+     It is NOW − PIT for `INDEX_TODAY` and ALIVE − PIT for `LISTED_TODAY` equities, at δ = −0.30, with
+     the CI, the artifact path, and the commit that produced it. It reads `None` with the reason
+     *"unmeasured: no point-in-time roster"* for crypto and for a family the measurement did not run.
+     This is clause (c): an unmeasured bound is never a zero.
+   - A pinned constant table derived from the artifact, not read at run time. A test re-derives it
+     from the committed artifact, so the two cannot drift.
+2. **The companion (b), for `breakout`, `ma_cross`, `ma_crossover` and `ts_momentum` on a US equity:**
+   - **Its key is (family, the candidate's params, window_start, window_end), not the instrument.**
+     The point-in-time population figure is the same for every US name judged on one window, so it is
+     computed once per key and read by every row that shares it. That keeps the creation loop from
+     replaying about 500 names per judged row.
+   - Roster: `index_membership.SP500Membership.members_on(window_start)`. The S&P 500 stands in for
+     the certified index, and the row says so: there is no point-in-time roster of the certified index.
+   - Prices: the members' bars through `delisted_join.join(...)`. A departed member is SERVED to its
+     last bar, a VENDOR_GAP is counted and named, and nothing is silently narrowed
+     (`assert_not_narrowed` is reported, not raised, because the companion is a record).
+   - Engine: the shipped `replay_window` per member. The block carries the population's mean
+     Sharpe, the count of members and of departures, and the δ = −0.30 haircut on a departed member
+     held at its last bar, the same as 3a.
+   - Store: an append-only companion ledger beside the replay ledger, keyed as above, with one look
+     per key. It is never a decision-time store (`_refuse_decision_time_store`).
+   - Never raises. A missing roster or a failed fetch is the block's `state`, as in `replay_judged`.
+3. **What the mechanism does that the check does not require (R3):**
+   - it labels EVERY replay with its selection, crypto included, rather than only trend equities;
+   - it carries the bound's provenance (artifact and commit) so a reader can recompute it;
+   - it names the proxy (S&P for the certified index) on the row;
+   - its key is shared, so a later judge-holdout question, which stays unruled, can read the same
+     population figure without a second computation.
+
+**Pre-mortem, specific to this build.**
+- **The data source goes stale.** The live run needs window-start rosters and bars to TODAY, and
+  `artifacts/breadth_pit_cache` ends 2026-08-21. So the companion's fetch path is the vendor's,
+  through `delisted_join`'s seam, under the loop's existing vendor budget. Where the budget refuses,
+  the state is `deferred`, never a narrowed population.
+- **A replay window shorter than the warmup of a late-listed member.** It is handled as in 3a: the
+  member trades once it is warm, and the count is reported.
+- **The label table goes stale when a family's default moves.** The test pins the table to the
+  artifact. A changed GRIDS default leaves the table describing the OLD candidate, so the label names
+  the candidate it was measured on.
+
+**Plants owed (drill step 12), written before the fix:**
+- RED: a replay of a trend family on a US equity whose block lacks `selection`,
+  `survivorship_bound` or `companion`.
+- RED: a companion whose population omits a member that departed inside the window (built on a
+  planted roster with a planted delisting, through `delisted_join`'s seam).
+- RED: a crypto replay whose `survivorship_bound` reads `0` instead of `None`.
+- GREEN twin: the same paths, healthy.
