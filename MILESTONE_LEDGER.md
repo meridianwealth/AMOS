@@ -106492,3 +106492,32 @@ LEFTOVERS: the CL-775 fold turn (CL_DISPOSITION 775, FOLDED_CL_IDS, the vault St
 RULINGS: none owed for CL-775 (eng, no). CL-774's ruling (whether the timing permutation becomes the gate's criterion) moves with it to F217, unraised. PROVISIONAL: none.
 
 FILES. `tools/fold_clusters.py` (09227420); `adaptive_apex/research/pbo.py`, `adaptive_apex/research/selection_overfit.py`, `scripts/mc_f01_selection_overfit.py`, `scripts/measure_f01_validators.py`, `tests/test_backtest_measures.py`, `tests/test_f01_selection_overfit.py`, `tests/test_cl775_dominance_retired.py`, `research/R-CL775-retire-median-dominance.md`, `research/measure_cl775_stored_dominance.py` (9b741e1d).
+
+## Addendum 1319 — F118 / CL-842 and CL-841 BUILT: the carried-set tool reads any checkout's line ending, and the commit route refuses a fold that leaves a stale promotion carry (session A7, worktree wt-A7, 2026-11-18)
+
+**The gaps (R3), named before the build.**
+- CL-842: no format check that does not depend on the checkout. `tools/carried.py` required CRLF, the line ending of one worktree, while git stores `config/promotion_carried.json` LF (`i/lf`). It refused on the promotion's LF export and on the live tree's mixed copy, so the route to retire a stale carry could not run where promotions are acted on, and its round-trip node was red in promotions seq 13 and 14.
+- CL-841: no landing-time check that a commit does not make a carry cite a folded fault. CL-753's guard is a test, the commit route runs no test, and folds land with "Tests: none run".
+
+**Built (12399568):**
+- `tools/carried.py`: `load` proves the round trip on line-normalised bytes; `_dump` emits LF, the bytes git stores; the docstring's "CRLF" is corrected by a dated note. A real format drift (indent, key order, spacing) still refuses.
+- `adaptive_apex/governance/promotion.py`: `disposition_keys` reads `CL_DISPOSITION`'s keys from the landed source by AST (UNMEASURED, never guessed, on a spread or a later mutation); `carried_landing_reasons` refuses NEW stale carries, inherits and prints HEAD's, and names the `tools/carried.py retire` command. `stale_carries`' docstring carries a dated correction of "fails before it lands".
+- `tools/safe_commit.py` `main`: calls it beside the CL-678 fault-class check, estate commits only.
+
+**What the mechanism does that the check does not require:** CL-842 defines the format as git's normalised bytes, so every checkout reads alike and the tool cannot write a mixed copy; the round-trip test needs only one checkout to load. CL-841 refuses at the source, before any promotion, names the fix command, inherits a peer's leftover without blocking unrelated work, and also refuses a config edit that adds a carry for an already folded fault; CL-753's test needs only the committed set clean.
+
+**Research and measurement** (`research/R-CL842-carried-own-eol.md` f73b57c4, `research/R-CL841-stale-carry-at-landing.md` 8044e6e2, its replay appended in 12399568):
+- CL-842, measured 2026-11-18: wt-A7 reads `i/lf w/crlf`; the live tree `i/lf w/mixed` (7,549 bytes, 26 LF, 1 CRLF at line 25). Graded A: git-config(1) and gitattributes(5), RFC 8259; against, B: GitHub Docs' per-path pinning (seller: GitHub's hosting), not taken, since it changes the repository and every checkout to satisfy one parser.
+- CL-841, derived from data (this repository's history): the check replayed over all 248 commits touching `id_registry.py` or the carried config refuses 8, every one a fold (25ddded8 CL-584, 4d43b2d4 CL-595 x10, 3b317039 CL-630, 81fd47f3 CL-386, 5bfca6c7 CL-582, 20fcda2e CL-512, b22b409c CL-322, 1c5196e8 CL-509 and CL-510), each later retired by hand, and 0 others. The AST read equals the imported table at HEAD (753 keys) in 7 ms. Graded A: Shingo 1986 (inspect at the source); B: Fowler, CI (seller: consulting), keep the landing check cheap; against, A: githooks(5), a client check can be bypassed, answered by keeping the promotion's `carried_problems` the authority and `HC.governance.commit_route` the bypass detector.
+
+**Proof:**
+- Plants: CL-842, 3 of 4 new nodes RED on HEAD 761b8044's `tools/carried.py`, the drift twin green on both. CL-841, the new file does not collect on HEAD (no `ID_REGISTRY_REL`), 10 of 10 green after.
+- S2: `tests/test_cl753_carried_follows_fold.py` 6 collected, 6 passed before; 10, 10 after. `tests/test_cl841_stale_carry_at_landing.py` new, 10, 10.
+- Focused (`tools/suite_time.py focused`, 19 files): 362 collected, 362 passed (`--basetemp C:/t/a7bt3`). A first run read 2 `tests/test_promotion.py` reds and an atexit "Access is denied" on the shared `pytest-current`; both nodes passed alone and in the rerun, so ENV.
+- Landed-tree imports (CL-533): CLEAN, 9 modules. This commit touched neither trigger file, so the new check did not run on it; its first live reading is the next fold.
+
+**Learn (step 23):** both rows are my own CL-753 build. CL-842: step 10 measured one checkout, mine, and recorded its line ending as the file's format. CL-841: step 17 shipped a docstring promise ("fails before it lands") that rested on folds running their focused set, which step 9's reconciliation would have caught against the ledger's "Tests: none run" folds.
+
+RULINGS: none. Both are engineering fixes to the commit route's own tooling; LF as the written form is git's stored form (primary source), and "only NEW stale carries refuse" follows the estate's inherited-finding rule (`git_env.landing_regressions`), chosen a priori.
+
+FILES. `tools/carried.py`, `tools/safe_commit.py`, `adaptive_apex/governance/promotion.py`, `tests/test_cl753_carried_follows_fold.py`, `tests/test_cl841_stale_carry_at_landing.py`, `research/R-CL842-carried-own-eol.md`, `research/R-CL841-stale-carry-at-landing.md`, `MILESTONE_LEDGER.md` (this addendum).

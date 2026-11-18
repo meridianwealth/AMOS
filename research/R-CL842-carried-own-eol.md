@@ -59,12 +59,12 @@ This is engineering tooling. It involves no money, no venue order, no universe o
 
 ## Research (graded)
 
-| Source | Claim | Grade |
+| Grade | Source | Claim |
 |---|---|---|
-| git-config(1), `core.autocrlf` | "true" is the same as `text=auto` on all files with `core.eol=crlf`: the line ending is converted on checkout, and the index holds LF | A (primary, the tool's own specification) |
-| gitattributes(5), `text` / `eol` | the repository keeps LF in the index, and the working-tree line ending is a per-checkout conversion | A (primary) |
-| RFC 8259 §2 | CR and LF are insignificant whitespace between JSON tokens, so a line ending carries no JSON meaning | A (standard) |
-| GitHub Docs, "Configuring Git to handle line endings" | **argues the other way**: pin line endings per path in `.gitattributes`, so every checkout holds the same bytes (G2) | B (GitHub sells the hosting whose diffs this tidies) |
+| A | git-config(1), `core.autocrlf` (primary, the tool's own specification) | "true" is the same as `text=auto` on all files with `core.eol=crlf`: the line ending is converted on checkout, and the index holds LF |
+| A | gitattributes(5), `text` / `eol` (primary) | the repository keeps LF in the index, and the working-tree line ending is a per-checkout conversion |
+| A | RFC 8259 §2 (standard) | CR and LF are insignificant whitespace between JSON tokens, so a line ending carries no JSON meaning |
+| B | GitHub Docs, "Configuring Git to handle line endings" (GitHub sells the hosting whose diffs this tidies) | **argues the other way**: pin line endings per path in `.gitattributes`, so every checkout holds the same bytes (G2) |
 
 ## Reconciliation
 

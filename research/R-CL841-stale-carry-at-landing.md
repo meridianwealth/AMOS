@@ -58,11 +58,11 @@ decision path. It is not parked.
 
 ## Research (graded)
 
-| Source | Claim | Grade |
+| Grade | Source | Claim |
 |---|---|---|
-| Shingo, *Zero Quality Control: Source Inspection and the Poka-yoke System* (1986) | Inspect at the source, at the point where a defect is made, rather than at a later judgement inspection. A check placed downstream finds defects after they have cost something. | A (primary, the canonical text, widely replicated in manufacturing practice) |
-| Fowler, "Continuous Integration" (2006, revised 2024) | Keep the build fast. Integration checks belong in the mainline build, and expensive checks belong in later stages. | B (a ThoughtWorks practitioner; it sells consulting). It shapes the design: a cheap, targeted check at landing, and no test run there. |
-| Git documentation, githooks(5): "pre-commit ... can be bypassed with the --no-verify option" | **Argues the other way**: a client-side landing check is advisory, because it can be bypassed, so the server or CI stage is the authority. | A (primary). Here the authority stays the promotion (`carried_problems`). This check only moves detection to the source, and `HC.governance.commit_route` covers the bypass. |
+| A | Shingo, *Zero Quality Control: Source Inspection and the Poka-yoke System* (1986) (primary, the canonical text, widely replicated in manufacturing practice) | Inspect at the source, at the point where a defect is made, rather than at a later judgement inspection. A check placed downstream finds defects after they have cost something. |
+| B | Fowler, "Continuous Integration" (2006, revised 2024) (a ThoughtWorks practitioner; it sells consulting). It shapes the design: a cheap, targeted check at landing, and no test run there.) | Keep the build fast. Integration checks belong in the mainline build, and expensive checks belong in later stages. |
+| A | Git documentation, githooks(5): "pre-commit ... can be bypassed with the --no-verify option" (primary). Here the authority stays the promotion (`carried_problems`). This check only moves detection to the source, and `HC.governance.commit_route` covers the bypass.) | **Argues the other way**: a client-side landing check is advisory, because it can be bypassed, so the server or CI stage is the authority. |
 
 ## Reconciliation
 
