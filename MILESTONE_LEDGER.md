@@ -105923,3 +105923,49 @@ LEFTOVERS:
 RULINGS: none asked. One S10 provisional raised and then HELD by the assistant, pending the four-step method (Hussain's instruction, relayed 2026-11-18). The 965 rule stands meanwhile.
 
 FILES: scripts/daemon_manager.py (`LOOPS`); scripts/measure_per_instrument_cost.py (docstring, `run_once`); tests/test_cl845_cost_cadence.py (new); tests/test_cl439_major_second_read.py (one test, by identity); research/R-CL845-noncore-cost-cadence.md (new); vault 05-build/open-items.md (CL-845 Status, aec65343); MILESTONE_LEDGER.md (this addendum). The research note also gains a dated addition: the legs in the form tools/r24_conformance.py reads.
+
+## Addendum 1309 — F91 / CL-826 BUILT: a door to correct a recorded row move, so a move written to a wrong or collided key is re-pointed with a holds-check and a record that it is a correction (session A2, worktree wt-A2, 2026-11-18)
+
+**Route (R4).** Step 2 and step 6 answered.
+- Step 2: `move_row`'s own refusal, *"does not hold {row}: nothing to move"*. A row moved out is no longer in `all_rows`, so a second move is refused.
+- Step 6: addendum 1294 records that A4's three corrective events, for CL-780, CL-778 and CL-779, went through `AS._append` under `pair_lock`.
+
+This is an unbuilt intent. Research: research/R-CL818-826-843-dead-holders-and-move-correction.md (124010c6).
+
+**The gap (R3).** Missing: a door that re-points a recorded move. Today the only route is a raw `_append`, with no holds-check and no record that the event is a correction. A session that cannot reach `_append` has no route at all. A second gap, found while building: when a second `row_moved` arrives, the fold keeps the WRONG target's `moved_in` credit, because only the source's `moved_in` is popped. An OPEN wrong target would still read the row as held, and MOVED_UNHELD would stay quiet.
+
+**Built (eb57ace6).**
+- `assignments.correct_move(cluster, row, recorded_to=, moved_to=, by=, on=, why=)` refuses:
+  - a missing reason, actor or date;
+  - a row the source's current assignment records no move of (`move` does a first move);
+  - a `recorded_to` that is not the target the board records now, so a correction made from a stale belief is refused;
+  - a move onto the recorded target again;
+  - a move back onto the source, which is `add_row`;
+  - a target the board does not place the row in.
+- It writes a `row_moved` carrying `corrects` (the target, date and actor of the move it replaces). The fold drops the wrong target's credit on such an event.
+- `tools/assignments.py correct-move` carries the board check, as `move` does.
+
+**What the mechanism does that the check does not require.** The `corrects` field keeps the replaced move on the record, so a later reader can tell a correction from a hand edit (the class CL-305 and CL-388 exist to close). The holds-check is on what the board says now, not on what the corrector believes.
+
+**Classification and simulation.** A board door, with no number, money, venue or append-only rewrite. Step 13 does not apply.
+
+**Proof.**
+- Plants: tests/test_cl826_correct_move.py, 5 collected.
+  - RED on 124010c6: 3 (the re-point, the wrong target's credit, and the refusals).
+  - Twins, green before and after: `move_row` still refuses a second move, and an uncorrected move keeps its target credited.
+  - 5 passed after the build.
+- Focused (`tools/suite_time.py focused --scanners`): 1296 collected, 1295 passed, 1 red. The red is the git_env census, on peer sites only: scripts/mc_cl737.py, tests/test_cl754_submit_cost.py:23, tests/test_cl755_eol_guards.py:85 and :128 (CL-830 and CL-849, F22).
+
+**Not run.** `scripts/fix_loop.py` take, diagnose and contract refuse door rows, as for CL-701, CL-750 and CL-770. Steps 4 and 11 are in the note.
+
+**Still open in F91.**
+- CL-818: the nightly STOPPED_HOLDER reading, built next on the guarded registry reading. It reads UNMEASURED when no registry entry is LIVE.
+- CL-843: whether the nightly may pool a reopen when the closer reads STOPPED. One ask, through the four steps, before any build.
+
+LEFTOVERS: the CL-826 fold turn (CL_DISPOSITION 826, FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-826`
+LEFTOVERS: the nightly STOPPED_HOLDER reading — `CL-818`
+LEFTOVERS: who receives a reopen when the closer is stopped, one ask through the four steps — `CL-843`
+
+RULINGS: none owed for CL-826 (eng, no). CL-843's ask is not yet raised. PROVISIONAL: none.
+
+FILES. `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_cl826_correct_move.py` (eb57ace6); `research/R-CL818-826-843-dead-holders-and-move-correction.md`, `research/measure_cl818_dead_holder_gaps.py` (124010c6).
