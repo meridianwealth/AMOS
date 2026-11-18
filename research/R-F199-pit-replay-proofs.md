@@ -1460,3 +1460,37 @@ the declared list closed. O6 is logged separately.
 **Is this Hussain's call?** His specification is a series that hides future candles and steps one
 bar at a time. O7 meets it except for the two declared causal caches, which compute on the whole
 series and are PROVEN rather than hidden. That exception is the decision, and it goes to him.
+
+### Step 4c — SENT BACK by Hussain, before ruling: the fresh run, fixed BEFORE it is made (2026-11-18, session A1)
+
+**The send-back, relayed by amos-assistant:** the gate script landed in the same commit as its
+results (d4ae7816), so nothing proved it was fixed before the run. He asked for a fresh record run on
+seeds never used, with the results committed separately. If it reads differently, that is the
+finding, and the script is not adjusted.
+
+**What happened, stated plainly.** The script was edited TWICE after the pre-registration bae1fd7b
+and before d4ae7816:
+- (1) the P7 judge was changed so that a neutralised leak counts as RED, which is the
+  pre-registered RED form;
+- (2) the view was carried into the gate file, because `scripts/` may not import `research/`
+  (CL-533).
+
+Both edits are in the step 4b note. The first record runs were made on an uncommitted script, which
+is the defect he named.
+
+**The fix, committed in THIS commit, before any fresh run:**
+- **The gate is frozen at blob `ef4d4278df189f9a361a19ef60c6d27909cb12f0`**
+  (`git rev-parse d4ae7816:scripts/mc_f199_cl851_stepview.py`). It is unchanged at this commit's
+  base. The same bytes cannot be committed again, so this pin is the proof. A run whose script blob
+  differs is not a record run of this step.
+- **Fresh seeds, chosen now and never used before:** **5851** and **77851**. Used so far: 851 and
+  20261118 (`grep '"seed"' artifacts/f199_cl851/*.json`), plus the smoke runs, which used 851.
+  Chosen a priori: the step's id with fresh leading digits, nothing more.
+- **The records go to** `artifacts/f199_cl851/gate_seed5851.json` and
+  `artifacts/f199_cl851/gate_seed77851.json`, committed separately with the run's blob hash checked.
+- **The criteria are bae1fd7b's, unchanged.** Any reading that differs from step 4b is reported as
+  the finding.
+
+**Step 2, strengthened:** the Quantopian thread (grade C, read via a search snippet) and the
+vectorbt features page (B, read via an extraction summary) are re-fetched in full, or marked NOT
+USED. Done in the next commit, before the run's results.
