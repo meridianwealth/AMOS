@@ -306,7 +306,7 @@ CLUSTERS = (
                   "and reaches no consumer, one FAILED and the file does not "
                   "say so, and R-CL-09's station between the ensemble and the "
                   "judge is skipped",
-        rows=("04", "05", "52", "725", "782", "831"),
+        rows=("04", "05", "52", "725", "782"),
         founded_on=("04", "05", "52"),
         files=("adaptive_apex/runtime/regime_exit.py",
                "adaptive_apex/runtime/regime_forecast.py",
@@ -2279,6 +2279,15 @@ CLUSTERS = (
         files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/research/backtest_costs.py"),
         tier=2,
         note="split on 2026-11-17 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a): a ruling-pending row joined by the F202 / CL-771 sweep left F128-UNPRICED-T2-REGISTRATIONS ruling-blocked; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
+    ),
+    Cluster(
+        key="F214-CYCLE-STATION-STUBS",
+        mechanism="`scripts/loop_tester.py` `one_cycle`: every station is REPO-rooted by design and the driver tests stub each station by hand, so a new station (CL-04, :435) runs unstubbed and writes the live store from a test; nothing says so until a peer's close reds as ENV or UNKNOWN",
+        rows=("831",),
+        founded_on=("831",),
+        files=("scripts/loop_tester.py", "tests/test_f132_station_timing.py", "tests/test_cl557_tester_bar_refresh.py"),
+        tier=2,
+        note="split out of F11-REGIME-MODULES-UNREACHED on 2026-11-18 by amos-assistant at Hussain's word (\"yes\", ledger note of 2026-11-18, CL-831 SPLIT): F11 is ruling-blocked by CL-52, and CL-831 needs no ruling; re-cluster only, no row, cell or ruling changes; handed to A5",
     ),
 )
 
