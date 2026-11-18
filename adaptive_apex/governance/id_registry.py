@@ -2625,6 +2625,10 @@ CL_DISPOSITION: dict = {
     # F164 (2026-11-18, A7, addendum 1293): CL-819 test_a checks the scripts a backticked command runs and a slash
     # command's skill file, never the whole command (dfdac2f1, in promotion 300370030ba9; never carried). Vault 3942d843
     "819": FOLDED_DONE,
+    # F118 (2026-11-18, A7, addendum 1319): CL-842 tools/carried.py reads any checkout's line ending and writes LF;
+    # CL-841 the commit route refuses a fold that leaves a stale promotion carry (12399568; never carried). Vault 08b034b7
+    "841": FOLDED_DONE,
+    "842": FOLDED_DONE,
     # F118 (2026-11-16, A7, addenda 1250 and 1255): release-gate clearing. CL-565 mc_cl404 H1 read after the next sync
     # (RULED, f66eab7c); CL-626 mc_f57 CURRENCY-BLIND on a structural line (RULED, d93dff5a); CL-585 and CL-586 the
     # CL-460 pin (084b0b47); CL-735 mc_f93 I8 reads the gap text (provisional, 26dded17); CL-596 the import closure

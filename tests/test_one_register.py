@@ -1336,8 +1336,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "adee30729f9e6bf7f5b11364ba4d4b435fd5fa29"~~   # its pin, struck 2026-11-18 by the F21 / CL-852, CL-853 fold below
 #: ~~UNFOLDED_CL_BASELINE = 96~~   # struck 2026-11-18 by the F01 / CL-775 fold below; was: 2026-11-18 by the F21 / CL-852, CL-853 fold (A5, ledger addendum 1317) MEASURED with tools/ratchet_pin.py at vault 5150786
 #: ~~UNFOLDED_CL_VAULT = "515078617cd13d76ebf46b9e64467c1b734cf911"~~   # its pin, struck 2026-11-18 by the F01 / CL-775 fold below
-UNFOLDED_CL_BASELINE = 95   # 2026-11-18 by the F01 / CL-775 fold (A2, ledger addendum 1318; left since the pin 5150786: CL-775; arrived: none) MEASURED with tools/ratchet_pin.py at vault f3d4271
-UNFOLDED_CL_VAULT = "f3d427118256c18e7c53d43064811d67a560fb78"
+#: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-18 by the F118 / CL-841, CL-842 fold below; was: 2026-11-18 by the F01 / CL-775 fold (A2, ledger addendum 1318) MEASURED with tools/ratchet_pin.py at vault f3d4271
+#: ~~UNFOLDED_CL_VAULT = "f3d427118256c18e7c53d43064811d67a560fb78"~~   # its pin, struck 2026-11-18 by the F118 / CL-841, CL-842 fold below
+UNFOLDED_CL_BASELINE = 93   # 2026-11-18 by the F118 / CL-841, CL-842 fold (A7, ledger addendum 1319; left since the pin f3d4271: CL-841, CL-842; arrived: none) MEASURED with tools/ratchet_pin.py at vault 08b034b
+UNFOLDED_CL_VAULT = "08b034b7642ddc5247041331e3ce7a8c86bdfd86"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1937,6 +1939,8 @@ FOLDED_CL_IDS = frozenset({
     "627",    # FOLDED_DONE - git failing inside a gate's own scratch repo exits HARNESS_ERROR_RC (F118, addendum 1275, a7f181ff)
     "587",    # FOLDED_DONE - the live-lane tests resolve the tree they answer for (F118, addendum 1293, dfdac2f1)
     "819",    # FOLDED_DONE - test_a checks the scripts a backticked command runs, never the whole command (F164, addendum 1293, dfdac2f1)
+    "841",    # FOLDED_DONE - the commit route refuses a fold that leaves a stale promotion carry (F118, addendum 1319, 12399568)
+    "842",    # FOLDED_DONE - tools/carried.py reads any checkout's line ending and writes LF (F118, addendum 1319, 12399568)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "728",    # FOLDED_DONE - the ask run budget is read as the stop trigger, its overshoot recorded per answer (F190, addendum 1259, 93c26677)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
