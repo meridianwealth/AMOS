@@ -821,3 +821,40 @@ The only failures printed: `FAIL: seed 7: H1 lost 15 line(s), 0 marker(s)` and `
 | current + a peer's line | 21 | 1.74, 1.70 |
 
 All are under the 5 s ceiling.
+
+## 20. Dated addition, 2026-11-18 ~17:10Z: the `--shipped` re-run (7963516d) is GREEN; triangulation (step 15); what the mechanism does that the check does not require (R3)
+
+**The run.** `py -3.14 scripts/mc_cl737.py --shipped --seed 31117` at 7963516d, on the BUILT `sync_worktree` (the build is uncommitted in wt-A10 at that moment and lands in the next commit). Record: `artifacts/gate/mc_cl737_shipped2_7963516d.json`. `VERDICT: GREEN` on seeds 7, 11, 737 and 31117:
+- H1: 0 lost lines and 0 markers on every seed; H1 plants caught 30/30 each.
+- H2: S1.new and S2.new held all lines 15/15 per seed; every S6 case was repaired.
+- H3: byte-equal 30/30 per seed.
+- H4: S5 unchanged 15/15 under both arms.
+- H5 (redo-only): S3L.new and S3U.new held all lines 15/15 per seed.
+- Plants: TODAY (`redo=0`, no history) read S1 and S2 behind 15/15 (mostly CONFLICT) and S3L/S3U RACED 15/15. S6 was RED in every case.
+
+**Focused set** (`tools/suite_time.py focused --run`, FIX_DRILL's 2026-11-16 rule), over the changed paths: commit_guard.py, safe_commit.py, tools/safe_commit.py, store_write_census.py, the new test file, tests/test_commit_guard.py and the gate. Result: **focused: 526 collected, 526 passed.** The first focused run (before the two test-side repairs below) read 523 passed and 3 failed, each traced here:
+- `test_commit_guard::test_a_working_copy_that_changes_during_the_merge_is_left`: D3 deliberately redoes. Its racer rewrites the same bytes on every merge, so the redo landed MERGED. That test pins the one attempt's guard, so it now runs with `redo=0`, edited by function identity. tests/test_commit_guard.py: 18 collected before and after.
+- Two `test_f98_store_writes` tests: the census's declared site moved with the code from `sync_worktree` to `_sync_once`, with the same write and the same callers. The `DECLARED_SITES` key was moved.
+
+### Triangulation (step 15)
+
+The three legs:
+- **Code** (what runs): `commit_guard.sync_worktree` before this build merged against the landing's own parent only.
+- **Vault** (what was ruled): ARCH-06 section 28's release flow, row CL-737, and P-737-H1 confirmed (abc46336).
+- **Research** (what is known): section 8's sources. git-merge-base defines a merge's base as the BEST COMMON ANCESTOR, never the newest parent. Kung & Robinson give redo-on-validation-failure as optimistic concurrency's remedy. Khanna et al. show diff3's result depends on the base chosen.
+
+**Agreement:**
+- All three legs agree that the defect is the base: the code used the parent, while the record and the research both say the base is what the two sides share. The measurement agrees too: TODAY's plants were RED on every behind and missed-change case.
+- They DISAGREED on D3 (the lock). The research (K&R section 6) favours the lock once it is affordable. Our own measurement (H6b, section 18) found the prototype's walk too slow to hold under a lock, and the pre-registered overturn chose redo-only. The shipped streamed walk later measured 0.24 to 1.74 s, so the lock may now be affordable. That is RECORDED, not acted on: adopting it would re-open a pre-registered overturn and needs its own pre-registration.
+- They also disagreed on H1's first reading: the gate's own scoring against its S6 scoring. That was resolved in section 17 and ruled in abc46336.
+
+### What the mechanism does that the check does not require (R3)
+
+The check is that the shared ledger copy is level with HEAD when the next writer reads it. The mechanism goes further:
+- it repairs ANY synced path, not only the ledger;
+- it repairs at the next landing, with no command to run, from any depth up to K = 120 commits;
+- it applies a MISSED strike, deletion or note that today's clean union merge dropped silently;
+- it absorbs one or two stray writes with no lock;
+- on the worktree path, it records what a still-behind shared copy lacks, so the route refuses a commit that would drop it (D4).
+
+**Drill steps not run, and why.** `fix_loop.py prove`, the contract and the blind read (steps 11, 16 and 18) were not run. CL-737 is a fold row with no fix-loop row: `fix_loop.py show CL-737` reads "held by None", and `fix_loop.py queue` shows 0. The plants and twins were run directly: tests/test_cl737_shared_copy_sync.py, 12 tests. On the code before the build, the 4 RED plants failed and the D2 and D4 twins passed; on the build, all 12 passed.

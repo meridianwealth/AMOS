@@ -277,19 +277,13 @@ def main(argv=None, repo: str = None) -> int:
     for pp in p.paths:
         if pp.source.startswith("blob:") and pp.text is not None:
             r = CG.sync_worktree(repo, pp.path, pp.head_text, pp.text,   # CL-820: the commit's own endings
-                                 committed_raw=SC._checkout_bytes(repo, f"{new}:{pp.path}"))
+                                 committed_raw=SC._checkout_bytes(repo, f"{new}:{pp.path}"),
+                                 history=(repo, f"{new}^"))           # CL-737 D1: the copy's own base
             print(f"  working tree {pp.path}: {r.state}{' - ' + r.detail if r.detail else ''}")
-            if r.state not in ("CURRENT", "MERGED", "MERGED_UNION"):
-                wt = ""
-                full = os.path.join(repo, pp.path)
-                if os.path.isfile(full):
-                    wt = Path(full).read_text(encoding="utf-8", errors="replace")
-                have = set(wt.replace("\r\n", "\n").split("\n"))
-                lacking = [ln for ln in CG._added((pp.head_text or "").split("\n"),
-                                                  pp.text.split("\n")) if ln not in have]
-                CG.record_unsynced(repo, pp.path, new, lacking)
+            if r.state not in CG.SYNCED_STATES:
+                lacking = CG.record_lacking(repo, pp.path, new, pp.head_text, pp.text)
                 if lacking:
-                    print(f"    recorded: {len(lacking)} committed line(s) the working "
+                    print(f"    recorded: {lacking} committed line(s) the working "
                           "tree lacks; a working-tree commit dropping one is refused")
     if err:
         print(f"  the shared index was NOT re-synced ({err}); run: git reset -q "

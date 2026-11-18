@@ -236,6 +236,10 @@ def test_cl309_a_blob_striking_a_recorded_line_lands_and_the_record_follows_head
 
 
 def test_a_working_copy_that_changes_during_the_merge_is_left(repo, monkeypatch):
+    # F119 / CL-737 D3 (2026-11-18): `sync_worktree` now REDOES a RACED sync from
+    # the new bytes (at most SYNC_REDO times; tests/test_cl737_shared_copy_sync.py
+    # pins that). This test pins the ONE attempt's guard underneath, so it runs
+    # with redo=0: a file changed during the merge is never written over.
     write(repo, "m.py", "# peer\ndef f():\n    return 1\n")
     real = CG._git
 
@@ -246,7 +250,7 @@ def test_a_working_copy_that_changes_during_the_merge_is_left(repo, monkeypatch)
         return r
     monkeypatch.setattr(CG, "_git", racing)
     r = CG.sync_worktree(repo, "m.py", "def f():\n    return 1\n",
-                         "def f():\n    return 1\n# mine\n")
+                         "def f():\n    return 1\n# mine\n", redo=0)
     assert r.state == "RACED" and read(repo, "m.py").startswith("# peer, again")
 
 

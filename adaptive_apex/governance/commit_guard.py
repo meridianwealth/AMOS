@@ -221,12 +221,116 @@ class SyncResult:
 
 
 def _added(base: List[str], side: List[str]) -> collections.Counter:
+    """The non-blank lines `side` inserted against `base`, by multiset.
+
+    F119 / CL-737 D2: the common head and tail are trimmed in O(n) first and
+    only the middle goes to `SequenceMatcher` (CL-755's `safe_commit.align`
+    technique), so a mid-file difference in an 8 MB ledger no longer aligns the
+    whole file. Its semantics on the middle are unchanged; the gate measured the
+    trimmed and untrimmed forms equal on 2,512 of 2,512 pairs (H7, note §17)."""
+    lo, n_b, n_s = 0, len(base), len(side)
+    while lo < n_b and lo < n_s and base[lo] == side[lo]:
+        lo += 1
+    hi = 0
+    while hi < n_b - lo and hi < n_s - lo and base[n_b - 1 - hi] == side[n_s - 1 - hi]:
+        hi += 1
+    mid_s = side[lo:n_s - hi]
     c: collections.Counter = collections.Counter()
     for tag, _i1, _i2, j1, j2 in difflib.SequenceMatcher(
-            None, base, side, autojunk=False).get_opcodes():
+            None, base[lo:n_b - hi], mid_s, autojunk=False).get_opcodes():
         if tag in ("insert", "replace"):
-            c.update(ln for ln in side[j1:j2] if ln.strip())
+            c.update(ln for ln in mid_s[j1:j2] if ln.strip())
     return c
+
+
+#: F119 / CL-737 D1: the base walk's bound, in commits of the path. Derived
+#: from data: the busiest day since 2026-10-15 carried 106 ledger commits
+#: (2026-11-13), so 120 covers a copy left behind for a full busiest day
+#: (research note §14.3).
+BASE_WALK_K = 120
+#: K1: stop after this many walked commits without a strictly closer base.
+#: Chosen a priori (note §16); H8 measured K1's base equal to the full walk's.
+BASE_WALK_STOP = 20
+#: D3: RACED is redone from the new bytes at most this many times. Chosen a
+#: priori (note §14.2): one redo absorbs one stray write; a second write inside
+#: a seconds-long window is an active writer that must not be fought.
+SYNC_REDO = 2
+
+
+def _nb(text: str) -> collections.Counter:
+    return collections.Counter(ln for ln in text.split("\n") if ln.strip())
+
+
+def closest_base(repo: str, path: str, parent: str, parent_txt: str, ours_txt: str,
+                 k: int = BASE_WALK_K, stop: Optional[int] = BASE_WALK_STOP
+                 ) -> Tuple[Optional[str], Optional[int], int]:
+    """F119 / CL-737 D1: (sha, distance, walked) — the commit C, from `parent`
+    back along `path`'s history (at most `k`), whose non-blank line multiset is
+    CLOSEST to the copy, sum over lines |copy[l] - C[l]|; ties go to the newer.
+
+    The distance is kept incrementally from `parent_txt` (the text at `parent`):
+    each walked commit's own `-U0` diff touches only its lines, so no version is
+    read whole. The walk is STREAMED and the reader stops when K1 stops (after
+    `stop` commits with no strictly closer base, or at distance 0): git's diff
+    generation is the cost, ~70 ms a commit on the 8 MB ledger, and reading all
+    `k` before stopping took 8.5 s where the streamed walk took 1.5 s (note §18).
+    (None, None, 0) when git cannot walk `parent`."""
+    ours = _nb(ours_txt)
+    counts = _nb(parent_txt)
+    dist = sum(abs(ours[ln] - counts[ln]) for ln in set(ours) | set(counts))
+    best: Optional[str] = None
+    best_d: Optional[int] = None
+    since = walked = 0
+    e = dict(os.environ)
+    e.pop("GIT_INDEX_FILE", None)
+    try:
+        pr = subprocess.Popen(["git", "log", "-p", "-U0", "--no-color", "--no-ext-diff",
+                               "--format=@@COMMIT %H", f"-{k}", parent, "--", path],
+                              cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=e)
+    except OSError:
+        return None, None, 0
+    cur: Optional[Tuple[collections.Counter, collections.Counter]] = None
+    in_header = False
+
+    def undo(add: collections.Counter, rem: collections.Counter) -> None:
+        nonlocal dist
+        for ln in set(add) | set(rem):               # move to the commit's parent
+            was = abs(ours[ln] - counts[ln])
+            counts[ln] += rem[ln] - add[ln]
+            dist += abs(ours[ln] - counts[ln]) - was
+    try:
+        for raw in pr.stdout:
+            ln = raw.decode("utf-8", "replace").rstrip("\n")
+            ln = ln[:-1] if ln.endswith("\r") else ln
+            if ln.startswith("@@COMMIT "):
+                if cur is not None:
+                    undo(*cur)
+                walked += 1
+                if best_d is None or dist < best_d:
+                    best, best_d, since = ln.split()[1], dist, 0
+                else:
+                    since += 1
+                    if stop and since >= stop:
+                        break
+                if best_d == 0:
+                    break
+                cur, in_header = (collections.Counter(), collections.Counter()), False
+            elif cur is None:
+                continue
+            elif ln.startswith("diff --git "):
+                in_header = True
+            elif ln.startswith("@@ "):
+                in_header = False
+            elif in_header or ln.startswith("\\"):
+                continue
+            elif ln.startswith("+") and ln[1:].strip():
+                cur[0][ln[1:]] += 1
+            elif ln.startswith("-") and ln[1:].strip():
+                cur[1][ln[1:]] += 1
+    finally:
+        pr.kill()
+        pr.wait()
+    return best, best_d, walked
 
 
 #: F21 / CL-453 (2026-11-13): the files whose appenders ALWAYS take the
@@ -270,7 +374,46 @@ def _wants_lock(full: str) -> bool:
 def sync_worktree(repo: str, path: str, base_txt: Optional[str],
                   committed_txt: str, *,
                   lock_timeout: float = SYNC_LOCK_TIMEOUT_S,
-                  committed_raw: Optional[bytes] = None) -> SyncResult:
+                  committed_raw: Optional[bytes] = None,
+                  history: Optional[Tuple[str, str]] = None,
+                  redo: int = SYNC_REDO) -> SyncResult:
+    """Merge a landed commit into the working-tree copy (`_sync_once`), with
+    F119 / CL-737's repair of a copy left BEHIND HEAD.
+
+    THE GAP (research/R-CL737-shared-ledger-copy-behind-head.md §14, §15).
+    The merge's base was always the landing's own parent. A copy that had
+    missed an earlier landing therefore read that landing's lines as its own
+    deletions: it CONFLICTed on every later landing, and where the missed
+    change was a strike, a deletion or a mid-file note it merged clean WITHOUT
+    it (MERGED_UNION) and said nothing. A writer during the ~60 s merge left it
+    RACED. Readers of the shared ledger then read a ledger that was not HEAD's.
+
+      D1  `history` = (repo, the landing's parent): the base is the commit on
+          that path's history CLOSEST to the copy (`closest_base`), on every
+          sync, so a behind copy merges against what it actually holds and
+          receives every change it missed. Without `history`, today's base.
+      D3  a RACED result is redone from the new bytes at most `redo` times.
+          REDO-ONLY, no lock around the merge: the pre-registered gate's walk
+          ceiling (H6b) failed, and its overturn says so (note §18).
+
+    Every proof `_sync_once` runs is unchanged and runs on the result: no
+    conflict is written, the commit's and the copy's added lines are all kept,
+    the raw-line superset holds, and the final compare-and-rename is locked."""
+    r = _sync_once(repo, path, base_txt, committed_txt, lock_timeout=lock_timeout,
+                   committed_raw=committed_raw, history=history)
+    for _ in range(max(0, redo)):
+        if r.state != "RACED":
+            break
+        r = _sync_once(repo, path, base_txt, committed_txt, lock_timeout=lock_timeout,
+                       committed_raw=committed_raw, history=history)
+    return r
+
+
+def _sync_once(repo: str, path: str, base_txt: Optional[str],
+               committed_txt: str, *,
+               lock_timeout: float = SYNC_LOCK_TIMEOUT_S,
+               committed_raw: Optional[bytes] = None,
+               history: Optional[Tuple[str, str]] = None) -> SyncResult:
     """Merge a landed blob commit (`base_txt` -> `committed_txt`) into the
     working-tree file, keeping whatever the file holds that the commit did
     not touch (another session's uncommitted lines). `git merge-file`'s exit
@@ -300,6 +443,19 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
     if ours == committed_txt:
         return SyncResult(path, "CURRENT")
     base = base_txt if base_txt is not None else ""
+    note = ""
+    if history is not None and base_txt is not None:
+        # F119 / CL-737 D1: the base the copy actually holds, not the parent's
+        h_repo, parent = history
+        psha = _text(_git(h_repo, "rev-parse", "--verify", "-q", f"{parent}^{{commit}}").stdout).strip()
+        if psha:
+            sha, dist, walked = closest_base(h_repo, path, psha, base, ours)
+            if sha and sha != psha:
+                older = show(h_repo, sha, path)
+                if older is not None:
+                    base = older
+                    note = (f"base {sha[:9]}, the commit closest to the copy (distance "
+                            f"{dist}, {walked} walked), not the landing's parent")
     tmp = tempfile.mkdtemp(prefix="commit_guard_sync_")
     try:
         names = {}
@@ -377,7 +533,7 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
     except _NoLock:
         return SyncResult(path, "LOCKED", f"the append lock on {path} was not had in "
                           f"{lock_timeout:g} s; left as it was, nothing written unlocked")
-    return SyncResult(path, how)
+    return SyncResult(path, how, note)
 
 
 def _encode_preserving(before: bytes, ours: str, merged: str, base: str,
@@ -521,6 +677,31 @@ def record_unsynced(repo: str, path: str, commit: str, lines: Iterable[str]) -> 
     rec["entries"].append({"commit": commit, "lines": lines})
     with open(f, "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1)
+
+
+#: the sync states that left the working copy holding the commit
+SYNCED_STATES = ("CURRENT", "MERGED", "MERGED_UNION")
+
+
+def record_lacking(repo: str, path: str, commit: str, head_txt: Optional[str],
+                   committed_txt: str) -> int:
+    """After a sync that did not land (not in `SYNCED_STATES`): record, under
+    `commit`, every line the commit added that `repo`'s working copy of `path`
+    lacks (`record_unsynced`), and return how many. One place for both landing
+    paths: the in-tree blob landing (`tools/safe_commit.py`) and, F119 / CL-737
+    D4, a worktree landing's SHARED tree (`safe_commit.after_worktree_landing`),
+    which before this recorded nothing, so a still-behind shared copy could be
+    committed back over the landing without the route's UNSYNCED refusal."""
+    full = os.path.join(repo, path)
+    wt = ""
+    if os.path.isfile(full):
+        with open(full, encoding="utf-8", errors="replace") as fh:
+            wt = fh.read()
+    have = set(wt.replace("\r\n", "\n").split("\n"))
+    lacking = [ln for ln in _added((head_txt or "").split("\n"), committed_txt.split("\n"))
+               if ln not in have]
+    record_unsynced(repo, path, commit, lacking)
+    return len([ln for ln in lacking if ln.strip()])
 
 
 def unsynced_hits(repo: str, path: str, new_txt: Optional[str],

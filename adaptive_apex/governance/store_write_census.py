@@ -457,8 +457,10 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
      'live_injection',
      'with open(p, "w", encoding="utf-8") as fh:'):
         ('PRIVATE', "the plant's own file in a fresh tempfile.mkdtemp folder; nothing else reads it"),
+    # F119 / CL-737 (2026-11-18): the site moved from sync_worktree into its one
+    # attempt, _sync_once, when sync_worktree gained the redo; same write, same callers
     ('adaptive_apex/governance/commit_guard.py',
-     'sync_worktree',
+     '_sync_once',
      'with open(names[k], "w", encoding="utf-8", newline="\\n") as fh:'):
         ('NOT_RUN', "the commit route's working-tree sync; called only by tools/safe_commit.py, a person's or session's command"),
     ('adaptive_apex/governance/commit_guard.py',

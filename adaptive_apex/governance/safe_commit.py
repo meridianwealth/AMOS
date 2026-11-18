@@ -577,8 +577,20 @@ def after_worktree_landing(repo: str, main, paths: List[str], new: str,
     r2 = git(repo, "merge", "--ff-only", new, check=False) if r.returncode == 0 else r
     lines.append(f"  this tree: {'fast-forwarded to ' + new[:9] if r2.returncode == 0 else 'NOT fast-forwarded: ' + (r2.stderr or r2.stdout).strip()[:200]}")
     for p in paths:
-        state, detail = bring_shared_path(str(main), p, new, texts.get(p, (None, None)))
+        head_txt, text = texts.get(p, (None, None))
+        state, detail = bring_shared_path(str(main), p, new, (head_txt, text))
         lines.append(f"  shared tree {p}: {state}{' - ' + detail if detail else ''}")
+        # F119 / CL-737 D4: a merge-forward that did not land records what the
+        # shared copy lacks, keyed to the SHARED tree, as the in-tree path does
+        if state in _SYNC_NOT_LANDED and text is not None:
+            try:
+                n = CG.record_lacking(str(main), p, new, head_txt, text)
+            except Exception as exc:                  # noqa: BLE001 - never raises: the commit landed
+                lines.append(f"    NOT recorded ({exc!r})")
+            else:
+                if n:
+                    lines.append(f"    recorded: {n} committed line(s) the shared copy lacks; "
+                                 "a working-tree commit there dropping one is refused")
     err = sync_index(str(main), paths)
     if err:
         lines.append(f"  the shared tree's index was NOT re-synced ({err})")
@@ -645,8 +657,15 @@ def bring_shared_path(main: str, path: str, new: str, texts: tuple) -> Tuple[str
         return "KEPT", "the shared copy differs from what the commit deleted; left as it is (untracked)"
     if text is None:
         return "SKIPPED", "no text to merge (binary or untracked source)"
-    res = CG.sync_worktree(main, path, head_txt, text, committed_raw=after)   # CL-820
+    res = CG.sync_worktree(main, path, head_txt, text, committed_raw=after,   # CL-820
+                           history=(main, f"{new}^"))                        # CL-737 D1
     return res.state, res.detail
+
+
+#: F119 / CL-737 D4: `sync_worktree` states that left the shared copy without
+#: the commit (CREATED/PRESENT/REMOVED/KEPT/SKIPPED are `bring_shared_path`'s
+#: own and carry no merge to record).
+_SYNC_NOT_LANDED = ("CONFLICT", "UNVERIFIED", "RACED", "LOCKED", "UNREADABLE")
 
 
 def land(repo: str, p: Plan, message: str, session: Optional[str] = None) -> str:
