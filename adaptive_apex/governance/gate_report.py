@@ -1139,6 +1139,11 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F10 R-CL845-P1 step 4 (2026-11-18, A8): E1's arm B, a research reader of Kraken's public book
+    'research/data/R-CL845-P1/o5_read.py': {
+        'with open(a.out, "w", encoding="utf-8") as f:':
+            "the O5' scratch read written to the caller's --out (E1 used C:/t/a8e1); the script refuses a path under data/, so never a live store, never under artifacts/",
+    },
     # F119 shared-copy sync (2026-11-17, A10, CL-737): the gate's throwaway repositories and their lock
     'scripts/mc_cl737.py': {
         'with open(full + ".lock", "a+b") as lk:':
