@@ -1526,3 +1526,27 @@ that caveat kept.
 
 Nothing in the step 2 table now rests on a search snippet. The ~7-hour figure for LEAN's midnight
 timestamp was second-hand and was never in the table; it stays **NOT USED**.
+
+### Step 4d — FRESH RUN RESULTS on the pinned gate (2026-11-18, session A1)
+
+**The gate blob was checked before AND after both runs:** `git hash-object` gave
+`ef4d4278df189f9a361a19ef60c6d27909cb12f0`, the blob pinned in 2033f834. The seeds were 5851 and
+77851, never used before. Records: `artifacts/f199_cl851/gate_seed5851.json` (181.8 s) and
+`artifacts/f199_cl851/gate_seed77851.json` (180.0 s).
+
+**GREEN on both fresh seeds. The reading is the same as step 4b; nothing differs in kind.**
+- **I1:** 258 checks per seed, 0 differences.
+- **I2:** the worst is ts_momentum at 2.93x and 2.98x, inside 4x and linear. This is slightly above
+  step 4b's 2.39-2.69x, which is timer noise on a family that takes under a millisecond. **Stated:**
+  the highest ratio measured on this view is now 2.98x, against the pre-registered 4x.
+- **I3:** passes.
+- **P1, P2, P4:** RED 20 of 20 per seed, twins GREEN.
+- **P3:** RED 16 of 16 and 15 of 15 leaking worlds; 4 and 5 worlds are VOID and not counted.
+- **P5:** proof RED 20 of 20; the view 0 of 20, as designed.
+- **P6:** the price-only cut missed 20 of 20, and the aux cut caught 20 of 20.
+- **P7:** the whole leader missed 20 of 20, and the viewed leader was RED 20 of 20. The overturn
+  stands: the engine views second series.
+- **P4** fired 42 to 93 times per world. The stated limit stands: a leak that fires once is untested.
+
+**The recommendation is unchanged and comes back with this run, as asked.** (a) O7 + O4/O5, viewing
+every second series. O6 (aux availability stamps) is asked separately, as a door row.
