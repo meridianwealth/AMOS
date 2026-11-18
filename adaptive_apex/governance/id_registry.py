@@ -2968,6 +2968,9 @@ CL_DISPOSITION: dict = {
     # F160 (2026-11-18, A5): CL-822 a READY cluster held back by a building ALONE cluster is offered, the ALONE named,
     # before ruling-blocked research (58d1ca4e; ledger addendum 1322; vault a18b1a0)
     "822": FOLDED_DONE,
+    # F16 (2026-11-18, A2): CL-808 a zero fill is confirmed FLAT only when the venue's trade ledger agrees (lifecycle and
+    # lost-submit paths), and a live halt pages P0 (a0dfdaad; ledger addendum 1323; vault 8e69a07, L12 BUILT)
+    "808": FOLDED_DONE,
 }
 
 
