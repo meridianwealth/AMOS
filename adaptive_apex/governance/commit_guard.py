@@ -452,7 +452,9 @@ def _sync_once(repo: str, path: str, base_txt: Optional[str],
             sha, dist, walked = closest_base(h_repo, path, psha, base, ours)
             if sha and sha != psha:
                 older = show(h_repo, sha, path)
-                if older is not None:
+                # the walk's first commit is the path's last change at or before the
+                # parent: the parent's own text under another sha, so no other base
+                if older is not None and older != base:
                     base = older
                     note = (f"base {sha[:9]}, the commit closest to the copy (distance "
                             f"{dist}, {walked} walked), not the landing's parent")

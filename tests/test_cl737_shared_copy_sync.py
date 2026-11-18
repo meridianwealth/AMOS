@@ -130,6 +130,26 @@ def test_green_a_current_copy_syncs_byte_for_byte_as_without_history(chain):
     assert holds(read(d), v2, [PEER])
 
 
+def test_green_a_parent_that_does_not_touch_the_path_names_no_other_base(chain):
+    """The walk's first commit is the path's last change at or before the parent:
+    the parent's own text under another sha. The sync must name no other base
+    (the first landing through the built route printed one on every path)."""
+    v1 = V0 + "## Addendum 41\nlanded body\n"
+    v2 = v1 + "## Addendum 42\nanother landed body\n"
+    d, shas = chain([V0, v1])
+    git(d, "commit", "-q", "--allow-empty", "-m", "touches nothing")
+    parent = git(d, "rev-parse", "HEAD")
+    write(d, v2)
+    git(d, "add", PATH)
+    git(d, "commit", "-q", "-m", "v2")
+    write(d, v1 + PEER + "\n")
+    r0 = CG.sync_worktree(d, PATH, v1, v2)
+    without = Path(d, PATH).read_bytes()
+    write(d, v1 + PEER + "\n")
+    r = CG.sync_worktree(d, PATH, v1, v2, history=(d, parent))
+    assert (r.state, r.detail, Path(d, PATH).read_bytes()) == (r0.state, "", without)
+
+
 def test_green_a_real_conflict_is_still_never_written_with_history(chain):
     """H4: the peer struck a line the commit edits differently."""
     v1 = V0 + "## Addendum 41\nlanded body\n"
