@@ -113,3 +113,47 @@ O4 max-of-available minus newest:    median +0.00 p90 106.29
 - O5 and O6 are new and go to step 2.
 - **The provisional as first raised (keep O1) does NOT survive step 1.** The 965 rule stands
   meanwhile, as the assistant said. Nothing changes in code until step 4's pre-registration.
+
+## Step 2 — graded sources, quoted from full text (2026-11-18)
+
+**How they were gathered.** A research-leg agent did the searching. Each quote below is as
+fetched. Where only the abstract could be read, the row says so: an abstract-only row informs,
+and it decides nothing.
+
+| Grade | Source (depth read) | Verbatim | What it bears on | Scope limit |
+|---|---|---|---|---|
+| A | Brauneis, Mestel, Riordan, Theissen, "How to measure the liquidity of cryptocurrency markets?", *J. Banking & Finance* 124 (2021) 106041 (FULL TEXT) | the quoted spread of *"each order book snapshot, divided by the quote midpoint… and averaged over all observations in the interval"*, with *"an order book snapshot every nine seconds on average"*. Table 3, daily quoted spread in bps, mean / s.d. / median: Bitstamp 6.553 / 3.270 / 6.377; Coinbase Pro 0.636 / 3.965 / 0.194 | The benchmark AVERAGES every snapshot in the interval, never one read. Day-to-day dispersion is large (Bitstamp s.d. about half its mean), and it has heavy right tails (Coinbase s.d. about 6× its mean) | BTC and ETH on three venues, 2017-12 to 2019-12. Not minors, not Kraken |
+| A | Chordia, Roll, Subrahmanyam, "Order Imbalance, Liquidity, and Market Returns", working paper 2001, published JFE 2002 (FULL TEXT) | *"QSPR_t: the quoted bid-ask spread averaged across all trades on day t."* *"Changes in the quoted spread are significantly negatively autocorrelated at lags of one and two days"* (Table 1, lag-1 −0.321) | Day-to-day spread moves partly REVERSE, so part of a day's move is transient. That is the condition under which a k-day median (O3, O6) lowers the error | Market-wide NYSE value-weighted spreads, 1988-98. Not thin names |
+| A | Dyhrberg, Foley, Svec, "How investible is Bitcoin?", *Economics Letters* 171 (2018) 140-143 (ABSTRACT ONLY) | *"the highest trading activity, highest volatility and lowest spreads coincide with US market trading hours."* | Crypto spreads have an hour-of-day shape. A read at a FIXED clock time carries a bias that a median across days does not remove (it bears on O5) | BTC, three US exchanges |
+| A | McInish & Wood, "An Analysis of Intraday Patterns in Bid/Ask Spreads for NYSE Stocks", *J. Finance* 47(2) (1992) 753-764 (ABSTRACT ONLY) | time-weighted spreads show a *"crude reverse J-shaped pattern"* | The classic case for time-weighting, and for the time-of-day dependence | NYSE about 1989, with a session close. Crypto runs 24/7 |
+| B | Coin Metrics, "Liquidity metrics" documentation (PRIMARY; Coin Metrics SELLS market data) | *"The 1-minute metric is the simple arithmetic mean of every quote update received for the market during that minute."*; the daily value is the mean of 24 hourly values; *"The spread average weights quote updates, not time."* | A commercial daily spread is built from every minute of the day, never from snapshots | A vendor's own convention, with no error measure |
+| A | **Argues the other way:** Petersen & Fialkowski, "Posted versus effective spreads: Good prices or bad quotes?", *JFE* 35(3) (1994) 269-292 (ABSTRACT ONLY) | *"For most orders, the effective spread averages half the posted spread."*; *"only 10 to 22 % of the increase appears in the effective spread"* | A wider posted quote passes through only weakly to the cost actually paid. Charging the posted spread, and above all its MAX (O4), overstates the cost | NYSE retail orders with specialist price improvement. Kraken has no specialist |
+| A | **Argues the other way, the other direction:** Brauneis et al. 2021, as above (FULL TEXT) | daily means in bps, quoted vs effective: Bitfinex 0.721 vs 1.040; Coinbase Pro 0.636 vs 1.173; Bitstamp 6.553 vs 6.99 | On crypto venues the averaged QUOTED spread UNDERSTATES the effective spread. On the thinner venue the two are close | Majors only |
+| E | No source found: how much quoted spreads vary within a day and between days for THIN crypto pairs | searched, with none found (the agent's queries are recorded in its report) | Our 106-pair measurement (step 1) is the only figure in scope. O5's sampling span and the hour of the read are worth pre-registering as an experiment | — |
+
+**What step 2 settles and what it leaves open.**
+
+- **Agreed by every source that measures:** a spread for costing is an AVERAGE over many
+  snapshots or quotes in the day (Brauneis, Chordia, Coin Metrics, McInish-Wood). None uses
+  one read a day.
+  - This confirms step 1's break of O1, from outside: our one read is 3 samples in 2.4 s.
+- **Smoothing across days is supported:** spread changes reverse at lags 1-2 (Chordia), which
+  favours O3 and O6.
+- **The mean or max is NOT supported:** heavy right tails (Brauneis' Coinbase) mean a mean,
+  and a fortiori a max (O4), is driven by spikes, while a median is not. This repeats step 1's
+  break of O4.
+- **Time of day is a separate bias:** spreads depend on the hour (Dyhrberg, McInish-Wood). A
+  median across days at a fixed hour keeps it. Only spreading samples through the day (O5)
+  removes it.
+- **Direction of bias, unsettled:** NYSE effective is about half of quoted, while liquid crypto
+  effective is above quoted. Neither is measured on Kraken minors. The charge stays the quoted
+  spread (the ruled measure), and this is NOT re-opened here.
+
+**Agreement:** our own measurement (step 1) and the graded sources AGREE that one read a day is
+too noisy to charge from, and that a median beats a mean or a max. They also agree that
+smoothing across days is supported (Chordia's reversal) and that the fee needs no smoothing
+(it is exact). They DISAGREE, or are silent, on two points:
+- the size of the hour-of-day bias for thin pairs (no source; our data has one hour);
+- whether quoted over- or understates the paid cost (opposite findings, NYSE vs crypto).
+
+Step 3 refines on that; step 4's simulation and pre-registration test O5 and O6.
