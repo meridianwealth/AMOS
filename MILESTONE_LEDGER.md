@@ -106561,3 +106561,5 @@ RULINGS: CL-295 RULED by Hussain, *"recommendation taken for f87-1,58,722,737-h1
 FILES. `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl474_accepted_reds.py`, `MILESTONE_LEDGER.md` (this addendum).
 
 Tests: focused (tools/suite_time.py focused, test-select-4): 29 collected, 29 passed; with tests/test_fold_close_gates.py, 53 collected, 53 passed. The new twin read FAIL on HEAD's list ("no accepted-RED entry"), PASS with the entry. The closure set is the close's. Renumbered 1319 -> 1320 after a race (A7 took 1319).
+
+LEFTOVERS: the mc_f183 entry leaves accepted_reds when the gate reads GREEN again, and the close names it STALE until then (CL-444) — `LIMIT — d aligned-twin loss 0.12-0.15 against NO_LOSS 0.02, accepted under R-F87-5 (2026-11-18)`
