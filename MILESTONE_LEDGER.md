@@ -106258,6 +106258,20 @@ the lesson: the read-then-write shape is now how I start a vault edit script, no
 
 Vault aab602c8: the Status cells of CL-830, CL-848 and CL-849 read FIXED (build 436f987f, this addendum).
 
+**CL-289 found folded already, and F22's LEFTOVERS** (A5, later on 2026-11-18).
+
+CL-289, the last open row of F22 on the hand-off check, was already FIXED and FOLDED in the record: repo
+cf3a9a79 (the check repair), vault e5f5803 (FOLDED as CR-HARNESS-HYGIENE, addendum 762). Only the shared
+vault working copy still read OPEN, a line byte-equal to its pre-fold text at e5f5803^. That one line was
+restored to HEAD's text; nothing was committed. The routing note is research/R-CL289-bytecode-exemption.md
+(715d8ecc). It first claimed the record was never written, a claim read from the stale copy. That claim is
+struck, with a dated correction (a511abce).
+
+LEFTOVERS: a git argv not written as a list literal starting "git" is read by neither the census nor the route — `LIMIT — the census's own stated limit`
+LEFTOVERS: a commit that only removes a planted-setter declaration is not re-read at landing — `LIMIT — the suite's tree census still holds it`
+LEFTOVERS: the ledger note tool ends inserted lines with the file-majority line ending — `CL-852`
+LEFTOVERS: CL-292's Status cell reads OPEN in the vault working copy against HEAD's FIXED, the same residue — `LIMIT — another cluster's row, reported to amos-assistant`
+
 ## Addendum 1315 — F119 / CL-767 FIXED (session A10, worktree wt-A10, 2026-11-18): a terminal parked on a background job is a VIEWER, not a second session under its name. amos-assistant's commits are no longer refused
 
 Taken first at amos-assistant's order. The 28.F namesake refusal (CL-656, addendum 1147) was refusing every commit by amos-assistant. The crash-repair ledger note, two door rows and batch 5 were waiting behind it. Build commit b26aa65e. The note is `research/R-CL767-parked-viewer.md`.
