@@ -102,7 +102,7 @@ RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
          "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING", "EXTRA_HANDS",
-         "UNOWNED_ITEM", "LEFTOVER_LOST")
+         "UNOWNED_ITEM", "LEFTOVER_LOST", "STOPPED_HOLDER")
 #: CL-773: the first addendum under the LEFTOVERS tag rule. Primary source: ledger
 #: addendum 700 (2026-10-13), which ruled the tags; a block before it was under no tag
 #: rule, so reading it would name lines no rule bound.
@@ -402,6 +402,39 @@ def leftover_findings(ledger: str, *, known_cl: Callable[[str], bool],
     return out
 
 
+def stopped_holder_findings(state: Dict[str, List[AS.Assignment]],
+                            registry: Optional[Dict[str, str]]) -> List[dict]:
+    """CL-818: one STOPPED_HOLDER per OPEN hand whose session the session registry does not read as
+    running, so the work is held by nobody. The registry is `build_progress.registry_names` ({name: LIVE |
+    UNREAD}; absent = not running), the reading `stall_reader` already makes on demand.
+
+    GUARDED (research/R-CL818-826-843-dead-holders-and-move-correction.md, differential 1a): with no
+    registry, or none of its entries LIVE, the reading is UNMEASURED and names nothing, so a night with no
+    session up, or a machine stop, is never read as every holder dying. An UNREAD name is not named.
+    Silence alone is not used: live sessions have been quiet 43-68 h and come back (the note's
+    measurement), so no time threshold enters here."""
+    if not registry or "LIVE" not in registry.values():
+        return []
+    from adaptive_apex.governance.stall_reader import norm_session
+    running = {norm_session(k) for k in registry}
+    out: List[dict] = []
+    for cluster, hist in sorted(state.items()):
+        a = hist[-1]
+        if a.state != "OPEN" or norm_session(a.session) in running:
+            continue
+        out.append({"kind": "STOPPED_HOLDER", "cluster": cluster, "session": a.session,
+                    "detail": f"{cluster} OPEN to {a.session} since {a.handed_on}, a session the "
+                              f"registry does not read as running: held by nobody at work"})
+    return out
+
+
+def _session_registry() -> Optional[Dict[str, str]]:
+    """The registry at the edge: None when its folder is absent (UNMEASURED)."""
+    from adaptive_apex.governance import build_progress as BP
+    from adaptive_apex.governance import shell_law as SL
+    return BP.registry_names(SL.SESSIONS_DIR, BP.pid_alive) if os.path.isdir(SL.SESSIONS_DIR) else None
+
+
 def unowned_findings(items: Sequence[dict]) -> List[dict]:
     """CL-771 (F202): one UNOWNED_ITEM per OPEN register item no cluster can
     own (`tools/fold_clusters.py` `unowned_items`). The board reads clusters,
@@ -595,6 +628,7 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         standings = LAD.live_standings(on=run_on, live=root)
         result["findings"] += rung_two_holding(state, standings)
         result["findings"] += extra_hands_findings(state, AS.close_jobs())    # CL-730; unreadable -> ERROR
+        result["findings"] += stopped_holder_findings(state, _session_registry())    # CL-818
         result["findings"] += unowned_findings(                               # CL-771; unreadable -> ERROR
             HC._tools_module("fold_clusters").unowned_items())
         readers = HC.live_leftover_readers(open_now)                          # CL-773; unreadable -> ERROR
