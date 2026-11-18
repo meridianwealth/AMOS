@@ -1024,3 +1024,9 @@ Beyond those sites, one-instrument readers sit outside this file:
 - seeds: **20261119 fixed and 20261120 fresh**, neither used before;
 - every artifact cites the pre-registration commit with `--prereg`, and the script refuses a full run without it;
 - the script's sha256 is stated in that commit message, so a later change to it is seen.
+
+*Dated addition, 2026-11-18 (session A3), PART 2b STEP 4 RE-PRE-REGISTRATION: `scripts/mc_cl697_basket_r_legs.py` as changed by step 3's rules (c1fe8d08), committed in this commit BEFORE any run of these bytes.* Script sha256 **cc66bd0a5b5759a40b429bbec2774a31f89d1f0999bc5d78e409f5bbcde487ee**: an artifact whose `script_sha256` differs did not run on the pre-registered script. Runs to follow, each citing this commit with `--prereg`:
+- seed 20261119 (fixed) and seed 20261120 (fresh), unplanted;
+- seed 20261119 with each of `--plant-kc-comparator`, `--plant-timing-iid` and `--plant-pool-partial`.
+
+Construction checks only, run before this commit on throwaway draws and no study: the refusal without `--prereg` (exit 2); the B 2 world at rho -0.3, 400 draws, mean member correlation -0.299; and `rev_`'s exposure on a hand series. Any change to the script after this commit is a new pre-registration, never a fix under this one.

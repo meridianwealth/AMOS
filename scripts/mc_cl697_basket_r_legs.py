@@ -2,9 +2,14 @@
 (7c07a50f) left to simulation, each judged through the SHIPPED function it
 will run on.
 
-Pre-registered 2026-11-17 (session A3) BEFORE the first run. The gates and
-decision rules below are not changed after a result is seen (R3). A crash fix
-after the commit is recorded as a fix, with its diff, and changes no gate.
+~~Pre-registered 2026-11-17 (session A3) BEFORE the first run.~~ (struck
+2026-11-18: be87b8c6 joined steps 3 and 4 and was changed after it by the
+crash fix 4e536597; SENT BACK.) RE-PRE-REGISTERED 2026-11-18 (session A3)
+after the step 3 redo c1fe8d08, in its own commit, BEFORE any run of these
+bytes, on seeds 20261119 (fixed) and 20261120 (fresh), neither used before.
+The crash fix is part of these bytes. The gates and decision rules below are
+not changed after a result is seen (R3). A full unplanted run REFUSES without
+--prereg.
 
 THE WORLD (one generator, every study). B members (B = 2, the fx basket; B = 3,
 the US basket), daily, WARM = 200 warm-up bars then N = 1500 development
@@ -31,11 +36,17 @@ STUDY R-2, KILL CRITERIA (shipped `kill_criteria`):
           the bars where NO member is in the market, forced long for every
           member;
   K-b     every member passes alone at C_MEMBER.
-  GATE (NULL world, every rho, both B): a reading is ADMISSIBLE when its
-       pass rate <= the SINGLE reference's mean pass rate + 2 se (it does not
-       loosen the ratified criteria). DECISION: K-a if admissible at every
-       (rho, B); else K-b if admissible everywhere; else NEITHER (refuse,
-       ask). The EDGE world's pass rates are reported and decide nothing.
+  GATE (NULL world): a reading is ADMISSIBLE when its pass rate <= the
+       SINGLE reference's mean pass rate + 2 se (it does not loosen the
+       ratified criteria).
+  ~~DECISION over every grid (rho, B)~~ (struck 2026-11-18, step 3 redo):
+       the grid {0, 0.285, 0.6} x {2, 3} is now REPORTED ONLY at REPS_KC.
+  DECISION, PER RULED BASKET, over its two CELLS at REPS_CELL reps (CELLS:
+       US B 3 at rho 0.316 and 0.285; fx B 2 at rho -0.011 and -0.048):
+       K-a if K-a is admissible at both cells; else K-b if K-b is
+       admissible at both AND its EDGE pass rate >= KB_POWER_FLOOR x the
+       SINGLE's EDGE rate at both; else REFUSE that basket at KC (recorded,
+       never judged). REFUSE is a decision, not a red.
   PLANT --plant-kc-comparator: K-a with the comparator taken from member 0
        alone (the lowest drift): a single-instrument reading standing in.
        RED if its NULL pass rate exceeds the reference + 2 se anywhere.
@@ -49,9 +60,12 @@ mean block 17 as `monte_carlo.DEFAULT_BLOCK`; p = (k + 1) / (P + 1) as
        every (rho, B). DECISION: T-joint unless T-joint fails its size gate,
        or T-within passes its size gate everywhere AND its EDGE power beats
        T-joint's by more than 2 se at every (rho, B); NEITHER if both fail.
-  PLANT --plant-timing-within: the decision forced to T-within. RED if its
-       size breaches the gate anywhere (expected at rho > 0: Kapetanios's
-       condition fails).
+  ~~PLANT --plant-timing-iid~~ (struck 2026-11-18, step 3 redo c1fe8d08:
+       T-within was never shown bad, so it was not a fault plant).
+  PLANT --plant-timing-iid: the decision forced to T-joint with block length
+       1, an i.i.d. permutation, which destroys the signal's own
+       autocorrelation under PERSIST 0.995. RED if its size breaches the gate
+       anywhere.
   CONSTRUCTION CHECK (not evidence): at B = 1 the two readings are the same
        draw and must give identical p-values.
 
@@ -87,6 +101,20 @@ BASIS of each figure (R1):
   single (CL-765's direction). GRID {20, 50, 100, 150, 200}: chosen a priori.
   Reps: chosen a priori for se about 0.01 at a 5% rate (R-2, R-3) and 0.02
   (R-5, run time).
+  ADDED 2026-11-18 (step 3 redo c1fe8d08):
+    CELLS rho: US 0.316 and 0.285, derived from data (AMD LIN COST daily log
+      returns, family_scope.read_closes on the live data/cache, 2016-11-17 to
+      2026-11-17: full 0.316, halves 0.349 and 0.285); fx -0.011 and -0.048,
+      derived from data (EURUSD and CHFZAR, data/cache/fx_candles, 2010-01-04
+      to 2026-10-16: full -0.011, halves +0.013 and -0.048). A negative rho
+      loads the factor +1 / -1 on the two members (B = 2 only).
+    REPS_CELL 2,000: chosen a priori for se about 0.005 at a 5% rate.
+    KB_POWER_FLOOR 0.5: chosen a priori; a reading passing under half the
+      real edges the single reading passes is a refusal in effect.
+    OTHER_RULES gains rev_5 (long when the close is below its close 5 bars
+      earlier) and roc_10: chosen a priori to be UNLIKE the trend station, so
+      the partial-pool plant removes rules that differ from the candidate.
+    REPS_R5 300 (was 150): chosen a priori for se about 0.013 at 5%.
 """
 
 from __future__ import annotations
@@ -110,12 +138,12 @@ from adaptive_apex.research.monte_carlo import DEFAULT_BLOCK  # noqa: E402
 from adaptive_apex.governance.gate_report import write_record  # noqa: E402
 
 R24 = {
-    "red": ["--plant-kc-comparator: K-a against member 0's buy-and-hold; NULL pass rate > SINGLE + 2se anywhere -> RED",
-            "--plant-timing-within: timing decided by T-within; NULL size > 0.05 + 2se anywhere -> RED",
+    "red": ["--plant-kc-comparator: K-a against member 0's buy-and-hold; NULL pass rate > SINGLE + 2se at any grid or cell -> RED",
+            "--plant-timing-iid: timing decided by T-joint at block 1 (i.i.d.); NULL size > 0.05 + 2se anywhere -> RED",
             "--plant-pool-partial: other rules dropped, look still counted; NULL PASSED rate > alpha + 2se -> RED"],
-    "green": ["unplanted: a reading DECIDED for each of R-2, R-3, R-5 under its pre-registered rule; exit 0"],
+    "green": ["unplanted: a reading DECIDED for each of R-2 (per basket, K-a, K-b or REFUSE), R-3, R-5 under its pre-registered rule; exit 0"],
     "same_path": "the same worlds and seeds under every reading; the plants only re-route one reading",
-    "seeds": {"fixed": [20261117], "fresh": "--seed <run day> on demand"},
+    "seeds": {"fixed": [20261119], "fresh": [20261120]},
 }
 
 WARM, N = 200, 1500
@@ -125,11 +153,17 @@ D_EDGE, PERSIST = 0.0008, 0.995
 RHOS = (0.0, 0.285, 0.6)
 BS = (2, 3)
 GRID = (20, 50, 100, 150, 200)
-OTHER_RULES = ("roc_60", "breakout_100")
+OTHER_RULES = ("roc_60", "breakout_100", "rev_5", "roc_10")
 C_SINGLE, C_MEMBER = 0.0012, 0.0018
 ALPHA = 0.05
 PERMS = 500
-REPS_KC, REPS_TIM, REPS_R5 = 400, 400, 150
+REPS_KC, REPS_TIM, REPS_R5 = 400, 400, 300
+#: R-2 DECIDES per ruled basket at its own measured (B, rho), step 3 redo
+#: c1fe8d08: US AMD LIN COST 0.316 (10 y) and 0.285 (low half); fx EURUSD
+#: CHFZAR -0.011 and -0.048 (adverse half). Derived from data (the note).
+CELLS = {"US": (3, (0.316, 0.285)), "fx": (2, (-0.011, -0.048))}
+REPS_CELL = 2000
+KB_POWER_FLOOR = 0.5     # chosen a priori: K-b's EDGE pass >= half the SINGLE's
 RHO_R5 = 0.285
 R5_RESAMPLES = 1000
 OUT = os.path.join(REPO, "artifacts", "mc_cl697_basket_r_legs.json")
@@ -145,7 +179,16 @@ def world(rng, B, rho, edge):
     mu = np.asarray(MU_B[B])[:, None]
     f = _t5(rng, (1, T))
     e = _t5(rng, (B, T))
-    r = mu + SIG * (math.sqrt(rho) * f + math.sqrt(1.0 - rho) * e)
+    # rho < 0 (the fx basket's measured -0.011): the factor loads +1 on
+    # member 0 and -1 on member 1, so corr = -|rho|; defined for B = 2 only.
+    # For rho >= 0 the draws and the formula are the earlier ones exactly.
+    if rho < 0:
+        assert B == 2, "a negative rho is defined for B = 2 only"
+        load = np.array([[1.0], [-1.0]])
+    else:
+        load = np.ones((B, 1))
+    a = abs(rho)
+    r = mu + SIG * (math.sqrt(a) * load * f + math.sqrt(1.0 - a) * e)
     if edge:
         s = np.empty((B, T))
         s[:, 0] = rng.choice((-1.0, 1.0), size=B)
@@ -174,6 +217,11 @@ def rule_exposure(closes, rule):
         L = int(rule[4:])
         out = np.zeros(closes.shape)
         out[:, L:] = (closes[:, L:] > closes[:, :-L]).astype(float)
+        return out
+    if rule.startswith("rev_"):
+        L = int(rule[4:])
+        out = np.zeros(closes.shape)
+        out[:, L:] = (closes[:, L:] < closes[:, :-L]).astype(float)
         return out
     if rule.startswith("breakout_"):
         L = int(rule[9:])
@@ -236,45 +284,72 @@ def kc_basket(exp, closes, cost, comparator_member=None):
     return res.phase1_verdict == "PASS"
 
 
+def _r2_cell(rng, B, rho, edge, reps, plant):
+    """One (B, rho, edge) cell: the pass rates of each reading and the SINGLE
+    reference, with their se. Unchanged in substance from be87b8c6's loop."""
+    n = {"SINGLE": 0, "K-a": 0, "K-b": 0, "K-a-planted": 0}
+    single_trials = 0
+    for _ in range(reps):
+        _, closes = world(rng, B, rho, edge)
+        exp = dev_slice(rule_exposure(closes, "station"))
+        cl = dev_slice(closes)
+        passes = [kc_single(exp[m], cl[m], C_MEMBER) for m in range(B)]
+        n["K-b"] += all(passes)
+        for m in range(B):
+            n["SINGLE"] += kc_single(exp[m], cl[m], C_SINGLE)
+            single_trials += 1
+        n["K-a"] += kc_basket(exp, cl, C_MEMBER)
+        if plant:
+            n["K-a-planted"] += kc_basket(exp, cl, C_MEMBER, comparator_member=0)
+    ref = n["SINGLE"] / single_trials
+    ref_se = math.sqrt(max(ref * (1 - ref), 1e-12) / single_trials)
+    out = {}
+    for k in ("K-a", "K-b") + (("K-a-planted",) if plant else ()):
+        rate = n[k] / reps
+        se = math.sqrt(max(rate * (1 - rate), 1e-12) / reps)
+        out[k] = {"pass_rate": rate, "se": se, "single_ref": ref, "single_ref_se": ref_se,
+                  "admissible": rate <= ref + 2 * math.hypot(se, ref_se)}
+    return out
+
+
 def study_r2(seed, plant):
-    rows, adm = [], {}
+    """The bracket GRID (REPORTED ONLY, 400 reps) and the per-basket CELLS
+    (DECIDE, REPS_CELL reps). Per basket, over both of its cells: K-a if K-a
+    is admissible at both; else K-b if K-b is admissible at both AND its EDGE
+    pass rate >= KB_POWER_FLOOR x the SINGLE reference's EDGE rate at both;
+    else REFUSE (that basket is refused at KC, recorded, never judged).
+    The plant is RED if K-a-planted is inadmissible at any grid or cell."""
+    rows, planted_adm = [], []
     for B in BS:
         for ri, rho in enumerate(RHOS):
             for edge in (False, True):
                 rng = np.random.default_rng([seed, 2, B, ri, int(edge)])
-                n = {"SINGLE": 0, "K-a": 0, "K-b": 0, "K-a-planted": 0}
-                single_trials = 0
-                for _ in range(REPS_KC):
-                    _, closes = world(rng, B, rho, edge)
-                    exp = dev_slice(rule_exposure(closes, "station"))
-                    cl = dev_slice(closes)
-                    passes = [kc_single(exp[m], cl[m], C_MEMBER) for m in range(B)]
-                    n["K-b"] += all(passes)
-                    for m in range(B):
-                        n["SINGLE"] += kc_single(exp[m], cl[m], C_SINGLE)
-                        single_trials += 1
-                    n["K-a"] += kc_basket(exp, cl, C_MEMBER)
-                    if plant:
-                        n["K-a-planted"] += kc_basket(exp, cl, C_MEMBER, comparator_member=0)
-                ref = n["SINGLE"] / single_trials
-                ref_se = math.sqrt(max(ref * (1 - ref), 1e-12) / single_trials)
-                for k in ("K-a", "K-b") + (("K-a-planted",) if plant else ()):
-                    rate = n[k] / REPS_KC
-                    se = math.sqrt(max(rate * (1 - rate), 1e-12) / REPS_KC)
-                    ok = rate <= ref + 2 * math.hypot(se, ref_se)
-                    rows.append({"B": B, "rho": rho, "edge": edge, "reading": k,
-                                 "pass_rate": rate, "se": se, "single_ref": ref,
-                                 "single_ref_se": ref_se, "admissible": ok if not edge else None})
-                    if not edge:
-                        adm.setdefault(k, []).append(ok)
-    if all(adm["K-a"]):
-        decided = "K-a"
-    elif all(adm["K-b"]):
-        decided = "K-b"
-    else:
-        decided = "NEITHER"
+                c = _r2_cell(rng, B, rho, edge, REPS_KC, plant)
+                for k, v in c.items():
+                    rows.append({"set": "grid", "B": B, "rho": rho, "edge": edge, "reading": k,
+                                 **v, "admissible": v["admissible"] if not edge else None})
+                    if k == "K-a-planted" and not edge:
+                        planted_adm.append(v["admissible"])
+    decided = {}
+    for bi, (basket, (B, rhos)) in enumerate(sorted(CELLS.items())):
+        cell = {}
+        for ri, rho in enumerate(rhos):
+            for edge in (False, True):
+                rng = np.random.default_rng([seed, 22, bi, ri, int(edge)])
+                c = _r2_cell(rng, B, rho, edge, REPS_CELL, plant)
+                cell[(rho, edge)] = c
+                for k, v in c.items():
+                    rows.append({"set": "cell", "basket": basket, "B": B, "rho": rho, "edge": edge,
+                                 "reading": k, **v, "admissible": v["admissible"] if not edge else None})
+                    if k == "K-a-planted" and not edge:
+                        planted_adm.append(v["admissible"])
+        ka = all(cell[(rho, False)]["K-a"]["admissible"] for rho in rhos)
+        kb = all(cell[(rho, False)]["K-b"]["admissible"] for rho in rhos)
+        kb_power = all(cell[(rho, True)]["K-b"]["pass_rate"]
+                       >= KB_POWER_FLOOR * cell[(rho, True)]["K-b"]["single_ref"] for rho in rhos)
+        decided[basket] = "K-a" if ka else ("K-b" if kb and kb_power else "REFUSE")
     red = []
-    if plant and not all(adm["K-a-planted"]):
+    if plant and not all(planted_adm):
         red.append("R-2 plant seen: K-a against member 0's comparator loosens the criteria")
     return rows, decided, red
 
@@ -291,28 +366,31 @@ def _sb_indices(rng, shape, n, block):
     return (start_of + (pos - first)) % n
 
 
-def timing_p(pos, ret, rng, joint):
-    """pos[m, t] held into bar t; ret[m, t]. Returns the one-sided p."""
+def timing_p(pos, ret, rng, joint, block=DEFAULT_BLOCK):
+    """pos[m, t] held into bar t; ret[m, t]. Returns the one-sided p.
+    `block` 1 is the --plant-timing-iid fault: an i.i.d. permutation."""
     B, n = pos.shape
     real = float((pos * ret).sum())
     if joint:
-        idx = _sb_indices(rng, (PERMS,), n, DEFAULT_BLOCK)          # P x n
+        idx = _sb_indices(rng, (PERMS,), n, block)                  # P x n
         sims = np.einsum("bpn,bn->p", pos[:, idx], ret)
     else:
-        idx = _sb_indices(rng, (B, PERMS), n, DEFAULT_BLOCK)        # B x P x n
+        idx = _sb_indices(rng, (B, PERMS), n, block)                # B x P x n
         perm = np.take_along_axis(pos[:, None, :].repeat(PERMS, 1), idx, axis=-1)
         sims = np.einsum("bpn,bn->p", perm, ret)
     return (int((sims >= real).sum()) + 1) / (PERMS + 1)
 
 
 def study_r3(seed, plant):
-    rows, size_ok, power = [], {"T-joint": [], "T-within": []}, {}
+    rows, size_ok, power = [], {"T-joint": [], "T-within": [], "T-joint-iid": []}, {}
     construction = []
     for B in BS:
         for ri, rho in enumerate(RHOS):
             for edge in (False, True):
                 rng = np.random.default_rng([seed, 3, B, ri, int(edge)])
                 rej = {"T-joint": 0, "T-within": 0}
+                if plant:
+                    rej["T-joint-iid"] = 0
                 for _ in range(REPS_TIM):
                     r, closes = world(rng, B, rho, edge)
                     exp = rule_exposure(closes, "station")
@@ -320,7 +398,8 @@ def study_r3(seed, plant):
                     ret = dev_slice(r[:, 1:])[:, :N - 1]
                     for k in rej:
                         sub = np.random.default_rng(rng.integers(2**63))
-                        rej[k] += timing_p(pos, ret, sub, k == "T-joint") <= ALPHA
+                        rej[k] += timing_p(pos, ret, sub, k != "T-within",
+                                           block=1 if k == "T-joint-iid" else DEFAULT_BLOCK) <= ALPHA
                 for k, v in rej.items():
                     rate = v / REPS_TIM
                     se = math.sqrt(max(rate * (1 - rate), 1e-12) / REPS_TIM)
@@ -343,7 +422,7 @@ def study_r3(seed, plant):
         + 2 * math.hypot(power[("T-within", B, rho)][1], power[("T-joint", B, rho)][1])
         for B in BS for rho in RHOS)
     if plant:
-        decided = "T-within"
+        decided = "T-joint-iid"
     elif not all(size_ok["T-joint"]):
         decided = "T-within" if all(size_ok["T-within"]) else "NEITHER"
     elif all(size_ok["T-within"]) and within_better:
@@ -421,15 +500,18 @@ def r4_construction(seed, reps=200):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seed", type=int, default=20261117)
+    ap.add_argument("--seed", type=int, default=20261119)
     ap.add_argument("--prereg", default="")
     ap.add_argument("--plant-kc-comparator", action="store_true")
-    ap.add_argument("--plant-timing-within", action="store_true")
+    ap.add_argument("--plant-timing-iid", action="store_true")
     ap.add_argument("--plant-pool-partial", action="store_true")
     ap.add_argument("--only", choices=("r2", "r3", "r5"), default=None)
     ap.add_argument("--artifact", default=None)
     a = ap.parse_args(argv)
-    planted = a.plant_kc_comparator or a.plant_timing_within or a.plant_pool_partial
+    planted = a.plant_kc_comparator or a.plant_timing_iid or a.plant_pool_partial
+    if not planted and a.only is None and not a.prereg:
+        print("REFUSED: a full unplanted run names its pre-registration commit with --prereg")
+        return 2
     out, red, decided = {}, [], {}
     r4_bad = r4_construction(a.seed)
     if r4_bad:
@@ -440,7 +522,7 @@ def main(argv=None):
         out["R-2"], decided["R-2"] = rows, d
         red += rr
     if a.only in (None, "r3"):
-        rows, d, rr, cons, same = study_r3(a.seed, a.plant_timing_within)
+        rows, d, rr, cons, same = study_r3(a.seed, a.plant_timing_iid)
         out["R-3"], decided["R-3"], out["R-3-construction"] = rows, d, cons
         red += rr
         if not same:
@@ -454,7 +536,7 @@ def main(argv=None):
         sha = hashlib.sha256(fh.read()).hexdigest()
     art = {"script_sha256": sha, "prereg": a.prereg, "seed": a.seed, "only": a.only,
            "plants": {"kc_comparator": a.plant_kc_comparator,
-                      "timing_within": a.plant_timing_within,
+                      "timing_iid": a.plant_timing_iid,
                       "pool_partial": a.plant_pool_partial},
            "decided": decided, "studies": out, "red": red, "R24": R24}
     if a.artifact or not planted:
