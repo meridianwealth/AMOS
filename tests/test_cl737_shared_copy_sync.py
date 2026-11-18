@@ -150,6 +150,24 @@ def test_green_a_parent_that_does_not_touch_the_path_names_no_other_base(chain):
     assert (r.state, r.detail, Path(d, PATH).read_bytes()) == (r0.state, "", without)
 
 
+def test_green_a_lone_cr_line_read_two_ways_names_no_other_base(chain):
+    """The route reads its texts in universal-newline mode (a lone CR splits the
+    line), `git show` does not: the same blob read unequal, and the first build
+    named a false base on the real ledger (eb36bc1b). Same blob, no other base."""
+    v1 = V0 + "a line with a lone\rCR inside it\n## Addendum 41\nlanded body\n"
+    v2 = v1 + "## Addendum 42\nanother landed body\n"
+    d, _shas = chain([V0, v1])
+    git(d, "commit", "-q", "--allow-empty", "-m", "touches nothing")
+    parent = git(d, "rev-parse", "HEAD")
+    Path(d, PATH).write_bytes(v2.encode("utf-8"))
+    git(d, "add", PATH)
+    git(d, "commit", "-q", "-m", "v2")
+    universal = lambda t: t.replace("\r\n", "\n").replace("\r", "\n")   # how the route reads
+    Path(d, PATH).write_bytes((v1 + PEER + "\n").encode("utf-8"))
+    r = CG.sync_worktree(d, PATH, universal(v1), universal(v2), history=(d, parent))
+    assert r.detail == "", r
+
+
 def test_green_a_real_conflict_is_still_never_written_with_history(chain):
     """H4: the peer struck a line the commit edits differently."""
     v1 = V0 + "## Addendum 41\nlanded body\n"

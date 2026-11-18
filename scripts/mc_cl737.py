@@ -100,7 +100,11 @@ R24 = {
 
 
 def git(repo, *a, data=None):
-    r = subprocess.run(["git", "-C", repo, *a], input=data, capture_output=True)
+    # git_env (A9 via amos-assistant, 2026-11-18, test_git_env_census SCRATCH_UNSCRUBBED): a throwaway
+    # repository is ceilinged at its own parent; ROOT (the history the windows are cut from) is scrubbed
+    from adaptive_apex.governance import git_env
+    env = git_env.scrubbed() if os.path.abspath(repo) == os.path.abspath(ROOT) else git_env.scratch_env(repo)
+    r = subprocess.run(["git", "-C", repo, *a], input=data, capture_output=True, env=env)
     if r.returncode not in (0, 1):
         raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace')[:200]}")
     return r.stdout.decode("utf-8", "replace")

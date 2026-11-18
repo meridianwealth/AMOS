@@ -257,6 +257,10 @@ BASE_WALK_STOP = 20
 SYNC_REDO = 2
 
 
+def _blob_id(repo: str, commit: str, path: str) -> str:
+    return _text(_git(repo, "rev-parse", "--verify", "-q", f"{commit}:{path}").stdout).strip()
+
+
 def _nb(text: str) -> collections.Counter:
     return collections.Counter(ln for ln in text.split("\n") if ln.strip())
 
@@ -450,11 +454,14 @@ def _sync_once(repo: str, path: str, base_txt: Optional[str],
         psha = _text(_git(h_repo, "rev-parse", "--verify", "-q", f"{parent}^{{commit}}").stdout).strip()
         if psha:
             sha, dist, walked = closest_base(h_repo, path, psha, base, ours)
-            if sha and sha != psha:
+            # the walk's first commit is the path's last change at or before the
+            # parent: the parent's own BLOB under another commit sha, so no other
+            # base. Compared by blob id, not text: the route reads its texts in
+            # universal-newline mode (a lone-CR line splits), `show` does not, so
+            # equal content read unequal on the ledger (eb36bc1b's own landing).
+            if sha and sha != psha and _blob_id(h_repo, sha, path) != _blob_id(h_repo, psha, path):
                 older = show(h_repo, sha, path)
-                # the walk's first commit is the path's last change at or before the
-                # parent: the parent's own text under another sha, so no other base
-                if older is not None and older != base:
+                if older is not None:
                     base = older
                     note = (f"base {sha[:9]}, the commit closest to the copy (distance "
                             f"{dist}, {walked} walked), not the landing's parent")
