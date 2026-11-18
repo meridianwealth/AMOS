@@ -77,6 +77,21 @@ class Entry:
     session_id: Optional[str]
     proc_start: Optional[int]
     entrypoint: Optional[str] = None
+    #: CL-767: the registry's `kind` ("interactive" or "bg"), `jobId` and
+    #: `parkedJobId`, all undocumented (measured 2026-11-17 and 2026-11-18).
+    kind: Optional[str] = None
+    job_id: Optional[str] = None
+    parked_job_id: Optional[str] = None
+
+    @property
+    def parked(self) -> bool:
+        """CL-767: an INTERACTIVE terminal the registry records as parked on a
+        background job: it displays that job and holds no tool calls of its
+        own. Read by the field's presence, never by matching the job id: on
+        2026-11-18 the daemon respawned the job 30 s after the terminal parked
+        (25584 parked on a8cd58dd, the live job 4d40a3f0), so equality misses
+        the case it is for."""
+        return bool(self.parked_job_id) and self.kind != "bg"
 
     @property
     def generated(self) -> bool:
@@ -129,7 +144,9 @@ def read_registry(sessions_dir: str = SESSIONS_DIR) -> Tuple[List[Entry], List[s
         except (TypeError, ValueError):
             ps = None
         entries.append(Entry(name, pid, d.get("name") or None, d.get("nameSource"),
-                             d.get("sessionId"), ps, d.get("entrypoint")))
+                             d.get("sessionId"), ps, d.get("entrypoint"),
+                             kind=d.get("kind") or None, job_id=d.get("jobId") or None,
+                             parked_job_id=d.get("parkedJobId") or None))
     return entries, unread
 
 
@@ -272,10 +289,13 @@ def observed(entries: Sequence[Entry], chain: Sequence[int],
 
 
 def namesakes(name: str, entries: Sequence[Entry], alive_f: Callable[[Entry], bool] = is_alive,
-              *, besides: Optional[Entry] = None) -> List[Entry]:
-    """The LIVE entries whose declared name is `name`, other than `besides`."""
+              *, besides: Optional[Entry] = None, parked: Optional[bool] = None) -> List[Entry]:
+    """The LIVE entries whose declared name is `name`, other than `besides`;
+    with `parked` True or False, only the parked viewers or only the others
+    (CL-767); None keeps every one, as before."""
     return [e for e in entries if e.declared and e.name == name and alive_f(e)
-            and not (besides is not None and e.pid == besides.pid and e.file == besides.file)]
+            and not (besides is not None and e.pid == besides.pid and e.file == besides.file)
+            and (parked is None or e.parked == parked)]
 
 
 @dataclass
@@ -336,7 +356,18 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
         r.detections.append(f"declared {session!r} from the session named {o.name!r} (pid {o.pid}){held} "
                             f"- 28.F(iii): detected, not prevented")
         return r
-    others = namesakes(o.name, entries, alive_f, besides=o)
+    # CL-767: a terminal parked on a background job is a VIEWER, not a second
+    # window doing work, so it does not count toward the refusal of a session
+    # that is not itself parked. It stays NAMED. A parked terminal that acts
+    # counts every namesake: if it works while the bg session lives, it is the
+    # one refused.
+    viewers = [] if o.parked else namesakes(o.name, entries, alive_f, besides=o, parked=True)
+    others = namesakes(o.name, entries, alive_f, besides=o,
+                       parked=None if o.parked else False)
+    if viewers:
+        r.detections.append(f"{len(viewers)} terminal(s) named {o.name!r} parked on a background job "
+                            f"({', '.join(f'pid {e.pid} on job {e.parked_job_id}' for e in viewers)}): "
+                            f"a viewer, not counted as a second session (CL-767)")
     if others and refuse_namesakes:
         r.refusal = (f"REFUSED under {CLAUSE}, as amended by ledger addendum 1147 (CL-656): "
                      f"{len(others)} other live session(s) also run as {o.name!r} (pid "
