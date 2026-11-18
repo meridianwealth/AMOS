@@ -105387,3 +105387,52 @@ RULINGS: none owed. Every row here is class `eng`; CL-512's classification was r
 FILES. `scripts/mc_rl023_forward_expectation.py` and `adaptive_apex/governance/salted_hash_scan.py` (4c58fa2d); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (20fcda2e, d15ee993); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (c29aa084, 96e071f4); vault `05-build/open-items.md` (6852f05c, 7733d48d, 3545b2ef); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+## Addendum 1298 — F74 / CL-322 RULED (O1: R-24 (c) binds every research note) and FIXED, CL-835 FIXED, both FOLDED: 63 notes restate their own grades, a landing report names a cited note lacking a leg, and the notes ratchet is measured down from 2 to 72
+
+Session A6, worktree wt-A6, 2026-11-18. Follows addendum 1297.
+
+**CL-322 (the gap, R3).** `tests/test_r24_proposal_legs.py` pinned `NOTES_NONCONFORMING_BASELINE = 2`, *"Measured
+2026-10-03, the day the pin was written: of three notes under research/"*. It was never re-measured as `research/`
+grew to 455 notes, so the test read red on every close (122 nonconforming at 3b50b83e).
+
+What was built, in order, each its own commit:
+- **Plan:** `research/R-F74-cl322-cl752-plan.md`, e5334965.
+- **Step 1, 94c963d8:** 63 notes that grade their sources in a LATER table column each gain a dated restatement of
+  their OWN grades in a first-column table, copied from their Source and Grade columns with the line cited. No source
+  was added and none regraded. Prose-form and legend grades were not copied.
+- **Step 3, f13605ca:** `r24_conformance.cited_note_findings`, printed by `tools/verify_citations.py` at drill
+  step 19, names every cited research note that lacks a leg. It reports and gates nothing.
+- **0878ee8c:** my own two pre-registrations gained dated post-run legs. The O5 one was the 74th note at HEAD,
+  committed after the ratchet; that was my error, now corrected.
+
+Re-measured with `tools/r24_conformance.survey`: **455 notes, 72 nonconforming**, so the literal moves DOWN to 72.
+What the mechanism does that the check does not require: the landing report names the note at the moment it is
+cited, so a new note that lacks a leg is seen at drill step 19, not later as a count that moved.
+
+**The scope question, taken through the four steps before it was asked.**
+1. Break-test of each option alone: O1, O2, O3 and O4.
+2. A no-shell research leg (SHELL USED: no). Cochrane ch. 14 and ch. V, A; Kaplow 1992, A-, arguing for a bright line.
+   Strathern was re-graded B and Campbell withdrawn, both by dated correction.
+3. Refinement to O5, declared kind.
+4. Two pre-registered replays:
+   - `research/R-CL322-scope-prereg.md` (1b3fe51f) to results 6f38889b: the overturn FIRED. The heading classifier
+     agreed with a blind reading on 10 of 20.
+   - `research/R-CL322-o5-prereg.md` (0161d112) to results 30037003: two blind labellers on 40 seeded notes,
+     **Cohen's kappa 0.554**, against the pre-registered 0.6. All 5 disagreements change what O5 binds. So O5 was
+     rejected by its own rule, and O1 was recommended.
+
+**CL-835 (logged through the door, K05, vault 810f10be, door lines 299cb845; built 34284754).** `read_r24` returned any
+`R24` literal as parsed, and `conforms` called `.get` on it. `scripts/mc_f168_falling_rule.py` (A5, 4cf4dd57) declares
+`R24` as a string, which crashed the whole R-24 census. A non-dict literal now reads as malformed and names its type.
+`tests/test_r24_landing_check.py`: 8 collected, 8 passed. A5 still owes a dict `R24`, routed via amos-assistant.
+
+**Folded** in b22b409c, with Status cells FIXED at vault fd2fb543. The unfolded ratchet goes from 104 to 103, pinned
+at fd2fb54 (left: CL-322; CL-835 arrived and folded inside the window). `test_one_register.py`: 19 collected, 19
+passed. `test_r24_proposal_legs.py`: 3 collected, 3 passed.
+
+RULINGS: CL-322 RULED by Hussain, 2026-11-18, *"recommendation taken for cl 322"*: R-24 (c) binds EVERY research note (O1), with the notes' own grades restated and the landing report; declared kind (O5) is rejected on its pre-registered kappa.
+
+FILES. `tools/r24_conformance.py`, `tools/verify_citations.py`, `tests/test_r24_landing_check.py` (34284754, f13605ca); `tests/test_r24_proposal_legs.py` and 63 notes under `research/` (94c963d8, 0878ee8c); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (b22b409c); `research/R-F74-cl322-cl752-plan.md`, `research/R-CL322-scope-prereg.md`, `research/R-CL322-scope-results.md`, `research/R-CL322-o5-prereg.md`, `research/R-CL322-o5-results.md`; vault `05-build/open-items.md` (fd2fb543); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: scripts/mc_f168_falling_rule.py declares R24 as a string and still owes a dict, which is A5's — `LIMIT — routed to A5 by amos-assistant (CL-835)`
