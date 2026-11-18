@@ -280,3 +280,43 @@ to CL-59 R1's breadth measure:**
 **What would change it:** step 4 showing that a correctly built within-member n_eff changes the
 T-R3 verdict's coverage materially at our pool shapes (2 to 3 members, 3 to 15 fills each). Then
 n_eff belongs IN T-R3, by §46.3, and N4 becomes a gate-change proposal.
+
+## 5. S1-3 n_eff — STEP 4 of four, PRE-REGISTERED. The simulation is committed with this section BEFORE its first run (2026-11-18 ~22:35Z)
+
+**Script:** `scripts/mc_s13_neff.py`. It is compile-checked only and has NOT been run. Its
+docstring carries the model and its `R24` literal carries the decision.
+
+**The model.** A pool's per-fill shortfalls carry a member effect with intraclass correlation
+ρ_w (Kish's object). The members' returns carry a cross-correlation ρ_r (N1's object), which by
+construction does not enter the shortfall.
+
+**Three 95% intervals on the mean shortfall, scored by coverage:**
+
+- RAW, T-R3 today;
+- N1, live-review's widening by ρ̂_r from 54 return days;
+- KISH, widening by the within-member ANOVA ICC, truncated at 0.
+
+**Figures, each with its basis (R1):**
+
+| figure | value | basis |
+|---|---|---|
+| seeds | 7, 11, 767, 31117 | the usual |
+| draws per cell | 4,000 | a priori: SE ≈ 0.0035 at 0.95 |
+| pool shapes (m members × k fills) | 2×15, 3×10 | the leading pools' member counts, scaled to n = 30 |
+| ρ_w | 0, 0.05, 0.10, 0.30 | a priori. Today's paper shortfalls have zero dispersion (`containment.py`: *"every paper shortfall is the same number and s^2 = 0"*), so ρ_w cannot be measured |
+| ρ_r | 0, 0.57, 0.74 | LF04.09's CHF pair |
+
+**Hypotheses:**
+
+- **Plant first:** RAW at ρ_w 0.30 (2×15) must cover < 0.90. If not, the model does not reach
+  clustering and no verdict is read.
+- **H1:** RAW coverage at ρ_w 0 is ≥ 0.93 for every ρ_r. Return correlation does not hurt T-R3.
+- **H2:** N1 at ρ_w 0, ρ_r 0.74 covers ≥ 0.98 (it discounts with no cause). N1 at ρ_w 0.30,
+  ρ_r 0 equals RAW within 0.01 (it repairs nothing).
+
+**Decision, pre-registered:**
+
+- If the plant is RED and H1 and H2 hold on every seed, N1 stays dropped.
+- **Overturn of §4.4:** if RAW coverage at ρ_w 0.10 is < 0.90 at either shape, the
+  recommendation moves. n_eff (Kish, within-member) then belongs IN T-R3, by §46.3, as a
+  gate-change proposal, not as an S1-3 reader change.
