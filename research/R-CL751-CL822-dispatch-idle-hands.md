@@ -82,11 +82,11 @@ nothing is delayed that could have been built.
 
 ## Research, graded
 
-| Source | Grade | Finding | Scope |
+| Grade | Source | Finding | Scope |
 |---|---|---|---|
-| Harchol-Balter, *Performance Modeling and Design of Computer Systems*, Cambridge UP 2013, ch. on work-conserving scheduling | A (textbook result, replicated across queueing literature) | a non-idling (work-conserving) policy never leaves a server idle while work it may do is waiting; idling policies only win with setup costs or future-arrival knowledge | servers, not people; the "work it may do" here is a READY cluster held by order, which a work-conserving rule would prefer to research that cannot advance |
-| Rubinstein, Meyer and Evans 2001, *J. Exp. Psychol.: Human Perception and Performance* 27(4), 763-797 | A (peer-reviewed, replicated task-switching cost) | switching between tasks costs time beyond each task's own | **argues the other way** against handing a session a cluster it may have to drop: a held-back hand is kept by the same session when ALONE closes, so no switch; a ruling-blocked research hand is the one that forces a switch at station 3 |
-| Graber, Franklin and Gordon 2005, *Arch. Intern. Med.* 165(13), 1493-1499 | A | premature closure is the commonest cognitive error | why the differential above keeps G1' and G2' with their evidence |
+| A | Harchol-Balter, *Performance Modeling and Design of Computer Systems*, Cambridge UP 2013, ch. on work-conserving scheduling | (textbook result, replicated across the queueing literature) a non-idling (work-conserving) policy never leaves a server idle while work it may do is waiting; idling policies only win with setup costs or future-arrival knowledge | servers, not people; the "work it may do" here is a READY cluster held by order, which a work-conserving rule would prefer to research that cannot advance |
+| A | Rubinstein, Meyer and Evans 2001, *J. Exp. Psychol.: Human Perception and Performance* 27(4), 763-797 | (peer-reviewed, replicated task-switching cost) switching between tasks costs time beyond each task's own | **argues the other way** against handing a session a cluster it may have to drop: a held-back hand is kept by the same session when ALONE closes, so no switch; a ruling-blocked research hand is the one that forces a switch at station 3 |
+| A | Graber, Franklin and Gordon 2005, *Arch. Intern. Med.* 165(13), 1493-1499 | premature closure is the commonest cognitive error | why the differential above keeps G1' and G2' with their evidence |
 
 Decided on A; nothing leans on B or C.
 
@@ -98,6 +98,8 @@ Decided on A; nothing leans on B or C.
   batch.
 - **Research**: work-conserving order (A) agrees with preferring a held-back READY cluster; task switching (A)
   agrees with not handing a dead-end hand.
+
+**Agreement:** the three legs agree that a hand must carry work the session can advance: the code (CL-751, CL-822 evidence) hands dead-end research, the vault rows ask for it to stop, and the work-conserving result (A) prefers the held-back READY cluster. They DISAGREE on one point, the outside-batch offer: CL-751 asks for it and R-CL658-1 (ratified) forbids it. The ruling governs, so those clusters are named and never handed. The simulation (D) agrees with the measurement: OLD hands dead-end research where NEW hands none.
 - **Disagreement, and why:** CL-751's own text asks for outside-batch clusters to be OFFERED; the ruling says
   never. Cause: the row was written before the ratification was read against it (a stale reading, not a stale
   ruling). Reconciled: named, not handed.

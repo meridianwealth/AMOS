@@ -106597,3 +106597,80 @@ claim is granted. It is WAITING behind A5's ALONE claim on F21.
 RULINGS: CL-851 RULED by Hussain, *"yes"* (option (a), ledger note 93827a16).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code.
+
+## Addendum 1322 — F160 / CL-751, CL-822 BUILT: the dispatcher no longer hands research that is already on record, names the ALONE hold when an ALONE cluster stops the batch, and names the ready clusters outside the batch without handing them (session A5, worktree wt-A5, 2026-11-18)
+
+**The gaps (R3), named before the build** (`research/R-CL751-CL822-dispatch-idle-hands.md`, bc17b335).
+- **CL-751.** `adaptive_apex/governance/dispatcher.py` `pick_next`: *"When no batch cluster is ready, the first
+  ruling-blocked one is offered RESEARCH ONLY"*. Nothing in the function read whether that research was done.
+  F115's note `research/R-F115-basket-paper-route.md` cites its only open row, CL-401, and it was still offered.
+- **CL-822.** In the same function, `if research:` came before `if held_back:`. So when a building ALONE cluster
+  held back every READY cluster, the pick was a ruling-blocked cluster and printed a ruling as the reason.
+- **CL-751's second half** (offer buildable clusters outside the batch) is R-CL658-1, RATIFIED in the dated note
+  under addendum 1151: *"the dispatcher never hands outside it."* By R2 it is not re-asked. What is built within
+  that ruling is to NAME those clusters, never to hand them.
+
+**What is built** (58d1ca4e).
+- `researched_clusters` and `cites_row`, both pure. A ruling-blocked cluster counts as researched only when
+  EVERY open row is cited, by its own id, in a note recorded on its hand (`fix_loop.hand_research`).
+- The test is per row, so a row that joined after the note re-opens the offer. Measured on the live stores:
+  F11's CL-782 is uncited, so F11 is still offered. A note missing from the live root counts as absent.
+- `pick_next` skips a researched cluster and names its notes and the rulings it waits on. It offers a held-back
+  READY cluster, under the build-order hold with the ALONE cluster named, before any ruling-blocked research.
+- `Pick.outside` names every READY cluster outside the batch, in build order: in `render`, and in the why when
+  nothing is handed, for amos-assistant to put to Hussain.
+- The research record is `fix_loop.recorded_notes`. The two tool routes pass it in as `read_world(notes=...)`.
+  The dispatcher never imports it, because the dispatcher is in the alerts and executor loops' closure (CL-731)
+  and the census follows lazy imports. A test pins this.
+- `render`'s no-batch line now reads "ratified".
+
+**What the mechanism does that the check does not require.**
+- The researched test is per row, not per cluster.
+- The skip line carries the evidence (the notes and the rulings), so a wrong skip is visible.
+- The outside list rides on the submit's own NEXT line, which already reaches amos-assistant (CL-667).
+
+**Measured** (derived from data; live root, `research/measure_cl751_researched_blocked.py`).
+- Batch B-6b. 9 unfinished ruling-blocked batch clusters, 2 of them with a recorded note.
+- `tools/dispatch.py next` after the build names 10+ READY clusters outside B-6b, among them
+  F14-VENDOR-FETCH-AND-TIME and F193-GATE-MEASUREMENT-UNCALLED.
+
+**Simulation.** `scripts/mc_cl751_822_idle_hands.py`, I1-I6 pre-registered in the note. GREEN on the 40 fixed
+seeds (2000 worlds) and on fresh seed 777001. Record: `artifacts/mc_cl751_822_idle_hands.json`.
+- OLD (the HEAD 31eaf1ab pick, the plant): 319 research hands on researched clusters, and 734 of 782 ALONE worlds
+  that did not name the hold.
+- NEW: 0 and 0. Zero outside-batch hands. I5: 309 worlds with neither condition, 0 differences.
+
+**Timing, stated.** The note and its pre-registration were written before any code. Their commit landed after
+the code edits had begun: the first commit attempt hung on a shell error and never ran. The invariants were not
+changed, and the gate was first run after both commits.
+
+**Tests.**
+- `tests/test_cl751_822_dispatch_reason.py`: new, 24 collected, 24 passed. On HEAD, the 2 plants passed and 19
+  failed.
+- `test_cl658_live_dispatcher.py` and `test_cl667_dispatch_on_submit.py`: 114 collected, 114 passed (unchanged
+  files).
+- Focused (`tools/suite_time.py focused`, loop census added): 552 collected, 551 passed.
+- The one failure is
+  `tests/test_cl682_research_carry.py::test_the_release_tool_refuses_without_a_note_and_records_a_stated_reason`.
+  It also fails on HEAD bytes and at 1490f7b5^. Its cause: the test stubs `AS.close`, but since 3da5a55c (CL-756)
+  the release branch calls `AS.release`. The door row for it is drafted, and the door refused it for want of an
+  owner (addendum 773). It is with amos-assistant to log with a free owner.
+
+**Drill step 23.** The first commit hung because I put a bare `cat >` in front of a heredoc. Fix: write commit
+messages with the Write tool, never a shell redirect.
+
+RULINGS: none. CL-751's outside-batch half is answered by R-CL658-1, ratified (note under addendum 1151).
+Choosing the held-back cluster before ruling-blocked research is engineering: the old order came with CL-670's
+build (ea06b2b1), and no ruling set it.
+
+FILES. `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/health/fix_loop.py`, `tools/dispatch.py`,
+`tools/close_queue.py`, `tests/test_cl751_822_dispatch_reason.py`, `scripts/mc_cl751_822_idle_hands.py`,
+`artifacts/mc_cl751_822_idle_hands.json` (58d1ca4e); `research/R-CL751-CL822-dispatch-idle-hands.md`,
+`research/measure_cl751_researched_blocked.py` (bc17b335); `MILESTONE_LEDGER.md` (this addendum).
+
+**F160's LEFTOVERS** (A5, 2026-11-18).
+
+LEFTOVERS: buildable clusters outside the batch are named and never handed — `LIMIT — R-CL658-1 is ratified, and the batch is Hussain's act`
+LEFTOVERS: research notes committed before CL-682 and never recorded on a hand are not read (F08's three notes) — `LIMIT — recording is CL-682's route, and an unread note errs toward re-offering`
+LEFTOVERS: a citation is not a reading of a note's depth — `LIMIT — the skip line names the notes, so a wrong skip is visible`
+LEFTOVERS: the stale AS.close stub in test_cl682_research_carry.py reds closes that select it — `LIMIT — door draft with amos-assistant for an owner, not this cluster's mechanism`
