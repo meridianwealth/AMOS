@@ -1047,3 +1047,114 @@ CL-59.
   planted roster with a planted delisting, through `delisted_join`'s seam).
 - RED: a crypto replay whose `survivorship_bound` reads `0` instead of `None`.
 - GREEN twin: the same paths, healthy.
+
+---
+
+## Part 2 — `candidate_basis` DERIVED, not declared (G3) (written 2026-11-18 16:25Z, session A1)
+
+Research and design only. No code is written until the F199 claim is taken, and the claim is
+blocked by CL-59. This Part opens no ruling.
+
+### Route (R4), with each claim's file and quote
+
+1. **The claim.** The replay's selection-leak guard reads a value the caller asserts. It does not read
+   the selection that happened. `scripts/loop_background.py:2559` passes
+   `candidate_basis="pre-registered",` for every judged row, the station rows included.
+   `pit_replay.replay_window` then refuses only when that literal is `"full-series"`
+   (`adaptive_apex/research/pit_replay.py:236`). So the guard can never fire on the loop's own path.
+   **Answered at step 2 (the docstring):** `pit_replay.py`'s own module text says *"a replay
+   must carry where its candidate came from"*, and a literal does not carry it.
+2. **Where the replayed candidate comes from, read from the code.** (a) A POINT is
+   `fs.cell_convention(rs, family, sym, hunt_iv, _conventions()).candidate`
+   (`loop_background.py:4156`): the convention in force, fixed before this judgement. (b) A STATION
+   is `station_doors.build` over the convention's whole grid. Its merge reads *"the members' GROSS
+   label-filtered returns on the DEVELOPMENT span (ruled)"* (`station_doors.py:152-153`, and
+   `span = dev_n if merge_span == "development" else len(filtered_dates)` at :196). The replayed
+   station is therefore **dev-chosen**: its bets are a function of development returns. It is not
+   "pre-registered" as the loop's literal says.
+3. **A second finding (clause (a), two owners contradict).** `spec_ensemble.Station.record()`
+   writes `"merge_window": "development",` and `"merge_line": MERGE_LINE,` as CONSTANTS
+   (`adaptive_apex/research/spec_ensemble.py:355-356`). `station_doors.build` does accept
+   `merge_span="full"` and `line=`, and `scripts/mc_f12_station.py:108` plants `k["merge_span"] = "full"`.
+   A full-span station's record would therefore still say "development". The fact a derived
+   basis would read is itself a declaration, not a measurement. Live exposure today: none
+   (`merge_span="full"` appears only in the F12 gate's plant, by Grep over `*.py`). The derivation
+   below must not stand on that constant.
+
+### Check what exists (S3)
+
+`tools/capability_inventory.py --check candidate_basis` names only `research/pit_replay.py`.
+`creation_form.py:111` and `judge.py:133` use the same WORD for a different object: the §E form's
+provenance and g4's return basis. They are not reused, and that collision is noted so the build does
+not conflate them.
+
+### Differential
+
+- **G3a: the literal is wrong for stations.** The evidence is item 2(b). If this were all, mapping
+  station→"dev-chosen" would close it.
+- **G3b: the guard cannot see a selection leak at all, whatever the literal says,** because nothing
+  links the basis to the object that was selected. The evidence is item 3: even the station's own
+  record states its window as a constant.
+- **What separates them:** a planted full-span station. Under G3a alone it passes as
+  "dev-chosen". Under a derivation from the BUILD's own span it is refused. G3b is the gap, and G3a
+  is one symptom of it.
+
+### Gap (R3)
+
+**Missing:** a derivation of the replayed candidate's basis from the selection actually
+performed. **Today:** every replay row says "pre-registered". The `"full-series"` refusal is
+unreachable from the loop, and a station selected on the full span would be recorded as a
+development-span, pre-registered object.
+
+**What the mechanism does that no check requires:** it makes the basis a fact about the object
+replayed, carried from the build into the record, rather than a declaration. The station record's
+`merge_window` and `merge_line` stop being constants.
+
+### Design (no code before the claim)
+
+1. `station_doors.StationBuild` carries `merge_span` and `merge_line` as built.
+   `Station.record()` writes them from the build, not from constants. The defaults are unchanged,
+   so every existing record's bytes are unchanged for a development build.
+2. `pit_replay.derive_basis(candidate, *, station_record, convention_candidate)` returns:
+   - `"dev-chosen"` for a station whose record says `merge_window == "development"`;
+   - `"full-series"` for a station whose record says anything else. `replay_window` already
+     REFUSES this;
+   - `"pre-registered"` for a point equal to the convention-in-force candidate;
+   - `UNDERIVABLE` (refused, the block's state) for a point that is NOT the convention candidate.
+     No basis can be asserted for it.
+3. `replay_judged` derives the basis and takes no literal. The loop's `candidate_basis=` argument
+   is retired by identity. The block records `basis_derived_from` (the record field or the
+   convention version it read).
+4. **Record-only stays (CL-721 ruling kept).** Nothing in the block decides.
+
+**Kept OUT, deliberately.** WHEN the convention was fixed relative to the window is CL-59's
+admissibility (R1, with Hussain). The basis says HOW the candidate was chosen, and admissibility says
+WHEN. Folding one into the other would re-open CL-59 inside a build (break-test item: a settled
+ruling it re-opens).
+
+### Classification, pre-mortem, plants
+
+- **Classification:** record-only. There is no new number in a decision path, no money, venue,
+  universe or compliance impact, and no append-only rewrite. Inside the delegation interval.
+- **Pre-mortem:** (i) a station built elsewhere (a gate or an MC) records `merge_window` from
+  the build, and a test pinning the old constant moves. Find those first by Grep over `merge_window`.
+  (ii) A point candidate legitimately differs from the convention candidate through a scope merge
+  (CL-671), and UNDERIVABLE then fires on healthy rows. `fs.cell_convention` is already the scoped
+  candidate (`loop_background.py:4156`), so compare against that and never the pristine book.
+- **Plants (written before the fix, run on HEAD to fail):** RED: a `merge_span="full"` station is
+  replayed, and HEAD records "pre-registered" and replays it. RED: a point off the convention is
+  replayed as "pre-registered". RED: `Station.record()` of a full-span build says "development".
+  GREEN twins: a development station → "dev-chosen", and the convention point → "pre-registered".
+
+### Research leg
+
+Graded sources are already in this note, Part 1's table. White (2000), *Econometrica*, is grade A:
+*data reuse* is a selection mechanism distinct from a rule that reads later bars, which is why G3 is
+kept apart from G1. Addendum 454's measurement is grade D, our own: a full-series candidate moved 36 of
+48 cells and took 2 passes from 0. No new external claim is made here. The derivation is bookkeeping,
+not a statistical choice, so no simulation is owed (drill step 13: no figure, threshold or policy moves).
+
+**Agreement:** the code (the station merges on development returns), the vault (CL-58's ruled
+lookahead proof and CL-721's record-only ruling) and the research (White: selection is its own leak)
+agree that the basis must be stated. They DISAGREE on where it lives. The code states it as a constant
+in two places, the loop literal and the record constant, and those are the gap.
