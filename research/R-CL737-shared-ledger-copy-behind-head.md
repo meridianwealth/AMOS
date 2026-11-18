@@ -798,3 +798,26 @@ The only failures printed: `FAIL: seed 7: H1 lost 15 line(s), 0 marker(s)` and `
 - **CL-820** (`committed_raw`, 9d83837d) is kept through every path.
 
 **Provisional (self-resolved, to amos-assistant with this break-test):** section 17's reading that H1's first RED was the gate's accounting, so the H1 overturn was not taken. The H6b overturn above IS taken.
+
+## 19. Dated addition, 2026-11-18 ~16:30Z: the build (D1 streamed, D2, D3 redo-only, D4), and the first `--shipped` run: every NEW gate held; one PLANT read GREEN, repaired by the pre-registered route before any verdict is read
+
+**Ruling recorded.** Section 17's reading (H1's first RED was the gate's own scoring) is CONFIRMED by Hussain, "recommendation taken for f87-1,58,722,737-h1", in ledger note abc46336.
+
+**The first `--shipped` run** (seeds 7, 11, 737, 31117, the shipped `sync_worktree` with `history`), record `artifacts/gate/mc_cl737_shipped1_plant_green.json`:
+- H1 lost 0 lines on every seed, and its plants were caught 30/30 each.
+- S3L.new and S3U.new held all in 15/15 on every seed, under REDO-ONLY D3 (no lock around the merge). This is H5 re-scored, as section 18 required.
+- The only failures: `plant S3L.today not RED (holds-all 1.0)` on all four seeds.
+
+**Why the plant read GREEN.** The gate's TODAY arm calls `CG.sync_worktree`, which is now the BUILT function and redoes a RACED sync by default. Under `--shipped`, "today" was therefore no longer today. The S1, S2 and S6 plants stayed RED only because TODAY passes no `history`.
+
+**Repair (section 16: "A plant reads GREEN: the scenario does not measure what it claims. It is repaired by a dated correction here before any verdict is read").** TODAY passes `redo=0` when the shipped signature has it, and no `history`. That is the pre-build sync exactly. No NEW gate, threshold or scenario moves. This section's commit carries the correction; the `--shipped` re-run cites it.
+
+**H6b on the SHIPPED walk** (`commit_guard.closest_base`, streamed; scratch measurement on this tree's real ledger history, parent d5efdabe, while two other runs loaded the machine; two repeats each):
+
+| Copy | Walked | Seconds |
+|---|---|---|
+| current | 1 (distance 0 stops it) | 0.24, 0.32 |
+| 3 path-commits behind | 4 | 0.61, 0.66 |
+| current + a peer's line | 21 | 1.74, 1.70 |
+
+All are under the 5 s ceiling.

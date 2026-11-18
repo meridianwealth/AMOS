@@ -201,6 +201,12 @@ def closest_base(repo, path, parent, parent_txt, ours_txt, k=K, stop=None):
 # ---------------------------------------------------------------------------
 
 def today(repo, path, base_txt, committed_txt, parent, **_):
+    # CORRECTION 2026-11-18 (note section 19): after the build, the shipped function REDOES on
+    # RACED by default, so TODAY's arm passes redo=0 (and no history) to stay the pre-build sync.
+    # Without it the S3L plant read GREEN under --shipped: the plant measured the build, not today.
+    import inspect
+    if "redo" in inspect.signature(CG.sync_worktree).parameters:
+        return CG.sync_worktree(repo, path, base_txt, committed_txt, lock_timeout=5, redo=0)
     return CG.sync_worktree(repo, path, base_txt, committed_txt, lock_timeout=5)
 
 
