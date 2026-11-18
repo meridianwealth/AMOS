@@ -179,13 +179,15 @@ FAMILY_SHAPE = {
     "opex_week": "calendar",
     "nr7_close": "breakout",
     "abnormal_drop": "stretch",
+    "abnormal_fall_fx": "stretch",       # CL-777 (2026-11-18): the same shape on currencies
 }
 
 #: The provisional part of version 2, named so no reader takes it as ruled.
 PROVISIONAL_SHAPES = frozenset({"aux_trend", "lead_lag", "aux_extreme",
                                 "volume_spike", "vrp_timing", "low_vol_rank",
                                 "rsi2_trend", "intraday_momentum",
-                                "opex_week", "nr7_close", "abnormal_drop"})
+                                "opex_week", "nr7_close", "abnormal_drop",
+                                "abnormal_fall_fx"})
 
 #: Each shape's bias direction (the 2026-10-09 key ruling: version 2
 #: "records each shape's bias direction"). CHOSEN A PRIORI from each shape's
@@ -249,7 +251,9 @@ FAMILY_THEME = {
         # fast end (R-CL473-1, PROVISIONAL)
         "rsi2_trend",
         # CL-577 (2026-11-06): a fall stretched from its own recent mean (R-CL577-1)
-        "abnormal_drop")},
+        "abnormal_drop",
+        # CL-777 (2026-11-18): the same stretched fall, on currencies (R-CL577-1)
+        "abnormal_fall_fx")},
     # ~~aux_extreme: short_term_reversal~~ -- moved 2026-10-13 by the B1
     # break test (see FAMILY_SHAPE): distinct from every capped theme's
     # positions, a market-state read like the VRP.

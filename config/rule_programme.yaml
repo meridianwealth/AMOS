@@ -238,11 +238,11 @@ candidates:
     structure: "a bar below its 63-day mean less k sd, held one day, on currencies"
     family: abnormal_fall_fx
     theme: short_term_reversal
-    state: OPEN
+    state: ADMITTED
     dated: "2026-11-18"
     markets: [fx]
     intervals: ["1d", "8h"]
-    evidence: "wave 3 pre-registration; abnormal_fall_fx; Caporale & Plastun 2020 JES (k = 2, five pairs, no costs). Dated 2026-11-18, after the bench: 1d ADMIT (breadth +0.763, cost Sharpe 0.53), 8h ADMIT (breadth +0.627, cost Sharpe 0.91, phi 0.43 with its daily form), records artifacts/rule_programme_wave3_2026-11-18/bench; stays OPEN until wired (rule_programme.wiring_gaps), 4h refused below"
+    evidence: "wave 3 pre-registration; abnormal_fall_fx; Caporale & Plastun 2020 JES (k = 2, five pairs, no costs). Dated 2026-11-18, after the bench: 1d ADMIT (breadth +0.763, cost Sharpe 0.53), 8h ADMIT (breadth +0.627, cost Sharpe 0.91, phi 0.43 with its daily form), records artifacts/rule_programme_wave3_2026-11-18/bench; ADMITTED and wired the same day (rule_library.ADMITTED_SCOPE, rule_programme.wiring_gaps empty), 4h refused below"
   - id: RP-abnormal-fall-subday
     structure: "a sub-day bar below its 63-day mean less k sd, held one day, on crypto"
     family: abnormal_fall_subday

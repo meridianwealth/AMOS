@@ -137,6 +137,12 @@ admissions:
     ruled: "2026-11-06"
     ruling: "R-CL577-1, ledger addendum 1091"
     tests: "whether a daily fall below mean less 1.5 sd rebounds over three days on crypto (Caporale & Plastun 2020), the sign the largest coins' daily momentum argues against"
+  # CL-777 (2026-11-18, session A3): wave 3. Bench records under artifacts/rule_programme_wave3_2026-11-18/.
+  - family: abnormal_fall_fx
+    theme: short_term_reversal
+    ruled: "2026-11-18"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's fall below its 63-day mean less 2 sd reverses over the next day on daily and 8h bars (Caporale & Plastun 2020, JES), the sign the same authors' 2018 FX paper argues against"
 
 # PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
 # "yes for both"): martingale_dca LEFT short_term_reversal's first pass above

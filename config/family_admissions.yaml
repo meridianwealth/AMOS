@@ -68,3 +68,5 @@ admissions:
   - {family: opex_week, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.606, artifacts/rule_programme_2026-11-06/bench/opex_week__equity__1d.json"}
   - {family: nr7_close, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.584, artifacts/rule_programme_2026-11-06/bench/nr7_close__equity__1d.json; venue_nr7_close.json 4.5%"}
   - {family: abnormal_drop, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.554, artifacts/rule_programme_2026-11-06/bench/abnormal_drop__crypto__1d.json"}
+  # CL-777 (2026-11-18, session A3): wave 3, by the same route as CL-577.
+  - {family: abnormal_fall_fx, basis: ruling, dated: "2026-11-18", authority: "R-CL577-1, addendum 1091; bench breadth +0.763 at fx 1d and +0.627 at fx 8h, artifacts/rule_programme_wave3_2026-11-18/bench/abnormal_fall_fx__fx__1d.json and __8h.json"}

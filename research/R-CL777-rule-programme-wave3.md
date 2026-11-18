@@ -162,8 +162,13 @@ second simulation leg, and it cleared on all three admissions.
 ## Limits
 
 - No rule is shown to earn anything; the judge decides.
-- `abnormal_fall_fx` is admitted on the bench but NOT yet wired. Its register entry stays OPEN until
-  `rule_programme.wiring_gaps` reads empty for it, which is a separate act.
+- ~~`abnormal_fall_fx` is admitted on the bench but NOT yet wired. Its register entry stays OPEN until
+  `rule_programme.wiring_gaps` reads empty for it, which is a separate act.~~ *(Dated 2026-11-18, same session: wired.
+  `rule_library.ADMITTED_SCOPE` fx 1d and 8h; `loop_background` EFFECTS, KU_HYPS (window 63 DAYS, 189 bars at 8h,
+  stated in the hypothesis), TURNOVER 0.0571 (measured: flips per bar of the candidate, median over EURUSD, USDJPY,
+  GBPUSD, CHFZAR, last 6,000 daily bars; 8h reads 0.0492), E_FIELDS, FORM_BASIS; shape `stretch`, theme
+  `short_term_reversal`; mechanism `time_series` at mech-v8; `family_admissions.yaml` and `theme_variants.yaml` dated
+  entries. `wiring_gaps` reads empty and the register reads ADMITTED. Coverage: fx 1d and 8h THIN, one designed each.)*
 - FX 1h and 15m: no source found for any permitted structure; owed RESEARCH.
 - Crypto 4h and 8h: every candidate so far is refused on cost or overlap; owed RESEARCH, and closure is the likely next act.
 - FX 4h: refused on cost; a second structure would face the same ceiling.

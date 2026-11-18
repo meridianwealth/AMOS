@@ -783,7 +783,9 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            # CL-577 (2026-11-06, R-CL577-1): the programme's first admissions, each on its own cells
            # (`research/rule_library.ADMITTED_SCOPE`, `config/rule_programme.yaml`).
            ("opex_week", "opex_week"), ("nr7_close", "nr7_close"),
-           ("abnormal_drop", "abnormal_drop"))
+           ("abnormal_drop", "abnormal_drop"),
+           # CL-777 (2026-11-18, R-CL577-1): wave 3, on fx 1d and 8h (`rule_library.ADMITTED_SCOPE`).
+           ("abnormal_fall_fx", "abnormal_fall_fx"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -809,7 +811,11 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             "intraday_momentum": 0.0399,
             # CL-577 (2026-11-06): measured the same way, flips per bar of the candidate, the median over the
             # names each is hunted on among the six (AMD, AAPL, MSFT, XOM; BTC, ETH), last 6,000 bars.
-            "opex_week": 0.0953, "nr7_close": 0.1314, "abnormal_drop": 0.0907}
+            "opex_week": 0.0953, "nr7_close": 0.1314, "abnormal_drop": 0.0907,
+            # CL-777 (2026-11-18): measured the same way on the four FX reference names (EURUSD, USDJPY,
+            # GBPUSD, CHFZAR), none of which is among the six, last 6,000 daily bars: 0.0543, 0.0672, 0.0598,
+            # 0.0445, the median. At 8h the same names read 0.0492.
+            "abnormal_fall_fx": 0.0571}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -1267,6 +1273,12 @@ KU_HYPS = {
                   "Crabel 1990 (book, not read): a narrow bar precedes a wide one. The close entry and exit are a "
                   "practitioner's, read as a snippet (grade C). Against: that is a claim about range, and no grade "
                   "A source says the range predicts direction; admitted for what it measures, not its evidence"),
+    "abnormal_fall_fx": ("stretch", 63,
+                         "Caporale & Plastun 2020 (J. Economic Studies 48(1), grade A-, full text): on five FX pairs "
+                         "2008-2018 a day below mean less 2 sd reverses the next day; no cost charged, 2 of 5 pairs "
+                         "pass for long-after-fall. The window is 63 DAYS (189 bars at 8h). Against: Caporale, "
+                         "Gil-Alana & Plastun 2018 read reversal unprofitable in FX; Zarrabi et al. 2017 read FX "
+                         "technical rules not consistently profitable after costs"),
     "abnormal_drop": ("stretch", 63,
                       "Caporale & Plastun 2020 (FMPM, grade A-, read): long after a day below mean less 1.5 sd, "
                       "ETH 3.96% a trade, no cost charged. Against: direction chosen after the sample; Zaremba et "
@@ -1413,6 +1425,10 @@ E_FIELDS = {
                               "bar with no range read gives no entry",
                   "E10_exit": "a close above the prior bar's high",
                   "E12_lookback": "n=7 candidate"},
+    "abnormal_fall_fx": {"E9_entry": "a bar's log return below the mean of the bars of its prior 63 days less 2 "
+                                     "standard deviations",
+                         "E10_exit": "flat once one day of bars passes with no further such bar",
+                         "E12_lookback": "n_days=63 k=2.0 hold_days=1 candidate"},
     "abnormal_drop": {"E9_entry": "a bar's log return below its prior 63-bar mean less 1.5 standard deviations",
                       "E10_exit": "flat once 3 bars pass with no further such bar",
                       "E12_lookback": "n=63 k=1.5 hold=3 candidate"},
@@ -1555,6 +1571,10 @@ FORM_BASIS = {
         "primary source cited",
         "rule_library: Crabel (1990) for the seven-bar narrow range; the close entry and exit are a practitioner's "
         "form, read as a snippet")},
+    "abnormal_fall_fx": {"candidate": (
+        "primary source cited",
+        "rule_library: k 2.0 from Caporale & Plastun (2020, JES) on five FX pairs; the one-day hold is that paper's "
+        "next-day reversal; the window of 63 days is abnormal_drop's a priori one")},
     "abnormal_drop": {"candidate": (
         "chosen a priori",
         "rule_library: k 1.5 from Caporale & Plastun (2020) for ETH; the window of 63 and the hold of 3 chosen a "

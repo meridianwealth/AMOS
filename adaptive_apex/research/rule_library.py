@@ -419,6 +419,8 @@ ADMITTED_SCOPE: Dict[str, dict] = {
     "opex_week": {"markets": ("equity",), "intervals": ("1d",), "us_only": True},
     "nr7_close": {"markets": ("equity",), "intervals": ("1d",), "us_only": False},
     "abnormal_drop": {"markets": ("crypto",), "intervals": ("1d",), "us_only": False},
+    # CL-777 wave 3 (2026-11-18): benched ADMIT on fx 1d and 8h; fx 4h refused by cost (RP-abnormal-fall-fx-4h).
+    "abnormal_fall_fx": {"markets": ("fx",), "intervals": ("1d", "8h"), "us_only": False},
 }
 ADMITTED: Tuple[str, ...] = tuple(ADMITTED_SCOPE)
 

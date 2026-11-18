@@ -69,6 +69,26 @@ def test_each_wave3_grid_has_two_sourced_points():
         assert ks == {2.0, 1.5}, fam
 
 
+def test_the_admitted_fx_rule_is_in_every_owner_and_reads_admitted():
+    """The PLANT for the wiring: benched ADMIT on fx 1d and 8h (artifacts/rule_programme_wave3_2026-11-18/bench), the
+    rule must sit in every table rule entry spans, and the register must read it ADMITTED, or the hunt never runs it."""
+    assert "abnormal_fall_fx" in rl.ADMITTED
+    assert rp.wiring_gaps("abnormal_fall_fx", ".") == []
+    by_family = {c.family: c for c in rp.load(".").candidates if c.family}
+    assert by_family["abnormal_fall_fx"].state == rp.ADMITTED
+
+
+@pytest.mark.parametrize("sym,iv,allowed", [
+    ("EURUSD.FOREX", "1d", True), ("USDJPY.FOREX", "8h", True),
+    ("EURUSD.FOREX", "4h", False),          # refused by cost, RP-abnormal-fall-fx-4h
+    ("BTC-USD.CC", "1d", False),            # crypto holds abnormal_drop, not this rule
+])
+def test_the_fx_rule_is_scoped_to_the_cells_it_was_admitted_on(sym, iv, allowed):
+    """The GREEN TWIN, same scope path: only the admitted cells, nothing the bench refused."""
+    market = "fx" if sym.endswith(".FOREX") else "crypto"
+    assert (rl.scope_refusal("abnormal_fall_fx", market, sym, iv) is None) is allowed
+
+
 def test_the_register_names_each_wave3_candidate_on_its_own_cells():
     prog = rp.load(".")
     by_family = {c.family: c for c in prog.candidates if c.family}
