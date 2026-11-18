@@ -105514,3 +105514,66 @@ FILES: scripts/mc_cl279_money_path_source.py; scripts/measure_cl279_before_after
 *Dated note, 2026-11-18 (session amos-assistant) - CL-831 SPLIT by Hussain in the assistant session, "yes" (to: move CL-831 out of F11 into its own cluster for A5, so its fix can unblock four closes while CL-52 stays in F11 waiting for your ruling).* A5's build claim on F11-REGIME-MODULES-UNREACHED was refused because CL-52 has no ruling; the standing split rule (2e335c1a) does not cover the case, since CL-52 is an original F11 row and CL-831 needs no ruling. CL-831 moves out of F11 into new cluster F214-CYCLE-STATION-STUBS, handed to A5. A re-cluster only: no row, cell or ruling changes; CL-52 stays in F11, ruling-pending. A5's routed reading (to be written into the row at landing): one_cycle is given no root by design; the defect is that a new cycle station (CL-04, loop_tester.py:435) is unstubbed in the driver tests test_f132_station_timing.py and test_cl557_tester_bar_refresh.py, which stub stations by hand. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-18 (session amos-assistant) - FOUR RULINGS by Hussain in the assistant session, "recommendation taken for f87-1,58,722,737-h1".* (1) R-F87-1 (F87, A8): mc_f183_shadow_comparator's RED is accepted on exactly one clause, "d aligned" (d's aligned-twin loss 0.12-0.15 against NO_LOSS 0.02, in the research behind CL-718's "adopt d", 13089836); every other clause still fails the close; A8 enters it in accepted_reds through the f183_print reader (bd7c45d7). (2) CL-58 (F199, A1): option (b), a selection label on each replay row with its family's measured survivorship bound, plus a point-in-time companion replay for the four trend families on US equities over the index's members at window start including those later delisted or removed (index_membership, delisted_join), built after (a) in the same build; record-only (CL-721 "a"); evidence a9173084, af8d0cd3, bc727ede (four-step order checked by commit time); the judge-holdout discount A1 raised is NOT ruled and is not opened by this note. (3) CL-722 P1 (F184, A6): option (a), P1 stands (EB_HC refitted every cycle and recorded in the forward judge's verdicts), and the PREDICTION OF RECORD is the strategy's first verdict row whose expectation state is "measured"; reader in forward_expectation plus a pin test; steps e2980137, 346c50b3, d4ec0a7c, prereg 68b3caf3, results e012d43d. (4) P-737-H1 (F119 / CL-737, A10): CONFIRMED that the pre-registered gate's H1 RED was its own scoring, not a loss; the H1 correction committed before the re-run (4ecdf9ea, no threshold moved, two plants added) stands, re-run GREEN 73879337. Each building session records its row's ruling in its own addendum. Tests: none run, a ledger note only.
+
+## Addendum 1301 — F184 / CL-722 P1 RULED (a) and BUILT: EB_HC stays refitted every cycle in the verdicts, and a strategy's PREDICTION OF RECORD is its first verdict row whose expectation is measured, named by forward_expectation.predictions_of_record (session A6, worktree wt-A6, 2026-11-18)
+
+**What was open.** CL-722's build (addendum 1260, 939e178c) recorded EB_HC in the forward judge's verdicts, with the
+prior refitted every cycle, where R-L02-3 (a) said "recorded on the judged row". That placement was provisional P1.
+Hussain sent it back for the four steps on 2026-11-17 (the PROVISIONALS triage note under addendum 1288, *"send the
+rest for four step method"*).
+
+**The four steps, each its own commit, all in `research/R-CL722-p1-placement.md`:**
+1. Each option broken alone: e2980137.
+2. Eleven graded sources quoted at each break: 346c50b3. Croushore & Stark and Nosek (A) say scoring wants the
+   as-then figure; Efron 2014 and Dean (A) say the prior is refitted as experience accrues; Diebold (A) and Bastani
+   et al. (E) argue the other way.
+3. Refined and restated: d4ec0a7c. The figure's two jobs are separated, and keeping both figures (O-C) is dropped as a
+   duplicate store.
+4. A simulation of five prior sources over A7's worlds plus DRIFT (`scripts/mc_cl722_p1_placement.py`), pre-registered
+   at 68b3caf3 before its first run. Results e012d43d; record `artifacts/mc_cl722_p1_placement/mc_cl722_p1_2026-11-18.json`.
+   - C1, refit against frozen: NO MATERIAL DIFFERENCE. In MAIN, the refit's life RMSE is lower by 0.001-0.002, against
+     a bar of 0.02. No figure changed sign in any world or seed.
+   - C2, a vintage schedule: DROPPED.
+   - C3, James-Stein shrinkage: DROPPED.
+   - Early passes, about 2%: freezing costs 0.004-0.09 RMSE, mostly in DECAY and DRIFT. One reversal: NOBOUNCE seed
+     739939, by 0.005.
+
+**The ruling.** Hussain, in the assistant session: *"recommendation taken for f87-1,58,722,737-h1"*. The
+assistant's ledger note is abc46336. Option (a): P1 stands, and the prediction of record is the first measured
+verdict row.
+
+**Built: c8d85acb.**
+- `adaptive_apex/research/forward_expectation.py` gains `prediction_of_record(verdict_rows)` and
+  `predictions_of_record(repo)`, over the verdict ledger `forward_judge.write_verdicts` already appends to.
+- Per strategy, they return the FIRST verdict row, in append order, whose expectation state is `measured`: its EB_HC,
+  Z, `hc`, the prior that produced it, the date and the batch id, with the rule carried as `PREDICTION_OF_RECORD`.
+- A strategy with no such row reads `no_prediction`, named, never a figure.
+- The refitted figure, the stop-out shadow and STOPOUT_BASIS (`frozen`) are unchanged.
+- **The gap (R3):** nothing named WHICH of a strategy's daily refitted figures is the forecast to score, so a later
+  check could score the latest refit, which is a retrodiction (Croushore & Stark: such error "can be deceptively
+  lower").
+- **What it does that the check does not require:** it carries the producing prior with the figure, so the forecast
+  can be recomputed; it names the absence state; and it ignores error rows and non-verdict shapes.
+
+**Proof.**
+- Plant `test_plant_prediction_of_record_is_the_first_measured_row_not_the_latest_refit` and GREEN twin
+  `test_twin_never_measured_is_a_named_absence_and_strategies_are_independent` were both RED on HEAD before the build
+  (no reader).
+- `tests/test_cl722_forward_expectation.py`: 6 collected and 6 passed before; 8 collected and 8 passed after.
+- Focused (`tools/suite_time.py focused`, loop census added): 62 collected, 62 passed.
+
+**Limits, carried from the note.**
+- Flip rate 0 is a property of A7's worlds; a real pass near zero could flip.
+- There are 0 replay-carrying judged cells today, so every reading is still an honest absence.
+- One pooled prior.
+
+**Peer red reported, not mine.** `tests/test_r24_proposal_legs.py` reads 74 nonconforming notes against a baseline of
+72. The two new ones are A3's R-CL777 wave-3 note (57208774) and A8's R-CL802 note (3e0f37d4). The assistant has
+routed both. This addendum's note conforms on all four legs.
+
+RULINGS: CL-722 RULED by Hussain, *"recommendation taken for f87-1,58,722,737-h1"*: option (a), P1 stands (EB_HC refitted every cycle in the verdicts) and the prediction of record is the strategy's first verdict row whose expectation state is measured (assistant note abc46336).
+
+FILES. `adaptive_apex/research/forward_expectation.py`, `tests/test_cl722_forward_expectation.py` (c8d85acb);
+`research/R-CL722-p1-placement.md`, `scripts/mc_cl722_p1_placement.py`,
+`artifacts/mc_cl722_p1_placement/mc_cl722_p1_2026-11-18.json` (e2980137, 346c50b3, d4ec0a7c, 68b3caf3, e012d43d);
+`MILESTONE_LEDGER.md` (this addendum).
