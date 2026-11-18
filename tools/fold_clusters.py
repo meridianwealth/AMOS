@@ -288,7 +288,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561", "802", "839"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553", "561", "802", "839", "845"),
         founded_on=("06", "09", "14", "17"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
@@ -2288,6 +2288,15 @@ CLUSTERS = (
         files=("scripts/loop_tester.py", "tests/test_f132_station_timing.py", "tests/test_cl557_tester_bar_refresh.py"),
         tier=2,
         note="split out of F11-REGIME-MODULES-UNREACHED on 2026-11-18 by amos-assistant at Hussain's word (\"yes\", ledger note of 2026-11-18, CL-831 SPLIT): F11 is ruling-blocked by CL-52, and CL-831 needs no ruling; re-cluster only, no row, cell or ruling changes; handed to A5",
+    ),
+    Cluster(
+        key="F215-RELEASE-INTERIM",
+        mechanism="prepare an interim --unpromoted release from a commit at or after d6118f40 carrying the Stage-1 set, with a close audit, the stale-carry and carried.py blockers, the Sharia quarantine prepared but not applied, the rollback command and a 24h smoke plan; Hussain adopts (Tier 0)",
+        rows=("844",),
+        founded_on=("844",),
+        files=("tools/release.py", "config/promotion_carried.json", "tools/carried.py"),
+        tier=1,
+        note="opened 2026-11-18 by amos-assistant at Hussain's order (delegate the fresh interim release to a free engineering session, priority TOP); the brief is his, verbatim in the hand; the session prepares, Hussain adopts DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: F100 pins vault readers to a resolved path; it shares release.py only by import and has no bearing on preparing a release; F118-RELEASE-GATE-CLEARING: F118 clears failing gates and carries so promotions can pass; this row is the act of preparing one interim release for adoption, which F118's open rows feed but do not contain; F119-S28-RELEASE-FLOW: F119 builds the section 28 release flow machinery itself (A10, mid-build); this row uses the existing tools once to prepare a release, it changes no flow.",
     ),
 )
 

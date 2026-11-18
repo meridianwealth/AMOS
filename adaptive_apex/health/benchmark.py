@@ -2215,6 +2215,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-842": "K05",
     # reopen writes a holder the session registry reads as not running
     "CL-843": "K05",
+    # no release prepared since b88fad4; Stage-1 fixes on the working line
+    # only
+    "CL-844": "K00:design",
+    # non-major venue costs measured once in October and never re-read
+    "CL-845": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
