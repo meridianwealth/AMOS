@@ -2193,6 +2193,9 @@ FAULT_CLASS: Dict[str, str] = {
     # r24_conformance crashes on a non-dict R24 (mc_f168_falling_rule) instead
     # of naming it malformed
     "CL-835": "K05",
+    # a live-lane test a change touches is deselected in every pre-landing run
+    # (A4, from CL-823)
+    "CL-837": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
