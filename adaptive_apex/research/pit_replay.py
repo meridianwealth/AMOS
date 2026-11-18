@@ -716,6 +716,10 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                      first_unseen_on=adm.first_unseen_on, family_fixed_on=adm.family_fixed_on,
                      fix_basis=adm.fix_basis, unseen_paper_sharpe=u_sh, unseen_paper_net_return=u_ret)
         block["lookahead_proof"] = lookahead_proof(family, params, series)
+        # F199 / CL-58 survivorship (b), part (a): where the instrument came from, and the family's
+        # measured bound (None with its reason where unmeasured, never 0)
+        from adaptive_apex.research import survivorship_label as _sl
+        block["selection_label"] = _sl.label(family, instrument, result.window_start)
         block["timing"] = timing_report(sid, result, series, dev_n)
         idx = looks
         if idx is not None:
