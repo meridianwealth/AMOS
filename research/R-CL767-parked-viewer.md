@@ -371,3 +371,58 @@ never land. The bound is ours, not the source's.
 - O7 is the documented surface, broken as primary by its side effect.
 - O2, O3, O4 and O6 stay broken (§13).
 - Step 3 refines and recommends.
+
+## 15. Dated addition, 2026-11-18 ~20:30Z: STEP 3 of four, refined and restated, with the RECOMMENDATION
+
+### 15.1 The question for Hussain, restated
+
+Addendum 1147 (CL-656) rules: the commit, claim and close routes REFUSE an act *"while another
+live session runs under the acting session's own declared name"*.
+
+When Claude Code moves a session to the background, the terminal it came from stays alive in
+the pid registry under the same name. It is parked on the job: it runs no turn and holds no
+tool call. Is that terminal "another live session" under 1147?
+
+### 15.2 The options after steps 1 and 2
+
+| option | holds on the stores? | broken by |
+|---|---|---|
+| O1 as built: a non-bg entry with `parkedJobId` is a viewer; it does not count, unless the actor is itself parked | yes, on all 3 live instances and 4 break cases | its own pre-mortem §7(iv), bounded one-sided |
+| O2 parked id equals the actor's job | no | the 2026-11-18 respawn |
+| O3 no transcript | no | fresh windows collide; a parked terminal that once worked still blocks |
+| O4 status quo (1147's words read literally) | no | refuses the one working session in 3 live instances (amos-assistant twice, A8) |
+| O6 only "busy" counts | no | status is an instant |
+| O7 the vendor listing as reader | classifies right | can start the supervisor from a commit route; ~1.4 s a call |
+
+### 15.3 Refinements taken from the breaks
+
+- **R-a (from 14.2): name the surface honestly.** O1 reads an undocumented registry field. The
+  build's docstring and detection already name the field. This step adds nothing to the code.
+  The note and the ask SAY it is undocumented (28.G already records the registry as such).
+- **R-b (from O7): a human cross-check, not a route reader.** When the reading names a viewer,
+  `claude agents --json` is the command an operator can run to see the vendor's own count. The
+  detection line could print that command. The fix does not CALL it, which keeps the side
+  effect out of the decision path. This is a wording change only, held for step 4's result
+  rather than built now.
+- **R-c (from Saltzer and Schroeder): keep the default a refusal.** If the field is absent,
+  renamed, or on a bg entry, the namesake counts. That is unchanged from the build.
+
+### 15.4 RECOMMENDATION
+
+**Confirm O1 as the reading of 1147.** A terminal parked on a background job is not "another
+live session" in the ruling's sense. The ruling's own words are *"two windows under one name
+collide on claims, commits and closes"*, and a parked terminal holds no claim, commit or close.
+
+The REASON, in one line: O1 is the only option unbroken on our stores. It refuses every
+collision the ruling exists for: two working windows, a bg session beside a working window, the
+viewer itself acting, and two viewers. It frees the session that does the work in all three
+live instances measured. It fails safe if the vendor changes the field.
+
+**What would change the recommendation:** step 4's simulation finding any interleaving in which
+O1 lets two acts under one name land within one landing window. The pre-registration names that
+as the overturn condition.
+
+### 15.5 What the mechanism does that the check does not require (R3), restated
+
+It names every viewer, with its pid and its parked job, on every reading. It keeps the refusal
+for the viewer acting. It reads a respawned job, not only the row's shape.
