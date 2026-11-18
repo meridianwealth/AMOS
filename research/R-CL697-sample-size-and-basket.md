@@ -1030,3 +1030,55 @@ Beyond those sites, one-instrument readers sit outside this file:
 - seed 20261119 with each of `--plant-kc-comparator`, `--plant-timing-iid` and `--plant-pool-partial`.
 
 Construction checks only, run before this commit on throwaway draws and no study: the refusal without `--prereg` (exit 2); the B 2 world at rho -0.3, 400 draws, mean member correlation -0.299; and `rev_`'s exposure on a hand series. Any change to the script after this commit is a new pre-registration, never a fix under this one.
+
+*Dated addition, 2026-11-18 (session A3), PART 2b STEP 4 RESULTS (redo): `scripts/mc_cl697_basket_r_legs.py`, pre-registered 9b52f931, script sha256 cc66bd0a, unchanged after it.* Records:
+- `artifacts/mc_cl697_basket_r_legs_seed20261119.json` (fixed seed; kept as a NEW record through `gate_report keep`, because the be87b8c6 record at the default path is append-only and stays as it was);
+- `artifacts/mc_cl697_basket_r_legs_seed20261120.json` (fresh seed).
+
+Both cite `--prereg 9b52f931` and the pre-registered sha. The plant runs (seed 20261119) write no record by design. Their figures are quoted below from their scratch output.
+
+**R-2, the per-basket cells (2,000 reps each). NULL pass rate of K-a against the SINGLE reference (admissible?):**
+
+| Cell | Seed 20261119 | Seed 20261120 |
+|---|---|---|
+| US B 3, rho 0.316 | 0.0695 vs 0.0518 (**no**) | 0.0670 vs 0.0548 (yes) |
+| US B 3, rho 0.285 | 0.0645 vs 0.0558 (yes) | 0.0640 vs 0.0525 (yes) |
+| fx B 2, rho -0.011 | 0.0800 vs 0.0525 (**no**) | 0.0850 vs 0.0550 (**no**) |
+| fx B 2, rho -0.048 | 0.0940 vs 0.0565 (**no**) | 0.0810 vs 0.0610 (**no**) |
+
+K-b is admissible in every cell, but its EDGE pass rate is 0.0005-0.014 against the SINGLE's 0.124-0.143, far under the 0.5 floor. K-a's EDGE pass rate is 0.249-0.288.
+
+**The rule's verdict:**
+- **fx REFUSE on both seeds.**
+- **US REFUSE on seed 20261119, K-a on seed 20261120. Not decided robustly**, the same split as before at 5x the reps.
+
+**What the cells show beyond the rule.** This is read after the results, so it is not the rule. K-a's NULL excess over the reference is positive in all 8 cells: +0.009 to +0.018 at US, +0.020 to +0.038 at fx. It is a systematic loosening, not sampling noise. It shrinks as rho rises (the step-1 mechanism: diversification shrinks the basket's drawdown more than the comparator's). At the US basket's correlation, it is about 1-1.5 percentage points of false passes at the kill criteria, against a reference of about 5.4%.
+
+**R-3: T-joint on both seeds.** Its null size is at most 0.022, and T-within's at most 0.055.
+- **`--plant-timing-iid` NOT SEEN:** the block-1 reading's null size is 0.010-0.030 in every cell.
+- **The step-3 break was WRONG, and is recorded as the finding:** in the NULL world the returns are i.i.d. and independent of the positions, so permuting the positions without blocks is still a valid null. A block bootstrap matters only when the RETURNS carry dependence the null must keep. The plant tested a failure this world cannot produce.
+- T-joint stands on Gonçalves (A) and the shipped form. The simulation shows its size, not that it is better.
+
+**R-5: P-basket on both seeds.** PASSED rate 0.040-0.067 (gate alpha + 2 se); SINGLE 0.007-0.020.
+- **`--plant-pool-partial` NOT SEEN, for the second time**, with the two unlike rules added: 0.057 and 0.050.
+- So **the simulation is still no evidence for P-basket.** It rests on step 1 (the only survivor) and step 2 (White; STW), as stated in step 3.
+
+**R-4 construction check:** holds (0 sign mismatches) on both seeds.
+
+**Plant `--plant-kc-comparator`: SEEN (RED).** Its false pass rate is 0.33-0.58, against references of 0.04-0.05. So R-2's gate does have power against a single-instrument comparator.
+
+**Seven-item check on the recommendation below:**
+1. Reused holdout: none.
+2. Hindsight labels: none.
+3. Small N per cell: 2,000 reps, se about 0.006. That is why the US split now reads as a real excess near the bound, not noise.
+4. Uncounted trials: two seeds, both reported, plus the superseded be87b8c6 run kept above.
+5. Cost differences: as pre-registered.
+6. A settled ruling re-opened: REFUSE keeps the KC criteria. The alternative, a basket-calibrated KC, WOULD re-open the ratified thresholds, so it is named as an alternative, not recommended here.
+7. An existing module duplicated: none.
+
+**Recommendation (one ask):**
+- (1) R-1 S1, R-3 T-joint, R-4 C-pool, R-5 P-basket with `PoolUnavailable` until built, and R-6 G-member, each with its limits carried: R-3's plant tested an impossible failure, and R-5's gate shows no power.
+- (2) **R-2: REFUSE both baskets at KC, recorded and never judged**, by the pre-registered rule read conservatively: a reading not admissible on one of the two pre-registered seeds is not adopted.
+  - **Consequence, stated plainly: the basket lane then judges NO basket. It is built and records refusals until a basket kill-criteria reading is designed.**
+  - **Alternative:** K-a for US, accepting about +1-1.5 points of false passes at KC (KC is one gate of several: the timing test, the cross-rule door and G6-2 still follow).
+  - **Second alternative:** a basket-calibrated KC. This re-opens the ratified thresholds, so it needs its own route (§51 / §46.3), never this build.

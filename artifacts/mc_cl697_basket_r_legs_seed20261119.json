@@ -1,0 +1,768 @@
+{
+ "script_sha256": "cc66bd0a5b5759a40b429bbec2774a31f89d1f0999bc5d78e409f5bbcde487ee",
+ "prereg": "9b52f931",
+ "seed": 20261119,
+ "only": null,
+ "plants": {
+  "kc_comparator": false,
+  "timing_iid": false,
+  "pool_partial": false
+ },
+ "decided": {
+  "R-2": {
+   "US": "REFUSE",
+   "fx": "REFUSE"
+  },
+  "R-3": "T-joint",
+  "R-5": "P-basket"
+ },
+ "studies": {
+  "R-2": [
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.0825,
+    "se": 0.01375624858019075,
+    "single_ref": 0.04125,
+    "single_ref_se": 0.007031041663580155,
+    "admissible": false
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0025,
+    "se": 0.0024968730444297725,
+    "single_ref": 0.04125,
+    "single_ref_se": 0.007031041663580155,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.2675,
+    "se": 0.02213276699827656,
+    "single_ref": 0.12875,
+    "single_ref_se": 0.011841317362312353,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.005,
+    "se": 0.0035266839949164713,
+    "single_ref": 0.12875,
+    "single_ref_se": 0.011841317362312353,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.0625,
+    "se": 0.012103072956898178,
+    "single_ref": 0.045,
+    "single_ref_se": 0.007329307607134524,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0025,
+    "se": 0.0024968730444297725,
+    "single_ref": 0.045,
+    "single_ref_se": 0.007329307607134524,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.195,
+    "se": 0.01981003533565753,
+    "single_ref": 0.12375,
+    "single_ref_se": 0.011642376126676204,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.015,
+    "se": 0.006077622890571609,
+    "single_ref": 0.12375,
+    "single_ref_se": 0.011642376126676204,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.05,
+    "se": 0.010897247358851683,
+    "single_ref": 0.04375,
+    "single_ref_se": 0.0072315227908788336,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0025,
+    "se": 0.0024968730444297725,
+    "single_ref": 0.04375,
+    "single_ref_se": 0.0072315227908788336,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.15,
+    "se": 0.017853571071357127,
+    "single_ref": 0.1275,
+    "single_ref_se": 0.011792145161080743,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 2,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0225,
+    "se": 0.007415144974981945,
+    "single_ref": 0.1275,
+    "single_ref_se": 0.011792145161080743,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.0825,
+    "se": 0.01375624858019075,
+    "single_ref": 0.05,
+    "single_ref_se": 0.006291528696058958,
+    "admissible": false
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0,
+    "se": 5e-08,
+    "single_ref": 0.05,
+    "single_ref_se": 0.006291528696058958,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.29,
+    "se": 0.022688102609076853,
+    "single_ref": 0.12833333333333333,
+    "single_ref_se": 0.00965504569680576,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0025,
+    "se": 0.0024968730444297725,
+    "single_ref": 0.12833333333333333,
+    "single_ref_se": 0.00965504569680576,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.085,
+    "se": 0.013944084767384343,
+    "single_ref": 0.05,
+    "single_ref_se": 0.006291528696058958,
+    "admissible": false
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0,
+    "se": 5e-08,
+    "single_ref": 0.05,
+    "single_ref_se": 0.006291528696058958,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.26,
+    "se": 0.02193171219946131,
+    "single_ref": 0.12333333333333334,
+    "single_ref_se": 0.009492199526550832,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0,
+    "se": 5e-08,
+    "single_ref": 0.12333333333333334,
+    "single_ref_se": 0.009492199526550832,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.075,
+    "se": 0.013169567191065924,
+    "single_ref": 0.0475,
+    "single_ref_se": 0.006140287045407568,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0,
+    "se": 5e-08,
+    "single_ref": 0.0475,
+    "single_ref_se": 0.006140287045407568,
+    "admissible": true
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.215,
+    "se": 0.020541117301646473,
+    "single_ref": 0.15166666666666667,
+    "single_ref_se": 0.010354704602614574,
+    "admissible": null
+   },
+   {
+    "set": "grid",
+    "B": 3,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.005,
+    "se": 0.0035266839949164713,
+    "single_ref": 0.15166666666666667,
+    "single_ref_se": 0.010354704602614574,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.316,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.0695,
+    "se": 0.005686376262612245,
+    "single_ref": 0.051833333333333335,
+    "single_ref_se": 0.002862010915681749,
+    "admissible": false
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.316,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0,
+    "se": 2.2360679774997898e-08,
+    "single_ref": 0.051833333333333335,
+    "single_ref_se": 0.002862010915681749,
+    "admissible": true
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.316,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.285,
+    "se": 0.010093933821855581,
+    "single_ref": 0.1305,
+    "single_ref_se": 0.004348749820350672,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.316,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0005,
+    "se": 0.0004998749843710925,
+    "single_ref": 0.1305,
+    "single_ref_se": 0.004348749820350672,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.0645,
+    "se": 0.005492711079239468,
+    "single_ref": 0.05583333333333333,
+    "single_ref_se": 0.0029641179751100275,
+    "admissible": true
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0005,
+    "se": 0.0004998749843710925,
+    "single_ref": 0.05583333333333333,
+    "single_ref_se": 0.0029641179751100275,
+    "admissible": true
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.2875,
+    "se": 0.010120369311443136,
+    "single_ref": 0.13066666666666665,
+    "single_ref_se": 0.004351108841220608,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "US",
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.001,
+    "se": 0.0007067531393633848,
+    "single_ref": 0.13066666666666665,
+    "single_ref_se": 0.004351108841220608,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.011,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.08,
+    "se": 0.00606630035524124,
+    "single_ref": 0.0525,
+    "single_ref_se": 0.0035264624625820137,
+    "admissible": false
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.011,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.0025,
+    "se": 0.001116635571706365,
+    "single_ref": 0.0525,
+    "single_ref_se": 0.0035264624625820137,
+    "admissible": true
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.011,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.268,
+    "se": 0.0099039386104721,
+    "single_ref": 0.14325,
+    "single_ref_se": 0.0055391659457900335,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.011,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0135,
+    "se": 0.0025804796065847916,
+    "single_ref": 0.14325,
+    "single_ref_se": 0.0055391659457900335,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.048,
+    "edge": false,
+    "reading": "K-a",
+    "pass_rate": 0.094,
+    "se": 0.006525488487462069,
+    "single_ref": 0.0565,
+    "single_ref_se": 0.0036506078261023876,
+    "admissible": false
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.048,
+    "edge": false,
+    "reading": "K-b",
+    "pass_rate": 0.003,
+    "se": 0.0012229063741758812,
+    "single_ref": 0.0565,
+    "single_ref_se": 0.0036506078261023876,
+    "admissible": true
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.048,
+    "edge": true,
+    "reading": "K-a",
+    "pass_rate": 0.249,
+    "se": 0.009669513948487793,
+    "single_ref": 0.1315,
+    "single_ref_se": 0.005343401304412762,
+    "admissible": null
+   },
+   {
+    "set": "cell",
+    "basket": "fx",
+    "B": 2,
+    "rho": -0.048,
+    "edge": true,
+    "reading": "K-b",
+    "pass_rate": 0.0125,
+    "se": 0.002484325864293974,
+    "single_ref": 0.1315,
+    "single_ref_se": 0.005343401304412762,
+    "admissible": null
+   }
+  ],
+  "R-3": [
+   {
+    "B": 2,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.0225,
+    "se": 0.007415144974981945
+   },
+   {
+    "B": 2,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.0225,
+    "se": 0.007415144974981945
+   },
+   {
+    "B": 2,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.1075,
+    "se": 0.015487394067434327
+   },
+   {
+    "B": 2,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.1175,
+    "se": 0.01610075696978251
+   },
+   {
+    "B": 2,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.0125,
+    "se": 0.0055551215108222435
+   },
+   {
+    "B": 2,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.0175,
+    "se": 0.006556247020971678
+   },
+   {
+    "B": 2,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.0925,
+    "se": 0.014486523910172517
+   },
+   {
+    "B": 2,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.1,
+    "se": 0.015000000000000001
+   },
+   {
+    "B": 2,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.0175,
+    "se": 0.006556247020971678
+   },
+   {
+    "B": 2,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.0475,
+    "se": 0.010635289135702893
+   },
+   {
+    "B": 2,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.08,
+    "se": 0.013564659966250536
+   },
+   {
+    "B": 2,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.1275,
+    "se": 0.016676611616272652
+   },
+   {
+    "B": 3,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.0025,
+    "se": 0.0024968730444297725
+   },
+   {
+    "B": 3,
+    "rho": 0.0,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.005,
+    "se": 0.0035266839949164713
+   },
+   {
+    "B": 3,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.1175,
+    "se": 0.01610075696978251
+   },
+   {
+    "B": 3,
+    "rho": 0.0,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.1225,
+    "se": 0.016393119745795794
+   },
+   {
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.015,
+    "se": 0.006077622890571609
+   },
+   {
+    "B": 3,
+    "rho": 0.285,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.025,
+    "se": 0.007806247497997998
+   },
+   {
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.1125,
+    "se": 0.015799030824705674
+   },
+   {
+    "B": 3,
+    "rho": 0.285,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.135,
+    "se": 0.017086178624841776
+   },
+   {
+    "B": 3,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "T-joint",
+    "reject_rate": 0.0125,
+    "se": 0.0055551215108222435
+   },
+   {
+    "B": 3,
+    "rho": 0.6,
+    "edge": false,
+    "reading": "T-within",
+    "reject_rate": 0.0475,
+    "se": 0.010635289135702893
+   },
+   {
+    "B": 3,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "T-joint",
+    "reject_rate": 0.1025,
+    "se": 0.015165235738358965
+   },
+   {
+    "B": 3,
+    "rho": 0.6,
+    "edge": true,
+    "reading": "T-within",
+    "reject_rate": 0.175,
+    "se": 0.01899835519196333
+   }
+  ],
+  "R-3-construction": [
+   {
+    "B1_joint_p": 0.3473053892215569,
+    "B1_within_p": 0.3473053892215569
+   }
+  ],
+  "R-5": [
+   {
+    "B": 3,
+    "rho": 0.285,
+    "reading": "P-basket",
+    "passed_rate": 0.05,
+    "se": 0.012583057392117916,
+    "gate_ok": true,
+    "planted": false
+   },
+   {
+    "B": 2,
+    "rho": 0.285,
+    "reading": "P-basket",
+    "passed_rate": 0.04666666666666667,
+    "se": 0.012177696674506895,
+    "gate_ok": true,
+    "planted": false
+   },
+   {
+    "B": 1,
+    "rho": 0.285,
+    "reading": "SINGLE",
+    "passed_rate": 0.0,
+    "se": 5.773502691896258e-08,
+    "gate_ok": true,
+    "planted": false
+   }
+  ]
+ },
+ "red": [],
+ "R24": {
+  "red": [
+   "--plant-kc-comparator: K-a against member 0's buy-and-hold; NULL pass rate > SINGLE + 2se at any grid or cell -> RED",
+   "--plant-timing-iid: timing decided by T-joint at block 1 (i.i.d.); NULL size > 0.05 + 2se anywhere -> RED",
+   "--plant-pool-partial: other rules dropped, look still counted; NULL PASSED rate > alpha + 2se -> RED"
+  ],
+  "green": [
+   "unplanted: a reading DECIDED for each of R-2 (per basket, K-a, K-b or REFUSE), R-3, R-5 under its pre-registered rule; exit 0"
+  ],
+  "same_path": "the same worlds and seeds under every reading; the plants only re-route one reading",
+  "seeds": {
+   "fixed": [
+    20261119
+   ],
+   "fresh": [
+    20261120
+   ]
+  }
+ }
+}
