@@ -476,3 +476,36 @@ trail.**
 **What would change it:** step 4 showing that O5, with K = 12 windows (3 years), reaches at least
 0.10 more power than option 3 by window 12, at book IR 1.0 or 2.0, at 5% overall. Then O5 is
 recommended instead, with K and the final date put to Hussain as a ruling.
+
+## 9. S1-1 read rule — STEP 4 of four, PRE-REGISTERED. The simulation is committed with this section BEFORE its first run (2026-11-18 ~23:25Z)
+
+**Script:** `scripts/mc_s11_read_rule.py`. It is compile-checked only and has NOT been run. O3
+calls the SHIPPED `containment.uniform_half_width` (ρ 1/30).
+
+**The model.** The book's daily excess is i.i.d. N(IR/√252, 1), at book IR 0, 0.5, 1.0 and 2.0.
+It is read once per 63 periods for 12 windows (3 years). An option passes a path the first time
+it reads MET.
+
+**The options:** O0 (as ruled, MET on any window), O1 (one look at window 12), O3 (step 3's
+recommendation) and O5 (Pocock constant, calibrated to 5% under IR 0 on a separate seed,
+20261118).
+
+**Figures, each with its basis (R1):**
+
+| figure | value | basis |
+|---|---|---|
+| paths per cell | 4,000 | a priori |
+| windows K | 12 (3 years) | a priori: the horizon §D quoted |
+| Pocock calibration | 20,000 null paths | a priori |
+| IR 2.0 | included | brackets the edge of plausibility; no stored strategy shows it |
+
+**Hypotheses:**
+
+- **Plant:** O0's false pass by window 12 is ≥ 0.30. It must be RED, or no verdict is read.
+- **H1:** O1, O3 and O5 each read ≤ 0.065 false pass on every seed.
+
+**Decision, pre-registered:**
+
+- Recommend O3, unless O5's power by window 12 beats O3's by ≥ 0.10 at IR 1.0, or at IR 2.0, on
+  every seed. That is the §8.4 overturn. In that case O5 is recommended, with K and the final
+  date put to Hussain as a ruling.
