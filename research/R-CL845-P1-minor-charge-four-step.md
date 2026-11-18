@@ -299,3 +299,51 @@ carrying an `R24` literal.**
   experiment cannot see a gain of this size.
 - The honest next measurement is more pair-sets, which become possible once the daily reads
   accumulate. That is a future pre-registration, not a re-run of this one.
+
+### Step 4, E1 result: the real books, scored by the REGISTERED bar (2026-11-18, 17:13-18:09Z)
+
+- **Inputs:** 8 interleaved scratch reads, A1 B1 A2 B2 A3 B3 A4 B4, about 7 minutes each, kept
+  whole in `research/data/R-CL845-P1/e1/` (times in `run_times.txt`).
+- **Arm A:** the shipped `run_once`.
+- **Arm B:** `research/data/R-CL845-P1/o5_read.py`, three passes of about 138 s each. Its exact
+  as-run text lands with its write declared to the record census, which is held by A9 when
+  this is written.
+- **Score:** `score_e1.py`, verbatim output in `e1_score.txt`:
+
+```
+minors read in all 8 runs: 106
+pair-set 1: A median 6.56 p90 50.85 >10 43 | B median 4.52 p90 26.92 >10 34 | p90 B/A 0.529
+pair-set 2: A median 3.96 p90 50.08 >10 37 | B median 3.11 p90 48.85 >10 36 | p90 B/A 0.975
+E1 VERDICT (registered bar, 226a6213): FAIL
+```
+
+**Reading it, without re-scoring it.**
+
+**E1 FAILS** under the registered bar: pair-set 2's p90 ratio of 0.975 is above 0.8.
+
+- **Pair-set 1** came close to a PASS: 0.529 against the 0.5 bar.
+- **The medians are lower under B in BOTH sets:**
+  - set 1: 6.56 → 4.52;
+  - set 2: 3.96 → 3.11.
+- **The count above 10 bps** fell in set 1 (43 → 34) and barely moved in set 2 (37 → 36).
+- **S1 said** a bar this strict passes 1 time in 3 even when the gain is real.
+  - So this FAIL does not show that O5' is useless.
+  - It shows that O5' does not reliably cut the TAIL of the churn on these books.
+  - The tail is what moves cost-door verdicts.
+
+**What follows, as registered:**
+- The shipped sampler is NOT changed.
+- The 965 charge rule (the newest read) stands.
+- The provisional goes to Hussain as a MEASURED known limit:
+  - a minor's charge moves a median of about 4-7 bps between reads minutes apart;
+  - at p90 it moves about 50 bps, and neither the samplers nor the smoothers tried here
+    reliably cut that tail;
+  - O6 (a median across days) is re-broken once 5 recent daily reads exist, under a new
+    pre-registration, never by re-running this one.
+
+**Agreement (final):** the stores (steps 1 and 3), the graded sources (step 2), S1 and E1
+agree that the noise is real and lives inside the single read. They also agree that a median
+beats a mean or a max. They disagree on whether averaging over minutes REMOVES the tail: the
+sources say average over the day, and E1 shows minutes were not enough on one
+of the two pair-sets. What remains untested, by any leg, is averaging over the whole day or across
+days.
