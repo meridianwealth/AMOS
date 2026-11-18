@@ -304,3 +304,51 @@ def test_f59_an_unreadable_print_or_red_with_every_check_true_is_a_clause_no_ent
                     d=("size 0.0% inside", "size 5.0% inside"))
     assert AR.red_clauses(GF59, all_true) == [AR.UNREADABLE]
     assert AR.red_clauses(GF59, all_true.replace("PROPOSALS — RED", "PROPOSALS — GREEN")) == []
+
+
+# --- F87 / F183: the reader of scripts/mc_f183_shadow_comparator.py (re-pointed 2cb9c7fc) ----------------
+def _f183(mism=0, ticks=1620, plant=True, d=None, verdict="RED", qualifying="[]"):
+    dd = {"measured_gain": 0.6038, "depleting_gain": 0.6166, "aligned_loss": 0.1456}
+    dd.update(d or {})
+    dd["passes_rule"] = (dd["measured_gain"] >= 0.05 and dd["depleting_gain"] >= 0.05
+                         and dd["aligned_loss"] <= 0.02)
+    rows = []
+    for seed in (7, 11, 739938):
+        row = {"plant_a_red": plant,
+               "c": {"measured_gain": 0.5, "depleting_gain": 0.5, "aligned_loss": 0.2, "passes_rule": False},
+               "d": dd}
+        rows.append(f"{seed} {row!r}")
+    return "\n".join([f"shipped-path ticks {ticks}, mismatches {mism}",
+                      "measured|7|a {'worlds': 60}", *rows,
+                      f"qualifying: {qualifying}", f"RESULT {verdict} -> x.json"]) + "\n"
+
+
+def _read183(out):
+    return sorted(AR.READERS["f183_print"](out))
+
+
+def test_f183_reader_reads_the_heads_print_red_on_the_aligned_twin_alone():
+    assert _read183(_f183()) == ["d aligned"]
+
+
+def test_plant_f183_a_shipped_allocator_that_disagrees_with_the_ruled_d_is_its_own_clause():
+    assert _read183(_f183(mism=514)) == ["d aligned", "shipped mismatch"]
+    assert _read183(_f183(ticks=0)) == ["d aligned", "shipped mismatch"]
+
+
+def test_plant_f183_a_plant_that_stops_firing_or_a_lost_gain_is_named_each():
+    assert _read183(_f183(plant=False)) == ["d aligned", "plant a"]
+    assert _read183(_f183(d={"measured_gain": 0.01})) == ["d aligned", "d measured"]
+    assert _read183(_f183(d={"depleting_gain": 0.0})) == ["d aligned", "d depleting"]
+
+
+def test_twin_f183_green_with_d_qualifying_reads_no_clause():
+    assert _read183(_f183(d={"aligned_loss": 0.01}, verdict="GREEN", qualifying="['d']")) == []
+
+
+def test_f183_an_unreadable_print_or_a_rule_restated_wrong_is_a_clause_no_entry_accepts():
+    assert _read183("") == [AR.UNREADABLE]
+    assert _read183(_f183().replace("qualifying:", "q:")) == [AR.UNREADABLE]
+    lying = _f183().replace("'passes_rule': False}}", "'passes_rule': True}}")
+    assert _read183(lying) == [AR.UNREADABLE]
+    assert _read183(_f183(d={"aligned_loss": 0.01}, verdict="RED")) == [AR.UNREADABLE]

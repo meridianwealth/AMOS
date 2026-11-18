@@ -147,7 +147,51 @@ def _f59_print(out: str) -> Set[str]:
     return red
 
 
+#: `scripts/mc_f183_shadow_comparator.py`'s pre-registered rule (research/R-F183-shadow-comparator.md
+#: section 7), re-stated so the reader can name WHICH of the ruled comparator's criteria failed
+_F183_MATERIAL, _F183_NO_LOSS = 0.05, 0.02
+
+
+def _f183_print(out: str) -> Set[str]:
+    """`scripts/mc_f183_shadow_comparator.py` (F183 / CL-718; re-pointed 2cb9c7fc): `shipped-path
+    ticks N, mismatches M` (`shipped mismatch` when M > 0 or N == 0), one `<seed> {...}` line per seed
+    (`plant a` when any seed's `plant_a_red` is not True; for the RULED comparator d, `d measured`,
+    `d depleting` or `d aligned` for each criterion it misses on any seed), `qualifying: [...]` and
+    `RESULT V`. Only d is read: the gate goes GREEN on any qualifying comparator, and d is the one
+    CL-718 ruled (ledger note 13089836), so another comparator's miss is never a clause of its own."""
+    ship = re.search(r"^shipped-path ticks (\d+), mismatches (\d+)\s*$", out, re.M)
+    seeds = re.findall(r"^-?\d+ (\{'plant_a_red'.*\})\s*$", out, re.M)
+    qual = re.search(r"^qualifying: (\[.*\])\s*$", out, re.M)
+    v = re.search(r"^RESULT (GREEN|RED)\b", out, re.M)
+    if ship is None or not seeds or qual is None or v is None:
+        return {UNREADABLE}
+    red: Set[str] = set()
+    if int(ship.group(1)) == 0 or int(ship.group(2)) != 0:
+        red.add("shipped mismatch")
+    for line in seeds:
+        row = ast.literal_eval(line)
+        if row.get("plant_a_red") is not True:
+            red.add("plant a")
+        d = row.get("d")
+        if not isinstance(d, dict) or not {"measured_gain", "depleting_gain", "aligned_loss"} <= set(d):
+            return {UNREADABLE}
+        missed = set()
+        if not d["measured_gain"] >= _F183_MATERIAL:
+            missed.add("d measured")
+        if not d["depleting_gain"] >= _F183_MATERIAL:
+            missed.add("d depleting")
+        if not d["aligned_loss"] <= _F183_NO_LOSS:
+            missed.add("d aligned")
+        if bool(missed) == (d.get("passes_rule") is True):
+            return {UNREADABLE}          # the printed rule and its re-statement disagree
+        red |= missed
+    if v.group(1) == "RED" and not red:
+        red.add(UNREADABLE)
+    return red
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "f183_print": _f183_print,
     "f59_print": _f59_print,
     "seed_invariants": _seed_invariants,
     "twin_tally": _twin_tally,
