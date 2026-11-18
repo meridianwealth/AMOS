@@ -34,8 +34,24 @@ def test_plant_the_freezer_refuses_by_name_before_it_reads_the_moved_source(
 
 @pytest.mark.parametrize("old,moved", list(zip(OLD, MOVED)))
 def test_plant_each_library_file_sits_in_the_legend_folder_not_at_its_old_path(old, moved):
+    # ~~assert (ROOT / moved).exists(), moved~~
+    # F74 / CL-855 (session A6, 2026-11-18): the move is a fact about the COMMITTED tree, so it is read there.
+    # Release and sealed exports leave `legend/` out by design (release.EXCLUDE_TREES; sealed_suite marks it
+    # skip-worktree), so an on-disk read failed in the promotion's hermetic lane (seq 14) and in a sealed run at
+    # a511abce, while the file was committed where it belongs. Reproduced before the change: 2 of these nodes failed
+    # in `tools/sealed_suite.py --lanes hermetic` at a511abce.
+    import subprocess
+    from adaptive_apex.governance.git_env import scrubbed
+
+    def committed(path):
+        r = subprocess.run(["git", "cat-file", "-e", f"HEAD:{path}"], cwd=str(ROOT), env=scrubbed(),
+                           capture_output=True, text=True)
+        if r.returncode not in (0, 128) or "not a git repository" in r.stderr:
+            pytest.skip(f"no git history at {ROOT}: the move is a fact about the committed tree ({r.stderr[:80]})")
+        return r.returncode == 0
     assert not (ROOT / old).exists(), old
-    assert (ROOT / moved).exists(), moved
+    assert not committed(old), f"{old} is still committed at its old path"
+    assert committed(moved), f"{moved} is not committed in legend/"
 
 
 def test_twin_the_looks_read_the_pinned_table_with_the_source_gone():
