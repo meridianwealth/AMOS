@@ -1,0 +1,282 @@
+{
+ "families": {
+  "abnormal_drop": {
+   "changes": 1,
+   "commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_on": "2026-11-06T18:19:46Z",
+   "fixed_on": "2026-11-06T18:19:46Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
+  "abnormal_fall_fx": {
+   "changes": 1,
+   "commit": "111def184829d2460186ad1e440c40c23bdf2027",
+   "first_commit": "111def184829d2460186ad1e440c40c23bdf2027",
+   "first_on": "2026-11-18T15:33:37Z",
+   "fixed_on": "2026-11-18T15:33:37Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
+  "aux_extreme": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "aux_trend": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "aux_xs": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "bollinger_squeeze": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "breakout": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "dead_cat": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "divergence": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "event": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "hull_ma": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "intraday_momentum": {
+   "changes": 1,
+   "commit": "5b472392ded6c86b99313097ae086e84379b5991",
+   "first_commit": "5b472392ded6c86b99313097ae086e84379b5991",
+   "first_on": "2026-11-03T20:20:02Z",
+   "fixed_on": "2026-11-03T20:20:02Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "lead_lag": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "log_corridor": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "low_vol": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "low_vol_rank": {
+   "changes": 1,
+   "commit": "8c9cd135853048b0c176acd0ee561a5795846353",
+   "first_commit": "8c9cd135853048b0c176acd0ee561a5795846353",
+   "first_on": "2026-10-13T01:39:02Z",
+   "fixed_on": "2026-10-13T01:39:02Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "ma_cross": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "ma_crossover": {
+   "changes": 1,
+   "commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
+   "first_commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
+   "first_on": "2026-08-25T17:32:17Z",
+   "fixed_on": "2026-08-25T17:32:17Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "macd": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "martingale_dca": {
+   "changes": 2,
+   "commit": "a5943ed1ed2d571b9c5482e30dfbf6d00f2b7bc2",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-10-19T10:53:34Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "nr7_close": {
+   "changes": 1,
+   "commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_on": "2026-11-06T18:19:46Z",
+   "fixed_on": "2026-11-06T18:19:46Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
+  "opex_week": {
+   "changes": 1,
+   "commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
+   "first_on": "2026-11-06T18:19:46Z",
+   "fixed_on": "2026-11-06T18:19:46Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
+  "ratio": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "rsi2_trend": {
+   "changes": 1,
+   "commit": "0e1ead1f4e6ae0664e55437abd34638fac17d1f9",
+   "first_commit": "0e1ead1f4e6ae0664e55437abd34638fac17d1f9",
+   "first_on": "2026-11-02T12:33:50Z",
+   "fixed_on": "2026-11-02T12:33:50Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "rsi_reversion": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "seasonality": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "stoch_rsi": {
+   "changes": 1,
+   "commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
+   "first_commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
+   "first_on": "2026-08-25T17:32:17Z",
+   "fixed_on": "2026-08-25T17:32:17Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "stretch_reversion": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "ts_momentum": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "vcp": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "vol_target": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "volume_spike": {
+   "changes": 1,
+   "commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
+   "first_on": "2026-08-27T14:18:56Z",
+   "fixed_on": "2026-08-27T14:18:56Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "vrp_timing": {
+   "changes": 1,
+   "commit": "8c9cd135853048b0c176acd0ee561a5795846353",
+   "first_commit": "8c9cd135853048b0c176acd0ee561a5795846353",
+   "first_on": "2026-10-13T01:39:02Z",
+   "fixed_on": "2026-10-13T01:39:02Z",
+   "owner": "scripts/run_specifications.py"
+  },
+  "xs_momentum": {
+   "changes": 1,
+   "commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
+   "first_on": "2026-08-25T13:19:30Z",
+   "fixed_on": "2026-08-25T13:19:30Z",
+   "owner": "scripts/run_specifications.py"
+  }
+ },
+ "map_version": {
+  "commit": "8c9cd135853048b0c176acd0ee561a5795846353",
+  "fixed_on": "2026-10-13T01:39:02Z",
+  "value": "shape-family-map-2"
+ },
+ "what": "F199 / CL-59 R1: each family's LAST grid fix from git (committer time, UTC). Built by tools/family_fixes.py; read by adaptive_apex/research/family_fixes.py. Convention versions are read from config/family_conventions.yaml, not here."
+}

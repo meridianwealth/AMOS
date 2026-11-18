@@ -89,7 +89,11 @@ def test_plant_a_replay_is_never_forward_evidence_even_when_admissible(tmp_path)
     s = _series()
     from adaptive_apex.research.holdout_reservation import reserve
     import scripts.run_specifications as rs
-    kw = _kw(tmp_path, s)
+    # F199 / CL-59 R1 (RULED, addendum 1316): ADMISSIBLE now means the window's bars are after the
+    # family's last fix. This synthetic series starts in 2020, before the real family was fixed,
+    # so the plant supplies a fix register under which its window is unseen; the assertions are
+    # unchanged.
+    kw = _kw(tmp_path, s, fix_register={"families": {FAMILY: {"fixed_on": "2019-12-31T00:00:00Z"}}})
     n_ret = len(s) - rs.WARMUP
     reserve(kw["reservation_path"], instrument="X.US", bar_size="1d", series_end=s[-1][0],
             total_bars=n_ret, boundary_index=kw["dev_end_i"] - rs.WARMUP,

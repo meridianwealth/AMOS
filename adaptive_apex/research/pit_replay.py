@@ -108,6 +108,8 @@ PERMUTATION_LEVEL = 0.05
 ADMISSIBLE = "ADMISSIBLE"
 CONTAMINATED = "WINDOW-CONTAMINATED"
 UNRESERVED = "UNRESERVED"
+#: F199 / CL-59 R1: the register carries no fix for the family, so no bar can be called unseen.
+FIX_UNKNOWN = "FIX_UNKNOWN"
 #: Where a replay's candidate came from. "full-series" is REFUSED.
 CANDIDATE_BASES = ("pre-registered", "dev-chosen", "full-series")
 DEFAULT_LEDGER_BASENAME = "pit_replays.jsonl"
@@ -128,6 +130,11 @@ class Admissibility:
     first_look_id: Optional[str]
     family_fixed_on: Optional[str]
     map_version: Optional[str]
+    #: F199 / CL-59 R1: the window's bars on or before the family's last fix, and after it.
+    seen_bars: Optional[int] = None
+    unseen_bars: Optional[int] = None
+    first_unseen_on: Optional[str] = None
+    fix_basis: Optional[str] = None
 
     @property
     def admissible(self) -> bool:
@@ -162,6 +169,82 @@ def admissibility(reservation: Optional[Reservation], *, first_look_on: Optional
                          + (f" ({first_look_on})" if first_look_on else " (none on record)")
                          + "; order and boundary, not purity (Szollosi et al. 2020)",
                          r_on, first_look_on, first_look_id, family_fixed_on, map_version)
+
+
+def admissibility_r1(reservation: Optional[Reservation], *, last_fix, window_dates: Sequence[str],
+                     first_look_on: Optional[str], first_look_id: Optional[str] = None,
+                     map_version: Optional[str] = None) -> Admissibility:
+    """CL-59, AS RULED (R1; Hussain, "yes", ledger note 7b8a7f23, addendum 1316).
+
+    ADMISSIBLE describes ONLY the window bars after the family's LAST fix
+    (`family_fixes.last_fix`: grid commit, convention version, map version), on ONE clock, each
+    bar's market date against the fix date. `seen_bars` and `unseen_bars` are recorded, and the
+    reservation is the BOUNDARY only: it is no longer read as evidence that anything was unseen.
+    `first_look_on` rides on the label for the audit and decides nothing.
+
+    States: UNRESERVED (no boundary on record), FIX_UNKNOWN (the register carries no fix for
+    the family), WINDOW-CONTAMINATED (every window bar is on or before the fix), and ADMISSIBLE
+    (some bars after it, and the label describes those bars only).
+
+    **Stated limit, carried from the ruling's own measurement** (note Part 4, step 4b): R1 did
+    NOT pass its pre-registered honesty bar at short unseen spans. A short unseen count is
+    reported as a count, never as evidence. Record-only (CL-721 "a"), never forward evidence
+    (R-L02-2).
+    """
+    from adaptive_apex.research.family_fixes import split_seen
+    fixed_on = getattr(last_fix, "fixed_on", None)
+    basis = getattr(last_fix, "basis", None)
+    if fixed_on is None:
+        seen, unseen, first = None, None, None
+    else:
+        seen, unseen, first = split_seen(list(window_dates), fixed_on)
+    common = dict(reserved_on=getattr(reservation, "reserved_on", None), first_look_on=first_look_on,
+                  first_look_id=first_look_id, family_fixed_on=fixed_on, map_version=map_version,
+                  seen_bars=seen, unseen_bars=unseen, first_unseen_on=first, fix_basis=basis)
+    if reservation is None:
+        return Admissibility(UNRESERVED, "no reservation on record: the window's boundary was never "
+                             "fixed before the series was read (CL-59)", **common)
+    if fixed_on is None:
+        return Admissibility(FIX_UNKNOWN, "the family fix register carries no fix for this family, so "
+                             "no window bar can be called unseen (CL-59 R1); never admissible", **common)
+    if not unseen:
+        return Admissibility(
+            CONTAMINATED,
+            f"every one of the window's {seen} bars is on or before the family's last fix "
+            f"({fixed_on}, {basis}): the family was fixed with these bars visible to its designers. "
+            "The reservation is the boundary, not evidence they were unseen (CL-59 R1)", **common)
+    return Admissibility(
+        ADMISSIBLE,
+        f"ADMISSIBLE describes the {unseen} unseen bars from {first} only; the {seen} bars on or "
+        f"before the family's last fix ({fixed_on}, {basis}) are SEEN. The reservation "
+        f"({reservation.reserved_on}) is the boundary, not evidence (CL-59 R1)", **common)
+
+
+_REGISTER_CACHE: dict = {}
+
+
+def _default_register() -> Mapping:
+    """The committed family fix register beside this code, read once per process."""
+    if "r" not in _REGISTER_CACHE:
+        from adaptive_apex.research import family_fixes as _ff
+        _REGISTER_CACHE["r"] = _ff.load(Path(__file__).resolve().parents[2])
+    return _REGISTER_CACHE["r"]
+
+
+def unseen_figures(result: "ReplayResult", fixed_on: Optional[str]):
+    """(Sharpe, net return) of the replay's equity over the UNSEEN span only: the points dated
+    after the fix, each return taken from the point before it. (None, None) where the fix is
+    unknown or fewer than two returns are unseen."""
+    if not fixed_on or not result.equity_dates:
+        return None, None
+    eq, ds = list(result.equity_points), list(result.equity_dates)
+    rets = [eq[i] / eq[i - 1] - 1 for i in range(1, len(eq)) if str(ds[i])[:10] > fixed_on]
+    if not rets:
+        return None, None
+    net = 1.0
+    for r in rets:
+        net *= 1 + r
+    return _sharpe(rets), net - 1.0
 
 
 def first_look(pool_rows: Sequence[Mapping], *, instrument: str, family: str):
@@ -200,6 +283,8 @@ class ReplayResult:
     equity_points: tuple
     positions: tuple
     admissibility: Admissibility
+    #: F199 / CL-59 R1: the date of each equity point, so the UNSEEN span's own figures can be read
+    equity_dates: tuple = ()
 
 
 def _refuse_decision_time_store(path) -> None:
@@ -261,6 +346,7 @@ def replay_window(*, strategy_id: str, family: str, instrument: str, candidate: 
                instrument=instrument, params=dict(candidate), series=series,
                cost_side=cost_side, start_after=start_after)
     eq = [p["equity"] for p in r["equity_points"]]
+    eq_dates = tuple(str(p.get("date")) for p in r["equity_points"])
     rets = [eq[i] / eq[i - 1] - 1 for i in range(1, len(eq))]
     win_pos = list(positions[dev_n:])
     opened, done = round_trips(win_pos, prior=positions[dev_n - 1] if dev_n else 0)
@@ -279,7 +365,7 @@ def replay_window(*, strategy_id: str, family: str, instrument: str, candidate: 
         window_bars=len(win_dates), paper_trades=len(r["trades"]), paper_sharpe=_sharpe(rets),
         paper_net_return=(eq[-1] - 1.0) if eq else None, round_trips_opened=opened,
         round_trips_completed=done, regimes_spanned=len(states), equity_points=tuple(eq),
-        positions=tuple(win_pos), admissibility=admissibility)
+        positions=tuple(win_pos), admissibility=admissibility, equity_dates=eq_dates)
 
 
 def timing_skill(*, positions: Sequence[float], asset_returns: Sequence[float], seed: int,
@@ -481,7 +567,9 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                   pool_path, reservation_path, ledger_path, run_on: str,
                   first_looks: Optional[FirstLookIndex] = None,
                   looks: Optional[ReplayLedgerIndex] = None,
-                  station_record: Optional[Mapping] = None) -> dict:
+                  station_record: Optional[Mapping] = None,
+                  fix_register: Optional[Mapping] = None, conventions: Optional[Mapping] = None,
+                  uses_map: bool = False) -> dict:
     """The replay the creation judge runs in its own act (R-L02-1): the paper
     engine over exactly the holdout it just read, one look recorded in the
     replay ledger, and the block for the judged row. RECORDS ONLY: nothing in
@@ -494,7 +582,12 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
     `station_record` is the judge's station (`sb.station.record()`): when given,
     the replayed params are the ones the forward stage would trade, derived by
     the intake's own `averaged_position.derived_params` (scope and convention
-    version included), and `params` is ignored."""
+    version included), and `params` is ignored.
+
+    F199 / CL-59 R1 (RULED, addendum 1316): the label is `admissibility_r1`, with the family's last
+    fix read from `fix_register` (default: the committed `config/family_fixes.json` beside this
+    code) and `conventions` (`family_convention.read_versions`). The UNSEEN span's own paper
+    figures are recorded beside the whole window's."""
     import scripts.run_specifications as rs
     from adaptive_apex.research.holdout_reservation import lookup
     from adaptive_apex.testing.averaged_position import derived_params, is_station
@@ -513,7 +606,7 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         res = lookup(os.fspath(reservation_path), instrument, bar_size)
         fl = first_looks or FirstLookIndex()
         look_on, look_id = fl.first_look(pool_path, instrument=instrument, family=family)
-        adm = admissibility(res, first_look_on=look_on, first_look_id=look_id)
+        adm = admissibility(res, first_look_on=look_on, first_look_id=look_id)   # replaced below (R1)
         import tempfile
         with tempfile.TemporaryDirectory(prefix="pit_replay_") as td:
             result = replay_window(
@@ -521,6 +614,19 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                 candidate_basis=candidate_basis, series=series, dev_n=dev_n,
                 cost_side=cost_side, positions=judged_positions(family, params, series),
                 regime_labels=labels, admissibility=adm, replay_store_dir=td)
+        from dataclasses import replace as _replace
+        from adaptive_apex.research import family_fixes as _ff
+        reg = fix_register if fix_register is not None else _default_register()
+        lf = _ff.last_fix(family, register=reg, conventions=conventions, uses_map=uses_map)
+        win_dates = [series[rs.WARMUP + k][0] for k in range(dev_n, len(series) - rs.WARMUP)]
+        adm = admissibility_r1(res, last_fix=lf, window_dates=win_dates, first_look_on=look_on,
+                               first_look_id=look_id,
+                               map_version=(reg.get("map_version") or {}).get("value") if uses_map else None)
+        result = _replace(result, admissibility=adm)
+        u_sh, u_ret = unseen_figures(result, adm.family_fixed_on)
+        block.update(seen_bars=adm.seen_bars, unseen_bars=adm.unseen_bars,
+                     first_unseen_on=adm.first_unseen_on, family_fixed_on=adm.family_fixed_on,
+                     fix_basis=adm.fix_basis, unseen_paper_sharpe=u_sh, unseen_paper_net_return=u_ret)
         idx = looks
         if idx is not None:
             idx.refresh(ledger_path)

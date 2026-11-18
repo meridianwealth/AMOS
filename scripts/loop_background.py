@@ -2559,7 +2559,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         candidate_basis="pre-registered", cost_side=cost / 2.0, labels=labels,
         pool_path=POOL, reservation_path=RESERVATIONS, ledger_path=REPLAY_LEDGER,
         run_on=run_on, first_looks=_FIRST_LOOKS, looks=_REPLAY_LOOKS,
-        station_record=(_sb.station.record() if _sb is not None else None))
+        station_record=(_sb.station.record() if _sb is not None else None),
+        # F199 / CL-59 R1 (RULED, addendum 1316): the label reads the family's last fix,
+        # the convention version in force included
+        conventions=_conventions())
 
     # F176 / CL-697 (RULED f5c169cc): the sample-size door reads the
     # walk-forward WITH per-fold refit plus the holdout, as one look; purge
