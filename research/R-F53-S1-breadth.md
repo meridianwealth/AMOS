@@ -376,3 +376,51 @@ cells, as coverage of the true mean shortfall by a 95% interval:
 - **(b) A proposal, through §46.3 and not decided here:** T-R3 counts fills with Kish's
   within-member design effect, using t with (clusters − 1) degrees of freedom, once shortfalls
   carry dispersion. live-review's N1 is dropped (H1).
+
+## 7. S1-1 read rule — STEP 2 of four, sources fetched and QUOTED at each break (2026-11-18 ~23:05Z)
+
+| # | Source | Grade | Quoted from full text | Bears on |
+|---|---|---|---|---|
+| T1 | Howard, Ramdas, McAuliffe & Sekhon 2021, *Annals of Statistics*, https://ar5iv.labs.arxiv.org/html/1810.08240; the quotes were re-fetched by A10 | A | "A confidence sequence is a sequence of confidence intervals that is uniformly valid over an unbounded time horizon." "It is perhaps surprising that these four properties come at a numerical cost of less than doubling the fixed-sample, asymptotic interval width". "there is a unique time m at which u(v)/√v is minimized; m is proportional to tuning parameter ρ" | Option 3 |
+| T2 | Johari, Pekelis & Walsh, "Always valid inference", arXiv 1512.04922 | B: the authors built Optimizely's always-valid product, which they sell | "Even with 10,000 samples ... Type I error can easily increase fivefold." | Option 0, peeking |
+| T3 | Sokolova & Sokolov 2026, arXiv 2602.06379 | E: a preprint, unreplicated, clinical setting | "the group sequential rule substantially outperforms the e-value (87% vs 69% power with 5 looks)"; it reverses under continuous monitoring (200 looks: GS 10.0% vs 75.0%) | **the other way**: O5 |
+| T4 | Spotify Confidence docs, https://confidence.spotify.com/docs/experiments/stats/sequential-tests.md | B: Spotify sells the platform | "Group sequential tests tend to have higher power compared to always-valid tests." "If you can give a reasonable estimate, then you should use a group sequential test." | **the other way**: O5 |
+| — | Armitage, McPherson & Rowe 1969; Pocock 1977; O'Brien & Fleming 1979; Lan & DeMets 1983; Grinold 1989; Grinold & Kahn | — | **not reached in full text**. The IR t-statistic IR·√years used in §2 is a standard identity that NO source fetched here states, so it is marked unsourced | — |
+
+### 7.1 What the sources settle at each break
+
+- **Option 3's cost is bounded by T1.** "Less than doubling" the width is up to about 4 times
+  the days at equal power. Our measured 2.8 to 3.1 times sits inside that bound. T1 also
+  confirms ρ sets where the boundary is tightest, matching §2.2's scope check.
+- **Option 0's inflation:** T2's fivefold is for continuous monitoring and does not transfer to
+  63-day windows. Our own 18.5% over 4 windows and 46% over 12 (LF05.07, analytic) stand on the
+  formula, not on T2.
+
+### 7.2 A NEW OPTION from the sources that argue the other way, broken ALONE (step 1's rule: options that appear later)
+
+**O5, group-sequential:** pre-plan K looks, one per 63-period window, with an α-spending boundary
+(Pocock or O'Brien-Fleming shape, Lan-DeMets spending).
+
+- **For:** S1-1's looks ARE scheduled, one per window, which is the case T3 and T4 say favours
+  GS (T3: 87% against 69% power at 5 looks). 5% overall.
+- **Breaks:**
+  - **K must be fixed in advance.** Stage-1 has no ruled end date. With an open-ended number
+    of windows, an α-spending plan must either name a maximum (say 12 windows, 3 years) and
+    stop there, or it degrades towards the always-valid bound. T3's own reversal at 200 looks
+    shows that direction.
+  - The power gain T3 measures is at clinical effect sizes. At book IR ≤ 1.0 every option is
+    slow (§2.2), and how much of T3's gap survives is unknown. Step 4 measures it.
+  - **The sources are E and B.** Pocock, O'Brien-Fleming and Lan-DeMets (A) were not reached in
+    full text, so O5 cannot be decided on A today. B shapes it, per the method.
+
+### 7.3 Where step 2 leaves S1-1
+
+- Option 2 stays broken (units, §2.2).
+- Options 1, 3 and O5 are live. All give 5% false passes and differ only in power and
+  discipline:
+  - **1:** a single fixed look date;
+  - **3:** read any time, about 3 times longer;
+  - **O5:** a fixed maximum number of looks, and plausibly between 1 and 3 in power.
+- Option 0 stays as ruled until Hussain rules otherwise. Its false pass grows with each window.
+- Step 3 restates and recommends. Step 4 simulates 1, 3, O5 and 0 at book IR 0, 0.5 and 1.0,
+  with looks every 63 periods.
