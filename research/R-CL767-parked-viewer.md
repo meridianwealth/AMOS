@@ -475,3 +475,58 @@ through the same code. O2 is a stand-in for job-id equality.
 - CONFIRM O1 iff the plants are RED and H1, H1b and H2 hold on every seed.
 - **Overturn:** any O1 collision withdraws the step-3 recommendation and goes back to step 3.
 - If H2 fails, O1 is refined (which shape is refused alone is read from the run) before any ask.
+
+## 17. Dated addition, 2026-11-18 ~20:55Z: STEP 4, the FIRST RUN of the pre-registered gate (b4963cf0) is NOT CONFIRMED. H1b and H2 fail in world K, and the pre-registered overturn is APPLIED: the step-3 recommendation is WITHDRAWN
+
+Run with `py -3.14 scripts/mc_cl767.py` at b4963cf0, 19.5 s. The output follows, per seed: acts,
+runs with a collision, false refusals.
+
+| seed | O1 C | O1 K | O2 C | O2 K | O4 C | O4 K |
+|---|---|---|---|---|---|---|
+| 7 | 0 col, 0 fr | 65, 38 | 0, 3381 | 29, 3283 | 0, 7832 | 0, 7403 |
+| 11 | 0, 0 | 69, 24 | 0, 3205 | 32, 3561 | 0, 7087 | 0, 7439 |
+| 767 | 0, 0 | 73, 67 | 0, 3287 | 35, 3367 | 0, 7641 | 0, 7371 |
+| 31117 | 0, 0 | 72, 74 | 0, 3341 | 41, 3184 | 0, 7679 | 0, 7335 |
+
+(Seed 7's O1 world K row, 65 and 38, is read from the full log. The first draft of this table
+left it blank, because only the tail had been read.)
+
+**What reads, in the pre-registered order:**
+
+- **Plants:** H3 is RED on every seed: O4 refuses the lone working session about 7,500 times per
+  cell, which is the defect reproduced. H4 is RED: O2 misses respawns about 3,300 times. The
+  model reaches the case, so the verdict is read.
+- **H1 HOLDS** on every seed. In world C (a detach clears `parkedJobId`), O1 has 0 collisions
+  and 0 false refusals.
+- **H1b FAILS** on every seed. In world K (a detach KEEPS it), O1 has about 70 runs per 2,000
+  with a collision.
+- **H2 FAILS** in world K: 24 to 74 false refusals.
+
+**Why, read from the model.** In world K, a terminal that detached and works still LOOKS parked.
+
+- It is invisible to every other session under the name. A new bg session started beside it
+  (another window backgrounded) is ALLOWED while the terminal is working, and that is a
+  collision.
+- §7(iv) claimed the risk was one-sided because "the terminal acting counts every namesake, so
+  it is refused". That holds only while a bg namesake is alive. A detached terminal acts alone,
+  lawfully, and a later bg session is then not refused against it. **§7(iv) was wrong, and the
+  pre-registered gate is what found it.**
+- The false refusals: a working terminal that still looks parked counts every namesake, so it is
+  refused by a mere VIEWER beside it.
+
+**Pre-registered consequence, APPLIED:**
+
+- The step-3 recommendation (confirm O1) is WITHDRAWN, and the work goes back to step 3.
+- O1 is SAFE iff Claude Code clears `parkedJobId` when a parked terminal detaches (world C).
+  The vendor docs are silent on the field (§14), and no detach has been observed on our stores.
+- **The build stays IN FORCE as ruled by amos-assistant.** Its exposure is now stated: in world
+  K, a collision under one name is possible. That needs a detach while still parked, then a new
+  bg session under the same name, within one landing.
+
+**What settles C versus K is ONE MEASUREMENT, not more simulation.** Take a parked terminal
+(today, 25584 for amos-assistant or 45360 for A8). Detach it so it works again, and read its
+`~/.claude/sessions/<pid>.json` before and after. That is an act at Hussain's own terminal, so
+it goes to amos-assistant as a request. If `parkedJobId` clears, O1 is confirmed by H1. If it
+stays, step 3 refines O1, and the candidate there is a viewer test that also needs the
+terminal's `updatedAt` to be frozen since parking (§5: 25584's stopped 20 s after its start).
+That candidate is itself to be broken alone first.
