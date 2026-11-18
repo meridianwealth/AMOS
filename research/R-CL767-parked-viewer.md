@@ -269,3 +269,105 @@ for n, g in groups.items():
     if len(g) > 1:
         print('  ', n, [(e.pid, e.kind, e.job_id, e.parked_job_id, raw(e.pid).get('status'), transcript(e.session_id)) for e in g])
 ```
+
+## 14. Dated addition, 2026-11-18 ~19:35Z: STEP 2 of four, sources fetched and QUOTED at each break, and a CORRECTION to §8, §9 and addendum 1315
+
+### 14.1 The vendor's own text, read in full
+
+Source: https://code.claude.com/docs/en/agent-view.md, fetched 2026-11-18 at about 19:25Z, all
+146,212 characters across two reads. Grade **A**: the vendor's official documentation. The
+vendor sells the product, and these rows describe its own fixes.
+
+> **v2.1.260** — "When you background a session, your other sessions' agent listing shows the
+> conversation once, as its background session, and their messages to it no longer reach the
+> terminal you moved it from. Before this release, that terminal could stay listed as a second
+> interactive session under the conversation's name, and a session that had messaged the
+> conversation before the move kept delivering to that terminal."
+
+> **v2.1.246** — "When you background a named session, Claude Code lists it once ... Before this
+> release, the terminal you pressed ← in could appear in `claude agents --json` as a second
+> session under the same name"
+
+> "To check which kind of session you're in, run `/status`. The `Session kind` row reads
+> `background job · attached` or `background job · unattended` in a background session,
+> depending on whether a terminal is attached, and `interactive` in any other session."
+
+> "Detaching never stops a background session: ←, Ctrl+Z, /exit, and double Ctrl+C or double
+> Ctrl+D all leave it running."
+
+> "Background sessions don't need any terminal open to keep working."
+
+### 14.2 CORRECTION: §8's "Against" paragraph, §9's "the vendor's fix claim is overturned for our path", and addendum 1315's "Our measurement overturns the fix claim for this path" OVER-READ the source
+
+Those passages are left standing, as the append-only rule requires. This section corrects them,
+and a ledger note under 1315 strikes the ledger's sentence.
+
+The vendor's fix is to the **agent listing** (`claude agents --json`, and cross-session
+messaging). It is not a fix to the per-pid registry `~/.claude/sessions/<pid>.json`, which the
+docs never describe. Measured today with `claude agents --json`, three runs, 1,385 to 1,434 ms
+each:
+
+- 12 rows (10 interactive, 2 background);
+- `amos-assistant` ONCE, as background (45420);
+- `A8` ONCE, as background (61344);
+- neither parked terminal, 25584 or 45360, appears.
+
+**The vendor's claim HOLDS on its own surface.** The defect is that our identity check reads a
+different, undocumented surface, which still carries the terminal. This was found at step 2,
+and that is the step doing its job: the research leg's summary had been leaned on without the
+full text.
+
+### 14.3 A new option the source supplies, broken ALONE (step 1's rule: options that appear later)
+
+**O7: count namesakes from the vendor's listing (`claude agents --json`), not the pid registry.**
+
+- **For:** it rests on a documented surface. The `kind` values "interactive" and "background"
+  are in the docs. It classified both live instances right, and A8's.
+- **Breaks:**
+  - **A side effect in a decision path.** The same page: *"run `claude agents` or `claude --bg`
+    in your shell to start a fresh supervisor"*. For macOS and Linux only, v2.1.295 says
+    *"when `claude agents` exits while no supervisor is running, it doesn't start a new one on
+    its own"*. Windows is not named. A commit route that calls the listing can START the
+    background service: an outward act taken to answer a question.
+  - **Cost.** About 1.4 s per call (measured, n=3), on every commit, claim and close.
+  - **Availability.** A real `claude` call is refused under pytest (CL-593). The route would
+    need a fake in every test, and the listing is unreadable while the supervisor restarts. The
+    docs say `claude attach` waits through that; the listing's behaviour there is not
+    documented.
+- **O7 is broken as the PRIMARY reader.** It survives as a cross-check that a human can run.
+  Step 3 weighs that.
+
+### 14.4 The design principle at the breaks
+
+Source: Saltzer and Schroeder, *The Protection of Information in Computer Systems*, Proc. IEEE 63(9),
+1975 (revised from the 1973 SOSP paper and CACM 17(7), 1974), fetched at
+https://www.cs.virginia.edu/~evans/cs551/saltzer/. Grade **A**: peer-reviewed and replicated as the
+canonical design-principles reference.
+
+> "Fail-safe defaults: Base access decisions on permission rather than exclusion."
+> "the default situation is lack of access, and the protection scheme identifies conditions under
+> which access is permitted."
+
+How each option reads against it:
+
+- **O1** grants the exemption only on a POSITIVE, identified condition: `parkedJobId` present
+  on a non-bg entry. With the field absent or renamed, the refusal returns. That is fail-safe
+  in the paper's sense.
+- **O3 and O6** grant on an ABSENCE or an instant: no transcript yet, not busy right now. That
+  is the exclusion-shaped error the paper warns tends to *"allow access unnoticed"* (summary of
+  the same paragraph).
+- **O7** is fail-safe only if an unreadable listing refuses. Its break is the side effect, not
+  the default.
+
+**Against O1** (the source argued the other way): the permission rests on an UNDOCUMENTED field.
+The paper's principle is about who decides; it does not vouch for the evidence. If Claude Code
+ever left `parkedJobId` on a terminal that works, O1 would permit the bg session's acts
+unnoticed. Step 1 bounds this, because the terminal itself is still refused, so two commits
+never land. The bound is ours, not the source's.
+
+### 14.5 Where step 2 leaves it
+
+- O1 stands, on a fail-safe reading, with its evidence surface named as undocumented.
+- O7 is the documented surface, broken as primary by its side effect.
+- O2, O3, O4 and O6 stay broken (§13).
+- Step 3 refines and recommends.
