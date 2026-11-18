@@ -57,7 +57,14 @@ def test_the_targeted_and_registered_universes_are_DISJOINT():
     # *Dated 2026-11-04 (F128 / CL-504, R-CL504-1):* thirteen -> eighteen. Five
     # creation passes T2 refused for want of a schedule. The meeting set below
     # still reads by name, so this count moving tells nothing about it.
-    assert len(registered) == 18
+    # *Dated 2026-11-17 (F128 / CL-823, session A4):* eighteen -> fifty. CL-694
+    # (d6118f40, R-CL694-1 as ruled) registered the 32 hold-route instruments
+    # T2 refused. Measured on the live targeting table the same day: none of
+    # the 32 is a targeted row (the meeting set is read by name below and is
+    # unchanged), and 0 of 120 targeted rows is priceable. This pin is in the
+    # live-state lane, so a worktree's focused set deselects it; that is how
+    # d6118f40 landed it red.
+    assert len(registered) == 50
     meet = {("SPY.US", "ibkr"), ("EURUSD.FOREX", "ibkr"), ("XAUUSD.FOREX", "ibkr")}
     assert targeted & registered == (meet & targeted), sorted(targeted & registered)
     assert (registered - meet) & targeted == set()
