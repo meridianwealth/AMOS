@@ -106762,3 +106762,37 @@ FILES. `adaptive_apex/runtime/live_lifecycle.py`, `adaptive_apex/runtime/live_bo
 LEFTOVERS: a trade ledger lagging its order record at the confirming read gives no protection, so the balance reconcile stays the backstop — `LIMIT — the lag is unmeasured on Kraken, an E to pre-register when live trading resumes`
 LEFTOVERS: the held fill store drops ordertxid, so our own stores cannot confirm the field the ledger read filters on — `LIMIT — the venue spec is the evidence, and a trade without it is not counted as this order's`
 LEFTOVERS: the Binance adapter has no ledger read and now ERRORs on an unfilled entry — `LIMIT — not on the live loop, fail-closed, and the page names it`
+
+## Addendum 1324 — F119 / CL-836 FIXED (session A10, worktree wt-A10, 2026-11-18): the claim's build-start re-verify reads a behind worktree's surface files up to the LIVE head. With CL-737 (addendum 1304) and CL-767 (addendum 1315), every row of F119-S28-RELEASE-FLOW is done
+
+Build commit 0851b28b. The note is `research/R-CL836-reverify-live-head.md`. I logged the row myself during CL-737, at 549d2008 (vault ce5f4ceb).
+
+**The defect, with its file and quote.** `tools/fold_claim.py` `_print_reverify` read `adaptive_apex/governance/safe_commit.py` `changes_since` over since..HEAD in the CLAIMING tree.
+- 2026-11-18 at 14:40Z: on wt-A10, 60 commits behind, it printed *"adaptive_apex/governance/commit_guard.py: unchanged since research"*. At the live head, 9d83837d had changed that file by 34 lines.
+- It happened again on this build's own claim. The tree was 49 behind, and 1490f7b5 (A5) had touched `tools/fold_claim.py`; I read it by hand.
+- CL-750's behind note and the per-file lines contradicted each other. That contradiction is itself the finding (R4 clause a).
+
+**Gap (R3).** The re-verify had no notion of the live head. It predates worktrees (§28.F, addendum 932), when every claim ran in the live tree.
+
+**Build.**
+- `changes_since(..., upto=)` reads committed changes up to `upto`. The uncommitted names are still read against the tree's own HEAD.
+- `fold_claim._reverify_end` resolves the live head through `live_root`. A worktree shares the object store: git-worktree(1), quoted from the installed copy in the note §8.
+- `_print_reverify` reads up to the live head, and its header and "unchanged" lines say where they read.
+- A tree at or ahead of the live head reads its own HEAD. A live head that cannot be read is SAID.
+- The claim verdict is unchanged (CL-750).
+
+**What it does that the check does not require.** It names where it read on every header. It says when it could not read the live head. It keeps the uncommitted comparison on the tree's own HEAD.
+
+**Tests.**
+- `tests/test_cl836_reverify_live_head.py`: 5 new, on real git worktrees. On HEAD, 4 failed (the plant printed "m.py: unchanged since research") and 1 passed.
+- With `tests/test_wave_claims.py` and `tests/test_cl750_sitting_root.py`: 41 collected, 41 passed.
+- Focused (`tools/suite_time.py focused --run`, 24 files including the loop census): 493 collected, 493 passed.
+
+**Learn (step 23).** I quoted git-worktree(1) from memory in the first draft of the note. Checked against the installed docs, the quote was not verbatim, and it was replaced before the commit. That is step 8 (primary source, full text), almost skipped.
+
+RULINGS: none taken. The CL-767 reading of addendum 1147 stands IN FORCE as built. Per amos-assistant (Hussain: only asks that have been through the four steps), it owes the four steps before it goes as one ask.
+
+FILES. `adaptive_apex/governance/safe_commit.py` (`changes_since`), `tools/fold_claim.py` (`_reverify_end`, `_print_reverify`), `tests/test_cl836_reverify_live_head.py`, `research/R-CL836-reverify-live-head.md`, all 0851b28b. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the CL-767 reading of addendum 1147 owes the four steps, then one ask to Hussain — `RULING CL-767`
+LEFTOVERS: a claim from a clone, not a worktree, cannot read the live head; it is said, not repaired — `LIMIT — a clone has its own object store; the estate makes worktrees only (tools/worktree.py)`
