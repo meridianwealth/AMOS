@@ -186,6 +186,8 @@ PRICE_ONLY = {
     "mc_f95_paper_fx_notional": "no rs.GRIDS / rs.SINGLE draw",
     "mc_pending_expiry": "no rs.GRIDS / rs.SINGLE draw",
     "mc_t0_parity_lesson_identity": "no rs.GRIDS / rs.SINGLE draw",
+    # F199 / CL-59 (session A1, 2026-11-18, reported by A10): RED since ab793e80.
+    "mc_f199_cl59_admissibility": "fixed family ts_momentum (its FAMILY constant)",
 }
 
 _FORWARD = re.compile(r"station_positions|run_parity|_rule_signals|with_inputs"
