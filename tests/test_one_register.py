@@ -1342,7 +1342,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "08b034b7642ddc5247041331e3ce7a8c86bdfd86"~~   # its pin, struck 2026-11-18 by the F160 / CL-751, CL-822 fold below
 #: ~~UNFOLDED_CL_BASELINE = 93~~   # struck 2026-11-18 by the F16 / CL-808 fold below; was: 2026-11-18 by the F160 / CL-751, CL-822 fold (A5, ledger addendum 1322; left since the pin 08b034b: CL-751, CL-822; arrived: CL-856, CL-857) MEASURED with tools/ratchet_pin.py at vault bf93668
 #: ~~UNFOLDED_CL_VAULT = "bf93668a0516ef43470fdcb9103e9e1d197df3c5"~~   # its pin, struck 2026-11-18 by the F16 / CL-808 fold below
-UNFOLDED_CL_BASELINE = 92   # 2026-11-18 by the F16 / CL-808 fold (A2, ledger addendum 1323; left since the pin bf93668: CL-808; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7adbbd1
+#: ~~UNFOLDED_CL_BASELINE = 92   # 2026-11-18 by the F16 / CL-808 fold (A2, ledger addendum 1323; left since the pin bf93668: CL-808; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7adbbd1~~   # struck 2026-11-18 by the F119 fold below
+#: ~~UNFOLDED_CL_VAULT = "7adbbd19790e013c3e239dc565ffcbaff45bb681"~~   # its pin, struck 2026-11-18 by the F119 fold below
+UNFOLDED_CL_BASELINE = 89   # 2026-11-18 by the F119 / CL-737, CL-767, CL-836 fold (A10, ledger addenda 1304, 1315, 1324; left since the pin 7adbbd1: CL-737, CL-767, CL-836; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7adbbd1
 UNFOLDED_CL_VAULT = "7adbbd19790e013c3e239dc565ffcbaff45bb681"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2619,6 +2621,9 @@ FOLDED_CL_IDS = frozenset({
     "751",    # FOLDED_DONE - the dispatcher never re-hands research on record, names outside-batch clusters (F160, 58d1ca4e)
     "822",    # FOLDED_DONE - an ALONE hold is offered and named before ruling-blocked research (F160, 58d1ca4e)
     "808",    # FOLDED_DONE - a zero fill needs the trade ledger's agreement before FLAT; a live halt pages (F16, a0dfdaad)
+    "737",    # FOLDED_DONE - a shared copy behind HEAD is repaired at the next landing (F119, dfe17201)
+    "767",    # FOLDED_DONE - a terminal parked on a bg job is a viewer, not a namesake (F119, b26aa65e)
+    "836",    # FOLDED_DONE - the claim re-verify reads a behind worktree up to the live head (F119, 0851b28b)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

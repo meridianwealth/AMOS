@@ -2971,6 +2971,13 @@ CL_DISPOSITION: dict = {
     # F16 (2026-11-18, A2): CL-808 a zero fill is confirmed FLAT only when the venue's trade ledger agrees (lifecycle and
     # lost-submit paths), and a live halt pages P0 (a0dfdaad; ledger addendum 1323; vault 8e69a07, L12 BUILT)
     "808": FOLDED_DONE,
+    # F119 (2026-11-18, A10): CL-737 a shared copy left behind HEAD is repaired at the next landing (dfe17201, 230e9dfe,
+    # f710b501; ledger addendum 1304; vault 8d2165f); CL-767 a terminal parked on a bg job is a viewer, not a namesake
+    # (b26aa65e; addendum 1315; vault ce8d9c4); CL-836 the claim re-verify reads a behind worktree up to the live head
+    # (0851b28b; addendum 1324; vault 7adbbd1)
+    "737": FOLDED_DONE,
+    "767": FOLDED_DONE,
+    "836": FOLDED_DONE,
 }
 
 
