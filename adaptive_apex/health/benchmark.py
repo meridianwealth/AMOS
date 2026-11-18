@@ -2249,6 +2249,9 @@ FAULT_CLASS: Dict[str, str] = {
     # aux rows keyed by reference date with no availability time; the
     # knowable-at moment is a per-rule lookup choice
     "CL-856": "K11",
+    # a test stub and the code path it replaces disagree after a refactor, so
+    # the stub catches nothing
+    "CL-857": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
