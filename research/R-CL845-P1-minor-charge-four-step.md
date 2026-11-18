@@ -157,3 +157,66 @@ smoothing across days is supported (Chordia's reversal) and that the fee needs n
 - whether quoted over- or understates the paid cost (opposite findings, NYSE vs crypto).
 
 Step 3 refines on that; step 4's simulation and pre-registration test O5 and O6.
+
+## Step 3 — refine, and the recommendation (2026-11-18)
+
+### O6 broken alone on the stores (it appeared at step 1)
+
+Script: `research/data/R-CL845-P1/step3_o6.py`. Read2 is treated as the read after read1, and
+each minor's history is its October reads (evidence@0ad8f004625f). Output, verbatim:
+
+```
+O1 newest: n=100 churn median 5.20 p90 47.38 max 246.65; >10bps 37
+O6 fee newest + median spread (history H): n=100 churn median 4.66 p90 96.35 max 6556.80; >10bps 30
+```
+
+**O6 is BROKEN at small N:** it is better in the middle and much worse in the tail.
+- The history mixes 46-day-old reads with today's. With 3-5 values, the median flips between
+  the two levels.
+- An even count averages two values, one of them an outlier spread (the max quoted spread
+  today is 18,095 bps).
+- So O6 needs k RECENT daily reads, an odd k, and nothing older than k days. Until then it
+  would fall back to O1, with O1's churn.
+- It cannot be judged until CL-845's daily reads exist (step 2's Chordia reversal still favours
+  it once they do).
+
+### Refinement: O5 at no extra cost (O5')
+
+- **Today:** `run_once` takes each pair's 3 samples 1.2 s apart (2.4 s of book), then moves on.
+- **O5':** take the SAME calls in THREE PASSES over the target list. Each pair's 3 samples then
+  lie a full pass apart, about 2.5 minutes on 106 pairs.
+  - Same call count and the same 1.2 s spacing, so the rate budget is untouched.
+  - The shipped `fold_samples` median is unchanged.
+- **What it fixes, and why the sources say it should:**
+  - It averages over minutes of book rather than one instant. That is the direction of every
+    measuring source in step 2: Brauneis' ~9 s snapshots averaged over the interval, and Coin
+    Metrics' minute means.
+  - It also gives D2 a real width (`spread_width_is_lower_bound` comes from 1.2 s samples).
+  - It does NOT fix the hour-of-day bias (one cycle a day, at a fixed hour). That stays a
+    graded-E question.
+- **Pre-mortem:**
+  - Thin books may be refreshed rarely, so even 2.5 minutes may not decorrelate them. In that
+    case O5' does not move churn, and that is the finding.
+  - A pass interrupted by a kill leaves some pairs with fewer samples. `fold_samples` already
+    records `samples_taken`, and CL-845's per-row append would become per-pair-at-pass-3.
+
+### Recommendation
+
+**O5' (three passes), with the charge left as the 965 rule (the newest read).** Reasons:
+- step 1 shows the noise is inside one read;
+- step 2 says a costing spread is an average over time;
+- O5' is the only option that attacks the noise at its source, costs nothing extra, and
+  re-opens no ruling (the charge rule is untouched, and only how one read is sampled changes).
+
+O6 is re-broken once 5 recent daily reads exist. O2 and O4 stay rejected.
+
+**What decides it (step 4 pre-registers this before any code):**
+- O5' must cut the minutes-apart churn p90 by at least half against O1's measured 45.75 bps.
+  The bar is chosen a priori: a half is the smallest cut that moves the >10 bps count
+  materially.
+- It must be measured on two O5'-style read pairs.
+
+**Agreement:** step 1 (our stores), step 2 (graded sources) and this step's O6 break agree that
+the noise is inside the single read and that averaging over time is the remedy. They DISAGREE
+on whether averaging across DAYS (O6) is safe now: the sources favour it in principle, and our
+stores break it at today's small N. The hour-of-day bias is unmeasured by all three.
