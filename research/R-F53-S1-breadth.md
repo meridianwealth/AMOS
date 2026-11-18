@@ -219,3 +219,64 @@ A research leg searched. Its central quote was re-fetched by me before use, beca
     Hussain would rule;
   - **N4:** report an n_eff beside N0 without gating.
 - Step 3 restates them and recommends.
+
+## 4. S1-3 n_eff — STEP 3 of four, refined and restated, with the RECOMMENDATION (2026-11-18 ~22:20Z)
+
+### 4.1 The question, restated
+
+live-review asked: "should S1-3's floor read n_eff?" Steps 1 and 2 show that question has a prior
+one inside it, and **the prior one is a READING OF HUSSAIN'S OWN RULED WORDS**:
+
+- **The code's 30:** T-R3's floor, 30 independent COST samples (fills) for a 95% CI on mean
+  shortfall. S1-3 mirrors it, pinned by test.
+- **His 30, R-F53-3 (b), 2026-11-16:** *"buy and hold shouldnt count as 30 strategy threshold was
+  for system finding edge through our gates and testings 30 times"*. That is thirty EDGE FINDINGS.
+
+These cannot both be what S1-3 measures. He ruled on what may COUNT toward the 30 (hunted
+members, not buy-and-hold). He did not rule on what the 30 IS, and his words read it as edge
+findings. **Because it is a reading, the ask is carried as one, with the quote.**
+
+### 4.2 The options left after step 2
+
+- **N0:** S1-3 stays T-R3's cost floor, raw fills, in sync with the gate. "Edge found 30 times"
+  is a different measure.
+- **N3:** S1-3 becomes Hussain's reading: independent edge findings (independent bets, S4),
+  counted from return correlations, against a floor he rules. T-R3's 30 fills stay the gate's
+  precondition for each finding's cost evidence.
+- **N4:** N0, plus an n_eff recorded beside it that does not gate.
+- **N1** was dropped at step 2, broken by Kish.
+
+### 4.3 Refinements from the breaks
+
+- **R-a.** Any n_eff on the COST reading uses the within-member correlation of SHORTFALLS (Kish
+  S1, Stan S2). It cannot be computed until a member has fills on shared dates. Until then it
+  reads UNMEASURED, never discounted by a proxy.
+- **R-b.** On the EDGE reading, "independent" is measured on the members' RETURNS (S4), with the
+  window stated. S3's noise caveat means the count is reported with the window it was read on,
+  and with the 0.57 to 0.74 spread LF04.09 saw.
+- **R-c.** The EDGE reading is the subject of CL-59 R1 ("the breadth of honest evidence"), which
+  amos-assistant says this feeds. **S1-3 should not invent its own breadth count beside CL-59's.**
+  That would be the "existing module it duplicates" item, ahead of the module.
+
+### 4.4 RECOMMENDATION
+
+**Ask the reading first, and recommend N0 + N4 for S1-3, with Hussain's "30 edge findings" routed
+to CL-59 R1's breadth measure:**
+
+- S1-3 stays the gate's 30 cost samples (N0). It does NOT read live-review's n_eff, which is
+  broken by its own source.
+- Beside it, S1-3 records the correctly built n_eff (R-a). That reads UNMEASURED until the
+  shortfalls are pairable.
+- "Did the system find edge 30 times" is CL-59 R1's breadth count, read on returns (R-b), not
+  S1-3's.
+
+**The reason, in one line:**
+
+- it keeps the milestone in sync with the gate it mirrors;
+- it uses no formula its own source contradicts;
+- it puts Hussain's evident meaning (thirty findings) in the one measure built for breadth,
+  instead of a second, competing count.
+
+**What would change it:** step 4 showing that a correctly built within-member n_eff changes the
+T-R3 verdict's coverage materially at our pool shapes (2 to 3 members, 3 to 15 fills each). Then
+n_eff belongs IN T-R3, by §46.3, and N4 becomes a gate-change proposal.
