@@ -106146,3 +106146,24 @@ LEFTOVERS: who receives a reopen when the closer is stopped, one ask through the
 RULINGS: none owed for CL-818 (eng, no). CL-843's ask is not yet raised. PROVISIONAL: none.
 
 FILES. `adaptive_apex/health/assignment_health.py`, `tests/test_cl818_stopped_holder_nightly.py` (6163cc29); `research/R-CL818-826-843-dead-holders-and-move-correction.md`, `research/measure_cl818_dead_holder_gaps.py` (124010c6).
+
+## Addendum 1313 — F74 / CL-832: R-CL832-1 RULED (a) by Hussain. mc_cl730_one_hand is re-registered as v2 under section 46.3, grading the writer's own act (session A6, worktree wt-A6, 2026-11-18)
+
+Hussain, at A6's terminal, 2026-11-18, verbatim: *"R-CL832-1: option (a)"*.
+
+The question, with its four steps (fd2a7a85, c6cfccf6, f4a4aaf1, pre-registration 33ba4775, results 3fe14683;
+`research/R-CL730-cl832-ruling.md`): how is `scripts/mc_cl730_one_hand.py` graded?
+- Its pre-registered W1 counts G3, which is the ruled CL-667 design: a red close re-busies a session freed at
+  submit. So the gate reads RED at every close.
+- Option (a) is O4. The gate is re-registered as v2 and GATES the writer's own act: a hand written after which its
+  session holds more than one busy hand must be 0 on the shipped writer, and more than 0 on the gate's plant and on
+  the red-blind writer mutant.
+- W1 as registered, A3's decomposition and the finish-path mutants F2 and F3 are REPORTED, not gated.
+- Measured on seeds 730, 731 and fresh 20261118: shipped 0/0/0, plant 1,841/1,822/1,737, red-blind 181/151/156.
+- The stated limit: the finish path is recorded, not gated. A finish path that never re-busies a red close (F2) is
+  seen by no grading, and belongs to CL-667's own tests.
+
+RULINGS: CL-832 RULED by Hussain, *"R-CL832-1: option (a)"*: mc_cl730_one_hand v2 gates the writer's act (W1_act),
+and W1, its decomposition and the finish-path arm are reported.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The build follows under F74.
