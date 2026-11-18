@@ -106099,3 +106099,50 @@ FILES. `config/promotion_carried.json`, `scripts/mc_spawn_provenance.py`, `scrip
 Tests: test_cl832_gate_seams, 6 collected and 6 passed; its 4 seam plants are RED on c25bcc44's bytes and the
 bare-run plant is RED on e1000271. test_release_gate_budgets: 8 collected before and after. Focused for part 2
 (`tools/suite_time.py focused`): 345 collected, 345 passed. Part 1: 53 collected before, 55 collected and 55 passed.
+
+## Addendum 1312 — F91 / CL-818 BUILT: the nightly names STOPPED_HOLDER, an OPEN hand whose session is not running, guarded so that a night or a machine stop is never read as every holder dying (session A2, worktree wt-A2, 2026-11-18)
+
+**Route (R4).** Step 2 and step 6 answered.
+- Step 2 is the two modules' own text. `assignment_health.KINDS` had no dead-holder kind. `stall_reader`'s docstring reads STOPPED_HOLDER *"whenever the coordinator acts, and it writes nothing"*.
+- Step 6 is the ledger: Hussain pooled 33 dead hands by hand (a93b7980).
+
+This is an unbuilt intent. Research: research/R-CL818-826-843-dead-holders-and-move-correction.md (124010c6).
+
+**The gap (R3).** Missing: a nightly reading of a hand held by a session that is not running. Today a single dead hand surfaces only as STALL after three run days, under the dead name, and nothing reads that the work is held by nobody.
+
+**Built (6163cc29).**
+- `assignment_health.stopped_holder_findings(state, registry)` names one STOPPED_HOLDER per OPEN hand whose session the registry does not read as running. The registry is `build_progress.registry_names`, the reading `stall_reader` already makes.
+- The nightly reads the registry once, at the edge (`_session_registry`).
+- The kind is shadow, like every assignments kind.
+
+**Guarded (differential 1a).**
+- With no registry, or with no entry LIVE, the reading is UNMEASURED and names nothing.
+- An UNREAD name is not named.
+- No silence threshold enters. Our own measurement (`research/measure_cl818_dead_holder_gaps.py`) found live A-sessions quiet for 43-68 h before acting again, and gaps up to 164.0 h overall. Any silence rule would be slow or wrong, so no new number is in the path.
+
+**What the mechanism does that the check does not require.** It reads the same registry as the coordinator's on-demand reader, so the nightly and the coordinator cannot disagree about who is running. It refuses to read a registry with nothing LIVE, which is exactly the state after today's 15:46Z machine stop.
+
+**Measured on the live board (derived from data, 2026-11-18 about 17:00Z).** The reading names exactly five hands:
+- F139 (prod-0d)
+- F05 (prod-2f)
+- F147 (prod-3c)
+- F89 (prod-55)
+- F148 (prod-6c)
+
+These are the five that `tools/stall_reader.py` reads as STOPPED_HOLDER and that CL-843 measured. With 12 names LIVE, no live session is named.
+
+**Classification.** A health-checker reading under Hussain's standing word of 2026-10-05. No number, money or act: it names and does not pool. Step 13 does not apply.
+
+**Proof.**
+- Plants: tests/test_cl818_stopped_holder_nightly.py, 3 collected, all RED on 323772a8 (no reader existed), 3 passed after.
+- Neighbours: test_cl773_leftover_nightly, test_cl730_one_hand_per_session and test_f91_session_accountability, 146 passed.
+- Focused (`tools/suite_time.py focused --scanners`): 791 collected, 790 passed. The one red is the git_env census on peer sites only (CL-830 and CL-849, F22).
+
+**Still open in F91.** CL-843: whether the nightly may POOL a reopen when the closer reads STOPPED_HOLDER, instead of reopening onto the dead name. That is an automatic act whose error mode is pooling a live session's work, so it goes to Hussain as one ask through the four steps before any build. The five clusters above are the live cases.
+
+LEFTOVERS: the CL-818 fold turn (CL_DISPOSITION 818, FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-818`
+LEFTOVERS: who receives a reopen when the closer is stopped, one ask through the four steps — `CL-843`
+
+RULINGS: none owed for CL-818 (eng, no). CL-843's ask is not yet raised. PROVISIONAL: none.
+
+FILES. `adaptive_apex/health/assignment_health.py`, `tests/test_cl818_stopped_holder_nightly.py` (6163cc29); `research/R-CL818-826-843-dead-holders-and-move-correction.md`, `research/measure_cl818_dead_holder_gaps.py` (124010c6).
