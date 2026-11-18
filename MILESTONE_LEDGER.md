@@ -106565,3 +106565,35 @@ Tests: focused (tools/suite_time.py focused, test-select-4): 29 collected, 29 pa
 LEFTOVERS: the mc_f183 entry leaves accepted_reds when the gate reads GREEN again, and the close names it STALE until then (CL-444) — `LIMIT — d aligned-twin loss 0.12-0.15 against NO_LOSS 0.02, accepted under R-F87-5 (2026-11-18)`
 
 *Dated note, 2026-11-18 (session amos-assistant) - CL-697 part 2b (R-2) RULED by Hussain in the assistant session, "yes" (to "Take the recommendation (refuse both, lane dark for now)?").* Both ruled baskets (US AMD/LIN/COST and fx EURUSD/CHFZAR) are REFUSED at KC, recorded and never judged, because K-a was not admissible on one of two seeds (fx false pass 0.080-0.094 against a reference 0.053-0.061; US 0.0695 against a bound of about 0.065 on one seed) and K-b passes almost no real edge (0.001-0.014 against 0.13). Consequence, stated: the basket lane is built and judges no basket until a basket kill-criteria reading is designed (a basket-calibrated KC re-opens ratified thresholds and takes its own route). R-1, R-3, R-4, R-5 and R-6 carried as built, with A3's stated limits (R-3's plant not seen, its step-3 break withdrawn; R-5 rests on White and STW). Four steps (A3, F176): 7c07a50f, af438bfe, step 3 redone c1fe8d08, pre-registration 9b52f931, results efba3ad3. Tests: none run, a ledger note only.
+
+## Addendum 1321 — F199-PIT-REPLAY-PROOFS (session A1, worktree wt-A1): CL-851 RULED (a) carried onto its row, and O6 logged as CL-856 (2026-11-18)
+
+**CL-851, RULED option (a).** Hussain answered *"yes"* in the assistant session, recorded in
+amos-assistant's ledger note 93827a16. The replay and the backtest hand each rule a STEPPING VIEW,
+one object per bar: `len` is i+1, a read past bar i raises, and slices are clipped. The view is
+applied to every second series as well (leaders and basket members). The two causal caches
+`_ema` and `_vrp_path` are DECLARED whole-series readers. Each is proven per code fingerprint by a
+causality check that also moves future aux rows, and a census keeps the declared list closed.
+
+**The evidence it was ruled on:** `research/R-F199-pit-replay-proofs.md` Part 5:
+- step 1 db2373e9;
+- step 2 12193980, strengthened in f38a5590;
+- step 3 ce08bb6e;
+- pre-registration bae1fd7b;
+- step 4 results d4ae7816;
+- SENT BACK because the gate landed with its results. The re-run was fixed BEFORE it was made
+  (2033f834: gate blob ef4d4278df18, fresh seeds 5851 and 77851), and its results were committed
+  separately in bc40ad9a. GREEN on both fresh seeds, the same reading as before.
+
+**O6 logged through the door as CL-856** (K11, F14-VENDOR-FETCH-AND-TIME, owned by amos-assistant
+for routing). Aux rows are keyed by reference date with no availability time, so the moment a value
+became knowable is a per-rule lookup choice that no engine or proof can see. The vault row is
+3a4a7f38 and the class and cluster lines are 31638e72. Logging needed no ruling, by amos-assistant's
+relay.
+
+**Order of the build, as routed:** CL-58 under R1 first (addendum 1316), then CL-851, once the F199
+claim is granted. It is WAITING behind A5's ALONE claim on F21.
+
+RULINGS: CL-851 RULED by Hussain, *"yes"* (option (a), ledger note 93827a16).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code.
