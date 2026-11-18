@@ -1330,8 +1330,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "37d8736a1dbece6f58b466fabb99f1410fa50b13"~~   # its pin, struck 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-18 by the F74 / CL-341, 364, 508, 509, 510, 513 fold below; was: 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold (A5, ledger addendum 1314; left since the pin 37d8736: CL-830, CL-848, CL-849; arrived: CL-851, CL-852) MEASURED with tools/ratchet_pin.py at vault d09fa9c
 #: ~~UNFOLDED_CL_VAULT = "d09fa9cdaa99e51af73c3dcd873126cb5d4d1d91"~~   # its pin, struck 2026-11-18 by the F74 fold below
-UNFOLDED_CL_BASELINE = 97   # 2026-11-18 by the F74 / CL-341, CL-364, CL-508, CL-509, CL-510, CL-513 fold (A6; left since the pin d09fa9c: those six; arrived: CL-853) MEASURED with tools/ratchet_pin.py at vault 01d1d91
-UNFOLDED_CL_VAULT = "01d1d91eab0ae32a391fec0e9747729deed0387a"
+#: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-18 by the F74 / CL-341, CL-364, CL-508, CL-509, CL-510, CL-513 fold (A6; left since the pin d09fa9c: those six; arrived: CL-853) MEASURED with tools/ratchet_pin.py at vault 01d1d91~~   # struck 2026-11-18 by the F164 / CL-819 fold below
+#: ~~UNFOLDED_CL_VAULT = "01d1d91eab0ae32a391fec0e9747729deed0387a"~~   # its pin, struck 2026-11-18 by the F164 / CL-819 fold below
+UNFOLDED_CL_BASELINE = 98   # 2026-11-18 by the F164 / CL-819 fold (A7; left since the pin 01d1d91: CL-819; arrived: CL-854, CL-855) MEASURED with tools/ratchet_pin.py at vault adee307
+UNFOLDED_CL_VAULT = "adee30729f9e6bf7f5b11364ba4d4b435fd5fa29"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1930,6 +1932,7 @@ FOLDED_CL_IDS = frozenset({
     "550",    # FOLDED_DONE - git failing inside a gate's own scratch repo exits HARNESS_ERROR_RC (F118, addendum 1275, a7f181ff)
     "627",    # FOLDED_DONE - git failing inside a gate's own scratch repo exits HARNESS_ERROR_RC (F118, addendum 1275, a7f181ff)
     "587",    # FOLDED_DONE - the live-lane tests resolve the tree they answer for (F118, addendum 1293, dfdac2f1)
+    "819",    # FOLDED_DONE - test_a checks the scripts a backticked command runs, never the whole command (F164, addendum 1293, dfdac2f1)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "728",    # FOLDED_DONE - the ask run budget is read as the stop trigger, its overshoot recorded per answer (F190, addendum 1259, 93c26677)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
