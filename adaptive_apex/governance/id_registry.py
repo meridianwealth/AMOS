@@ -2914,6 +2914,9 @@ CL_DISPOSITION: dict = {
     # F10 (2026-11-18, A8): CL-845 the standing cost read re-reads every targeted crypto pair daily, majors first,
     # each row appended as folded (5999066e; ledger addendum 1308; vault aec65343, f2873c07)
     "845": FOLDED_DONE,
+    # F214 (2026-11-18, A5): CL-831 every tester-cycle station is stubbed through ONE table held to one_cycle's own
+    # source; no driver test reaches a live store (4deb6bfc; ledger addendum 1307; vault 95c9fec6)
+    "831": FOLDED_DONE,
 }
 
 
