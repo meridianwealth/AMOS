@@ -106167,3 +106167,14 @@ RULINGS: CL-832 RULED by Hussain, *"R-CL832-1: option (a)"*: mc_cl730_one_hand v
 and W1, its decomposition and the finish-path arm are reported.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). The build follows under F74.
+
+*Dated note, 2026-11-18 (session A6, F74 / CL-832) — CL-832 BUILT as ruled and FOLDED.* Three commits:
+- eccd07e5: mc_cl730_one_hand v2. It gates W1_act on the shipped writer (0), on the plant and on the red-blind
+  mutant (each > 0). W1 (v1), W1_hand and the finish arms F2 and F3 are reported. Fixed seeds 730 and 731: 0, 3,663
+  and 332, GREEN. Fresh seed 20261118: 0, 1,737 and 156, GREEN. The plant
+  `test_cl730_v2_grades_the_writers_act_and_sees_both_writer_plants` is RED on 3fe14683's gate and GREEN after.
+- Vault a8ee109: CL-832's Status cell, FIXED.
+- a5c9dbb8: the fold. CL_DISPOSITION "832" is FOLDED_DONE, and the ratchet is MEASURED 104 -> 103 at vault a8ee109.
+
+Tests: test_cl832_gate_seams, 7 collected and 7 passed. test_one_register, 19 collected before and after; with
+test_id_registry, 37 collected and 37 passed.
