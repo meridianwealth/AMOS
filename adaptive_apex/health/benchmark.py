@@ -2196,6 +2196,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a live-lane test a change touches is deselected in every pre-landing run
     # (A4, from CL-823)
     "CL-837": "K05",
+    # claim re-verify reads the stale claiming tree, not the live head
+    "CL-836": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
