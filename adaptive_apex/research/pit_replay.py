@@ -247,6 +247,56 @@ def unseen_figures(result: "ReplayResult", fixed_on: Optional[str]):
     return _sharpe(rets), net - 1.0
 
 
+_PROOF_ORDER = ("MOVED", "FAILED", "UNSEEN", "PROVEN")
+#: CHOSEN A PRIORI (F199 / CL-58): the proof reads at most this many bars past warmup, three years
+#: of daily decisions. 20 decision-bar cuts need far fewer, and a leak is a property of the RULE, not
+#: of the span. It bounds the first proof of a slow family's station (bollinger_squeeze measured
+#: ~36 s per member at 2,500 bars, CL-851 step 1) to about a third, once per fingerprint per process.
+PROOF_SPAN = 750
+
+
+def lookahead_proof(family: str, params: Mapping, series: Sequence) -> dict:
+    """F199 / CL-58: the prefix proof of the replayed rule, closes AND aux rows cut
+    (`replay_proof`), once per (family, params, code fingerprint). A station is proven member by
+    member, and the block takes the WORST state (MOVED, then FAILED, then UNSEEN, then PROVEN).
+    Record-only: nothing reads it as a verdict."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.research import replay_proof as rp
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station
+    members = ([dict(m) for m in params[STATION_KEY].get("member_params") or []]
+               if is_station(params) else [dict(params)])
+    fn = rs.SINGLE.get(family)
+    if fn is None or not members:
+        return {"state": rp.FAILED, "reason": f"no rule or no members for {family}", "members": []}
+    # the proof reads the series' last PROOF_SPAN bars past warmup (chosen a priori, module text)
+    tail = series[-(rs.WARMUP + PROOF_SPAN):] if len(series) > rs.WARMUP + PROOF_SPAN else series
+    proofs = [rp.proven_once(family, fn, tail, m, warmup=rs.WARMUP) for m in members]
+    worst = min(proofs, key=lambda q: _PROOF_ORDER.index(q.state))
+    return {"state": worst.state, "reason": worst.reason, "cuts": rp.CUTS,
+            "fingerprint": worst.fingerprint, "members": [q.record() for q in proofs]}
+
+
+def timing_report(sid: str, result: "ReplayResult", series: Sequence, dev_n: int) -> dict:
+    """CL-28's uncalled permutation, given its caller (CL-58): the REPLAYED positions against the
+    window's log returns, each bar earning the position decided the bar before. REPORTED at KC4's
+    ruled level and never a gate: a permutation answers chance, not lookahead (Part 1 research).
+    The seed is derived from the strategy and window, so a re-run reads the same (S8)."""
+    import hashlib
+    import scripts.run_specifications as rs
+    try:
+        start = rs.WARMUP + dev_n
+        closes = [series[k][1] for k in range(start - 1, len(series))]
+        rets = [math.log(closes[j] / closes[j - 1]) for j in range(1, len(closes))]
+        held = [0] + list(result.positions[:-1])
+        seed = int(hashlib.sha256(f"{sid}|{result.window_start}|{result.window_end}".encode())
+                   .hexdigest()[:8], 16)
+        rep = timing_skill(positions=held[:len(rets)], asset_returns=rets[:len(held)], seed=seed)
+        rep["seed"] = seed
+        return rep
+    except Exception as exc:                                     # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {exc}"[:300]}
+
+
 def derive_basis(params: Mapping, *, station_record: Optional[Mapping],
                  convention_candidate: Mapping) -> str:
     """F199 / CL-58 Part 2: where the replayed candidate came from, read from the selection
@@ -665,6 +715,8 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         block.update(seen_bars=adm.seen_bars, unseen_bars=adm.unseen_bars,
                      first_unseen_on=adm.first_unseen_on, family_fixed_on=adm.family_fixed_on,
                      fix_basis=adm.fix_basis, unseen_paper_sharpe=u_sh, unseen_paper_net_return=u_ret)
+        block["lookahead_proof"] = lookahead_proof(family, params, series)
+        block["timing"] = timing_report(sid, result, series, dev_n)
         idx = looks
         if idx is not None:
             idx.refresh(ledger_path)
