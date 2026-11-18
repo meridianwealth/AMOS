@@ -202,6 +202,9 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
                                  omitted=grid_omission(grid, registered),
                                  charge=charge),
                      split)
+    # F199 Part 2: the record carries the span and line this build merged on
+    from dataclasses import replace as _replace
+    station = _replace(station, merge_window=merge_span, merge_line=line)
     dated = tuple((dates[i], station.net[i]) for i in keep)
     dated_gross = tuple((dates[i], station.gross[i]) for i in keep)
     return StationBuild(station=station, dated=dated, dated_gross=dated_gross,

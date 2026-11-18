@@ -247,6 +247,33 @@ def unseen_figures(result: "ReplayResult", fixed_on: Optional[str]):
     return _sharpe(rets), net - 1.0
 
 
+def derive_basis(params: Mapping, *, station_record: Optional[Mapping],
+                 convention_candidate: Mapping) -> str:
+    """F199 / CL-58 Part 2: where the replayed candidate came from, read from the selection
+    that happened (research/R-F199-pit-replay-proofs.md Part 2, d1089f19).
+
+      * a STATION: its merge read members' returns, so it is "dev-chosen" when its record says
+        the merge read the development span, and "full-series" (refused by `replay_window`)
+        when it says anything else;
+      * a POINT: "pre-registered" only when it IS the convention-in-force candidate of the cell
+        (`family_scope.cell_convention`, scope included). Anything else is UNDERIVABLE, refused:
+        no basis can be asserted for a candidate nobody can trace.
+    WHEN the convention was fixed against the window is CL-59's admissibility, never this."""
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station
+    if station_record is None and is_station(params):
+        station_record = dict(params[STATION_KEY])       # a station spec carries its own record
+    if station_record is not None:
+        mw = station_record.get("merge_window")
+        if not mw:
+            raise ReplayRefused("UNDERIVABLE: the station record names no merge window, so where its "
+                                "bets were chosen cannot be read")
+        return "dev-chosen" if mw == "development" else "full-series"
+    if dict(params) == dict(convention_candidate):
+        return "pre-registered"
+    raise ReplayRefused(f"UNDERIVABLE: the point {dict(params)} is not the cell's convention candidate "
+                        f"{dict(convention_candidate)}; no basis can be asserted for it")
+
+
 def first_look(pool_rows: Sequence[Mapping], *, instrument: str, family: str):
     """(date, trial_id) of the earliest REGISTERED trial on this instrument
     and family in the pool, or (None, None). `instrument_bar_size` rows read
@@ -563,8 +590,10 @@ def judged_positions(family: str, params: Mapping, series: Sequence) -> list:
 
 def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                   series: Sequence, dev_end_i: int, params: Mapping,
-                  candidate_basis: str, cost_side: float, labels: Mapping,
+                  cost_side: float, labels: Mapping,
                   pool_path, reservation_path, ledger_path, run_on: str,
+                  candidate_basis: Optional[str] = None,
+                  convention_candidate: Optional[Mapping] = None,
                   first_looks: Optional[FirstLookIndex] = None,
                   looks: Optional[ReplayLedgerIndex] = None,
                   station_record: Optional[Mapping] = None,
@@ -594,8 +623,17 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
     block = {"decides": False, "forward_evidence": False,
              "forward_evidence_reason": NOT_FORWARD_EVIDENCE,
              "engine": "averaged" if (station_record is not None or is_station(params)) else "point",
-             "candidate_basis": candidate_basis}
+             "declared_basis": candidate_basis}
     try:
+        # F199 Part 2: the basis is DERIVED from the selection that happened; a caller's
+        # literal is kept as `declared_basis` for the audit and decides nothing
+        if convention_candidate is None:
+            from adaptive_apex.research import family_scope as _fs
+            convention_candidate = _fs.cell_convention(rs, family, instrument, bar_size,
+                                                       conventions).candidate
+        candidate_basis = derive_basis(params, station_record=station_record,
+                                       convention_candidate=convention_candidate)
+        block["candidate_basis"] = candidate_basis
         if station_record is not None:
             params = derived_params({"family": family, "instrument": instrument,
                                      "interval": bar_size, "judged_object": dict(station_record)},

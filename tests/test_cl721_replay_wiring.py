@@ -112,9 +112,11 @@ def test_plant_a_station_is_replayed_on_the_averaged_engine(tmp_path):
     grid = [dict(g) for g in rs.GRIDS[FAMILY][0][:3]]
     keys = sorted(member_key(p) for p in grid)
     by = {member_key(p): p for p in grid}
+    # F199 Part 2: a station carries the span its merge read, from which the basis is derived
     station = {ap.STATION_KEY: {"members": keys, "member_params": [by[k] for k in keys],
                                 "bets": sorted([[k] for k in keys]),
-                                "weighting": sorted(se.WEIGHTINGS)[0]}}
+                                "weighting": sorted(se.WEIGHTINGS)[0],
+                                "merge_window": "development"}}
     b = pr.replay_judged(**_kw(tmp_path, _series(), params=station))
     assert b["state"] == "replayed", b
     assert b["engine"] == "averaged"
@@ -128,7 +130,19 @@ def test_plant_a_failure_inside_the_replay_is_recorded_never_raised(tmp_path):
 
 
 def test_twin_the_full_series_candidate_is_still_refused_by_name(tmp_path):
-    b = pr.replay_judged(**_kw(tmp_path, _series(), candidate_basis="full-series"))
+    # F199 Part 2: a caller's literal no longer sets the basis; a station whose merge read the
+    # full series DERIVES "full-series", and the refusal by name is unchanged
+    import scripts.run_specifications as rs
+    from adaptive_apex.testing import averaged_position as ap
+    from adaptive_apex.research import spec_ensemble as se
+    from adaptive_apex.research.station_doors import member_key
+    grid = [dict(g) for g in rs.GRIDS[FAMILY][0][:3]]
+    keys = sorted(member_key(p) for p in grid)
+    by = {member_key(p): p for p in grid}
+    station = {ap.STATION_KEY: {"members": keys, "member_params": [by[k] for k in keys],
+                                "bets": sorted([[k] for k in keys]),
+                                "weighting": sorted(se.WEIGHTINGS)[0], "merge_window": "full"}}
+    b = pr.replay_judged(**_kw(tmp_path, _series(), params=station))
     assert b["state"] == "refused" and "full series" in b["reason"].lower().replace("-", " ")
 
 

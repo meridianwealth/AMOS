@@ -328,6 +328,10 @@ class Station:
     return_form: str = RETURN_FORM
     #: the index of the bar the ruin floor was reached on, or None
     ruined_at: Optional[int] = None
+    #: F199 Part 2: the span the merge READ and the line it merged at, as BUILT
+    #: (`station_doors.build`), so the record states the build, not a constant
+    merge_window: str = "development"
+    merge_line: float = MERGE_LINE
 
     def turnover(self, upto: Optional[int] = None) -> float:
         """Σ|Δp̄| over the first `upto` dates (all by default), from flat."""
@@ -352,8 +356,8 @@ class Station:
             "bets": [list(b) for b in self.bets],
             "merged_bets": sum(1 for b in self.bets if len(b) > 1),
             "weighting": self.weighting,
-            "merge_line": MERGE_LINE,
-            "merge_window": "development",
+            "merge_line": self.merge_line,
+            "merge_window": self.merge_window,
             "linkage": "complete",
             "cost": self.cost,
             "omitted": [list(o) for o in self.omitted],

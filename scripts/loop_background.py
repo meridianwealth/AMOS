@@ -2556,7 +2556,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     _paper_replay = _pit.replay_judged(
         sid=sid, family=family, instrument=inst_key, bar_size=interval,
         series=series, dev_end_i=dev_end_i, params=candidate,
-        candidate_basis="pre-registered", cost_side=cost / 2.0, labels=labels,
+        # F199 Part 2: no declared basis; replay_judged derives it from the selection
+        cost_side=cost / 2.0, labels=labels,
         pool_path=POOL, reservation_path=RESERVATIONS, ledger_path=REPLAY_LEDGER,
         run_on=run_on, first_looks=_FIRST_LOOKS, looks=_REPLAY_LOOKS,
         station_record=(_sb.station.record() if _sb is not None else None),
