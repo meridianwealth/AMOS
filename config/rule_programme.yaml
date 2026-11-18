@@ -230,3 +230,34 @@ candidates:
     intervals: ["1d"]
     blocked_on: "the multi-asset lane (no paper engine for it), and registered schedules for the list's coins"
     evidence: "research/R-CL577-rule-programme.md; Grobys et al 2025 reads it negative after July 2020"
+
+  # ---- wave 3 (F142 / CL-777, session A3, 2026-11-18): OPEN, pre-registered before any bench run ----
+  # research/R-CL777-rule-programme-wave3.md. FX range and FX seasonality stay out by their rulings; FX 1h and
+  # 15m have no candidate because no graded pass found a source at those speeds (recorded there, not closed).
+  - id: RP-abnormal-fall-fx
+    structure: "a bar below its 63-day mean less k sd, held one day, on currencies"
+    family: abnormal_fall_fx
+    theme: short_term_reversal
+    state: OPEN
+    dated: "2026-11-18"
+    markets: [fx]
+    intervals: ["1d", "8h", "4h"]
+    evidence: "wave 3 pre-registration; abnormal_fall_fx; Caporale & Plastun 2020 JES (k = 2, five pairs, no costs)"
+  - id: RP-abnormal-fall-subday
+    structure: "a sub-day bar below its 63-day mean less k sd, held one day, on crypto"
+    family: abnormal_fall_subday
+    theme: short_term_reversal
+    state: OPEN
+    dated: "2026-11-18"
+    markets: [crypto]
+    intervals: ["8h", "4h"]
+    evidence: "wave 3 pre-registration; abnormal_fall_subday (also benched at 1d for its daily form only); Miralles-Quiros 2022 (grade E)"
+  - id: RP-turn-of-month
+    structure: "the turn of the month, the last trading day plus the first d"
+    family: seasonality
+    theme: seasonality
+    state: OPEN
+    dated: "2026-11-18"
+    markets: [crypto]
+    intervals: ["1d"]
+    evidence: "wave 3 pre-registration; the existing seasonality family (F89) declared through the bench; R-CL576-1 keeps it on crypto; bench seasonality__crypto__1d read ADMIT on 2026-11-06 without abnormal_drop in its book"

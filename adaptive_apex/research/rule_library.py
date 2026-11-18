@@ -130,6 +130,19 @@ def r_abnormal_drop(s, i, p, pos):
     return 0
 
 
+def r_abnormal_fall_days(s, i, p, pos):
+    """`r_abnormal_drop` with its window and hold stated in DAYS, so one structure reads the same span at every bar
+    size (F142 / CL-777, wave 3, `research/R-CL777-rule-programme-wave3.md`). On a sub-day cell the abnormal move
+    is one BAR's return against the bars of the last `n_days`, which is a different event from a day's move: that
+    difference is what the sub-day phi door reads. Bases: k 2.0 is Caporale & Plastun (2020, JES 48(1), section 3,
+    full text) on five FX pairs, "k = 2", no costs charged; k 1.5 is the admitted crypto form's (FMPM 2020). The
+    hold of one day is the next-day reversal of that JES paper's Strategy 2 and the upper end of Miralles-Quiros &
+    Miralles-Quiros (2022, J. Applied Economics) "between 6 and 24 hours after the event"; the window of 63 days is
+    `abnormal_drop`'s a priori one, since neither source states its own."""
+    per = _per_day(p)
+    return r_abnormal_drop(s, i, {"n": p["n_days"] * per, "k": p["k"], "hold": p["hold_days"] * per}, pos)
+
+
 # ---------------------------------------------------------------------------------- the clock window
 def r_clock_window(s, i, p, pos):
     """Long while the bar's stamp hour lies in [start_hour, end_hour), UTC. Quantpedia's Bitcoin window (21:00 to
@@ -380,6 +393,22 @@ CANDIDATES: Dict[str, Rule] = {
         r_chandelier,
         ({"k_days": 22, "alpha": 3.5, "look_days": 30},), {"k_days": 22, "alpha": 3.5, "look_days": 30},
         "momentum", "ma_cross", ("crypto",), ("8h", "4h"), True),
+    # Wave 3 (F142 / CL-777, the pre-registration of that name): the one structure the graded passes found with
+    # post-2000 evidence on FX, and the one sub-day crypto event they found, both close-only (FX range is refused
+    # as ratified, addenda 1083 and 1085). Both grids are the two sourced k values at the sourced one-day hold.
+    # The crypto rule also names 1d so its own daily form exists for the sub-day phi door; on 1d it is expected to
+    # read as `abnormal_drop` under another name, and that reading is recorded, not hidden. Not FX 1h or 15m: no
+    # pass found a source at those speeds, and a 63-day window is 6,048 15m bars, longer than the bench's tail.
+    "abnormal_fall_fx": Rule(
+        r_abnormal_fall_days,
+        ({"n_days": 63, "k": 2.0, "hold_days": 1}, {"n_days": 63, "k": 1.5, "hold_days": 1}),
+        {"n_days": 63, "k": 2.0, "hold_days": 1},
+        "short_term_reversal", "stretch", ("fx",), ("1d", "8h", "4h"), False),
+    "abnormal_fall_subday": Rule(
+        r_abnormal_fall_days,
+        ({"n_days": 63, "k": 2.0, "hold_days": 1}, {"n_days": 63, "k": 1.5, "hold_days": 1}),
+        {"n_days": 63, "k": 2.0, "hold_days": 1},
+        "short_term_reversal", "stretch", ("crypto",), ("1d", "8h", "4h"), False),
 }
 
 #: The rules that entered, each on the cells it was admitted on, which are narrower than the cells it was benched
