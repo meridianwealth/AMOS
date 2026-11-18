@@ -2905,6 +2905,9 @@ CL_DISPOSITION: dict = {
     "322": FOLDED_DONE,
     # F74 (2026-11-18, A6): CL-835 read_r24 reads a non-dict R24 as malformed, so the survey cannot crash (34284754; vault fd2fb54)
     "835": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-832 nine red gates read at their own seams; eight repaired, f91 budgeted, mc_cl730 v2 as
+    # RULED (a) by Hussain (R-CL832-1, addendum 1313); stale carries retired (c25bcc44, 22542abb, eccd07e5; vault a8ee109)
+    "832": FOLDED_DONE,
     # F128 (2026-11-18, A4): CL-823 test_cost_coverage's registered-count pin 18 -> 50 after CL-694, measured on the
     # live targeting table (c4767934; vault ea1a796); the wider live-lane gap is CL-837 (F140)
     "823": FOLDED_DONE,
