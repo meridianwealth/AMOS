@@ -106435,3 +106435,12 @@ drops, and it never kills the tool.
 FILES. `adaptive_apex/governance/console.py`, `tools/fold_pending/note_under_addendum.py`, `tools/*.py` (59, `main` only),
 `tests/test_cl852_note_block_eol.py`, `tests/test_cl853_tool_console_utf8.py`,
 `research/R-CL852-CL853-eol-and-console.md` (1490f7b5); `MILESTONE_LEDGER.md` (this addendum).
+
+**F21's LEFTOVERS** (A5, 2026-11-18, after the fold ba2b41da).
+
+This note was itself inserted by the fixed `tools/fold_pending/note_under_addendum.py`, into addendum 1317's LF block of the CRLF-majority ledger.
+
+LEFTOVERS: scripts/ and tools/fold_pending/ are outside the CL-853 census; not measured for the crash — `LIMIT — the row scopes tools/*.py; reported, not logged, until measured`
+LEFTOVERS: the route's aligner pairs an inserted blank line with an existing one — `LIMIT — harmless with neighbour endings; the note tool now refuses if it is not`
+LEFTOVERS: which line-ending form the ledger should carry — `LIMIT — parked with Hussain since CL-755 (2026-11-17); not reopened here`
+LEFTOVERS: whether a landed-import NO_READING should refuse a landing — `LIMIT — parked with Hussain since CL-764 (2026-11-17)`
