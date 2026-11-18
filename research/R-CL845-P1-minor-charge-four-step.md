@@ -220,3 +220,56 @@ O6 is re-broken once 5 recent daily reads exist. O2 and O4 stay rejected.
 the noise is inside the single read and that averaging over time is the remedy. They DISAGREE
 on whether averaging across DAYS (O6) is safe now: the sources favour it in principle, and our
 stores break it at today's small N. The hour-of-day bias is unmeasured by all three.
+
+## Step 4 — PRE-REGISTRATION (committed before any code; 2026-11-18, A8)
+
+**Hypothesis H1.** Sampling each minor's 3 Depth reads ONE PASS APART (O5') instead of 1.2 s
+apart (today's arm, A) cuts the minutes-apart churn of the charged round trip.
+
+**The real-book experiment (E1).**
+- **Arms:** A is the shipped `run_once` (3 samples in a row). B is O5' (the same calls in three
+  passes over the targets).
+- **Order:** A1, B1, A2, B2, A3, B3, A4, B4, taken back to back from the live tree into SCRATCH
+  files only (never the live store). Interleaving puts both arms at the same hours.
+- **Pairs:** A1/A2 and A3/A4 for A; B1/B2 and B3/B4 for B.
+- **Metric:** per minor, |RT(x2) − RT(x1)| in bps, over the minors read in all 8 runs. Per arm
+  and per pair-set, report the median, the p90 and the count above 10 bps.
+- **PASS:** in BOTH pair-sets, p90(B) ≤ 0.5 × p90(A), and median(B) ≤ median(A).
+- **FAIL:** in either pair-set, p90(B) > 0.8 × p90(A). The bars were chosen a priori: half is
+  step 3's bar, and 0.8 is the line below which the gain is too small to justify a change to
+  the sampler.
+- **INCONCLUSIVE:** anything between, OR fewer than 80 minors read in all 8 runs. An
+  inconclusive result is reported as such and is NEVER rounded to a pass.
+- **No re-run to a pass:** the runs are taken once. A failed run is recorded with its cause and
+  is not replaced silently.
+
+**The simulation (S1), for the measurement's power: `scripts/mc_cl845_p1_sampling.py`,
+carrying an `R24` literal.**
+- **Worlds:** per pair, a spread process that is AR(1) in continuous time with a decorrelation
+  time τ, drawn a priori from {2 s, 30 s, 150 s, 600 s, ∞}. The noise level and the pair count
+  (106) are taken from step 1's measured distribution.
+- **Sampled as both arms:** A takes 3 samples 1.2 s apart, and B takes 3 samples 150 s apart.
+- **Plants:**
+  - RED: τ = ∞, a frozen book. B must NOT pass, because no sampler can help a book that never
+    moves.
+  - GREEN: τ = 2 s. B must pass.
+- **Seeds:** fixed 7 and 11, plus one fresh seed. Each must reproduce exactly.
+- **What S1 settles:** whether E1's bar CAN tell a real gain from none at N=106 and two
+  pair-sets. If S1's GREEN plant fails the bar, the bar is too strict for the sample, and E1's
+  bar is NOT then loosened. E1 runs as registered, and a fail is reported with S1's power beside
+  it.
+
+**What may change the shipped code, and what may not.**
+- Only on an E1 PASS does the sampler of `scripts/measure_per_instrument_cost.py` become O5'.
+  That is a change to how ONE read is sampled, and it goes to Hussain as a recommendation
+  through amos-assistant.
+- The 965 charge rule is untouched in every outcome.
+- O6 is re-broken only once 5 recent daily reads exist.
+- **Not re-opened:** the quoted spread as the charged measure; CL-439's two-read rule for the
+  majors.
+
+**Materiality.**
+- A PASS halves the p90 churn: about 23 bps less movement of a minor's charge at the 90th
+  percentile, at an unchanged call count.
+- A FAIL leaves the sampler as it is. The provisional then goes to Hussain as "the newest-read
+  churn is a known limit, measured", with this note.
