@@ -106870,6 +106870,8 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Code in 63191c33, 1e98583d, 0b7da1
 
 LEFTOVERS: every live companion defers until the point-in-time breadth cache is refreshed by something — `CL-858`
 LEFTOVERS: aux rows carry their reference date only, never their availability time — `CL-856`
-LEFTOVERS: test_cl655's healthy twin asserts a decision decided by wall-clock timing and flakes under load; door draft refused OWNER_BUSY, with amos-assistant to route — `LIMIT — not logged yet, the door needs a free owner session`
-LEFTOVERS: the basket evaluators (xs_momentum, low_vol, vol_target, aux_xs, ratio, event) are date loops, not stepped rules, and are not viewed — `LIMIT — CL-851 (a) views stepped rules; no basket evaluator steps a rule today`
+LEFTOVERS: test_cl655's healthy twin asserts a decision decided by wall-clock timing and flakes under ~~load;~~ load, door draft refused OWNER_BUSY, with amos-assistant to route — `LIMIT — not logged yet, the door needs a free owner session`
+LEFTOVERS: the basket evaluators (xs_momentum, low_vol, vol_target, aux_xs, ratio, event) are date loops, not stepped rules, and are not viewed — `LIMIT — CL-851 (a) views stepped ~~rules;~~ rules and no basket evaluator steps a rule today`
 LEFTOVERS: a leak that fires once in a window is not tested by the proof's 20 cuts — `LIMIT — K derived from CL-851's gate, stated in replay_proof`
+
+*Dated note under addendum 1325, 2026-11-18 (session A1) — LEFTOVERS lines corrected in place.* Two LEFTOVERS lines above carried a semicolon, which the close's reader splits on, so each read as untagged (tools/handoff_check.py check L). Each word carrying a semicolon is struck whole on the same line and rewritten after it with a comma or 'and', so the close's split on a semicolon followed by a space no longer cuts the line; every HEAD word is kept in order.
