@@ -407,3 +407,58 @@ batch can reach it. Naming it is what the check needs; freeing it is the work.
 where sessions close for the evening, the machine stops and restarts in a stagger, sessions wait
 silently on rulings, and sessions retire. Each break has a plant, and the bars are fixed before
 any code runs.
+
+## STEP 4 — PRE-REGISTRATION (committed before any simulation code is written or run)
+
+**Script, to be written after this commit:** `scripts/mc_cl843_reopen_release.py`, with an `R24`
+literal. It writes `artifacts/mc_cl843_reopen_release.json` through `gate_report.write_record`.
+
+**H1.** (ii-c) releases a dead closer's reopen within two nightlies, and releases a returning
+closer's reopen at most a tenth as often as the single-read (ii).
+
+**The simulated estate.** All three policies read the same pre-drawn worlds.
+- 12 sessions (derived from data: 12 names in the registry, step 1 C) over 60 days (chosen a
+  priori: about 60 reopens per world, near the board's 63).
+- One nightly a day, at an hour drawn uniformly per day. Chosen a priori: the receipts carry no
+  run time (step 1).
+- Each nightly reopens each OPEN-capable closer's cluster with probability 0.08 per session per
+  day. Derived from data: 63 reopens over 46 days across about 17 distinct closers is about 0.08.
+- Activity while up and not waiting: exponential gaps, mean 1.0 h. Derived from data: the base
+  note's resumed-gap p90 of 2.5 h implies a mean near 1.1 h for exponential gaps.
+- The registry reads a session LIVE exactly while its process is up. The guard is as built: a
+  reading is MEASURED only when some entry is LIVE.
+
+**World kinds** (200 worlds each; each kind exists for one break):
+
+| kind | what happens | break | what it must show |
+|---|---|---|---|
+| steady | everyone up, active | (twin) | GREEN twin: no policy releases a returning closer |
+| evening | each session's process is down overnight with probability 0.5, for 8-14 h (a priori) | B5 | (ii) false releases; (ii-c) far fewer |
+| stopburst | one day in ten, every process stops and restarts over 4 min, amos-assistant first (derived from data: step 1 C); on those days the nightly is forced inside the window | B4 | RED plant for (ii): it releases live closers |
+| rulingwait | processes up, sessions silent 43-68 h, then active (derived from data: the base note) | B14 | (ii-c) never releases: the registry reads LIVE |
+| away | with probability 0.04 per day (a priori) a session goes down and silent for 2-3 nightlies, then returns | B15 | RED plant for (ii-c): the residual is visible and its rate measured |
+| retire | each session retires on a uniform day with probability 0.3 (a priori), and never returns | B1 | the strand |
+| mixed | evening, stopburst, rulingwait, away and retire together | all | the judged world |
+
+**Policies:** (i) never release. The strand is drawn from the 13 observed hand clear-up lags (step
+1 A), derived from data. (ii) Release at the first nightly reading STOPPED. (ii-c) As step 3 states
+it.
+
+**Measures.**
+- FR: false releases over reopens onto closers who act again before day 60.
+- ST: nightlies from the reopen to the release, for closers who never act again.
+
+**Bars, chosen a priori.** Materiality: one false release per 50 reopens is about one a month at
+the board's rate. A context reload once a month is judged cheap against a 7-day strand.
+- **PASS:** in mixed, on every seed, FR(ii-c) <= 0.02, FR(ii-c) <= 0.1 x FR(ii), and ST(ii-c)
+  median <= 2. In steady and rulingwait, FR(ii-c) = 0. The stopburst plant reads RED for (ii)
+  (FR > 0). The away plant reads RED for (ii-c) (FR > 0), which proves the simulation can see B15.
+- **FAIL:** in mixed, on any seed, FR(ii-c) > 0.05, or FR(ii-c) > 0.5 x FR(ii), or ST(ii-c)
+  median > 3. Also FAIL if either plant reads GREEN, because then the simulation cannot see the
+  break.
+- **INCONCLUSIVE:** anything else. It is never rounded to a pass, and there is no re-run to a pass.
+- Seeds: 7 and 11 (fixed), and the run day's ordinal (fresh).
+
+**Reported beside the result, not judged:** the away world's FR(ii-c) per seed, as B15's
+simulated rate, and the scenario check: every break B1-B21 is either a world above or was dropped
+with its option.
