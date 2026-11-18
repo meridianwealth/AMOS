@@ -648,7 +648,7 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                   looks: Optional[ReplayLedgerIndex] = None,
                   station_record: Optional[Mapping] = None,
                   fix_register: Optional[Mapping] = None, conventions: Optional[Mapping] = None,
-                  uses_map: bool = False) -> dict:
+                  uses_map: bool = False, companion_provider=None) -> dict:
     """The replay the creation judge runs in its own act (R-L02-1): the paper
     engine over exactly the holdout it just read, one look recorded in the
     replay ledger, and the block for the judged row. RECORDS ONLY: nothing in
@@ -720,6 +720,12 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         # measured bound (None with its reason where unmeasured, never 0)
         from adaptive_apex.research import survivorship_label as _sl
         block["selection_label"] = _sl.label(family, instrument, result.window_start)
+        # part (b): the point-in-time companion, one look per (family, params, window); its
+        # provider is the live tree's breadth cache unless one is given (tests)
+        from adaptive_apex.research import pit_companion as _pc
+        block["companion"] = _pc.companion(
+            family, instrument, dict(params), result.window_start, result.window_end,
+            ledger=_pc.ledger_beside(ledger_path), provider=companion_provider, on=run_on)
         block["timing"] = timing_report(sid, result, series, dev_n)
         idx = looks
         if idx is not None:

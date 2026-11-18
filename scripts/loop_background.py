@@ -2553,6 +2553,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # written onto the row and read by no verdict here (CL-721 "a": decide only
     # once the owed simulations show it should). Never forward evidence
     # (R-L02-2). The judged object is replayed: the station when one was judged.
+    from adaptive_apex.research import pit_companion as _pit_companion
     _paper_replay = _pit.replay_judged(
         sid=sid, family=family, instrument=inst_key, bar_size=interval,
         series=series, dev_end_i=dev_end_i, params=candidate,
@@ -2563,7 +2564,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         station_record=(_sb.station.record() if _sb is not None else None),
         # F199 / CL-59 R1 (RULED, addendum 1316): the label reads the family's last fix,
         # the convention version in force included
-        conventions=_conventions())
+        conventions=_conventions(),
+        # F199 / CL-58 (b): the point-in-time companion reads the live breadth cache, never fetches
+        companion_provider=_pit_companion.live_provider())
 
     # F176 / CL-697 (RULED f5c169cc): the sample-size door reads the
     # walk-forward WITH per-fold refit plus the holdout, as one look; purge
