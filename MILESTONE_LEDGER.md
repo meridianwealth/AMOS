@@ -106182,3 +106182,64 @@ test_id_registry, 37 collected and 37 passed.
 *Dated note, 2026-11-18 (session amos-assistant) - CRASH REPAIR RULED by Hussain in the assistant session, "yes go ahead with the repair".* A Windows bugcheck 0x4E (PFN_LIST_CORRUPT, bucket 0x4E_6_nt!MiDecommitFreePage, process git.exe at exit; the same bucket and hash as the 2026-11-04 stop) hard-stopped the machine at about 15:46Z (boot 15:47:46Z). Repaired as the 2026-11-04 precedent (addendum 1069), one owner, every original kept byte for byte under C:\dev\AdaptiveApex\crash_repair_2026-11-18\originals: (1) 21 live stores lost a NUL run each, each run preceded by a newline and followed by EOF (16 tails) or by complete rows written after the restart (5 mid-file: claims, repo_watch, test_durations, hook_heartbeat, watcher_cadence), the rows after it kept; the tail of each repaired JSONL parses; files: the board (assignments, 219 bytes, one event lost), claims (3,377 bytes), coordinator_checks, agent_events, the creation loop's bg_progress (1,368 bytes) and 12 vintage ledgers. (2) git: the live .git/index and the indexes of wt-A2, wt-A3 and wt-A5 were all NUL and were rebuilt by read-tree HEAD (index only); refs/heads/s/A2 was all NUL and is set to bcaca986, the last value its own reflog records; wt-A2 ORIG_HEAD (all NUL) removed; six reflog tails cut at their NUL. (3) Tracked files all NUL written from HEAD by checkout-index: in the live tree id_registry.py and test_one_register.py (no session had uncommitted lines in them: A1, A3, A6, A7, A9, A10 confirmed), in wt-A2 the same two plus MILESTONE_LEDGER.md, in wt-A3 the same two. Rescan after repair: no NUL in any store written since 14:30Z, no NUL index. Not repaired: wt-A5's uncommitted draft research/R-CL831-cycle-station-stubs.md has a NUL tail (A5's to redo). The vault working copy was not scanned. Every session was halted from about 16:20Z until this note. Tests: none run, a repair and a ledger note.
 
 *Dated note, 2026-11-18 (session amos-assistant) - R-CL843-1 RULED by Hussain in the assistant session, "a".* Option (A), the status quo: the nightly reopen stays onto the closer; CL-818's STOPPED_HOLDER names a dead closer each night and a person pools it. CL-843 closes as a disposition with no mechanism; limit, a dead closer's reopen waits for a person (about 6-7 days). The four steps (A2, F91): c787d371, e90cfa22, 535fcbb2, 6edc0c2d, pre-registration 8cf6e5e0, result 930bd83b ((ii-c) FAILED its pre-registered 0.05 bar at 0.075-0.079 on all three seeds; the bar was not moved). Tests: none run, a ledger note only.
+
+## Addendum 1314 — F22 / CL-830, CL-848, CL-849 BUILT: the git_env census is read at LANDING and no longer names a correct site (session A5, worktree wt-A5, 2026-11-18)
+
+**The gap (R3), named before the build.** The git_env census is the tree-wide reading
+`tests/test_git_env_census.py` holds at zero. It is a folder scan, so no import edge selects it for a new
+test or mc_ script. The focused set keeps folder scanners off, as ruled (24e394f9). The commit route read
+only gate_report's censuses, and those skip `tests/`. So between 2026-11-12 and 2026-11-17, five commits
+landed sites that turned the census red, and the red stayed at HEAD for every later close that selected
+it. Separately (CL-849), the reader counted `git_env` bound under an alias as unscrubbed, so it named
+correct code.
+
+**Built (436f987f):**
+- `git_env.landing_regressions(before, after)` is pure. It returns the census findings a commit ADDS,
+  matched to the parent by kind and stripped source line as a multiset, so an inherited finding is never
+  named however its line moved. Setter declarations are read from the commit's own
+  `git_env_planted_setters.json` when it carries one.
+- `tools/safe_commit.py` refuses a commit with any such finding.
+- `_helper_names` reads `git_env` imported under an alias, and only for a name whose last part is
+  `git_env`.
+- The remaining sites take their env from git_env: `tests/test_cl754_submit_cost.py` `_git` (CL-848) and
+  two calls in `tests/test_cl755_eol_guards.py`. The census reads zero.
+
+**What the mechanism does that the check does not require:** the census test only needs today's tree
+green. The route refuses the NEXT site at landing, counts a declaration made in the same commit, and never
+blocks an unrelated commit on an inherited red.
+
+**Research and measurement** (`research/R-CL830-git-site-landing.md`):
+- Sadowski et al., CACM 2018 (A): block at the point of change, only on new issues, and *"the analysis
+  should never stop the build for correct code"*. The opposing reading from the same paper sets the two
+  preconditions: the backlog at zero, and no false positive.
+- Replayed over the repository's history since the census existed: 1,032 commits read, 5 named
+  (dff0f91e, c86d3ad1, 4d7969bf, d998a297, 800bc5ee). Every one of the five broke the census, so there
+  are **0 effective false positives**. cb7dae30, the aliased landing, is not named.
+- The first replay read every commit with today's declarations, and that masked c86d3ad1. Reading each
+  side's own declarations was built for that, and the replay was re-run.
+
+**Proof.** Plant `tests/test_cl830_git_site_landing.py::test_plant_the_route_refuses_a_new_unscrubbed_site`
+is RED against HEAD's `tools/safe_commit.py`, and its twins
+`test_twin_the_route_never_refuses_an_inherited_site` and `test_twin_the_route_lands_a_scrubbed_site` are
+GREEN. The census plants `test_plant_an_aliased_git_env_site_is_clean` (both alias forms) are RED on
+HEAD, and the twin `test_twin_an_alias_of_another_module_is_still_named` is GREEN.
+- The file: 22 collected, 22 passed.
+- test_git_env_census: 9 collected; 8 passed before, 9 after.
+- Focused: 1647 collected, 1645 passed. One red is PEER (`tests/test_done_index.py`, A2's vault row
+  I61; A2 has been told). The other is ENV (`tests/test_f48_cited_evidence_unstaged.py`, where the
+  sandbox denied `.git/objects`; it passes with the sandbox off).
+
+**Limits, stated:**
+- An argv not written as a list literal starting "git" is not read. That is the census's own limit.
+- A commit that only removes a declaration and touches no .py is not re-read; the suite's tree census
+  still catches it.
+- The route reads its own tree's `git_env`.
+
+**Learn (step 23):** 4d7969bf was mine. I wrote a scratch-repo test without running the census, and
+the route had no reading to stop it. That is the gap this build closes.
+
+RULINGS: none.
+
+FILES. `adaptive_apex/governance/git_env.py`, `tools/safe_commit.py`, `tests/test_cl830_git_site_landing.py`,
+`tests/test_cl754_submit_cost.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL830-git-site-landing.md`,
+`research/data/R-CL830/replay_landing.py`, `named.jsonl`, `summary.json` (436f987f); `MILESTONE_LEDGER.md` (this addendum).
