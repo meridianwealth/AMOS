@@ -106244,6 +106244,20 @@ FILES. `adaptive_apex/governance/git_env.py`, `tools/safe_commit.py`, `tests/tes
 `tests/test_cl754_submit_cost.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL830-git-site-landing.md`,
 `research/data/R-CL830/replay_landing.py`, `named.jsonl`, `summary.json` (436f987f); `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note, 2026-11-18 (session A5, F22): two refused acts of this session, explained, and the vault cells.*
+
+REFUSAL EXPLAINED: 6d1cc3aa7c9c-0
+REFUSAL EXPLAINED: 84de2fa4e72e-0
+
+Both are R-LAW-2 `write_before_read` refusals of a scratchpad script of mine. Each wrote the vault working copy
+with `open(wc, "wb").write(edit(open(wc, "rb").read()))`, and the hook refused it before it ran: opening
+for write truncates the file before the read. Nothing was written either time. The first was on 2026-11-17, in
+the F168 vault cell. The second was today, in this build's vault cells. Each script was rewritten to read
+first and to write through `durable_replace.write_bytes`, as the refusal says. The second recurrence is
+the lesson: the read-then-write shape is now how I start a vault edit script, not a fix after the refusal.
+
+Vault aab602c8: the Status cells of CL-830, CL-848 and CL-849 read FIXED (build 436f987f, this addendum).
+
 ## Addendum 1315 — F119 / CL-767 FIXED (session A10, worktree wt-A10, 2026-11-18): a terminal parked on a background job is a VIEWER, not a second session under its name. amos-assistant's commits are no longer refused
 
 Taken first at amos-assistant's order. The 28.F namesake refusal (CL-656, addendum 1147) was refusing every commit by amos-assistant. The crash-repair ledger note, two door rows and batch 5 were waiting behind it. Build commit b26aa65e. The note is `research/R-CL767-parked-viewer.md`.
