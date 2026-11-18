@@ -158,7 +158,22 @@ def live_leg() -> dict:
     out: list = []
     same, differ = HC.files_at_head(files, out_of_git=out)
     return {"files": len(files), "left_out": out, "differ": differ,
-            "as_predicted": len(out) == 7 and not differ and len(files) == 10}
+            "as_predicted": live_as_predicted(files, out, differ)}
+
+
+def live_as_predicted(files, left_out, differ) -> bool:
+    """The live leg's prediction as the INVARIANT the counts stood for: nothing differs, every file
+    left out is a store the CL-167 ruling took out of git, and every such store present is left out.
+
+    F74 / CL-832 (session A6, 2026-11-18): this was `len(out) == 7 and not differ and len(files) == 10`,
+    a count of the LIVE cluster table on the day the gate was registered (R24 green, "7 ruled stores
+    left out and named, 3 W files same"). The table moves as clusters open and close: at e1000271 it
+    held 11 data files, 1 of them a ruled store left out, nothing differing, and the leg read RED while
+    the invariant held."""
+    from adaptive_apex.governance import live_stores as LS
+    out = set(left_out)
+    return (not differ and all(LS.leaves_git(f) for f in out)
+            and all(f in out for f in files if LS.leaves_git(f) and (REPO / f).exists()))
 
 
 def t_leg() -> dict:

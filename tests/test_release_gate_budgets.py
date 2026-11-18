@@ -55,7 +55,9 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # on this session's solo measurement (1160 s); criterion unchanged
     # ~~21~~ -> 22, dated 2026-11-16 (session A7, F118 / CL-562): mc_f100_vault_readers budgeted under
     # addendum 984's rule on a run to the end, GREEN, 2409.8 s (loaded, not solo); criterion unchanged
-    assert len(named) == 22
+    # ~~22~~ -> 23, dated 2026-11-18 (session A6, F74 / CL-832): mc_f91_session_accountability budgeted under
+    # addendum 984's rule on a run to the end, GREEN, 936.2 s (loaded, not solo); criterion unchanged
+    assert len(named) == 23
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]

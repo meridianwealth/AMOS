@@ -180,6 +180,13 @@ WORKERS = 4
 # mc_f100_vault_readers BUDGETED 2026-11-16 (F118 / CL-562, session A7): run to the end on HEAD 990db074 with no
 # limit, GREEN (7 of 7 invariants, 3 of 3 plants red), 2409.8 s. Not on a quiet machine: one sealed lane, two other
 # gates and peers' sessions ran beside it, so this is generous rather than solo, like the 2026-11-04 entries.
+# mc_f91_session_accountability BUDGETED 2026-11-18 (F74 / CL-832, session A6): it read TIMEOUT at the 900 s
+# default at base and head on close F35-20261117T004621Z-196 and on this session's run at e1000271. Run to the end
+# with no limit on e1000271's code in worktree wt-A6, it was GREEN (every plant as registered, every mutant caught,
+# both real-record predictions held), 936.2 s. That is loaded, not solo: the other CL-832 gates and peers' sessions
+# ran beside it. Its time is the real-record leg, `HC.verify` on every cluster the live assignments ledger holds
+# (171 at the time; about 6.4 s each on OPEN ones), so it GROWS with the ledger. That growth is CL-832's stated
+# limit, and the first TIMEOUT under this budget re-opens it, as for every entry here.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -227,6 +234,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
     "scripts/mc_f66b_scratch_and_sites.py": 7039,   # measured 2346.2 s, recorded 2026-11-04
+    "scripts/mc_f91_session_accountability.py": 2809,  # measured 936.2 s, recorded 2026-11-18
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
     "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
 }

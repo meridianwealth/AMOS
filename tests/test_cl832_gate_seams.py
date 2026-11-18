@@ -33,3 +33,59 @@ def test_spawn_provenance_one_named_plant_still_runs_that_plant_alone(tmp_path):
     _run("mc_spawn_provenance.py", "--plant-new-field", "--artifact", str(out))
     rec = json.loads(out.read_text(encoding="utf-8"))
     assert sorted(rec["runs"]) == ["new-field"]
+
+
+def _gate(name: str):
+    import importlib
+    if str(REPO / "scripts") not in sys.path:
+        sys.path.insert(0, str(REPO / "scripts"))
+    return importlib.import_module(name)
+
+
+def test_cl313_reads_the_whole_unanchored_section_however_long_the_live_ledger_makes_it():
+    """At e1000271 the section was 4,922 characters and the gate cut it at 3,000, so the planted
+    items, printed after the live ledger's own, were never seen (L1 RED)."""
+    M = _gate("mc_cl313_ruling_anchor")
+    board = ("HEAD\n\nRULED, OWNED BY NO ROW - anchor each:\n"
+             + "".join(f"  ADD-{n:<5} UNANCHORED: {'x' * 70}\n" for n in range(60))
+             + "  ADD-99104 UNANCHORED: planted\n\nASSIGNED - who:\n  ADD-99106 not this section\n")
+    sec = M.unanchored_section(board)
+    assert "ADD-99104" in sec and len(sec) > 3000
+    assert "ADD-99106" not in sec and M.unanchored_section("no such header") == ""
+
+
+def test_cl400_live_leg_holds_on_any_table_where_ruled_stores_are_left_out_and_nothing_differs():
+    """The live leg pinned 7 left out of 10 files; the table moved to 1 of 11 and the leg read RED."""
+    M = _gate("mc_cl400_live_store_head")
+    store, fixture = "data/loop_state/bg_data_gate.json", "data/plants/series/ZZZZ.csv"
+    assert M.live_as_predicted([store, fixture], [], []) is ((not (REPO / store).exists()))
+    assert M.live_as_predicted([fixture], [], [])
+    assert not M.live_as_predicted([fixture], [], [fixture])          # something differs
+    assert not M.live_as_predicted([fixture], [fixture], [])          # a fixture left out is not ruled
+
+
+def test_f21_survival_leg_clears_every_done_index_cache_between_worlds():
+    """CL-698's path-log cache, keyed on "HEAD", carried one world's log into the next: 18 errors."""
+    M = _gate("mc_f21_governance_tooling")
+    assert M.leg_survival(20261006, 1, False)["new_errors"] == 0
+    assert M.leg_survival(20261006, 1, True)["new_errors"] > 0        # the plant still fires
+
+
+def test_f65_live_leg_reads_the_sweeps_reader_as_it_now_is():
+    """CL-733 made series_for(instruments, run_on) return a dict; the leg read FAILED (TypeError)."""
+    M = _gate("mc_f65_occasion_size")
+    bars = [{"close": 100.0 * (1.001 ** i) * (1.02 if i % 7 == 0 else 1.0)} for i in range(800)]
+
+    class RR:
+        @staticmethod
+        def universe():
+            return ["BTC-USD"]
+
+        @staticmethod
+        def series_for(instruments, run_on):
+            assert run_on == "2026-11-18"
+            return {"series": {i: bars for i in instruments}, "missing": [], "readings": {}}
+
+    got = M.live_memory("2026-11-18", rr=RR)
+    assert got["state"] == "RAN" and set(got["d_gph"]) == {"BTC-USD"}
+    assert M.live_memory(None, rr=RR)["state"] == "FAILED"            # no date: named, no clock read

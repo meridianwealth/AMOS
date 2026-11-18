@@ -214,6 +214,21 @@ def board(repo_dir: Path, vault: Path) -> str:
     return raw.getvalue().decode("utf-8", "replace")
 
 
+def unanchored_section(board_out: str) -> str:
+    """The board's RULED, OWNED BY NO ROW section, WHOLE: from its header to the blank line that
+    ends it (`tools/fold_clusters.py` prints one after each section).
+
+    F74 / CL-832 (session A6, 2026-11-18): this read the first 3,000 characters. The fixture ledger is
+    the LIVE ledger plus the planted text, and the live ledger's own unanchored rulings grew the
+    section to 4,922 characters, so the planted items fell past the cut and L1 read RED while the
+    board listed both."""
+    head = "RULED, OWNED BY NO ROW"
+    if head not in board_out:
+        return ""
+    body = board_out.split(head, 1)[1].replace("\r\n", "\n")
+    return head + body.split("\n\n", 1)[0]
+
+
 def tickets_text(repo_dir: Path) -> str:
     spec = importlib.util.spec_from_file_location("_rt_gate313", REPO / "tools" / "rulings_tickets.py")
     rt = importlib.util.module_from_spec(spec)
@@ -394,7 +409,7 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
                   (REPO / "config" / "delegation_interval.yaml").read_text(encoding="utf-8"))
     out_b = board(repo_l, tmp / "v7")
     out_t = tickets_text(repo_l)
-    sec = out_b.split("RULED, OWNED BY NO ROW", 1)[1][:3000] if "RULED, OWNED BY NO ROW" in out_b else ""
+    sec = unanchored_section(out_b)
     res["L1_detail"] = {"board_has_section": bool(sec), "board_lists": [u for u in want_un if u in sec],
                         "tickets_lists": [u for u in want_un if u in out_t]}
     res["L1"] = bool(sec) and sorted(res["L1_detail"]["board_lists"]) == want_un \

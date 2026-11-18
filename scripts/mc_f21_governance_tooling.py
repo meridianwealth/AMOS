@@ -187,7 +187,10 @@ def leg_survival(seed, per_event, plant):
             k += 1
             repo = _world(root, k, event)
             di.REPO_ROOT = type(saved)(repo)
-            di._BLAME_CACHE.clear()
+            # F74 / CL-832: EVERY done_index cache, not only the blame cache. CL-698 added a path-log
+            # cache keyed on the rev string "HEAD", so each world read the FIRST repository's log and
+            # nothing was ever credited (18 errors, all 8 events). Production clears them all per index.
+            di._clear_caches()
             log = di._git("log", "HEAD", "--since=2026-01-10T00:00:00",
                           "--reverse", "--format=%h", "--", "f.py")
             old = bool(log)
@@ -201,14 +204,14 @@ def leg_survival(seed, per_event, plant):
             t["new_verified"] += new
     finally:
         di.REPO_ROOT = saved
-        di._BLAME_CACHE.clear()
+        di._clear_caches()
         shutil.rmtree(root, ignore_errors=True)
     old_err = sum(t["old_verified"] if not t["truth"] else t["n"] - t["old_verified"]
                   for t in tally.values())
     new_err = sum(t["new_verified"] if not t["truth"] else t["n"] - t["new_verified"]
                   for t in tally.values())
     # real leg: CL-101's logged instance
-    di._BLAME_CACHE.clear()
+    di._clear_caches()
     real_old = di._git("log", "e0eef19", "--since=2026-10-03T00:00:00",
                        "--reverse", "--format=%h", "--",
                        "scripts/mc_cost_block_symbol_ns.py").splitlines()[:1]

@@ -271,11 +271,21 @@ def run_gate(workers: int, worlds: int, plants=PLANTS, seed: int = GATE_SEED) ->
             "limit_markov_twin": per["MARKOV"]["twin"]}
 
 
-def live_memory() -> dict:
-    """J3, recorded: the estate's own series' long-memory estimate."""
+def live_memory(run_on=None, rr=None) -> dict:
+    """J3, recorded: the estate's own series' long-memory estimate.
+
+    F74 / CL-832 (session A6, 2026-11-18): CL-733 (36fc351c) made the sweep's reader
+    `series_for(instruments, run_on)`, returning `load_series`'s {"series", "missing", "readings"}.
+    This leg still called `series_for(universe)` and unpacked a pair, so it read FAILED (TypeError) at
+    every close. It now threads the run's date and reads the new shape; with no date it is FAILED,
+    named, and never a clock read (S8). `rr` is a test seam for the sweep module."""
+    if not run_on:
+        return {"state": "FAILED", "why": "no --run-on: the live leg reads the series as of a date"}
     try:
-        import run_regime_proposals as RR
-        ser, missing = RR.series_for(RR.universe())
+        if rr is None:
+            import run_regime_proposals as rr
+        got = rr.series_for(rr.universe(), run_on)
+        ser, missing = got["series"], got["missing"]
         out = {i: round(gph([b["close"] for b in s][-N:]), 3) for i, s in sorted(ser.items())}
         return {"state": "RAN", "d_gph": out, "missing": missing}
     except Exception as exc:                                  # named, never silent
@@ -310,6 +320,8 @@ def main(argv=None) -> int:
     ap.add_argument("--worlds", type=int, default=WORLDS)
     ap.add_argument("--no-live", action="store_true")
     ap.add_argument("--seed", type=int, default=GATE_SEED)
+    # F74 / CL-832: the live leg's date, threaded (S8); the close passes it to a gate that declares it
+    ap.add_argument("--run-on", default=None)
     a = ap.parse_args(argv)
     sha = _prereg_sha()
     if a.decide:
@@ -323,7 +335,7 @@ def main(argv=None) -> int:
                          pathlib.Path(a.out) / "decide.json")
         return 0
     g = run_gate(a.workers, a.worlds, seed=a.seed)
-    live = {"state": "SKIPPED", "reason": "--no-live"} if a.no_live else live_memory()
+    live = {"state": "SKIPPED", "reason": "--no-live"} if a.no_live else live_memory(a.run_on)
     ok = (all(g["invariants"].values()) and all(g["plants_red"].values())
           and live["state"] in ("RAN", "SKIPPED"))
     verdict = "GREEN" if ok else "RED"

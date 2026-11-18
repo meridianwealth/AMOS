@@ -53,6 +53,9 @@ import sys
 import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+#: F74 / CL-832: the system temp folder at import, before arm_fence points `tempfile` at a world's
+#: scratch; the wrong-site plant (CL-464's I6) puts its source HERE, the pre-fold plant shape.
+SYSTEM_TEMP = tempfile.gettempdir()
 sys.path.insert(0, str(REPO))
 ARTIFACT = REPO / "artifacts" / "mc_f22_harness_hygiene.json"
 
@@ -172,7 +175,8 @@ def arm_fence(estate=None, roots_for=None, replace_src="scratch"):
                 except Exception:      # noqa: BLE001 - the loop's own shape
                     pass
             elif kind == "replace":
-                base = scratch if replace_src == "scratch" else pathlib.Path(tempfile.gettempdir())
+                # CL-832: the SYSTEM temp folder, as read before any world points tempfile at its scratch
+                base = scratch if replace_src == "scratch" else pathlib.Path(SYSTEM_TEMP)
                 t = base / f"f22_{os.getpid()}.json"
                 t.write_text("x")
                 try:
@@ -211,6 +215,12 @@ def arm_fence(estate=None, roots_for=None, replace_src="scratch"):
         lb.STATE = scratch
         left_live = live_paths_left(lb, REPO / "data")
         undo = plant(world, scratch) if world != "honest" else None
+        # F74 / CL-832 (session A6, 2026-11-18): the world's OWN temp is its scratch, as the gate runner
+        # gives each gate's children theirs (scratch.child_env, CL-664). CL-721 (be63db59) made the judge
+        # make and remove a `pit_replay_` temp directory, and with the system temp outside the roots
+        # (CL-464) every world, the honest one included, was refused it. The temp folder is still NOT a
+        # root, and every live-store plant is still refused at its own path.
+        saved_tempdir, tempfile.tempdir = tempfile.tempdir, str(scratch)
         write_fence.arm(roots)
         try:
             final, _row = lb.judge_survivor(
@@ -223,6 +233,7 @@ def arm_fence(estate=None, roots_for=None, replace_src="scratch"):
             verdict = f"RAISED {type(exc).__name__}"
         finally:
             rep = write_fence.disarm()
+            tempfile.tempdir = saved_tempdir
             if undo:
                 undo()
         created = live[world].exists() if world in live else False
