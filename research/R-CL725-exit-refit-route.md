@@ -198,3 +198,14 @@ honest here. They DISAGREE on the window under breaks (Pesaran & Timmermann),
 and that is carried as forward per-state monitoring rather than resolved. They
 also disagree on DISLOCATION, which no route can fit: by E1 it stays at its
 base rate by evidence.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Pesaran & Timmermann (2007), *J. Econometrics* 137, "Selection of estimation window in the presence of breaks" (line 92) |
+| A | Clark & McCracken (2009), *Int. Economic Review* 50, recursive and rolling forecasts combined (line 93) |
+| A | Rossi (2013), *Handbook of Economic Forecasting* 2A, "Advances in forecasting under instability" (line 94) |

@@ -69,3 +69,15 @@ Reused holdout: none (no fitted parameter). Hindsight labels: the truth is the p
 - A statement whose Trade rows are all non-EXECUTION is read as empty; consider refusing it.
 - PRICE UNITS (raised by A5, F79 / CL-713, 2026-11-13): the book prices a held fill as quantity x price in the row's `quote_ccy`. On an LSE line quoted in pence (GBX) with the fee in GBP, that notional is 100x too large. `execution/cost_registry.PRICE_UNITS_PER_LISTING_UNIT` (keyed (venue, symbol), 5fc2f30e) is the table. `venue_book` does not read it, for capture-held and statement-held fills alike, so this build neither introduces nor fixes the trap. It is logged as a LEFTOVER for the book, not CL-713's fee_bps.
 - Flex fetch is not wired into the hourly loop. It needs the token first, and a loop arm without a credential would read NO_CREDENTIALS forever.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | csingley/ibflex `Types.py`, `enums.py` (open source, sells nothing) (line 41) |
+| B | RealTest user guide; TradesViz import guide (line 42) |
+| B | IBKR `/iserver/account/trades` (ibind transcription, in F72) (line 44) |
+| A | Akidau et al., *The Dataflow Model* (PVLDB 8, 2015); Begoli et al. (PVLDB 14, 2021) (line 45) |

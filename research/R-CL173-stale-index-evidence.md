@@ -236,3 +236,14 @@ corrected here and its repair is not built.
   It moves only if a ruling gives the stager the whole index.
 - LIMIT: the stager has had no live use since 5ddcc9b (§8). The build
   closes a reachable path, not an active one.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | git-read-tree(1) and the `GIT_INDEX_FILE` environment variable (git(1)): a commit can be built from a private index seeded from HEAD (line 128) |
+| A | Bishop, M. and Dilger, M. (1996), "Checking for Race Conditions in File Accesses", *Computing Systems* 9(2) (line 129) |
+| A | Momot, F. et al. (2016), "The Seven Turrets of Babel", IEEE SecDev, already cited by this module (line 132) |

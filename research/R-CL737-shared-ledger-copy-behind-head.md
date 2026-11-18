@@ -708,3 +708,17 @@ print(f"show + Counter of the full text: {time.perf_counter()-t:.2f} s")
 - K = 120: derived from data (§14.3).
 - REDO = 2: chosen a priori (§14.2).
 - The 10 s and 5 s ceilings: chosen a priori, as a sixth and a twelfth of the appenders' 60 s lock bound.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | git-merge-base(1), git-scm.com/docs/git-merge-base (line 492) |
+| A | Khanna, Kunal & Pierce 2007 (R1 in §8), §3 and Fig. 1 (line 493) |
+| B | Python 3 docs, `difflib`, "The difflib algorithm" (line 494) |
+| A | Myers, "An O(ND) Difference Algorithm and Its Variations", *Algorithmica* 1 (1986) 251–266 (line 495) |
+| A | Kung & Robinson, "On Optimistic Methods for Concurrency Control", *ACM TODS* 6(2), 1981, §3 and §6 (line 496) |
+| B | git-worktree(1), local Git for Windows docs (line 497) |

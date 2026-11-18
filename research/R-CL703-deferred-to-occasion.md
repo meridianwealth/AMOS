@@ -198,3 +198,15 @@ threshold or policy moves. The held set is `dispatcher.deferred_clusters`, gated
 **Agreement:** the code (the dispatcher's set), the record (CL-221 DEFERRED) and the view now name the same one
 cluster; plant `tests/test_cl707_deferred_board_view.py::test_plant_a_deferred_cluster_is_not_in_the_build_waves`
 RED on d931b7e7, twin GREEN.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Chapman et al. 2001, *A simple algorithm for identifying negated findings and diseases in discharge summaries* (NegEx), J Biomed Inform 34(5) (line 89) |
+| A | Harkema et al. 2009, *ConText: an algorithm for determining negation, experiencer, and temporal status from clinical reports*, J Biomed Inform 42(5) (line 90) |
+| A | Graber, Franklin & Gordon 2005, *Diagnostic error in internal medicine*, Arch Intern Med 165 (line 91) |
+| A | Mitchell, Russo & Pennington 1989, *Back to the future: temporal perspective in the explanation of events*, J Behav Decis Making 2 (line 92) |

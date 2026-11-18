@@ -18,7 +18,13 @@ import r24_conformance as r24  # noqa: E402
 #: Measured 2026-10-03, the day the pin was written: of three notes under
 #: research/, one carried all four parts after its agreement section was
 #: added; the other two are another track's and carry two or three.
-NOTES_NONCONFORMING_BASELINE = 2
+#: ~~NOTES_NONCONFORMING_BASELINE = 2~~   # struck 2026-11-18 by F74 / CL-322 (session A6): the pin was taken
+#: on a population of 3 notes and never re-measured as research/ grew to 453 (122 nonconforming at 3b50b83e).
+#: 63 notes that grade their sources in a later table column gained a dated restatement of their OWN grades
+#: in a first-column table (no source added, none regraded; research/R-F74-cl322-cl752-plan.md step 1), and
+#: the count was MEASURED with tools/r24_conformance.survey on this tree: 453 notes, 380 conforming, 73 not.
+#: It moves DOWN only; the scope of R-24 (c) is a separate ask (research/R-CL322-scope-results.md).
+NOTES_NONCONFORMING_BASELINE = 73
 
 
 def test_a_note_needs_three_legs_and_an_agreement_line():

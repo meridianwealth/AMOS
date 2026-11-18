@@ -256,3 +256,15 @@ is in the next tick's focus". The mechanism also:
   'equity/US/health')"*;
 - the twin is `test_twin_with_no_promotion_the_focus_is_top_k_by_index`;
 - six more pin the mechanism beyond the check.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Lattimore & Szepesvári, *Bandit Algorithms* (CUP 2020); Auer, Cesa-Bianchi & Fischer 2002 (UCB1) (line 131) |
+| A | Garivier & Moulines 2011 (sliding-window UCB) (line 132) |
+| A | Charnov 1976, marginal value theorem (line 133) |
+| A | **Dwork et al. 2015, "The reusable holdout" (Science)** (line 134) |

@@ -123,3 +123,14 @@ resolves it.
 disagree only on what the docs leave UNVERIFIED (whether the injected output
 survives in the re-attached copy). If it does not, a compacted session must
 re-invoke `/build-method`, which the skill's own description tells it to do.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Claude Code docs, skills page (code.claude.com/docs/en/skills), fetched 2026-11-11 (line 81) |
+| A | Same page (line 82) |
+| A | Claude Code docs, sub-agents page (line 83) |

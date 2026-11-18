@@ -198,3 +198,15 @@ queue. The cost is carried as a limit, not hidden.
    `test_the_wait_row_records_alone_and_an_old_unmarked_wait_is_rewritten`).
 4. The dispatcher half (no new hand while an alone cluster builds) is CL-670,
    A10's, not built here.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Courtois, Heymans & Parnas, "Concurrent control with readers and writers", CACM 14(10), 1971, doi 10.1145/362759.362813 (line 103) |
+| A | the same paper, its first solution, and Hoare, "Monitors", CACM 17(10), 1974 (line 104) |
+| A | Gray & Reuter, *Transaction Processing: Concepts and Techniques*, 1993, ch. 7-8 (lock manager: granted group, FIFO wait queue, conversions) (line 105) |
+| A | Coffman, Elphick & Shoshani, "System Deadlocks", ACM Computing Surveys 3(2), 1971 (line 106) |

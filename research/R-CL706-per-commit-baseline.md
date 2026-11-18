@@ -132,3 +132,13 @@ The reader's logic is pinned by plants instead:
 **Tests:**
 - focused (3 files) plus every test naming conftest or test_durations and the F98 census: 139 collected, 137 passed, 2 failed.
 - The 2 failures are `tests/test_f98_store_writes.py::test_no_standing_loop_rewrites_a_store_in_place` and `::test_the_census_reaches_what_the_loops_launch`. Both are RED on HEAD's bytes with this build swapped out (33 passed, 2 failed). The census reads the alerts and executor loops as reaching `handoff_check`, `release` and `sealed_suite`. This is a PEER red, routed and not touched here.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Memon, Gao, Nguyen, Dhanda, Nickell, Siemborski, Micco, "Taming Google-Scale Continuous Testing", ICSE-SEIP 2017, pp. 233-242, doi 10.1109/ICSE-SEIP.2017.16 (line 65) |
+| A | Gligoric, Eloussi, Marinov, "Practical regression test selection with dynamic file dependencies" (Ekstazi), ISSTA 2015, doi 10.1145/2771783.2771784 (line 66) |

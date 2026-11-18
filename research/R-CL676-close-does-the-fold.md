@@ -227,3 +227,12 @@ On the working-tree files: re-applying CL-754/756 changed nothing, and a new id 
 NEXT: step 3. In the runner, after CLOSED and under the runner lock: check, then apply, then measure, then pin,
 then commit through safe_commit as `close-runner`. A moved HEAD retries, bounded. A CLOSED cluster whose note is
 unapplied gets a health line.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Shapiro, Preguica, Baquero, Zawirski, "Conflict-free Replicated Data Types", SSS 2011 (line 87) |

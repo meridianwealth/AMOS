@@ -243,3 +243,15 @@ reasons are checked against its own docstring:
 
 **Agreement (amended):** the two bounds are complementary layers. The test-level one
 names the culprit, and the run-level one guarantees that no survivor outlives the night.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | Python docs, `subprocess.run` / `Popen.communicate`: "If the timeout expires, the child process will be killed and waited for." (line 146) |
+| B | Microsoft docs, `TerminateProcess` and Task Scheduler "Stop the task if it runs longer than" (line 147) |
+| B | Microsoft docs, Job Objects, `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` (line 148) |
+| B | **The other way:** pytest-timeout (README, the plugin's maintainers) argues for bounding *each test* in-process (signal or thread method) rather than killing from outside (line 149) |

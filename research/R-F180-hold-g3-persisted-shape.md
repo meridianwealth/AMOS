@@ -158,3 +158,15 @@ the shape that is resolved, with its denominator; they disagree on what a
 hold's resolution is worth — the research says little, per hold and per
 family — so the build registers and applies nothing, and the LIMIT goes to
 whoever rules on pilot sizing.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Gneiting (2011), *Making and evaluating point forecasts*, JASA 106(494) (line 91) |
+| A | Murphy (1993), *What is a good forecast?*, Weather and Forecasting 8(2) (line 92) |
+| A | McLean & Pontiff (2016), *Does academic research destroy stock return predictability?*, J. Finance 71(1) (line 93) |
+| A | Lo (2002), *The statistics of Sharpe ratios*, FAJ 58(4) (line 95) |

@@ -230,3 +230,14 @@ each approval. The one disagreement is between two owners inside the record: the
 register owns the forex ratifications but no commodity's. It is resolved by
 holding the set against the ledger, which owns both, and against the register
 where the register speaks.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Buneman, Khanna & Tan, "Why and Where: A Characterization of Data Provenance", ICDT 2001 (LNCS 1973) (line 113) |
+| A | W3C PROV-DM / PROV-N, W3C Recommendation, 30 April 2013 (line 114) |
+| A | IFSB-10, Guiding Principles on Shariah Governance Systems, Dec 2009 (§ Part I; FAQ ¶5) (line 115) |

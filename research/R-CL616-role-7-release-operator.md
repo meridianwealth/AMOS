@@ -563,3 +563,24 @@ struck above, each corrected in place:
 - S2: a paragraph number.
 
 None of the four changes a conclusion of section 10.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | SEC press release 2013-222, Knight Capital ([link](https://www.sec.gov/news/press-release/2013-222)) (line 167) |
+| B | DORA, *Streamlining change approval* ([link](https://dora.dev/capabilities/streamlining-change-approval/)) (line 169) |
+| B | NIST SP 800-53 r5 CM-5(4), Dual Authorization ([link](https://csf.tools/reference/nist-sp-800-53/r5/cm/cm-5/cm-5-4/)) (line 170) |
+| B | SLSA v1.2, *Verifying artifacts*, Approved; v1.0, which R-F109 cites, is now Retired ([link](https://slsa.dev/spec/v1.2/verifying-artifacts)) (line 171) |
+| B | Google SRE Workbook ch. 5, [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) (line 437) |
+| B | Google SRE Workbook ch. 16, [Canarying Releases](https://sre.google/workbook/canarying-releases/) (line 438) |
+| B | Google Cloud blog, [Canary analysis lessons](https://cloud.google.com/blog/products/devops-sre/canary-analysis-lessons-learned-and-best-practices-from-google-and-waze) (line 439) |
+| B | Google SRE Book ch. 6, [Monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) (line 440) |
+| B | Google Cloud CRE, [Reliable releases and rollbacks](https://cloud.google.com/blog/products/gcp/reliable-releases-and-rollbacks-cre-life-lessons/) (line 441) |
+| B | AWS Well-Architected [DL.ADS.2](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.ads.2-implement-automatic-rollbacks-for-failed-deployments.html) (line 442) |
+| B | Meta Engineering, [Probabilistic flakiness](https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/) (line 456) |
+| B | Fowler, [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) (line 457) |
+| B | Micco, [Flaky Tests at Google](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html), comment thread (line 461) |

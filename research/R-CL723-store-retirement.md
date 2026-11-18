@@ -192,3 +192,13 @@ disagreement is carried in the design rather than settled by ranking.
   write on that day by a writer that never stopped is not seen until the next day's write.
 - The in-tree `append_only_snapshots.json` is still a file the census walks; it is counted
   as retired rather than removed (removing it is CL-167's business, not this row's).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Cvach, M. (2012), "Monitor alarm fatigue: an integrative review", *Biomedical Instrumentation & Technology* 46(4):268-277 (not re-retrieved) (line 110) |
+| A | Sendelbach, S. & Funk, M. (2013), "Alarm fatigue: a patient safety concern", *AACN Advanced Critical Care* 24(4):378-386 (not re-retrieved) (line 111) |

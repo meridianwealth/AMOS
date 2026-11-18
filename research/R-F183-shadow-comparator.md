@@ -421,3 +421,18 @@ mismatches. **The plant** is RED on every seed: (a)'s precision in `measured` is
   mapping turns aligned. This is a phase re-ruling and a KC4 trial.
 - **The larger lever is CL-729,** the index measuring rung-1 presence. That is a separate row
   with its own ruling.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Prentice 1989, *Stat Med* 8(4):431 (line 178) |
+| A | Kandasamy et al. 2016, NIPS (multi-fidelity bandit) (line 185) |
+| A | Grover et al. 2018, AISTATS (delayed-feedback best-arm) (line 186) |
+| A | Charnov 1976, *Theor Popul Biol* 9:129 (line 187) |
+| A | Bailey & López de Prado 2014, *J Portfolio Mgmt* (DSR) (line 189) |
+| A | Harvey, Liu & Zhu 2016, *RFS* 29:5 (line 190) |
+| A | Efron & Morris 1975, *JASA* 70:311 (line 191) |

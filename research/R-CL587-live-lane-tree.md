@@ -91,3 +91,14 @@ None owed. No figure, threshold or policy moves; this is a change to tests only.
 **CL-823** (F128, owner A4; vault c1f55274): `test_cost_coverage` DISJOINT pins 18 registered schedules, and d6118f40 (CL-694) made it 50. Red in the live tree and the sealed live lane; live-lane only, like CL-819.
 
 The lesson for step 23: a live-lane-only test never runs in a hermetic focused set. A change to CLAUDE.md or to the registry owes a sealed live-lane run on its commit. That is drill step 18's focused rule as it applies to live-lane tests, and the step both CL-819 and CL-823 skipped.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Python `pathlib` docs: `Path.expanduser` reads `HOME`/`USERPROFILE`; a relative `Path.exists` resolves against the process cwd (line 50) |
+| A | git-archive documentation: an archive carries tracked files only, never `.git` (line 51) |
+| B | Meszaros, *xUnit Test Patterns* (2007): "Shared Fixture" and "Fresh Fixture" (line 52) |

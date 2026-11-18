@@ -162,3 +162,13 @@ the record. There is no Monte Carlo, by step 13's own condition.
 can do about `/clear`. The vault row asks for a check "before ... the session cleared", and
 Claude Code's documented SessionEnd cannot block. That part is carried by the rule and the
 successor's reading, not by a refusal, and it is stated as a leftover.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Starmer et al., *NEJM* 2014;371:1803, I-PASS, 9 sites, 10,740 admissions (line 99) |
+| A | Rigby et al., ICSE 2016; replicated by Nassif & Robillard, ICSME 2017 (line 101) |

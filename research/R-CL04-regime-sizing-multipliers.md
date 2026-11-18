@@ -496,3 +496,13 @@ RISK_OFF_TREND fits in all four runs, with AUC 0.70-0.79 and every lower bound â
 - Nothing here supports moving off option A. The evidence points the same way as section 10: on this held book, regime tiers and inverse vol buy less drawdown than holding less at a constant, and a lingering crisis cut pays for the rebound.
 - **The recommendation stays A**, and the re-ask is answered on the record.
 - The shadow record keeps running. The second trigger, 2 live DISLOCATION episodes, stands.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Daniel & Moskowitz 2016, JFE (PRIMARY) (line 218) |
+| A | Barroso & Santa-Clara 2015, JFE (SECONDARY, unverified numbers) (line 219) |

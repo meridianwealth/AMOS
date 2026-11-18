@@ -134,3 +134,15 @@ ONE successor look, `-INDOMAIN`, and leaves the spent trial counted. **Beyond
 the check:** the record now SAYS a bucket is waiting and how far it is from
 the domain, where before it went silent. An UNMEASURED reading for any other
 reason stays a spent look (pinned).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Harvey, Liu & Zhu (2016), *RFS*, "...and the cross-section of expected returns" (line 85) |
+| A | Bailey & López de Prado (2014), *J. Portfolio Mgmt*, deflated Sharpe ratio (line 86) |
+| A | Lo (2002) / the estate's MinTRL, sample-length floors (line 87) |
+| A | **Against:** Simmons, Nelson & Simonsohn (2011), *Psych. Science*, "False-positive psychology" (line 88) |

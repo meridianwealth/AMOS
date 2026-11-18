@@ -254,3 +254,16 @@ because the race goes live the day the statistic changes, and CL-715 is a candid
 
 `tests/test_counterfactual_fence.py`'s `worker` fixture gains `"dials": {"24-7": 0.0}`, the field a real
 worker now carries. It was edited by function identity: 8 collected before, 8 after.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Lu, Park, Seo, Zhou, "Learning from Mistakes: A Comprehensive Study on Real World Concurrency Bug Characteristics", ASPLOS 2008 (line 114) |
+| A | Lamb & Zacchiroli, "Reproducible Builds: Increasing the Integrity of Software Supply Chains", IEEE Software 39(2), 2022 (line 115) |
+| A | Sandve, Nekrutenko, Taylor, Hovig, "Ten Simple Rules for Reproducible Computational Research", PLoS Comput Biol 9(10), 2013 (line 116) |
+| B | Python documentation, `multiprocessing.Pool.imap` / `map` (line 117) |
+| A | **Arguing the other way:** National Academies of Sciences, Engineering, and Medicine, *Reproducibility and Replicability in Science*, 2019 (line 118) |

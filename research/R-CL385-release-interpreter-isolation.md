@@ -515,3 +515,17 @@ def main(argv=None):
 if __name__ == "__main__":
     main()
 ```
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | PEP 405, *Python Virtual Environments*, and the `venv` docs (line 145) |
+| A | PEP 668 and the PyPA spec *Externally Managed Environments* (line 146) |
+| A | PEP 376 / PEP 627, the RECORD file (line 147) |
+| A | Decan, Mens & Constantinou 2018, *On the evolution of technical lag in the npm package dependency network* (ICSME; arXiv 1806.01545) (line 149) |
+| B | arXiv 2403.17382, *How quickly do development teams update their vulnerable dependencies?* (npm, PyPI and Cargo) (line 150) |
+| B | uv, conda and Nix: content-addressed environments keyed by the lock hash (line 151) |

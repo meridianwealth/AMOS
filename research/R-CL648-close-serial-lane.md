@@ -179,3 +179,12 @@ pass; they DISAGREED only on when the close runs which lane, and that
 disagreement was a ruling (§28.F) the older SERIAL_ONLY never met. The
 remaining disagreement is real and is logged, not built: the node that motivated
 SERIAL_ONLY is now graded by no gate (CL-653).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Gruber et al., ICST 2021 (already cited in `suite_lanes.py`) (line 92) |

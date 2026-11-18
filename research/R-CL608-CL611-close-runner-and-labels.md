@@ -230,3 +230,24 @@ runs a gate). Each is a priori, with its reasoning beside the constant.
 4. CL-607's cost cannot be cut without choosing which gates a close runs. That is exactly CL-560's open ruling
    ("widen the selector as measured, or widen it and thin the set by another rule"). The measurement above, half
    the time in 12 gates and 24.7 hours in timeouts, is the input to that ruling, not a reason to pre-empt it.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Python Language Reference and `importlib.reload` documentation (line 20) |
+| A | Armstrong, *Making reliable distributed systems in the presence of software errors*, PhD thesis, KTH 2003 (line 21) |
+| B | Humble and Farley, *Continuous Delivery* (2010); Beyer et al., *Site Reliability Engineering* (2016), ch. 8 (line 22) |
+| B | nginx documentation, "Upgrading Executable on the Fly" (line 23) |
+| A | An and Yoo, ESEC/FSE 2021 IVR (re-read for this row) (line 78) |
+| A | Henderson et al., *Flake Aware Culprit Finding*, ICST 2023 (line 79) |
+| A | Git documentation, `git bisect` (line 80) |
+| A | Haben et al. (2023), Chromium CI (graded in CL-599's fault row) (line 150) |
+| A | Luo et al., *An Empirical Analysis of Flaky Tests*, FSE 2014 (line 151) |
+| B | GitHub merge queue and Zuul documentation (CL-599's fault row) (line 152) |
+| A | Luo et al., FSE 2014; Parry et al., *A Survey of Flaky Tests*, TOSEM 2021 (line 211) |
+| A | Haben et al. 2023 (line 212) |
+| B | Micco, Google Testing Blog, 2016 (line 213) |

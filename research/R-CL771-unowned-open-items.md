@@ -181,3 +181,15 @@ G5 (CR research/gov), read at 40740009:
 - CR-REGIME-PROPOSALS (L42) DONE in code: scripts/loop_background.py:3456-3465 sweep_once (456cf8d9, add. 1265; CL-195 BUILT 2026-11-16); not in release b88fad4a (adopt pending). -> close FIXED with evidence (live effect waits on adopt).
 - CR-DATA-GATE PARTLY: (1) measured spread before promotion OPEN (promotion_judge.py:309-346 a-f no spread); (2) decision-vs-first-tradable flip OPEN (no state); (3) PARTLY horizon_rule reason-text only (fill_convention.py:910). owner testing/promotion_judge.py; (1)(2) F03-DATA-GATE-GATES-NOTHING, (3) F131-INTRADAY-HORIZON.
 - CR-DATA-ACTS (L58) PARTLY: (i) series/presample.py:92 US 1m pre-sample NOT BUILT; (ii) 105 vendor-defect series parked tools/data_acts.py:138-139 (procurement?); (iii) wait, research/data_gaps.py:84. owner series/presample.py; (ii)(iii) F70, (i) NEW.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Reason, *Human Error* (1990), latent conditions (line 70) |
+| A | Graber, Franklin & Gordon 2005, *Diagnostic error in internal medicine* (line 71) |
+| B | ITIL 4 Problem Management practice guide (Axelos; sells certification and training) (line 72) |
+| B | Counter-view: Lean "stop the line" (Toyota practice as published by practitioners selling Lean consulting) (line 73) |

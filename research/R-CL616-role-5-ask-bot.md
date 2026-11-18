@@ -202,3 +202,12 @@ The ask texts (`kind: ask`) show what he used it for:
 [AgentDyn](https://arxiv.org/pdf/2602.03117) ·
 `research/R-ASK-telegram-delegate.md` section 2 (S1-S3) ·
 `research/R-CL616-role-3-monitor-analyst.md` section 3 (S6)
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Claude Code documentation: headless mode, CLI reference, `dontAsk`, `--max-budget-usd` (line 74) |

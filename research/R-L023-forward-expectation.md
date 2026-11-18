@@ -139,3 +139,22 @@ off every figure before averaging.
   mixture prior is the obvious next refinement if the shadow data are bimodal.
 - DECAY is the worst world for EB_HC.
 - None of this is checkable on T1 within a year.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | McLean & Pontiff (2016), "Does Academic Research Destroy Stock Return Predictability?", *J. Finance* 71(1); abstract read from the paper (line 44) |
+| A | Smith & Wallis (2009), "A Simple Explanation of the Forecast Combination Puzzle", *Oxford Bull. Econ. Stat.* 71(3) (line 45) |
+| A | Claeskens, Magnus, Vasnev & Wang (2016), *Int. J. Forecasting* (as cited by the review above) (line 46) |
+| A | Bates & Granger (1969); Timmermann (2006), "Forecast Combinations", *Handbook of Economic Forecasting* (line 47) |
+| A | Efron (2011), "Tweedie's formula and selection bias", *JASA* 106 (line 48) |
+| A | van Zwet & Gelman (2022), *American Statistician* 76(1); van Zwet, Schwab & Senn (2021, Cochrane data) (line 49) |
+| A | Buhlmann credibility (Buhlmann & Gisler 2005; Tse, *Nonlife Actuarial Models*) (line 50) |
+| A | Harvey & Liu (2015), "Backtesting", *J. Portfolio Management* (line 51) |
+| A | Bailey & Lopez de Prado (2014), "The Deflated Sharpe Ratio" (line 52) |
+| B | Suhonen, Lennkh & Perez (2017), *J. Portfolio Management* (line 53) |
+| B | Wiecki, Campbell, Lent & Stauth (2016), "All that glitters is not gold" (line 54) |

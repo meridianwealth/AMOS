@@ -177,3 +177,15 @@ covers any helper it calls. That guard is what makes the retirement safe rather 
 - Focused before (the files reaching the re-judge or the sandbox, plus CL-719's): 183 collected, 181 passed,
   2 deselected. After: 177 collected, 175 passed, 2 deselected (-11 retired, +5 new).
 - Focused per the CL-706 line, over the changed paths: 135 collected, 135 passed.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Romano, Scanniello, Sartiani, Risi, "A Multi-Study Investigation into Dead Code", IEEE TSE 46(1), 2020 (line 91) |
+| A | Haas, Niedermayr, Roehm, Apel, "Is Static Analysis Able to Identify Unnecessary Source Code?", ACM TOSEM 29(1), 2020 (line 92) |
+| B | Fowler, *Refactoring* (2nd ed., 2018), "Remove Dead Code" (line 93) |
+| A | **Arguing the other way:** Saltzer & Schroeder, "The Protection of Information in Computer Systems", Proc. IEEE 63(9), 1975, *fail-safe defaults* (line 94) |

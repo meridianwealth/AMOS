@@ -225,3 +225,16 @@ span as **years**, ten in S1 and S2. A span measured from family-fix dates of 20
   across all instruments, as the family-level answer to B1b. The repository already has
   `research/hansen_spa.py`. The test is whether the per-cell ADMISSIBLE label and the
   universe-level correction disagree, and on how many cells.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Lo & MacKinlay, "Data-Snooping Biases in Tests of Financial Asset Pricing Models", NBER WP 3001 (June 1989); published RFS 3(3), 1990. https://www.nber.org/papers/w3001.pdf (line 18) |
+| A | McLean & Pontiff, "Does Academic Research Destroy Stock Return Predictability?", J. Finance 71(1), 2016. https://www.gwern.net/doc/economics/2016-mclean.pdf (line 20) |
+| A | Harvey, Liu & Zhu, "...and the Cross-Section of Expected Returns", NBER WP 20592 (Oct 2014); published RFS 2016. https://www.nber.org/system/files/working_papers/w20592/w20592.pdf (line 21) |
+| A | Croushore & Stark, "A real-time data set for macroeconomists", J. Econometrics 105, 2001. https://bfi.uchicago.edu/wp-content/uploads/1.pdf (line 24) |
+| A | Inoue & Kilian, "In-Sample or Out-of-Sample Tests of Predictability: Which One Should We Use?", ECB WP 195 (Nov 2002); published Econometric Reviews 23(4), 2005. https://www.ecb.europa.eu/pub/pdf/scpw (line 25) |

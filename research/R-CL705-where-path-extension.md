@@ -138,3 +138,13 @@ disagreement (code vs the module's own docstring) is the defect itself.
 `test_a_longer_extension_is_not_read_as_a_shorter_one`,
 `test_the_cluster_graph_counts_the_jsonl_store_it_names`), three green on
 both (the two twins and the one-reader pin). After the fix: 7 of 7.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Same document, `(?!...)` negative lookahead (line 82) |
+| B | J. Friedl, *Mastering Regular Expressions*, 3rd ed., ch. 4 ("Is Alternation Greedy?") (line 83) |

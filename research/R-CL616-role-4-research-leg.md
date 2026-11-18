@@ -400,3 +400,13 @@ record exists, which is the artefact R3 and R6 show being faked.
 **Revised decision 2 (replaces 10.5's item 2):** **(d'')**, the coordinator runs the re-fetch checker at
 presentation on the ask's external rows, which amends role 2's brief by one act. **Recommended: yes.** The
 measured cost is about 85k tokens and 2.5 minutes per 22 rows (10.4). It also answers role 6's decision 2.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | ISMP, [hierarchy of effectiveness](https://home.ecri.org/blogs/ismp-alerts-and-articles-library/implement-high-leverage-and-layered-risk-reduction-strategies-using-ismp-s-hierarchy-of-effectiveness),  (line 360) |
+| B | Degani and Wiener, [NASA CR-177549](https://ntrs.nasa.gov/citations/19910017830) (line 361) |

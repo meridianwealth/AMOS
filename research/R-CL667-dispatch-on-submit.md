@@ -337,3 +337,14 @@ ungated pick hands a build while an ALONE cluster is building. *Twin:* the gated
 **The tier gate keeps the whole-board reading.** A stale tier-1/2 hand gates tier 3 until it is finished or
 withdrawn. That is the ruling's own words ("until no tier-1 or tier-2 cluster is left"), and the research-only
 reason NAMES each one, so the assistant can see which hands are stale.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Herlihy and Shavit, *The Art of Multiprocessor Programming* (2nd ed., 2020), ch. 2 (mutual exclusion) (line 89) |
+| A | Kleppmann, *Designing Data-Intensive Applications* (2017), ch. 7, "write skew" (line 90) |
+| B | Against: Kleppmann, "How to do distributed locking" (2016, blog) (line 91) |

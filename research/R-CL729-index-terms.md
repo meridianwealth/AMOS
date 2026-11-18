@@ -584,3 +584,24 @@ splits some quotes.
 - **E (exposure).** U2 and U3 confirm its form, and it remains not adopted (immaterial, §14).
 
 **R-CL729-1 is unchanged:** `fh|300` is recommended, with (iv) and (v) as in §14.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Fay & Herriot 1979, *JASA* 74(366):269 (line 207) |
+| A | Peherstorfer, Willcox & Gunzburger 2016, *SIAM J Sci Comput* 38(5); survey arXiv 1806.10761 (line 208) |
+| A | Green 1980, *Theor Popul Biol* 18:244 (via its Math Reviews summary, which is the reviewer's words); Kilpatrick, Davidson & El Hady 2020, arXiv 2004.10671 (line 210) |
+| A | Clayton & Kaldor 1987, *Biometrics* 43:671 (line 429) |
+| A | Charnov 1976, via S11 (Kane et al. 2017, read by A8) (line 430) |
+| A | McCullagh & Nelder 1989, *Generalized Linear Models* (offsets) (line 431) |
+| A | Hanley & Lippman-Hand 1983, *JAMA* 249:1743 (line 432) |
+| A | Efron & Morris 1975 (S14, read by A8) (line 433) |
+| A | **Against C:** Gelman 2006, *Bayesian Analysis* 1:515 (line 434) |
+| A | **Against A:** Pearl & Bareinboim (T6) (line 435) |
+| A | Clayton & Kaldor 1987, *Biometrics* 43(3):671–681 (line 565) |
+| A | Gelman 2006, *Bayesian Analysis* 1(3):515–534 (line 569) |
+| A | Pearl & Bareinboim, UCLA R-372 (rev. 2018) (line 570) |

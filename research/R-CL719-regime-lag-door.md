@@ -407,3 +407,19 @@ recorded here as a finding and not acted on.
 store was retired on purpose, so it will name them as stopped once their
 deadlines pass. That is the checker telling the truth, and the missing
 retirement is logged as its own row.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Lorden, "Procedures for reacting to a change in distribution", Ann. Math. Stat. 42(6) 1897-1908, 1971; Moustakides, Ann. Stat. 14, 1986 (min-max optimality of CUSUM) (line 133) |
+| A | Shewhart / SPC control limits (Montgomery, *Introduction to Statistical Quality Control*, standard text) (line 134) |
+| A | Murphy, "What is a good forecast?", Weather and Forecasting 8(2) 281-293, 1993 (line 135) |
+| A | Nystrup, Madsen & Lindström, "Dynamic portfolio optimization across hidden market regimes", Quantitative Finance 18(1) 83-95, 2018 (line 136) |
+| A | Romero-Brufau et al., early-warning-score metrics, Critical Care 2015 (PMC4535737); Chromik et al., ICU alarm review, Front. Digit. Health 2022 (line 137) |
+| A | Kaplan & Meier, JASA 53, 1958 (line 138) |
+| A | Kerr, "HARKing", PSPR 2, 1998; Nosek et al., PNAS 115(11), 2018 (line 139) |
+| A | Ang & Timmermann, "Regime changes and financial markets", Annual Review of Financial Economics 4, 2012 (line 140) |

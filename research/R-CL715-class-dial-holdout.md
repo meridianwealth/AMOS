@@ -199,3 +199,15 @@ survives. If the stale share replaces it, CL-715 closes as moot.
 
 Recommended: the first. It is small, it costs no trials, and it holds in both
 worlds.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Kaufman, Rosset, Perlich & Stitelman, "Leakage in data mining", ACM TKDD 6(4), 2012 (line 124) |
+| A | Moscovich & Rosset, "On the cross-validation bias due to unsupervised preprocessing", JRSS B 84(4), 2022 (line 125) |
+| A | Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2nd ed., 2009, §7.10.2 (line 126) |
+| B | López de Prado, *Advances in Financial Machine Learning*, Wiley 2018, ch. 7 (purging and embargo) (line 127) |

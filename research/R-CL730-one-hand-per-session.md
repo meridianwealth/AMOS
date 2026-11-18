@@ -152,3 +152,14 @@ free-on-submit, and the throughput effect stays unmeasured (E).
   deleted. Its assertion inverts, because the gap it pinned (freedom was the only guard) is the one CL-730 closes.
 - `tests/test_f91_session_accountability.py::test_the_scoreboard_counts_per_session`: F2-B is now handed before
   F1-A's reopen, which gives the same final board. The assertions are unchanged.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Little, J.D.C. (1961), "A proof for the queuing formula L = λW", *Operations Research* 9(3) (line 69) |
+| A | Rubinstein, Meyer & Evans (2001), "Executive control of cognitive processes in task switching", *JEP: Human Perception and Performance* 27(4); Monsell (2003), "Task switching", *Trends in Cognitive Sc (line 70) |
+| A | **Against:** Hopp & Spearman, *Factory Physics* (3rd ed. 2008), the critical-WIP result (line 73) |

@@ -357,3 +357,13 @@ decisions of sections 10 and 11.
   assistant exempt.
 
 *Dated note, 2026-11-13, during the build:* C6 as built differs in one place from section 12. `tools/close_queue.py submit` writes the context as its OWN `context` row beside the `submitted` row, not as a field of it, so `adaptive_apex/governance/close_queue.py` is untouched; A9 held that module for F140. `close_queue.fold` ignores the row, and the alert rule reads a context from either. The pinned test is `test_c6_the_context_row_beside_a_submit_is_read_and_the_queue_ignores_it`. The replay gate's I3 was also amended on its first run, because the assistant's real claims were one build plus record-only claims; see the gate's docstring.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | hooks reference, code.claude.com/docs/en/hooks, fetched 2026-11-13 through a summarising fetch, so the wording is to be re-read on the raw page before it is quoted in code (line 12) |
+| B | CLI reference, same fetch (line 16) |

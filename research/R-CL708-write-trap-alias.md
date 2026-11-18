@@ -151,3 +151,15 @@ no case of it.
 are distinct pairs, crossed pairs, call-bound names, a rebound name, a mutated list, a loop target bound
 elsewhere, and the incident quoted in a string. Focused (CL-706): `tests/test_cl620_write_trap.py` and
 `tests/test_cl708_write_trap_alias.py`, 23 collected, 23 passed.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Livshits et al., "In Defense of Soundiness: A Manifesto", CACM 58(2), 2015 (line 79) |
+| A | Salis et al., "PyCG: Practical Call Graph Generation in Python", ICSE 2021 (line 80) |
+| B | Bessey et al., "A Few Billion Lines of Code Later", CACM 53(2), 2010 (line 81) |
+| A | **Contrary:** Hind, "Pointer analysis: haven't we solved this problem yet?", PASTE 2001; Andersen's may-alias analysis (1994) (line 82) |

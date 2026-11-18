@@ -183,3 +183,17 @@ once a release carrying it is adopted. Daily cells meet the corrected rule at th
 each as a new counted trial.
 
 *Dated correction, 2026-11-06, same session (addendum 1090's note):* C3's calendar lacks Good Friday, which `us_market_holidays` omits by its own declared gap, so the 1.05% this build published understated the price. Measured with Good Friday added by an Easter computation, d=3: 7 of 477 window days missed, 1.47%, on the gate's span 2010-2020, and 28 of 1,533, 1.83%, over 1993-2025. Every miss is still a day -1 entered late, none is early, and the other-error count is 0. R-F89-1's direction and recommendation stand. Gate C3 still reads the calendar as it is, so its record keeps 1.05% and is not rewritten.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Lakonishok & Smidt (1988), *Are Seasonal Anomalies Real?*, RFS (line 77) |
+| A | McConnell & Xu (2008), *Equity Returns at the Turn of the Month*, FAJ 64(2) (line 78) |
+| A | Etula, Rinne, Suominen & Vaittinen (2020), *Dash for Cash*, RFS 33(1) (line 79) |
+| A | **Against:** Sullivan, Timmermann & White (2001), *Dangers of Data Mining*, J. Econometrics 105 (line 80) |
+| B | **Against:** Maberly & Waggoner (2000), Atlanta Fed WP 2000-11 (line 81) |
+| B | Vasileiou (2017/18) (line 82) |

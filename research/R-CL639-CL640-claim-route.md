@@ -209,3 +209,16 @@ disagreement is Hussain's ruling shape and is carried as a recommendation.
   the measurement's result is read (Kerr 1998; Nosek 2018). Whether CL-616's
   bar of 0.60 was fixed before its 30-case result was read is not measured
   here.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Coffman, Elphick & Shoshani, "System Deadlocks", ACM Computing Surveys 3(2), 1971, doi 10.1145/356586.356588 (line 115) |
+| A | Python Language Reference 4.2.1, "Binding of names" (docs.python.org) (line 116) |
+| A | Gray, Lorie, Putzolu & Traiger, granularity of locks, VLDB 1975 / IFIP 1976 (line 117) |
+| A | Kerr, "HARKing", Personality and Social Psychology Review 2, 1998; Nosek et al., "The preregistration revolution", PNAS 115(11), 2018 (line 118) |
+| A | FDA, "Adaptive Designs for Clinical Trials of Drugs and Biologics", 2019 (fda.gov/media/78495) (line 120) |

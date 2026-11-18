@@ -254,3 +254,13 @@ readers named `_created` but not `_funnel`. The line now says "hunt passes", "hu
 "last hunt pass", and prints nominations apart, counted by `creation_route.pass_kind`, the one
 owner of the split. The twin is green. No check changed. One assertion in this build's own
 uncommitted plant 4 was re-worded to "30 hunt failures" (7 collected before and after).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | O'Neil, Cheng, Gawlick and O'Neil, *The Log-Structured Merge-Tree* (Acta Informatica, 1996) (line 152) |
+| B | Kreps, Narkhede and Rao, *Kafka: a Distributed Messaging System for Log Processing* (NetDB 2011), and Kafka's time-index design (KIP-33) (line 153) |

@@ -209,3 +209,13 @@ provisional, because refusing would silence two live verdicts.
 - CHFZAR's point is a mean of window means and is read against a one-run median. The two are close on the record
   (1.226 vs 1.309, EQUAL), but they are not the same statistic. Declaring a "mean of window means" statistic needs a
   multi-window reader that does not exist.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Hyndman & Fan (1996), "Sample Quantiles in Statistical Packages", *The American Statistician* 50(4) (line 140) |
+| A | Huber (1981), *Robust Statistics* (Wiley); Rousseeuw & Croux (1993), *JASA* 88 (line 141) |

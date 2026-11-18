@@ -129,3 +129,18 @@ enough probes to set a flake prior. Grade E.
   start (the hook names it): before them every clause fit at 9,582 characters, and a fuller route cost three
   clauses. 28.F, which binds where a session works and lands, is still printed whole.
 * **R-CL599-5** a `noticed` row is separate from `reported`: waking the assistant is not relaying to the owner.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Haben, Habchi, Papadakis, Cordy, Le Traon (2023), *The importance of discerning flaky from fault-triggering test failures*, Chromium CI (graded in the fault row) (line 29) |
+| A | Ananthanarayanan et al., *Keeping master green at scale*, EuroSys 2019 (Uber SubmitQueue; fault row) (line 30) |
+| A | Henderson, Dorward, Nickell, Johnston, Kondareddy, *Flake Aware Culprit Finding*, ICST 2023 Industry, DOI 10.1109/ICST57152.2023.00041; 13,000+ breakages at Google (line 31) |
+| A | An and Yoo, *Reducing the search space of bug inducing commits using failure coverage*, ESEC/FSE 2021 IVR, DOI 10.1145/3468264.3473129 (line 32) |
+| B | GitHub merge queue documentation; Zuul documentation (fault row) (line 33) |
+| B | Chromium Findit, Mozilla sheriffing (fault row) (line 34) |
+| B | Claude Code background-task notifications (product documentation) (line 35) |

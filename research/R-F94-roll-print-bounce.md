@@ -130,3 +130,18 @@ duplicates nothing.
 *something* on `.CO`; they disagree on what. Our data and the simulation
 say per-bar vendor error, not a quote, and the literature says no
 within-series statistic can settle it. Only an outside witness can.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Roll (1984), J. Finance 39(4) (line 44) |
+| A | Hasbrouck (2007), *Empirical Market Microstructure*, ch. 3, 5 (line 45) |
+| A | Hansen & Lunde (2006), JBES 24(2) (line 46) |
+| A | Aït-Sahalia, Mykland & Zhang (2005), RFS 18(2) (line 47) |
+| A | Brownlees & Gallo (2006), CSDA 51(4) (line 48) |
+| A | Fong, Holden & Trzcinka (2017), Rev. Finance 21(4) (line 49) |
+| A | Jahan-Parvar & Zikes (2023) (line 50) |

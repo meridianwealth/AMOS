@@ -225,3 +225,14 @@ masked days, none moved the other way). They DISAGREE on CL-495's cure: the
 relay's filter would copy the ledger's predicate, and the code puts it in one
 owner. The SRE source argues for the overall count and is answered by the
 funnel's own stated decision.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Montgomery, *Introduction to Statistical Quality Control*, rational subgroups and stratification (line 132) |
+| A | Shewhart, *Economic Control of Quality of Manufactured Product* (1931) (line 133) |
+| B | Beyer et al., *Site Reliability Engineering* (Google, 2016), alerting on symptoms (line 134) |

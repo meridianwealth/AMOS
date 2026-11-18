@@ -187,3 +187,14 @@ print("held stale max", max(RL._ledger_addenda(sys.argv[1])), "live max", max(RL
 
 Run on a directory holding only `git show dc1cb645:MILESTONE_LEDGER.md`, and on
 `C:\dev\AdaptiveApex\releases\current`.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Terry, Demers, Petersen, Spreitzer, Theimer, Welch, "Session Guarantees for Weakly Consistent Replicated Data", PDIS 1994 (line 100) |
+| A | Bailis, Venkataraman, Franklin, Hellerstein, Stoica, "Probabilistically Bounded Staleness for Practical Partial Quorums", PVLDB 5(8), 2012 (line 101) |
+| B | **Arguing the other way:** Bazel documentation, "Hermeticity" (line 103) |

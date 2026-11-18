@@ -212,3 +212,15 @@ Record: `artifacts/mc_f183_tenure_under_d.json`.
     and it is inflated by the model's churn (L1). The fix for it is CL-729, not a tenure.
 - **The alternative: `mvt` hold** (hold while the posterior pass mean ≥ the pooled pass rate).
   Worth considering only if CL-729 is declined. It is class-confounded by construction (§2).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Dwork et al. 2015, reusable holdout (arXiv 1506.02629) (line 77) |
+| A | Lattimore & Szepesvári 2020, *Bandit Algorithms* (free PDF) (line 78) |
+| A | Garivier & Moulines 2011 (arXiv 0805.3415) (line 79) |
+| A | Perchet, Rigollet, Chassang & Snowberg 2016 (arXiv 1505.00369) (line 82) |

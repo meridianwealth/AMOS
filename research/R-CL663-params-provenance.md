@@ -89,3 +89,14 @@ Assume this failed in a month. Likely causes: a convention v2 is ruled and every
 The code ran the re-derivation; the vault ruled the stored params; the research (A) says one artefact read by both paths, and the estate's own R-002 says that artefact must not become a silent second owner, which the compare-and-hold answers. Where code and ruling disagreed, the cause was an unbuilt intent, not a stale document. The ratchet's claim that no strategy in paper runs on unjudged params is confirmed (0 held).
 
 **Agreement:** the three legs agree that the forward must run what was judged and stop when it cannot; the measurement shows no live strategy affected today. They DISAGREE on one point, carried rather than closed: the A source on inputs (Polyzotis et al.) supports recording without freezing, which is what was ruled, so a rewritten consumed input is named and never prevented, and an aux-fed strategy's paper P&L recorded before the rewrite is not recomputed.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Breck, Cai, Nielsen, Salib, Sculley, "Data Validation for Machine Learning", SysML 2019 (line 29) |
+| A | Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015 (line 30) |
+| A | Polyzotis, Roy, Whang, Zinkevich, "Data Lifecycle Challenges in Production Machine Learning: A Survey", SIGMOD Record 2018 (line 31) |

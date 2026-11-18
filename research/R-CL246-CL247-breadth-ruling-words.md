@@ -324,3 +324,18 @@ the T2 path.
 the T2 promotion gate.
 
 *Dated correction, 2026-11-13, same session:* ~~The recommendation rests on arm B. The precondition is a separate row: wire G6-2's single look into the T2 promotion gate.~~ Withdrawn on A3's finding (F181 / CL-716), checked against §43 lines 46-47: G6-2 gates SCALE (G6), and first money is G5's. The setting stands, since the loss picks it in both arms. Arm B's figures are the rate of reaching scaled capital. Arm A's reach money only at the T2 pilot envelope (GBP 25 per strategy, a GBP 1,000 ceiling, `data/tester/t2_envelope_v1.json`). The precondition is CL-716's "held at the micro bound until G6-2", not a T2 leg. Ledger: the dated note under addendum 1209.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Benjamini & Yekutieli (2001), *Ann. Statist.* 29(4), Thm 1.3 (line 112) |
+| A | Same paper, Thm 1.2 (**argues the other way**) (line 113) |
+| A | Armitage, McPherson & Rowe (1969), *JRSS A* 132 (line 114) |
+| A | Hansen (2005), *JBES* 23(4), "A test for superior predictive ability" (line 115) |
+| A | Andrews, Kitagawa & McCloskey (2024), *QJE* 139(1), "Inference on winners" (line 116) |
+| A | Jensen, Kelly & Pedersen (2023), *J. Finance* 78(5), "Is there a replication crisis in finance?" (**argues the other way**) (line 117) |
+| B | Harvey & Liu (2015), *J. Portfolio Mgmt*, "Backtesting" (line 118) |

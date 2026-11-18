@@ -190,3 +190,20 @@ Record: `artifacts/mc_f87_arm_blocking.json`. The script's sha1 over its JSON bo
 - **R-F87-4 — recommend RATIFY as built (`wald`, revert an all-calm window), with the exact one-sided test RECORDED as the ready alternative, not built.**
   - Measured-rare: 0 of 141 real windows and 0 on the worlds; the estate's longest run is 712 against 3,767.
   - Re-opens if a single-state run on any regime-loop instrument passes W/2 = 1,884 bars. That threshold is chosen a priori as the point at which a no-variance window becomes reachable inside one window's length.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Armitage, P., McPherson, C. K. and Rowe, B. C. (1969), "Repeated significance tests on accumulating data", *JRSS A* 132(2) (line 103) |
+| A | Lan, K. K. G. and DeMets, D. L. (1983), "Discrete sequential boundaries for clinical trials", *Biometrika* 70(3) (line 104) |
+| A | Benjamini, Y. and Yekutieli, D. (2001), "The control of the false discovery rate in multiple testing under dependency", *Annals of Statistics* 29(4) (line 105) |
+| A | Bofill Roig, M. et al. (2022), "On model-based time trend adjustments in platform trials with non-concurrent controls", *BMC Medical Research Methodology* 22 (line 107) |
+| A | Page, E. S. (1954), "Continuous inspection schemes", *Biometrika* 41; Lorden, G. (1971), "Procedures for reacting to a change in distribution", *Ann. Math. Stat.* 42(6) (line 108) |
+| A | Kupiec, P. (1995), "Techniques for verifying the accuracy of risk measurement models", *Journal of Derivatives* 3(2) (line 109) |
+| A | Christoffersen, P. F. (1998), "Evaluating interval forecasts", *International Economic Review* 39(4) (line 110) |
+| A | **Argues the other way:** Escanciano, J. C. and Pei, P. (2012), "Pitfalls in backtesting historical simulation VaR models", *Journal of Banking & Finance* 36(8) (line 111) |
+| A | Dufour, J.-M. (2006), "Monte Carlo tests with nuisance parameters", *Journal of Econometrics* 133(2) (line 112) |

@@ -394,3 +394,16 @@ day.
 **Still untested:** the real cross-sectional reversion of our buckets. Our one development window cannot
 estimate phi. That is the build's first measurement, and it decides only how large TR21's advantage over
 BH is, not its sign under reversion.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | DeMiguel, Garlappi & Uppal (2009), *Review of Financial Studies* 22(5), "Optimal versus naive diversification" (line 104) |
+| A | Plyakha, Uppal & Vilkov (2012 working paper; published in a 2021 Springer volume, ch. 9 per the publisher link), "Why does an equal-weighted portfolio outperform value- and price-weighted portfolios?" (line 105) |
+| A | Bessembinder (2018), *JFE* (already in the estate, addendum 1022) (line 107) |
+| A | Elton, Gruber & Blake (1996), *RFS*, survivorship bias in mutual fund performance (line 108) |
+| B | Chen & Cai (2025), arXiv 2501.12841, 1/N vs optimised in crypto with costs (line 109) |

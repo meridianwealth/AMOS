@@ -315,3 +315,14 @@ refused it (403), and its absence is stated.
 presentation: the figure checker, the re-fetch checker (external rows) and the verifier (internal rows). At
 today's measures that is about 180k tokens beyond the figure checker for an ask the size of role 7's. It fires
 only on asks.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | ISA (UK and Ireland) 530, paragraph 8 ([APB text](https://www.charteredaccountants.ie/chariotindex/text/apb_isa_530_2010/6.html)) (line 237) |
+| B | ASA 530, AUASB 2021, A12-A13 ([text](https://standards.auasb.gov.au/node/729)) (line 238) |
+| B | Bachas et al., [tax audits in Senegal](https://www.gov.uk/research-for-development-outputs/how-to-target-enforcement-at-scale-evidence-from-tax-audits-in-senegal), 2021 (line 242) |

@@ -161,3 +161,15 @@ released the two functions the same afternoon, so it is fixed in this cluster ra
 - **Plants.** P7 (T2 refuses an untaggable id; RED on d24dfd3a) with its twin (a registered id tags verbatim); P8
   (the bar loop's id is the digest of the verbatim tag; RED on d24dfd3a) with its twin (an id without a hyphen).
 - **Agreement (CL-680).** The code now agrees with the contract in every runner: no caller re-tags or strips an id.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | FIX Protocol, ClOrdID (tag 11): "Unique identifier for Order as assigned by the buy-side ... Uniqueness must be guaranteed within a single trading day" (line 110) |
+| A | Kraken REST AddOrder, `cl_ord_id` (as quoted in `venue_errors.py`): long UUID, short UUID, or "Free format ascii text up to 18 characters" (line 111) |
+| A | IBKR Client Portal API 2.41.0, `cOID`: "must be unique for a 24 hour span ... no longer than 64 characters" (as quoted in `live_ibkr_adapter.py`) (line 112) |
+| B | Arguing the other way: a self-describing client id is common practice (e.g. strategy prefixes in ClOrdID) so that a fill attributes without a local store (line 113) |

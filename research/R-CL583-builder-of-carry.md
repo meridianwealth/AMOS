@@ -120,3 +120,15 @@ exact on 361 of 577 late worlds.
 `tests/test_cl583_builder_of_carry.py`: 7 tests. On the shipped code the three
 plants and the refusal fail, and the two twins and the closer guard pass. On
 the fix, all 7 pass.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Gupta and Mumick, "Maintenance of Materialized Views: Problems, Techniques, and Applications", IEEE Data Eng. Bull. 18(2), 1995 (line 31) |
+| A | Codd, "Further Normalization of the Data Base Relational Model", 1972 (line 32) |
+| A | Snodgrass, *Developing Time-Oriented Database Applications in SQL*, 1999; the estate's own `known_by` cost lookups (line 33) |
+| B | Fowler, "Event Sourcing" (martinfowler.com); a consultant who sells books and training (line 34) |

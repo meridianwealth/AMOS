@@ -228,3 +228,14 @@ from a pool must be run after it. They DISAGREE on the row's own words: the
 nightly promotion did grade the test, in the pool. The fix gives the set one
 owner with its basis, and makes the release gate, the sealed lanes and the
 close each run what they exclude.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Gruber, Lukasczyk, Kroiß, Fraser, *An Empirical Study of Flaky Tests in Python*, ICST 2021 (DOI 10.1109/ICST49551.2021.00026; arXiv 2101.09077) (line 121) |
+| A | Luo, Hariri, Eloussi, Marinov, *An Empirical Analysis of Flaky Tests*, FSE 2014 (line 122) |
+| A | Kim et al., *How Disabled Tests Manifest in Test Maintainability Challenges?*, ESEC/FSE 2021 (line 123) |

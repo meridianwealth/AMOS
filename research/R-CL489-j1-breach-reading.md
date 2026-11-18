@@ -428,3 +428,13 @@ for seed in (4891, 70233):
     b.ev = orig
     print(f"seed {seed}, ids blanked 30%: option 1b false PASS {fp}, false FAIL {ff}")
 ```
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Madhavan and Panchapagesan (2000), Review of Financial Studies 13(3) 627-658 (line 160) |
+| A | **Argues the other way:** Barclay and Hendershott (2003), Review of Financial Studies 16(4) 1041-1073 (line 161) |

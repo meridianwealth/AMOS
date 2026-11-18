@@ -159,3 +159,13 @@ reader changes how registered points are derived, and that is a cost act of its 
   value). The delayed statistic uses the reader's convention; the realtime one is unchanged. Two owners
   contradict, which is a finding (R4 (a)).
 - Ledger addendum 760 cites "CL-335" for this defect; CL-335 is a governance ratchet fault, so the id is miscited.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Barclay & Hendershott (2003), "Price Discovery and Trading After Hours", *Review of Financial Studies* 16(4) (line 81) |
+| A | Jahan-Parvar & Zikes (2023), *RFS* (FEDS 2019-051), as cited in register row CL-281 (line 82) |

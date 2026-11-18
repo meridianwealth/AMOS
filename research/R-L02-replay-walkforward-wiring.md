@@ -201,3 +201,21 @@ Both are pre-registered here as E.
 is the convention that matters. They **disagree** on what a replay is FOR. The vault (L02's done-means) counts it
 as sizing evidence; the research and our own 14 of 14 say a replay of the selection window cannot be. The design
 follows the research and asks Hussain to correct the register's done-means.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Dwork, Feldman, Hardt, Pitassi, Reingold & Roth (2015), "The reusable holdout", *Science* 349 (line 119) |
+| A | Arnott, Harvey & Markowitz (2019), "A Backtesting Protocol in the Era of Machine Learning", *J. Financial Data Science* (line 120) |
+| A | Bailey, Borwein, Lopez de Prado & Zhu (2017), "The probability of backtest overfitting", *J. Computational Finance* (line 121) |
+| A | Hansen & Timmermann (2012), "Choice of sample split in out-of-sample forecast evaluation" (line 122) |
+| A | Hastie, Tibshirani & Friedman (2009), *Elements of Statistical Learning* §7.2 (line 123) |
+| A | Lehmann (1990) *QJE*; Jegadeesh (1990) *JF*; Conrad, Gultekin & Kaul (1997) *JBES* (line 124) |
+| A | Nagel (2012), "Evaporating liquidity", *RFS* (line 125) |
+| B | Pardo (2008), *The Evaluation and Optimization of Trading Strategies* (line 126) |
+| A | Brown, Goetzmann, Ibbotson & Ross (1992), "Survivorship bias in performance studies", *RFS* (line 127) |
+| B | Vendor adjusted-close documentation (EODHD) (line 128) |

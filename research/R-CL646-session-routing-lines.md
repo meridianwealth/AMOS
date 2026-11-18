@@ -69,3 +69,12 @@ An existing module it duplicates: none. `close_queue.ENGINEERING_ROUTE` is the c
 ## Agreement
 
 **Agreement:** code, record and platform agree that the lines belong in the start text and that the budget is the constraint. They disagree only on cost: every added character is paid for in section 28 clauses, which 28.E and, for a session with open hands, 28.C now lose. Recorded rather than resolved: the remedy is a larger budget or shorter clauses, and both are outside this row.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Claude Code hooks reference, SessionStart (as cited in the hook's own docstring, read 2026-10-28) (line 38) |

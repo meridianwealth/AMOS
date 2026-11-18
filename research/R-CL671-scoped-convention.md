@@ -95,3 +95,13 @@ Plants and twins (`tests/test_cl671_scoped_convention.py`, 33 nodes): on the fix
 The code ran the scope through a mutable global for the book and nowhere for a version; the vault (the CL-663 ruling) intended the forward to read the version with the scope; the research says one code path for both sides. Why they disagreed: an unbuilt intent — CL-663 built the forward half and A3 logged the creation half rather than widening that build.
 
 **Agreement:** the three legs agree that one function must derive a cell's convention for both sides, and the measurement shows the defect on HEAD's own path with zero live exposure. They DISAGREE on one point, carried: Sculley's configuration-debt argument would prefer a ruled version to be applied exactly as written; it is answered by the cell keys never being a tuning choice, and by the effective candidate being recorded on every judged row.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Breck, Cai, Nielsen, Salib, Sculley, "Data Validation for Machine Learning", SysML 2019 (line 27) |
+| A | Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015 (line 28) |

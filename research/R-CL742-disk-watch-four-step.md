@@ -381,3 +381,13 @@ The recommendation is to adopt O4 now and run pre-registration 3 after.
 - Holding O2 keeps the gate that costs lead on a fast leak (I1F 3 failures) and the one-day
   reserve (I2 3 failures).
 - Neither option runs until a release carrying it is adopted (section 1).
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| B | Google, *The Site Reliability Workbook*, ch. 5 "Alerting on SLOs" (sre.google/workbook/alerting-on-slos) (line 130) |
+| A | Killick, Fearnhead & Eckley (2012), "Optimal detection of changepoints with a linear computational cost", JASA 107(500):1590-1598 (line 131) |
