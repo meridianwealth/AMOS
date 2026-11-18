@@ -1494,3 +1494,35 @@ is the defect he named.
 **Step 2, strengthened:** the Quantopian thread (grade C, read via a search snippet) and the
 vectorbt features page (B, read via an extraction summary) are re-fetched in full, or marked NOT
 USED. Done in the next commit, before the run's results.
+
+### Step 2, strengthened (2026-11-18, session A1; asked for in the step 4c send-back)
+
+Both weak sources were re-fetched IN FULL with WebFetch, from the page itself, not a search snippet.
+The tool returns its quotes through an extraction model, so they are quotes of the full page, with
+that caveat kept.
+
+- **Quantopian forum archive, "current price with history"**
+  (quantopian-archive.netlify.app/forum/threads/current-price-with-history-quantopian-bug). The
+  sentence is the platform's OWN STAFF's: Dan Dunn (Quantopian staff): *"For the `1d` history call,
+  it's using the daily close for the current day - a look-ahead bias problem, for sure."* The
+  mechanism, from Blue Seahawk: *"at market open it is tomorrow's forward-filled closing price."*
+  The fix, from Josh Payne: *"The fix for this problem has shipped and is available."* Rich Frank:
+  *"Indeed there was a bug with the original fix that we didn't catch."* No dates are shown.
+  **Re-graded C → B** (seller: Quantopian's hosted backtest platform). It is a vendor admitting a
+  defect in its own stream engine, which is against its interest. **What it shows:** a
+  bar-by-bar engine leaked through a side API, twice, the second time through its own fix.
+  **Used**, as the scenario P2 covers (an end or forward-filled read), not as a measurement.
+- **vectorbt features** (vectorbt.dev/getting-started/features), full page. The sentences on
+  lookahead are:
+  - *"Signals are shifted one bar so a close observed today cannot trigger a fill at that same
+    close."* (Data, robustness testing)
+  - *"local extrema require future observations to confirm a turning point."* (same section)
+  - *"backward filling prices would introduce information from later observations."* (Pandas)
+  - *"Inspect each indicator's warmup requirements rather than filling missing values with
+    information from later bars."* (Indicators)
+
+  **Grade B** (seller: the author sells vectorbt PRO). **Used** only as the scenario list behind P3
+  and P5 (full-series fills, centred extrema). It contains no measurement.
+
+Nothing in the step 2 table now rests on a search snippet. The ~7-hour figure for LEAN's midnight
+timestamp was second-hand and was never in the table; it stays **NOT USED**.
