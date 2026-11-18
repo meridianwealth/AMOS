@@ -106794,5 +106794,9 @@ RULINGS: none taken. The CL-767 reading of addendum 1147 stands IN FORCE as buil
 
 FILES. `adaptive_apex/governance/safe_commit.py` (`changes_since`), `tools/fold_claim.py` (`_reverify_end`, `_print_reverify`), `tests/test_cl836_reverify_live_head.py`, `research/R-CL836-reverify-live-head.md`, all 0851b28b. `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: the CL-767 reading of addendum 1147 owes the four steps, then one ask to Hussain — `RULING CL-767`
-LEFTOVERS: a claim from a clone, not a worktree, cannot read the live head; it is said, not repaired — `LIMIT — a clone has its own object store; the estate makes worktrees only (tools/worktree.py)`
+~~LEFTOVERS: the CL-767 reading of addendum 1147 owes the four steps, then one ask to Hussain — `RULING CL-767`~~
+~~LEFTOVERS: a claim from a clone, not a worktree, cannot read the live head; it is said, not repaired — `LIMIT — a clone has its own object store; the estate makes worktrees only (tools/worktree.py)`~~
+*(struck 2026-11-18 by A10, the session that wrote them. handoff_check read the second line as three untagged fragments, because a semicolon splits a LEFTOVERS line. It refused RULING CL-767 because that row's Needs-a-ruling cell asks for none: the reading is IN FORCE as built, and what is owed is the four steps and then one ask. Restated below, same substance, without semicolons.)*
+
+LEFTOVERS: the CL-767 reading of addendum 1147 is in force as built and owes the four steps, then one ask to Hussain through amos-assistant — `LIMIT — owed by A10 next in its queue, recorded by amos-assistant 2026-11-18`
+LEFTOVERS: a claim from a clone, not a worktree, cannot read the live head, and that is said, not repaired — `LIMIT — a clone has its own object store, and the estate makes worktrees only with tools/worktree.py`
