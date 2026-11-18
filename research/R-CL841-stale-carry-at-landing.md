@@ -132,3 +132,32 @@ CL-753's test only needs the committed set to be clean. The mechanism goes furth
 **Agreement:** code (the route runs no test), record (8 refused promotions' worth of hand retirements) and
 research (inspect at the source) agree on G1. The one disagreement, that client checks can be bypassed (A), is
 answered by keeping the promotion as the authority and `HC.governance.commit_route` as the bypass detector.
+
+## Appendix: the replay, verbatim (added 2026-11-18 with the build, so the figure can be recomputed; `C:/t/replay841.py` was a scratch path)
+
+```python
+import ast, json, subprocess, sys
+sys.path.insert(0, '.')
+from adaptive_apex.governance.promotion import stale_carries
+IR = 'adaptive_apex/governance/id_registry.py'; CF = 'config/promotion_carried.json'
+def show(c, p):
+    r = subprocess.run(['git', 'show', f'{c}:{p}'], capture_output=True)
+    return r.stdout.decode('utf-8') if r.returncode == 0 else None
+def keys(t):
+    for n in ast.parse(t).body:
+        if isinstance(n, ast.AnnAssign) and getattr(n.target, 'id', '') == 'CL_DISPOSITION':
+            return {ast.literal_eval(x) for x in n.value.keys if x is not None}
+    return set()
+def stale(c):
+    i, f = show(c, IR), show(c, CF)
+    if not i or not f: return set()
+    return {(e['fault'], e['node']) for e in stale_carries(json.loads(f)['carried'], keys(i))}
+first = subprocess.run(['git','log','--format=%H','--reverse','--',CF],capture_output=True,text=True).stdout.split()[0]
+cs = subprocess.run(['git','log','--format=%H %ad %s','--date=short','--reverse',f'{first}^..HEAD','--',IR,CF],capture_output=True,text=True).stdout.splitlines()
+n = 0
+for line in cs:
+    c = line.split()[0]; new = stale(c) - stale(c + '^')
+    n += 1
+    if new: print(line[:110], '\n   NEW STALE:', sorted({f for f, _ in new}), len(new))
+print('commits replayed', n)
+```

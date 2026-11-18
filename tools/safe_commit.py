@@ -219,6 +219,9 @@ def main(argv=None, repo: str = None) -> int:
         from adaptive_apex.governance import fault_order as FO
         head_bm = next((pp.head_text for pp in p.paths if pp.path == FO.BENCHMARK), None)
         p.reasons.extend(FO.class_order_reasons(texts, head_bm))
+        # F118 / CL-841: a fold may not land a promotion carry citing the fault it folds
+        from adaptive_apex.governance import promotion as PR
+        p.reasons.extend(PR.carried_landing_reasons(texts, lambda path: CG.show(repo, p.expected, path)))
     if CG.census_relevant(texts):
         p.reasons.extend(CG.census_regressions(repo, p.expected, texts))
     # F22 / CL-830: the git_env census is a folder scan no focused set selects,

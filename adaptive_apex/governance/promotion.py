@@ -228,10 +228,103 @@ def stale_carries(entries: Sequence, folded: Iterable[str]) -> List[dict]:
     the head was refused until someone noticed (CL-595's ten world tests, folded 11-11, were still carried on
     11-16). `tests/test_cl753_carried_follows_fold.py` holds the committed set to this rule, and a fold's focused
     set reaches that test, so a fold that leaves a stale carry fails before it lands. `tools/carried.py` retires
-    or re-points a fault's carries."""
+    or re-points a fault's carries.
+
+    (Dated correction, 2026-11-18, F118 / CL-841, session A7: "fails before it lands" did not hold. The commit
+    route runs no test and folds land with "Tests: none run", so eight folds landed stale carries. The landing
+    check is `carried_landing_reasons`, run by `tools/safe_commit.py`.)"""
     f = {str(x).replace("CL-", "") for x in folded}
     return [e for e in entries
             if isinstance(e, dict) and str(e.get("fault", "")).replace("CL-", "") in f]
+
+
+ID_REGISTRY_REL = "adaptive_apex/governance/id_registry.py"
+
+
+def disposition_keys(text: Optional[str]) -> Optional[set]:
+    """`CL_DISPOSITION`'s keys READ FROM SOURCE, never imported (F118 / CL-841, session A7, 2026-11-18).
+
+    A commit is judged on the bytes it lands, so the table is read from those bytes by AST, not from whatever
+    module this process imported. No file is no folds (an empty set). `None` means UNMEASURED: the table is not a
+    plain literal (a `**` spread, a non-constant key) or is mutated after its literal (`CL_DISPOSITION[...] =`,
+    `.update`, `|=`), so its keys cannot be read without running the module, and are never guessed."""
+    if not text:
+        return set()
+    import ast
+    import re
+    if re.search(r"CL_DISPOSITION\s*(\[|\.update\b|\|=)", text):
+        return None
+    try:
+        body = ast.parse(text).body
+    except SyntaxError:
+        return None
+    for n in body:
+        t = n.target if isinstance(n, ast.AnnAssign) else (
+            n.targets[0] if isinstance(n, ast.Assign) and len(n.targets) == 1 else None)
+        if getattr(t, "id", None) != "CL_DISPOSITION":
+            continue
+        if not isinstance(n.value, ast.Dict) or any(k is None for k in n.value.keys):
+            return None
+        try:
+            return {str(ast.literal_eval(k)) for k in n.value.keys}
+        except ValueError:
+            return None
+    return None
+
+
+def _carried_of(text: Optional[str]) -> Optional[List[dict]]:
+    if not text:
+        return []
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return None
+    entries = doc.get("carried") if isinstance(doc, dict) else None
+    return entries if isinstance(entries, list) else None
+
+
+def carried_landing_reasons(texts: Mapping[str, Optional[str]],
+                            head_of: Callable[[str], Optional[str]]) -> List[str]:
+    """The commit route's refusals for a commit that would make a carry cite a FOLDED fault (F118 / CL-841).
+
+    CL-753 holds the committed carried set to `stale_carries` with a TEST, and the commit route runs no test, so
+    eight folds in nine days (replayed over 248 commits, `research/R-CL841-stale-carry-at-landing.md`) landed a
+    stale carry and the next promotion was refused. This reads the pair the commit LANDS: `texts` is {path: the
+    text it lands}, `head_of(path)` is HEAD's text. It runs only when the commit changes `id_registry.py` or the
+    carried config. Only NEW stale entries refuse; one HEAD already carries is inherited, printed and never
+    refused, so a peer's leftover does not block unrelated work. An unreadable side is said and refuses nothing:
+    the promotion's own `carried_problems` stays the authority."""
+    if ID_REGISTRY_REL not in texts and CARRIED_REL not in texts:
+        return []
+
+    def side(path: str, landed: bool) -> Optional[str]:
+        return texts[path] if landed and path in texts else head_of(path)
+
+    keys_new, keys_head = (disposition_keys(side(ID_REGISTRY_REL, x)) for x in (True, False))
+    car_new, car_head = (_carried_of(side(CARRIED_REL, x)) for x in (True, False))
+    if keys_new is None or car_new is None:
+        print(f"  carried follows fold (CL-841): {ID_REGISTRY_REL} or {CARRIED_REL} could not be read from the "
+              "landed bytes; not checked")
+        return []
+    pair = lambda e: (str(e.get("fault")), str(e.get("node")))  # noqa: E731
+    before = ({pair(e) for e in stale_carries(car_head, keys_head)}
+              if keys_head is not None and car_head is not None else set())
+    now = stale_carries(car_new, keys_new)
+    inherited = [e for e in now if pair(e) in before]
+    if inherited:
+        print(f"  carried follows fold (CL-841): {len(inherited)} stale carr{'y' if len(inherited) == 1 else 'ies'} "
+              f"already at HEAD, inherited and not refused: "
+              f"{', '.join(sorted({str(e.get('fault')) for e in inherited}))}")
+    fresh = [e for e in now if pair(e) not in before]
+    out = []
+    for fault in sorted({str(e.get("fault")) for e in fresh}):
+        nodes = [str(e.get("node")) for e in fresh if str(e.get("fault")) == fault]
+        out.append(f"{CARRIED_REL} would carry {len(nodes)} node(s) citing {fault}, which this commit's "
+                   f"CL_DISPOSITION folds ({', '.join(nodes[:3])}{' ...' if len(nodes) > 3 else ''}): the next "
+                   f"promotion would be refused on it (CL-841). Retire or re-point it IN THIS COMMIT: "
+                   f"py -3.14 tools/carried.py retire {fault} --why TEXT --session S --on DATE --write "
+                   f"(or --to CL-m for an open fault that now names the failure), then add {CARRIED_REL}.")
+    return out
 
 
 def carried_problems(entries: Sequence, open_faults: Optional[Iterable[str]] = None) -> List[str]:

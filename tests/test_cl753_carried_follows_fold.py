@@ -60,3 +60,49 @@ def test_re_point_keeps_the_node_and_changes_only_the_fault():
 
 def test_the_committed_file_round_trips_in_its_own_format():
     carried.load()     # raises SystemExit on a format the tool would churn
+
+
+# F118 / CL-842 (session A7, 2026-11-18): the format is git's, not one checkout's. Git stores the file LF; a
+# worktree under core.autocrlf=true holds CRLF, the promotion's export LF, the live tree a mixed copy. The tool
+# required CRLF, so it refused everywhere but one checkout. RED plant: the committed doc, LF-encoded, loads.
+# GREEN twins: CRLF and mixed copies load too, and a real format drift still refuses.
+
+def _root_with(tmp_path, data: bytes):
+    p = tmp_path / P.CARRIED_REL
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+    return tmp_path
+
+
+def _committed_doc():
+    with open(os.path.join(HERE, P.CARRIED_REL), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_cl842_an_lf_checkout_loads(tmp_path):
+    lf = (json.dumps(_committed_doc(), indent=1) + "\n").encode("utf-8")
+    assert b"\r" not in lf
+    _, doc = carried.load(_root_with(tmp_path, lf))
+    assert doc == _committed_doc()
+
+
+def test_cl842_crlf_and_mixed_checkouts_load_too(tmp_path):
+    lf = (json.dumps(_committed_doc(), indent=1) + "\n").encode("utf-8")
+    crlf = lf.replace(b"\n", b"\r\n")
+    lines = lf.split(b"\n")
+    mixed = b"\n".join(lines[:3]) + b"\r\n" + b"\n".join(lines[3:])
+    for i, data in enumerate((crlf, mixed)):
+        _, doc = carried.load(_root_with(tmp_path / str(i), data))
+        assert doc == _committed_doc()
+
+
+def test_cl842_a_real_format_drift_still_refuses(tmp_path):
+    import pytest
+    drift = (json.dumps(_committed_doc(), indent=2) + "\n").encode("utf-8")
+    with pytest.raises(SystemExit, match="does not round-trip"):
+        carried.load(_root_with(tmp_path, drift))
+
+
+def test_cl842_a_write_emits_the_bytes_git_stores():
+    out = carried._dump({"carried": [], "seeded": "x"})
+    assert b"\r" not in out and out.endswith(b"}\n")
