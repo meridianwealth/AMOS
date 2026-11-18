@@ -66,6 +66,69 @@ class PrefixView:
         raise FutureRead(f"iteration at bar {self._i}")
 
 
+class StepView:
+    """O7 (step 3's refinement): `s` as it stood at bar i, WITHOUT a copy. len() is i+1,
+    a negative index counts from bar i, an index past i raises, and a slice is clipped to bar i.
+    `_base` is the whole series, read ONLY by the two cached causal paths (the hybrid the B
+    sources describe: compute the whole path once, reveal it bar by bar)."""
+
+    def __init__(self, s, i):
+        self._base, self._i = s, i
+
+    def __len__(self):
+        return self._i + 1
+
+    def __getitem__(self, k):
+        if isinstance(k, slice):
+            return [self._base[j] for j in range(*k.indices(self._i + 1))]
+        if k < 0:
+            k += self._i + 1
+            if k < 0:
+                raise IndexError("before the first bar")
+        if k > self._i:
+            raise FutureRead(f"index {k} at bar {self._i}")
+        return self._base[k]
+
+    def __iter__(self):
+        return (self._base[j] for j in range(self._i + 1))
+
+
+def _base(s):
+    return getattr(s, "_base", s)
+
+
+def leg_stepview(fn, s, p):
+    """O7 on the shipped rules: the two cached paths (`_ema`, `_vrp_path`) are served from the
+    underlying series, every other read goes through the view. Positions compared with the
+    whole-series loop, and the time ratio."""
+    orig_ema, orig_vrp = rs._ema, rs._vrp_path
+    rs._ema = lambda ss, i, n, cache=None: (orig_ema(_base(ss), i, n) if cache is None
+                                             else orig_ema(_base(ss), i, n, cache))
+    rs._vrp_path = lambda ss, pp: orig_vrp(_base(ss), pp)
+    try:
+        t0 = time.perf_counter()
+        whole, pos = [], 0
+        for i in range(rs.WARMUP, len(s)):
+            pos = fn(s, i, p, pos)
+            whole.append(pos)
+        tw = time.perf_counter() - t0
+        t1 = time.perf_counter()
+        got, pos, err = [], 0, None
+        try:
+            for i in range(rs.WARMUP, len(s)):
+                pos = fn(StepView(s, i), i, p, pos)
+                got.append(pos)
+        except Exception as exc:  # noqa: BLE001
+            err = f"{type(exc).__name__}: {exc}"
+        tv = time.perf_counter() - t1
+    finally:
+        rs._ema, rs._vrp_path = orig_ema, orig_vrp
+    return {"bars": len(whole), "differ": (sum(1 for a, b in zip(whole, got) if a != b)
+                                           if err is None else None),
+            "error": err, "whole_s": round(tw, 4), "view_s": round(tv, 4),
+            "ratio": round(tv / tw, 1) if tw > 0 else None}
+
+
 def walk(n, seed):
     rng = np.random.default_rng(seed)
     px = 100.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, n)))
@@ -134,6 +197,8 @@ def main(argv=None):
     ap.add_argument("--bars", type=int, default=2500)
     ap.add_argument("--prefix-bars", type=int, default=1200)
     ap.add_argument("--seed", type=int, default=851)
+    ap.add_argument("--leg", choices=("all", "stepview"), default="all",
+                    help="stepview: step 3's O7 leg alone, on the walk and the real series")
     a = ap.parse_args(argv)
     prices = rs.load_prices()
     real = sorted(prices.get(a.ticker, {}).items())[-a.bars:]
@@ -143,6 +208,19 @@ def main(argv=None):
            "real_span": [real[0][0], real[-1][0]] if real else None,
            "cuts": a.cuts, "prefix_bars": a.prefix_bars, "warmup": rs.WARMUP,
            "families": {}}
+    if a.leg == "stepview":
+        out["leg"] = "stepview"
+        for fam in sorted(rs.SINGLE):
+            fn, g = rs.SINGLE[fam], rs.GRIDS.get(fam)
+            p = dict(g[1]) if g else {}
+            row = {"params": p, "stepview_syn": leg_stepview(fn, syn[:a.prefix_bars], p),
+                   "stepview_real": leg_stepview(fn, real[:a.prefix_bars], p)}
+            out["families"][fam] = row
+            print(fam, json.dumps(row, default=str)[:300], flush=True)
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps(out, indent=1, default=str), a.out)
+        print("WROTE", a.out)
+        return
     for fam in sorted(rs.SINGLE):
         fn = rs.SINGLE[fam]
         # rs.GRIDS[fam] is (grid, candidate): the candidate is the point judged

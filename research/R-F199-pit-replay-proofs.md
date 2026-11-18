@@ -1278,3 +1278,80 @@ on our own measurement (D, step 1), and B and E sources shape the decision only.
    (availability stamps), and it is named here so step 3 can weigh it.
 5. Nothing was found on O3 (raising on a future read) beyond the Quantopian anecdote. It is left E,
    worth pre-registering.
+
+### Step 3 — refine, then recommend (2026-11-18, session A1)
+
+**The refinement, O7: a stepping VIEW, not a slice.** The engine hands the rule one object per
+bar, `s` as it stood at bar i, without copying it:
+- `len()` is i+1;
+- a negative index counts back from bar i;
+- an index past i RAISES;
+- a slice is clipped to bar i.
+
+Only the two whole-series CAUSAL caches (`_ema`, `_vrp_path`) compute on the underlying series,
+through one declared unwrap. This is the hybrid that step 2's B sources describe (Backtesting.py
+`init()` then `next()`; Backtrader `runonce`), made explicit: compute the whole path once, then
+reveal it one bar at a time.
+
+**O7 broken alone, on our stores** (`research/measure_f199_cl851_options.py --leg stepview`,
+artifact `artifacts/f199_cl851/step3_o7_run1.json`; all 28 families at their candidates; 2,500
+bars of the seed-851 walk and of real SPY):
+- **0 positions differ on all 28, on both series.** There were no refusals and no errors.
+- **Cost is linear:** 0.4x to 2.8x the whole-series loop. The worst is ts_momentum at 2.8x, which
+  is cheap in absolute terms. Compare O2's x365 (vrp_timing) and x18 (macd).
+- **Breaks, each stated with its fix:**
+  - (i) The two cached paths read the whole series, so the view does NOT hide the future from
+    them. *Fix:* those paths, and ONLY those, carry a recorded per-code-fingerprint causality proof
+    (O4, `rule_bench.causal` on the path itself). A census test keeps the list of whole-series
+    readers closed: any new reader of the unwrap fails the census until it is declared and proven.
+  - (ii) A rule could reach `s._base` itself. *Fix:* the same census forbids the unwrap outside
+    the declared paths. A static read is enough, because the rules are one module (`rs.SINGLE`).
+  - (iii) **Aux blind**, as every price option is. *Fix:* O5, the aux-aware cut (aux rows after the
+    cut moved as well as closes), inside O4's proof for the aux-fed families.
+  - (iv) **UNSEEN:** 5 families make 0 decisions on both series. The view still guards them
+    structurally, because a read past i raises whether or not a signal fires. That is what a view
+    adds over a test (step 2: Freqtrade's *"Signals that are not triggered will not have been
+    verified"*). Their cached paths and aux reads remain proof-only, and their proof states UNSEEN
+    until an input makes them decide.
+  - (v) O6, availability stamps: no option here can check that an aux row's date is the date the
+    value became knowable (LEAN: *"Custom data like CBOE does not have market hours"*). This is a
+    separate gap, logged through the door as its own row, NOT built here.
+- **The seven checks:**
+  - **Reused holdout and hindsight labels:** none; positions only, no return read.
+  - **Small N:** one candidate per family. Step 4 covers the grids.
+  - **Uncounted trials:** none.
+  - **Cost differences:** none.
+  - **Settled rulings:** CL-297 and CL-655 (the cache keys) are KEPT, because the caches stay keyed
+    on the underlying series object. CL-721 stays record-only. CL-58's step 3c (the
+    per-fingerprint proof) is the same mechanism as O4 and is reused, not re-opened.
+  - **An existing module duplicated:** none. `rule_bench.causal` is reused as the proof.
+
+**RECOMMENDATION: O7 + O4/O5, with O6 logged separately.**
+- The stepping view becomes the ONE engine loop for every place a rule is stepped: `t0_parity`,
+  `rule_bench.positions`, `run_specifications.single_returns` / `trades_for`, the station members,
+  and the replay.
+- The two cached paths are declared whole-series readers, each with a recorded per-fingerprint
+  causality proof that includes an aux-aware cut.
+- A census keeps that list closed.
+
+**Reason:** this is Hussain's specification ("hides future candles, steps forward one bar") at
+linear cost (O2 is quadratic). It is LOUD where a test is silent: a peek raises and names the bar.
+It guards the families no test can see. It leaves the narrow whole-series exception to a proof,
+which is exactly where the sources say a reveal-only engine is blind.
+
+**Not recommended:**
+- O1 alone: silent, the unseen families, its cost.
+- O2: quadratic, silent.
+- O3 as built: it falsely refuses the two causal caches.
+
+**Pre-mortem (assume O7 failed in a month):**
+- A rule copies `list(s)` and indexes it at a later bar. Iteration is clipped to bar i, so this
+  cannot reach the future, but the copy makes it O(n) per bar.
+- A third whole-series cache is added without being declared. The census refuses it.
+- A positional consumer outside `rs.SINGLE` (basket rules, `lead_lag`'s leader series) passes a
+  second series that is NOT viewed. **Step 4 must measure the second-series reads.**
+
+NEXT: step 4. Pre-register (committed before any code): byte-identical positions on every family
+and every grid point, on two seeds and the real series; the plants (a next-bar read, an `s[-1]`
+read, a full-series normalisation, a rare >2-sigma peek, a planted cached path that peeks, a
+planted future aux row, a second-series peek) each RED; and linear cost. Then simulate.
