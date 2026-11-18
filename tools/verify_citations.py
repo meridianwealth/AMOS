@@ -101,6 +101,18 @@ def _show(addendum, verdict) -> None:
         print("  UNVERIFIED and not 'false'.")
 
 
+def _show_r24_legs(addendum) -> None:
+    """F74 / CL-322 step 3: name every research note this addendum cites that
+    lacks an R-24 (c) leg. A report: it never changes the exit code."""
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+    import r24_conformance as r24
+    found = r24.cited_note_findings(addendum.text, str(REPO_ROOT))
+    if found:
+        print("  R-24 (c) LEGS (reported, not gating — CL-322):")
+        for name, why in found.items():
+            print(f"    research/{name}: {'; '.join(why)}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--audit", action="store_true",
@@ -141,6 +153,7 @@ def main(argv=None) -> int:
         for a in matches:
             v = verify(a)
             _show(a, v)
+            _show_r24_legs(a)
             rc = rc or (0 if v.ok else 1)
         return rc
 
@@ -150,6 +163,7 @@ def main(argv=None) -> int:
         return 1
     verdict = verify(head)
     _show(head, verdict)
+    _show_r24_legs(head)
     print("\n" + "=" * 72)
     if verdict.ok:
         print("PASS. One verified quote does not make an addendum true —")

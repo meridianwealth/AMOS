@@ -180,6 +180,34 @@ def note_conforms(legs: Dict[str, bool]) -> List[str]:
     return [names[k] for k, v in legs.items() if not v]
 
 
+_CITED_NOTE = re.compile(r"research/(R-[A-Za-z0-9_.\-]+\.md)")
+
+
+def cited_note_findings(text: str, repo: str = REPO) -> Dict[str, List[str]]:
+    """F74 / CL-322 step 3: the LANDING check. Every research note an addendum
+    (or any text) cites by its `research/R-...md` path, with the legs it lacks.
+
+    The ratchet in `tests/test_r24_proposal_legs.py` counts nonconforming
+    notes AFTER they land, so a new note that lacks a leg is seen only as the
+    count moving, by whichever close runs next. This names the note at drill
+    step 19, in the act that cites it, so its author can add the leg (or say
+    why it has none) before the commit. It REPORTS and refuses nothing: what
+    R-24 (c) binds is a ruling's to scope (`research/R-CL322-scope-results.md`),
+    not this function's. A cited note that does not exist is reported as such.
+    """
+    out: Dict[str, List[str]] = {}
+    for name in sorted(set(_CITED_NOTE.findall(text or ""))):
+        p = os.path.join(repo, "research", name)
+        if not os.path.isfile(p):
+            out[name] = ["cited but not found under research/"]
+            continue
+        why = note_conforms(note_legs(
+            open(p, encoding="utf-8", errors="replace").read()))
+        if why:
+            out[name] = why
+    return out
+
+
 def survey_notes(repo: str = REPO) -> Dict[str, dict]:
     out: Dict[str, dict] = {}
     rdir = os.path.join(repo, "research")
