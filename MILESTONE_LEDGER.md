@@ -106440,7 +106440,12 @@ FILES. `adaptive_apex/governance/console.py`, `tools/fold_pending/note_under_add
 
 This note was itself inserted by the fixed `tools/fold_pending/note_under_addendum.py`, into addendum 1317's LF block of the CRLF-majority ledger.
 
-LEFTOVERS: scripts/ and tools/fold_pending/ are outside the CL-853 census; not measured for the crash — `LIMIT — the row scopes tools/*.py; reported, not logged, until measured`
-LEFTOVERS: the route's aligner pairs an inserted blank line with an existing one — `LIMIT — harmless with neighbour endings; the note tool now refuses if it is not`
-LEFTOVERS: which line-ending form the ledger should carry — `LIMIT — parked with Hussain since CL-755 (2026-11-17); not reopened here`
+~~LEFTOVERS: scripts/ and tools/fold_pending/ are outside the CL-853 census; not measured for the crash — `LIMIT — the row scopes tools/*.py; reported, not logged, until measured`~~
+~~LEFTOVERS: the route's aligner pairs an inserted blank line with an existing one — `LIMIT — harmless with neighbour endings; the note tool now refuses if it is not`~~
+~~LEFTOVERS: which line-ending form the ledger should carry — `LIMIT — parked with Hussain since CL-755 (2026-11-17); not reopened here`~~
+~~LEFTOVERS: whether a landed-import NO_READING should refuse a landing — `LIMIT — parked with Hussain since CL-764 (2026-11-17)`~~
+*Dated correction, 2026-11-18 (A5): the four LEFTOVERS lines above are struck because each carried a semicolon, and the close splits a LEFTOVERS line at a semicolon, so handoff_check read seven untagged lines. Each is carried again below with the same content and no semicolon.*
+LEFTOVERS: scripts/ and tools/fold_pending/ are outside the CL-853 census and were not measured for the crash — `LIMIT — the row scopes tools/*.py, reported and not logged until measured`
+LEFTOVERS: the route's aligner pairs an inserted blank line with an existing one — `LIMIT — harmless with neighbour endings, and the note tool now refuses if it is not`
+LEFTOVERS: which line-ending form the ledger should carry — `LIMIT — parked with Hussain since CL-755 (2026-11-17), not reopened here`
 LEFTOVERS: whether a landed-import NO_READING should refuse a landing — `LIMIT — parked with Hussain since CL-764 (2026-11-17)`
