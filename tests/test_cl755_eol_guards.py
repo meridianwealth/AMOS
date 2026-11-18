@@ -83,7 +83,8 @@ def test_twin_head_bytes_plus_my_line_lands(repo):
     code, out = tool(repo, "-m", "x", "--base", "HEAD", "--blob", f"{DOC}={f}")
     assert code == 0 and f"{DOC}  +1 -0" in out, out
     assert subprocess.run(["git", "cat-file", "blob", f"HEAD:{DOC}"], cwd=repo,
-                          capture_output=True).stdout == MIXED + b"my line\n"
+                          capture_output=True,
+                          env=git_env.scratch_env(repo)).stdout == MIXED + b"my line\n"
 
 
 def test_the_route_prints_the_change_on_bytes(repo):
@@ -126,7 +127,7 @@ def test_the_incident_replays_on_gits_own_record():
     """660b60e5 on this repository's history: 103,725 kept lines re-terminated,
     where the route printed +1 -0. Skipped where the history is absent."""
     if subprocess.run(["git", "cat-file", "-e", "660b60e5^{commit}"], cwd=REPO,
-                      capture_output=True).returncode != 0:
+                      capture_output=True, env=git_env.scrubbed()).returncode != 0:
         pytest.skip("660b60e5 is not in this clone")
     b = SC.byte_change(SC.raw_blob(str(REPO), "660b60e5^:MILESTONE_LEDGER.md"),
                        SC.raw_blob(str(REPO), "660b60e5:MILESTONE_LEDGER.md"))

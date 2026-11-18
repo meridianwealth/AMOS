@@ -219,6 +219,17 @@ def main(argv=None, repo: str = None) -> int:
         p.reasons.extend(FO.class_order_reasons(texts, head_bm))
     if CG.census_relevant(texts):
         p.reasons.extend(CG.census_regressions(repo, p.expected, texts))
+    # F22 / CL-830: the git_env census is a folder scan no focused set selects,
+    # so it is read HERE, on the paths this commit changes: a NEW unscrubbed
+    # scratch-repo git call or undeclared GIT_DIR setter is refused at landing;
+    # one HEAD already carries is inherited and never refused
+    from adaptive_apex.governance import git_env as GE
+    heads = {pp.path: pp.head_text for pp in p.paths if pp.source != "untrack"}
+    for f in GE.landing_regressions(heads, texts):
+        p.reasons.append(f"{f['path']}:{f['line']}: a NEW git_env census finding, {f['kind']} "
+                         f"({f['why']}) — take the env from git_env.scratch_env or "
+                         f"git_env.scrubbed, or declare a planted setter in "
+                         f"{GE.PLANTED_REL} in this same commit")
     if estate and not p.reasons:
         # F21 / CL-533: the route proved the BYTES; this asks whether the tree
         # they land in still IMPORTS the modules the commit touches. Skipped

@@ -325,6 +325,15 @@ def _helper_names(tree: ast.AST) -> set:
     for n in ast.walk(tree):
         if isinstance(n, ast.ImportFrom) and n.module and n.module.endswith("git_env"):
             clean.update(a.asname or a.name for a in n.names)
+        # F22 / CL-849: the module itself bound under an alias
+        # (`from adaptive_apex.governance import git_env as GE`,
+        # `import adaptive_apex.governance.git_env as GE`) is the helper too;
+        # only a dotted name whose LAST part is git_env, so `my_git_env` is not
+        elif isinstance(n, ast.ImportFrom):
+            clean.update(a.asname for a in n.names if a.name == "git_env" and a.asname)
+        elif isinstance(n, ast.Import):
+            clean.update(a.asname for a in n.names
+                         if a.asname and a.name.split(".")[-1] == "git_env")
     # EVERY binding of a name must use the helper: one clean assignment must
     # not launder an unscrubbed one of the same name elsewhere in the file
     values: Dict[str, list] = {}
@@ -370,15 +379,18 @@ def _sets_git_dir(tree: ast.AST) -> List[int]:
     return sorted(set(lines))
 
 
-def census_source(rel: str, src: str) -> List[dict]:
-    """The findings in one file's source."""
+def census_source(rel: str, src: str,
+                  planted: Optional[Mapping[str, Mapping[str, str]]] = None) -> List[dict]:
+    """The findings in one file's source. `planted` is the setter declarations
+    to read it with (default: this tree's `PLANTED_SETTERS`)."""
     try:
         tree = ast.parse(src)
     except SyntaxError:
         return []
     out = []
     if rel != _SELF:
-        lines, planted = src.splitlines(), PLANTED_SETTERS.get(rel, {})
+        lines = src.splitlines()
+        planted = (PLANTED_SETTERS if planted is None else planted).get(rel, {})
         for ln in _sets_git_dir(tree):
             if ln <= len(lines) and lines[ln - 1].strip() in planted:
                 continue
@@ -418,6 +430,71 @@ def census(root, paths: Optional[Iterable[str]] = None) -> List[dict]:
         p = root / rel
         if p.is_file():
             out.extend(census_source(rel, p.read_text(encoding="utf-8", errors="replace")))
+    return out
+
+
+def _in_census(rel: str) -> bool:
+    return (rel.endswith(".py") and not rel.startswith("legend/")
+            and (rel.split("/")[0] in CENSUS_ROOTS or rel in CENSUS_FILES))
+
+
+#: the declarations file, repo-relative, as a commit carries it
+PLANTED_REL = "adaptive_apex/governance/git_env_planted_setters.json"
+
+
+def _declared(texts: Mapping[str, Optional[str]]) -> Optional[Dict[str, Dict[str, str]]]:
+    txt = texts.get(PLANTED_REL)
+    if txt is None:
+        return None
+    try:
+        d = json.loads(txt)
+    except ValueError:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def landing_regressions(before: Mapping[str, Optional[str]],
+                        after: Mapping[str, Optional[str]]) -> List[dict]:
+    """The census findings a commit ADDS (F22 / CL-830): `before` and `after`
+    are {repo-relative path: source text, or None when absent}, for the paths
+    the commit changes. A finding is matched to the commit's parent by its
+    kind and its stripped source line, as a multiset, so a finding the parent
+    already had is inherited and never named, however its line number moved;
+    a SECOND copy of an inherited line is named. Paths outside the census
+    population, deletions and this module are not read. Pure: no git, no
+    clock. Setter declarations are read from `PLANTED_REL` when a side
+    carries it (a declaration in the same commit counts, as CL-275 reads the
+    commit's own gate_report), else from this tree's.
+
+    Why at landing: the census reads a folder, so no import edge selects it
+    for a new test or mc_ script, and four commits on 2026-11-17 landed six
+    unscrubbed sites that held it red at HEAD (CL-830). A blocking check must
+    not name correct code (CL-849, Sadowski et al., CACM 2018: a compiler
+    check "should never stop the build for correct code")."""
+    out: List[dict] = []
+    dec_new = _declared(after)
+    dec_old = _declared(before) if PLANTED_REL in before else dec_new
+    for rel in sorted(after):
+        new = after[rel]
+        if new is None or not _in_census(rel):
+            continue
+        got = census_source(rel, new, dec_new)
+        if not got:
+            continue
+        old = before.get(rel)
+        had: Dict[tuple, int] = {}
+        if old:
+            old_lines = old.splitlines()
+            for f in census_source(rel, old, dec_old):
+                k = (f["kind"], old_lines[f["line"] - 1].strip() if f["line"] <= len(old_lines) else "")
+                had[k] = had.get(k, 0) + 1
+        new_lines = new.splitlines()
+        for f in got:
+            k = (f["kind"], new_lines[f["line"] - 1].strip() if f["line"] <= len(new_lines) else "")
+            if had.get(k, 0) > 0:
+                had[k] -= 1
+            else:
+                out.append(f)
     return out
 
 

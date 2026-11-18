@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import handoff_check as HC
 from adaptive_apex.governance import test_scanners as TSC
 from adaptive_apex.governance import test_select as TS
@@ -20,7 +21,8 @@ ENV = "AMOS_TEST_INDEX_CACHE"
 
 
 def _git(root: Path, *args: str) -> str:
-    r = subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True)
+    r = subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True,
+                       env=git_env.scratch_env(root))
     assert r.returncode == 0, r.stderr
     return r.stdout
 
