@@ -462,3 +462,69 @@ the board's rate. A context reload once a month is judged cheap against a 7-day 
 **Reported beside the result, not judged:** the away world's FR(ii-c) per seed, as B15's
 simulated rate, and the scenario check: every break B1-B21 is either a world above or was dropped
 with its option.
+
+## STEP 4 — RESULT: **FAIL**, on every seed
+
+`scripts/mc_cl843_reopen_release.py --run-on 2026-11-18`, 200 worlds per kind, seeds 7, 11 and
+739938 (the run day's ordinal). Record: `artifacts/mc_cl843_reopen_release.json`. Written after
+8cf6e5e0. Before the registered run, one code check ran on seed 1 with 3 worlds, written to the
+scratchpad, not the artifact. It was a smoke test of the code, and it is disclosed here because its
+mixed figure (0.068) already pointed to FAIL. Nothing was changed after it.
+
+| seed | mixed FR(ii-c) | mixed FR(ii) | ratio | mixed ST(ii-c) median | ST(i) median | away FR(ii-c) (B15) | stopburst FR(ii) | steady / rulingwait FR(ii-c) |
+|---|---|---|---|---|---|---|---|---|
+| 7 | **0.0749** | 0.3308 | 0.23 | 1 | 6 | 0.0502 | 0.0576 | 0 / 0 |
+| 11 | **0.0795** | 0.3401 | 0.23 | 1 | 6 | 0.0497 | 0.0573 | 0 / 0 |
+| 739938 | **0.0793** | 0.3364 | 0.24 | 1 | 6 | 0.0467 | 0.0509 | 0 / 0 |
+
+- **The FAIL clause met:** FR(ii-c) > 0.05 in mixed, on every seed. Every other bar holds. Both
+  plants read RED and both twins read 0, so the simulation can see each break. The FAIL is the
+  simulation measuring, not the simulation going blind.
+- **What holds:** (ii-c) cuts single-read (ii)'s false releases to about a quarter, and to zero in
+  the evening and stopburst worlds (B4 and B5 answered). It frees a dead closer's reopen one
+  nightly after the reopen, against 6 nightlies for the hand-cleared status quo.
+- **What fails it:** B15. A post-hoc decomposition on seed 7 (not judged, run after the result,
+  scratchpad only) gives these FR(ii-c) values:
+
+  | world | FR(ii-c) |
+  |---|---|
+  | mixed | 0.0749 |
+  | mixed without away | 0.0139 |
+  | mixed without rulingwait | 0.0562 |
+  | evening and away | 0.0639 |
+  | evening and rulingwait | 0.0120 |
+
+  A session down and silent across two nightlies cannot be told from a retired one by the registry
+  and silence. That is Chandra-Toueg's point, met exactly. The 0.04-per-day away rate was chosen a
+  priori, but the stores show such sessions exist: six October closers came back 59-427 h later
+  (step 1, E).
+
+**R3: the finding is that the gap is larger than this build.** A detector made of the registry
+and silence cannot separate "away for a weekend" from "retired" at a cost the bars accept. The
+bars are not moved. By the pre-registration this is a FAIL, never rounded and not re-run.
+
+### What goes to the sitting (the one ask)
+
+- **Recommendation now: (i), the status quo, with CL-818 naming the hand.** This is step 3's
+  stated fallback. (ii-c) failed its own pre-registered bar. (ii), (iii), (E) and (L) were broken
+  in step 1.
+- **What (i) leaves open, stated as a limit, not hidden:** a dead closer's reopen waits for a
+  person. That is a median 6-7 days, and 5 such reopens are stranded today (F05, F139, F147, F148
+  and F89, on prod-2f, 0d, 3c, 6c and 55). Their release is a person's act, as on 2026-11-17
+  (a93b7980), and CL-818's finding names them each night.
+- **Not proposed, named for a later four steps:** the one exact signal on the stores is the name's
+  own retirement (base note, Differential 1c; addendum 1004 retired the `prod-*` scheme). Pooling
+  a name's reopens when a person retires that name moves the act from a detector to a ruling.
+  Chandra-Toueg's Isis passage says what that buys: the act is then never a mistake about
+  liveness. It is a new option, so it would need its own step 1.
+
+**Agreement:** code (the readers and verbs exist), vault (CL-843 asks who receives the reopen),
+research (any act on a suspicion must be conservative, and confirmation reduces but does not
+eliminate mistakes) and the simulation agree that no automatic release meets the bar. The status
+quo plus a named finding is what the evidence supports.
+
+**Disagreement:** none between the legs. The open question is the sitting's own: whether a
+one-in-thirteen false pool of a returning session's reopen (mixed, about 0.077) is acceptable in
+exchange for a 1-night strand instead of 6. The pre-registered materiality says no. Hussain may
+rule otherwise, and that ruling would be a change to the bar, by §46.3 or §51, not an act of this
+build.
