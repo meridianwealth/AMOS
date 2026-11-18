@@ -884,3 +884,96 @@ statistic, and it is noted as such.
 
 **Not represented, named:** non-US equities, small caps, crypto, the judged stations (the defaults
 are untuned), and long/short families (all six are long/flat).
+
+### Step 3b — RESULT (appended after the run; 3a committed in a9173084 and the script in af8d0cd3 before it)
+
+**Run.** `py -3.14 research/measure_f199_cl58_survivorship.py --out
+artifacts/f199_cl58_survivorship/run1.json`, 2026-11-18, seed 20261118, 5,000 bootstrap draws.
+
+**Invariant I0: OK.** The maximum absolute difference was 3.0e-15 against the shipped
+`pit_replay.replay_window`, over 19 names.
+
+**Arms, per T:**
+
+| T | PIT | ALIVE | NOW | departed in window |
+|---|---|---|---|---|
+| 2014-01-02 | 476 | 382 | 452 | 40 |
+| 2016-01-04 | 486 | 408 | 462 | 42 |
+| 2018-01-02 | 497 | 433 | 471 | 39 |
+| 2020-01-02 | 502 | 453 | 480 | 36 |
+
+**S1, annualised Sharpe, pooled over the four T, at decision δ = −0.30:**
+
+| family | PIT | ALIVE − PIT [95% CI] | H1 (pre-registered, on ALIVE) | NOW − PIT [95% CI] (secondary) |
+|---|---|---|---|---|
+| stretch_reversion | +0.204 | +0.015 [+0.004, +0.026] | NOT MATERIAL | +0.061 [+0.038, +0.082] |
+| breakout | +0.074 | +0.041 [+0.030, +0.053] | NOT MATERIAL | **+0.127 [+0.100, +0.156]** |
+| ma_cross | +0.171 | +0.052 [+0.040, +0.065] | NOT MATERIAL | **+0.144 [+0.116, +0.172]** |
+| rsi_reversion | +0.328 | +0.023 [+0.012, +0.033] | NOT MATERIAL | +0.078 [+0.054, +0.100] |
+| ma_crossover | +0.174 | +0.053 [+0.042, +0.064] | NOT MATERIAL | **+0.139 [+0.112, +0.166]** |
+| ts_momentum | +0.154 | +0.052 [+0.041, +0.063] | NOT MATERIAL | **+0.150 [+0.122, +0.178]** |
+
+- **Across δ, H1 stays NOT MATERIAL for every family at δ = 0, −0.30 and −1.0. It does not flip.**
+  At δ = 0, ALIVE − PIT is about zero for the four trend families (+0.001 to +0.006, every CI
+  spanning 0). **So the ALIVE inflation is almost entirely the delisting haircut.** A long/flat
+  rule that is flat when a name dies loses nothing to its death.
+- **H2: REVERSED** at δ = −0.30. Reversion minus trend is −0.031, CI [−0.044, −0.019]. It is
+  REVERSED at δ = −1.0 (−0.045) and NOT SHOWN at δ = 0. **Trend families are inflated MORE than
+  reversion families, not less.** The B-graded source's reversion example did not predict our
+  direction, and nothing was decided on it.
+- **S2** (window net return, every name) agrees in sign throughout. On NOW − PIT it runs from
+  +0.084 (stretch_reversion) to +0.268 (ts_momentum) over five years.
+
+**The pre-registered reading, as fixed in 3a:** no family is MATERIAL and every family is NOT
+MATERIAL, so the decision is **the label alone (G1), carrying the measured bound.**
+
+### Step 3b, continued — THE PREMISE WAS WRONG, and the correction (found after the run, marked post-hoc)
+
+3a stated that ALIVE *"is the selection our universe applies: listed today"*, and pre-mortem item 3
+repeated it. **For equities that is false.** `prospecting/catalogue_discovery.py`, its docstring:
+*"EQUITIES — candidates from the certified-index holdings SNAPSHOT
+(data/cache/catalogue_spus.json, verification-dated): membership in a board-screened index IS the
+screen"*. CL-481 also notes that the hand universe is fifty equities *"screened on 2026-08-30"*.
+
+So the estate's equity universe is **today's index membership applied backward. That is the NOW
+arm, not ALIVE.** NOW selects on survival AND on having been promoted into today's index, which
+means on success.
+
+- **The step that was skipped:** R4 step 4 asks who consumes the value, and its mirror asks who
+  PRODUCES the universe. The producer, `catalogue_discovery`, was not read before 3a named the
+  primary arm. Recorded for drill step 23.
+- **What is NOT done about it:** no bar, arm or criterion is moved. The pre-registered primary
+  stays ALIVE, and its reading stands: NOT MATERIAL.
+- **What the secondary arm shows, as measured** (pre-registered as secondary, with its CI computed
+  by the pre-registered bootstrap): read through H1's own rule, breakout, ma_cross, ma_crossover
+  and ts_momentum would read **MATERIAL**. Each has a NOW − PIT point at or above 0.10 with a CI
+  lower end at or above 0.100. stretch_reversion and rsi_reversion would read NOT MATERIAL. At
+  δ = 0, ts_momentum reads +0.101 [+0.072, +0.130] (NOT INFORMATIVE), and the other trend families
+  read +0.087 to +0.094.
+- **The scope of that reading:** NOW here is the current S&P 500 roster. Our snapshot is a
+  certified (screened) index's holdings, a subset of the large-cap market, so it is the same KIND
+  of selection but not the same list. Non-US members are not represented.
+
+**What this means for the build (the provisional default, S10), and what goes to Hussain.**
+- The pre-registered decision is G1, the label with the bound. **Its premise is refuted.** The
+  pre-registered rule keyed the companion (G3) to the arm that matches our selection, and that arm
+  turned out to be NOW.
+- I do NOT resolve this alone. Choosing between "the label, carrying both bounds (ALIVE: about
+  0.02-0.05; NOW: about 0.06-0.15)" and "the label plus a PIT companion for the trend families on
+  US equities" is a choice the pre-registration did not anticipate. It goes to Hussain through
+  amos-assistant, with a recommendation:
+  - **G1 now, record-only:** each replay names its selection, `NOW (index membership today)` for
+    equities, and carries the measured NOW − PIT bound for its family.
+  - **G3 for the four trend families on US equities**, built once its claim is granted.
+  - **Crypto declared UNMEASURED.**
+- The replay is record-only either way (CL-721 "a"). The ruling-sized question is the one already
+  flagged in the Classification: **the JUDGE's own holdout reads the same NOW-selected bars, and
+  its trend passes are inflated by about 0.13-0.15 Sharpe on this measurement.** Discounting or
+  refusing a judge pass on that basis is a new number in a decision path, and it is Hussain's.
+
+**The honest limits.**
+- One dataset (US large caps, 2014-2025 windows), and the defaults rather than judged stations.
+- "Departed" means the series ends early, so mergers and failures are pooled; δ spans both.
+- NOW − PIT bootstraps NOW independently of PIT, so its CI ignores the overlap between the two
+  rosters. That makes it conservative in width but not in sign.
+- The NOW arm is a proxy for the certified snapshot, not the snapshot itself.
