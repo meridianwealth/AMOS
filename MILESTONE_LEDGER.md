@@ -106243,3 +106243,44 @@ RULINGS: none.
 FILES. `adaptive_apex/governance/git_env.py`, `tools/safe_commit.py`, `tests/test_cl830_git_site_landing.py`,
 `tests/test_cl754_submit_cost.py`, `tests/test_cl755_eol_guards.py`, `research/R-CL830-git-site-landing.md`,
 `research/data/R-CL830/replay_landing.py`, `named.jsonl`, `summary.json` (436f987f); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1315 — F119 / CL-767 FIXED (session A10, worktree wt-A10, 2026-11-18): a terminal parked on a background job is a VIEWER, not a second session under its name. amos-assistant's commits are no longer refused
+
+Taken first at amos-assistant's order. The 28.F namesake refusal (CL-656, addendum 1147) was refusing every commit by amos-assistant. The crash-repair ledger note, two door rows and batch 5 were waiting behind it. Build commit b26aa65e. The note is `research/R-CL767-parked-viewer.md`.
+
+**The defect, with its file and quote.** `adaptive_apex/governance/session_identity.py` `reading()`, live for the bg session 45420: *"REFUSED under ... as amended by ledger addendum 1147 (CL-656): 1 other live session(s) also run as 'amos-assistant' (pid 25584)"*.
+
+**Measured on the registry (note §5).**
+- Pid 25584 is `kind` interactive, `parkedJobId` a8cd58dd. It has no transcript, its `updatedAt` stopped 20 s after it started, and `tasklist` shows it alive.
+- The live job is 4d40a3f0, respawned 31 s after the terminal parked.
+- The register row's own instance (2026-11-17) had the parked id EQUAL to the live job. Today's does not. A fix keyed on equality would have missed the case it is for.
+
+**Gap (R3).** The identity reading had no notion of a viewer. It counted a display terminal as a window doing work and refused the one session that works.
+
+**Build.**
+- `Entry` gains `kind`, `job_id`, `parked_job_id` and `parked`. `parked` is true for a non-bg entry carrying a parked job id, read by the field's presence.
+- `read_registry` reads them, and `namesakes(parked=)` filters on parking.
+- `reading()` leaves parked viewers out of the count for an actor that is not itself parked, and NAMES each viewer as a detection.
+
+**What it does that the check does not require.**
+- It names the viewer, with its pid and its parked job, on every reading.
+- It keeps the refusal for the viewer acting, for two viewers, and for a bg entry carrying a parked id.
+- It covers a respawned job, not only the row's shape.
+
+**Research (note §8).** A, the vendor's own changelog, v2.1.260: a backgrounded terminal *"could stay listed as a second interactive session under the conversation's name"*, marked fixed. Both registry files carry version 2.1.327, and the listing is present. Our measurement overturns the fix claim for this path. The registry fields themselves are undocumented (silent; 28.G).
+
+**Live, through the build:** 45420 DETECTED (the viewer named), 25584 REFUSED.
+
+**Tests.**
+- `tests/test_cl767_parked_viewer.py`: 9 new. The plants were RED on HEAD; the end-to-end plant refused with the live message. The twins are green.
+- With `tests/test_session_identity.py` and `tests/test_session_start_hook.py`: 66 collected, 66 passed. Before: 57 collected (49 in the two existing files, plus the 8 new tests then failing).
+- Focused (`tools/suite_time.py focused --run`, 6 files): 120 collected, 120 passed.
+
+**Learn (step 23).** The register row recorded the obvious fix (parked id equals the actor's job). It was broken by the first live instance after it. A fix proposed from one measured shape must be re-measured on the next instance before it is built.
+
+RULINGS: none taken. One PROVISIONAL goes to amos-assistant as a READING of ruled words (addendum 718): addendum 1147's refusal of "another live session" under the name is read as excluding a terminal parked on a bg job. The break-test is the note's §7 and §10. The recommendation is to confirm.
+
+FILES. `adaptive_apex/governance/session_identity.py` (`Entry`, `read_registry`, `namesakes`, `reading`), `tests/test_cl767_parked_viewer.py`, `research/R-CL767-parked-viewer.md`, all b26aa65e. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-836, the claim re-verify reads a stale tree, still open in F119 — `CL-836`
+LEFTOVERS: the reading of addendum 1147 for a parked viewer awaits Hussain's confirm — `RULING CL-767`
