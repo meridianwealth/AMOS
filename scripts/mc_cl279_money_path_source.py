@@ -31,10 +31,12 @@ or in SEEDS.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import pathlib
 import random
+import shutil
 import sys
 import tempfile
 
@@ -252,36 +254,126 @@ def run_seed(readers, seed, n):
 
 
 # ----------------------------------------------------------------- J8: the live cache
+def _same(*seqs):
+    """Byte-identical by the record's own digest (`ba.digest`, each value's
+    repr): a NaN bar reads equal to itself here, where `==` says it is not."""
+    return len({(len(s), ba.digest(s)) for s in seqs}) == 1
+
+
+class _StemSnapshots:
+    """One copy of each stem's candidate files, taken at one instant and read
+    by EVERY reader J8 compares (CL-631).
+
+    The live cache has writers (the creation loop's daily refresh, the aux
+    feeds' `produce_own_volume`) that replace a stem's files while the real leg
+    runs. Read live, the census and the two readers could each see different
+    bytes: on 2026-11-11 the census found AMD_US on a tie, the daily writer then
+    extended `AMD_US_daily.csv` (its vintage log, 00:20:12Z), and the resolver
+    read the newer `_daily` file while the old loader read `_ohlcv` — a FAIL
+    about the clock, not the readers. Here every comparison is on one snapshot,
+    each snapshot's files are named by digest, and a failing leg KEEPS its
+    snapshots so the bytes it judged can be read again.
+
+    Each candidate file is copied with its sidecar through
+    `market_data.read_pair` (CL-359), the cache's own joint read: one pair-lock
+    acquisition, a committed pending publish served as the door serves it, and
+    the sidecar checked to describe the very text read. The digest named is
+    that read's, the one the sidecar's `content_digest` and the vintage log
+    record. Where `read_pair` refuses or reports AMBIGUOUS, the files are
+    copied as they lie and the state is named."""
+
+    def __init__(self, cache):
+        self.cache = pathlib.Path(cache)
+        self.root = pathlib.Path(tempfile.mkdtemp(prefix="cl279_j8_"))
+        self.made = {}
+
+    def _copy_raw(self, p, into):
+        from adaptive_apex.series import provenance as pv
+        for q in (p, *pv.sidecar_candidates(p)):
+            if q.is_file():
+                (into / q.name).write_bytes(q.read_bytes())
+        return "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+
+    def of(self, stem):
+        if stem not in self.made:
+            from adaptive_apex.data_vendors import market_data as md
+            into = self.root / stem
+            into.mkdir()
+            files = {}
+            for suffix in asrc.CANDIDATE_SUFFIXES:
+                p = self.cache / f"{stem}{suffix}"
+                if not p.is_file():
+                    continue
+                try:
+                    pr = md.read_pair(p)
+                except md.CachePairMismatch as exc:
+                    files[p.name] = {"digest": self._copy_raw(p, into),
+                                     "pair": f"MISMATCH: {str(exc)[:120]}"}
+                    continue
+                if pr.sidecar_state == "AMBIGUOUS":
+                    files[p.name] = {"digest": self._copy_raw(p, into), "pair": "AMBIGUOUS"}
+                    continue
+                with open(into / p.name, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(pr.text)
+                if pr.sidecar_path is not None:
+                    with open(into / pathlib.Path(pr.sidecar_path).name, "w",
+                              encoding="utf-8", newline="") as fh:
+                        fh.write(pr.sidecar_text)
+                files[p.name] = {"digest": pr.digest, "pair": pr.digest_state}
+            self.made[stem] = (into, files)
+        return self.made[stem]
+
+    def close(self, keep):
+        if keep:
+            return str(self.root)
+        shutil.rmtree(self.root, ignore_errors=True)
+        return None
+
+
 def real_leg(readers, cache=REPO / "data" / "cache"):
     from adaptive_apex.testing.t0_parity import research_symbol
     reg = ba.jsonl(REPO / "data" / "tester" / "registry.jsonl")
     fails, rows = [], {}
+    snaps = _StemSnapshots(cache)
     for r in reg:
         inst = r["instrument"]
         sym = research_symbol(inst)[0]
-        res = asrc.resolve(ba.stem_of(sym), cache)
-        a = readers["hb"](sym, cache)
-        b = readers["msm"](inst, cache)
-        ok = a == b == res.rows
+        snap, files = snaps.of(ba.stem_of(sym))
+        res = asrc.resolve(ba.stem_of(sym), snap)
+        a = readers["hb"](sym, snap)
+        b = readers["msm"](inst, snap)
+        ok = _same(a, b, res.rows)
         rows[r["strategy_id"]] = {"instrument": inst, "series_symbol": sym, "state": res.state,
                                   "file": pathlib.Path(res.chosen.path).name if res.chosen else None,
-                                  "through": res.data_through, "agree": ok}
+                                  "through": res.data_through, "agree": ok, "bytes": files}
         if not ok:
             fails.append(("registry", r["strategy_id"]))
-        if readers["prov"](sym, cache) != rows[r["strategy_id"]]["file"]:
+        if readers["prov"](sym, snap) != rows[r["strategy_id"]]["file"]:
             fails.append(("provenance", r["strategy_id"]))
-    kept = ba.census()["kept_on_ohlcv"]
-    tie_rows = {}
+    # The census FINDS the kept stems on the live cache; each is then judged on
+    # its snapshot, and one the snapshot no longer keeps on `_ohlcv` (a writer
+    # moved it between the census and the copy) is named, not judged.
+    kept = ba.census(cache)["kept_on_ohlcv"]
+    tie_rows, moved = {}, {}
     for k in kept:
+        snap, files = snaps.of(k["stem"])
+        now = asrc.resolve(k["stem"], snap)
+        if now.chosen is None or now.chosen.suffix != "_ohlcv.csv":
+            moved[k["stem"]] = {"census_through": k["data_through"], "now_state": now.state,
+                                "now_file": pathlib.Path(now.chosen.path).name if now.chosen else None,
+                                "now_through": now.data_through, "bytes": files}
+            continue
         sym = asrc.symbol_from_stem(k["stem"])
-        old = ba.old_load_adjusted_series(sym, cache)
-        new = readers["hb"](sym, cache)
-        same = old == new and ba.digest(old) == ba.digest(new)
-        tie_rows[k["stem"]] = {"why": k["why"], "through": k["data_through"],
-                               "byte_identical": same, "bars": len(new)}
+        old = ba.old_load_adjusted_series(sym, snap)
+        new = readers["hb"](sym, snap)
+        same = _same(old, new)
+        tie_rows[k["stem"]] = {"why": k["why"], "through": now.data_through,
+                               "byte_identical": same, "bars": len(new), "bytes": files}
         if not same:
             fails.append(("kept_on_ohlcv", k["stem"]))
-    return {"registry": rows, "kept_on_ohlcv": tie_rows, "fails": fails,
+    kept_at = snaps.close(keep=bool(fails))
+    return {"registry": rows, "kept_on_ohlcv": tie_rows, "moved_during_read": moved,
+            "fails": fails, "snapshot_kept": kept_at,
             "J8": "PASS" if not fails else "FAIL"}
 
 

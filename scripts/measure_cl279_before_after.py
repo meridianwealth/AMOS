@@ -306,17 +306,21 @@ def regime_weights(load_fn):
     return json.loads(json.dumps(w, default=str))
 
 
-def census():
+def census(cache=None):
+    """Every stem in the cache by the state the resolver gives it, and the
+    stems it keeps on their `_ohlcv` file. `cache` defaults to this tree's
+    `CACHE`, read at call time; CL-631's real leg passes the gate's own."""
+    root = pathlib.Path(cache) if cache is not None else CACHE
     stems = sorted({p.name[: -len(s)] for s in asrc.CANDIDATE_SUFFIXES
-                    for p in CACHE.glob(f"*{s}")})
+                    for p in root.glob(f"*{s}")})
     by_state, on_ohlcv, moved = {}, [], 0
     for stem in stems:
-        r = asrc.resolve(stem, CACHE)
+        r = asrc.resolve(stem, root)
         key = f"{r.state}:{r.chosen.suffix if r.chosen else None}"
         by_state[key] = by_state.get(key, 0) + 1
-        has_ohlcv = (CACHE / f"{stem}_ohlcv.csv").exists()
+        has_ohlcv = (root / f"{stem}_ohlcv.csv").exists()
         if has_ohlcv and r.chosen is not None and r.chosen.suffix == "_ohlcv.csv":
-            daily = CACHE / f"{stem}_daily.csv"
+            daily = root / f"{stem}_daily.csv"
             if not daily.exists():
                 why = "no _daily file: the _ohlcv file is the only candidate"
             elif r.ineligible:
