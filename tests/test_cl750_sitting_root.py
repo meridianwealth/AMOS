@@ -82,9 +82,10 @@ def test_plant_the_refusals_row_clauses_read_the_live_ledgers_addenda(tmp_path, 
 # -------------------------------------------------------------- the behind note --
 
 def _git(cwd, *args):
-    from adaptive_apex.governance import git_env as GE
+    # the module name, not an alias: the git_env census reads `git_env.` (CL-830)
+    from adaptive_apex.governance import git_env
     return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, check=True,
-                          env=GE.scratch_env(cwd)).stdout.strip()
+                          env=git_env.scratch_env(cwd)).stdout.strip()
 
 
 def _two_commit_world(tmp_path):
@@ -99,9 +100,9 @@ def _two_commit_world(tmp_path):
         _git(live, "commit", "-q", "-m", f"c{n}")
     first = _git(live, "rev-parse", "HEAD~1")
     wt = tmp_path / "wt"
-    from adaptive_apex.governance import git_env as GE
+    from adaptive_apex.governance import git_env
     subprocess.run(["git", "clone", "-q", str(live), str(wt)], check=True, capture_output=True,
-                   env=GE.scratch_env(tmp_path))
+                   env=git_env.scratch_env(tmp_path))
     return live, wt, first
 
 

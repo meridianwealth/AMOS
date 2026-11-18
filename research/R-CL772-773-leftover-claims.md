@@ -117,6 +117,17 @@ Assume it failed in a month:
   would red history); worth a pre-registered measurement if a mis-FIXED row is
   ever found.
 
+*Dated addition, 2026-11-18 (amos-assistant relayed that this note kept
+`tests/test_r24_proposal_legs.py` red: R-24 (c) reads a graded source as a
+first-column table row). The same sources as above, in the table form; none
+added, none regraded:*
+
+| Grade | Source | Interest named (B) | Use here |
+|---|---|---|---|
+| A | Harkema et al. 2009, ConText (as cited in `alerts/rulings.py`; not re-fetched) | — | decides: reuse the sitting's one cell reader |
+| B | Google SRE Workbook, "Postmortem Culture" (read 2026-10-13, R-LEFTOVER-ROUTE) | Google sells cloud and SRE services | shapes: a deferred item must sit where it is read |
+| B | Google eng-practices, "Cleaning It Up Later" (read 2026-10-13, R-LEFTOVER-ROUTE) | Google sells cloud and developer services | argues the other way: reviewer judgement, not a mechanical check |
+
 ## Reconciliation
 
 - **Code:** shape and issued only; nightly reads closing addenda only.
