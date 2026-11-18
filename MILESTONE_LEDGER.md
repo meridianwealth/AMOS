@@ -105577,3 +105577,25 @@ FILES. `adaptive_apex/research/forward_expectation.py`, `tests/test_cl722_forwar
 `research/R-CL722-p1-placement.md`, `scripts/mc_cl722_p1_placement.py`,
 `artifacts/mc_cl722_p1_placement/mc_cl722_p1_2026-11-18.json` (e2980137, 346c50b3, d4ec0a7c, 68b3caf3, e012d43d);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1303 — F35-SITTING-RULING-ROUTE: the close's own red, scripts/mc_cl242_sitting_reach.py, ROUTED and RE-POINTED under R-F118-2 — L3 (a) read ADD-1060 as "lost", and it is the one raise R-CL221-1 holds to an occasion (session A9, worktree wt-A9, 2026-11-18)
+
+**The red.** F35's close F35-20261117T004621Z-196 came back NOT_CLOSED with one OWN red: `scripts/mc_cl242_sitting_reach.py` RED at the fold's head and GREEN at its base, the bisect naming aeebc572 (CL-703, addendum 1189) as the commit that turned it GREEN to RED (`data/governance/close_runs/F35-20261117T004621Z-196-run1.txt`, its RED CAUSE line, label OWN).
+
+**Route (R4).** Step 2, the gate's own docstring: L3 (a) is *"no item the pre-fold reader (commit 4a86d82) queued is lost"*. Step 5, measured on this tree with the L3 leg alone: every live check passed but `no_item_lost`, and `lost` was exactly `['ADD-1060']`. Step 6, the ledger: addendum 1060's RULINGS line is *"CL-221 RULED by Hussain, "yes" (R-CL221-1: ... the futures eligibility question raised again by the assistant once the first strategies are promoted to T2 ...)"*. CL-703 made that hold a record state, DEFERRED, so `rulings._fault_log_carries` counts CL-221 as watched and a raise naming CL-221 alone is that row's question (`_carried_by_fault_log`), shown on `rulings.deferred_watch` with its occasion. **Clause (a): the two owners contradict** — the gate's constant was written before a ruled held state existed; the reader obeys R-CL221-1 and R2. Not a defect in the reader: asking ADD-1060 now is the re-ask R2 forbids.
+
+**Classification.** Not a §46.3 repair: the oracle's text changes, so R-F118-1's clause 3 refuses it. It is R-F118-2's route (RULED, addendum 936): an oracle constant a LATER RATIFIED ruling made stale is re-pointed to that ruling, citing it, as its own act. This commit carries nothing else and no build.
+
+**The re-point.** `RULED_HELD = {"ADD-1060": ("R-CL221-1, addendum 1060", "CL-221")}`. `no_item_lost` now excuses only an id in that map, and a new check `held_items_watched` requires the named row to be on `rulings.deferred_watch` at the moment of reading, so the excuse lapses the instant CL-221 stops being watched. A new plant `held_item_unwatched` (the deferred watch emptied) must read RED and does, on that check alone. **What it does that the check does not require:** a held item is excused only while its row is still watched, never by id alone.
+
+**Measured** (`py -3.14 scripts/mc_cl242_sitting_reach.py --run-on 2026-11-18`, seeds 7, 11 and the run-on ordinal, 400 worlds a seed): **GREEN — 11 of 11 plants RED; L1 0/1200, L2 0/1200, L4 0/1200, L3 7/7 live checks**; the ten old plants read RED on the same legs as before; record `artifacts/cl242_sitting_reach/mc_cl242_2026-11-18.json`.
+
+**Tests (focused, `tools/suite_time.py focused --paths scripts/mc_cl242_sitting_reach.py --scanners`, 32 files):** 500 collected, 498 passed, 2 failed, neither naming this gate: `test_cl699_hermetic_aux` (A1's `mc_f199_cl59_admissibility`, ab793e80) and `test_git_env_census` (SCRATCH_UNSCRUBBED at `test_cl750_sitting_root.py` (A2), `test_cl755_eol_guards.py` (A5), `scripts/mc_cl737.py` (A10), and `tests/test_cl754_submit_cost.py:23`, which is MINE, F140's d998a297 — its fix waits for F140's own context window, CL-692 having refused the claim in this one).
+
+**Learn.** The skipped step was mine at CL-703: its build ran its own gate and not the gates that read the same reader. A build changing what `_ledger_items` returns owes every gate that scores it.
+
+LEFTOVERS: `LIMIT — test_cl754_submit_cost.py:23 git call without git_env.scratch_env: door draft conforming (F22-HARNESS-HYGIENE by mechanism, with CL-358), sent to amos-assistant to log, the fix A9's in its next window`
+
+RULINGS: none asked. The re-point is taken under R-F118-2 (RULED by Hussain, addendum 936), citing R-CL221-1 (addendum 1060); none self-resolved.
+
+FILES. `scripts/mc_cl242_sitting_reach.py`; `artifacts/cl242_sitting_reach/mc_cl242_2026-11-18.json`; `MILESTONE_LEDGER.md` (this addendum).

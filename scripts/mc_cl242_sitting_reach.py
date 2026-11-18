@@ -72,7 +72,8 @@ R24 = {
             "the prose negation cue ignored (L2)",
             "the retirement prefilter keyed on 'addendum N' alone, losing 'of N ... carried as resolved' (L1, L3)",
             "a conditional owner read as stating its value (L3, L4)",
-            "the YAML reader absent (L3, L4)"],
+            "the YAML reader absent (L3, L4)",
+            "a ruled-held item whose row has left the deferred watch, read as held rather than lost (L3)"],
     "green": ["rulings_paragraphs, _note_items, _retired_by_note, _note_part_retired, _restates_own, "
               "prose_sentence, _body_prose and prose_audit in adaptive_apex/alerts/rulings.py; _classify and "
               "yaml_pairs_in in adaptive_apex/health/cited_values.py, as shipped"],
@@ -82,6 +83,13 @@ R24 = {
 }
 OUT_DIR = REPO / "artifacts" / "cl242_sitting_reach"
 PRE_FOLD = "4a86d823febc19c1545e34d0f1790a52a20ba126"
+# L3 (a)'s oracle constant RE-POINTED under R-F118-2 (RULED, addendum 936), as its own act (session A9,
+# 2026-11-18, F35): a ledger item the pre-fold reader queued may leave the queue ONLY where a later RATIFIED
+# ruling holds its question to an occasion, and only while the row it names is on `rulings.deferred_watch`
+# (CL-703, addendum 1189). ADD-1060's raise names CL-221 alone; R-CL221-1 (Hussain, "yes", addendum 1060)
+# holds the futures question until the first strategies reach T2 and Stage 1 is exited. Asking it now would
+# be the re-ask R2 forbids. Each id maps to (the ruling that moved it, the row whose watch must carry it).
+RULED_HELD = {"ADD-1060": ("R-CL221-1, addendum 1060", "CL-221")}
 
 
 # ------------------------------------------------------------------ L1 ledgers --
@@ -264,6 +272,8 @@ def run_l3(pre_reader, tmp: Path):
     pre_ids = _FULL["pre"]
     got = {i.id for i in RL._ledger_items(str(snap), vault=None)}
     lost = sorted(pre_ids - got)
+    held = [i for i in lost if i in RULED_HELD]
+    watched = {r["id"] for r in RL.deferred_watch()} if held else set()
     parts = re.split(r"^## Addendum (\d+)", text, flags=re.M)
     block = {int(parts[i]): parts[i + 1] for i in range(len(parts) - 2, 0, -2)}
     s665 = [s for s in RL._body_prose(block[665]) if "min_net_edge_bps" in s and "owed a ruling" in s]
@@ -280,12 +290,14 @@ def run_l3(pre_reader, tmp: Path):
     pairs = [p for p in CV.scan(str(REPO), roots=()) if p.path == "config/system.yaml"]
     owners = {p.owner for p in pairs}
     hc = {p.owner: p.state for p in pairs if p.name == "edge_realization_haircut"}
-    checks = {"no_item_lost": lost == [], "add_665_queued": "ADD-665" in got,
+    checks = {"no_item_lost": [i for i in lost if i not in RULED_HELD] == [],
+              "held_items_watched": all(RULED_HELD[i][1] in watched for i in held),
+              "add_665_queued": "ADD-665" in got,
               "cl242_sentences_owed": bool(s665 and s686) and all(RL.prose_sentence(s) == "OWED" for s in s665 + s686),
               "prefilter_equals_full_search": differ == [],
               "config_pairs_both_rulings": {"R-ECON-1", "R-ECON-2"} <= owners,
               "haircut_conditional_never_agree": hc.get("R-ECON-2") == "CONDITIONAL" and "AGREE" not in hc.values()}
-    return {"checks": checks, "lost": lost, "prefilter_differs": differ[:10],
+    return {"checks": checks, "lost": lost, "held": {i: RULED_HELD[i][0] for i in held}, "prefilter_differs": differ[:10],
             "gained": sorted(got - pre_ids), "queued": len(got), "pre_fold_queued": len(pre_ids)}
 
 
@@ -360,6 +372,8 @@ PLANTS = {
     "prefilter_addendum_only": lambda: _swap(RL, "_retired_by_note", _narrow_prefilter),
     "conditional_read_as_stating": lambda: _swap(CV, "Owners", _CondBlind),
     "yaml_reader_absent": lambda: _swap(CV, "yaml_pairs_in", lambda *a, **k: []),
+    # R-F118-2's re-point must not hide a loss: a held item whose row has left the deferred watch is lost
+    "held_item_unwatched": lambda: _swap(RL, "deferred_watch", lambda *a, **k: []),
 }
 
 
