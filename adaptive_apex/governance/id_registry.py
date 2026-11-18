@@ -2926,6 +2926,15 @@ CL_DISPOSITION: dict = {
     # F142 (2026-11-18, A3): CL-840 the hunt reader no longer calls a hunted seasonality cell "not hunted"
     # (138d7c4e, addendum 1305; vault b4524069 row, 1f97abd9 cell)
     "840": FOLDED_DONE,
+    # F22 (2026-11-18, A5): CL-830 the git_env census is read at LANDING by tools/safe_commit.py, which refuses
+    # only the findings a commit adds (436f987f; ledger addendum 1314; vault aab602c8)
+    "830": FOLDED_DONE,
+    # F22 (2026-11-18, A5): CL-848 tests/test_cl754_submit_cost.py _git takes its env from git_env (436f987f; ledger
+    # addendum 1314; vault aab602c8)
+    "848": FOLDED_DONE,
+    # F22 (2026-11-18, A5): CL-849 the census reads git_env bound under an alias as the helper (436f987f; ledger
+    # addendum 1314; vault aab602c8)
+    "849": FOLDED_DONE,
 }
 
 

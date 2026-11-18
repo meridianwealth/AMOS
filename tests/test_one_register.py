@@ -1326,8 +1326,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a796aff78ed6ce2fd0f80a59cf3752d519fe332c"~~   # its pin, struck 2026-11-18 by the F74 / CL-832 fold below
 #: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-18 by the F91 / CL-843 fold below; was: 2026-11-18 by the F74 / CL-832 fold (A6, ledger addenda 1311 and 1313; left since the pin a796aff: CL-832; arrived: none) MEASURED with tools/ratchet_pin.py at vault a8ee109
 #: ~~UNFOLDED_CL_VAULT = "a8ee1096a0e7d3827e0016e29b7593bfdd73214e"~~   # its pin, struck 2026-11-18 by the F91 / CL-843 fold below
-UNFOLDED_CL_BASELINE = 103   # 2026-11-18 by the F91 / CL-843 fold (A2, closed by ruling R-CL843-1 (A), ledger note 57e33e0c; left since the pin a8ee109: CL-843; arrived: CL-850) MEASURED with tools/ratchet_pin.py at vault 37d8736
-UNFOLDED_CL_VAULT = "37d8736a1dbece6f58b466fabb99f1410fa50b13"
+#: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold below; was: 2026-11-18 by the F91 / CL-843 fold (A2, closed by ruling R-CL843-1 (A), ledger note 57e33e0c; left since the pin a8ee109: CL-843; arrived: CL-850) MEASURED with tools/ratchet_pin.py at vault 37d8736
+#: ~~UNFOLDED_CL_VAULT = "37d8736a1dbece6f58b466fabb99f1410fa50b13"~~   # its pin, struck 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold below
+UNFOLDED_CL_BASELINE = 102   # 2026-11-18 by the F22 / CL-830, CL-848, CL-849 fold (A5, ledger addendum 1314; left since the pin 37d8736: CL-830, CL-848, CL-849; arrived: CL-851, CL-852) MEASURED with tools/ratchet_pin.py at vault d09fa9c
+UNFOLDED_CL_VAULT = "d09fa9cdaa99e51af73c3dcd873126cb5d4d1d91"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2585,6 +2587,9 @@ FOLDED_CL_IDS = frozenset({
     "845",    # FOLDED_DONE - the standing cost read re-reads every targeted crypto pair daily, majors first (F10, 5999066e)
     "831",    # FOLDED_DONE - one stub table for the tester cycle's stations, held to one_cycle's source (F214, 4deb6bfc)
     "840",    # FOLDED_DONE - the hunt reader no longer calls a hunted seasonality cell not hunted (F142, 138d7c4e)
+    "830",    # FOLDED_DONE - the git_env census is read at landing; only a commit's NEW findings refused (F22, 436f987f)
+    "848",    # FOLDED_DONE - test_cl754's scratch git calls take their env from git_env (F22, 436f987f)
+    "849",    # FOLDED_DONE - the census reads an aliased git_env as the helper (F22, 436f987f)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
