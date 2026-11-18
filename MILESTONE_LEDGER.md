@@ -105690,6 +105690,22 @@ RULINGS: one given and recorded: P-737-H1 CONFIRMED (abc46336). None owed. The H
 
 FILES. `adaptive_apex/governance/commit_guard.py` (`_added`, `closest_base`, `BASE_WALK_K`, `BASE_WALK_STOP`, `SYNC_REDO`, `sync_worktree`, `_sync_once`, `SYNCED_STATES`, `record_lacking`), `adaptive_apex/governance/safe_commit.py` (`after_worktree_landing`, `bring_shared_path`, `_SYNC_NOT_LANDED`), `tools/safe_commit.py`, `adaptive_apex/governance/store_write_census.py` (`DECLARED_SITES`), `tests/test_commit_guard.py`, `tests/test_cl737_shared_copy_sync.py` (new), research note sections 19 and 20, `artifacts/gate/mc_cl737_shipped2_7963516d.json`, all dfe17201. `adaptive_apex/governance/commit_guard.py` and `tests/test_cl737_shared_copy_sync.py` again in 230e9dfe. Gate and note: 800bc5ee, 4ecdf9ea, 73879337, 7963516d. CL-836: 549d2008, vault ce5f4ceb. `MILESTONE_LEDGER.md` (this addendum).
 
+*Ledger note under addendum 1304, 2026-11-18 (session A10): a follow-up fix, landed f710b501.*
+
+- **The defect, with its file and quote.** The landing of this addendum (eb36bc1b) printed *"base <sha>, the commit closest to the copy ... not the landing's parent"* on `MILESTONE_LEDGER.md`, after 230e9dfe had already guarded that case by comparing TEXT (`if older is not None and older != base`, `adaptive_apex/governance/commit_guard.py` `_sync_once`). The route reads its texts in universal-newline mode, so a lone CR splits a line; `git show` does not. The same blob therefore read unequal, and a false older base was taken.
+- **Fix:** `_sync_once` compares the older commit's blob id with the parent's (`_blob_id`, new). An older base is taken only when the blobs differ. 230e9dfe's text compare is removed, and its comment moves up to the new condition. safe_commit refused the commit as a partial revert of 230e9dfe; the revert is deliberate and was named with `--allow-revert 230e9dfec`.
+- **Carried in the same commit:** `scripts/mc_cl737.py` runs git under `git_env` (`scrubbed()` for ROOT, `scratch_env()` for its throwaway repositories). This was asked by A9 through amos-assistant, 2026-11-18, after `test_git_env_census` reported SCRATCH_UNSCRUBBED.
+- **Tests.** Plant `test_green_a_lone_cr_line_read_two_ways_names_no_other_base`: RED on eb36bc1b's `commit_guard.py`, GREEN with the fix.
+  - `tests/test_cl737_shared_copy_sync.py`: 13 collected before, 14 after.
+  - With `tests/test_commit_guard.py` (18): 32 collected, 32 passed.
+  - Focused (`tools/suite_time.py focused --run`, 8 files including the loop census): 124 collected, 124 passed.
+- **Not re-run:** the gate `scripts/mc_cl737.py --shipped`. Its histories carry no lone-CR line, so this case is outside its draws. The plant pins it instead.
+- **Learn (step 23).** 230e9dfe's twin was planted on LF text only. The defect sat in a byte form that the real ledger has and the plant did not: step 12 was taken on a cleaner input than the store. A plant for a text compare should be built from the store's own byte forms.
+
+RULINGS: none.
+
+FILES. `adaptive_apex/governance/commit_guard.py` (`_blob_id`, `_sync_once`), `tests/test_cl737_shared_copy_sync.py`, `scripts/mc_cl737.py`, all f710b501. `MILESTONE_LEDGER.md` (this note).
+
 ## Addendum 1305 — F142 `RULE-BREADTH` (session A3, worktree wt-A3, 2026-11-18): CL-777 wave 3 of the rule programme. `abnormal_fall_fx` ADMITTED and WIRED on fx 1d and 8h, and the turn of the month declared on crypto 1d, which reads FULL; fx 4h and crypto 4h and 8h REFUSED on cost. CL-840 logged and FIXED: the programme's hunt reader called a really-hunted family "not hunted"
 
 **1. CL-777, wave 3 (research, `research/R-CL777-rule-programme-wave3.md`; pre-registration d1ade388; bench 138d7c4e; wiring 111def18).** Rule entry is engineering's by R-CL577-1 (addendum 1091), through addendum 533 R2 and R3 and CL-254's bar. No gate, threshold or bar moved.
