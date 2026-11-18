@@ -106047,3 +106047,55 @@ LEFTOVERS:
   `LIMIT — 718 clause 4 rebuild rows are the presenting session's act`
 
 *Ledger note under addendum 1310, 2026-11-18 (session A9, F35 / CL-105): the commits this addendum stands on.* The build and this addendum landed together in cf2bc9d3. The register row CL-105 is marked FIXED in vault 35f57b16, which commits HEAD plus that one row only; the working copy's other uncommitted rows are peers' and were left as they were.
+
+## Addendum 1311 — F74 / CL-832: nine gates red at the head, eight repaired at the seam that moved under each, the two stale carries retired, and one gate (mc_cl730_one_hand) sent to a ruling because its criterion counts the ruled design (session A6, worktree wt-A6, 2026-11-18)
+
+CL-832 (logged by amos-assistant; FAULT_CLASS K12; scope grown twice on 2026-11-18) named five gates. The grown
+scope added four more, plus the promotion's carry citing CL-512. All were RED or TIMEOUT at the working-line head,
+and no fault row owned them. Research: `research/R-CL832-nine-gates.md`. Each gate was re-run at e1000271 through
+the close's own runner (`release_gates.run_gates`, 900 s), and each cause was located by its file and quote.
+
+**Landed, part 1 (c25bcc44).** `scripts/mc_spawn_provenance.py` run bare is now `--all`. The close runs a gate
+bare, and bare had been the clean run alone, which exits 1 by construction ("NO PLANT RAN"). `config/promotion_carried.json`
+loses its two stale carries through `tools/carried.py retire`:
+- CL-512 (folded 90f577ff): the node now passes.
+- CL-322 (folded b22b409c): the node was red again from notes landed after the fold, so that is a new failure the
+  promotion names by name. amos-assistant routed its owners.
+`tools/carried.py stale` reads 0, and test_cl753 is GREEN.
+
+**Landed, part 2 (22542abb).** No threshold or criterion moved. Each seam, with what moved it:
+- mc_f21: CL-698's `HEAD`-keyed path-log cache was never cleared between worlds, which gave 18 errors. Now
+  `_clear_caches()` runs per world.
+- mc_cl313: a 3,000-character cut fell short of a 4,922-character live section. L1 now reads `unanchored_section`
+  whole.
+- mc_cl400: the live leg pinned 7 of 10 entries in a moving table. It now asserts its invariant
+  (`live_as_predicted`).
+- mc_f65: CL-733 changed `series_for`'s signature. The live leg now threads `--run-on` and reads the new shape.
+- mc_f22, which also covers mc_cl464: CL-721's `pit_replay` temp dir was refused in every fence world. Each world now
+  points `tempfile.tempdir` at its own scratch, and the wrong-site plant keeps `SYSTEM_TEMP`.
+- mc_f91: GREEN when run to the end, in 936.2 s, so it is BUDGETED under addendum 984's rule at 2,809 s. Its time
+  grows with the assignments ledger, which is the stated limit.
+
+Re-run dated 2026-11-18: cl400, f21, cl313, f65, cl464 (7 of 7), spawn_provenance and cl134 are GREEN. cl134 was
+already GREEN since 4c58fa2d (CL-833). f22 FENCE is GREEN. f22 FX reads RED in a worktree only, which has no live
+targeting table, and GREEN read-only against the live stores.
+
+**Not repaired: mc_cl730_one_hand.** Its pre-registered W1 counts G3 as a violation, and G3 is the ruled CL-667
+design: a red close re-busies a session freed at submit. A3 recorded W1 RED knowingly. Changing the criterion is
+section 46.3's route, with its own ruling (R3). Step 1 of the four steps landed at fd2a7a85
+(`research/R-CL730-cl832-ruling.md`): O1 (accept the RED), O2 (A3's decomposition) and O3 (re-open CL-667) each
+broke on the stores, and O4 (grade the writer's own act, `W1_act`) held on every writer: shipped 0, plant 3,663,
+red-blind mutant 332. Steps 2 to 4 follow, then ONE ask through amos-assistant.
+
+RULINGS: one to come, R-CL832-1 (the mc_cl730_one_hand criterion, after its four steps). None asked in this
+addendum. f91's budget follows addendum 984's ruled rule and is not a new ruling.
+
+FILES. `config/promotion_carried.json`, `scripts/mc_spawn_provenance.py`, `scripts/mc_f21_governance_tooling.py`,
+`scripts/mc_cl313_ruling_anchor.py`, `scripts/mc_cl400_live_store_head.py`, `scripts/mc_f65_occasion_size.py`,
+`scripts/mc_f22_harness_hygiene.py`, `adaptive_apex/governance/release_gates.py`, `tests/test_cl832_gate_seams.py`,
+`tests/test_release_gate_budgets.py`, `research/R-CL832-nine-gates.md`, `research/R-CL730-cl832-ruling.md`,
+`research/measure_cl730_options.py`.
+
+Tests: test_cl832_gate_seams, 6 collected and 6 passed; its 4 seam plants are RED on c25bcc44's bytes and the
+bare-run plant is RED on e1000271. test_release_gate_budgets: 8 collected before and after. Focused for part 2
+(`tools/suite_time.py focused`): 345 collected, 345 passed. Part 1: 53 collected before, 55 collected and 55 passed.
