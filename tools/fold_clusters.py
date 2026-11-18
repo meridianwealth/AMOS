@@ -1743,7 +1743,7 @@ CLUSTERS = (
     Cluster(
         key="F142-RULE-BREADTH",
         mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
-        rows=("577", "576", "622", "662", "777", "840"),
+        rows=("577", "576", "622", "662", "840"),
         founded_on=("577",),
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,
@@ -2297,6 +2297,15 @@ CLUSTERS = (
         files=("tools/release.py", "config/promotion_carried.json", "tools/carried.py"),
         tier=1,
         note="opened 2026-11-18 by amos-assistant at Hussain's order (delegate the fresh interim release to a free engineering session, priority TOP); the brief is his, verbatim in the hand; the session prepares, Hussain adopts DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: F100 pins vault readers to a resolved path; it shares release.py only by import and has no bearing on preparing a release; F118-RELEASE-GATE-CLEARING: F118 clears failing gates and carries so promotions can pass; this row is the act of preparing one interim release for adoption, which F118's open rows feed but do not contain; F119-S28-RELEASE-FLOW: F119 builds the section 28 release flow machinery itself (A10, mid-build); this row uses the existing tools once to prepare a release, it changes no flow.",
+    ),
+    Cluster(
+        key="F216-RULE-PROGRAMME",
+        mechanism="the rule programme (`research/rule_programme.py`, `config/rule_programme.yaml`) carries L98: cells of the family-by-horizon grid still short of researched rules are owed in waves, each wave admitted, refused on cost or wired; a standing programme, not one fix",
+        rows=("777",),
+        founded_on=("777",),
+        files=("adaptive_apex/research/rule_programme.py", "config/rule_programme.yaml"),
+        tier=3,
+        note="split from F142-RULE-BREADTH on 2026-11-18: Hussain said \"yes\" in the amos-assistant session to moving CL-777 (the L98 carrier) into its own standing rule-programme cluster; re-cluster only, no row, cell or ruling changed; relayed by amos-assistant, landed by A3 in F142; left POOLED (no hand)",
     ),
 )
 
