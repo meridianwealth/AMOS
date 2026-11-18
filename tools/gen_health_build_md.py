@@ -23,6 +23,8 @@ OUT = REPO / "CLAUDE_CODE_HEALTH_CHECKER_BUILD.md"
 
 
 def main() -> None:
+    for _s in (__import__("sys").stdout, __import__("sys").stderr):  # CL-853: UTF-8 before anything prints (stdlib-only tool)
+        getattr(_s, "reconfigure", lambda **_k: None)(encoding="utf-8", errors="backslashreplace")
     spec = yaml.safe_load(SPEC.read_text(encoding="utf-8"))
     steps = spec["build_order"]
     digest = hashlib.sha256(

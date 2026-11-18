@@ -95,6 +95,8 @@ def candidates(health: Path, vault: Path, run_on: str | None = None,
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--health", default=str(REPO_ROOT / "data" / "health"))
     from adaptive_apex.governance.vault_path import vault_root

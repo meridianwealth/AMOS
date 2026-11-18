@@ -151,6 +151,8 @@ def dispatch_block(root=None, session=None) -> str:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="read both records, print nothing")
     ap.add_argument("--root", default=None, help=argparse.SUPPRESS)

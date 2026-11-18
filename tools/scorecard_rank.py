@@ -474,6 +474,8 @@ def load(path: Path = WORKBOOK):
 
 
 def main() -> int:
+    for _s in (__import__("sys").stdout, __import__("sys").stderr):  # CL-853: UTF-8 before anything prints (stdlib-only tool)
+        getattr(_s, "reconfigure", lambda **_k: None)(encoding="utf-8", errors="backslashreplace")
     from adaptive_apex.research.library_retired import refuse
     refuse("tools/scorecard_rank.py")            # CL-575
     parser = argparse.ArgumentParser(description=__doc__)

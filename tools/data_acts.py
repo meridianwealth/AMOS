@@ -179,6 +179,8 @@ def act_refetch(as_of: str, *, fetch: bool) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("act", choices=("splits", "presample", "refetch"))
     ap.add_argument("--as-of", required=True)

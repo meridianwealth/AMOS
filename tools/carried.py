@@ -67,6 +67,8 @@ def retire(doc: dict, fault: str, *, why: str, session: str, on: str, to: str = 
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="verb", required=True)
     sub.add_parser("stale")

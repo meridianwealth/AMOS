@@ -858,6 +858,8 @@ def main(argv=None) -> int:
     # F118 / CL-535: never a silent file for hours. Only a real text stream has
     # `reconfigure`: a caller that captures `main` into a StringIO (the F109 gate,
     # scripts/mc_f109_adopt_authority.py) crashed here (F118, 2026-11-09).
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     if callable(getattr(sys.stdout, "reconfigure", None)):
         sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -497,6 +497,8 @@ def report_plan(path: pathlib.Path = DEFAULT_REGISTER, limit=25) -> int:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--register", default=str(DEFAULT_REGISTER))
     ap.add_argument("--write", action="store_true")

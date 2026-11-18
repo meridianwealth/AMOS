@@ -233,6 +233,8 @@ def cmd_report(index) -> int:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", metavar="ID",
                     help="resolve one id, bare or qualified")

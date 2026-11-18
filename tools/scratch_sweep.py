@@ -84,6 +84,8 @@ def apply(base: Path, prefixes, older_than_hours: float, now: float) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", default=None)
     ap.add_argument("--top", type=int, default=30)

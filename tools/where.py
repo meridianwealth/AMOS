@@ -28,6 +28,8 @@ FALLBACK = os.path.join(REPO, "CLAUDE.md")
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description="Where does X live?")
     ap.add_argument("query", nargs="+")
     ap.add_argument("--source", default=None)

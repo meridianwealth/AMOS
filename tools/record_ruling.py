@@ -60,6 +60,8 @@ def _ledger(repo: str) -> str:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--addendum", type=int)
     ap.add_argument("--rows", help="comma-separated fault ids, e.g. CL-279,CL-284")

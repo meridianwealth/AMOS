@@ -119,6 +119,8 @@ def repair(vault: Path, register: str, write: bool, also: tuple = ()) -> int:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     ap.add_argument("--register", default="open-items.md")

@@ -30,6 +30,8 @@ DEFAULT_SINCE = "2026-10-15"
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--since", default=DEFAULT_SINCE, help="history from this date (YYYY-MM-DD)")
     ap.add_argument("--json", action="store_true")

@@ -37,6 +37,8 @@ from adaptive_apex.governance import suite_lanes as LN     # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--commit", default="HEAD")
     ap.add_argument("--lanes", default=f"{LN.HERMETIC},{LN.LIVE}")

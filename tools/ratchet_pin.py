@@ -55,6 +55,8 @@ def current() -> tuple:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("verb", choices=("measure", "since"))
     ap.add_argument("--commit", default="HEAD", help="vault commit (default HEAD)")

@@ -139,6 +139,8 @@ def insert_declaration(path: str, text: str) -> None:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=int(_dt.date.today().isoformat().replace("-", "")))
     ap.add_argument("--timeout", type=int, default=900)

@@ -327,6 +327,8 @@ class Graph:
 
 
 def main():
+    for _s in (__import__("sys").stdout, __import__("sys").stderr):  # CL-853: UTF-8 before anything prints (stdlib-only tool)
+        getattr(_s, "reconfigure", lambda **_k: None)(encoding="utf-8", errors="backslashreplace")
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)

@@ -191,6 +191,8 @@ def cutover(root: str, measure_path: str, date: str, source_commit: str) -> int:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("split", "check"):

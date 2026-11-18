@@ -47,6 +47,8 @@ from adaptive_apex.governance import worktrees as WT           # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     a_ = sub.add_parser("add")

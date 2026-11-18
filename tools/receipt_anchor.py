@@ -31,6 +31,8 @@ from adaptive_apex.reporting import receipts  # noqa: E402
 
 
 def main(argv=None, repo: str = REPO) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")

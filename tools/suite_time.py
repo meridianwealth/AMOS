@@ -137,6 +137,8 @@ def run_baseline(commit: str, nodes, *, run: bool, rows=None) -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")

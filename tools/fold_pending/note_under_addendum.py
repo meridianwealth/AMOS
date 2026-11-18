@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from adaptive_apex.governance.locked_append import (            # noqa: E402
     AppendLockTimeout, _lock, _unlock)
 from adaptive_apex.runtime import durable_replace as DR          # noqa: E402
+from adaptive_apex.governance.safe_commit import byte_change  # noqa: E402
 
 LEDGER = Path(__file__).resolve().parents[2] / "MILESTONE_LEDGER.md"
 HEAD = re.compile(r"^## Addendum (\d+)\b")
@@ -74,14 +75,18 @@ def build(before: str, note: str, target: int) -> tuple[str, int, int]:
     """The ledger with `note` inside Addendum `target`'s block, proven: removing
     exactly the inserted lines gives `before` back, and the heading sequence is
     unchanged. Returns (after, 0-based insertion line, inserted line count).
-    Line endings follow the ledger's own: a CRLF ledger gets CRLF lines."""
+
+    CL-852: each inserted line ends as its NEIGHBOUR does, not as the file's
+    majority: the note's lines as the block's last non-blank line, and the
+    separating blank as the blank line it sits beside. The ledger is mostly
+    CRLF while every block its appenders wrote since ~1290 is LF, so the
+    majority ending put CRLF lines into LF blocks. And the result is read with
+    the commit route's own guard (`safe_commit.byte_change`) before it is
+    returned: a ledger the route would refuse is refused here, not written."""
     if note.lstrip("\r\n").startswith("## "):
         raise NoteRefused("a note is not a heading")
-    eol = "\r\n" if before.count("\r\n") * 2 > before.count("\n") else "\n"
     lines = before.split("\n")
     note_lines = note.replace("\r\n", "\n").strip("\n").split("\n")
-    if eol == "\r\n":
-        note_lines = [l + "\r" for l in note_lines]
 
     starts = [(n, int(m.group(1)))
               for n, l in enumerate(lines) if (m := HEAD.match(l))]
@@ -100,7 +105,10 @@ def build(before: str, note: str, target: int) -> tuple[str, int, int]:
     if at <= start + 1:
         raise NoteRefused(f"Addendum {target}'s block looks empty")
 
-    block = [("\r" if eol == "\r\n" else "")] + note_lines
+    eol = _eol_after(lines, at)
+    sep = (_eol_after(lines, at + 1)
+           if at < len(lines) - 1 and lines[at].rstrip("\r") == "" else eol)
+    block = [("\r" if sep == "\r\n" else "")] +         [l + ("\r" if eol == "\r\n" else "") for l in note_lines]
     after_lines = lines[:at] + block + lines[at:]
     after = "\n".join(after_lines)
 
@@ -114,7 +122,24 @@ def build(before: str, note: str, target: int) -> tuple[str, int, int]:
                     for l in after_lines if (m := HEAD.match(l))]
     if after_starts != [num for _n, num in starts]:
         raise NoteRefused("the heading sequence changed")
+    # PROOF (CL-852): the commit route would land it, no kept line re-terminated
+    ch = byte_change(before.encode("utf-8"), after.encode("utf-8"))
+    if ch.eol_lines:
+        raise NoteRefused(f"the route would refuse it: it re-terminates "
+                          f"{ch.eol_lines} kept line(s), e.g. {ch.example}")
     return after, at, len(block)
+
+
+def _eol_after(lines: list[str], k: int) -> str:
+    """The ending of `lines[k - 1]` (the text split on LF), or of the nearest
+    TERMINATED line before it when that one is the file's unterminated last
+    piece; LF when there is none."""
+    k = min(k, len(lines))
+    while k > 0:
+        if k - 1 < len(lines) - 1:
+            return "\r\n" if lines[k - 1].endswith("\r") else "\n"
+        k -= 1
+    return "\n"
 
 
 def _publish(ledger: Path, after: str, *, write, sleep) -> None:

@@ -388,6 +388,8 @@ def cmd_record(a) -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("coverage")

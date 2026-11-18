@@ -23,6 +23,8 @@ from adaptive_apex.health.receipt_identity import code_line, day_report  # noqa:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--on", default=None, help="run day (ISO); omit for every day")
     ap.add_argument("--root", default=HEALTH_DATA_DIR)

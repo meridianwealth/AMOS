@@ -30,6 +30,8 @@ from adaptive_apex.alerts import rulings as RL  # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--applied", metavar="RT-n")
     ap.add_argument("--addendum", type=int)

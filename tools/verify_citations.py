@@ -114,6 +114,8 @@ def _show_r24_legs(addendum) -> None:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--audit", action="store_true",
                     help="report over every addendum; asserts nothing")

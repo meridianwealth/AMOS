@@ -50,6 +50,8 @@ def census(cache=None) -> list:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--symbol")
     ap.add_argument("--json", action="store_true")

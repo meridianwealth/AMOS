@@ -54,6 +54,8 @@ def _today() -> str:
 
 
 def main(argv=None, repo: str = None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):                       # pragma: no cover

@@ -110,6 +110,8 @@ def load_calls(log_dir: Path, days: Sequence[str]) -> Dict[str, List[Tuple[str, 
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--log-dir", default=os.environ.get("IBKR_GATEWAY_LOG_DIR") or str(DEFAULT_LOG_DIR))
     ap.add_argument("--runs", default=str(REPO / "data" / "forward" / "fill_capture_runs.jsonl"))

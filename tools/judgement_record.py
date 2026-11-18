@@ -44,6 +44,8 @@ def paths():
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--reconstruct", action="store_true")
     ap.add_argument("--write", action="store_true")

@@ -64,6 +64,8 @@ def open_holes(runs_path, held_path, *, as_of: str) -> list:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("verb", choices=("holes", "import", "fetch"))
     ap.add_argument("statement", nargs="?")

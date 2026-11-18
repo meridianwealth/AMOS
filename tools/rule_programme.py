@@ -72,6 +72,8 @@ def cmd_wired(a) -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("coverage", "owed"):

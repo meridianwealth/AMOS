@@ -274,6 +274,8 @@ def regressions(recorded: Optional[dict], current: dict) -> List[str]:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--on", default=None, help="the dated record's name (default: today)")

@@ -101,6 +101,8 @@ def _append(manifest: pathlib.Path, entries: list) -> int:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="verb", required=True)
     c = sub.add_parser("classify")

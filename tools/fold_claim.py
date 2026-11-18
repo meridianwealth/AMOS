@@ -150,6 +150,8 @@ def _print_reverify(repo: str, units, since: str) -> None:
 def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None) -> int:
     """`clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
     when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off."""
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):                       # pragma: no cover

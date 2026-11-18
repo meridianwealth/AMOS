@@ -88,6 +88,8 @@ def draft_for(kind: str, entry: dict) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)
     ap.add_argument("--draft", metavar="DIR", default=None)

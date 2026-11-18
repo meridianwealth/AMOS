@@ -3222,6 +3222,8 @@ CROSS-SESSION HYGIENE
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true",
                     help="fail unless every open fault is in exactly one "
