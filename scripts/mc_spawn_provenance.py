@@ -385,7 +385,11 @@ def main() -> int:
         for inv, why in r["breaches"].items():
             print(f"   {inv}: {why}")
 
-    if a.all or not chosen:
+    # F74 / CL-832 (session A6, 2026-11-18): BARE is --all. The close runs a gate bare
+    # (release_gates.signal_of), and bare used to be the clean run alone, which exits 1 by
+    # construction ("NO PLANT RAN"), so every close read this gate RED while it held.
+    a.all = a.all or not chosen
+    if a.all:
         runs["clean"] = run()
         show("CLEAN", runs["clean"])
     for p in (PLANTS if a.all else chosen):
