@@ -757,6 +757,9 @@ CL_DISPOSITION: dict = {
     "57": "CR-PIT-REPLAY",
     "58": "CR-PIT-REPLAY",
     "59": "CR-PIT-REPLAY",
+    # F199 (2026-11-18, A1): CL-851 the stepping view, the same mechanism as L02 (5842831b; ledger addendum 1325;
+    # vault 4633b4b2)
+    "851": "CR-PIT-REPLAY",
     # L03 — one owner for §46.9's boundary and the stage contracts (addendum 584)
     "95": "CR-BOUNDARY-OWNER",
     "96": "CR-BOUNDARY-OWNER",
