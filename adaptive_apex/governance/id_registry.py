@@ -2919,6 +2919,9 @@ CL_DISPOSITION: dict = {
     # F214 (2026-11-18, A5): CL-831 every tester-cycle station is stubbed through ONE table held to one_cycle's own
     # source; no driver test reaches a live store (4deb6bfc; ledger addendum 1307; vault 95c9fec6)
     "831": FOLDED_DONE,
+    # F142 (2026-11-18, A3): CL-840 the hunt reader no longer calls a hunted seasonality cell "not hunted"
+    # (138d7c4e, addendum 1305; vault b4524069 row, 1f97abd9 cell)
+    "840": FOLDED_DONE,
 }
 
 
