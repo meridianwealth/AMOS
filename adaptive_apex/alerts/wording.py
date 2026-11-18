@@ -56,6 +56,14 @@ def _stuck(c):
             "Yours: check the order at the venue, or ask a session to.")
 
 
+def _live_halt(c):
+    lead = ("The live trading engine has stopped itself: " if c.key.startswith("live_halt:lifecycle:")
+            else "The live engine has stopped sending orders after the venue refused them repeatedly: ")
+    return (lead + _line(c, 0) + ".",
+            "Nothing new is traded until it is re-enabled. Until then it reads as a quiet strategy.",
+            "Yours: an authorised person re-enables it after checking the account at the venue, or ask a session to look first.")
+
+
 def _daemon(c):
     n = str(c.source_id)
     return (f"The {n} loop has stopped, and the manager has not brought it back after more than ten minutes.",
@@ -227,6 +235,7 @@ WORDED: Dict[str, Callable] = {
     "clear_submit:": _clear_submit, "clear_refused:": _clear_refused, "clear_switch:": _clear_switch,
     "clear_recorded:": _clear_recorded,
     "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,
+    "live_halt:": _live_halt,
     "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,

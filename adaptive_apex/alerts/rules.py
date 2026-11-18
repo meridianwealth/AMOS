@@ -179,6 +179,49 @@ def stuck_entry(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     return [], []
 
 
+def live_halted(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F16 / CL-808 (c), register L12 (c): a live engine that has HALTED pages
+    a person. Two halts are persisted in the live state and nothing else read
+    them: the lifecycle's ERROR state (`live_lifecycle.mark_error`: a HALT
+    after repeated unfilled entries, a short fill below the minimum, a zero
+    fill the trade ledger contradicts, ...) and the bot's `refusal_halt`
+    after repeated permanent refusals. Each waits on an authorised person to
+    re-enable it, so each is P0, like `stuck_entry`. The key carries a digest
+    of the reason, so a NEW reason is a new page and a standing one is not
+    repeated (Knight Capital, SEC 2013-222: alerts that reach no one who acts
+    are not a control; ESMA RTS 6 Art 16)."""
+    p = os.path.join(root, "data", "live_state.json")
+    d = _read_json(p)
+    if d is None:
+        return [], []                    # no live book yet: nothing has halted
+    st = d.get("state") or {}
+    life = st.get("lifecycle") or {}
+    out: List[Candidate] = []
+    sym = str(life.get("symbol") or "?")
+    if life.get("state") == "ERROR":
+        why = str(life.get("last_error") or "no reason recorded")
+        out.append(Candidate(P0, f"live_halt:lifecycle:{sym}:{_digest(why)}", sym,
+                             "LIVE ENGINE HALTED",
+                             (f"{sym} lifecycle in ERROR: {why[:240]}",
+                              "no order is sent until an authorised person re-enables it",
+                              "CL-63: a halted engine reads as a quiet strategy to every consumer"),
+                             "data/live_state.json", 37))
+    halt = st.get("refusal_halt")
+    if halt:
+        out.append(Candidate(P0, f"live_halt:refusal:{_digest(str(halt))}", "refusal_halt",
+                             "LIVE SUBMITTING HALTED",
+                             (f"venue refusals: {str(halt)[:240]}",
+                              "no order is sent until an authorised person re-enables it "
+                              "(reset_refusal_halt)"),
+                             "data/live_state.json", 37))
+    return out, []
+
+
+def _digest(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+
+
 def daemons_down(daemon_alive: Optional[Dict[str, bool]]) -> Tuple[List[Candidate], List[str]]:
     if daemon_alive is None:
         return [], ["daemon liveness not supplied by the caller"]
@@ -979,7 +1022,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     ks_cands, ks_diags = kill_switch(root, prior_bad_polls=_KS_BAD_POLLS.get(key, 0))
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
-    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), daemons_down(daemon_alive),
+    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive),
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),

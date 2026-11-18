@@ -24,7 +24,7 @@ from adaptive_apex.runtime.live_event_enricher import LiveEventEnricher
 from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
 from adaptive_apex.runtime.live_position_state import LivePositionState
 from adaptive_apex.runtime.live_lifecycle import (
-    TERMINAL_UNFILLED, LiveLifecycleManager)
+    TERMINAL_UNFILLED, LiveLifecycleManager, ENDED_ERROR, NO_LEDGER)
 from adaptive_apex.runtime.live_reconcile import LiveReconciler
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.open_positions import OpenPositionBook
@@ -1257,9 +1257,29 @@ class LiveBot:
         if status in TERMINAL_UNFILLED and not float(found.get("filled_quantity") or 0.0):
             # The venue accepted it and has already ENDED it unfilled: there
             # is nothing to hold and nothing to enter into the lifecycle.
+            # F16 / CL-808 (b): "no fill" is the ORDER RECORD's word; it is
+            # proven only when the venue's trade ledger agrees (found by the
+            # CL-808 gate's lost-submit worlds, the same defect on this path).
+            if p.get("contradicted"):
+                return                    # already ERROR, waiting on a person
+            executions = self._ledger_executions(oid, found)
+            if executions is None:
+                return                    # unanswered: the next reconcile asks again
+            if executions == NO_LEDGER or float(executions) > 0:
+                p["contradicted"] = True
+                self.reconciliation_required = True
+                self.lifecycle.mark_error(
+                    f"lost submit {cid}: venue order {oid} reads {status} with 0 "
+                    + ("filled and the venue adapter has no trade-ledger read to "
+                       "corroborate it" if executions == NO_LEDGER else
+                       f"filled, the venue's trade ledger holds {float(executions)} "
+                       "executed for it - two venue records disagree")
+                    + "; the position is unknown (F16 / CL-808) - reconcile before trading")
+                return
             self._close_pending(cid, p, oel.RESOLVED_ABSENT,
                                 f"venue order {oid} found by client id, ended "
-                                f"{status} with no fill", venue_order_id=oid)
+                                f"{status} with no fill (trade ledger: no execution)",
+                                venue_order_id=oid)
             return
         if self.order_book.get(oid) is None:
             self.order_book.upsert(LiveOrder(
@@ -1483,6 +1503,39 @@ class LiveBot:
             return None
         return float(v) if v is not None else None
 
+    def _ledger_executions(self, order_id: str, status: dict):
+        """F16 / CL-808 (b): the quantity the venue's TRADE LEDGER holds for
+        this order, through the adapter's `fill_executions(order_id)` ->
+        (rows, outcome) (`live_ibkr_adapter`, `live_kraken_adapter`). None when
+        the read was not answered; NO_LEDGER when the adapter has no such
+        read. A row whose quantity cannot be read still counts as an
+        execution: its presence alone contradicts "nothing filled"."""
+        fn = getattr(self.adapter, "fill_executions", None)
+        if not callable(fn):
+            return NO_LEDGER
+        since = status.get("open_time")
+        try:
+            try:
+                rows, outcome = fn(order_id, since=float(since)) if since is not None \
+                    else fn(order_id)
+            except TypeError:                     # an adapter without `since`
+                rows, outcome = fn(order_id)
+        except Exception:  # noqa: BLE001 - an unanswered read is not "none"
+            return None
+        if outcome != "found":
+            return None
+        total = 0.0
+        for r in rows or []:
+            q = None
+            for k in ("quantity", "vol", "size"):
+                try:
+                    q = float(r.get(k))
+                    break
+                except (TypeError, ValueError):
+                    continue
+            total += q if q and q > 0 else 1e-12
+        return total
+
     def sync_order_into_lifecycle(self, synced_order: dict) -> dict:
         order_id = synced_order["order_id"]
         status = synced_order["status"]
@@ -1509,11 +1562,20 @@ class LiveBot:
             # average price and the venue's minimum, so the lifecycle can
             # adopt what filled (`on_entry_short`) instead of latching ERROR.
             short = filled_quantity > 0
+            # F16 / CL-808 (b): on the read that would confirm FLAT, ask the
+            # venue's trade ledger for this order (an independent record).
+            kw = {}
+            if not short and self.lifecycle.would_confirm(
+                    order_id, broker_status, filled_quantity):
+                kw["executions"] = self._ledger_executions(order_id, status)
             ended = self.lifecycle.on_entry_ended(
                 order_id, broker_status, filled_quantity,
                 avg_fill_price if short else None,
                 dust_floor=self._dust_floor(status) if short else None,
-                entry_ts=status.get("close_time") or status.get("open_time"))
+                entry_ts=status.get("close_time") or status.get("open_time"),
+                **kw)
+            if ended == ENDED_ERROR:
+                self.reconciliation_required = True
             self._journal_fill(order_id, "ENTRY", status, filled_quantity,
                                avg_fill_price if short else None)
             return {

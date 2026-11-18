@@ -311,6 +311,15 @@ class ScriptedVenue:
                           "quantity": st["filled_quantity"], "price": st["avg_fill_price"]})
         return {"order_id": order_id, "broker": VENUE, "status": st, "fills": fills}
 
+    def fill_executions(self, order_id, **_kw):
+        """F16 / CL-808 (b): the venue's TRADE LEDGER for one order - its
+        truth, independent of what `get_order_status` reports."""
+        o = self.orders.get(order_id)
+        if o is None or o["vol_exec"] <= 0:
+            return [], "found"
+        return [{"order_id": order_id, "quantity": o["vol_exec"],
+                 "price": o["price"]}], "found"
+
     def cancel_order(self, order_id):
         o = self.orders.get(order_id)
         if o is None:

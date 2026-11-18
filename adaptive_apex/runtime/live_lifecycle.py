@@ -111,6 +111,25 @@ PARTIAL_ENTRY_POLICY = "ADOPT"
 _OBSERVED = "entry_end_observed"
 _UNFILLED_RUN = "consecutive_unfilled_entries"
 _LAST_OUTCOME = "last_entry_outcome"
+#: F16 / CL-808 (b): why the confirming read could not be corroborated yet.
+_UNCORROBORATED = "entry_end_uncorroborated"
+
+#: F16 / CL-808 (b), register L12 (b). A zero fill is confirmed FLAT only when
+#: an INDEPENDENT execution record agrees: the venue's trade ledger asked by
+#: order id (the drop-copy principle; ESMA RTS 6 Art 17, FIA 2024, grade B,
+#: research/R-CL808-corroborated-flat-and-halt-page.md). The lifecycle stays
+#: pure: the BOT reads the ledger and passes `executions` in, one of
+#:   a number  - the quantity the ledger holds for this order (0 = none)
+#:   None      - asked, not answered (a failed read): the confirmation HOLDS
+#:               and the next identical read asks again
+#:   NO_LEDGER - the venue adapter has no ledger read: FLAT cannot be
+#:               confirmed, so the lifecycle ERRORs (and CL-808 (c) pages)
+#: A caller that passes nothing keeps the two-read rule, and the outcome
+#: records `corroborated_by: None` so a reader can tell it was not asked.
+#: An EMPTY ledger is not proof (a ledger can lag its order record), so the
+#: ledger can only ever STOP a FLAT, never cause one the two reads did not.
+NO_LEDGER = "NO_LEDGER"
+_NOT_SUPPLIED = object()
 
 ENDED_PENDING_CONFIRM = "PENDING_CONFIRM"
 ENDED_FLAT = "FLAT"
@@ -169,6 +188,7 @@ class LiveLifecycleManager:
             self.position.target_price = entry_price * (1.0 + target_bps / 10_000.0)
 
         self.position.metadata.pop(_OBSERVED, None)
+        self.position.metadata.pop(_UNCORROBORATED, None)
         self.position.metadata[_UNFILLED_RUN] = 0
         self.position.set_state("OPEN")
 
@@ -176,7 +196,34 @@ class LiveLifecycleManager:
                        filled_quantity: float,
                        avg_fill_price: float | None = None,
                        *, dust_floor: float | None = None,
-                       entry_ts: float | None = None) -> str:
+                       entry_ts: float | None = None,
+                       executions=_NOT_SUPPLIED) -> str:
+        """The venue ENDED the entry order without filling it.
+
+        `executions` (F16 / CL-808 (b)): the independent trade-ledger read
+        for this order, read only on the CONFIRMING observation (see
+        `NO_LEDGER` above for its values)."""
+        return self._on_entry_ended(order_id, status, filled_quantity,
+                                    avg_fill_price, dust_floor=dust_floor,
+                                    entry_ts=entry_ts, executions=executions)
+
+    def would_confirm(self, order_id: str, status: str,
+                      filled_quantity: float) -> bool:
+        """True when this zero-fill observation is the SECOND identical one,
+        the read that would confirm FLAT. The bot asks the trade ledger only
+        then, so the first read costs the venue's counter nothing."""
+        return (self.position.state == "ENTRY_SUBMITTED"
+                and order_id == self.position.entry_order_id
+                and float(filled_quantity or 0.0) == 0.0
+                and self.position.metadata.get(_OBSERVED)
+                == [order_id, status, float(filled_quantity or 0.0)])
+
+    def _on_entry_ended(self, order_id: str, status: str,
+                        filled_quantity: float,
+                        avg_fill_price: float | None = None,
+                        *, dust_floor: float | None = None,
+                        entry_ts: float | None = None,
+                        executions=_NOT_SUPPLIED) -> str:
         """The venue ENDED the entry order without filling it.
 
         Returns ENDED_PENDING_CONFIRM on a first observation (state
@@ -219,12 +266,50 @@ class LiveLifecycleManager:
         seen = [order_id, status, filled]
         if md.get(_OBSERVED) != seen:
             md[_OBSERVED] = seen
+            md.pop(_UNCORROBORATED, None)
             return ENDED_PENDING_CONFIRM
+        # F16 / CL-808 (b): the confirming read, checked against the venue's
+        # trade ledger before anything is declared FLAT.
+        corroborated_by = None
+        if executions is not _NOT_SUPPLIED:
+            if executions is None:
+                md[_UNCORROBORATED] = (
+                    f"trade ledger read for {order_id} not answered "
+                    "(lookup_failed); the confirmation holds and is asked again")
+                return ENDED_PENDING_CONFIRM
+            if executions == NO_LEDGER:
+                md.pop(_OBSERVED, None)
+                md.pop(_UNCORROBORATED, None)
+                md[_LAST_OUTCOME] = {"order_id": order_id, "status": status,
+                                     "filled_quantity": 0.0,
+                                     "corroborated_by": None}
+                self.mark_error(
+                    f"entry {order_id} ended {status} with 0 filled, and the venue "
+                    "adapter has no trade-ledger read to corroborate it: FLAT "
+                    "cannot be confirmed (F16 / CL-808) - reconcile before trading")
+                return ENDED_ERROR
+            found = float(executions)
+            if found > 0:
+                md.pop(_OBSERVED, None)
+                md.pop(_UNCORROBORATED, None)
+                md[_LAST_OUTCOME] = {"order_id": order_id, "status": status,
+                                     "filled_quantity": 0.0,
+                                     "ledger_quantity": found,
+                                     "corroborated_by": None}
+                self.mark_error(
+                    f"entry {order_id}: the order record says {status} with 0 "
+                    f"filled, the venue's trade ledger holds {found} executed for "
+                    "it - two venue records disagree, the position is unknown "
+                    "(F16 / CL-808) - reconcile before trading")
+                return ENDED_ERROR
+            corroborated_by = "trade_ledger: no execution for this order"
         md.pop(_OBSERVED, None)
+        md.pop(_UNCORROBORATED, None)
         run = int(md.get(_UNFILLED_RUN, 0) or 0) + 1
         md[_UNFILLED_RUN] = run
         md[_LAST_OUTCOME] = {"order_id": order_id, "status": status,
-                             "filled_quantity": 0.0}
+                             "filled_quantity": 0.0,
+                             "corroborated_by": corroborated_by}
         self.position.entry_order_id = None
         if run >= HALT_AFTER_UNFILLED:
             self.mark_error(

@@ -461,6 +461,54 @@ class LiveKrakenAdapter(LiveAdapterBase):
             }
         ]
 
+    #: F16 / CL-808 (b). TradesHistory's `start` is "Starting unix timestamp
+    #: or trade tx ID of results (exclusive)" (docs.kraken.com, grade B), and
+    #: a trade can carry the same second as its order's `opentm`, so the window
+    #: opens one second before the order: chosen a priori from that wording.
+    LEDGER_START_BEFORE_OPEN_S = 1.0
+    #: pages of `LEDGER_PAGE` trades read before the read is reported
+    #: UNANSWERED (never as "none"): chosen a priori; one order's window holds
+    #: a handful of trades, so ten full pages means the window is wrong.
+    LEDGER_MAX_PAGES = 10
+    LEDGER_PAGE = 100                 # the venue's documented maximum ("1-100")
+
+    def fill_executions(self, order_id: str, *, since: float | None = None) -> tuple:
+        """F16 / CL-808 (b): `(rows, outcome)` - this order's trades in the
+        venue's TRADE LEDGER (`TradesHistory`, whose every trade names its
+        `ordertxid`, "Order responsible for execution of trade"), the
+        independent record a zero fill is corroborated against. The contract
+        is `live_ibkr_adapter.fill_executions`'s: a failed read is `[]` with
+        `lookup_failed: <reason>`, never an empty list of executions.
+
+        A QUERY: it cannot place or cancel anything. Kraken documents
+        trade-history calls at +2 on the counter (+4 by the support centre;
+        `venue_call_counter` charges 4), so the bot asks it only on the read
+        that would confirm FLAT."""
+        try:
+            rows, cursor = [], None
+            for _page in range(self.LEDGER_MAX_PAGES):
+                payload = {"with_cursor": "true", "limit": str(self.LEDGER_PAGE)}
+                if since is not None:
+                    payload["start"] = str(float(since) - self.LEDGER_START_BEFORE_OPEN_S)
+                if cursor:
+                    payload["cursor"] = str(cursor)
+                raw = self._private_request("TradesHistory", payload) or {}
+                for tid, t in (raw.get("trades") or {}).items():
+                    if str(t.get("ordertxid") or "") != str(order_id):
+                        continue
+                    rows.append({"order_id": order_id, "trade_id": tid,
+                                 "quantity": float(t.get("vol") or 0.0),
+                                 "price": float(t.get("price") or 0.0),
+                                 "time": t.get("time")})
+                c = raw.get("cursor")
+                cursor = c.get("next") if isinstance(c, dict) else c
+                if not cursor:
+                    return rows, "found"
+            return [], (f"lookup_failed: more than {self.LEDGER_MAX_PAGES} pages "
+                        "of trades in the window")
+        except Exception as exc:  # noqa: BLE001 - reported, not swallowed
+            return [], f"lookup_failed: {type(exc).__name__}: {str(exc)[:120]}"
+
     # =========================
     # SYNC
     # =========================

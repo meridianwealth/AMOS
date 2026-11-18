@@ -1,0 +1,217 @@
+{
+ "GREEN": true,
+ "R24": {
+  "green": [
+   "the fix on every misreported-first-fill world: 0 accepts on top of committed exposure, every such world ends ERROR (paged by CL-808 (c)) or holds the fill",
+   "the honest worlds: the exhaustive outcome-by-state tally identical with and without the ledger read (L2)"
+  ],
+  "red": [
+   "--plant two_reads: HEAD's rule, the trade ledger never asked: a misreported fill is confirmed FLAT and the next tick enters on top of it (L1, L4)"
+  ],
+  "same_path": "the real LiveBot and LiveLifecycleManager on order_race_harness's ScriptedVenue and KrakenScriptedVenue, driven by run_schedule; the plant swaps only LiveBot._ledger_executions",
+  "seeds": {
+   "fixed": [
+    20261014,
+    20260930
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "legs": {
+  "kraken": {
+   "L1_fixed": {
+    "end:ENTRY_SUBMITTED": 4317,
+    "end:ERROR": 25458,
+    "end:FLAT": 28187,
+    "worlds": 57962
+   },
+   "L1_plant": {
+    "end:ENTRY_SUBMITTED": 4478,
+    "end:FLAT": 28187,
+    "end:OPEN": 25297,
+    "on_top_of_exposure": 176,
+    "worlds": 57962
+   },
+   "L2_honest_fixed": {
+    "CLEAN|ENTRY_SUBMITTED": 30930,
+    "CLEAN|FLAT": 76472,
+    "CLEAN|OPEN": 25458
+   },
+   "L2_honest_identical": true,
+   "L3_ledger_lag": {
+    "1": {
+     "end:ENTRY_SUBMITTED": 4478,
+     "end:FLAT": 28187,
+     "end:OPEN": 25297,
+     "on_top_of_exposure": 176,
+     "worlds": 57962
+    },
+    "2": {
+     "end:ENTRY_SUBMITTED": 4478,
+     "end:FLAT": 28187,
+     "end:OPEN": 25297,
+     "on_top_of_exposure": 176,
+     "worlds": 57962
+    },
+    "3": {
+     "end:ENTRY_SUBMITTED": 4478,
+     "end:FLAT": 28187,
+     "end:OPEN": 25297,
+     "on_top_of_exposure": 176,
+     "worlds": 57962
+    }
+   },
+   "L4_sampled_fixed": {
+    "20260930": {
+     "end:ENTRY_SUBMITTED": 207,
+     "end:ERROR": 1024,
+     "end:FLAT": 1142,
+     "worlds": 2373
+    },
+    "20261014": {
+     "end:ENTRY_SUBMITTED": 210,
+     "end:ERROR": 1029,
+     "end:FLAT": 1093,
+     "worlds": 2332
+    },
+    "20261118": {
+     "end:ENTRY_SUBMITTED": 204,
+     "end:ERROR": 1059,
+     "end:FLAT": 1137,
+     "worlds": 2400
+    }
+   },
+   "L4_sampled_plant": {
+    "20260930": {
+     "end:ENTRY_SUBMITTED": 236,
+     "end:FLAT": 1142,
+     "end:OPEN": 995,
+     "on_top_of_exposure": 41,
+     "worlds": 2373
+    },
+    "20261014": {
+     "end:ENTRY_SUBMITTED": 232,
+     "end:FLAT": 1093,
+     "end:OPEN": 1007,
+     "on_top_of_exposure": 33,
+     "worlds": 2332
+    },
+    "20261118": {
+     "end:ENTRY_SUBMITTED": 231,
+     "end:FLAT": 1137,
+     "end:OPEN": 1032,
+     "on_top_of_exposure": 45,
+     "worlds": 2400
+    }
+   },
+   "verdict": {
+    "fixed_green": true,
+    "honest_unmoved": true,
+    "plant_red": true
+   }
+  },
+  "no_echo": {
+   "L1_fixed": {
+    "end:ENTRY_SUBMITTED": 6,
+    "end:ERROR": 19885,
+    "end:FLAT": 32501,
+    "end:OPEN": 5570,
+    "worlds": 57962
+   },
+   "L1_plant": {
+    "end:ENTRY_SUBMITTED": 34,
+    "end:FLAT": 32501,
+    "end:OPEN": 25427,
+    "on_top_of_exposure": 35,
+    "worlds": 57962
+   },
+   "L2_honest_fixed": {
+    "BLOCKED_FOREVER|FLAT": 17849,
+    "CLEAN|ENTRY_SUBMITTED": 12986,
+    "CLEAN|FLAT": 76570,
+    "CLEAN|OPEN": 25455
+   },
+   "L2_honest_identical": true,
+   "L3_ledger_lag": {
+    "1": {
+     "end:ENTRY_SUBMITTED": 34,
+     "end:FLAT": 32501,
+     "end:OPEN": 25427,
+     "on_top_of_exposure": 35,
+     "worlds": 57962
+    },
+    "2": {
+     "end:ENTRY_SUBMITTED": 34,
+     "end:FLAT": 32501,
+     "end:OPEN": 25427,
+     "on_top_of_exposure": 35,
+     "worlds": 57962
+    },
+    "3": {
+     "end:ENTRY_SUBMITTED": 34,
+     "end:FLAT": 32501,
+     "end:OPEN": 25427,
+     "on_top_of_exposure": 35,
+     "worlds": 57962
+    }
+   },
+   "L4_sampled_fixed": {
+    "20260930": {
+     "end:ENTRY_SUBMITTED": 7,
+     "end:ERROR": 687,
+     "end:FLAT": 1343,
+     "end:OPEN": 336,
+     "worlds": 2373
+    },
+    "20261014": {
+     "end:ENTRY_SUBMITTED": 11,
+     "end:ERROR": 682,
+     "end:FLAT": 1295,
+     "end:OPEN": 344,
+     "worlds": 2332
+    },
+    "20261118": {
+     "end:ENTRY_SUBMITTED": 4,
+     "end:ERROR": 710,
+     "end:FLAT": 1341,
+     "end:OPEN": 345,
+     "worlds": 2400
+    }
+   },
+   "L4_sampled_plant": {
+    "20260930": {
+     "end:ENTRY_SUBMITTED": 9,
+     "end:FLAT": 1343,
+     "end:OPEN": 1021,
+     "on_top_of_exposure": 8,
+     "worlds": 2373
+    },
+    "20261014": {
+     "end:ENTRY_SUBMITTED": 13,
+     "end:FLAT": 1295,
+     "end:OPEN": 1024,
+     "on_top_of_exposure": 5,
+     "worlds": 2332
+    },
+    "20261118": {
+     "end:ENTRY_SUBMITTED": 9,
+     "end:FLAT": 1341,
+     "end:OPEN": 1050,
+     "on_top_of_exposure": 11,
+     "worlds": 2400
+    }
+   },
+   "verdict": {
+    "fixed_green": true,
+    "honest_unmoved": true,
+    "plant_red": true
+   }
+  }
+ },
+ "max_len": 6,
+ "seeds": [
+  20261014,
+  20260930,
+  20261118
+ ]
+}
