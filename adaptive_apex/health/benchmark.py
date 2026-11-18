@@ -2188,6 +2188,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a new __hash__ site in spec_ensemble reds the salted-hash census,
     # unexplained
     "CL-833": "K05",
+    # the door's class check and the K17 pin disagree on which rows may be K17
+    "CL-834": "K05",
     # r24_conformance crashes on a non-dict R24 (mc_f168_falling_rule) instead
     # of naming it malformed
     "CL-835": "K05",
