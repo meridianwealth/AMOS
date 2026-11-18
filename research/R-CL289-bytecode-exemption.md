@@ -1,0 +1,43 @@
+# R-CL289 — the write fence's strict bytecode exemption: fixed on 2026-10-16, never recorded (F22; session A5, 2026-11-18)
+
+## Route (R4)
+
+**The claim, with its file and quote.** The vault row CL-289 reads OPEN: *"The write fence's STRICT mode
+refuses the interpreter's own bytecode cache write: its `.pyc` exemption tests the final name, but CPython
+writes `<name>.pyc.<id>` and may `mkdir` `__pycache__` first"*. It is the one row of F22 that
+`tools/handoff_check.py F22-HARNESS-HYGIENE` names as open (R = BAD, HEAD f605079e).
+
+- Step 2, the failing thing's own docstring: `adaptive_apex/research/write_fence.py` `_bytecode_write` says
+  *"It now covers all three shapes, in both modes, counted under `bytecode`; it was briefly a
+  coordination-only allowance (CL-290) and is now this one rule."*
+- **Step 5 answered: the store that records what happened is git.**
+  - At 0ab5bf60 (2026-10-16 16:13), the plant `test_a_first_compile_under_the_strict_fence_is_recorded_as_refused`
+    asserted the gap: *"assert not rep["hermetic"]"*.
+  - At cf3a9a79 (2026-10-16 16:31, *"CL-289 check repair (F22 third fold, its own act per R3)"*), it became
+    `test_a_first_compile_under_the_strict_fence_is_counted_not_refused`, with the twin
+    `test_the_bytecode_exemption_is_no_wider_than_cpythons_shapes`.
+- Step 6, the ledger: addendum 775's LEFTOVERS record why the row still reads OPEN: *"stale working copies made
+  before this fold (the vault's CL-289 and CL-292 cells ...) are left as they are"*. The cell that said
+  FIXED was a working-copy edit that never landed, and `CL_DISPOSITION["289"]` reads `"CR-HARNESS-HYGIENE"`
+  (the cluster's carry), never `FOLDED_DONE`.
+
+Clause (a): the code and git's record (fixed) disagree with the vault cell and the disposition (open). The
+finding is that the record was never written, not that the defect is alive.
+
+## Own measurement (D)
+
+Measured on this tree, 2026-11-18, HEAD f605079e:
+- `tests/test_counterfactual_fence.py` and `tests/test_write_fence.py`: 33 collected, 33 passed.
+- Among them, the strict-mode plant imports a never-compiled module under the fence and reads hermetic,
+  with `bytecode >= 1` and `refused == []`.
+- Its twin refuses a `.pyc.<n>` outside `__pycache__`, a `.pyc.tmp` inside it, and any other mkdir.
+
+## Gap, classification, research, simulation
+
+- Gap: none in the code. The gap is a bookkeeping one (the cell and the fold were never written), closed
+  by writing them.
+- Classification: an engineering record, so not parked.
+- No research is owed for a recording act. No simulation either: no figure moves.
+
+**Agreement:** code, tests and git's record agree that the defect is fixed. The vault cell and the
+disposition disagree only because they were never written (the ledger names why).
