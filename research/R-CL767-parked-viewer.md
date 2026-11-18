@@ -426,3 +426,52 @@ as the overturn condition.
 
 It names every viewer, with its pid and its parked job, on every reading. It keeps the refusal
 for the viewer acting. It reads a respawned job, not only the row's shape.
+
+## 16. Dated addition, 2026-11-18 ~20:45Z: STEP 4 of four, PRE-REGISTERED. The simulation is committed with this section BEFORE its first run
+
+**Script:** `scripts/mc_cl767.py`. It is compile-checked only and has NOT been run. Its docstring
+carries the model. Its `R24` literal carries the plants, the green arm and the decision. In
+summary:
+
+**The model.** Entities live under one declared name through seeded events: a window opens; a
+working window is backgrounded (it becomes a parked terminal plus a bg entry); a respawn
+replaces the bg entry with a new job id while the parked id goes stale, as measured; a parked
+terminal detaches and works again; an entry closes; an entity acts.
+
+**Two worlds, because the vendor docs are silent on the field after a detach:**
+
+- **world C:** a detach clears `parkedJobId`;
+- **world K:** a detach KEEPS it. This is the adversarial world: a working terminal that still
+  looks parked.
+
+**O1 is decided by the SHIPPED `session_identity.reading`** (b26aa65e). O4 strips parking and goes
+through the same code. O2 is a stand-in for job-id equality.
+
+**Measures:**
+
+- **collision:** an allowed act while another entity that landed an allowed act within the last
+  5 steps is still alive and working;
+- **false refusal:** a refusal while the actor is the only working entity under the name.
+
+**Figures, each with its basis (R1):**
+
+- seeds 7, 11, 767 and 31117: the estate's usual three, plus a fresh one;
+- 2,000 runs × 60 steps per seed, option and world: chosen a priori, over 10^5 acts per cell;
+- WINDOW = 5 steps: chosen a priori, the span of one landing (dry run, commit, sync);
+- the event weights are in the script: chosen a priori so that every event occurs many times
+  per run; this is not a measured rate.
+
+**Hypotheses, read in this order:**
+
+- **Plants first.** H3: O4 has false refusals > 0. H4: O2 has false refusals > 0. If either is
+  GREEN, the model does not reach the case, NO verdict is read, and the model is repaired by
+  section and re-pre-registered.
+- **H1 (hard):** O1 has 0 runs with a collision in world C, on every seed.
+- **H1b (hard):** the same in world K.
+- **H2:** O1 has 0 false refusals in both worlds.
+
+**Decision, pre-registered:**
+
+- CONFIRM O1 iff the plants are RED and H1, H1b and H2 hold on every seed.
+- **Overturn:** any O1 collision withdraws the step-3 recommendation and goes back to step 3.
+- If H2 fails, O1 is refined (which shape is refused alone is read from the run) before any ask.
