@@ -106295,7 +106295,7 @@ Taken first at amos-assistant's order. The 28.F namesake refusal (CL-656, addend
 - It keeps the refusal for the viewer acting, for two viewers, and for a bg entry carrying a parked id.
 - It covers a respawned job, not only the row's shape.
 
-**Research (note §8).** A, the vendor's own changelog, v2.1.260: a backgrounded terminal *"could stay listed as a second interactive session under the conversation's name"*, marked fixed. Both registry files carry version 2.1.327, and the listing is present. Our measurement overturns the fix claim for this path. The registry fields themselves are undocumented (silent; 28.G).
+**Research (note §8).** A, the vendor's own changelog, v2.1.260: a backgrounded terminal *"could stay listed as a second interactive session under the conversation's name"*, marked fixed. Both registry files carry version 2.1.327, and the listing is present. ~~Our measurement overturns the fix claim for this path.~~ *(struck 2026-11-18 by A10, its writer, at CL-767 step 2: the vendor's v2.1.260 fix is to the AGENT LISTING (`claude agents --json`), not the pid registry, and the listing measured today shows amos-assistant and A8 once each, so the claim holds on its own surface. Our check reads a different, undocumented surface. The over-read came from leaning on a research leg's summary without the full text, which is step 8 skipped. See research/R-CL767-parked-viewer.md section 14.2, 15a4025a.)* The registry fields themselves are undocumented (silent; 28.G).
 
 **Live, through the build:** 45420 DETECTED (the viewer named), 25584 REFUSED.
 
