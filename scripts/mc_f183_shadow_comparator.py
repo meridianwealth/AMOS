@@ -47,6 +47,15 @@ verified that mirror against the shipped allocator, 3,240 ticks, 0
 mismatches); comparator `a` is additionally checked tick for tick against
 `focus_allocator.allocate_attention` on SHIPPED worlds.
 
+RE-POINTED 2026-11-18 (session A8, F87; R-F118-2's route, ledger addendum 936,
+citing CL-718's re-ruling, ledger note 13089836, built f78a2f37): the shipped
+allocator now decides the shadow challenge on comparator d, so the shipped-path
+mirror checks `d`, not `a`, tick for tick (patch ids carried to the allocator as
+`class/id`, its `class_of` convention, with each patch's judged passes and
+attempts). The oracle, the worlds, the comparators and every threshold are
+unchanged; before the re-point the mirror read 514 mismatches in 1,620 ticks
+against the d-deciding allocator, 0 at the research (f98b5b4d).
+
 Run:  py -3.14 scripts/mc_f183_shadow_comparator.py --run-on YYYY-MM-DD
 """
 from __future__ import annotations
@@ -97,6 +106,9 @@ PROB = 0.80                   # a priori: d's posterior-probability bar
 MARGIN = FA.SHADOW_MARGIN     # 0.20, pre-registered
 MATERIAL = 0.05               # a priori, as F87/F170
 NO_LOSS = 0.02                # a priori, as F170
+#: the comparator the shipped allocator decides on, mirrored tick for tick: `a` at the research
+#: (f98b5b4d); `d` since CL-718's re-ruling (ledger note 13089836), re-pointed by R-F118-2 (addendum 936)
+SHIPPED_COMPARATOR = "d"
 
 
 def _tick_id(t):
@@ -263,12 +275,18 @@ def _run(kind, seed, wi, comp, shipped):
                     r["true_promos"] += vs > vk
                     r["recalled"] += truly
                     r["drained_promos"] += 1.0 / (1.0 + st.n[s] / DEPLETION_SCALE) <= 0.05
-        if shipped and comp == "a":
+        if shipped and comp == SHIPPED_COMPARATOR:
+            sid = {p: f"{w['cls'][p]}/{p}" for p in w["pats"]}
+            ev_shipped = [PatchEvidence(patch_id=sid[e.patch_id], looks=e.looks, finds=e.finds,
+                                        spend=e.spend, trials_in_cluster=e.trials_in_cluster,
+                                        passes=st.passes[e.patch_id], pass_attempts=st.n[e.patch_id])
+                          for e in ev]
             res = FA.allocate_attention(
-                evidence=ev, governor=gov, spend_so_far=dict(zero), ledger=led,
+                evidence=ev_shipped, governor=gov, spend_so_far=dict(zero), ledger=led,
                 on=tick, tick_id=tick, top_k=K, rotation_seed=sum(ord(c) for c in tick))
-            r["mismatch"] += (list(res.focus) != focus
-                              or (res.promoted, res.displaced) != (promoted or (None, None)))
+            want = tuple(sid[q] for q in promoted) if promoted else (None, None)
+            r["mismatch"] += (list(res.focus) != [sid[q] for q in focus]
+                              or (res.promoted, res.displaced) != want)
         pending = promoted
         cur = {p: _v(w, p, st.n[p]) for p in w["pats"]}
         r["oracle"] += sum(sorted(cur.values(), reverse=True)[:K]) * ATTEMPTS
@@ -313,7 +331,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     fresh = dt.date.fromisoformat(args.run_on).toordinal()
     seeds = args.seeds or [7, 11, fresh]
-    jobs = [(k, s, wi, c, wi < args.shipped and c == "a")
+    jobs = [(k, s, wi, c, wi < args.shipped and c == SHIPPED_COMPARATOR)
             for k in KINDS for s in seeds for wi in range(args.worlds) for c in COMPARATORS]
     with mp.Pool() as pool:
         out = pool.map(_job, jobs, chunksize=2)
