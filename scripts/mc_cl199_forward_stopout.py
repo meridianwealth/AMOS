@@ -89,7 +89,10 @@ Z = _norm_ppf(1.0 - DRAWDOWN_CONFIDENCE)
 
 
 def check_criterion():
-    got = hashlib.sha1(CRITERION.read_bytes()).hexdigest()
+    # F74 / CL-508 (session A6, 2026-11-18): the registered sha1 is of the committed (LF) bytes. A worktree,
+    # a release export or a close's clean checkout goes through autocrlf, so a raw-byte hash refused there
+    # ("changed after registration") while the file was unchanged. The text is hashed with CRLF read as LF.
+    got = hashlib.sha1(CRITERION.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if got != CRITERION_SHA1:
         raise SystemExit(f"criterion.md changed after registration: {got} != {CRITERION_SHA1}")
     return got
@@ -459,8 +462,12 @@ def main(argv=None) -> int:
     if a.summarise:
         summarise_all()
         return 0
-    ap.print_help()
-    return 2
+    # ~~ap.print_help(); return 2~~
+    # F74 / CL-508 (session A6, 2026-11-18): BARE is --determinism. The close runs a gate bare, and bare printed
+    # its usage and exited 2, so every close read it NEEDS_ARGS. Of the modes, --summarise always returns 0 (no
+    # verdict) and --part writes one world's record; --determinism is the one with a verdict (the same world
+    # twice, byte-identical), measured 11.7 s on HEAD's code with the stores it reads.
+    return 0 if determinism() else 1
 
 
 if __name__ == "__main__":

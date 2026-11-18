@@ -116,3 +116,26 @@ def test_cl509_register_row_shape_run_bare_as_the_close_runs_it_runs_every_plant
     rec = json.loads(out.read_text(encoding="utf-8"))
     assert r.returncode == 0, r.stdout[-800:]
     assert rec["verdict"].startswith("GREEN with every plant RED (6 of 6)")
+
+
+def test_cl508_cl199_run_bare_as_the_close_runs_it_is_the_determinism_verdict(monkeypatch):
+    """F74 / CL-508: bare printed usage and exited 2 (NEEDS_ARGS at every close). Bare is now --determinism."""
+    M = _gate("mc_cl199_forward_stopout")
+    monkeypatch.setattr(M, "determinism", lambda: True)
+    assert M.main([]) == 0
+    monkeypatch.setattr(M, "determinism", lambda: False)
+    assert M.main([]) == 1
+
+
+def test_cl508_cl199_criterion_hash_reads_crlf_as_lf(tmp_path, monkeypatch):
+    """F74 / CL-508: a worktree's autocrlf checkout refused the unchanged criterion ("changed after registration")."""
+    M = _gate("mc_cl199_forward_stopout")
+    lf = (REPO / "artifacts" / "cl199_forward_stopout_2026-10-09" / "criterion.md").read_bytes().replace(b"\r\n", b"\n")
+    p = tmp_path / "criterion.md"
+    p.write_bytes(lf.replace(b"\n", b"\r\n"))
+    monkeypatch.setattr(M, "CRITERION", p)
+    assert M.check_criterion() == M.CRITERION_SHA1
+    p.write_bytes(lf + b"x")
+    import pytest
+    with pytest.raises(SystemExit):
+        M.check_criterion()
