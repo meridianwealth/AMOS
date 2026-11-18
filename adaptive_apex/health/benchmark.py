@@ -2198,6 +2198,17 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-837": "K05",
     # claim re-verify reads the stale claiming tree, not the live head
     "CL-836": "K04",
+    # the re-ask gate's date parse misreads a suffixed cell key (rejudge) and
+    # the base is never re-asked
+    "CL-838": "K14",
+    # CL-753's stale-carry guard is built but not called at landing; folds
+    # land with stale carries
+    "CL-841": "K03",
+    # carried.py's CRLF format contract disagrees with git's LF storage and
+    # checkout
+    "CL-842": "K05",
+    # reopen writes a holder the session registry reads as not running
+    "CL-843": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

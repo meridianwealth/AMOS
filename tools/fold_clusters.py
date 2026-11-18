@@ -1270,7 +1270,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773", "818", "826"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773", "818", "826", "843"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -2004,7 +2004,7 @@ CLUSTERS = (
     Cluster(
         key="F176-MULTI-INSTRUMENT-LANE",
         mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
-        rows=("697", "759", "765", "829"),
+        rows=("697", "759", "765", "829", "838"),
         founded_on=("697",),
         files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py", "adaptive_apex/research/premium_stage.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
