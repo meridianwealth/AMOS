@@ -1332,8 +1332,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d09fa9cdaa99e51af73c3dcd873126cb5d4d1d91"~~   # its pin, struck 2026-11-18 by the F74 fold below
 #: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-18 by the F74 / CL-341, CL-364, CL-508, CL-509, CL-510, CL-513 fold (A6; left since the pin d09fa9c: those six; arrived: CL-853) MEASURED with tools/ratchet_pin.py at vault 01d1d91~~   # struck 2026-11-18 by the F164 / CL-819 fold below
 #: ~~UNFOLDED_CL_VAULT = "01d1d91eab0ae32a391fec0e9747729deed0387a"~~   # its pin, struck 2026-11-18 by the F164 / CL-819 fold below
-UNFOLDED_CL_BASELINE = 98   # 2026-11-18 by the F164 / CL-819 fold (A7; left since the pin 01d1d91: CL-819; arrived: CL-854, CL-855) MEASURED with tools/ratchet_pin.py at vault adee307
-UNFOLDED_CL_VAULT = "adee30729f9e6bf7f5b11364ba4d4b435fd5fa29"
+#: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-18 by the F21 / CL-852, CL-853 fold below; was: 2026-11-18 by the F164 / CL-819 fold (A7; left since the pin 01d1d91: CL-819; arrived: CL-854, CL-855) MEASURED with tools/ratchet_pin.py at vault adee307
+#: ~~UNFOLDED_CL_VAULT = "adee30729f9e6bf7f5b11364ba4d4b435fd5fa29"~~   # its pin, struck 2026-11-18 by the F21 / CL-852, CL-853 fold below
+UNFOLDED_CL_BASELINE = 96   # 2026-11-18 by the F21 / CL-852, CL-853 fold (A5, ledger addendum 1317) MEASURED with tools/ratchet_pin.py at vault 5150786
+UNFOLDED_CL_VAULT = "515078617cd13d76ebf46b9e64467c1b734cf911"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2601,6 +2603,8 @@ FOLDED_CL_IDS = frozenset({
     "830",    # FOLDED_DONE - the git_env census is read at landing; only a commit's NEW findings refused (F22, 436f987f)
     "848",    # FOLDED_DONE - test_cl754's scratch git calls take their env from git_env (F22, 436f987f)
     "849",    # FOLDED_DONE - the census reads an aliased git_env as the helper (F22, 436f987f)
+    "852",    # FOLDED_DONE - the note tool ends inserted lines as their neighbours do (F21, 1490f7b5)
+    "853",    # FOLDED_DONE - every tool sets UTF-8 on both streams before main() prints (F21, 1490f7b5)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

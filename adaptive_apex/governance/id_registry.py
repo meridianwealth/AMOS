@@ -2951,6 +2951,12 @@ CL_DISPOSITION: dict = {
     # F22 (2026-11-18, A5): CL-849 the census reads git_env bound under an alias as the helper (436f987f; ledger
     # addendum 1314; vault aab602c8)
     "849": FOLDED_DONE,
+    # F21 (2026-11-18, A5): CL-852 the note tool ends inserted lines as their neighbours do and refuses a ledger
+    # the route would refuse (1490f7b5; ledger addendum 1317; vault 5150786)
+    "852": FOLDED_DONE,
+    # F21 (2026-11-18, A5): CL-853 every tools/*.py sets UTF-8 on stdout and stderr as main()'s first statement
+    # (1490f7b5; ledger addendum 1317; vault 5150786)
+    "853": FOLDED_DONE,
 }
 
 
