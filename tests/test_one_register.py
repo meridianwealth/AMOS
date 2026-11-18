@@ -1314,8 +1314,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e283185cf38bed8faf919f4ef3a5aadaaf062c74"~~   # its pin, struck 2026-11-18 by the F118 fold below
 #: ~~UNFOLDED_CL_BASELINE = 111~~   # struck 2026-11-18 by the F91 / CL-772, CL-773 fold below; was: 2026-11-18 by the F118 / CL-550, CL-627, CL-587 fold (A7; left since the pin e283185: CL-550, CL-587, CL-627; arrived: CL-849) MEASURED with tools/ratchet_pin.py at vault 948ca37
 #: ~~UNFOLDED_CL_VAULT = "948ca37da1dd639d1a047945052d66d9dfdca278"~~   # its pin, struck 2026-11-18 by the F91 / CL-772, CL-773 fold below
-UNFOLDED_CL_BASELINE = 109   # 2026-11-18 by the F91 / CL-772, CL-773 fold (A2, ledger addendum 1306; left since the pin 948ca37: CL-772, CL-773; arrived: none) MEASURED with tools/ratchet_pin.py at vault eabcf28
-UNFOLDED_CL_VAULT = "eabcf284b7f9fe261ef4ff99e48d4b80a2f88160"
+#: ~~UNFOLDED_CL_BASELINE = 109~~   # struck 2026-11-18 by the F10 / CL-845 fold below; was:   # 2026-11-18 by the F91 / CL-772, CL-773 fold (A2, ledger addendum 1306; left since the pin 948ca37: CL-772, CL-773; arrived: none) MEASURED with tools/ratchet_pin.py at vault eabcf28
+#: ~~UNFOLDED_CL_VAULT = "eabcf284b7f9fe261ef4ff99e48d4b80a2f88160"~~   # its pin, struck 2026-11-18 by the F10 / CL-845 fold below
+UNFOLDED_CL_BASELINE = 108   # 2026-11-18 by the F10 / CL-845 fold (A8, ledger addendum 1308; left since the pin eabcf28: CL-845; arrived: none) MEASURED with tools/ratchet_pin.py at vault f2873c0
+UNFOLDED_CL_VAULT = "f2873c07e4f3ce0c61a5310ea393e10f434849c3"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2566,6 +2568,7 @@ FOLDED_CL_IDS = frozenset({
     "823",    # FOLDED_DONE - the registered-count pin moved 18 -> 50 after CL-694, measured on the live table (F128, c4767934)
     "802",    # FOLDED_DONE - the cost relook: a parked base re-asked once on a later venue measurement (F10, d6c5da45)
     "839",    # FOLDED_DONE - the presence recut no longer raises on a cost park (F10, d6c5da45)
+    "845",    # FOLDED_DONE - the standing cost read re-reads every targeted crypto pair daily, majors first (F10, 5999066e)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

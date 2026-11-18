@@ -2911,6 +2911,9 @@ CL_DISPOSITION: dict = {
     "802": FOLDED_DONE,
     # F10 (2026-11-18, A8): CL-839 the presence recut no longer raises on a cost park's outcome (d6c5da45; vault e196579f)
     "839": FOLDED_DONE,
+    # F10 (2026-11-18, A8): CL-845 the standing cost read re-reads every targeted crypto pair daily, majors first,
+    # each row appended as folded (5999066e; ledger addendum 1308; vault aec65343, f2873c07)
+    "845": FOLDED_DONE,
 }
 
 
