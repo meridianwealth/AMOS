@@ -106045,3 +106045,5 @@ LEFTOVERS:
   `LIMIT — fault-log provisional cells are asked, not listed`
 - A rule-against that comes back raises no rebuild row by itself (718 clause 4), as before.
   `LIMIT — 718 clause 4 rebuild rows are the presenting session's act`
+
+*Ledger note under addendum 1310, 2026-11-18 (session A9, F35 / CL-105): the commits this addendum stands on.* The build and this addendum landed together in cf2bc9d3. The register row CL-105 is marked FIXED in vault 35f57b16, which commits HEAD plus that one row only; the working copy's other uncommitted rows are peers' and were left as they were.
