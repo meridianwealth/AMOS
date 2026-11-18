@@ -102,28 +102,46 @@ def test_hermetic_aux_restores_the_root_when_the_body_raises(tmp_path, monkeypat
 
 # --------------------------------------------- CL-699: mc_cl584_one_point_station
 
-WORLD = 12   # seed 584's world 12 draws vrp_timing (A3's probe, F142 close)
+#: ~~WORLD = 12~~ — struck 2026-11-18 (F142, A3): a pinned world index moved when
+#: CL-777 wave 3 (111def18) added a family to `rs.GRIDS`, because the gate draws
+#: `rng.choice(multi)` over the sorted families. The world is now FOUND.
+def _vrp_world(seed=584, limit=500):
+    """The first world of `seed` whose drawn family is vrp_timing, found with
+    the gate's own `_world` and its own `multi` list, so adding a family to the
+    pool moves the index and not the test. The gate's `families` output is
+    asserted against it by each caller, so a finder drifting from the gate is
+    seen, never silently trusted."""
+    import scripts.mc_cl584_one_point_station as g
+    multi = [f for f in sorted(g.rs.GRIDS)
+             if len(g.rs.GRIDS[f][0]) > 1 and f in g.rs.SINGLE]
+    assert "vrp_timing" in multi, multi
+    for k in range(limit):
+        _, _, rng = g._world(seed, k)
+        if rng.choice(multi) == "vrp_timing":
+            return k
+    raise AssertionError(f"no world of seed {seed} in {limit} draws vrp_timing")
 
 
 def _cl584(tmp_path, monkeypatch, seam):
     import scripts.mc_cl584_one_point_station as g
+    world = _vrp_world()
     monkeypatch.setattr(t0, "AUX_ROOT", _estate_root(tmp_path))
     if not seam:
         monkeypatch.setattr(t0, "hermetic_aux", _no_seam)
-    return g.evaluate(WORLD + 1, 584, only=[WORLD])
+    return g.evaluate(world + 1, 584, only=[world]), world
 
 
 def test_cl699_twin_one_point_gate_is_green_beside_a_live_panel(tmp_path, monkeypatch):
-    r = _cl584(tmp_path, monkeypatch, seam=True)
+    r, world = _cl584(tmp_path, monkeypatch, seam=True)
     # the world must be one that reads an aux input, or the twin proves nothing
-    assert r["families"] == {WORLD: "vrp_timing"}
+    assert r["families"] == {world: "vrp_timing"}
     assert "vrp_timing" in fs.AUX_FED_FAMILIES
     assert r["bad"]["I4"] == 0 and r["green"], r
 
 
 def test_cl699_plant_without_the_seam_the_live_panel_turns_i4_red(tmp_path, monkeypatch):
-    r = _cl584(tmp_path, monkeypatch, seam=False)
-    assert r["families"] == {WORLD: "vrp_timing"}
+    r, world = _cl584(tmp_path, monkeypatch, seam=False)
+    assert r["families"] == {world: "vrp_timing"}
     assert r["bad"]["I4"] == 1 and not r["green"], r
 
 
