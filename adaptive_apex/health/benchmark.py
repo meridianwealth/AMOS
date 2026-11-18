@@ -2255,6 +2255,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a point-in-time cache a ruled mechanism reads, never refreshed since its
     # one hand-run build
     "CL-858": "K04",
+    # a gate verdict that the same code cannot reproduce: it rests on machine
+    # load
+    "CL-859": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1878,7 +1878,7 @@ CLUSTERS = (
     Cluster(
         key="F158-VRP-PATH-CACHE-KEY",
         mechanism="a rule-level cache keyed on a series' span rather than its identity, so two series of one span share a cached derived path",
-        rows=("655",),
+        rows=("655", "859"),
         founded_on=("655",),
         files=("scripts/run_specifications.py",),
         tier=3,
