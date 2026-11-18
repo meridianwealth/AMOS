@@ -334,3 +334,76 @@ activity.
   reopen.
 
 **Result:** (L) is dropped (B19-B21). (ii-c) goes to step 3 carrying B15-B18.
+
+## STEP 3 — refine, and recommend
+
+### The refined option, stated whole: (ii-c)
+
+1. **Reopen as now.** The nightly's ruled reopen (addendum 675) still lands on the closer, and the
+   scoreboard still charges the closer. The event gains one field: the closer's reading at that
+   instant, `STOPPED`, `RUNNING` or `UNMEASURED`, from CL-818's guarded reader
+   (`stopped_holder_findings` over `_session_registry()`).
+2. **Flag.** While the reading is STOPPED, CL-818's STOPPED_HOLDER finding names the hand. It stays
+   in shadow, so this is φ's lowest grade: flag. The dispatcher already hands nothing new into an
+   OPEN cluster (step 1, B2).
+3. **Confirm, then release.** At a later nightly the cluster is released with CL-756's verb, `by`
+   the nightly, its `why` naming both readings, but only when all of these hold:
+   - it is still OPEN to the same closer, held since that `reopened` event;
+   - the reopen's recorded reading was STOPPED;
+   - this nightly's reading is MEASURED and does not read the closer as running;
+   - the closer has made no act since the reopen's day: no commit trailer, no progress row and no
+     close job, read through `stall_reader.load`.
+
+   **Any act refutes.** Only the two registry readings can cause a release. Activity can only
+   prevent one, so B14's alive-and-silent session is never released by silence.
+4. **Nothing else moves.** No name is retired, no claim is released, nothing is reopened onto
+   anyone new, and a released cluster is never reopened onto its releaser (CL-756). The pooled
+   cluster reads ORPHAN, where a batch can reach it.
+
+### The seven-item check, before adopting
+
+- **Reused holdout.** The 63 reopens shaped (ii-c), so they cannot also judge it. Step 4 judges
+  it in simulated worlds, built before the code, with plants for each break. The stores are
+  reported beside the simulation, not used as its pass mark.
+- **Hindsight labels.** "Acted again later" uses the future. It is used only to score the
+  options. The rule reads only the registry now, the reading recorded at the reopen, and acts up to
+  now.
+- **Small N per cell.** 18 dead closers, 45 returning, 6 not refuted at 48 h, and zero recorded
+  registry readings. Each figure is printed with its N, and no rate is claimed from the 6.
+- **Uncounted trials.** Six options were considered: (i), (ii), (iii), (E), (ii-c) and (L). Two
+  windows (24 h and 48 h) and five lease terms were measured. All are reported above, none
+  dropped.
+- **Cost differences.** The costs are asymmetric and both are named. A false release costs a live
+  session its hand. Its notes, progress rows and claims survive, so it costs a re-hand plus a
+  context reload. A strand costs days: a median of 7, and 5 stranded now. Under (ii-c) a false
+  release needs a missed refutation AND two STOPPED readings, which makes it the rarer of the two.
+- **A settled ruling it re-opens.** None. Addendum 675's reopen happens unchanged. CL-756's release
+  is reused as ruled. Hussain's own act of 2026-11-17 (pooling 33 dead hands by hand, a93b7980) is
+  what (ii-c) would automate, and that is why it goes to him as an ask, not as a build.
+- **An existing module it duplicates.** None. It composes `assignments.reopen`, `assignments.release`,
+  `assignment_health.stopped_holder_findings`, `build_progress.registry_names` and
+  `stall_reader.load`. The one change of shape is the added field (B16).
+
+### RECOMMENDATION
+
+**Adopt (ii-c).** Reasons, from steps 1 and 2:
+- It ends B1: the 5 stranded reopens, and the median 7-day strand, become one nightly, and it does
+  this without a time threshold (B12, B19).
+- It answers B4 the way SWIM does. A suspicion becomes a release only after it survives a second
+  reading and a refutation window, and a 4-minute restart burst cannot fill two nights.
+- It meets Chandra-Toueg's condition for acting on a detector, a conservative reading. That is now
+  two registry readings plus silence of the closer, and none of the three can cause a release on
+  its own.
+- It keeps F91's charge (the scoreboard) and adds no event shape (B8, B9).
+
+**Fallback, if the sitting will not have the nightly act on any liveness reading: (i)**, the status
+quo, with CL-818 naming the hand. It never takes a live session's work, and the strand stays a
+person's to clear.
+
+**What (ii-c) does that the check does not require (R3):** it frees the hand for the pool, where a
+batch can reach it. Naming it is what the check needs; freeing it is the work.
+
+**Open, for step 4:** B15's rate cannot be measured on our stores. Step 4 simulates it in worlds
+where sessions close for the evening, the machine stops and restarts in a stagger, sessions wait
+silently on rulings, and sessions retire. Each break has a plant, and the bars are fixed before
+any code runs.
