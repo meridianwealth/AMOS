@@ -1334,8 +1334,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "01d1d91eab0ae32a391fec0e9747729deed0387a"~~   # its pin, struck 2026-11-18 by the F164 / CL-819 fold below
 #: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-18 by the F21 / CL-852, CL-853 fold below; was: 2026-11-18 by the F164 / CL-819 fold (A7; left since the pin 01d1d91: CL-819; arrived: CL-854, CL-855) MEASURED with tools/ratchet_pin.py at vault adee307
 #: ~~UNFOLDED_CL_VAULT = "adee30729f9e6bf7f5b11364ba4d4b435fd5fa29"~~   # its pin, struck 2026-11-18 by the F21 / CL-852, CL-853 fold below
-UNFOLDED_CL_BASELINE = 96   # 2026-11-18 by the F21 / CL-852, CL-853 fold (A5, ledger addendum 1317) MEASURED with tools/ratchet_pin.py at vault 5150786
-UNFOLDED_CL_VAULT = "515078617cd13d76ebf46b9e64467c1b734cf911"
+#: ~~UNFOLDED_CL_BASELINE = 96~~   # struck 2026-11-18 by the F01 / CL-775 fold below; was: 2026-11-18 by the F21 / CL-852, CL-853 fold (A5, ledger addendum 1317) MEASURED with tools/ratchet_pin.py at vault 5150786
+#: ~~UNFOLDED_CL_VAULT = "515078617cd13d76ebf46b9e64467c1b734cf911"~~   # its pin, struck 2026-11-18 by the F01 / CL-775 fold below
+UNFOLDED_CL_BASELINE = 95   # 2026-11-18 by the F01 / CL-775 fold (A2, ledger addendum 1318; left since the pin 5150786: CL-775; arrived: none) MEASURED with tools/ratchet_pin.py at vault f3d4271
+UNFOLDED_CL_VAULT = "f3d427118256c18e7c53d43064811d67a560fb78"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1968,6 +1970,7 @@ FOLDED_CL_IDS = frozenset({
     "773",    # FOLDED_DONE - the nightly reads every LEFTOVERS block from addendum 700 on, LEFTOVER_LOST in shadow (F91, addendum 1306, 0fb27406)
     "826",    # FOLDED_DONE - a recorded row move re-pointed through correct_move; the wrong target loses its credit (F91, addendum 1309, eb57ace6)
     "818",    # FOLDED_DONE - the nightly names STOPPED_HOLDER from the session registry, guarded (F91, addendum 1312, 6163cc29)
+    "775",    # FOLDED_DONE - PBOResult.stochastic_dominance retired with its before-and-after; name reserved (F01, addendum 1318, 9b741e1d)
     "843",    # FOLDED_DONE - closed by ruling, nothing built: R-CL843-1 (A) status quo, ledger note 57e33e0c (F91, research/R-CL843-reopen-onto-stopped-closer.md, 930bd83b)
     "771",    # FOLDED_DONE - an OPEN non-CL register item no cluster owns fails --check; 45 items carried or closed (F202, addendum 1290, 25f3d4dd)
     "749",    # FOLDED_DONE - the off-site remote restored monthly: cloned back, acknowledged head found, fsck'd (F104, addendum 1274, 82eea8fa)

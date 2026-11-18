@@ -2426,7 +2426,8 @@ CARRIES: dict = {
     "676": ("CR-GOV-READINGS",),          # L10 (a): the fold applier, F140
     "772": ("HC-LEFTOVER-GATE",),         # I60
     "773": ("HC-LEFTOVER-NIGHTLY",),      # I61
-    "774": ("CR-SELECTION-SHADOW",),      # L28 (a), (d)
+    "774": ("CR-SELECTION-SHADOW",        # L28 (a), (d)
+            "CR-HOLDOUT-DISCIPLINE"),     # L32 (c) = L28 (d): left OPEN when CL-775 folded L32 (b) (A2, 2026-11-18, addendum 1318)
     "775": ("CR-HOLDOUT-DISCIPLINE",),    # L32 (b)
     "776": ("HC-BOUNDARY-EXEMPT",),       # I32
     "777": ("CR-RULE-PROGRAMME",),        # L98
