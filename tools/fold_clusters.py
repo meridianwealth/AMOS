@@ -114,7 +114,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "774", "775"),
+        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "775"),
         founded_on=("25", "26", "27", "28", "29"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
@@ -2306,6 +2306,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/rule_programme.py", "config/rule_programme.yaml"),
         tier=3,
         note="split from F142-RULE-BREADTH on 2026-11-18: Hussain said \"yes\" in the amos-assistant session to moving CL-777 (the L98 carrier) into its own standing rule-programme cluster; re-cluster only, no row, cell or ruling changed; relayed by amos-assistant, landed by A3 in F142; left POOLED (no hand)",
+    ),
+    Cluster(
+        key="F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+        mechanism="the judge's overfitting shadow (`research/selection_overfit.py`) has never run the timing-permutation leak reading on the sealed plant store's real pairs, and judging still uses a fixed 25% holdout where R-CL-18's MinTRL-sized rolling window is ruled (register row L28 (a), (d), CR-SELECTION-SHADOW)",
+        rows=("774",),
+        founded_on=("774",),
+        files=("adaptive_apex/research/selection_overfit.py", "adaptive_apex/research/holdout_discipline.py"),
+        tier=1,
+        note="split on 2026-11-18 by session A2 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a, which names this case): a ruling-pending row joined by the F202 / CL-771 sweep left F01-JUDGE-VALIDATION-SET ruling-blocked while CL-775 needs no ruling; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
     ),
 )
 
