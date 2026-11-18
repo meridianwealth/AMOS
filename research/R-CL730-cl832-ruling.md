@@ -164,3 +164,54 @@ names its materiality, chosen a priori.
 
 **Decision rule:** O4 goes to Hussain as recommended only if P1 and P2 hold on all three seeds. If either fails on
 the fresh seed, the recommendation is withdrawn and the failure is the finding (R3).
+
+## STEP 4b: the simulation, run after 33ba4775 (2026-11-18)
+
+`research/measure_cl730_options.py`, 300 worlds per seed. A world a finish-path mutant drives into a state the
+gate's world cannot take (two closes for one hand) is counted as `broke` and named: F3 broke 26, 24 and 17 worlds.
+
+| Seed | Writer | W1 | W1_hand | **W1_act (O4)** | W1_nonred (O5) |
+|---|---|---|---|---|---|
+| 730 | shipped | 1,052 | 0 | **0** | 0 |
+| 730 | plant | 11,048 | 8,400 | **1,841** | 15,614 |
+| 730 | red-blind | 2,040 | 0 | **181** | 0 |
+| 730 | F2 | 0 | 0 | 0 | 0 |
+| 730 | F3 | 2,079 | 0 | 0 | 1,012 |
+| 731 | shipped | 1,220 | 0 | **0** | 0 |
+| 731 | plant | 10,727 | 8,035 | **1,822** | 15,072 |
+| 731 | red-blind | 1,857 | 0 | **151** | 0 |
+| 731 | F2 | 0 | 0 | 0 | 0 |
+| 731 | F3 | 2,728 | 0 | 0 | 996 |
+| 20261118 (fresh) | shipped | 1,122 | 0 | **0** | 0 |
+| 20261118 (fresh) | plant | 10,497 | 7,549 | **1,737** | 14,234 |
+| 20261118 (fresh) | red-blind | 1,956 | 0 | **156** | 0 |
+| 20261118 (fresh) | F2 | 0 | 0 | 0 | 0 |
+| 20261118 (fresh) | F3 | 2,381 | 0 | 0 | 856 |
+
+**As pre-registered, on every seed:**
+- **P1 HOLDS:** shipped W1_act = 0.
+- **P2 HOLDS:** the plant and red-blind W1_act are both > 0.
+- **Q1 HOLDS:** red-blind W1_nonred = 0, so O5 is blind to it, as step 3 argued.
+- **Q2 HOLDS:** F2 and F3 leave W1_act at 0, so O4 does not see the finish path. F1 was not run: in these worlds a
+  CLOSED verdict closes the hand in the same act, so it has no reach. That is stated, not faked.
+
+By the decision rule, O4 goes to Hussain as recommended.
+
+**Two findings the pre-registration did not name, declared POST HOC:**
+1. **O5 catches F3** (1,012, 996 and 856) where O4 reads 0, and O5 reads 0 on shipped. So O4 AND O5, both gated,
+   separate the plant, red-blind and F3 from shipped. That is Lamport's objection partly answered by a measurement.
+   It was not pre-registered, so if it is chosen it needs its own pre-registration before it gates.
+2. **F2 drives W1 as registered to 0.** A finish path that never re-busies a red close reads GREEN on the gate as
+   registered today. No grading here can see F2: it removes the very states the rule is about. F2 is a stated
+   limit of every option, and it belongs to the finish path's own tests (CL-667's), not to this gate.
+
+**Agreement:** the measurement, the simulation (three seeds, fresh included) and the sources agree that O4 is a sound
+and sufficient gate for the WRITER. They disagree only on the finish path, where the data now shows O5 covers F3
+and nothing covers F2.
+
+**THE ASK (one, through amos-assistant):**
+- (a) O4: re-register mc_cl730_one_hand as v2, gating W1_act = 0 on the shipped writer, with the plant and
+  red-blind > 0. W1 and G3 stay reported, and F2 and F3 are a recorded arm. **Recommended**, as the pre-registered
+  option that held.
+- (b) O4 + O5 both gated. O5 adds F3, but it is post hoc, so it needs its own pre-registration first.
+- (c) O1, accept the RED as it is (not recommended: no signal).
