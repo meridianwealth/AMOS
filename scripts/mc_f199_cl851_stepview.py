@@ -83,7 +83,11 @@ def walk(n, seed):
 
 
 
-m = types.SimpleNamespace(FutureRead=FutureRead, StepView=StepView, _base=_base, walk=walk)
+# RE-POINTED at the build (F199 / CL-851, as bae1fd7b pre-registered): the view under test is the
+# SHIPPED adaptive_apex/research/stepping_view.py; the carried copy above stays for the record of
+# the runs made on blob ef4d4278 (d4ae7816, bc40ad9a).
+from adaptive_apex.research import stepping_view as _sv          # noqa: E402
+m = types.SimpleNamespace(FutureRead=_sv.FutureRead, StepView=_sv.StepView, _base=_sv.base_of, walk=walk)
 
 R24 = {
     "question": ("CL-851: does a stepping view (O7) hide future candles from every shipped family at "

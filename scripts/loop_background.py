@@ -92,6 +92,7 @@ from adaptive_apex.research import performance_profile as _pp  # noqa: E402
 from adaptive_apex.research import creation_route as _rt      # noqa: E402
 from adaptive_apex.research.data_gate import (        # noqa: E402
     MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 #: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
 #: like the held book; each is a REPORT the loop carries, never a gate.
@@ -448,7 +449,7 @@ def _g4_disaggregate(family, params, series, cost, held_map, inst_key, interval,
         fn = rs.SINGLE[family]
         pos, positions = 0, {}
         for i in range(rs.WARMUP, len(series)):
-            pos = fn(series, i, params, pos)
+            pos = fn(_StepView(series, i), i, params, pos)
             positions[i] = pos
         if fill_plan is not None:
             positions = {i: positions.get(i - 1, 0)
@@ -2434,7 +2435,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         elif i + 1 <= _dev_last and _fpath[i - 1] and _fpath[i]:
             _timing.append((series[i][0], float(pos),
                             math.log(_fpath[i] / _fpath[i - 1])))
-        nxt = fn(series, i, candidate, pos)
+        nxt = fn(_StepView(series, i), i, candidate, pos)
         if nxt:
             run += 1
         elif run:
@@ -4186,7 +4187,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         fn = rs.SINGLE[family]
         pos, posmap, flips = 0, {}, 0
         for i in range(rs.WARMUP, len(series)):
-            nxt = fn(series, i, candidate, pos)
+            nxt = fn(_StepView(series, i), i, candidate, pos)
             if nxt != pos:
                 flips += 1
             pos = nxt

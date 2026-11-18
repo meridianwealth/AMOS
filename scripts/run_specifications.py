@@ -80,6 +80,7 @@ from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
 )
 from scripts.build_conviction_register import load as load_register, save
 from adaptive_apex.research.holdout import boundary_for_dated
+from adaptive_apex.research.stepping_view import StepView as _StepView, base_of as _base_of  # F199 / CL-851 (a)
 
 SPEC_FILE = REPO / "data" / "specifications" / "section_e_library_2026-08-25.json"
 PRICES = (REPO / "artifacts" / "gtaa5_basket_prices_raw.csv",
@@ -632,6 +633,7 @@ def _vrp_path(s, p):
     call, more than the rule's own bar). A miss calls `load_aux`, as before.
     **The limit:** a VIX dict edited IN PLACE is not seen. The store's
     writers never do that."""
+    s = _base_of(s)        # F199 / CL-851: a DECLARED whole-series reader (causal, proven)
     name = p.get("vix", "vix")
     slot = _series_slot(_VRP_CACHE, s, VRP_CACHE_SERIES)
     hit = slot.get(name)
@@ -1226,6 +1228,7 @@ def _ema(s, i, n, cache={}):
     standing loop no longer grows it with every series it ever sees. The
     rule lives in `_series_slot`, shared with `_vrp_path` since F158 / CL-655.
     """
+    s = _base_of(s)        # F199 / CL-851: a DECLARED whole-series reader (causal, proven)
     slot = _series_slot(cache, s, EMA_CACHE_SERIES)
     got = slot.get(n)
     if got is None:
@@ -1828,7 +1831,7 @@ def single_returns(per, family, params, cost, fills=None) -> list:
     for t, s in per.items():
         pos, seq = 0, {}
         for i in range(WARMUP, len(s)):
-            pos = fn(s, i, params, pos)
+            pos = fn(_StepView(s, i), i, params, pos)
             seq[i] = pos
         # R-CL521-2/3: a decision that fills later than its next bar, or not at
         # all, is carried to where it fills (no plan it does not touch moves)
@@ -2102,12 +2105,12 @@ def trades_for(per, ticker, family, params, cost, fill_path=None, plan=None):
     if plan is not None and plan.fill_bar:
         walk, seq = 0, {}
         for i in range(WARMUP, len(s)):
-            walk = fn(s, i, params, walk)
+            walk = fn(_StepView(s, i), i, params, walk)
             seq[i] = walk
         decided = plan.retimed(seq).positions
     pos, trades, entry = 0, [], None
     for i in range(WARMUP, len(px)):
-        nxt = decided.get(i, 0) if decided is not None else fn(s, i, params, pos)
+        nxt = decided.get(i, 0) if decided is not None else fn(_StepView(s, i), i, params, pos)
         if nxt and not pos:
             entry = i
         elif pos and not nxt and entry is not None:

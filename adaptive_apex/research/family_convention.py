@@ -43,6 +43,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 #: R1, the ruled bar (addendum 1075 (iii)).
 BAR_T = 3.0
@@ -197,7 +198,7 @@ def member_year_sharpes(series: Sequence, fn: Callable, params: Mapping, warmup:
         r = math.log(series[i][1] / series[i - 1][1])
         by[int(series[i][0][:4])].append((r if pos else 0.0) - (cost / 2 if pos != held else 0.0))
         held = pos
-        pos = fn(series, i, params, pos)
+        pos = fn(_StepView(series, i), i, params, pos)
     out = {}
     for y, v in by.items():
         if len(v) >= MIN_BARS_IN_YEAR:

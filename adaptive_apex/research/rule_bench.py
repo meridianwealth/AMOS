@@ -63,6 +63,9 @@ def positions(fn: Callable, s: Sequence, p: Mapping, *, warmup: int = 252,
     """The rule's long/flat path from `warmup`: 1 held, 0 flat, the engine's own loop."""
     pos, out = 0, []
     for i in range(warmup, len(s) if upto is None else upto):
+        # F199 / CL-851: the DETECTOR steps the rule on the WHOLE series on purpose. Its job is to
+        # learn whether the rule WOULD read the future; a view would hide that from it. Declared in
+        # tests/test_f199_stepping_view.py's census.
         pos = fn(s, i, p, pos)
         out.append(1 if pos else 0)
     return out

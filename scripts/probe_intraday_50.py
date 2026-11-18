@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO))
 
 import yaml                                            # noqa: E402
 import scripts.run_specifications as rs                # noqa: E402
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 RT = 0.0160          # kraken v2, 80bps/side, cost registry
 FAMILIES = ("ma_cross", "ts_momentum", "breakout", "rsi_reversion",
@@ -85,7 +86,7 @@ def cell(series, fam, bars_per_year):
     for i in range(rs.WARMUP, len(series)):
         if pos:
             gross += math.log(series[i][1] / series[i - 1][1])
-        nxt = fn(series, i, cand, pos)
+        nxt = fn(_StepView(series, i), i, cand, pos)
         if nxt != pos:
             flips += 1
         pos = nxt

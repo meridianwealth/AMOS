@@ -70,6 +70,7 @@ from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
 )
 from scripts.build_conviction_register import load as load_register, save
 from scripts.classify_testability import classify
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 BASKET_CSV = REPO_ROOT / "artifacts" / "gtaa5_basket_prices_raw.csv"
 PROXY_CSV = REPO_ROOT / "artifacts" / "asset_class_proxies.csv"
@@ -311,7 +312,7 @@ def portfolio_returns(per, family, params):
     for t, s in per.items():
         pos, seq = 0, {}
         for i in range(WARMUP, len(s)):
-            pos = fn(s, i, *params, pos)
+            pos = fn(_StepView(s, i), i, *params, pos)
             seq[i] = pos
         positions[t] = seq
     for i in range(WARMUP, n_bars):

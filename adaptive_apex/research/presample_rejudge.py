@@ -51,6 +51,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.research import holdout_discipline as hd
 from adaptive_apex.research import required_depth as rd
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 STATE_DIR = os.path.join("data", "loop_state")
 PASSES = os.path.join(STATE_DIR, "bg_passes.jsonl")
@@ -139,7 +140,7 @@ def fixed_rule_trips(series: Sequence[Tuple[str, float]], fn, candidate,
     measurement (its positions loop at the candidate line), on this series."""
     pos, flips, n = 0, 0, 0
     for i in range(warmup, len(series)):
-        nxt = fn(series, i, candidate, pos)
+        nxt = fn(_StepView(series, i), i, candidate, pos)
         if nxt != pos:
             flips += 1
         pos = nxt

@@ -101,6 +101,7 @@ from typing import Mapping, Optional, Sequence
 from adaptive_apex.research.holdout_reservation import Reservation
 from adaptive_apex.research.pilot_test import round_trips
 from adaptive_apex.testing.t1_paper import step_paper, step_paper_averaged
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 #: The level the permutation p is REPORTED against — KC4's ruled level, cited.
 PERMUTATION_LEVEL = 0.05
@@ -633,7 +634,7 @@ def judged_positions(family: str, params: Mapping, series: Sequence) -> list:
         return [float(path.get(series[i][0], 0.0)) for i in range(warm, len(series))]
     fn, pos, out = rs.SINGLE[family], 0, []
     for i in range(warm, len(series)):
-        pos = fn(series, i, dict(params), pos)
+        pos = fn(_StepView(series, i), i, dict(params), pos)
         out.append(pos)
     return out
 

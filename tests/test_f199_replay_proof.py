@@ -33,7 +33,11 @@ def _series(n=700, seed=58):
 
 
 def leak_next(s, i, p, pos):
-    return 1 if i + 1 < len(s) and s[i + 1][1] > s[i][1] else 0
+    """Since CL-851 (a) a rule's own series is a view and cannot reach bar i+1; the one route to
+    a future close left is a DECLARED whole-series reader (`base_of`), which only the proof sees."""
+    from adaptive_apex.research.stepping_view import base_of
+    b = base_of(s)
+    return 1 if i + 1 < len(b) and b[i + 1][1] > b[i][1] else 0
 
 
 def honest(s, i, p, pos):
@@ -45,8 +49,9 @@ def never(s, i, p, pos):
 
 
 def leak_aux(s, i, p, pos):
+    """Reads the aux row of the NEXT calendar day: a date leak no view of the series can hide."""
     aux = rs.load_aux()
-    d = s[i + 1][0] if i + 1 < len(s) else s[i][0]
+    d = (date.fromisoformat(s[i][0]) + timedelta(days=1)).isoformat()
     v, v0 = rs._aux_at(AUX, d, aux), rs._aux_at(AUX, s[i - 1][0], aux)
     return 1 if v is not None and v0 is not None and v > v0 else 0
 

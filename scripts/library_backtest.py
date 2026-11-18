@@ -56,6 +56,7 @@ from adaptive_apex.research.hansen_spa import (  # noqa: E402
 from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
     KC1_MULTIPLE, evaluate_kill_criteria,
 )
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 #: KC4's SPA parameters. **PRE-REGISTERED HERE, before any candidate's score
 #: was known to this script**, and chosen on published convention rather than
@@ -267,7 +268,7 @@ def positions(series, rule, params):
     fn = RULES[rule]
     out, pos = {}, 0
     for i in range(WARMUP, len(series)):
-        pos = fn(series, i, *params, pos)
+        pos = fn(_StepView(series, i), i, *params, pos)
         out[i] = pos
     return out
 

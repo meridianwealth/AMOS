@@ -72,6 +72,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -217,7 +218,7 @@ def judge(seed, families, trap_leak):
                 cand = best
             fn = rs.SINGLE[fam]; pos = 0; flips = 0; n = 0
             for i in range(rs.WARMUP, len(series)):
-                nxt = fn(series, i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
+                nxt = fn(_StepView(series, i), i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
             trips = (flips / n) if n else 0.0
             sid = f"S-PLANT-{code}-{fam[:6].upper()}{'-LEAK' if trap_leak else ''}"
             # CL-85 (F22, 2026-10-09): the redirect above is a denylist BY

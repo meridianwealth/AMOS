@@ -31,6 +31,7 @@ import json
 import math
 from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 TREND = ("breakout", "ma_cross", "ma_crossover", "ts_momentum")
 DELTA = -0.30            # step 3a's pre-registered decision delta
@@ -172,7 +173,7 @@ def compute(family: str, params: Mapping, window_start: str, window_end: str, pr
             cut = ser[:eb]
             pos, p = [], 0
             for i in range(warm, len(cut)):
-                p = fn(cut, i, dict(params), p)
+                p = fn(_StepView(cut, i), i, dict(params), p)
                 pos.append(p)
             sh, _, _ = engine(cut, pos, sb, eb, warm=warm, delta=DELTA, departed=sym in departed)
             if sh is not None:

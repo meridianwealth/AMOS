@@ -120,10 +120,20 @@ def test_the_step_raises_a_proposal_and_applies_nothing(tmp_path):
     import scripts.mc_cl50_convention_circuit as g
     data = {f"P{i}.US": g._series(100 + i) for i in range(10)}
 
+    # F199 / CL-851 (a, ruled): a rule is handed a stepping view and cannot read series[i+1]. The
+    # fixture's edge, a deliberate peek that makes OTHER worth MARKING, therefore comes from a
+    # date-keyed lookup of the test's own data, outside the view. The assertions are unchanged.
+    nxt = {}
+    for ser in data.values():
+        for (d0, c0), (_d1, c1) in zip(ser, ser[1:]):
+            nxt[(d0, c0)] = c1
+
     def rule(series, i, params, pos):
-        if params["k"] == "book" or i + 1 >= len(series):
+        if params["k"] == "book":
             return 1
-        return 1 if series[i + 1][1] > series[i][1] else 0
+        d, c = series[i]
+        n = nxt.get((d, c))
+        return 1 if n is None else (1 if n > c else 0)
     kw = _kw(tmp_path, data, rule)
     row = fc.step(run_on="2026-06-01", **kw)
     assert row["state"] == fc.MARKED and row["applied"] is False

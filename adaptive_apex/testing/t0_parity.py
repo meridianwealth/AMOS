@@ -39,6 +39,7 @@ import json
 import pathlib
 import tempfile
 from typing import Mapping, Optional, Sequence
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -228,7 +229,7 @@ def _rule_signals(family: str, params: Mapping,
     def _run():
         pos, out = 0, {}
         for i in range(rs.WARMUP, len(series)):
-            pos = fn(series, i, params, pos)
+            pos = fn(_StepView(series, i), i, params, pos)
             out[series[i][0]] = int(bool(pos))
         return out
 

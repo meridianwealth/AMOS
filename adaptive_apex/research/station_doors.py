@@ -51,6 +51,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import spec_ensemble as se
 from .holdout import boundary_for_dated
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 #: The plateau door's own minimum, `loop_background.judge_survivor`'s
 #: `if n >= 60` — read from there, restated here only so a station call and a
@@ -104,7 +105,7 @@ def member_positions(series: Sequence, fn: Callable, params: Mapping,
     rule — the walk `run_specifications.single_returns` makes."""
     pos, out = 0, []
     for i in range(warmup, len(series)):
-        pos = fn(series, i, params, pos)
+        pos = fn(_StepView(series, i), i, params, pos)
         out.append(pos)
     return out
 

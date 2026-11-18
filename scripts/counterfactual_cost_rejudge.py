@@ -50,6 +50,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import yaml                                                    # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 TOLL = re.compile(r"toll gate: (-?[\d.]+)bps/trip < ([\d.]+)x cost (\d+)bps")
 
@@ -266,7 +267,7 @@ def _one_cell_judged(cell):
         fn = rs.SINGLE[family]
         pos, posmap, flips = 0, {}, 0
         for i in range(rs.WARMUP, len(series)):
-            nxt = fn(series, i, candidate, pos)
+            nxt = fn(_StepView(series, i), i, candidate, pos)
             if nxt != pos:
                 flips += 1
             pos = nxt

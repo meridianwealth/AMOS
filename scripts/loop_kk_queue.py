@@ -80,6 +80,7 @@ from adaptive_apex.research.spawn import spawn               # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -148,7 +149,7 @@ def _positions(series, family, params):
     fn = rs.SINGLE[family]
     pos, seq = 0, {}
     for i in range(rs.WARMUP, len(series)):
-        pos = fn(series, i, params, pos)
+        pos = fn(_StepView(series, i), i, params, pos)
         seq[i] = pos
     return seq
 

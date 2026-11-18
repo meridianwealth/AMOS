@@ -110,6 +110,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import scripts.plant_strategies as ps  # noqa: E402  — generators and constants, imported not copied
+from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 REPO = ps.REPO
 PLANTS = ps.PLANTS
@@ -280,7 +281,7 @@ def judge(seed, level, families):
             _, cand = rs.GRIDS[fam]
             fn = rs.SINGLE[fam]; pos = 0; flips = 0; n = 0
             for i in range(rs.WARMUP, len(series)):
-                nxt = fn(series, i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
+                nxt = fn(_StepView(series, i), i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
             trips = (flips / n) if n else 0.0
             sid = f"S-PLANT{level}-{code}-{fam[:6].upper()}"
             # CL-85 (F22, 2026-10-09): refuse and record any write outside
