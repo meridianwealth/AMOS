@@ -2166,7 +2166,7 @@ CLUSTERS = (
     Cluster(
         key="F199-PIT-REPLAY-PROOFS",
         mechanism="`research/pit_replay.py` `replay_judged` and its one caller in `scripts/loop_background.py`: the replay through the paper engine is wired record-only (CL-721) but proves nothing it claims: `timing_skill` (the per-replay permutation) has no production caller so every row carries timing None, `candidate_basis` is a literal the caller declares, `admissibility` never receives the family-fix date or map version, and the universe half (`prospecting/departures.py`) has no caller, so a replay trades survivors only",
-        rows=("57", "58", "59"),
+        rows=("57", "58", "59", "851"),
         founded_on=("57",),
         files=("adaptive_apex/research/pit_replay.py", "scripts/loop_background.py", "adaptive_apex/prospecting/departures.py"),
         tier=1,

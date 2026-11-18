@@ -2232,6 +2232,9 @@ FAULT_CLASS: Dict[str, str] = {
     # screening register and eligibility registry disagree on ISUS's identity
     # and verdict
     "CL-850": "K05",
+    # causality guard exists but is not applied to every family and the engine
+    # does not truncate
+    "CL-851": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
