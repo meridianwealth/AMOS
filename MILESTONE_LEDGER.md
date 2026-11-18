@@ -105475,3 +105475,38 @@ RULINGS: none.
 FILES. `tests/test_cost_coverage.py` (c4767934); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (fb441222); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (e6a47eb1); vault `05-build/open-items.md` (6bf6b401, ea1a796); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: the live-lane pins a change touches are run by no check before landing — ~~`CL-837 — logged, F140, owner A9`~~ (struck 2026-11-18, A4: not a tag form the close reads) `CL-837`
+
+## Addendum 1300 — F118-RELEASE-GATE-CLEARING, part 12: CL-631 FIXED, J8's cause located and its real leg rebuilt on ONE per-stem snapshot of the cache (session A7, worktree wt-A7, 2026-11-18)
+
+**The gap (R3), with its file and quote (R4).** Register row CL-631 quotes the promote dry-run of 8a6c5729 (record cd515439d2a79329): *"AssertionError: [('kept_on_ohlcv', 'AMD_US')] assert 'FAIL' == 'PASS'"*. The failing test is `tests/test_cl279_money_path_source.py`, its real leg `scripts/mc_cl279_money_path_source.py` `real_leg`. The leg read the live cache at several instants: the census first, then each reader re-opened the live files. It kept none of the bytes it judged. My note of 2026-11-16 left the cause open.
+
+**The cause (R4 step 1, our own cached data).** The cache's vintage logs give the timeline. 8a6c5729 was committed at 2026-11-10T23:56:57Z. Until 2026-11-11T00:20:12Z, `AMD_US_ohlcv` (digest 90d07cfe7b2d0c13, the row's own) and `AMD_US_daily` both ended 2026-11-09, a TIE kept on `_ohlcv`. At 00:20:12Z the daily refresh extended `_daily` to 2026-11-10. A run straddling that write produces exactly the logged failure:
+- the census lists AMD_US as kept;
+- the old loader reads `_ohlcv` (through 11-09);
+- the resolver now chooses `_daily` (through 11-10).
+
+The shape is reproduced twice: in a scratch cache cut from AMD's real files, and in-process by the plant below, on HEAD. A true parse divergence is excluded: a scan of every live `_ohlcv` file finds no non-day date, no `None` and no empty adjusted close, and the pre-2026 block digests did not move. The CL-259 premise that nothing refreshes `_ohlcv` is a stale document (F14's writer, 2c2c6f8e). It grounds no ruling this build touches.
+
+**Built (957691b1).**
+- **One snapshot per stem.** `_StemSnapshots` copies each candidate file and its sidecar through `market_data.read_pair` (CL-359): one pair-lock acquisition, the pair checked. The registry leg and J8 read only that copy. The break-test found my first cut duplicating `read_pair` with plain reads, which could tear a pair; the build reuses it.
+- **Named bytes.** Every judged file is named by the digest the vintage log records, with its pair state.
+- **Moved stems are named, not judged.** A stem a writer moves between the census and its copy goes into `moved_during_read`.
+- **A failing leg keeps its snapshot**, in `snapshot_kept`.
+- **Byte-identity by the record's own digest.** A NaN bar no longer reads unequal to itself under `==`. J8's pre-registered text (R-CL279-money-path-source.md §0, *"read byte-identically to the old reader"*) and the CL-279 ruling are unchanged.
+- **`measure_cl279_before_after.census(cache=None)`** reads the cache it is handed, no longer always its own tree's.
+
+**What it does that the check does not require.** A J8 FAIL is now about the readers, never the clock. It names the bytes it judged and keeps them on failure, which CL-631 never had. A stem moved mid-run is visible.
+
+**Proof.**
+- **Plants on HEAD's scripts.** The mid-read daily write reads RED, `[('kept_on_ohlcv', 'BBB_US')]`. The NaN tie reads RED, `[('kept_on_ohlcv', 'AAA_US')]`. The twin reads GREEN. All three are GREEN after the build.
+- **Live stores, read-only:** J8 PASS, 49 registry rows, 394 kept stems, 0 moved. 869 pairs read: 864 AGREE, 5 NO_DIGEST. 54.8 s, against HEAD's 40.5 s.
+- **Gate,** through `tools/worktree.py gate` on this tree: GREEN rc 0 in 113.7 s, J1-J8 0 fails on 11, 7 and 20261017, `J8 PASS []`. Nightly it read 69.9-74.9 s, inside CL-562's 7230 s budget.
+- **Focused:** 11 collected, 11 passed (8 before plus 3 new; 3 live-lane deselected as before).
+- **Note:** `research/R-CL631-j8-one-snapshot.md` (957691b1).
+
+**Learn (drill step 23).** My 11-16 note skipped part of R4 step 1. It called the failing bytes untestable without reading the vintage logs, which carry each fetch's digest, last bar and time. A cache-file question routes to the cache's vintage logs (the `vintages` folder beside the cache files) before it is called unreproducible.
+
+LEFTOVERS: CL-631's carried J8 entry in config/promotion_carried.json retires at the fold, after a promotion reads it GREEN — `CL-631`
+
+RULINGS: none owed. CL-631 reads eng, no. A gate's real leg and its census helper; J8's criterion unchanged; no number in a decision path.
+FILES: scripts/mc_cl279_money_path_source.py; scripts/measure_cl279_before_after.py; tests/test_cl279_money_path_source.py; research/R-CL631-j8-one-snapshot.md; MILESTONE_LEDGER.md
