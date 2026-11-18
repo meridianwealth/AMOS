@@ -76,6 +76,38 @@ _ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 _WITHDRAWN = re.compile(r"\bwithdrawn\b", re.I)
 _MADE = re.compile(r"self[- ](ruled|resolved)|provisionally applied|RESOLVED-PROVISIONAL", re.I)
 _NEGATED = re.compile(r"\bnone\b[^.;]{0,20}\bself[- ]resolved", re.I)
+#: CL-105: a negator governs a self-resolution only when it stands within four PLAIN words of it ("Nothing was
+#: self-resolved", "no ruling was needed or self-resolved", "not self-resolved", "No self-resolved ruling").
+#: A parenthesis or other punctuation breaks the chain, so addendum 1090's "(..., not holidays) and R-F89-2
+#: (...) self-resolved" stays a provisional. Measured on the ledger 2026-11-18: the old rule counted 16
+#: negated lines as waiting provisionals (research/R-CL105-presentation-route.md section 7)
+_NEAR_NEGATOR = re.compile(r"\b(?:no|none|nothing|not|neither|nor)\b(?:[ ,]+[\w'-]+){0,4}[ ,]*$", re.I)
+
+
+def made_provisional(line: str) -> bool:
+    """CL-105: does this RULINGS text MAKE a self-resolution? True when any occurrence of the making words is
+    not governed by a near negator (the old `_NEGATED` rule is kept as one case of it)."""
+    if _NEGATED.search(line):       # kept a hard veto: 722, 1070, 1096 say "every self-resolved ... ratified;
+        return False                # none self-resolved" (measured 2026-11-18, the note's section 11)
+    return any(not _NEAR_NEGATOR.search(line[:m.start()]) for m in _MADE.finditer(line))
+
+
+#: CL-105 (addendum 718, clause 2): a provisional that has been researched AND break-tested stands as built,
+#: IN FORCE, AWAITING PRESENTATION. The block must NAME its break test: a gate script path, or a "Break test"
+#: heading or bold lead. The bare word "break-tested" is a claim, not a test, and reads UNTESTED: asked, and
+#: its session owes the break test (718: "since theyve gon through research and break testing" is the condition)
+IN_FORCE, UNTESTED = "IN_FORCE", "UNTESTED"
+#: Each form below is one the ledger uses to carry a break test's EVIDENCE (measured on addenda 1096-1305,
+#: 2026-11-18, the note's section 11): a gate script; a heading or bold lead; "Break test:" with its result;
+#: "break-tested (400 worlds ...)" with its measure; "the break test dropped/found ..." with its finding
+_BREAK_TEST = re.compile(r"scripts/mc_\w+\.py|^\W*Break[- ]test|^#+[^\n]*\bbreak[- ]test|\bBreak[- ]test\s*:"
+                         r"|\bbreak[- ]tested\s*\(\s*\d|\bthe break[- ]test (?:dropped|found|broke|showed|moved|"
+                         r"passed|failed)\b", re.I | re.M)
+
+
+def standing(block: str) -> str:
+    """CL-105: the 718 standing of a waiting provisional, read from its own record's text."""
+    return IN_FORCE if _BREAK_TEST.search(block or "") else UNTESTED
 #: past tense only: "his confirm" and "proposed for confirm" are the WAITING
 #: noun (both on the live ledger, at R-18 and R-24, and both read as settled
 #: by the first form of this rule — the dangerous direction, hiding a ruling
@@ -94,6 +126,7 @@ class Provisional:
     source: str          # "build_order" | "ledger"
     made_on: Optional[str]
     text: str
+    standing: str = "UNTESTED"   # CL-105: IN_FORCE when its own block names a break test (`standing`)
 
 
 def _ids_in(text: str) -> Set[str]:
@@ -154,11 +187,37 @@ def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List
         if not m:
             continue
         line = " ".join(m.group(1).split())
-        if not _MADE.search(line) or _NEGATED.search(line):
+        if not made_provisional(line):
             continue
         if _ids_in(line) & known:
             continue
-        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300]))
+        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body)))
+    return out
+
+
+#: CL-105: ONE act ratifying every provisional up to a bound. Addendum 1096: "every self-resolved provisional
+#: on the ledger through addendum 1095 RATIFIED"; addendum 722's header: "EVERY self-resolved provisional
+#: ruling on record RATIFIED ... of 48 addenda from 581 to 712". The bound is the act's own: "through
+#: addendum N", else "from A to N", else the act's own number less one
+_BLANKET = re.compile(r"\bevery self[- ]resolved provisional\b[^\n]{0,240}?\bratified\b", re.I)
+_THROUGH = re.compile(r"\bthrough addendum (\d+)", re.I)
+_FROM_TO = re.compile(r"\bfrom (\d+) to (\d+)\b")
+
+
+def blanket_bounds(ledger_text: str) -> List[Tuple[int, int]]:
+    """(the act's addendum, the highest addendum it ratifies) for every blanket ratification on the ledger.
+    Read from the act's header line and its RULINGS paragraph only, so a later sentence QUOTING one is not one."""
+    out = []
+    for n, body in _addenda(ledger_text):
+        head = body.strip().splitlines()[0] if body.strip() else ""
+        m = _RULINGS_LINE.search(body)
+        for text in (head, " ".join(m.group(1).split()) if m else ""):
+            if not _BLANKET.search(text):
+                continue
+            t, ft = _THROUGH.search(text), _FROM_TO.search(text)
+            bound = int(t.group(1)) if t else int(ft.group(2)) if ft else n - 1
+            out.append((n, min(bound, n - 1)))
+            break
     return out
 
 
@@ -233,22 +292,31 @@ def _age(made_on: Optional[str], run_on: str) -> Optional[int]:
 
 
 def assess(run_on: str, *, build_order_text: str, ledger_text: str,
-           queue_items: Sequence[object], tickets: Sequence[dict]) -> dict:
+           queue_items: Sequence[object], tickets: Sequence[dict],
+           presented: Optional[Set[str]] = None) -> dict:
     bo = build_order_provisionals(build_order_text)
     led = ledger_provisionals(ledger_text, [p.id for p in bo])
+    blankets = blanket_bounds(ledger_text)
     rows = []
     for p in bo + led:
         state = _ticket_state(tickets, p.id)
+        n = int(p.id.split("-")[1]) if p.source == "ledger" else None
         settled = state in ("ACCEPT_DEFAULT", "OTHER", "ALREADY_RULED", "SESSION") \
+            or (n is not None and any(n <= bound < act for act, bound in blankets)) \
             or confirmed_in_ledger(ledger_text, p)
+        # CL-105 (addendum 718): on the generated presentation list (rulings.presentation_list) is in front of
+        # the assistant without being asked on the phone. `presented` is that list's ids, READ, so an item the
+        # list drops is invisible here; without it (a pure call) the list's own rule stands in
+        on_list = (p.id in presented) if presented is not None else p.standing == IN_FORCE
         rows.append({"id": p.id, "source": p.source, "made_on": p.made_on,
-                     "age_days": _age(p.made_on, run_on), "ticket": state,
-                     "settled": settled, "visible": settled or _visible(queue_items, p.id)})
+                     "age_days": _age(p.made_on, run_on), "ticket": state, "standing": p.standing, "text": p.text,
+                     "settled": settled, "visible": settled or on_list or _visible(queue_items, p.id)})
     waiting = [r for r in rows if not r["settled"]]
     invisible = [r for r in waiting if not r["visible"]]
+    untested = [r for r in waiting if r["standing"] != IN_FORCE]
     answered = [r for r in rows if r["ticket"] in ("ACCEPT_DEFAULT", "OTHER")]
     overturned = [r for r in answered if r["ticket"] == "OTHER"]
-    return {"rows": rows, "waiting": waiting, "invisible": invisible,
+    return {"rows": rows, "waiting": waiting, "invisible": invisible, "untested": untested,
             "answered": len(answered), "overturned": len(overturned)}
 
 
@@ -263,7 +331,7 @@ def receipt_from(run_on: str, a: dict, shadow: bool = False) -> CheckReceipt:
     oldest = f"oldest {max(ages)} days" if ages else "no dated provisional"
     rate = (f"overturn {a['overturned']} of {a['answered']} answered"
             if a["answered"] else "overturn rate UNMEASURED — no provisional answered at a sitting yet")
-    if inv:
+    if inv:     # the question is what the sitting can SEE; UNTESTED ones are named below, not graded (CL-105)
         outcome = "AMBER"
         head = (f"{len(inv)} of {len(w)} provisionals awaiting confirm are INVISIBLE to the sitting "
                 f"({oldest}): " + ", ".join(_fmt(r) for r in inv[:30])
@@ -271,6 +339,10 @@ def receipt_from(run_on: str, a: dict, shadow: bool = False) -> CheckReceipt:
     else:
         outcome = "GREEN"
         head = f"{len(w)} provisionals awaiting confirm, every one in front of the sitting ({oldest})"
+    shown = [r for r in w if r.get("standing") == IN_FORCE]
+    un = a.get("untested", [])
+    head += (f" || {len(shown)} IN FORCE on the presentation list (addendum 718); {len(un)} UNTESTED, asked, "
+             f"their sessions owe the break test" + (": " + ", ".join(_fmt(r) for r in un[:30]) if un else ""))
     detail = (f"{head} || {rate} || HALT-class acts without a ruling: SKIPPED — the HALT list is "
               f"X24's, unratified || sitting cap K: unruled (X24)")
     if shadow and outcome == "AMBER":
@@ -294,5 +366,6 @@ def interval_receipt(run_on: str, repo: str = ".", vault: Optional[str] = None,
                build_order_text=open(bo_path, encoding="utf-8", errors="replace").read(),
                ledger_text=open(led_path, encoding="utf-8", errors="replace").read(),
                queue_items=_r.queue(repo, vault, exclude_ticketed=False),
-               tickets=_r.tickets(repo))
+               tickets=_r.tickets(repo),
+               presented={p["id"] for p in _r.presentation_list(repo, vault, run_on=run_on)})
     return receipt_from(run_on, a, shadow=shadow)

@@ -1993,6 +1993,16 @@ NON_RECORD_SITES = {
         '(snap / "MILESTONE_LEDGER.md").write_text(text, encoding="utf-8")':
             'a snapshot of the ledger under the mkdtemp tmp (tmp/l3), never the repo ledger or the artifacts folder',
     },
+    'mc_cl105_presentation_route.py': {
+        '(repo / "MILESTONE_LEDGER.md").write_text(ledger, encoding="utf-8")':
+            "a world's seeded ledger written into the TemporaryDirectory of main (_estate), never the repo ledger",
+        '(repo / "data" / "health" / f).write_text("", encoding="utf-8")':
+            "an empty health store of a world's estate under the TemporaryDirectory (_estate), never a live store",
+        '(vault / "05-build" / "open-items.md").write_text(HEADER, encoding="utf-8")':
+            "a world's register header under the TemporaryDirectory (_estate), never the vault",
+        '(vault / "05-build" / "health-checker-closure-build-order.md").write_text("# build order\\n", encoding="utf-8")':
+            "a world's empty build order under the TemporaryDirectory (_estate), never the vault",
+    },
     'mc_cl255_census_reach.py': {
         'Plants: a writer in tools/ or adaptive_apex/; Path.open("w"); shutil.copy and':
             "the module docstring's prose naming the write forms the gate plants, never executed",

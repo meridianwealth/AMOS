@@ -848,6 +848,8 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
     text = open(path, encoding="utf-8", errors="replace").read()
     parts = re.split(r"^## Addendum (\d+)", text, flags=re.M)
     carried = _fault_log_carries(vault)
+    from adaptive_apex.health import governance_interval as _gi
+    blankets = _gi.blanket_bounds(text)         # CL-105: 722 and 1096 ratified every provisional to a bound
     out: List[Item] = []
     seen: set = set()
     pos = len(parts[0])
@@ -865,8 +867,16 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
             continue
         first = RULINGS_LINE.search(body)
         legacy = _legacy_routes(first.group(1).strip() if first else "")
+        # CL-105 (addendum 718): a provisional whose block NAMES its break test stands as built, IN FORCE,
+        # AWAITING PRESENTATION: it goes on `presentation_list`, never asked here. One a blanket act ratified
+        # (722, 1096) is settled and asked by no reader. This only REMOVES asks: an UNTESTED provisional is
+        # asked only where the old reader asked it (CL-196's pin, never newly asked); every other one is on
+        # the presentation list as UNTESTED and named by I52, which keeps the phone free of new sends
+        ratified = any(n <= bound < act for act, bound in blankets)
+        asks_provisional = not ratified and _gi.standing(body) != _gi.IN_FORCE
         raises = [r for r in ledger_raises(para)
-                  if (r.kind == _LEDGER_OWED or legacy)                # CL-105: provisionals exactly as before
+                  if (r.kind == _LEDGER_OWED
+                      or (legacy and (r.kind != _LEDGER_PROVISIONAL or asks_provisional)))
                   and not _taken_in_place(r.text)
                   and not _item_retired(text, n, r.label)
                   and not (r.kind == _LEDGER_OWED and _carried_by_fault_log(r.text, carried))]
@@ -1059,6 +1069,30 @@ def session_scoreboard_text(repo: str = ".") -> str:
         pass
     lines = _AS.render_scoreboard(_AS.scoreboard(_AS.load(), half))
     return "session scoreboard:\n" + "\n".join(lines)
+
+
+def provisionals(repo: str = ".", vault: Optional[str] = None, *, run_on: str) -> List[dict]:
+    """CL-105: every provisional the record makes, each with its addendum-718 standing (IN_FORCE or UNTESTED),
+    whether a ticket, a later confirm or a blanket act (722, 1096) settled it, and its age on ``run_on``.
+    The ONE enumeration: I52 (`health/governance_interval.py`) reads the same function, so the sitting and
+    its check cannot disagree about what a provisional is."""
+    from adaptive_apex.health import governance_interval as _gi
+    vault = vault or DEFAULT_VAULT
+    led, bo = os.path.join(repo, "MILESTONE_LEDGER.md"), os.path.join(vault, _gi.BUILD_ORDER_REL)
+    read = lambda p: open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else ""
+    return _gi.assess(run_on, build_order_text=read(bo), ledger_text=read(led), queue_items=[],
+                      tickets=tickets(repo))["rows"]
+
+
+def presentation_list(repo: str = ".", vault: Optional[str] = None, *, run_on: str) -> List[dict]:
+    """CL-105 (addendum 718, clauses 1-2): the provisionals that wait on Hussain's word, oldest first, GENERATED
+    from the record. The assistant presents them in turn, through itself, never as a blocking ask. IN_FORCE
+    items stand as built meanwhile; UNTESTED ones are also on the phone queue, since their break test is owed.
+    Replaces the hand-kept research/R-ASSISTANT-PRESENTATION-LIST.md as the source (that file is a view)."""
+    rows = [r for r in provisionals(repo, vault, run_on=run_on) if not r["settled"]]
+    rows.sort(key=lambda r: (r["made_on"] or "9999", r["id"]))
+    return [{"id": r["id"], "standing": r["standing"], "made_on": r["made_on"], "age_days": r["age_days"],
+             "text": r["text"]} for r in rows]
 
 
 def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True,

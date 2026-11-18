@@ -105969,3 +105969,79 @@ LEFTOVERS: who receives a reopen when the closer is stopped, one ask through the
 RULINGS: none owed for CL-826 (eng, no). CL-843's ask is not yet raised. PROVISIONAL: none.
 
 FILES. `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_cl826_correct_move.py` (eb57ace6); `research/R-CL818-826-843-dead-holders-and-move-correction.md`, `research/measure_cl818_dead_holder_gaps.py` (124010c6).
+
+## Addendum 1310 — F35 / CL-105 BUILT (session A9, worktree wt-A9): the sitting's reader now carries addendum 718's route. Each provisional has its standing read from its own block, the blanket ratifications 722 and 1096 are read, the phone stops asking what stands IN FORCE, and the presentation list is GENERATED from the ledger (2026-11-18)
+
+**Gap (R3).** No reading of the record gave a provisional its addendum-718 standing or put it where 718
+routes it. Without one: the phone queue asked 5 ledger provisionals as if they blocked work, all of them
+ratified by addendum 1096 since. I52 (`HC.governance.interval`, shadow) counted 17 negated RULINGS lines as
+provisionals and read neither blanket ratification, so it called 87 provisionals invisible when 74 of its
+121 "waiting" were already ratified. The assistant kept the real list by hand in
+`research/R-ASSISTANT-PRESENTATION-LIST.md`, last committed 2026-11-11 and citing nothing after addendum
+1130. **What the mechanism does that no check requires:** one enumeration, read by both the sitting and
+I52, so the two cannot disagree about what a provisional is. A blanket act settles everything up to its own
+stated bound. An IN_FORCE standing has to be earned: the block must NAME its break test in one of the
+evidence forms the ledger uses, and a bare "break-tested" claim reads UNTESTED.
+
+**The build.**
+- `adaptive_apex/health/governance_interval.py`:
+  - `made_provisional`: a negator within four plain words governs the making words, and the old
+    "none ... self-resolved" rule is kept as a hard veto;
+  - `standing`: IN_FORCE or UNTESTED;
+  - `blanket_bounds`: reads 1096's "through addendum N" and 722's "from A to N";
+  - `assess`: gains `standing`, `untested` and `presented` (the generated list, READ). An item the list
+    drops is therefore invisible to I52, which still reads AMBER on invisible only and names the UNTESTED
+    ones.
+- `adaptive_apex/alerts/rulings.py`:
+  - `provisionals` and `presentation_list`, generated and oldest first;
+  - `_ledger_items` stops asking IN_FORCE and blanket-ratified provisionals. It only REMOVES asks: an
+    UNTESTED provisional is asked only where the old reader asked it.
+
+**Break test (step 14), two refusals, both of this build's own first form.**
+- (1) It newly asked every unsettled UNTESTED provisional on the phone.
+  `tests/test_cl196_ledger_raises.py` `test_a_provisional_is_routed_exactly_as_before_never_newly_asked`
+  went red (592, 663), and section 4 of the note keeps new external sends out of this build. That design
+  is now the gate's `newly_asked` plant.
+- (2) I52 read AMBER on any UNTESTED provisional.
+  `tests/test_governance_interval.py` `test_every_provisional_in_front_of_the_sitting_reads_green` refused
+  it: I52's question is what the sitting can see.
+- Earlier, on the ledger (note section 11): the negation rule's first form admitted 722, 1070 and 1096 as
+  provisionals, and the standing reader's first form read 1140, 1161, 1173 and 1180 UNTESTED although each
+  names its break test. Both were fixed before the build.
+
+**Simulation.** `scripts/mc_cl105_presentation_route.py --run-on 2026-11-18`, seeds 7, 11 and the run
+date's ordinal, 900 worlds. GREEN: the shipped code fails 0 worlds on all six checks, and 6 of 6 plants
+read RED (failing worlds: negation ignored 725, bare claim admitted 376, IN_FORCE dropped 675, blanket
+unread 371, newly asked 554, standing ignored 793). Record:
+`artifacts/cl105_presentation_route/mc_cl105_2026-11-18.json`.
+
+**Measured on the live ledger after the build** (derived from data, this tree):
+- the phone queue goes from 186 items to 181;
+- the presentation list has 39 items, ADD-1100 to ADD-1278, all IN_FORCE, the oldest 12 days;
+- I52 reads GREEN, with 0 invisible and 0 untested.
+
+The hand view carries 2 of the 39 and misses 14 made by addendum 1145: a stale document, with the
+generated list as its source from now on (note section 12).
+
+**Proof.**
+- Plants: `tests/test_cl105_presentation_route.py`. On HEAD 9 collected, 8 RED and the one healthy twin
+  GREEN; 3 blanket plants were added before their build (12 collected, 2 RED and 1 twin GREEN). Now 12
+  collected, 12 passed.
+- Focused set (every test importing the sitting or I52, plus `tests/test_r24_proposal_legs.py`):
+  362 collected, 362 passed (18 files, -n 8, 314 s); the closure set is the nightly promotion's.
+
+RULINGS: none asked and none self-resolved. This builds addendum 718's route, which Hussain ruled on
+2026-10-15. It reads the two acts he has already ratified, 722 and 1096; it re-asks neither. The HALT
+classes are untouched.
+
+FILES: `adaptive_apex/health/governance_interval.py`; `adaptive_apex/alerts/rulings.py`; `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES: the gate's four temp-dir fixture writes);
+`tests/test_cl105_presentation_route.py` (new); `scripts/mc_cl105_presentation_route.py` (new);
+`artifacts/cl105_presentation_route/mc_cl105_2026-11-18.json` (new);
+`research/R-CL105-presentation-route.md` (sections 11 and 12); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- The fault log's own provisional cells (CL-76's) are outside the ledger enumeration. They stay asked on
+  the phone as before, so they are visible, but they are not on the generated list.
+  `LIMIT — fault-log provisional cells are asked, not listed`
+- A rule-against that comes back raises no rebuild row by itself (718 clause 4), as before.
+  `LIMIT — 718 clause 4 rebuild rows are the presenting session's act`

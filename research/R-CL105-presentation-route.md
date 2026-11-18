@@ -187,3 +187,55 @@ shown to match it (owed, step 15).
 filter; I52's `standing`, `untested` and list-visibility; `scripts/mc_cl105_presentation_route.py`
 (seeded ledgers with the blanket form planted); triangulation against the hand view. Then the claim and the
 commit, once amos-assistant lifts the HALT.
+
+## 12. Built, simulated, broken and triangulated (session A9, 2026-11-18 ~17:10Z, after the HALT lifted)
+
+**Sources, graded, grade first** (the same three as section 6, set out in the census's form; no new reading):
+
+| Grade | Source | Bearing on this build |
+|---|---|---|
+| A | Parasuraman & Manzey 2010, *Human Factors* 52(3) | batch acceptance raises omission errors: the generated list presents one at a time, each with its block |
+| A | Bainbridge 1983, "Ironies of automation", *Automatica* 19(6) | the overseer needs the evidence to overrule: an IN_FORCE item must NAME its break test, or it is UNTESTED |
+| A | Sheridan 2002, *Humans and Automation* (management by exception) | the other way: show the supervisor exceptions only. Taken for the phone (only removals), not for the list |
+
+**What was built.** `health/governance_interval.py`: `made_provisional` (the near-negator rule, with the old
+`_NEGATED` kept as a veto), `standing` (IN_FORCE when the block names its break test in one of the ledger's
+evidence forms), `blanket_bounds` (722 and 1096), and `assess` gains `standing`, `untested` and a READ of the
+presentation list (`presented`), so an item the list drops is invisible to I52. I52 still reads AMBER on an
+INVISIBLE provisional only; UNTESTED ones are named in its detail. (Its first form also read AMBER on any
+UNTESTED one; `tests/test_governance_interval.py` `test_every_provisional_in_front_of_the_sitting_reads_green`
+refused it: I52's question is what the sitting can SEE, and a new question is not this build's.)
+`alerts/rulings.py`: `provisionals` and `presentation_list` (generated,
+oldest first), and `_ledger_items` stops asking IN_FORCE and blanket-ratified provisionals.
+
+**Break-test finding (step 14), and the design changed because of it.** The first build also ASKED every
+unsettled UNTESTED provisional on the phone. `tests/test_cl196_ledger_raises.py`
+`test_a_provisional_is_routed_exactly_as_before_never_newly_asked` went red (592 and 663 newly asked). The
+pin is right: a new phone ask is the external send section 4 kept out of this build. Refined: the build
+only REMOVES asks. An UNTESTED provisional stays asked where the old reader asked it (612's form) and is
+otherwise on the presentation list as UNTESTED and named by I52's AMBER. My own twin, written this session and
+uncommitted, was rewritten to this design by function identity (12 collected before and after). The refused
+design is the gate's `newly_asked` plant.
+
+**Simulation.** `scripts/mc_cl105_presentation_route.py --run-on 2026-11-18`, seeds 7, 11 and the run date's
+ordinal, 300 worlds each (900): shipped fails 0 of 900 on all six checks; 6 of 6 plants RED (negation ignored
+725, bare claim admitted 376, IN_FORCE dropped from the list 675, blanket unread 371, newly asked 554, standing
+ignored 793 worlds failing). Record: `artifacts/cl105_presentation_route/mc_cl105_2026-11-18.json`. It misses
+no scenario the research covered: one-at-a-time presentation is the list's order, and evidence-before-standing
+is the `bare_claim_admitted` plant.
+
+**Measured on the live ledger after the build** (derived from data, this tree at 9af1181e + the build): the
+phone queue 186 -> 181 items; the five ledger provisionals it asked (612, 664, 766, 793, 945) leave, all
+ratified by 1096; CL-76 (a fault-log cell) stays, a LIMIT: the fault log's provisional cells are outside the
+ledger enumeration. Presentation list: 39 items, ADD-1100 to ADD-1278, all IN_FORCE, oldest 12 days. I52:
+GREEN, 0 invisible, 0 untested.
+
+**Triangulation (step 15).** The hand view `R-ASSISTANT-PRESENTATION-LIST.md` was last committed 2026-11-11
+(1ed32e8f) and cites no addendum after 1130. It carries 2 of the 39 (1103, 1118); 14 provisionals made by
+1145 are missing from it, the other 23 postdate it. The disagreement is a stale document (cause one of
+addendum 411's three), not a rule: the generated list is the record's own enumeration.
+
+**Agreement:** code, record and research agree on the route (718), on presenting each item with its evidence,
+and on keeping new asks off the phone. They disagreed on two things, each settled here: the hand view (stale,
+replaced by the generated list as the source) and this build's first form (it added phone asks; the CL-196
+pin and section 4 refused that, and the build only removes asks).
