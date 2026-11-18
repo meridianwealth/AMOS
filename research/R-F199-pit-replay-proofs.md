@@ -1410,3 +1410,53 @@ and identical positions, and the O4/O5 proof on it reads `moved = 0`.
 that covers it: untriggered signals → P4 and the UNSEEN families; history-API leak → P2;
 centred indicator / local extrema → P5; CBOE timing → P6 (DATE leak only). The O6 availability
 stamp has no plant and is stated as uncovered.
+
+### Step 4b — RESULTS (2026-11-18, session A1)
+
+**Gate:** `scripts/mc_f199_cl851_stepview.py`, run on the pre-registration of bae1fd7b. Records:
+`artifacts/f199_cl851/gate_seed851.json` (207 s) and `artifacts/f199_cl851/gate_seed20261118.json`
+(168 s). **GREEN on both seeds.** Each seed's run covers its own walk plus the real SPY (2,500 bars,
+2016-09-09..2026-08-20). Together the two runs cover the two pre-registered walks and the real
+series.
+
+- **I1 identity:** 258 checks per seed (129 family × grid points × 2 series), **0 differences, 0
+  errors.** No shipped family at any grid point moves under the view.
+- **I2 cost:** every family is within 4x and linear. The worst is ts_momentum at 2.39x and 2.69x.
+- **I3 census:** the two declared readers pass, and a planted undeclared reader is REFUSED.
+- **P1 next-bar, P2 end read, P4 rare peek:** RED in 20 of 20 worlds per seed, and twins GREEN in 20
+  of 20. P4 fired 51 to 96 times per world. **Stated:** that is not rare (a 2-sigma move on a
+  fat-free walk occurs at about 5% of bars, over 549 bars). The every-world requirement held, but
+  this plant does not test a leak firing once.
+- **P3 full-series normalisation:** RED in 16 of 16 leaking worlds; 4 of 20 worlds are VOID (the
+  plant did not leak there) and are reported, not counted. Twins GREEN in 20 of 20.
+- **P5 peeking declared cache:** the view saw it in 0 of 20, as designed. The O4 proof read RED in
+  20 of 20, and the twin proof GREEN in 20 of 20.
+- **P6 future aux row:** the price-only cut MISSED it in 20 of 20, and the O5 aux-aware cut read
+  RED in 20 of 20. Twins GREEN in 20 of 20. **This is the measured reason O5 must ride with O4.**
+- **P7 second-series peek:** with the leader passed WHOLE, the view MISSED it in 20 of 20. With the
+  leader VIEWED it is RED (neutralised) in 20 of 20, and twins GREEN.
+  **Overturn rule applied, as pre-registered:** the build views EVERY second series the engine
+  passes (leaders and basket members), not only the rule's own series.
+
+**One correction made during the run, recorded:** the first smoke run's P7 judge counted only a
+RAISE as RED. The pre-registration defines RED as a raise OR a neutralised leak, so the judge,
+not the criterion, was fixed before either record run.
+
+**Scenario coverage:**
+- untriggered signals → the view guards structurally (I1 shows 0 movement); the UNSEEN families
+  are guarded on price reads, and their cached and aux reads are proof-only;
+- history-API leak → P2;
+- centred indicator / local extrema → P5;
+- CBOE timing (a DATE leak) → P6.
+- **Uncovered and stated:** O6, aux availability stamps (whether a stored date is the date the
+  value became knowable). This is to be logged as its own row.
+- **Also not covered:** a leak that fires once (see P4).
+
+**RECOMMENDATION STANDS, widened by P7:** O7 is the one engine loop, and it views the rule's own
+series AND every second series. `_ema` and `_vrp_path` are the only declared whole-series
+readers, each with a per-fingerprint O4 proof that includes the O5 aux-aware cut. A census keeps
+the declared list closed. O6 is logged separately.
+
+**Is this Hussain's call?** His specification is a series that hides future candles and steps one
+bar at a time. O7 meets it except for the two declared causal caches, which compute on the whole
+series and are PROVEN rather than hidden. That exception is the decision, and it goes to him.

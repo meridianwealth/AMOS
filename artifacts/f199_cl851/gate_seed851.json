@@ -1,0 +1,489 @@
+{
+ "R24": {
+  "question": "CL-851: does a stepping view (O7) hide future candles from every shipped family at linear cost, and do O4/O5 prove the two declared whole-series readers and aux reads",
+  "plants": [
+   "P1 next-bar read s[i+1]",
+   "P2 end read s[-1]",
+   "P3 full-series max normalisation",
+   "P4 rare peek at s[i+1] after a >2 sigma past move",
+   "P5 declared whole-series cache that peeks (centred MA): O4 proof must read moved>0",
+   "P6 future aux row: O5 aux-aware cut must read moved>0, a price-only cut shown to miss",
+   "P7 second-series (leader) peek",
+   "I3 an undeclared whole-series reader: the census must refuse it"
+  ],
+  "green": [
+   "each plant's honest twin: no raise, identical positions, proof moved=0",
+   "I1 every shipped family at every grid point identical under O7"
+  ],
+  "same_path": "I1 and I2 run the shipped rs.SINGLE rules; plants run through the same view, the same rule_bench.causal and the same rs._aux_at the shipped rules read",
+  "prereg": "bae1fd7b"
+ },
+ "seed": 851,
+ "bars": 2500,
+ "real_span": [
+  "2016-09-09",
+  "2026-08-20"
+ ],
+ "I1": {
+  "checked": 258,
+  "bad": [],
+  "pass": true
+ },
+ "I2": {
+  "families": {
+   "abnormal_drop": {
+    "long": {
+     "whole_s": 0.0725,
+     "view_s": 0.1097,
+     "ratio": 1.51
+    },
+    "half": {
+     "whole_s": 0.0285,
+     "view_s": 0.0532,
+     "ratio": 1.87
+    },
+    "pass": true
+   },
+   "abnormal_fall_fx": {
+    "long": {
+     "whole_s": 0.0212,
+     "view_s": 0.0355,
+     "ratio": 1.67
+    },
+    "half": {
+     "whole_s": 0.0147,
+     "view_s": 0.0202,
+     "ratio": 1.37
+    },
+    "pass": true
+   },
+   "aux_extreme": {
+    "long": {
+     "whole_s": 0.2279,
+     "view_s": 0.2196,
+     "ratio": 0.96
+    },
+    "half": {
+     "whole_s": 0.1116,
+     "view_s": 0.0898,
+     "ratio": 0.8
+    },
+    "pass": true
+   },
+   "aux_trend": {
+    "long": {
+     "whole_s": 1.1177,
+     "view_s": 1.2858,
+     "ratio": 1.15
+    },
+    "half": {
+     "whole_s": 0.6133,
+     "view_s": 0.6177,
+     "ratio": 1.01
+    },
+    "pass": true
+   },
+   "bollinger_squeeze": {
+    "long": {
+     "whole_s": 2.3595,
+     "view_s": 3.3165,
+     "ratio": 1.41
+    },
+    "half": {
+     "whole_s": 1.2193,
+     "view_s": 1.636,
+     "ratio": 1.34
+    },
+    "pass": true
+   },
+   "breakout": {
+    "long": {
+     "whole_s": 0.0015,
+     "view_s": 0.003,
+     "ratio": 2.0
+    },
+    "half": {
+     "whole_s": 0.0007,
+     "view_s": 0.0015,
+     "ratio": 2.05
+    },
+    "pass": true
+   },
+   "dead_cat": {
+    "long": {
+     "whole_s": 0.0035,
+     "view_s": 0.0078,
+     "ratio": 2.24
+    },
+    "half": {
+     "whole_s": 0.0029,
+     "view_s": 0.0038,
+     "ratio": 1.31
+    },
+    "pass": true
+   },
+   "divergence": {
+    "long": {
+     "whole_s": 0.0142,
+     "view_s": 0.0246,
+     "ratio": 1.74
+    },
+    "half": {
+     "whole_s": 0.0085,
+     "view_s": 0.0111,
+     "ratio": 1.3
+    },
+    "pass": true
+   },
+   "hull_ma": {
+    "long": {
+     "whole_s": 0.0927,
+     "view_s": 0.1223,
+     "ratio": 1.32
+    },
+    "half": {
+     "whole_s": 0.0454,
+     "view_s": 0.0653,
+     "ratio": 1.44
+    },
+    "pass": true
+   },
+   "intraday_momentum": {
+    "long": {
+     "whole_s": 0.001,
+     "view_s": 0.0013,
+     "ratio": 1.39
+    },
+    "half": {
+     "whole_s": 0.0005,
+     "view_s": 0.0006,
+     "ratio": 1.2
+    },
+    "pass": true
+   },
+   "lead_lag": {
+    "long": {
+     "whole_s": 0.2676,
+     "view_s": 0.257,
+     "ratio": 0.96
+    },
+    "half": {
+     "whole_s": 0.1342,
+     "view_s": 0.1311,
+     "ratio": 0.98
+    },
+    "pass": true
+   },
+   "log_corridor": {
+    "long": {
+     "whole_s": 0.4018,
+     "view_s": 0.4481,
+     "ratio": 1.12
+    },
+    "half": {
+     "whole_s": 0.1649,
+     "view_s": 0.1849,
+     "ratio": 1.12
+    },
+    "pass": true
+   },
+   "low_vol_rank": {
+    "long": {
+     "whole_s": 0.0122,
+     "view_s": 0.011,
+     "ratio": 0.9
+    },
+    "half": {
+     "whole_s": 0.0041,
+     "view_s": 0.0063,
+     "ratio": 1.53
+    },
+    "pass": true
+   },
+   "ma_cross": {
+    "long": {
+     "whole_s": 0.0174,
+     "view_s": 0.0303,
+     "ratio": 1.74
+    },
+    "half": {
+     "whole_s": 0.0091,
+     "view_s": 0.0127,
+     "ratio": 1.4
+    },
+    "pass": true
+   },
+   "ma_crossover": {
+    "long": {
+     "whole_s": 0.0197,
+     "view_s": 0.0403,
+     "ratio": 2.04
+    },
+    "half": {
+     "whole_s": 0.0127,
+     "view_s": 0.0202,
+     "ratio": 1.6
+    },
+    "pass": true
+   },
+   "macd": {
+    "long": {
+     "whole_s": 0.0179,
+     "view_s": 0.0191,
+     "ratio": 1.07
+    },
+    "half": {
+     "whole_s": 0.0127,
+     "view_s": 0.0104,
+     "ratio": 0.82
+    },
+    "pass": true
+   },
+   "martingale_dca": {
+    "long": {
+     "whole_s": 0.0061,
+     "view_s": 0.0098,
+     "ratio": 1.62
+    },
+    "half": {
+     "whole_s": 0.0032,
+     "view_s": 0.0048,
+     "ratio": 1.49
+    },
+    "pass": true
+   },
+   "nr7_close": {
+    "long": {
+     "whole_s": 0.0014,
+     "view_s": 0.0018,
+     "ratio": 1.31
+    },
+    "half": {
+     "whole_s": 0.0008,
+     "view_s": 0.0009,
+     "ratio": 1.21
+    },
+    "pass": true
+   },
+   "opex_week": {
+    "long": {
+     "whole_s": 0.0032,
+     "view_s": 0.0037,
+     "ratio": 1.14
+    },
+    "half": {
+     "whole_s": 0.0015,
+     "view_s": 0.0018,
+     "ratio": 1.2
+    },
+    "pass": true
+   },
+   "rsi2_trend": {
+    "long": {
+     "whole_s": 0.055,
+     "view_s": 0.1001,
+     "ratio": 1.82
+    },
+    "half": {
+     "whole_s": 0.0271,
+     "view_s": 0.0597,
+     "ratio": 2.21
+    },
+    "pass": true
+   },
+   "rsi_reversion": {
+    "long": {
+     "whole_s": 0.0038,
+     "view_s": 0.0083,
+     "ratio": 2.15
+    },
+    "half": {
+     "whole_s": 0.0022,
+     "view_s": 0.0059,
+     "ratio": 2.73
+    },
+    "pass": true
+   },
+   "seasonality": {
+    "long": {
+     "whole_s": 0.0065,
+     "view_s": 0.009,
+     "ratio": 1.38
+    },
+    "half": {
+     "whole_s": 0.0026,
+     "view_s": 0.0059,
+     "ratio": 2.25
+    },
+    "pass": true
+   },
+   "stoch_rsi": {
+    "long": {
+     "whole_s": 0.0621,
+     "view_s": 0.1098,
+     "ratio": 1.77
+    },
+    "half": {
+     "whole_s": 0.0382,
+     "view_s": 0.0553,
+     "ratio": 1.45
+    },
+    "pass": true
+   },
+   "stretch_reversion": {
+    "long": {
+     "whole_s": 0.0071,
+     "view_s": 0.0077,
+     "ratio": 1.08
+    },
+    "half": {
+     "whole_s": 0.0039,
+     "view_s": 0.0047,
+     "ratio": 1.21
+    },
+    "pass": true
+   },
+   "ts_momentum": {
+    "long": {
+     "whole_s": 0.0002,
+     "view_s": 0.0005,
+     "ratio": 2.39
+    },
+    "half": {
+     "whole_s": 0.0001,
+     "view_s": 0.0003,
+     "ratio": 3.74
+    },
+    "pass": true
+   },
+   "vcp": {
+    "long": {
+     "whole_s": 0.0113,
+     "view_s": 0.0152,
+     "ratio": 1.34
+    },
+    "half": {
+     "whole_s": 0.0038,
+     "view_s": 0.0087,
+     "ratio": 2.28
+    },
+    "pass": true
+   },
+   "volume_spike": {
+    "long": {
+     "whole_s": 0.2689,
+     "view_s": 0.2449,
+     "ratio": 0.91
+    },
+    "half": {
+     "whole_s": 0.1075,
+     "view_s": 0.1047,
+     "ratio": 0.97
+    },
+    "pass": true
+   },
+   "vrp_timing": {
+    "long": {
+     "whole_s": 0.0013,
+     "view_s": 0.0016,
+     "ratio": 1.17
+    },
+    "half": {
+     "whole_s": 0.0013,
+     "view_s": 0.0008,
+     "ratio": 0.65
+    },
+    "pass": true
+   }
+  },
+  "bad": [],
+  "pass": true
+ },
+ "I3": {
+  "declared_pass": true,
+  "plant_refused": true,
+  "plant_undeclared": [
+   "_new_cache"
+  ],
+  "pass": true
+ },
+ "plants": {
+  "P1": {
+   "worlds": 20,
+   "void": 0,
+   "red": 20,
+   "twin_green": 20,
+   "pass": true,
+   "fired_per_world": null
+  },
+  "P2": {
+   "worlds": 20,
+   "void": 0,
+   "red": 20,
+   "twin_green": 20,
+   "pass": true,
+   "fired_per_world": null
+  },
+  "P3": {
+   "worlds": 20,
+   "void": 4,
+   "red": 16,
+   "twin_green": 20,
+   "pass": true,
+   "fired_per_world": null
+  },
+  "P4": {
+   "worlds": 20,
+   "void": 0,
+   "red": 20,
+   "twin_green": 20,
+   "pass": true,
+   "fired_per_world": [
+    81,
+    78,
+    72,
+    78,
+    84,
+    96,
+    66,
+    81,
+    87,
+    87,
+    69,
+    78,
+    75,
+    66,
+    81,
+    75,
+    78,
+    66,
+    78,
+    87
+   ]
+  },
+  "P5": {
+   "worlds": 20,
+   "red": 20,
+   "twin_green": 20,
+   "view_saw_it": 0,
+   "pass": true
+  },
+  "P6": {
+   "worlds": 20,
+   "red": 20,
+   "price_only_missed": 20,
+   "twin_green": 20,
+   "pass": true
+  },
+  "P7": {
+   "worlds": 20,
+   "missed_with_whole_leader": 20,
+   "red_with_viewed_leader": 20,
+   "twin_green": 20,
+   "pass": true,
+   "overturn_applies": true
+  }
+ },
+ "green": true,
+ "seconds": 207.0
+}
