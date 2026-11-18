@@ -980,3 +980,47 @@ Beyond those sites, one-instrument readers sit outside this file:
 - **(1)** R-1 S1, R-4 C-pool, R-6 G-member, R-3 T-joint and R-5 P-basket as above, with R-5's no-power limit and R-3's not-shown mechanism carried.
 - **(2) R-2 split by measured correlation: K-a for the US basket** (rho 0.285; admissible on both seeds; edge pass 0.21-0.28 against single 0.14). **The fx basket is REFUSED at the kill criteria and recorded, never judged**, because at its measured rho (-0.011) K-a loosens the ratified criteria by about 0.02-0.045 and K-b passes almost nothing. **This split is NOT what the pre-registered rule produces** (the rule picks one reading for every cell and split across the seeds). It is a recommendation made after seeing the results, from the cells at each basket's measured correlation, and it is marked as such. The alternative is K-b everywhere, which keeps the criteria, but the lane then passes about 1% of real edges.
 - **(3) Offered, not adopted:** a pre-registered larger-rep run at rho -0.011, B 2, to settle the fx cell; and a stronger R-5 plant.
+
+*Dated addition, 2026-11-18 (session A3), PART 2b SENT BACK and REDONE from step 3 (amos-assistant, relaying Hussain's rule).* **What was wrong:** steps 3 and 4 landed as ONE commit (be87b8c6), and the pre-registered script was changed after that commit (crash fix 4e536597). So the run of c74731dd was not on the bytes that were pre-registered, and step 3 had no commit of its own. **What stands:** steps 1 (7c07a50f) and 2 (af438bfe) are unchanged. **What is superseded:** the step-3 text and the pre-registration of be87b8c6, and the results of c74731dd. These stay above as history, unstruck, because they are a record of what was run, and nothing below rests on them as evidence. **Disclosed:** this redo of step 3 is written AFTER I saw those results, so it is not blind. Every refinement below that those results motivated is marked "(seen)". Each is stated as a rule now, before any new run, and is run on two seeds never used before.
+
+**STEP 3 (redo): refine the options, break each new one alone, and state the recommendation with its reason.**
+
+*R-1 S1, R-4 C-pool, R-6 G-member:* decided at step 1 and unchanged. R-4 stays a construction check (exit 2), not evidence.
+
+*R-2, the kill criteria.* The options from step 1 are K-a and K-b; K-c is fatal. One new option:
+- **K-cell, the reading decided PER RULED BASKET at that basket's own measured (B, rho), not one reading for every cell of a grid.** (seen: the grid rule split across seeds, and the split fell along rho.)
+  - *Broken alone on the stores:* it is only as good as the rho it is decided at.
+    - US: AMD, LIN, COST mean pairwise daily log-return correlation, MEASURED this session with `family_scope.read_closes` on the live `data/cache/*_US_daily.csv`, 2016-11-17 to 2026-11-17, 2,512 returns: **full 0.316; first half 0.349; second half 0.285** (pairs 0.298, 0.254, 0.395 full).
+    - fx: EURUSD and CHFZAR, measured at step 4 above: **-0.011; halves +0.013 and -0.048.**
+  - Each basket's rho is stable across halves to about 0.06, and the two baskets are about 0.3 apart. So a per-basket decision is not decided by sampling drift. *Break that remains:* a re-ruled basket (other members) needs its own cell run. That is recorded as the rule, not a gap: a basket whose (B, rho) was not simulated is refused at KC until it is.
+  - *Against the single grid rule:* the grid asks one reading to hold at rho values no ruled basket has. The ratified object is per basket (c4fe9d04).
+- **Cells:**
+  - US: B 3 at rho 0.316 (the 10-year figure, the same window as condition (a)'s selection) and at 0.285 (the low half).
+  - fx: B 2 at rho -0.011 and at -0.048 (the adverse half).
+  - Each cell runs **2,000 reps** (se about 0.005 at a 5% rate), against 400 before (seen: 400 reps gave se 0.011-0.015, too wide to separate an excess of 0.02-0.045).
+  - The old bracket grid {0, 0.285, 0.6} at B 2 and 3 is kept at 400 reps, REPORTED ONLY, and decides nothing.
+- **Decision rule per basket, over both of its cells:**
+  - K-a if K-a is admissible (NULL pass rate <= SINGLE reference + 2 se, as before) at both cells;
+  - else K-b if K-b is admissible at both cells AND its EDGE pass rate is at least half the SINGLE reference's;
+  - else REFUSE that basket at KC: recorded, never judged.
+  - The K-b power floor is new and chosen a priori: a reading that passes almost no real edge is a refusal in effect, and should be named a refusal. (seen: K-b's EDGE pass 0.000-0.040.)
+- **Recommendation and its reason, stated before the run:**
+  - **US: K-a.** It is MOP's practice (A): the portfolio is the test, and the members are recorded. It is the only reading with power. At rho near 0.3, K-a sat within 0.01 of the reference on both earlier seeds.
+  - **fx: expected REFUSE.** At rho near 0, K-a loosened the criteria on both earlier seeds, and K-b has no power.
+  - **If the 2,000-rep cells say otherwise, the cells decide, not this expectation.**
+
+*R-3, the permutation timing.* T-joint (Gonçalves, A) against T-within. The study and its decision rule are unchanged. **One refinement:** the old plant forced T-within, a reading not shown to be bad, so it was not a fault plant (seen: not seen). It is **replaced by `--plant-timing-iid`**: T-joint with a block length of 1, an i.i.d. permutation. Under PERSIST 0.995 this destroys the signal's own autocorrelation, so the null spread is too narrow. That is the known failure that the block bootstrap exists to avoid. RED if its size breaches 0.05 + 2 se anywhere. *Broken alone:* if PERSIST were low it would not show, but the world's PERSIST is fixed a priori at 0.995. T-within stays as a reported arm. **Recommendation: T-joint.** Reason: A source, and the shipped bootstrap's form.
+
+*R-5, the cross-rule pool.* P-basket is the only survivor (step 1), and White and STW (A) make the pool's completeness the condition of validity. **Refinement:**
+- the pool's other rules widen from {roc_60, breakout_100} to **{roc_60, breakout_100, rev_5, roc_10}**. rev_5 is long when the close is below its close 5 bars earlier: a short-horizon reversal, the opposite of the trend station. roc_10 is a fast momentum rule.
+- *Broken alone:* the wider pool raises the door's critical value, so P-basket's PASSED rate can only fall. The gate is an upper bound, so this makes P-basket harder to pass, not easier.
+- The partial-pool plant drops all four while still counting the look, so it now removes rules that are unlike the candidate. (seen: dropping two rules close to the SMA grid did not move the door.) Rules: chosen a priori to be unlike the station.
+- If the plant is still not seen, the simulation is again no evidence for P-basket, and it rests on step 2 alone, stated.
+- **Recommendation: P-basket, built with `PoolUnavailable` until R-5 is built, never an empty pool** (the step-2 correction).
+- REPS_R5 rises from 150 to 300. R5_RESAMPLES stays at 1,000, the same stated deviation.
+
+**Pre-registration rules for step 4 (the next commit, before any run):**
+- the crash fix is folded into the script as pre-registered code, not a later edit;
+- seeds: **20261119 fixed and 20261120 fresh**, neither used before;
+- every artifact cites the pre-registration commit with `--prereg`, and the script refuses a full run without it;
+- the script's sha256 is stated in that commit message, so a later change to it is seen.
