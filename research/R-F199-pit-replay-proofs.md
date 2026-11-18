@@ -640,3 +640,247 @@ an artefact of the world design, not evidence about decay, and is not used.**
 - B3a: represented (U at 60, 120 and 250; V2).
 - **Not represented, named:** several instruments per family (the worlds have one instrument
   each), and a vendor-stopped series inside a replay window.
+
+---
+
+## Part 3 — CL-58, SURVIVORSHIP: the point-in-time universe (written 2026-11-18, session A1)
+
+*This part answers the "To come" heading above. It is appended rather than inserted, so the parts
+already committed keep their bytes.*
+
+### Route (R4, the seven steps, stopped where answered)
+
+**The claim, with its file and quote.** CL-58 (vault `05-build/open-items.md:656`) says *"the
+point-in-time universe half (F04/F05) is not built, so a replay today still trades names it could
+not have known would survive"*. `pit_replay.py:84` says the same of itself: *"NOT DONE HERE,
+NAMED: the universe half"*.
+
+1. **Our own cached data**, measured 2026-11-18 on the live tree.
+   - `data/prospecting/universe_u-*.json`: **79 snapshots and 0 observations with any status
+     other than `listed`**. The newest, `universe_u-2026-11-18.json`, has 1,205 nodes: crypto 556,
+     equity 549, forex 79, commodity 21. By venue, kraken has 556 and ibkr 649.
+   - `data/trials/holdout_reservations.jsonl`: each holdout is the most recent 25% or more of the
+     span and ends at the series end. Examples: AMD from 2017-06-26, SPY from 2018-05-02, BTC from
+     2022-08-21. **Every replay window ends at the last bar of a name that is listed today.** Every
+     replay is therefore conditioned on survival through its whole window.
+   - `artifacts/breadth_pit_cache`, CL-481's store: 802 names, EODHD adjusted closes from
+     2010-01-04 to 2026-08-21, departed names included. Of the S&P roster on 2014-01-02, 499 are
+     priced, and **97 have series that end before 2026**. The same count is 81 of 503 for the 2016
+     roster, 62 of 503 for 2018 and 45 of 503 for 2020.
+   - So the bias's inputs exist on our own store. Its SIZE for a timing family has never been
+     measured; CL-481 measured the HOLD route only.
+2. **The failing thing's own docstring.** `pit_replay.py:84` declares the half open and names
+   F04/F05. `prospecting/departures.py` (F04) says *"Today it cannot [leave], and the data cannot
+   tell you which"*. `data_vendors/delisted_join.py` (F05) is the join, and it has no replay caller.
+3. **The provenance and its scope.** `research/hold_selection.py` (CL-481) is the estate's
+   survivorship label. It reads POINT_IN_TIME only when the instrument was in the universe on or
+   before its holdout began, and HINDSIGHT otherwise. **Its scope is hold verdicts.** Its callers
+   are `premium_stage.py:144` and `forward_holds.py:167`; neither the timing judge nor
+   `replay_judged` calls it. By its own rule every timing replay would read HINDSIGHT, because the
+   first universe record is dated 2026-09-01 and every holdout began years before that.
+4. **Who consumes the value.** The replay block is `decides: False` (CL-721 "a"). But the judge's
+   own holdout verdict reads the SAME survivor-conditioned bars (`series[dev_end_i:]`,
+   `loop_background.py:2490`). **The bias is not the replay's alone. It is in every timing pass
+   the judge writes**, which reaches further than the row CL-58 wrote.
+5. **The store that records what happened.** The departure path has never executed: all 79
+   snapshots are `listed`.
+6. **The ledger.** CL-481 measured the hold route on this cache
+   (`research/R-CL481-hold-selection.md` §3).
+   - Backward: NOW − PIT nomination +15.0 points, CI [+9.0, +20.6]; the final pass is NOT MATERIAL.
+   - Forward: an inflation of +0.195 over five years at δ = −0.30, CI [−0.024, +0.413].
+   - The breadth series (`sp500_breadth_daily_pit.csv.provenance.json`) measured the bias as
+     directional and small.
+   - **No ledger entry measures a TIMING family.**
+7. **External research:** see Research below.
+
+**Answered: the claim SURVIVES under clause (b).** No step returns a mechanism that prices,
+labels or bounds survivorship on a timing replay. Under clause (c), *"not built"* explains why no
+measurement exists; it does not tell us how big the bias is.
+
+### Check what exists (S3)
+
+`capability_inventory --check` returned 21 modules for survivorship, 10 for delisted, 32 for
+membership and 3 for point-in-time universe. Those that bear on this:
+
+| module | what it already does | used here as |
+|---|---|---|
+| `data_vendors/index_membership.py` | gives the S&P roster on any date since 2011, keeping departed names | the PIT roster (US large caps only) |
+| `data_vendors/delisted_join.py` | fetches departed names' bars with outcome SERVED, NOT_FETCHED, VENDOR_GAP or OUT_OF_WINDOW | the price join for departed members |
+| `prospecting/departures.py` | derives listed/delisted from the venue's own listing | the universe half's live seam (never executed) |
+| `research/hold_selection.py` | labels POINT_IN_TIME or HINDSIGHT from the admission date against the holdout date | the per-row label, to REUSE rather than rebuild |
+| `scripts/rebuild_breadth_pit.py` | `load_prices()` and `membership()` over the cache, offline | the measurement's loaders |
+| `scripts/mc_f199_cl59_admissibility.py` `fast_sharpe` | the paper engine's convention, I0 to 6.3e-15 | the measurement's engine, re-checked by I0 |
+
+**Nothing exists for crypto.** No module holds a point-in-time Kraken listing roster or a source of
+dead-coin prices. A grep of `adaptive_apex/`, `scripts/` and `research/` for
+`kraken.*delist|delist.*kraken|dead coin|coinopsy` found only a compiled `.pyc`. Its source,
+`expect_delisting`, is EODHD equities only (`eodhd_adapter.py:152`). This is an absence claim, and
+the search behind it is on record.
+
+### Differential (step 4)
+
+| candidate gap | evidence that separates it |
+|---|---|
+| G1 **A label is missing**: the replay does not SAY it is survivor-conditioned | `hold_selection` exists and is not called on the timing path. Every replay would read HINDSIGHT, which is true but has no size. |
+| G2 **A measurement is missing**: nobody knows the inflation for a timing family, so nobody can tell whether a label is enough | CL-481 measured the hold route only. A timing rule can exit a declining name before it dies, so the hold figure does not transfer. Sign and size are E-grade (below). |
+| G3 **A companion is missing**: the family's replay population leaves out the departed members | buildable for US equities, where the roster and the join exist; not for crypto, which has no roster |
+| G4 **The universe store never departs anything** (F04's live seam) | true, but it belongs to the prospecting track, and it cannot help a window that started before 2026-09-01 |
+
+**G2 comes first, because it decides between G1 and G3.**
+- If the inflation is below materiality, G1 (the label, reusing `hold_selection`, with the
+  measured bound) closes the half honestly.
+- If it is material, G3 is owed for the families where it is, and crypto stays declared.
+- G4 is real but not this row's: it governs windows that start after the universe began
+  recording, and no replay window does.
+
+### Gap (R3)
+
+**What is missing.** A measured bound on how far survivorship inflates a TIMING replay, by family,
+on real point-in-time data. Also missing is a mechanism on the replay that carries that bound:
+either the label with the bound, or a departed-member companion where the bound is material.
+
+**What the system does today without it.** Every replay and every timing holdout is computed on
+today's listed names only, and nothing on the row says so.
+
+### Classification (step 6)
+
+- **The measurement is research.** It involves no money, venue, universe or compliance act, and
+  puts no new number in a decision path, because the replay is record-only.
+- **The build that follows is inside the interval.** It writes a field onto a record-only block
+  and decides nothing.
+- **What would leave the interval, flagged now:** using the measured inflation to discount or
+  refuse a JUDGE pass, which is the holdout verdict. That is a new number in a decision path and
+  goes to Hussain.
+
+### Pre-mortem (step 7): "it failed in a month. Why?"
+
+1. **The S&P large-cap roster understates the bias of our real universe.** That universe is 549
+   equities, many non-US, plus 556 Kraken coins, and Ammann et al. put the crypto bias in small
+   coins (0.93% value-weighted against 62.19% equal-weighted). **Answer:** the result is stated as
+   a bound for US large caps, and crypto as UNMEASURED with the E-grade direction. Under clause
+   (c), UNMEASURED is never read as zero.
+2. **δ decides the answer.** **Answer:** report δ ∈ {0, −0.30, −1.0} and decide at −0.30
+   (Shumway, A). Say where the verdict flips across the bounds: mergers (δ ≈ 0 or positive) and
+   failures cannot be told apart on this cache.
+3. **An index removal is read as a death.** **Answer:** survival means the series runs to the data
+   end (still trading), not that the name is still in the S&P. That is the condition our universe
+   actually applies.
+4. **The defaults are not the judged candidates.** **Answer:** use each family's GRIDS candidate
+   (its primary-sourced default, `run_specifications.py:1610`), chosen on no data. The result is
+   stated as being about the family's rule shape, not about a judged station.
+5. **A departed name with a short life gives a noisy Sharpe.** **Answer:** add a second statistic,
+   the window's net return, which takes every name. Sharpe needs at least 20 window bars, and the
+   count excluded is reported.
+
+### Research (step 8), graded
+
+The sources come from the 2026-11-18 research leg (abstracts) plus the estate's notes (full text).
+The grade is of the external SOURCE.
+
+| G | source | finding, quoted | scope, and what it does not cover |
+|---|---|---|---|
+| A | Brown, Goetzmann, Ibbotson & Ross 1992, *RFS* 5(4) | *"this relationship gives rise to the appearance of predictability"* in a sample *"truncated by survivorship"* | Mutual funds. It gives the mechanism, not a size for timing rules. |
+| A | Carhart, Carpenter, Lynch & Musto 2002, *RFS* 15(5) | *"the annual bias increases from 0.07% for 1-year samples to 1% for samples longer than 15 years"* | Funds, mean return. **Argues SMALL for short samples.** Our windows run 4 to 9 years, in the middle of that range. |
+| A | Shumway 1997, *JF* 52(1), full text in R-CL481 | *"omitted delisting returns that average about -30 percent"* (p.340) | NYSE/AMEX performance delistings. The basis for δ. |
+| A | Shumway & Warther 1999, *JF* 54(6) | *"a corrected return of −55 percent"*; the Nasdaq size effect disappears after correction | Nasdaq, cross-section. Shows the bias can create an effect. |
+| A | Bessembinder 2018, *JFE*, in R-CL481 | survival alone raises the share of stocks beating bills from 42.6% to 60.1% | CRSP lifetimes, buy-and-hold, not timing |
+| not on the scale | Ammann, Burdorf, Liebi & Stöckl 2022, a working paper, not refereed. The estate's notes disagree: R-CL34 grades it A, R-CL733-1 grades it B. The repository marks it not refereed, so it is NOT A. | *"an annualized survivorship bias of 0.93% (62.19%)"*, value-weighted (equal-weighted) | 3,904 coins, 2014-2021. Portfolios, not single-coin timing. **Argues SMALL when value-weighted.** |
+| B | Wealth-Lab blog, 2022. Quantacula LLC sells Wealth-Lab and its delisted-inclusive datasets, which is the product the test favours. | RSI-14 rule: +1,438% on today's Nasdaq 100 against −17.19% on point-in-time members | A timing rule close to our `rsi_reversion`, but on a rotating basket and run once. **It shapes H2; nothing is decided on it.** |
+| E | how much a single-instrument long/flat timing Sharpe is inflated over a 5-year window, by family | no source measures it | pre-registered below (3a) |
+
+**The sources that argue the other way** are Carhart et al. (short samples) and Ammann et al.
+(value-weighted). Both say the bias sits in long samples and small names. Ours are large caps over
+5 years, so **a small result is live, and the pre-registration must be able to show it.**
+
+### Reconciliation (step 9)
+
+- **Code** (what runs): every replay and every timing holdout is on today's listed names, and no
+  field says so.
+- **Vault** (what was ruled): CL-58 names the universe half as part of the double-check, and
+  CL-481's label stands for holds.
+- **Research** (what is known): the bias is real and directional, grows with sample length, and
+  sits in the names that died.
+
+The disagreement is that the vault treats the universe half as a BUILD (wire F04/F05), while the
+research says its SIZE depends on family and asset class. **Why: an unbuilt intent that nobody
+sized.** F04/F05 were built for breadth and for the universe, never sized for a timing replay. The
+reconciled order is therefore:
+1. measure (3a);
+2. build the label with its bound, or the companion;
+3. declare crypto.
+
+### Step 3a — PRE-REGISTRATION of the measurement (committed BEFORE `research/measure_f199_cl58_survivorship.py` exists)
+
+**Question.** On real point-in-time S&P data, does conditioning on *still trading today* inflate a
+long/flat timing family's replay figure? By how much? Is the inflation larger for reversion than
+for trend?
+
+**Data.** `artifacts/breadth_pit_cache`, read through `scripts/rebuild_breadth_pit.py`
+(`load_prices`, `membership`), read-only. The only thing written is the artifact folder
+`artifacts/f199_cl58_survivorship/`.
+
+**Families and candidates** (derived from data and primary-sourced; nothing chosen on results).
+- The six price-only families with the most trials in `data/trials/kc4_pool.jsonl` (census
+  2026-11-18, 230,651 rows): stretch_reversion (34,500), breakout (25,342), ma_cross (24,126),
+  rsi_reversion (24,107), ma_crossover (13,178), ts_momentum (11,916).
+- Each runs at its GRIDS candidate (`run_specifications.py:1610`, the family's own default)
+  through `rs.SINGLE`.
+- REVERSION = {stretch_reversion, rsi_reversion}; TREND = the other four.
+
+**Dates and window.** T ∈ {2014-01-02, 2016-01-04, 2018-01-02, 2020-01-02}, and the window runs
+from T to T+5 years. These are CL-481's forward dates and length. They were chosen a priori there
+and are reused so the two results compare and no new choice is made. Positions are computed from
+2010 onward, so the 252-bar warmup is complete before T.
+
+**Arms, for each T.**
+- **PIT:** the S&P roster on T (`members_on`), every priced member.
+- **ALIVE:** the PIT members whose series runs to the data end (ending on or after 2026-08-01).
+  This is the selection our universe applies: listed today.
+- **NOW:** today's roster (`_current`) applied backward, the names priced at T.
+
+**Departures.** A name whose series ends inside its window is DEPARTED. If the rule holds it at its
+last bar, that bar's return is multiplied by (1 + δ). δ takes the values 0, −0.30 and −1.0. The
+DECISION δ is −0.30 (Shumway 1997, A, cited).
+
+**Engine.** The convention of `fast_sharpe`, copied from `scripts/mc_f199_cl59_admissibility.py`.
+- **Side cost: 0.001 per side**, chosen a priori as the order of a liquid US large cap's registry
+  spread plus commission. Every arm uses the same figure, so a difference between arms does not
+  depend on it.
+- **Invariant I0:** on the first 20 PIT names at T = 2014, the engine's Sharpe at δ = 0 must match
+  the SHIPPED `pit_replay.replay_window` to 1e-6. If I0 fails, nothing is read.
+
+**Statistics, for each family and T.**
+- **S1:** the mean annualised Sharpe over names with at least 20 window bars; the count excluded is
+  reported.
+- **S2:** the mean window net return over every name.
+- **Inflation:** ALIVE − PIT is the primary, because it is our universe's condition. NOW − PIT is
+  the secondary.
+- Results are pooled over the four T. The 95% CI comes from 5,000 bootstrap draws resampling names
+  within each T, seed 20261118.
+
+**Materiality bar, chosen a priori and stated now: an S1 inflation of at least 0.10 annualised
+Sharpe.** Reasoning: 0.10 is the low end of the bias this cluster already called dishonest (CL-59's
+O1, +0.07 to +0.19, step 4b). A survivorship bias at least that large is as big as one we already
+refuse. CL-481's 5-year excess floor is also 0.10; that is a coincidence of value on a different
+statistic, and it is noted as such.
+
+**Hypotheses and readings.**
+- **H1, per family.** MATERIAL if the pooled ALIVE − PIT S1 inflation at δ = −0.30 is at least 0.10
+  and its CI excludes 0. NOT MATERIAL if the CI's upper end is below 0.10. NOT INFORMATIVE
+  otherwise. The same reading is shown at δ = 0 and δ = −1.0, flagged wherever it flips.
+- **H2, direction** (E-grade, shaped by the B source). The mean inflation of REVERSION exceeds that
+  of TREND. SUPPORTED if the pooled CI of the difference excludes 0 on the positive side; REVERSED
+  if it excludes 0 on the negative side; NOT SHOWN otherwise.
+
+**What each reading decides, fixed now.**
+- **Any family MATERIAL:** the build adds a departed-member companion to that family's replays for
+  US equities (G3), and puts the label (G1) on every replay.
+- **No family MATERIAL, every family NOT MATERIAL:** the label alone (G1), carrying the measured
+  bound.
+- **NOT INFORMATIVE anywhere:** the label with the bound, and that family's figure is stated as not
+  shown.
+- **In every case:** crypto is declared UNMEASURED, because it has no roster and no dead-coin source
+  (clause (c)). The label reads `HINDSIGHT, magnitude unmeasured` for crypto.
+
+**Not represented, named:** non-US equities, small caps, crypto, the judged stations (the defaults
+are untuned), and long/short families (all six are long/flat).
