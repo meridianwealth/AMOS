@@ -107,3 +107,12 @@ def test_cl730_v2_grades_the_writers_act_and_sees_both_writer_plants(tmp_path):
         return n
     assert total("shipped") == 0
     assert total("plant") > 0 and total("red_blind") > 0
+
+
+def test_cl509_register_row_shape_run_bare_as_the_close_runs_it_runs_every_plant(tmp_path):
+    """F74 / CL-509: bare was the clean run alone, which exits 1 by construction ("NO PLANT RAN")."""
+    out = tmp_path / "rrs.json"
+    r = _run("mc_register_row_shape.py", "--artifact", str(out))
+    rec = json.loads(out.read_text(encoding="utf-8"))
+    assert r.returncode == 0, r.stdout[-800:]
+    assert rec["verdict"].startswith("GREEN with every plant RED (6 of 6)")

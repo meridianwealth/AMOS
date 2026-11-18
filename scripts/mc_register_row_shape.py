@@ -397,7 +397,11 @@ def main() -> int:
                 for c in ("Owner", "Needs a ruling", "Status")}
     print(f"I6 baseline for CL-01: {baseline}")
 
-    if a.all or not chosen:
+    # F74 / CL-509 (session A6, 2026-11-18): BARE is --all. The close runs a gate bare, and bare used to be the
+    # clean run alone, which exits 1 by construction ("NO PLANT RAN"), so every close read this gate RED while it
+    # held. Measured: --all is GREEN, 6 of 6 plants RED, in 5.1 s, well inside the close's 900 s default.
+    a.all = a.all or not chosen
+    if a.all:
         runs["clean"] = run(baseline=baseline)
         show("CLEAN", runs["clean"])
     for p in (PLANTS if a.all else chosen):
