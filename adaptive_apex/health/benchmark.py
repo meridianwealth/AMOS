@@ -2252,6 +2252,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a test stub and the code path it replaces disagree after a refactor, so
     # the stub catches nothing
     "CL-857": "K05",
+    # a point-in-time cache a ruled mechanism reads, never refreshed since its
+    # one hand-run build
+    "CL-858": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
