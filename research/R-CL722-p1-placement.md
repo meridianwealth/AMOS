@@ -115,3 +115,70 @@ Starting points, read and not redone: `research/R-CL722-eb-hc-build.md` (the bui
 - **A refinement to break in step 3, named here and not yet argued:** O-A plus a declared prediction of record (the
   first `measured` verdict row), plus a prior VINTAGE that the operative figure uses, refitted on a stated schedule
   rather than every cycle.
+
+---
+
+## Step 2 — the sources, quoted at each break (2026-11-18)
+
+Fetched by a research leg (`research-leg` agent, this session) and spot-checked by me: Dean ch. 9's §9.3.1 and §9.6
+lines and Croushore & Stark WP 01-10's RMSE line were re-fetched and match. Dean's §9.6.2 VHM line lies past the
+re-fetch window (characters 100,000+) and is the leg's fetch only. Quotes from abstract-only fetches are marked
+ABSTRACT. Grades on addendum 411's scale; "A" means peer-reviewed, and none is replicated on THIS placement question.
+
+### Graded sources
+
+| Grade | Source | Depth | Quote (verbatim as fetched) | Scope |
+|---|---|---|---|---|
+| A | Dean, "Credibility", ch. 9 of *Loss Data Analytics* (reviewed open text), openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html | primary | §9.3.1 "In real world applications of Bühlmann credibility the value of K=EPV/VHM must be estimated." §9.6 "In actual practice the actuary must use real world data and judgment to determine credibility parameters." §9.6.2 (leg only) "formula (9.12) can produce a negative value for VHM" | insurance panels; silent on refit cadence and minimum units |
+| B | `actuar::cm()` documentation, rdrr.io/cran/actuar/man/cm.html (open-source; sells nothing, specifies software behaviour) | primary | "negative estimates will be truncated to zero for credibility factor calculations" | software behaviour, not a measurement |
+| A | Efron, "Two Modeling Strategies for Empirical Bayes Estimation", *Statistical Science* 29(2), 2014 (ar5iv 1409.2677) | primary | EB is "learning an appropriate prior distribution from ongoing statistical experience"; "the sd(E^) or cv(E^) may easily become unmanageably large"; cv = σ/√N (Theorem 1) | nonparametric priors; its N≈10,000 does not transfer to a two-moment fit |
+| A | Chung, Rabe-Hesketh, Dorie, Gelman & Liu, *Psychometrika* 78(4), 2013 | ABSTRACT | "Group-level variance estimates of zero often arise when fitting multilevel or hierarchical linear models" | ML/REML multilevel, not moments |
+| A | Croushore & Stark, "Forecasting with a real-time data set for macroeconomists", Phila. Fed WP 01-10 (journal version 2002) | ABSTRACT | "measures of forecast error, such as root-mean-squared error and mean absolute error, can be deceptively lower when using latest-available data rather than real-time data"; "the use of latest-available data is questionable" | revised macro INPUTS, not a revised prior |
+| A | Croushore & Stark, "A real-time data set for macroeconomists", *J. Econometrics* 105(1), 2001 | ABSTRACT (WP 99-4) | "vintages, or snapshots, of the major macroeconomic data" | as above |
+| A | Nosek, Ebersole, DeHaven & Mellor, "The Preregistration Revolution", *PNAS* 115, 2018 | ABSTRACT (OSF) | "generating hypotheses with existing observations and testing hypotheses with new observations"; "define the research questions and analysis plan prior to observing the research outcomes" | hypothesis tests, not shrinkage forecasts |
+| A | Diebold, "Comparing Predictive Accuracy, Twenty Years Later", *JBES* 33(1), 2015 — **argues the other way** | ABSTRACT | "insurance against in-sample over-fitting in model comparisons proves largely false"; "much simpler yet more compelling full-sample model comparison procedures exist" | comparing MODELS by pseudo-out-of-sample tests |
+| E | Bastani, Simchi-Levi & Zhu, "Meta Dynamic Pricing" (arXiv 1902.10918; venue not confirmed by the fetch, so E until it is) — **argues the other way, both ways** | primary | prior "learn[ed] ... online while solving a sequence of ... experiments"; "a naive approach of greedily using the updated prior performs poorly when the prior covariance is unknown"; "it is beneficial to widen the estimated prior covariance" | bandit regret, not forecast accuracy |
+| E | Dimmery, Bakshy & Sekhon, "Shrinkage Estimators in Online Experiments" (arXiv 1904.12918) | primary | "so long as there are three arms empirical Bayes provides greater accuracy than the MLEs" | arms within one experiment |
+| E | "Logistic Credibility with Temporal Decay" (arXiv 2606.08692, unreviewed) | primary | "Under risk drift, old experience can be actively harmful" | fixed commercial panel |
+
+**Not fetched, so not quoted:** Morris 1983 (*JASA*), Efron 2011 (Tweedie), Efron & Morris 1975, Bühlmann 1967,
+Bühlmann-Straub 1970, *Loss Models*, Herzog, Nosek's full text. Every PDF came back as binary or behind a login.
+**No primary source answers how often practice re-estimates credibility parameters**; one search-summary claim
+("computed each year") could not be fetched and is not cited.
+
+### The breaks, with what the sources say
+
+- **O-A 1, the figure moves on strangers' data.** No source argues against a recorded figure that moves; the leg
+  searched for one and found none, so this break rests on our own stop-out reading, not on literature. Efron 2014
+  (A) supports a prior learnt "from ongoing statistical experience", i.e. refitting. Bastani et al. (E) cut it down:
+  greedily using a refitted prior "performs poorly when the prior covariance is unknown", which is our case (`tau2`
+  is estimated). **Refitting is supported; ACTING greedily on each refit is not.**
+- **O-A 2, the scored figure is not the one held.** Croushore & Stark (A, abstract) is the direct support: error
+  measured on latest-available information "can be deceptively lower". Nosek (A, abstract), by analogy: a test
+  needs the figure fixed before the outcome. Diebold (A, abstract) argues the other way for MODEL comparison: the
+  real-time discipline's protection against overfitting "proves largely false". Its scope is choosing between models,
+  not checking one forecast, so it weakens O-B as an evaluation design but not the need for a prediction of record.
+  O-A's daily vintage already holds the as-then figure; the sources say it must be the one SCORED, a naming rule.
+- **O-A 3, drift.** The temporal-decay preprint (E): "old experience can be actively harmful". This cuts against a
+  prior pooled over ALL history as much as against a frozen one; it argues for a window, not for either option.
+  Worth pre-registering (E); not tested here.
+- **O-B 1 and 2, the noisy prior frozen.** Dean (A): K "must be estimated", and VHM by moments can go negative;
+  `actuar` (B) truncates at zero, so Z = 0; Chung et al. (A): zero variance estimates "often arise"; Efron 2014 (A):
+  error falls as 1/√N. Together: a snapshot near `n` = 30 is the likeliest moment for `tau2` to sit at its floor and
+  Z at 0, and O-B makes that permanent. Dimmery et al. (E) limit the damage: positive-part shrinkage still beats no
+  shrinkage with as few as three units. **Supported; magnitude unknown, so step 4 measures it.**
+- **O-B 3 and 4 (the creation path; never learns).** Engineering and ruling breaks; no source bears on them.
+- **O-C 1, two figures for one decision.** No external source; the estate's own R-002 is the authority. Croushore
+  2006 (A, abstract, the leg's reading) says revisions should be modelled, not overwritten, which reads toward keeping
+  both, and names no role split.
+- **O-C 3, duplication.** No source; the measured fact from step 1 (the verdict ledger's daily vintage).
+
+### What step 2 changes
+
+1. The literature does not pick an option. It separates the figure's two jobs, as step 1 suspected: **scoring wants
+   the as-then figure** (Croushore & Stark; Nosek), and **estimating wants the prior refitted as experience accrues**
+   (Efron 2014; Dean), but **not acted on greedily while `tau2` is uncertain** (Bastani et al.).
+2. A new candidate comes out of Bastani et al.: **widen the early prior** (inflate `tau2`, so Z is less extreme)
+   while `n` is small, rather than trusting a moment estimate at `n` = 30. It goes to step 3 to be broken.
+3. The floor of 30 has no source behind it (none was found for a moment-fit minimum). It is A7's a-priori choice and
+   stays stated as such; step 4 measures what it costs.
