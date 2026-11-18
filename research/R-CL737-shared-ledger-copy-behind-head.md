@@ -758,3 +758,43 @@ The only failures printed: `FAIL: seed 7: H1 lost 15 line(s), 0 marker(s)` and `
 **The overturn rule, applied honestly.** §16: "H1 or H4 fails: D1 and D3 are not built as designed; return to step 1." As read at 800bc5ee, H1 failed. The failure is shown to be the gate's accounting, so the overturn is NOT taken on it; that is a self-resolved reading and goes to amos-assistant as a provisional with this break-test. If the corrected re-run fails H1 or its plants, the overturn stands as written.
 
 **Next.** Re-run the corrected gate on seeds 7, 11, 737 and 31117, then `--timing` (H6, H6b), citing this section's commit, as §18.
+
+## 18. Dated addition, 2026-11-18 ~15:40Z: STEP 4, the CORRECTED gate (4ecdf9ea) is GREEN on every seed; H6 PASSES; H6b FAILS, and its pre-registered overturn is APPLIED: D3 builds redo-only. The walk bound is revisited by MEASUREMENT: a streamed walk that stops when K1 stops
+
+**The run.** `py -3.14 scripts/mc_cl737.py --seed 31117`, exactly as committed at 4ecdf9ea, seeds 7, 11, 737 and 31117, then `--timing`. Record: `artifacts/gate/mc_cl737_run2_4ecdf9ea.json` (kept through `gate_report keep`; the first record, RED, stands beside it).
+
+| Gate | Seed 7 | Seed 11 | Seed 737 | Seed 31117 |
+|---|---|---|---|---|
+| H1 [hard] lost / markers | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| H1 plants caught (peer, kept) | 30, 30 | 30, 30 | 30, 30 | 30, 30 |
+| H2, H3, H4, H5, H8 | as in section 17, no failure printed ||||
+| H7 | 2,512 pairs, 0 differences ||||
+
+`VERDICT: GREEN`, with no failures listed.
+
+**Timing (`--timing`, full ledger bytes):**
+- **H6 PASS.** The new arm took 1.1 s with the copy current (A3's landing P->A, MERGED) and 1.5 s with the copy behind by one (A->B, MERGED), against a 10 s ceiling.
+- **H6b FAIL.** The K1 walk took **8.5 s** against a 5 s ceiling. It walked 21 commits and found base 393c36184 at distance 0. The full K = 120 walk took 8.6 s and chose the same base. **Line-ending-only commits among the 120: 0**, so K2's premise does not hold and K2 is not taken.
+
+**The overturn, applied as pre-registered (section 16): "H6 or H6b fails: D3 builds redo-only (no whole-sync lock), and the walk bound is revisited."**
+- **D3 builds REDO-ONLY.** The read, merge and write are not wrapped in the lock. The existing locked compare-and-rename (CL-453) stays, and a RACED result is redone from the new bytes at most REDO = 2 times.
+- This reverses no measurement. A locked appender that lands during a merge now causes a redo rather than a wait. H5 under the redo-only form is re-scored by `--shipped` after the build.
+
+**The walk bound, revisited: a measurement, not a change to the gate.** K1 at 8.5 s and the full walk at 8.6 s are nearly equal, so the stop saved nothing. Read on the script: `walk_diffs` runs ONE `git log -p -U0 -120` and reads it whole before K1's stop is applied. Measured 2026-11-18 on this tree by a scratch script: `git log -p -U0 --format=@@COMMIT %H -120 d5efdabe -- MILESTONE_LEDGER.md`, streamed and killed after N commits, two repeats each:
+
+| Stop after | Seconds |
+|---|---|
+| 1 | 0.21, 0.21 |
+| 21 (K1's walk here) | 1.49, 1.53 |
+| 120 | 9.27, 8.47 |
+
+`rev-list -120` alone took 0.23 s. The cost is git producing each commit's diff, about 70 ms each on the 8 MB ledger. **So the build STREAMS the walk and stops reading when K1 stops.** On this case that is ~1.5 s, under the 5 s ceiling. The worst case, a copy whose closest base is near the K bound, still costs ~9 s. That cost is **outside any lock**, since D3 is now redo-only, and it falls after the landing has committed. K = 120 and STOP = 20 are unchanged. H6b is re-measured on the SHIPPED function, recorded, and not re-gated (section 16's ceiling stands as the test).
+
+**What gets built (restated after the overturn):**
+- **D1.** On every sync with a `history` (repo, landing parent), the base is the commit closest to the copy by multiset distance, ties to the newer. It is walked from the parent by a STREAMED `git log -p -U0`, at most K = 120 commits, and stops after STOP = 20 without a closer one. With no history, the base is today's.
+- **D2.** The trimmed `_added`.
+- **D3.** Redo on RACED, at most 2 times. No outer lock.
+- **D4.** `record_unsynced` on the worktree landing path, keyed to the shared tree.
+- **CL-820** (`committed_raw`, 9d83837d) is kept through every path.
+
+**Provisional (self-resolved, to amos-assistant with this break-test):** section 17's reading that H1's first RED was the gate's accounting, so the H1 overturn was not taken. The H6b overturn above IS taken.

@@ -1,0 +1,601 @@
+{
+ "gate": "mc_cl737",
+ "arm": "prototype",
+ "seeds": [
+  7,
+  11,
+  737,
+  31117
+ ],
+ "anchor": "bd8da1e2",
+ "W": 20,
+ "KEEP": 1500,
+ "K": 120,
+ "REDO": 2,
+ "h7": {
+  "pairs": 2512,
+  "differences": []
+ },
+ "results": {
+  "7": {
+   "window": [
+    "4d29c2f50",
+    "cb70a8828"
+   ],
+   "counts": {
+    "S0.today": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S0.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S1.today": {
+     "CONFLICT": 15,
+     "behind": 15
+    },
+    "S1.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "H1plant": {
+     "peer_caught": 30,
+     "kept_caught": 30
+    },
+    "S2.today": {
+     "CONFLICT": 15,
+     "behind": 15
+    },
+    "S2.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S4.today": {
+     "MERGED_UNION": 15,
+     "behind": 15
+    },
+    "S4.new": {
+     "MERGED_UNION": 15,
+     "behind": 15
+    },
+    "H3": {
+     "equal": 30
+    },
+    "S5.today": {
+     "unchanged": 15
+    },
+    "S5.new": {
+     "unchanged": 15
+    },
+    "S3L.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3L.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S3U.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3U.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S6strike1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6strike1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6strike5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6strike5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6delete1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6delete5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6midnote1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6midnote5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append1.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    }
+   },
+   "lost_lines_new": 0,
+   "conflict_markers_new": 0
+  },
+  "11": {
+   "window": [
+    "f31478c28",
+    "adeb4500a"
+   ],
+   "counts": {
+    "S0.today": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S0.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S1.today": {
+     "CONFLICT": 12,
+     "behind": 15,
+     "MERGED": 2,
+     "MERGED_UNION": 1
+    },
+    "S1.new": {
+     "MERGED_UNION": 14,
+     "holds_all": 15,
+     "MERGED": 1
+    },
+    "H1plant": {
+     "peer_caught": 30,
+     "kept_caught": 30
+    },
+    "S2.today": {
+     "CONFLICT": 14,
+     "behind": 15,
+     "MERGED": 1
+    },
+    "S2.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S4.today": {
+     "MERGED_UNION": 13,
+     "behind": 15,
+     "MERGED": 2
+    },
+    "S4.new": {
+     "MERGED_UNION": 13,
+     "behind": 15,
+     "MERGED": 2
+    },
+    "H3": {
+     "equal": 30
+    },
+    "S5.today": {
+     "unchanged": 15
+    },
+    "S5.new": {
+     "unchanged": 15
+    },
+    "S3L.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3L.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S3U.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3U.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S6strike1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6strike1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6strike5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6strike5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6delete1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6delete5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6midnote1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6midnote5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append1.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    }
+   },
+   "lost_lines_new": 0,
+   "conflict_markers_new": 0
+  },
+  "737": {
+   "window": [
+    "f73a94fc3",
+    "c212b66c0"
+   ],
+   "counts": {
+    "S0.today": {
+     "MERGED_UNION": 10,
+     "holds_all": 15,
+     "MERGED": 5
+    },
+    "S0.new": {
+     "MERGED_UNION": 10,
+     "holds_all": 15,
+     "MERGED": 5
+    },
+    "S1.today": {
+     "CONFLICT": 13,
+     "behind": 15,
+     "MERGED": 1,
+     "MERGED_UNION": 1
+    },
+    "S1.new": {
+     "MERGED_UNION": 11,
+     "holds_all": 15,
+     "MERGED": 4
+    },
+    "H1plant": {
+     "peer_caught": 30,
+     "kept_caught": 30
+    },
+    "S2.today": {
+     "CONFLICT": 13,
+     "behind": 15,
+     "MERGED": 1,
+     "MERGED_UNION": 1
+    },
+    "S2.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S4.today": {
+     "MERGED_UNION": 10,
+     "behind": 15,
+     "MERGED": 5
+    },
+    "S4.new": {
+     "MERGED_UNION": 10,
+     "behind": 15,
+     "MERGED": 5
+    },
+    "H3": {
+     "equal": 30
+    },
+    "S5.today": {
+     "unchanged": 15
+    },
+    "S5.new": {
+     "unchanged": 15
+    },
+    "S3L.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3L.new": {
+     "MERGED_UNION": 10,
+     "holds_all": 15,
+     "MERGED": 5
+    },
+    "S3U.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3U.new": {
+     "MERGED_UNION": 10,
+     "holds_all": 15,
+     "MERGED": 5
+    },
+    "S6strike1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6strike1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6strike5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6strike5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6delete1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6delete5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6midnote1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6midnote5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append1.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    }
+   },
+   "lost_lines_new": 0,
+   "conflict_markers_new": 0
+  },
+  "31117": {
+   "window": [
+    "b13549fd0",
+    "9da70828e"
+   ],
+   "counts": {
+    "S0.today": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S0.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S1.today": {
+     "CONFLICT": 11,
+     "behind": 15,
+     "MERGED": 2,
+     "MERGED_UNION": 2
+    },
+    "S1.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "H1plant": {
+     "peer_caught": 30,
+     "kept_caught": 30
+    },
+    "S2.today": {
+     "CONFLICT": 15,
+     "behind": 15
+    },
+    "S2.new": {
+     "MERGED_UNION": 15,
+     "holds_all": 15
+    },
+    "S4.today": {
+     "MERGED_UNION": 13,
+     "behind": 15,
+     "MERGED": 2
+    },
+    "S4.new": {
+     "MERGED_UNION": 13,
+     "behind": 15,
+     "MERGED": 2
+    },
+    "H3": {
+     "equal": 30
+    },
+    "S5.today": {
+     "unchanged": 15
+    },
+    "S5.new": {
+     "unchanged": 15
+    },
+    "S3L.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3L.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S3U.today": {
+     "RACED": 15,
+     "behind": 15
+    },
+    "S3U.new": {
+     "MERGED_UNION": 13,
+     "holds_all": 15,
+     "MERGED": 2
+    },
+    "S6strike1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6strike1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6strike5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6strike5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6delete1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6delete5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6delete5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote1.today": {
+     "MERGED_UNION": 1,
+     "behind": 1
+    },
+    "S6midnote1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6midnote5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6midnote5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append1.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append1.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    },
+    "S6append5.today": {
+     "CONFLICT": 1,
+     "behind": 1
+    },
+    "S6append5.new": {
+     "MERGED_UNION": 1,
+     "holds_all": 1
+    }
+   },
+   "lost_lines_new": 0,
+   "conflict_markers_new": 0
+  }
+ },
+ "fails": [],
+ "verdict": "GREEN",
+ "R24": {
+  "red": [
+   "today's sync on a copy behind by one or five landings: CONFLICT, the copy stays behind",
+   "today's sync with an appender writing during its merge: RACED, the copy stays behind",
+   "today's sync on a copy that missed a mid-file strike, deletion or note: MERGED_UNION without it"
+  ],
+  "green": "D1 closest base on every sync (K1) + D2 trimmed alignment + D3 whole sync under the lock, redo <= 2",
+  "decision": "build iff H1 and H4 hold on every seed (hard), H2 >= 95% and every S6 new case, H3 100%, H5 >= 95%, H7 >= 99%, H8 >= 99%; H6 <= 10 s and H6b <= 5 s on the full ledger, else D3 builds redo-only and the walk bound is revisited"
+ }
+}
