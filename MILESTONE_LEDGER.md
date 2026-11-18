@@ -106800,3 +106800,76 @@ FILES. `adaptive_apex/governance/safe_commit.py` (`changes_since`), `tools/fold_
 
 LEFTOVERS: the CL-767 reading of addendum 1147 is in force as built and owes the four steps, then one ask to Hussain through amos-assistant — `LIMIT — owed by A10 next in its queue, recorded by amos-assistant 2026-11-18`
 LEFTOVERS: a claim from a clone, not a worktree, cannot read the live head, and that is said, not repaired — `LIMIT — a clone has its own object store, and the estate makes worktrees only with tools/worktree.py`
+
+## Addendum 1325 — F199-PIT-REPLAY-PROOFS BUILT (session A1, worktree wt-A1): CL-59 R1, CL-58 (lookahead proof, derived basis, survivorship label and point-in-time companion), CL-57's open items and CL-851's stepping view, each record-only where the rulings say so (2026-11-18)
+
+**What was built, one commit per piece, each under its ruling:**
+
+- **CL-59 R1** (RULED, addendum 1316), 63191c33. `pit_replay.admissibility_r1`: ADMISSIBLE describes only the window
+  bars after the family's LAST fix, on one clock, with `seen_bars`, `unseen_bars`, `first_unseen_on` and
+  `fix_basis`. The reservation is the boundary only. The fix is read from a git-derived register,
+  `config/family_fixes.json`, built by `tools/family_fixes.py` because a release has no `.git`, and read by
+  `adaptive_apex/research/family_fixes.py` (grid, convention version, map version; a bar dated the fix day
+  counts as seen). The block also carries the unseen span's own paper Sharpe and net return.
+- **CL-58, Part 2** (engineering, research d1089f19), 1e98583d. The replayed candidate's basis is DERIVED
+  (`pit_replay.derive_basis`). A station is dev-chosen from its record; a point is pre-registered only as the
+  cell's convention candidate; anything else is UNDERIVABLE and refused. The loop's literal is retired.
+  `Station.record()` now states the merge window and line it was BUILT with, not constants.
+- **CL-58 lookahead proof** (research 39ff4975; aux cut = CL-851's O5), 0b7da178.
+  `adaptive_apex/research/replay_proof.py` proves the replayed rule once per (family, params, code
+  fingerprint), with closes AND aux rows moved after each cut. States are PROVEN, MOVED, UNSEEN and FAILED.
+  K = 20, derived from CL-851's gate. `timing_skill` (CL-28's permutation) gets its caller as a REPORT.
+- **CL-58 survivorship (b)** (RULED, addendum 1316):
+  - the selection label, 518b2ee8: selection read from the asset class, `hold_selection`'s reading, and
+    the measured NOW - PIT bound pinned to the committed artifact, None (never 0) where unmeasured;
+  - the point-in-time companion, 27151a7e: the S&P 500 roster at window start, departed members included,
+    one look per (family, params, window), read from the live breadth cache and never fetched.
+- **CL-851 (a)** (RULED, addendum 1321), 5842831b. `adaptive_apex/research/stepping_view.py`: every production
+  engine hands each rule a stepping view. `_ema` and `_vrp_path` are the only declared readers of the
+  underlying series. `rule_bench.positions` is declared unviewed, because it is the causality DETECTOR. A
+  census test keeps both lists closed.
+
+**CL-57's open items** (named when the cluster was handed) are closed by the above:
+- `timing_skill` has its caller;
+- `candidate_basis` is derived;
+- admissibility is given the family's fix;
+- the universe's departures are read by the companion.
+
+The record-only ruling (CL-721 "a") is kept throughout: nothing new decides a verdict.
+
+**Findings, stated:**
+- (1) **Every live companion reads DEFERRED.** The breadth cache ends 2026-08-21 and nothing refreshes it.
+  Logged as CL-858.
+- (2) **Aux rows carry no availability time.** Logged as CL-856.
+- (3) **The CL-851 gate, re-pointed to the shipped view (fresh seed 851851), is GREEN on I1-I3 and P1-P5, P7,
+  but P6 reads 0 RED.** Its plant took its "next date" from the series, which the view now neutralises. The
+  gate is not adjusted. The aux date leak stays caught by `replay_proof`'s calendar-date plant
+  (`artifacts/f199_cl851/gate_shipped_seed851851.json`).
+- (4) **Two tests leaned on a peek the ruled engine now hides.** They were re-aimed by function identity, with
+  counts unchanged and assertions unchanged:
+  - `tests/test_cl50_convention_circuit.py`'s fixture (21 before, 21 after);
+  - `tests/test_cl721_replay_wiring.py`'s two station tests and its R1 plant (10 before, 10 after).
+- (5) **`test_cl655_vrp_path_key`'s healthy twin asserts a timing-decided verdict and flaked.** The D2 margin
+  measured 0.313 with this build and 0.317 without. The door draft (new cluster F218) conforms but was refused
+  OWNER_BUSY, so it went to amos-assistant to route.
+
+**Tests (focused, per piece):**
+- R1: 1,730 collected, 1,729 passed, 1 skipped.
+- Part 2: 1,863 collected, 1,862 passed, 1 skipped.
+- Proof: 103 collected, 103 passed.
+- Label: 109 collected, 109 passed.
+- Companion: 1,773 collected, 1,772 passed, 1 skipped.
+- Stepping view: 2,313 collected, 2,310 passed, 1 skipped, 2 failed, neither this build's.
+  `test_done_index` passes alone; it is parallel contention. The other is `test_cl655`, finding (5).
+
+RULINGS: none new. CL-59 and CL-58 were bound in addendum 1316 and CL-851 in addendum 1321, and this build
+implements them as ruled.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Code in 63191c33, 1e98583d, 0b7da178, 518b2ee8, 27151a7e and
+5842831b. Door rows CL-856 (31638e72) and CL-858 (bc414b58). Research `research/R-F199-pit-replay-proofs.md`.
+
+LEFTOVERS: every live companion defers until the point-in-time breadth cache is refreshed by something — `CL-858`
+LEFTOVERS: aux rows carry their reference date only, never their availability time — `CL-856`
+LEFTOVERS: test_cl655's healthy twin asserts a decision decided by wall-clock timing and flakes under load; door draft refused OWNER_BUSY, with amos-assistant to route — `LIMIT — not logged yet, the door needs a free owner session`
+LEFTOVERS: the basket evaluators (xs_momentum, low_vol, vol_target, aux_xs, ratio, event) are date loops, not stepped rules, and are not viewed — `LIMIT — CL-851 (a) views stepped rules; no basket evaluator steps a rule today`
+LEFTOVERS: a leak that fires once in a window is not tested by the proof's 20 cuts — `LIMIT — K derived from CL-851's gate, stated in replay_proof`
