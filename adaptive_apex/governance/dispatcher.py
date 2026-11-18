@@ -344,6 +344,44 @@ class Pick:
     blocked_by: List[str] = field(default_factory=list)
     skipped: List[Tuple[str, str]] = field(default_factory=list)
     why: str = ""
+    #: CL-751: READY clusters OUTSIDE the batch, in build order. Named for the coordinator, never handed
+    #: (R-CL658-1, RATIFIED, dated note under addendum 1151: "the dispatcher never hands outside it").
+    outside: List[str] = field(default_factory=list)
+
+
+#: CL-751: the skip words for a ruling-blocked cluster whose every open row a recorded research note cites.
+RESEARCHED = "researched on record"
+
+
+def cites_row(text: str, row: str) -> bool:
+    """Pure (CL-751). Does `text` cite register row `row` ("401", "04") by its own id: CL-401 or CL401, leading
+    zeros free, never as part of a longer id (CL-4010, CL-1401, XCL-401)?"""
+    import re
+    num = str(row).lstrip("0") or "0"
+    pat = (r"(?<![A-Za-z0-9])CL-?0*" + re.escape(num) + r"(?!\d)") if num.isdigit() else \
+        (r"(?<![A-Za-z0-9])CL-?" + re.escape(str(row)) + r"(?![A-Za-z0-9])")
+    return re.search(pat, text or "") is not None
+
+
+def researched_clusters(rows_of: Dict[str, Sequence[str]], notes_of: Dict[str, Sequence[str]],
+                        read) -> Dict[str, List[str]]:
+    """Pure (CL-751). cluster key -> its recorded notes, for every cluster whose EVERY open row (`rows_of`) is
+    cited by at least one of its recorded notes (`notes_of`, the fix loop's `hand_research` record), the text read
+    with `read(path)` (None: the note is absent, and counts as absent, never as present).
+
+    Per ROW, not per cluster: a row that joined after the note re-opens the research offer (F11's CL-782,
+    measured 2026-11-18). A citation is not a reading of the note's depth; the skip names the notes, so a
+    wrong skip is visible (research/R-CL751-CL822-dispatch-idle-hands.md, pre-mortem 1)."""
+    out: Dict[str, List[str]] = {}
+    for key, rows in rows_of.items():
+        notes = list(notes_of.get(key) or [])
+        rows = [str(r) for r in rows]
+        if not rows or not notes:
+            continue
+        text = "\n".join(t for t in (read(n) for n in notes) if t)
+        if text and all(cites_row(text, r) for r in rows):
+            out[key] = notes
+    return out
 
 
 def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
@@ -351,7 +389,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               held: Dict[str, str], known: Iterable[str],
               tiers: Optional[Dict[str, int]] = None, alone: Iterable[str] = (),
               building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None,
-              deferred: Optional[Dict[str, List[str]]] = None, trading=None) -> Pick:
+              deferred: Optional[Dict[str, List[str]]] = None, trading=None,
+              researched: Optional[Dict[str, List[str]]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -378,12 +417,28 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     `trading_constraint.order_for`'s reading, or None while no weekly record exists, when the order above stands
     unchanged (the ruling's part 4). Given, it sorts AHEAD of the tier and wave order, for build and for research
     alike: clusters on today's CONSTRAINT first, then, while the pipeline share of hands is under the floor,
-    trading-pipeline clusters before estate ones. A priority, not a block: it never holds a cluster back."""
+    trading-pipeline clusters before estate ones. A priority, not a block: it never holds a cluster back.
+
+    RESEARCHED (F160 / CL-751): a ruling-blocked cluster in `researched` (key -> its notes, `researched_clusters`)
+    has every open row cited by a recorded research note: it is skipped, named with its notes and the rulings it
+    waits on, never handed again for research already done. None (a caller with no research record) offers it.
+
+    THE HOLD THAT STOPS THE BATCH IS THE REASON (F160 / CL-822): a READY cluster held back by a building ALONE
+    cluster is offered (research only, the build-order hold) BEFORE any ruling-blocked cluster: it builds the moment
+    the ALONE hand closes, where a ruling-blocked one stops at station 3; and its why names the ALONE cluster.
+
+    OUTSIDE (CL-751): every READY cluster outside the batch, not held, not finished, is named on `Pick.outside`
+    in build order, and in the why when nothing is handed. Named, never handed (R-CL658-1, ratified)."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
     alone, building = set(alone), set(building)
     deferred = dict(deferred or {})
+    researched = dict(researched or {})
+    in_batch = set(batch.clusters)
+    outside = [k for w in waves for k in w
+               if k not in in_batch and k not in held and k not in finished and k not in deferred
+               and k not in blocked]
     gate = {} if tiers is None else dict(gate if gate is not None else {3: (1, 2)})
     tiers = tiers or {}
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
@@ -400,6 +455,9 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         elif key in deferred:
             skipped.append((key, f"DEFERRED to an occasion by his ruling ({', '.join(deferred[key])}): "
                                  "neither built nor researched until he takes it up again"))
+        elif key in blocked and key in researched:
+            skipped.append((key, f"{RESEARCHED} ({', '.join(researched[key])} cites every open row): "
+                                 f"waits only on {', '.join(blocked[key])}, nothing to hand until he rules"))
         elif key in blocked:
             research.append(key)
         elif key in rank:
@@ -429,21 +487,28 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
             held_back[key] = [f"{', '.join(alone_building)} is ALONE and building: a wave to itself"]
             continue
         lower = tiers.get(key, 0) in gate and any(tiers.get(k, 0) not in gate for _r, k in ready)
-        return Pick(key, wave=wave, skipped=skipped,
+        return Pick(key, wave=wave, skipped=skipped, outside=outside,
                     why=f"the first approved cluster in build order (wave {wave})"
                         + ("" if tiers.get(key, 0) not in gate or lower else
                            f"; no tier-1/2 cluster is left to hand, so tier {tiers.get(key)} is handed to build "
                            "(Hussain 2026-11-12: a priority, not a block)") + trading_why(key))
-    if research:
-        key = min(enumerate(research), key=lambda t: first(t[1]) + (t[0],))[1]
-        return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped,
-                    why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
-                        f"{', '.join(blocked[key])}" + trading_why(key))
-    if held_back:
+    if held_back:                                   # CL-822: the hold that stops the batch, before a ruling's
         key = min((rank[k], k) for k in held_back)[1]
         return Pick(key, research_only=True, hold="order", blocked_by=list(held_back[key]), skipped=skipped,
+                    outside=outside,
                     why=f"no approved cluster may be built now; {ORDER_HOLD}: {held_back[key][0]}")
-    return Pick(None, skipped=skipped, why=f"batch {batch.batch_id} has nothing left to hand")
+    if research:
+        key = min(enumerate(research), key=lambda t: first(t[1]) + (t[0],))[1]
+        return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped, outside=outside,
+                    why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
+                        f"{', '.join(blocked[key])}" + trading_why(key))
+    n_res = sum(1 for k in batch.clusters if k in researched and k in blocked and k in known
+                and k not in finished and k not in held and k not in deferred)
+    return Pick(None, skipped=skipped, outside=outside,
+                why=f"batch {batch.batch_id} has nothing left to hand"
+                    + (f"; {n_res} ruling-blocked cluster(s) researched and waiting only on rulings" if n_res else "")
+                    + (f"; READY OUTSIDE the batch, never handed (R-CL658-1, ratified), for amos-assistant to put "
+                       f"to Hussain: {', '.join(outside)}" if outside else ""))
 
 
 def deferred_clusters(clusters, live, deferred_ids, open_in) -> Dict[str, List[str]]:
@@ -605,9 +670,14 @@ def _tools_module(name: str):
     return mod
 
 
-def read_world(session: str, *, live=None, assign_root=None) -> Reading:
+def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Reading:
     """Everything `next` needs, read once, from the live records: the batch,
-    the board, the close queue, the claims, the waves and the sitting."""
+    the board, the close queue, the claims, the waves and the sitting.
+
+    `notes` (F160 / CL-751): cluster key -> the research notes recorded on its hand (the fix loop's
+    `recorded_notes`, given by the two tool routes, `tools/dispatch.py` and `tools/close_queue.py`). It is a
+    parameter, not an import, because this module is in the alerts and executor loops' import closure (CL-731)
+    and the census follows lazy imports. None: no research record, and a researched cluster may be offered."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import fold_claims as FC
@@ -651,12 +721,28 @@ def read_world(session: str, *, live=None, assign_root=None) -> Reading:
     except Exception as exc:          # noqa: BLE001 - named in `unread`; the order is then the present one
         trading = None
         unread.append(f"the weekly trading record ({type(exc).__name__}: {exc}): the present order stands")
+    # CL-751: per open row, is the research of a ruling-blocked batch cluster already on record? Notes are read
+    # from the LIVE root, where committed notes land; one missing there counts as absent
+    researched: Dict[str, List[str]] = {}
+    if notes is not None and batch is not None:
+        def _text(rel):
+            try:
+                return (live / rel).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                return None
+        try:
+            keys = [k for k in batch.clusters if k in blocked and k in table]
+            researched = researched_clusters({k: list(fc.open_in(table[k], live_rows)) for k in keys},
+                                             {k: list(notes(k) or []) for k in keys}, _text)
+        except Exception as exc:          # noqa: BLE001 - named in `unread`; the offer is then today's
+            researched = {}
+            unread.append(f"the research record ({type(exc).__name__}: {exc}): a researched cluster may be offered")
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
-                     deferred=deferred, trading=trading)
+                     deferred=deferred, trading=trading, researched=researched)
     out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note)
     if pick.cluster:
         c = table[pick.cluster]
@@ -801,19 +887,21 @@ def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -
 
 def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, main, live=None,
                    assign_root=None, line: Optional[dict] = None, read=None, act=None,
-                   timeout: float = HAND_LOCK_TIMEOUT_S) -> List[str]:
+                   timeout: float = HAND_LOCK_TIMEOUT_S, notes=None) -> List[str]:
     """CL-667: the hand at the moment the owner's close is ACCEPTED into the queue. Called by
     `tools/close_queue.py submit` only after the queue row is written, so a refused submit never reaches it (H2).
     It hands only when the reading, taken under the hand lock, says the session is FREE (`freedom`: every open
     hand has an active or closed close, H3), and only the current batch's next cluster (`pick_next`, R-CL658-1, H8).
     It never raises: whatever goes wrong is one `NEXT: nothing handed` line, and the submit stands (H7).
-    `read` and `act` default to `read_world` and `dispatch`; tests pass their own."""
+    `read` and `act` default to `read_world` and `dispatch`; tests pass their own. `notes` (CL-751) is the
+    research record `read_world` takes, passed to the default reader only."""
     if owner != session:
         return [f"NEXT: nothing handed - {session} submitted a close owned by {owner or 'nobody'}; the dispatcher "
                 "hands only to the owner, at the owner's own submit"]
     try:
         with hand_lock(live, timeout):
-            r = (read or read_world)(session, live=live, assign_root=assign_root)
+            r = (read(session, live=live, assign_root=assign_root) if read is not None else
+                 read_world(session, live=live, assign_root=assign_root, notes=notes))
             unread = [f"COULD NOT READ: {u}" for u in r.unread]
             if not r.free:
                 return unread + [f"NEXT: no new cluster - {r.free_why}"]
@@ -836,7 +924,7 @@ def render(r: Reading) -> List[str]:
     """The advisor's words, for `tools/dispatch.py next`."""
     out = [f"SESSION {r.session}: {'FREE' if r.free else 'NOT FREE'} - {r.free_why}"]
     if r.batch is None:
-        out.append("BATCH: none stands - the dispatcher hands nothing (R-CL658-1, provisional)")
+        out.append("BATCH: none stands - the dispatcher hands nothing (R-CL658-1, ratified)")
     else:
         out.append(f'BATCH {r.batch.batch_id} ({r.batch.on}, {len(r.batch.clusters)} cluster(s)): '
                    f'Hussain: "{r.batch.quote}"')
@@ -860,6 +948,8 @@ def render(r: Reading) -> List[str]:
             out.append(f"  ({f.note})")
     else:
         out.append(f"NEXT: nothing - {r.pick.why}")
+    if r.pick.outside:                                                   # CL-751
+        out.append(f"READY OUTSIDE THE BATCH, never handed (R-CL658-1, ratified): {', '.join(r.pick.outside)}")
     for u in r.unread:
         out.append(f"COULD NOT READ: {u}")
     return out

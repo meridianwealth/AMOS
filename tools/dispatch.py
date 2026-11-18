@@ -43,6 +43,18 @@ def _line(live) -> dict:
     return P.read_line(live, live)
 
 
+def _notes(live):
+    """CL-751: the research record the pick reads (`fix_loop.recorded_notes(`). A failure to read it is raised at
+    the first lookup, inside `read_world`, which names it in COULD NOT READ."""
+    try:
+        from adaptive_apex.health import fix_loop as FL
+        return FL.recorded_notes(live)
+    except Exception as exc:                    # noqa: BLE001 - named by read_world
+        def _unread(_key, exc=exc):
+            raise exc
+        return _unread
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -71,7 +83,7 @@ def main(argv=None) -> int:
     path = D.batch_path(live)
     try:
         if a.cmd == "next":
-            for line in D.render(D.read_world(a.session, live=live)):
+            for line in D.render(D.read_world(a.session, live=live, notes=_notes(live))):
                 print(line)
             return 0
         if a.cmd == "hand":
@@ -81,7 +93,7 @@ def main(argv=None) -> int:
                 return 1
             on = a.on or _dt.date.today().isoformat()
             with D.hand_lock(live):      # CL-667: the read and the hand are one act
-                r = D.read_world(a.session, live=live)
+                r = D.read_world(a.session, live=live, notes=_notes(live))
                 for line in D.render(r):
                     print(line)
                 done = D.dispatch(a.session, by=a.by, on=on, main=live, live=live,

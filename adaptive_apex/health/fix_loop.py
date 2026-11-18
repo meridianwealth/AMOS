@@ -858,6 +858,16 @@ def hand_research(agent_events, board_events, cluster: str) -> List[dict]:
     return list(out.values())
 
 
+def recorded_notes(live) :
+    """F160 / CL-751: a reader, cluster key -> the note paths recorded on its hand (`hand_research`), over the
+    LIVE root's fix-loop log and assignments board, each read once. The dispatcher takes it as a parameter
+    (`read_world(notes=...)`), because the dispatcher is in the loops' import closure and this module is not."""
+    from adaptive_apex.governance import assignments as AS
+    agent = _rows(loop_paths(os.path.join(str(live), "data", "health"))[1])
+    board = AS._rows(AS.ledger_path(None))
+    return lambda cluster: [n["note"] for n in hand_research(agent, board, cluster)]
+
+
 def carry_refusal(agent_events, board_events, cluster: str) -> Optional[str]:
     """Why a hand may not be released or withdrawn yet, or None. Refused only
     when a WORKING session holds the OPEN hand and no committed note is on

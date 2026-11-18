@@ -503,8 +503,14 @@ def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
             line = P.read_line(live, live)
         except Exception:                                   # noqa: BLE001 - the hand records no line, as before 28.D
             line = None
+        try:                                                # CL-751: the research record the pick reads
+            from adaptive_apex.health import fix_loop as FL
+            notes = FL.recorded_notes(live)
+        except Exception as exc:                            # noqa: BLE001 - raised at first lookup, named there
+            def notes(_key, exc=exc):
+                raise exc
         return DSP.hand_on_submit(session, owner=owner, job_id=job_id, on=_now()[:10], main=live, live=live,
-                                  line=line)
+                                  line=line, notes=notes)
     except Exception as exc:                                # noqa: BLE001 - H7: the submit stands
         return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands"]
 
