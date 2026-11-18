@@ -1238,3 +1238,43 @@ view legs on the walk only, at 1,200 bars.
 NEXT: step 2, graded sources quoted from full text (backtest-engine lookahead: an event-driven
 "one bar at a time" engine against vectorised full-series computation; prefix-invariance
 testing), committed alone.
+
+### Step 2 — graded sources, quoted (2026-11-18, session A1; fetched by a research-leg agent and checked against the brief)
+
+**Already on record and not re-fetched:** Arnott, Harvey & Markowitz 2019, and Masters 2020 (Part 1:
+a permutation test cannot detect lookahead). The aux and point-in-time notes
+`R-CL486-forward-aux-replay.md` and `R-CL817-headline-point-in-time.md` are not repeated here.
+
+**Not reached:** we have NO grade-A source on the lookahead MECHANISM. AFML and Bailey et al. cover
+leakage between CV folds and overfitting, not a rule reading bar i+1. "Seven Sins" (Luo et al.
+2014) returned 404, and Banz & Breen 1986 gave an unattributed snippet only. **We therefore decide
+on our own measurement (D, step 1), and B and E sources shape the decision only.**
+
+| Source | Grade | Seller | Quote (verbatim) | Location | Scope against ours |
+|---|---|---|---|---|---|
+| QuantConnect LEAN, Time Modeling | B | cloud backtest/live platform + data | "To avoid look-ahead bias, you can only access data from before this Time Frontier." | quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/timeslices, "Time Frontier" | O2's design, enforced by the engine. A design CLAIM, not a measurement |
+| QuantConnect, announcement 17380 (J. Broad) | B | same | "Markets close at different times, and ignoring this introduces look-ahead bias." / "Custom data like CBOE does not have market hours." | quantconnect.com/announcements/17380 | **The aux channel.** Even an engine that steps bar by bar does not align CBOE (VIX) data to the close |
+| Zipline (reloaded) tutorial | B | maintainer sells the ML4T book | "Stream-based: Process each event individually, avoids look-ahead bias." | zipline.ml4trading.io beginner-tutorial | O2 as a claim |
+| Quantopian forum archive | C | — | "For the 1d history call, it's using the daily close for the current day - a look-ahead bias problem, for sure." | quantopian-archive.netlify.app, "current price with history" thread (search snippet) | **The other way, anecdote:** a stream engine leaked through its own history API. Not leaned on |
+| Backtesting.py API | B | open source, nothing sold | indicators precomputed in `init()` on data "available in full length"; `self.I` is "revealed gradually in `Strategy.next()`" | kernc.github.io/backtesting.py, Strategy.I | **The hybrid** our cached `_ema` and `_vrp_path` already are: compute the whole series, reveal bar by bar. A reveal hides values; it cannot see an indicator computed from t+k |
+| Backtrader Cerebro | B | open source | `runonce`: "Run Indicators in vectorized mode to speed up the entire system." | backtrader.com/docu/cerebro, parameters | The "event-driven" engine is vectorised by default. Its safety rests on each indicator being causal |
+| vectorbt features | B | author sells vectorbt PRO | "local extrema require future observations to confirm a turning point" | vectorbt.dev/getting-started/features | Names the leaks and supplies no test (read via an extraction summary) |
+| Freqtrade lookahead-analysis | B | open source | "lookahead-analysis can only verify / falsify the trades it calculated and verified." / "Signals that are not triggered will not have been verified." | freqtrade.io/en/stable/lookahead-analysis, Caveats | **O1 in production, with its stated limit:** exactly our 5 families that make 0 decisions and the 9 unseen on a walk |
+| Fonseca 2026, arXiv:2607.04958 | E | — (preprint, not replicated) | "a detector reports the leaks it happens to trigger and certifies nothing by its silence." (§1); "incorrect source stamps are out of scope" (§4.3) | arxiv.org/html/2607.04958 (read to 100k of 185k chars) | **Argues against a test alone (O1/O4) being sufficient.** It separates reference time from AVAILABILITY time. Its detector miss counts are second-hand and are NOT used |
+| Tradevo Data, dev.to | B | point-in-time fundamentals API, $29/mo | fundamentals public "an average of 66 days after the fiscal period ended" | dev.to/tradevodata (2026-07-23, 283,363 rows) | The size an availability gap can reach. 10-K data, not ours |
+
+**What the sources say, reconciled with step 1:**
+1. "Stepping one bar at a time" (Hussain's specification, O2) is the vendors' own stated design.
+   Every statement of it is a seller's claim (B), and none is a measurement.
+2. Shipped stream engines are mostly HYBRIDS that compute whole series and reveal them bar by bar,
+   which is what our cached paths do. So O2's quadratic cost (step 1) is the cost the industry
+   avoids by not slicing.
+3. A test (O1/O4) has a stated blind spot: signals that never trigger. That is our UNSEEN set. The
+   preprint dissent (E) says silence certifies nothing.
+4. **Aux:** every engine's safety rests on a correct AVAILABILITY stamp. LEAN says CBOE data is not
+   aligned for you, and the preprint puts wrong stamps outside even a sound checker. Our
+   `_aux_before` (strictly before, used for the VIX) is our stamp rule. **No option in step 1 checks
+   that a stored aux date is the date the value became knowable.** That is a sixth gap, O6
+   (availability stamps), and it is named here so step 3 can weigh it.
+5. Nothing was found on O3 (raising on a future read) beyond the Quantopian anecdote. It is left E,
+   worth pre-registering.
