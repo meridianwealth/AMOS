@@ -509,3 +509,48 @@ recommendation) and O5 (Pocock constant, calibrated to 5% under IR 0 on a separa
 - Recommend O3, unless O5's power by window 12 beats O3's by ≥ 0.10 at IR 1.0, or at IR 2.0, on
   every seed. That is the §8.4 overturn. In that case O5 is recommended, with K and the final
   date put to Hussain as a ruling.
+
+## 10. S1-1 read rule — STEP 4, the FIRST RUN of the pre-registered gate (c7f25d02): the plant is RED, H1 HOLDS, and the OVERTURN TRIGGERS. §8.4's recommendation MOVES from O3 to O5 (2026-11-18 ~23:45Z)
+
+The full log is `research/R-F53-S1-gate/mc_s11_read_rule_run1_c7f25d02.log`. O5's Pocock constant,
+calibrated under IR 0 on seed 20261118, is 2.3371. The table gives the probability of reading MET
+by window 12 (3 years), with ranges over the 4 seeds:
+
+| book IR | O0 as ruled | O1 single look | O3 anytime-valid | O5 group-sequential |
+|---|---|---|---|---|
+| 0 (false pass) | **0.470–0.480** | 0.046–0.054 | 0.006–0.009 | 0.044–0.053 |
+| 0.5 | 0.647–0.667 | 0.212–0.222 | 0.032–0.038 | 0.150–0.164 |
+| 1.0 | 0.809–0.814 | 0.516–0.547 | 0.143–0.149 | **0.389–0.410** |
+| 2.0 | 0.973–0.978 | 0.963–0.972 | 0.706–0.714 | 0.905–0.913 |
+
+**Read in the pre-registered order:**
+
+- **Plant RED** on every seed. As ruled, a book with NO edge reads MET at least once in 3 years
+  about 47% of the time. That reproduces LF05.07's analytic 46% by simulation.
+- **H1 HOLDS.** O1, O3 and O5 each keep the false pass at or below 0.054.
+- **OVERTURN TRIGGERS** on every seed. O5 beats O3 by 0.24 to 0.26 at IR 1.0 and by about 0.20
+  at IR 2.0. **§8.4's recommendation (O3) is WITHDRAWN, and O5 is recommended**, with K and the
+  final date put to Hussain as a ruling.
+
+**What else the run shows, stated so the ask is honest:**
+
+- **O3 is far more conservative than its 5% at 12 looks** (0.6 to 0.9% false pass). It pays for
+  validity at every possible look, while S1-1 only looks 12 times. That is T4's point ("group
+  sequential tests tend to have higher power") measured on our shape.
+- **O1 (one look at year 3) has the most power at that date:** 0.52 to 0.55 at IR 1.0. But it
+  cannot read MET before then. O5 trades some of that for the right to stop at any window.
+- **No rule gets near 80% at book IR ≤ 1.0 in 3 years.** O5 reaches about 0.40 at IR 1.0 and
+  0.16 at IR 0.5. NOT MET will mostly mean "not shown" (§8.3 R-b).
+- **§2.2's analytic O3 days were an approximation.** The simulated O3 power at IR 1.0 over 756
+  days (0.15) confirms that O3 is slow, so that section's conclusion stands.
+
+**The limits of O5, carried into the ask:**
+
+- **K must be fixed.** The constant 2.3371 is valid for EXACTLY 12 looks at 63 periods. Reading
+  past window 12 needs a new plan, and that act needs a ruling.
+- **The sources for O5 are B and E** (T3, T4). The A sources (Pocock 1977, Lan-DeMets) were not
+  reached in full text. This gate is our own measurement (D) on our shape, and it agrees with
+  T3 and T4.
+- **The model is i.i.d. normal excess.** Real excess is fat-tailed and autocorrelated. The
+  per-window sd plug-in is the same for every option, so the ranking is likely robust, but the
+  levels are not claims about the book.
