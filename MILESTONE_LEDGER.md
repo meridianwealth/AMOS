@@ -105689,3 +105689,53 @@ LEFTOVERS:
 RULINGS: one given and recorded: P-737-H1 CONFIRMED (abc46336). None owed. The H6b overturn was pre-registered and is applied, not asked.
 
 FILES. `adaptive_apex/governance/commit_guard.py` (`_added`, `closest_base`, `BASE_WALK_K`, `BASE_WALK_STOP`, `SYNC_REDO`, `sync_worktree`, `_sync_once`, `SYNCED_STATES`, `record_lacking`), `adaptive_apex/governance/safe_commit.py` (`after_worktree_landing`, `bring_shared_path`, `_SYNC_NOT_LANDED`), `tools/safe_commit.py`, `adaptive_apex/governance/store_write_census.py` (`DECLARED_SITES`), `tests/test_commit_guard.py`, `tests/test_cl737_shared_copy_sync.py` (new), research note sections 19 and 20, `artifacts/gate/mc_cl737_shipped2_7963516d.json`, all dfe17201. `adaptive_apex/governance/commit_guard.py` and `tests/test_cl737_shared_copy_sync.py` again in 230e9dfe. Gate and note: 800bc5ee, 4ecdf9ea, 73879337, 7963516d. CL-836: 549d2008, vault ce5f4ceb. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1305 — F142 `RULE-BREADTH` (session A3, worktree wt-A3, 2026-11-18): CL-777 wave 3 of the rule programme. `abnormal_fall_fx` ADMITTED and WIRED on fx 1d and 8h, and the turn of the month declared on crypto 1d, which reads FULL; fx 4h and crypto 4h and 8h REFUSED on cost. CL-840 logged and FIXED: the programme's hunt reader called a really-hunted family "not hunted"
+
+**1. CL-777, wave 3 (research, `research/R-CL777-rule-programme-wave3.md`; pre-registration d1ade388; bench 138d7c4e; wiring 111def18).** Rule entry is engineering's by R-CL577-1 (addendum 1091), through addendum 533 R2 and R3 and CL-254's bar. No gate, threshold or bar moved.
+- **Bounds, read at their owners:**
+  - seasonality is off FX (`family_scope.OUT_OF_CLASS`, R-CL576-1);
+  - FX range stays refused as ratified (`series/range_input.py`, addenda 1083 and 1085), which rules out IBS and NR7 on FX;
+  - a one-point grid can never pass gate 1 (CL-614).
+- **Measured before any run** (derived from data: the registry and the live cache, no rule return read). Each short cell's cost ceiling is 12-46 trades a year. FX's registered 12.4 bps round trip puts its ceilings near crypto's.
+- **Research.** Three graded passes; at least one source in each argues the other way.
+  - FX: only the abnormal-move reversal has post-2000 evidence, Caporale & Plastun 2020 (JES, A-, full text): k = 2, no costs charged, 2 of 5 pairs pass for long-after-fall. Against: Caporale, Gil-Alana & Plastun 2018 and Zarrabi et al. 2017.
+  - Sub-day crypto: the 6-24h negative-shock rebound of Miralles-Quirós 2022, graded E for our use.
+  - Crypto 1d: the turn of the month, which the existing `seasonality` family already is. Kumar 2022 for; Ergün 2024 and Mueller 2024 against.
+- **Bench, as pre-registered:**
+  - ADMIT `abnormal_fall_fx` on fx 1d (breadth +0.763, cost Sharpe 0.53) and fx 8h (+0.627, 0.91, phi 0.43 with its daily form);
+  - ADMIT `seasonality` on crypto 1d (+0.707, now with `abnormal_drop` in its book);
+  - REFUSE_COST on fx 4h (1.37), crypto 8h (2.42) and crypto 4h (2.94).
+  - The ceilings measured first predicted every verdict.
+- **Wiring (111def18):** the rule sits in every owner `rule_programme.wiring_gaps` names:
+  - TURNOVER 0.0571, measured as flips per bar of the candidate, the median over EURUSD, USDJPY, GBPUSD and CHFZAR at 1d;
+  - mechanism `time_series` at mech-v8;
+  - dated entries in `config/family_admissions.yaml` and `config/theme_variants.yaml`.
+- `tests/test_f05_spawn_route.py`'s version pin moved to mech-v8, by function identity, as at v5 to v7. The old line is struck. Before: 30 collected, 29 passed. After: 30 collected, 30 passed.
+- **Simulation:** `scripts/mc_cl777_wave3.py` (R24) is GREEN on fixed seeds 20261118 and 777 and fresh 739938; six plants each RED on their own invariant. The bench's door (4,000 reps a seed) cleared all three admissions under CL-254's 0.05.
+- **Coverage now:** crypto 1d FULL; fx 1d and 8h THIN. Seven cells stay owed as RESEARCH: fx 15m, 1h, 4h, 8h, 1d (one each where thin) and crypto 4h and 8h. Nothing is owed to the bench.
+- **What it means for Hussain:** two new looks on currencies and one existing look declared on crypto. **No rule is shown to earn anything.** The FX literature does not show this reversal paying after costs, and an admission is a distinct look, never a verdict on edge.
+
+**2. CL-840 FIXED (vault row b4524069, door lines 8a46f0b0, fix 138d7c4e).** Found by running wave 3.
+- **The defect, with its file and quote.** `tools/rule_programme.py coverage` printed *"held seasonality: not hunted: missing from loop_background.KU_HYPS, family_scope (its scope, through a *_FAMILIES tuple)"*. The live `data/loop_state/bg_failures.jsonl` holds 484 seasonality rows (evidence@18d045ac70c8), crypto 1d among them (SOL-USD.CC, LTC-USD.CC, run_on 2026-11-12). Two owners disagreed (R4 clause a).
+- **Gap (R3):** `wiring_gaps` asked every ADMITTED register entry for the known-unknown tier and the F04 scope tuple. Those two owners belong only to families the programme built. An older family is hunted on the known-known tier (`loop_background`'s `tier =` branch) under its own scope tuple.
+- **Build:** both checks are gated on `rule_library.CANDIDATES`. **What it does that the check does not require:** every other owner is still asked of every family, so an older family dropped from EFFECTS still reads not hunted (a twin test).
+- **Tests:** `tests/test_cl840_hunt_reader.py`, 3. The plant was RED on HEAD; the two twins were green.
+
+**Tests.** `tests/test_cl777_wave3.py` 13 and `tests/test_cl840_hunt_reader.py` 3 pass. Focused (`suite_time focused --run`):
+- after the bench: 890 collected, 889 passed, 1 PEER red (`test_health_benchmark`: CL-836 has a vault row and no FAULT_CLASS);
+- after the wiring: 1,847 collected, 1,844 passed, 1 skipped, 2 failed. One was the f05 pin, fixed. The other is `test_done_index::test_a_misdated_claim_is_refused_with_the_surviving_commit_named`, which passes alone (the known load flake).
+
+**Own errors, named by drill step.**
+- I first stopped this cluster believing my context was full, at 32% (Hussain's correction). The step skipped was none of the drill's; it was the method's own *"till then you keep building"*.
+- A shell heredoc failed silently on an append, and I saw it only by reading the file's tail.
+
+RULINGS: none taken. One routing question is sent to amos-assistant. CL-777 is a standing programme row and stays OPEN as L98's carrier. F142 cannot close while it is open, and folding it into `CR-RULE-PROGRAMME` would recreate the state CL-771 named (an open register row no CL row carries). Should F142 close with CL-777 moved to a standing cluster, or stay open?
+
+FILES. `research/R-CL777-rule-programme-wave3.md`; `artifacts/rule_programme_wave3_2026-11-18/preregistration.md`, its `bench/` records and `gate_seed*.json`; `adaptive_apex/research/rule_library.py`; `adaptive_apex/research/rule_programme.py`; `config/rule_programme.yaml`; `scripts/mc_cl777_wave3.py`; `tests/test_cl777_wave3.py`; `tests/test_cl840_hunt_reader.py`; `scripts/loop_background.py`; `adaptive_apex/research/shape_family_map.py`; `adaptive_apex/research/family_mechanism.py`; `config/family_admissions.yaml`; `config/theme_variants.yaml`; `tests/test_f05_spawn_route.py`; `adaptive_apex/health/benchmark.py`; `tools/fold_clusters.py`.
+
+LEFTOVERS: seven cells stay short of the target, each named by `tools/rule_programme.py owed` — `ROW L98`
+LEFTOVERS: fx 1h and 15m have no sourced structure in any permitted family — `LIMIT — no source found in three graded passes, recorded in the note`
+LEFTOVERS: the KU_HYPS window is one number per family, 63 days, so the 8h cell's screen record states 63 for 189 bars — `LIMIT — stated in the hypothesis text`
+LEFTOVERS: fx 8h's cost Sharpe 0.91 sits near the 1.0 screen, so an FX registry move could refuse it — `LIMIT — the bench re-reads it on any re-bench`
+LEFTOVERS: whether F142 closes with CL-777 open — `CL-777`
