@@ -2246,6 +2246,9 @@ FAULT_CLASS: Dict[str, str] = {
     # reds on closed rows recur in every promotion attempt and are escalated
     # by nothing
     "CL-855": "K12",
+    # aux rows keyed by reference date with no availability time; the
+    # knowable-at moment is a per-rule lookup choice
+    "CL-856": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
