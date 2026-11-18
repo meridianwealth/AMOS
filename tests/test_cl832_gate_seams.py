@@ -89,3 +89,21 @@ def test_f65_live_leg_reads_the_sweeps_reader_as_it_now_is():
     got = M.live_memory("2026-11-18", rr=RR)
     assert got["state"] == "RAN" and set(got["d_gph"]) == {"BTC-USD"}
     assert M.live_memory(None, rr=RR)["state"] == "FAILED"            # no date: named, no clock read
+
+
+def test_cl730_v2_grades_the_writers_act_and_sees_both_writer_plants(tmp_path):
+    """R-CL832-1, RULED (a) by Hussain (ledger addendum 1313): v2 gates W1_act, a hand WRITTEN after which its
+    session holds more than one busy hand. v1's W1 counted G3, the ruled CL-667 design, and read RED at every
+    close. The shipped writer reads 0; the plant and the red-blind writer mutant (which v1's W1_hand cannot see)
+    read > 0, on 60 worlds of the gate's fixed seed."""
+    M = _gate("mc_cl730_one_hand")
+
+    def total(arm):
+        n = 0
+        for i in range(60):
+            d = tmp_path / f"{arm}{i}"
+            d.mkdir()
+            n += M._world(730, i, d, arm == "plant", arm if arm == "red_blind" else "")["w1_act"]
+        return n
+    assert total("shipped") == 0
+    assert total("plant") > 0 and total("red_blind") > 0

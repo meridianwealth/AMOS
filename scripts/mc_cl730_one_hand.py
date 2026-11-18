@@ -36,8 +36,13 @@ from adaptive_apex.governance import assignments as AS          # noqa: E402
 from adaptive_apex.governance import close_queue as CQ          # noqa: E402
 from adaptive_apex.governance import dispatcher as D            # noqa: E402
 
+#: v2, 2026-11-18 (F74 / CL-832, R-CL832-1 RULED (a) by Hussain, ledger addendum 1313; session A6): W1 as
+#: pre-registered counted G3, the ruled CL-667 design, and read RED at every close. The gate now grades W1_act,
+#: the writer's own act, with a second plant (a red-blind writer mutant) that W1_hand cannot see. Four steps and
+#: the pre-registered run: research/R-CL730-cl832-ruling.md (prereg 33ba4775, results 3fe14683).
 R24 = {
-    "red": ["plant assignments.busy_hands -> [] (the HEAD 977f2f47 writer, no one-hand read): W1 RED"],
+    "red": ["plant assignments.busy_hands -> [] (the HEAD 977f2f47 writer, no one-hand read): W1_act RED",
+            "red_blind: the writer ignores a hand whose close came back red: W1_act RED (v2)"],
     "green": ["shipped assignments.hand / busy_hands, unpatched"],
     "same_path": "assignments.hand / close / load; dispatcher.freedom / busy_hands",
     "seeds": {"fixed": [730, 731], "fresh": "--seed"},
@@ -45,15 +50,47 @@ R24 = {
 ON = "2026-11-16"
 
 
-def _world(seed: int, idx: int, root: Path, plant: bool) -> dict:
+def _mutate(arm: str):
+    """v2 (R-CL832-1): install one arm's patch; returns its undo. `red_blind` is a WRITER mutant (it ignores a
+    hand whose close came back red, so it hands into a session a red close re-busied). F2 and F3 are FINISH-path
+    mutants of the one reading `dispatcher.hand_busy` / `busy_hands` (F2: a red verdict read as passing; F3: a red
+    verdict also re-busies the session's other open hands), recorded, not gated."""
+    real_as, real_hb, real_db = AS.busy_hands, D.hand_busy, D.busy_hands
+    if arm == "plant":
+        AS.busy_hands = lambda *a, **k: []
+    elif arm == "red_blind":
+        AS.busy_hands = lambda *a, **k: [h for h in real_as(*a, **k) if "came back" not in h[1]]
+    elif arm == "F2":
+        D.hand_busy = lambda a, hist, jobs: (None if (w := real_hb(a, hist, jobs)) and "came back" in w else w)
+    elif arm == "F3":
+        def busy(session, state, jobs):
+            out = real_db(session, state, jobs)
+            if any("came back" in w for _, w in out):
+                have = {k for k, _ in out}
+                out = out + [(h[-1].key, " (F3: re-busied by a sibling's red close)") for h in state.values()
+                             if h and h[-1].state == "OPEN" and h[-1].session == session
+                             and h[-1].key not in have]
+            return out
+        D.busy_hands = busy
+
+    def undo():
+        AS.busy_hands, D.hand_busy, D.busy_hands = real_as, real_hb, real_db
+    return undo
+
+
+def _world(seed: int, idx: int, root: Path, plant: bool, arm: str = "") -> dict:
     rng = random.Random(seed * 1_000_003 + idx)
     sessions = [f"s{i}" for i in range(rng.randint(3, 8))]
     clusters = [f"F{i}-C" for i in range(rng.randint(6, 14))]
     jobs: dict = {}
-    out = {"w1": 0, "w1_hand": 0, "w2": 0, "refused": {"DISPATCHER": 0, "DIRECT": 0}, "direct": 0}
+    # v2 (R-CL832-1, addendum 1313): w1_act, the WRITER's own act, is the gated count: a hand WRITTEN after
+    # which its session holds more than one busy hand. w1 (as registered) and w1_hand stay, reported.
+    out = {"w1": 0, "w1_hand": 0, "w1_act": 0, "w2": 0, "refused": {"DISPATCHER": 0, "DIRECT": 0},
+           "direct": 0}
     real = AS.busy_hands
     if plant:
         AS.busy_hands = lambda *a, **k: []
+    undo = _mutate(arm) if arm else None
     try:
         for n in range(rng.randint(40, 120)):
             st = AS.load(root)
@@ -71,6 +108,8 @@ def _world(seed: int, idx: int, root: Path, plant: bool) -> dict:
                 out["direct"] += route == "DIRECT"
                 try:
                     AS.hand(c, s, by=route, on=ON, rows=[], root=root, jobs=jobs)
+                    if len(D.busy_hands(s, AS.load(root), jobs)) > 1:
+                        out["w1_act"] += 1              # v2: the writer wrote into a busy session
                     if not free and not plant:
                         out["w2"] += 1                  # written to a session freedom reads busy
                 except AS.AssignmentRefused:
@@ -102,18 +141,31 @@ def _world(seed: int, idx: int, root: Path, plant: bool) -> dict:
                     out["w1_hand"] += not any("came back" in why for _, why in b)
     finally:
         AS.busy_hands = real
+        if undo:
+            undo()
     return out
+
+
+ARMS = ("shipped", "plant", "red_blind", "F2", "F3")
 
 
 def run(worlds: int, seeds) -> dict:
     res = {}
-    for arm in ("shipped", "plant"):
-        tot = {"w1": 0, "w1_hand": 0, "w2": 0, "refused": {"DISPATCHER": 0, "DIRECT": 0}, "direct": 0}
+    for arm in ARMS:
+        tot = {"w1": 0, "w1_hand": 0, "w1_act": 0, "w2": 0, "refused": {"DISPATCHER": 0, "DIRECT": 0},
+               "direct": 0, "broke": 0}
         for seed in seeds:
             for i in range(worlds):
                 with tempfile.TemporaryDirectory() as td:
-                    o = _world(seed, i, Path(td), arm == "plant")
-                for k in ("w1", "w1_hand", "w2", "direct"):
+                    try:
+                        o = _world(seed, i, Path(td), arm == "plant",
+                                   arm if arm in ("red_blind", "F2", "F3") else "")
+                    except AS.AssignmentRefused:
+                        # a finish-path mutant can drive the world into a state it cannot take (two closes for
+                        # one hand): counted and printed, never silent
+                        tot["broke"] += 1
+                        continue
+                for k in ("w1", "w1_hand", "w1_act", "w2", "direct"):
                     tot[k] += o[k]
                 for r in o["refused"]:
                     tot["refused"][r] += o["refused"][r]
@@ -162,15 +214,22 @@ def main(argv=None) -> int:
         return 0
     seeds = a.seed or R24["seeds"]["fixed"]
     r = run(a.worlds, seeds)
-    sh, pl = r["shipped"], r["plant"]
+    sh, pl, rb = r["shipped"], r["plant"], r["red_blind"]
     d = sh["direct"] or 1
     print(f"seeds {seeds}, worlds {a.worlds} each")
-    print(f"  shipped: W1 violations {sh['w1']}, W2 disagreements {sh['w2']}, refused {sh['refused']}, "
+    print(f"  shipped: W1_act {sh['w1_act']}, W2 disagreements {sh['w2']}, refused {sh['refused']}, "
           f"direct hands {sh['direct']} ({sh['refused']['DIRECT'] / d:.1%} refused)")
-    print(f"  plant:   W1 violations {pl['w1']}")
-    print(f"  decomposition (reported, added after run 1): W1 with no red close among the busy hands - "
-          f"shipped {sh['w1_hand']}, plant {pl['w1_hand']}")
-    fails = [n for n, bad in (("W1", sh["w1"] != 0), ("W2", sh["w2"] != 0), ("W3", pl["w1"] == 0)) if bad]
+    print(f"  plant:   W1_act {pl['w1_act']}")
+    print(f"  red_blind (writer mutant): W1_act {rb['w1_act']}")
+    for arm in ARMS:
+        x = r[arm]
+        print(f"  REPORTED {arm:9s} W1 (as registered v1) {x['w1']}, W1_hand {x['w1_hand']}, "
+              f"W1_act {x['w1_act']}, worlds broke {x['broke']}")
+    # v2 (R-CL832-1, RULED (a) by Hussain, ledger addendum 1313): the gate is the WRITER's act. W1 as
+    # registered counts G3, the ruled CL-667 design (a red close re-busies a session freed at submit), and is
+    # reported. The finish path (F2, F3) is recorded, not gated: F2 is seen by no grading (stated limit).
+    fails = [n for n, bad in (("W1_act", sh["w1_act"] != 0), ("W2", sh["w2"] != 0),
+                              ("W3_plant", pl["w1_act"] == 0), ("W3_red_blind", rb["w1_act"] == 0)) if bad]
     print("GREEN" if not fails else f"RED: {', '.join(fails)}")
     return 1 if fails else 0
 
