@@ -242,3 +242,48 @@ the lowest error against the true forward Sharpe over a pass's life; (ii) how of
 pass's life (a non-positive expectation is the stop-out calculator's own refusal, so a sign flip turns a limit on or
 off); (iii) how often each puts `Z` below 0.05 for a pass judged near the floor. The pre-registration fixes the
 criteria before any run.
+
+*Dated correction to step 3, 2026-11-18 (A6, before step 4's first run):* J's basis is overstated above. The Efron &
+Morris 1975 row in `research/R-F183-shadow-comparator.md` (S14) quotes their RESULT ("slightly to substantially
+better than the MLE"), not the `(k - 3)` factor's form. The form is the standard positive-part James-Stein estimator,
+but no fetched source in this estate quotes it. J's basis is therefore **A for the claim that EB shrinkage helps,
+and unquoted for the exact factor**. If step 4 makes J material, the factor is fetched and quoted before it goes to
+the ruler.
+
+---
+
+## Step 4 — pre-registration (2026-11-18, committed with the script BEFORE its first run)
+
+**Script:** `scripts/mc_cl722_p1_placement.py`, committed in this same commit. It imports A7's `world` and
+`candidates` (`scripts/mc_rl023_forward_expectation.py`) and copies neither. Before this commit only `plants()` was
+called, to check the instrument; no world was streamed and no figure was seen. All four plants held: red flip
+counted, red frozen at the floor, green last-cell identical, green A = the gate's EB_HC to 1e-9.
+
+**Design (every number with its basis, R1):**
+- Worlds: MAIN, SPARSE, NOBOUNCE, DECAY (A7's, unchanged), plus DRIFT (first half MAIN, second half SPARSE). DRIFT is
+  chosen a priori to test step 2's temporal-decay break (O-A 3).
+- 3,000 cells a stream: chosen a priori, about 100 days at the measured 30 judged cells a day (step 1).
+- 40 replicates per seed and world: chosen a priori.
+- Checkpoints every 30 cells: one day at the measured rate.
+- Floor 30: `PRIOR_MIN_CELLS` (A7, chosen a priori). Vintages at 30 x 2^k (step 3, chosen a priori).
+- Seeds: 101 and 103 fixed (A7's run-2 seeds), and a fresh one, the ordinal of `--run-on` plus 1.
+- Truth: the world's `true_fwd` (the engine's forward Sharpe), as A7's gate scored.
+
+**Criteria, fixed now (MAIN decides; the other worlds are reported, and any reversal in them is named in the
+results as a scenario the winner loses, as A7 named DECAY):**
+- **C1 (A vs B).** REFIT if A's life RMSE is at least 0.02 below B's on every seed. FROZEN if B is within 0.02 of A on
+  every seed AND A flips sign on at least 1% of passes on every seed. Otherwise NO MATERIAL DIFFERENCE.
+  Basis for 0.02: A7's gate tolerance (the Spearman `- 0.02` in `mc_rl023`'s `refined_run`), chosen a priori there
+  and carried here. Basis for 1%: chosen a priori, as the rate at which stops that strangers' data turn on or off
+  stop being rare events.
+- **C2 (V).** DROPPED if A flips on under 1% of passes on every seed: then V's new number buys nothing. ADOPTED over A
+  only if, on every seed, V's life RMSE is within 0.01 of A's and V's flip rate is at most half of A's. Otherwise
+  DROPPED. Basis for 0.01: chosen a priori, tighter than C1 because V adds a number and so must cost almost nothing.
+- **C3 (J).** MATERIAL only if, on every seed, A_J or B_J has an early RMSE (passes first measured at n <= 120) at least
+  0.02 below its moment form. Then it goes to the ruler as a change to R-L02-3's estimator, with its factor fetched
+  first (the correction above). Otherwise DROPPED, and the gated estimator stands.
+- Reported, with no criterion attached: `move_p90`, `z_low_early` (moment vs J), and `unfitted_at_judgement`.
+
+**What the result can and cannot decide.** It recommends the OPERATIVE figure's prior source for the ruler. It
+changes no code: STOPOUT_BASIS stays `frozen`, P1 stays in force, and the prediction-of-record rule (step 3) is a
+recommendation either way. If the plants fail at run time, no figure is read.
