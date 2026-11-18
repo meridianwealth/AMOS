@@ -241,23 +241,34 @@ candidates:
     state: OPEN
     dated: "2026-11-18"
     markets: [fx]
-    intervals: ["1d", "8h", "4h"]
-    evidence: "wave 3 pre-registration; abnormal_fall_fx; Caporale & Plastun 2020 JES (k = 2, five pairs, no costs)"
+    intervals: ["1d", "8h"]
+    evidence: "wave 3 pre-registration; abnormal_fall_fx; Caporale & Plastun 2020 JES (k = 2, five pairs, no costs). Dated 2026-11-18, after the bench: 1d ADMIT (breadth +0.763, cost Sharpe 0.53), 8h ADMIT (breadth +0.627, cost Sharpe 0.91, phi 0.43 with its daily form), records artifacts/rule_programme_wave3_2026-11-18/bench; stays OPEN until wired (rule_programme.wiring_gaps), 4h refused below"
   - id: RP-abnormal-fall-subday
     structure: "a sub-day bar below its 63-day mean less k sd, held one day, on crypto"
     family: abnormal_fall_subday
     theme: short_term_reversal
-    state: OPEN
+    state: REFUSED
     dated: "2026-11-18"
     markets: [crypto]
     intervals: ["8h", "4h"]
-    evidence: "wave 3 pre-registration; abnormal_fall_subday (also benched at 1d for its daily form only); Miralles-Quiros 2022 (grade E)"
+    reason: "8h: needs a gross Sharpe of 2.42 (27.4 trades a year); 4h: 2.94 (44.2). Its 1d form, benched for the phi door only, needs 1.07. No re-bench at another k (pre-registered)"
+    evidence: "wave 3 pre-registration; abnormal_fall_subday (also benched at 1d for its daily form only); Miralles-Quiros 2022 (grade E); bench abnormal_fall_subday__crypto__*"
+    reopen_when: "a registered crypto round trip under 60 bps (the 4h reading scales to 1.0 there)"
   - id: RP-turn-of-month
     structure: "the turn of the month, the last trading day plus the first d"
     family: seasonality
     theme: seasonality
-    state: OPEN
+    state: ADMITTED
     dated: "2026-11-18"
     markets: [crypto]
     intervals: ["1d"]
-    evidence: "wave 3 pre-registration; the existing seasonality family (F89) declared through the bench; R-CL576-1 keeps it on crypto; bench seasonality__crypto__1d read ADMIT on 2026-11-06 without abnormal_drop in its book"
+    evidence: "wave 3 pre-registration; the existing seasonality family (F89) declared through the bench; R-CL576-1 keeps it on crypto; bench seasonality__crypto__1d read ADMIT on 2026-11-06 without abnormal_drop in its book; re-benched 2026-11-18 with it: ADMIT, breadth +0.707, cost Sharpe 0.59, artifacts/rule_programme_wave3_2026-11-18/bench. Against: Ergun 2024 finds no turn-of-month effect in BTC 2019-2023"
+  - id: RP-abnormal-fall-fx-4h
+    structure: "a four-hour bar below its 63-day mean less k sd, held one day, on currencies"
+    state: REFUSED
+    dated: "2026-11-18"
+    markets: [fx]
+    intervals: ["4h"]
+    reason: "needs a gross Sharpe of 1.37 (33.8 trades a year at the registered 12.4 bps round trip), over 1.0. No re-bench at another k (pre-registered)"
+    evidence: "bench abnormal_fall_fx__fx__4h, wave 3"
+    reopen_when: "a registered fx round trip under 9 bps"

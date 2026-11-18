@@ -355,6 +355,12 @@ def wiring_gaps(family: str, root: str = ".") -> List[str]:
     from adaptive_apex.research import theme_variants as tv
     import scripts.loop_background as lb
     import scripts.run_specifications as rs
+    # CL-840 (F142, 2026-11-18): the known-unknown tier (`KU_HYPS`) and the F04 scope tuple are owners of the
+    # families the programme BUILT. An older family declared on the register (`seasonality`, RP-turn-of-month) is
+    # hunted on the known-known tier and scoped by its own tuple, so asking it for those two read a hunted family
+    # as held. Every other owner below is one any hunted family needs, and is still asked of all.
+    from adaptive_apex.research import rule_library as rl
+    built_here = family in rl.CANDIDATES
     gaps = []
     if family not in rs.SINGLE:
         gaps.append("run_specifications.SINGLE (through rule_library)")
@@ -362,7 +368,7 @@ def wiring_gaps(family: str, root: str = ".") -> List[str]:
         gaps.append("run_specifications.GRIDS (through rule_library)")
     if family not in [f for _e, f in lb.EFFECTS]:
         gaps.append("loop_background.EFFECTS")
-    if family not in lb.KU_HYPS:
+    if built_here and family not in lb.KU_HYPS:
         gaps.append("loop_background.KU_HYPS")
     if family not in lb.TURNOVER:
         gaps.append("loop_background.TURNOVER")
@@ -376,7 +382,7 @@ def wiring_gaps(family: str, root: str = ".") -> List[str]:
         gaps.append("shape_family_map.FAMILY_THEME")
     if family not in fm.FAMILY_MECHANISM:
         gaps.append("family_mechanism.FAMILY_MECHANISM")
-    if family not in fs.F04_FAMILIES:
+    if built_here and family not in fs.F04_FAMILIES:
         gaps.append("family_scope (its scope, through a *_FAMILIES tuple)")
     if family not in ba.load_admissions(root):
         gaps.append("config/family_admissions.yaml")
