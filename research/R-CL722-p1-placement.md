@@ -287,3 +287,90 @@ results as a scenario the winner loses, as A7 named DECAY):**
 **What the result can and cannot decide.** It recommends the OPERATIVE figure's prior source for the ruler. It
 changes no code: STOPOUT_BASIS stays `frozen`, P1 stays in force, and the prediction-of-record rule (step 3) is a
 recommendation either way. If the plants fail at run time, no figure is read.
+
+---
+
+## Step 4 — results (2026-11-18; pre-registration 68b3caf3)
+
+One run, `py -3.14 scripts/mc_cl722_p1_placement.py --run-on 2026-11-18`, seeds 101, 103 and 739939 (fresh), 13.6
+s. Record: `artifacts/mc_cl722_p1_placement/mc_cl722_p1_2026-11-18.json`. Plants: 4 of 4 held at run time. No
+criterion, seed or world was changed after the pre-registration.
+
+### The pre-registered verdict
+
+- **C1: NO MATERIAL DIFFERENCE.** In MAIN, A's life RMSE is below B's by 0.002, 0.002 and 0.001 (seeds 101, 103,
+  739939), far under 0.02, and A's flip rate is 0.000 on every seed, so the FROZEN branch fails its flip condition too.
+- **C2: V DROPPED.** A flips on 0 of about 7,600 passes a seed, so a vintage schedule buys nothing.
+- **C3: J DROPPED.** A_J's early RMSE is within 0.003 of A's; B_J is WORSE than B on every seed and world (by 0.01 to
+  0.04). The gated estimator stands; J's factor need not be fetched.
+
+### Measured (derived from data: the simulation record above)
+
+| World (seed 101 / 103 / 739939) | life RMSE A | life RMSE B | early RMSE A | early RMSE B | A move p90 | Z<0.05 early, moment |
+|---|---|---|---|---|---|---|
+| MAIN | 0.434 / 0.429 / 0.429 | 0.436 / 0.431 / 0.430 | 0.446 / 0.433 / 0.431 | 0.469 / 0.442 / 0.435 | 0.106 / 0.102 / 0.106 | 27% / 25% / 31% |
+| SPARSE | 0.376 / 0.376 / 0.377 | 0.379 / 0.379 / 0.381 | 0.344 / 0.384 / 0.405 | 0.377 / 0.406 / 0.427 | 0.083 / 0.086 / 0.091 | 57% / 61% / 50% |
+| NOBOUNCE | 0.437 / 0.427 / 0.440 | 0.439 / 0.429 / 0.441 | 0.450 / 0.408 / 0.454 | 0.492 / 0.427 / 0.449 | 0.116 / 0.111 / 0.127 | 29% / 40% / 45% |
+| DECAY | 0.373 / 0.369 / 0.365 | 0.375 / 0.376 / 0.371 | 0.383 / 0.367 / 0.366 | 0.427 / 0.422 / 0.451 | 0.103 / 0.107 / 0.104 | 37% / 41% / 34% |
+| DRIFT | 0.418 / 0.413 / 0.422 | 0.425 / 0.422 / 0.429 | 0.419 / 0.427 / 0.449 | 0.441 / 0.477 / 0.465 | 0.153 / 0.142 / 0.158 | 32% / 22% / 31% |
+
+Flip rate is 0.000 for every option, world and seed. "Early" is a pass first measured at n <= 120: 80 to 172 passes a
+seed and world, about 2% of passes. `unfitted_at_judgement` is 40 to 88 a seed and world: those passes take their
+first measured figure at the floor (n = 30).
+
+### What it means
+
+1. **Over all passes, where the prior comes from does not matter** (C1). The noisy early prior touches about 2% of
+   passes, and the stream soon dwarfs it.
+2. **For the early 2%, freezing costs real error, mostly outside MAIN.** B's early RMSE exceeds A's by 0.004 to
+   0.023 in MAIN, and by 0.04 to 0.09 in DECAY, 0.02 to 0.05 in DRIFT, 0.02 to 0.03 in SPARSE. Step 2's O-B break
+   (the noisiest prior frozen; Dean, Chung et al., Efron 2014) is confirmed in direction: a quarter to a half of
+   early passes are first measured with Z < 0.05. Its effect on the whole book is small. **The one reversal:**
+   NOBOUNCE, seed 739939, B's early RMSE is 0.005 BELOW A's. Named as the one scenario where refitting loses, and
+   it loses by a quarter of the materiality bar.
+3. **O-A's own break (step 1, O-A 1) is measured and is smaller than feared.** A pass's refitted figure moves by a
+   90th percentile of 0.10 to 0.16 Sharpe over its life (largest in DRIFT), and in no world did any figure change
+   sign. So strangers' data move the stop-out limit's SIZE, never its EXISTENCE, in these worlds.
+4. **J is worse when frozen** (B_J above B everywhere). The `(k - 3)` factor shrinks harder at small `k`, which
+   compounds the frozen-early-prior problem rather than repairing it. Bastani et al.'s "widen the early prior" is
+   not what this factor does: it narrows Z. A widening that is not this factor is untested here (E).
+
+### Break-test of the recommendation (the seven items)
+
+- Reused holdout: none. The run reads A7's generator; no real figure was touched.
+- Hindsight labels: the truth is the generator's, as in A7's gate.
+- Small N per cell: early passes are 80 to 172 a seed and world, so the early-RMSE gaps carry noise. That is why C3
+  required every seed, and why item 2's figures are reported as a range, not as a verdict.
+- Uncounted trials: one run, one pre-registration. The plants-only instrument check before 68b3caf3 streamed no
+  world.
+- Cost differences: none modelled; the expectation is in the engine's convention, as built.
+- A settled ruling it re-opens: R-L02-3 (a) placed the figure "recorded on the judged row". The recommendation keeps
+  it in the verdicts, as P1 already does, and adds a rule naming the first measured verdict row as the prediction of
+  record. That is a placement difference from the ruling's words, and it goes to the ruler as such. The estimator is
+  not re-opened (C3).
+- An existing module it duplicates: none. The prediction-of-record rule reads the verdict ledger that
+  `write_verdicts` already writes; it adds no store.
+
+### Limits
+
+- Flip rate 0 is a property of A7's worlds, whose passes sit well above zero. A real pass whose expectation sits near
+  zero could flip under A. Measuring that needs real replay-carrying cells, of which there are 0 today (step 1).
+- The arrival rate is today's (about 30 cells a day). A much slower creation loop stretches the early period, and
+  the early-pass costs above grow with it.
+- One pooled prior. The temporal-decay break (O-A 3) is tested only by DRIFT, a single step change.
+
+### Recommendation for the ruler
+
+**Keep P1: the operative figure stays refitted every cycle, in the verdicts (A). Add one naming rule: the
+prediction of record is the strategy's first verdict row whose expectation is `measured`.** Basis: the
+pre-registered C1 found no material difference over all passes. A is never materially worse in any world (worst
+case 0.005 early RMSE, NOBOUNCE, one seed). A is better for early passes in four of five worlds. A is already built.
+And the naming rule supplies the as-then figure that scoring needs (Croushore & Stark; Nosek), with no second store.
+B, V, J and O-C are dropped on their pre-registered criteria or on duplication.
+
+**Agreement:** code, ruling and research agree on the estimator, EB_HC as gated (C3 found nothing better). The
+research and the simulation agree on the split of jobs: scoring wants the as-then figure, estimation wants the
+refitted prior. They DISAGREE with the ruling's words on placement ("recorded on the judged row"). The simulation
+finds that freezing at judgement costs early passes accuracy and buys no stability that matters (no sign flips),
+while the ruling's purpose, a recorded figure, is met by the verdict ledger's first measured row. That disagreement
+is the ruler's to settle, and it is surfaced, not resolved here.

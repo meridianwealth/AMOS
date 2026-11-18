@@ -1,0 +1,637 @@
+{
+ "R24": {
+  "green": [
+   "a pass that is the LAST cell of its stream has identical A, B and V figures (no later cell exists)",
+   "at the full stream, option A's figure equals the gate's own EB_HC (`candidates`) to 1e-9"
+  ],
+  "red": [
+   "a planted pass whose refitted figure crosses zero mid-life is counted as a flip",
+   "a planted pass judged at n = 10 has its frozen (B) prior taken at n = 30, the floor, not at 10"
+  ],
+  "same_path": "one stream per world and replicate; options differ only in which cells their prior is fitted on",
+  "seeds": {
+   "fixed": [
+    101,
+    103
+   ],
+   "fresh": "the ordinal of --run-on, plus 1"
+  }
+ },
+ "design": {
+  "cells": 3000,
+  "floor": 30,
+  "reps": 40,
+  "step": 30,
+  "v": 0.31576000000000004
+ },
+ "per_seed": [
+  {
+   "DECAY": {
+    "A": {
+     "early_rmse": 0.38295114569040845,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3726333825321437,
+     "move_p90": 0.1033029432676717
+    },
+    "A_J": {
+     "early_rmse": 0.38569952794108875,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3737022806801054,
+     "move_p90": 0.1045532377085497
+    },
+    "B": {
+     "early_rmse": 0.4270824978817609,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3753541600595845,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4618340785197356,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3790502588049046,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.38292358181353636,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3726682766851781,
+     "move_p90": 0.10866973834468473
+    },
+    "n_early_passes": 149,
+    "passes": 7654,
+    "unfitted_at_judgement": 71,
+    "z_low_early": {
+     "js": 0.26174496644295303,
+     "moment": 0.3691275167785235
+    }
+   },
+   "DRIFT": {
+    "A": {
+     "early_rmse": 0.41938718214337906,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4179001812050377,
+     "move_p90": 0.1529455359790321
+    },
+    "A_J": {
+     "early_rmse": 0.41975908325828637,
+     "flip_rate": 0.0,
+     "life_rmse": 0.41816675254832336,
+     "move_p90": 0.15576239923525576
+    },
+    "B": {
+     "early_rmse": 0.4408439063552574,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4250496007835876,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.45264831002864886,
+     "flip_rate": 0.0,
+     "life_rmse": 0.426234520636355,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.42013662055057005,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42477979579778863,
+     "move_p90": 0.1276725525157345
+    },
+    "n_early_passes": 158,
+    "passes": 6566,
+    "unfitted_at_judgement": 67,
+    "z_low_early": {
+     "js": 0.27848101265822783,
+     "moment": 0.3227848101265823
+    }
+   },
+   "MAIN": {
+    "A": {
+     "early_rmse": 0.4461463445215802,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4339120160249317,
+     "move_p90": 0.10639498133436391
+    },
+    "A_J": {
+     "early_rmse": 0.44654513298520615,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43411015149810633,
+     "move_p90": 0.10743044388192861
+    },
+    "B": {
+     "early_rmse": 0.4692707946595398,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43588385925563056,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.48105016191667294,
+     "flip_rate": 0.0,
+     "life_rmse": 0.436896125170926,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4475744088570216,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4345686686854975,
+     "move_p90": 0.11251528395294869
+    },
+    "n_early_passes": 144,
+    "passes": 7644,
+    "unfitted_at_judgement": 72,
+    "z_low_early": {
+     "js": 0.1527777777777778,
+     "moment": 0.2708333333333333
+    }
+   },
+   "NOBOUNCE": {
+    "A": {
+     "early_rmse": 0.450381398673049,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4365263691158928,
+     "move_p90": 0.11610865379842887
+    },
+    "A_J": {
+     "early_rmse": 0.4499541779451869,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4363809302943797,
+     "move_p90": 0.11826163085579669
+    },
+    "B": {
+     "early_rmse": 0.49230879983050924,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43879242139788144,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.5015262365320821,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4388972938993682,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.45094818498431716,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43732222046101493,
+     "move_p90": 0.11390607688102919
+    },
+    "n_early_passes": 80,
+    "passes": 4437,
+    "unfitted_at_judgement": 40,
+    "z_low_early": {
+     "js": 0.225,
+     "moment": 0.2875
+    }
+   },
+   "SPARSE": {
+    "A": {
+     "early_rmse": 0.34364473465319717,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37646727735528834,
+     "move_p90": 0.08327122935046702
+    },
+    "A_J": {
+     "early_rmse": 0.34530761637666296,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37681314142577416,
+     "move_p90": 0.08595074117487168
+    },
+    "B": {
+     "early_rmse": 0.3768106206869153,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37873625379942083,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.3977840379232015,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3801212842236131,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.343257243502942,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3766694070851539,
+     "move_p90": 0.07954417825887906
+    },
+    "n_early_passes": 97,
+    "passes": 5748,
+    "unfitted_at_judgement": 56,
+    "z_low_early": {
+     "js": 0.4329896907216495,
+     "moment": 0.5670103092783505
+    }
+   }
+  },
+  {
+   "DECAY": {
+    "A": {
+     "early_rmse": 0.36737609424957857,
+     "flip_rate": 0.0,
+     "life_rmse": 0.36924582926876687,
+     "move_p90": 0.1072484399204909
+    },
+    "A_J": {
+     "early_rmse": 0.37006107647178266,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37028980306069087,
+     "move_p90": 0.10984789165345618
+    },
+    "B": {
+     "early_rmse": 0.4215660451725828,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37607247799168514,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4522211564283312,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37956981383891547,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.3701854536620981,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37241868972378384,
+     "move_p90": 0.10464883422970495
+    },
+    "n_early_passes": 149,
+    "passes": 7709,
+    "unfitted_at_judgement": 74,
+    "z_low_early": {
+     "js": 0.3288590604026846,
+     "moment": 0.40939597315436244
+    }
+   },
+   "DRIFT": {
+    "A": {
+     "early_rmse": 0.4270315714790421,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4131251006626132,
+     "move_p90": 0.14156339656961586
+    },
+    "A_J": {
+     "early_rmse": 0.42753501581647196,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4133964680679852,
+     "move_p90": 0.14542976057958779
+    },
+    "B": {
+     "early_rmse": 0.4766487900341533,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42153683085181554,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4916791270454421,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4229526421998329,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4292598140698226,
+     "flip_rate": 0.0,
+     "life_rmse": 0.419822126175708,
+     "move_p90": 0.10944210594566262
+    },
+    "n_early_passes": 172,
+    "passes": 6651,
+    "unfitted_at_judgement": 88,
+    "z_low_early": {
+     "js": 0.11627906976744186,
+     "moment": 0.21511627906976744
+    }
+   },
+   "MAIN": {
+    "A": {
+     "early_rmse": 0.4334229346430234,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42853414469409806,
+     "move_p90": 0.10227841980590009
+    },
+    "A_J": {
+     "early_rmse": 0.4340894045337323,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42871968260271615,
+     "move_p90": 0.10229286130099895
+    },
+    "B": {
+     "early_rmse": 0.44249142589170004,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43088463886521516,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.458136554641359,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43201837785311603,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4351726082286126,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4294594116784595,
+     "move_p90": 0.1039005225429283
+    },
+    "n_early_passes": 136,
+    "passes": 7600,
+    "unfitted_at_judgement": 64,
+    "z_low_early": {
+     "js": 0.17647058823529413,
+     "moment": 0.25
+    }
+   },
+   "NOBOUNCE": {
+    "A": {
+     "early_rmse": 0.40816420897757666,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4274289501165726,
+     "move_p90": 0.11138498606339481
+    },
+    "A_J": {
+     "early_rmse": 0.4080530200726426,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42734767927383577,
+     "move_p90": 0.10999445538507617
+    },
+    "B": {
+     "early_rmse": 0.4273375607073484,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4287262658322528,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4380394440570813,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42900449929051443,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.40824204490982935,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42826804138880636,
+     "move_p90": 0.11591964888899309
+    },
+    "n_early_passes": 90,
+    "passes": 4540,
+    "unfitted_at_judgement": 48,
+    "z_low_early": {
+     "js": 0.28888888888888886,
+     "moment": 0.4
+    }
+   },
+   "SPARSE": {
+    "A": {
+     "early_rmse": 0.38404105942952094,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37551881169606416,
+     "move_p90": 0.0864754361132001
+    },
+    "A_J": {
+     "early_rmse": 0.38503567867449146,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3759044695818212,
+     "move_p90": 0.08936168171205036
+    },
+    "B": {
+     "early_rmse": 0.4059837792637392,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37855035187720143,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.420663000494338,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3799672846984615,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.38468238398072846,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37685199604936004,
+     "move_p90": 0.07545181121500448
+    },
+    "n_early_passes": 124,
+    "passes": 5678,
+    "unfitted_at_judgement": 50,
+    "z_low_early": {
+     "js": 0.3467741935483871,
+     "moment": 0.6129032258064516
+    }
+   }
+  },
+  {
+   "DECAY": {
+    "A": {
+     "early_rmse": 0.3660576464478413,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3652767050550428,
+     "move_p90": 0.10421809449141362
+    },
+    "A_J": {
+     "early_rmse": 0.3688261461321475,
+     "flip_rate": 0.0,
+     "life_rmse": 0.36633539702534773,
+     "move_p90": 0.10592430712194928
+    },
+    "B": {
+     "early_rmse": 0.4512032549591488,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3711435885075492,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4860728364852337,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3749113888624125,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.3665702068218915,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3654749616529352,
+     "move_p90": 0.11072951397476971
+    },
+    "n_early_passes": 157,
+    "passes": 7446,
+    "unfitted_at_judgement": 73,
+    "z_low_early": {
+     "js": 0.21019108280254778,
+     "moment": 0.3375796178343949
+    }
+   },
+   "DRIFT": {
+    "A": {
+     "early_rmse": 0.4487967930965624,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4223403878209668,
+     "move_p90": 0.15797863253628552
+    },
+    "A_J": {
+     "early_rmse": 0.44944880552620486,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42261530733375174,
+     "move_p90": 0.16252854321813287
+    },
+    "B": {
+     "early_rmse": 0.4652909763128395,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4290165903581541,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.47838717866214553,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4303072976603125,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4518276064828617,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43062012630446656,
+     "move_p90": 0.11881318475777945
+    },
+    "n_early_passes": 159,
+    "passes": 6528,
+    "unfitted_at_judgement": 71,
+    "z_low_early": {
+     "js": 0.18867924528301888,
+     "moment": 0.3081761006289308
+    }
+   },
+   "MAIN": {
+    "A": {
+     "early_rmse": 0.4309579997882723,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42922831016013185,
+     "move_p90": 0.1060803953959792
+    },
+    "A_J": {
+     "early_rmse": 0.43131021621211907,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4293494522611719,
+     "move_p90": 0.10551909869679421
+    },
+    "B": {
+     "early_rmse": 0.4345277382658561,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42991135222175353,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.4456017201231769,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43054404202425106,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4312552486073579,
+     "flip_rate": 0.0,
+     "life_rmse": 0.42985195414359745,
+     "move_p90": 0.10475161726675132
+    },
+    "n_early_passes": 140,
+    "passes": 7557,
+    "unfitted_at_judgement": 74,
+    "z_low_early": {
+     "js": 0.15714285714285714,
+     "moment": 0.3142857142857143
+    }
+   },
+   "NOBOUNCE": {
+    "A": {
+     "early_rmse": 0.4541242256001162,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4397418140121356,
+     "move_p90": 0.12715132472164012
+    },
+    "A_J": {
+     "early_rmse": 0.4545932405235822,
+     "flip_rate": 0.0,
+     "life_rmse": 0.43959289360105186,
+     "move_p90": 0.1277199744669573
+    },
+    "B": {
+     "early_rmse": 0.4494186952255877,
+     "flip_rate": 0.0,
+     "life_rmse": 0.44064509503549776,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.46165104819696834,
+     "flip_rate": 0.0,
+     "life_rmse": 0.44079105155190357,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.45630745890760643,
+     "flip_rate": 0.0,
+     "life_rmse": 0.4408039864270678,
+     "move_p90": 0.12915015778287528
+    },
+    "n_early_passes": 92,
+    "passes": 4502,
+    "unfitted_at_judgement": 43,
+    "z_low_early": {
+     "js": 0.29347826086956524,
+     "moment": 0.44565217391304346
+    }
+   },
+   "SPARSE": {
+    "A": {
+     "early_rmse": 0.4050959236719658,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3767735233217614,
+     "move_p90": 0.09131116960987866
+    },
+    "A_J": {
+     "early_rmse": 0.40576633808210066,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37704173863654883,
+     "move_p90": 0.09495541492064799
+    },
+    "B": {
+     "early_rmse": 0.42700248102513133,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3805795682313053,
+     "move_p90": 0.0
+    },
+    "B_J": {
+     "early_rmse": 0.44478382593211085,
+     "flip_rate": 0.0,
+     "life_rmse": 0.3821230706644359,
+     "move_p90": 0.0
+    },
+    "V": {
+     "early_rmse": 0.4044146563144811,
+     "flip_rate": 0.0,
+     "life_rmse": 0.37786192169976107,
+     "move_p90": 0.08509438025224222
+    },
+    "n_early_passes": 126,
+    "passes": 5612,
+    "unfitted_at_judgement": 66,
+    "z_low_early": {
+     "js": 0.25396825396825395,
+     "moment": 0.5
+    }
+   }
+  }
+ ],
+ "plants": {
+  "green_A_is_gate_eb_hc": true,
+  "green_last_cell_identical": true,
+  "red_flip_counted": true,
+  "red_frozen_at_floor": true
+ },
+ "run_on": "2026-11-18",
+ "seeds": [
+  101,
+  103,
+  739939
+ ],
+ "verdict": {
+  "C1": "NO MATERIAL DIFFERENCE: neither branch of C1 holds",
+  "C2": "V DROPPED: A flips on under 1% of passes on every seed, so V's added number buys nothing",
+  "C3": "J DROPPED: under 0.02 early RMSE gain on some seed; the gated estimator stands"
+ }
+}
