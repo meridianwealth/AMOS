@@ -72,7 +72,11 @@ def measured_throughput(bg_progress_path) -> Mapping[str, float]:
                                               "pilot:")):
             screened += 1
         if "|" in cell and cell.count("|") >= 3:
-            days.add(cell.split("|")[-1][:10])
+            # F10 / CL-802: only a DATE token is a day; a one-shot relook
+            # key ends in `relook-<date>~<date>`, which is not one
+            _d = cell.split("|")[-1][:10]
+            if _d[:4].isdigit():
+                days.add(_d)
     n_days = max(1, len(days)) if days else 8  # measured span fallback
     return {"visits_per_day": visits / n_days,
             "screen_reach": screened / max(1, visits)}

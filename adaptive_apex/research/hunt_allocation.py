@@ -206,6 +206,16 @@ def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
             continue
         if not is_charged(r):
             continue
+        # F10 / CL-802 (G23 CP-RELOOK, pin 7): a relook re-asks a parked
+        # cell's SAME window at a new cost. Its pass increments a RELOOK
+        # counter, never the arm's looks or finds, which drive the
+        # allocator; the budget it spent still counts (`spent_on_day`).
+        from adaptive_apex.research.cost_relook import is_relook_row
+        if is_relook_row(r):
+            d["relook_looks"] = d.get("relook_looks", 0) + 1
+            if "FINAL PASS" in str(r.get("outcome", "")):
+                d["relook_finds"] = d.get("relook_finds", 0) + 1
+            continue
         d["looks"] += 1
         if "FINAL PASS" in str(r.get("outcome", "")):
             d["finds"] += 1

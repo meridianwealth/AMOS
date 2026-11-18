@@ -100,8 +100,13 @@ def _arm_family(cell: str) -> Optional[Tuple[str, str]]:
 
 
 def _charged(r: Mapping) -> bool:
+    # F10 / CL-802 (G23 CP-RELOOK, pins 7 and 8): a relook re-asks a parked
+    # cell's SAME window at a new cost; it never counts toward the family's
+    # prior, or one window would be read as two passes.
+    from adaptive_apex.research.cost_relook import is_relook_row
     return ("|" in str(r.get("cell", ""))
-            and not str(r.get("outcome", "")).startswith("seeded"))
+            and not str(r.get("outcome", "")).startswith("seeded")
+            and not is_relook_row(r))
 
 
 class _Counts:

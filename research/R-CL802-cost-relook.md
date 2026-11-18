@@ -160,11 +160,67 @@ row does not duplicate it; the reading is stated in the addendum.
 ## Simulation leg (drill step 13)
 
 No figure, threshold or policy moves. The budget and trigger are ruled, and arm 3's inflation
-(1.44x at one extra look, against a 1.5x bar) is the ruled basis. **A pre-registered gate
+(1.44x at one extra look, against a 1.5x bar) is the ruled basis. ~~**A pre-registered gate
 nonetheless checks the pins on planted worlds,** because the mechanism must refuse what the
-pins refuse. Written before the build: see section "Pre-registration".
+pins refuse. Written before the build: see section "Pre-registration".~~ *(Struck 2026-11-18, A8, at the build: no "Pre-registration" section was written and no `mc_` gate was built. Nothing here moves a figure, so drill step 13 owes no simulation; the pins are held by RED plants and GREEN twins in `tests/test_cl802_cost_relook.py`, which drive the loop's own `run_cell_pipeline`. See "Build" below.)*
 
 **Agreement:** code, vault and research agree that a relook is owed, and that it is ONE
 resolved, measurement-triggered look counted as a trial. They DISAGREE on readiness only: the
 vault waits on a first park, while R3 and the 2026-09-19 ruling build now. The stores show
 the set is empty, so the build's first effect is visibility, not rescues.
+
+
+## Build (2026-11-18, session A8; claim at de1a5137, researched at 3e0f37d4)
+
+**The mechanism.** `adaptive_apex/research/cost_relook.py` (new, pure) owns the store
+`data/loop_state/bg_cost_relook.jsonl` and its three row kinds: `parked` (the park's cost basis:
+`measured_on`, source, band and edge), `looked` and `inconclusive`. `scripts/loop_background.py`:
+- `prepare_instrument` sets `InstrumentCell.cost_measured_on` from the block's `measured_on`, ONLY
+  beside a band (a venue measurement with a width), so a class interim can never trigger (pin 3);
+- `run_cell_pipeline` writes a `parked` row at the `not_sure` park; on a later sweep, an open park
+  whose instrument now carries a strictly LATER measurement, and whose base was not asked since the
+  park, is re-asked once under `<base>|relook-<park date>~<measured_on>|<data date>`. The `looked`
+  row is written when the cell RUNS (spent); a relook that parks again writes `inconclusive`,
+  which gives the look back (pins 1, 2). The re-ask gate ignores relook keys, so a relook never
+  moves the base's 21-bar cadence. A relook cell registers no prediction (pin 6);
+- `mark` stamps `"kind": "relook"` on every row a relook cell writes, from its key (pin 8).
+
+**Pin 8's census** (every non-test reader of `bg_progress.jsonl`, by a read-only census
+2026-11-18; `scripts/mc_*`, `measure_*`, `break_*` not analysed). Where a relook row would have
+counted as a second observation of the same window, it is now excluded by
+`cost_relook.is_relook_row`: `hunt_allocation.fold_arms` (to `relook_looks` / `relook_finds`,
+pin 7), `spawn_priors._charged` (the family prior), `creation_feedback.tier_counts`,
+`intraday_scope` (looks by class), `cell_prediction.Predictor.fit` (the stage prior), and
+`presence_seeding.recut_from_bg_progress`. `exploration_slice` reads only date tokens as days.
+Left as they are, and why: `hunt_allocation.spent_on_day` and `budget_per_sweep` (a relook spent a
+real slot of the day's budget), `family_coverage` (presence of a key only), `creation_funnel`
+(a tail share, reporting), `required_depth.variants_spent` and the `creation_gate` tried set
+(deduplicated sets), `cost_sensitivity` and `counterfactual_cost_rejudge` (max per key).
+
+**Found while building, logged through the door:**
+- **CL-838** (K14, F176, A3's): the re-ask gate reads the LAST `|` token of a done key as its
+  date, so a CL-697 re-judge key (`<cell>|rejudge-<id>`) sorts above every bar date and blocks the
+  base's re-asks forever. Latent (no admission on the live store). The relook key keeps the date
+  last and the gate ignores relook keys, so this build does not depend on CL-838's fix.
+- **CL-839** (K05, F10, fixed here): `presence_seeding.recut_from_bg_progress` raised
+  `SeedingMisuse` on `cost abstain (R6 NOT SURE)`, outside its pre-registered vocabulary, so the
+  first park would stop the fabric's presence refresh on every later pass. Its own
+  `statistic_basis` already reads "cost and data refusals excluded from the denominator"; the park
+  sits before the screen, as the toll gate does, so it joins `_EXCLUDED_PREFIXES`.
+
+**Known limits, stated:** a relook cell passes `f04_gate` and the F03 gate under its own key, so a
+park those gates write for it carries the relook key; neither withholds a cell its earlier ask
+already passed on the same data. Un-passing a cell that already PASSED the cost door is
+`counterfactual_cost_rejudge`'s, not the relook's (pin 4, above).
+
+**Grades restated in R-24 (c)'s grade-first form** (2026-11-18, A8; the same sources as the
+table under "Research, graded", nothing added or regraded):
+
+| Grade | Source | Bearing |
+|---|---|---|
+| A | White (2000), *Econometrica* | a relook is a second look at the same window, so it is a trial |
+| A | Hansen (2005), *JBES* | as above; the estate's KC4 |
+| A | Harvey, Liu & Zhu (2016), *RFS* | every tried test counts; `counts_as_trial` stays unconditional |
+| A | Bailey & López de Prado (2014), *JPM* | a relook adds a trial without adding data |
+| A | Pocock (1977); O'Brien & Fleming (1979) — argues the other way | planned bounded looks are legitimate, but on NEW data; hence ONE resolved look |
+| A | Bourgon, Gentleman & Huber (2010), *PNAS* | no hurdle relief from an edge-vs-cost filter |

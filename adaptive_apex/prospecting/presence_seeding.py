@@ -44,8 +44,14 @@ _HIT_PREFIXES = ("judged:", "pilot:")
 #: "holdout discipline:" since the FOURTH dated section of 2026-10-29, a phase
 #: re-ruling (Hussain, option C, ledger addendum 1000, CL-459): the holdout
 #: judge's refusal to look again is not a look, so it asks no presence question.
+#: "cost abstain (R6 NOT SURE)" since 2026-11-18 (F10 / CL-839, session A8):
+#: the cost park (G09, addendum 497) sits beside the toll gate, BEFORE the
+#: screen, so the presence question was never asked, exactly as for
+#: "toll gate:". It predates no row: 0 parks existed on the live store, and
+#: without it the first park would raise here on every later fabric pass.
 _EXCLUDED_PREFIXES = ("toll gate:", "infeasible window", "no data",
-                      "gate:", "seeded:", "holdout discipline:")
+                      "gate:", "seeded:", "holdout discipline:",
+                      "cost abstain (R6 NOT SURE)")
 #: F183 / CL-718 (ruled d, ledger note 13089836): of the hits, the JUDGED
 #: PASSES the shadow challenge's comparator d counts. The same outcome rows,
 #: the same scan; attempts and hits are unchanged. A gate outcome, never a
@@ -74,6 +80,9 @@ def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]
         if len(parts) < 2:
             continue
         instrument, family = parts[0], parts[1]
+        from adaptive_apex.research.cost_relook import is_relook_row
+        if is_relook_row(row):
+            continue  # F10 / CL-802 (pin 8): a relook re-asks the SAME window
         if outcome in _MISS:
             hit = False
         elif outcome.startswith(_HIT_PREFIXES):

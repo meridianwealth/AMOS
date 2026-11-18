@@ -189,7 +189,12 @@ def test_the_carrier_declares_every_local_that_crosses_the_seam():
         # F03 (CL-39/41, addendum of 2026-10-12): station 1's instrument-level
         # answer, READ by the cell stage (`creation_gate.gate_cell`) — a real
         # crossing, so declared here; the criterion above is unchanged.
-        "f03"}
+        "f03",
+        # F10 / CL-802 (2026-11-18): the cost block's `measured_on` beside its
+        # band, READ by the cell stage (the cost relook's park record and its
+        # due rule) — a real crossing, declared the same way; criterion
+        # unchanged.
+        "cost_measured_on"}
     for leaked in ("_route", "_blk", "_loader_error", "floor"):
         assert leaked not in mod.InstrumentCell._fields
 

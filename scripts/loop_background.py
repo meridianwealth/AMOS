@@ -123,6 +123,11 @@ _PREMIUM = None
 #: {(instrument, interval, family): late batch_id}, loaded by `main` after
 #: the quarantine is written and consumed by `run_cell_pipeline` once each.
 _REJUDGE: dict = {}
+#: F10 / CL-802 (G23 CP-RELOOK): the open cost parks,
+#: {(instrument, interval, effect): park entry}, read lazily ONCE per process
+#: by `run_cell_pipeline` from `cost_relook.RELOOK_BASENAME` and kept in step
+#: with every row it writes there. None = not read yet.
+_RELOOK = None
 _CONVENTIONS = None
 #: F15 (CL-46): the member of each pending (family, bucket) quota row that
 #: carries the look, chosen by `presence.choose_quota_member` from the
@@ -1756,7 +1761,7 @@ def _refusal_row(exc, symbol, interval):
 
 
 def mark(cell, outcome, *, tier=None, family=None, judged=None,
-         refusal=None):
+         refusal=None, kind=None):
     """One progress row. `tier`/`family` (item 14 S2, C5): the audit found
     0 of 107,579 rows carried a tier, so the hit-rate per tier — R-CL-14's
     input — could not be computed from this loop's own record. Rows
@@ -1769,6 +1774,15 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     instrument-level gate mark, a seeded credit) resolves nothing."""
     STATE.mkdir(parents=True, exist_ok=True)
     row = {"cell": cell, "outcome": outcome}
+    # F10 / CL-802, pin 8 of G23 CP-RELOOK: EVERY row a relook cell writes
+    # carries a distinct KIND, decided here from the key so no mark site
+    # can forget it, and a reader counting rows can tell a relook apart.
+    if kind is None:
+        from adaptive_apex.research import cost_relook as _crk
+        if _crk.is_relook_cell(cell):
+            kind = _crk.PROGRESS_KIND
+    if kind is not None:
+        row["kind"] = kind
     if tier is not None:
         row["tier"] = tier
     if family is not None:
@@ -3628,6 +3642,10 @@ class InstrumentCell(NamedTuple):
     #: F03: station 1's instrument-level answer, read by the per-cell
     #: shortfalls (fields, park line, variant cap). None = not gated by F03.
     f03: Any = None
+    #: F10 / CL-802: the cost block's `measured_on` where (and only where)
+    #: the block supports a band, i.e. a venue measurement with a width.
+    #: "" = no measured band: no park can record a basis, no relook fires.
+    cost_measured_on: str = ""
 
 # ---------------------------------------------------------------- F04 gate
 #: F04 (2026-10-13): the merged universe `main()` built this sweep, for the
@@ -3945,6 +3963,29 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
     cost_basis = cell_ctx.cost_basis
     _cost_band = cell_ctx.cost_band
     screening_note = cell_ctx.screening_note
+    # F10 / CL-802 (G23 CP-RELOOK; pins in `research/cost_relook.py`): the
+    # open cost parks, read once per process and kept in step on each write.
+    from adaptive_apex.research import cost_relook as _crl
+
+    def _relooks():
+        global _RELOOK
+        if _RELOOK is None:
+            from adaptive_apex.governance import jsonl_rows as _jrl
+            _RELOOK = _crl.open_relooks(
+                _jrl.rows(STATE / _crl.RELOOK_BASENAME, strict=False))
+        return _RELOOK
+
+    def _relook_write(row, key, entry_after):
+        """Append one relook-store row; `entry_after` is the key's open
+        entry once the row is written (None = no longer open)."""
+        _open = _relooks()
+        STATE.mkdir(parents=True, exist_ok=True)
+        with (STATE / _crl.RELOOK_BASENAME).open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        if entry_after is None:
+            _open.pop(key, None)
+        else:
+            _open[key] = entry_after
     # F07 / CL-24: the families' order inside this cell — EFFECTS as before
     # unless the pooled family prior's registered reading is ADOPTED.
     _effects = EFFECTS
@@ -3966,6 +4007,25 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         if _rj is not None:
             from adaptive_apex.research import batch_control as _bcm
             cell = _bcm.rejudge_cell_key(cell, _rj)
+        # F10 / CL-802: a base PARKED on its cost band is re-asked ONCE before
+        # the 21-bar floor when its cost carries a strictly LATER measurement
+        # (pins 1-3), under its own key with the data date last.
+        _rl = None
+        if _rj is None and cell_ctx.cost_measured_on:
+            _rl_entry = _relooks().get((sym, hunt_iv, eff_name))
+            if _rl_entry is not None:
+                _asked = [d.rsplit("|", 1)[1] for d in done
+                          if d.startswith(base + "|")
+                          and not _crl.is_relook_cell(d)
+                          and (hunt_iv != "1d" or "|@" not in d[len(base):])]
+                _asked = [d for d in _asked if d[:4].isdigit()]
+                if _crl.relook_due(_rl_entry, cell_ctx.cost_measured_on,
+                                   last_asked_date=(max(_asked) if _asked
+                                                    else None)):
+                    _rl = _rl_entry
+                    cell = _crl.relook_cell_key(
+                        base, _rl_entry, cell_ctx.cost_measured_on,
+                        data_date if args.continuous else None)
         # F04 (CL-44, CL-11, CL-23): the closed set per theme, then where
         # the family's mechanism and data apply; a stale feed parks. Before
         # the re-ask logic, so a withheld cell is never seeded or marked.
@@ -3973,7 +4033,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     sym=sym, interval=hunt_iv, data_date=data_date,
                     cell=cell) is not None:
             continue
-        if args.continuous and _rj is None:
+        if args.continuous and _rj is None and _rl is None:
             # A cell re-runs ONLY when its data has genuinely
             # advanced past every date already asked — including
             # the first sweep's undated legacy cells, which are
@@ -3983,8 +4043,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # instrument over and over. (Defect caught by the
             # monitor 2026-08-30: a weekend pass duplicated the
             # AMD verdicts to twelve decimals; addendum 141.)
+            # F10 / CL-802: a relook is an extra look at a PARKED window, not
+            # an ask on new data; it never moves the base's re-ask cadence.
             prior = [d for d in done
-                     if d == base or d.startswith(base + "|")]
+                     if (d == base or d.startswith(base + "|"))
+                     and not _crl.is_relook_cell(d)]
             dated = sorted(d.rsplit("|", 1)[1] for d in prior
                            if "|" in d[len(base):] and
                            d != base)
@@ -4045,10 +4108,22 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     ensure_ascii=False) + "\n")
             _REJUDGE.pop((sym, hunt_iv, family), None)
             log(f"  re-judge admitted: {cell} (late batch {_rj})")
+        if _rl is not None:
+            # pin 1: the park's one look is SPENT when the cell RUNS; only an
+            # inconclusive look (below, at the cost door) gives it back
+            _relook_write(_crl.looked_row(
+                entry=_rl, cell=cell, measured_on=cell_ctx.cost_measured_on,
+                looked_on=run_on), (sym, hunt_iv, eff_name), None)
+            log(f"  cost relook admitted: {cell} (parked "
+                f"{_rl['park_data_date']} on a cost measured "
+                f"{_rl.get('last_measured_on')}, now "
+                f"{cell_ctx.cost_measured_on})")
         # Item 5: the expectation, ON DISK before the cell's first
         # computation. Refused-by-the-ledger or failed writes are
         # logged and the cell runs unpredicted — never skipped.
-        if _PRED_SEAM is not None:
+        # F10 / CL-802, pin 6: a relook cell registers NO prediction, so it
+        # leaves the skill measure rather than re-baselining it.
+        if _PRED_SEAM is not None and _rl is None:
             try:
                 _PRED_SEAM.register(
                     cell=cell, effect=eff_name, family=family, sym=sym,
@@ -4145,6 +4220,35 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                      f"{_cv.worst_case_bps:.1f}]bps "
                      f"({cost_source}) — parked, trial COUNTS",
                      tier=tier, family=family)
+                # F10 / CL-802: record the park's cost basis so a LATER
+                # measurement can re-ask it; a relook that parks again is
+                # INCONCLUSIVE and gives its look back (pin 2).
+                _rk = (sym, hunt_iv, eff_name)
+                try:
+                    if _rl is not None:
+                        _relook_write(_crl.inconclusive_row(
+                            entry=_rl, cell=cell,
+                            measured_on=cell_ctx.cost_measured_on,
+                            edge_bps=capture_per_trip * 1e4,
+                            band=_cost_band), _rk,
+                            dict(_rl, last_measured_on=cell_ctx.cost_measured_on))
+                    elif cell_ctx.cost_measured_on:
+                        _pr = _crl.parked_row(
+                            instrument=sym, interval=hunt_iv,
+                            effect=eff_name, family=family, cell=cell,
+                            park_data_date=data_date,
+                            edge_bps=capture_per_trip * 1e4,
+                            band=_cost_band,
+                            measured_on=cell_ctx.cost_measured_on,
+                            source=cost_source, parked_on=run_on)
+                        _relook_write(_pr, _rk, dict(
+                            _pr, last_measured_on=_pr["measured_on"]))
+                    else:
+                        log(f"  cost park NOT recorded for relook: {cell} "
+                            "has a band but no measured_on")
+                except Exception as exc:          # noqa: BLE001 - a record
+                    log(f"  cost park record failed for {cell}: "
+                        f"{type(exc).__name__}: {exc}"[:300])
                 continue
         if capture_per_trip < toll_multiple * cost:
             mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
@@ -5028,6 +5132,11 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         from adaptive_apex.prospecting.cost_coverage import (
             band_from_block)
         _cost_band = band_from_block(_blk)
+    # F10 / CL-802 (pin 3): the MEASUREMENT a park is judged on, and the one
+    # a relook compares against. Set only beside a band, so a class interim
+    # or a registry figure can never trigger a relook.
+    _cost_measured_on = (str(_blk.get("measured_on") or "")
+                         if _cost_band is not None else "")
 
     data_date = series[-1][0]
     cell_run_on = data_date if args.continuous else run_on
@@ -5038,7 +5147,8 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         sym=sym, hunt_iv=hunt_iv, series=series, labels=labels,
         data_date=data_date, cell_run_on=cell_run_on, cost=cost,
         cost_source=cost_source, cost_basis=cost_basis,
-        cost_band=_cost_band, screening_note=screening_note, f03=_f03)
+        cost_band=_cost_band, screening_note=screening_note, f03=_f03,
+        cost_measured_on=_cost_measured_on)
 
 
 if __name__ == "__main__":

@@ -347,7 +347,13 @@ class Predictor:
     def fit(cls, progress_rows: Sequence[Mapping], judged_rows: Sequence[Mapping],
             *, alpha: float = KC4_SIGNIFICANCE_LEVEL) -> "Predictor":
         self = cls()
+        from adaptive_apex.research.cost_relook import is_relook_row
         for r in progress_rows:
+            if is_relook_row(r):
+                # F10 / CL-802 (G23 CP-RELOOK pin 6): a relook cell registers
+                # no prediction and leaves the skill measure; its stage is
+                # not a second observation of the same window either
+                continue
             parsed = parse_cell_key(str(r.get("cell", "")))
             st = stage_of_outcome(r.get("outcome"))
             if parsed is None or st is None:

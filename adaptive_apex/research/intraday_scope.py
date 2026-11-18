@@ -288,6 +288,9 @@ def looks_by_class(scope: Scope, progress_path: str, family: str) -> Dict[str, i
         cell = str(row.get("cell") or "")
         if row.get("family") != family or "|" not in cell:
             continue
+        from adaptive_apex.research.cost_relook import is_relook_row
+        if is_relook_row(row):
+            continue    # F10 / CL-802 (pin 8): a relook is not a new look
         c = scope.class_of(cell.split("|", 1)[0])
         if c is not None:
             out[c.name] = out.get(c.name, 0) + 1

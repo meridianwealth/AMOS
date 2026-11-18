@@ -216,10 +216,15 @@ def tier_counts(progress_rows: Sequence[Mapping]) -> Tuple[dict, dict, int]:
     spawned = {t: 0 for t in opening_split()}
     survived = {t: 0 for t in opening_split()}
     untiered = 0
+    from adaptive_apex.research.cost_relook import is_relook_row
     for r in progress_rows:
         tier = r.get("tier")
         outcome = str(r.get("outcome", ""))
         if not outcome.startswith(ATTEMPT_PREFIXES):
+            continue
+        if is_relook_row(r):
+            # F10 / CL-802 (pins 7, 8): a relook re-asks a parked cell's SAME
+            # window; it is not a second spawn of the tier
             continue
         if tier not in spawned:
             untiered += 1
