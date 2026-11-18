@@ -106346,3 +106346,92 @@ RULINGS: CL-59 RULED by Hussain, *"yes"* (R1, ledger note 7b8a7f23). The second 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code.
 
 *Dated note under addendum 1316, 2026-11-18 (session A1) — CL-58 RULED.* CL-58 RULED by Hussain, *"recommendation taken for f87-1,58,722,737-h1"*: option (b), label plus point-in-time companion, record-only (relayed in ledger note abc46336 under addendum 1299; design 97b826a6).
+
+## Addendum 1317 — F21 / CL-852, CL-853 BUILT: the note tool's inserted lines end as their neighbours do, and every tool sets UTF-8 on both streams before its main() prints (session A5, worktree wt-A5, 2026-11-18)
+
+**The gaps (R3), named before the build.**
+- **CL-852.** `tools/fold_pending/note_under_addendum.py` `build` ended every inserted line with the whole
+  ledger's majority ending: `eol = "\r\n" if before.count("\r\n") * 2 > before.count("\n") else "\n"`.
+  The ledger is mostly CRLF, but its appenders write LF, so every block from 1304 to 1315 is LF.
+  A note under any recent addendum was therefore built CRLF, and the commit route's own guard
+  (`safe_commit.byte_change`, CL-755) refused it. The only ways through were a hand-built blob or
+  `--allow-eol-rewrite`.
+- **CL-853.** 36 of 59 `tools/*.py` set nothing, so through a pipe they printed in the ANSI code page
+  and died at the first non-ASCII character. `tools/log_fault.py` set UTF-8 only after argparse had
+  printed its help, and 21 tools set stdout only.
+
+**Built (1490f7b5):**
+- `build` now ends the note's lines as the block's last non-blank line ends (`_eol_after`), and the
+  separating blank line as the blank line it sits beside.
+- `build` also reads its own result with the route's `byte_change` and refuses (NoteRefused, nothing
+  written) any ledger the route would refuse.
+- New module `adaptive_apex/governance/console.py`. Its `utf8_stdio()` sets stdout AND stderr to
+  UTF-8 with `backslashreplace`, and leaves alone a stream that has no `reconfigure`.
+- In all 59 tools, the first statement of `main()` sets UTF-8:
+  - 52 tools import the helper inside `main`, so a tool imported by a test keeps its streams.
+  - The 7 stdlib-only tools carry the same two-stream reconfigure inline: `capability_inventory`,
+    `gen_build_orders`, `gen_health_build_md`, `known_failures`, `scorecard_rank`, `sectiongraph`,
+    `unified_change_check`. These tools put no package root on their path, and `gen_build_orders`
+    points at the live tree's path, so importing the package would break them or load the wrong code.
+
+**What the mechanism does that the check does not require:**
+- CL-852: the tool refuses any ledger the route would refuse, whatever ending rule produced it. The
+  test plants this by forcing the old ending.
+- CL-853: both streams are set, not stdout alone. A lone surrogate prints as an escape instead of
+  killing the tool. An AST census over EVERY `tools/*.py` holds a tool written later to the rule from
+  the day it lands, and allows the inline form only where the module imports nothing from the package.
+
+**Research and measurement** (`research/R-CL852-CL853-eol-and-console.md`):
+- Python docs, `sys.stdout` (A): *"Non-character devices such as disk files and pipes use the system
+  locale encoding (i.e. the ANSI codepage)."*
+- PEP 528 (A) puts UTF-8 console output on the console buffer only, and PEP 686 (A) makes UTF-8 mode
+  the default only from 3.15.
+- Two sources argue the other way, and both were read:
+  - PEP 686 (*"this change may cause UnicodeError, mojibake, or even silent data corruption"*). This
+    is bounded, not ruled out: the only output that changes is non-ASCII output that crashed before.
+  - git's normalisation of line endings (gitattributes). This is the parked question of which EOL
+    form the ledger should carry, and it is not reopened here.
+- Measured on the ledger at 40c5067e:
+  - 1,250 blocks: 1,200 all-CRLF, 38 all-LF, 12 mixed.
+  - A note built under 42 targets, read with the route's guard: **HEAD's build had 4 refused (1261,
+    1307, 1313, 1314); this build has 0.**
+- `tools/order_keys.py --unkeyed-only` against the live health store, through a cp1252 pipe:
+  **HEAD exits 1 after 39 lines; this build exits 0 with 608 lines.**
+- Each tool's `--help` through a cp1252 pipe: 55 of 55 clean.
+
+**Proof:**
+- `tests/test_cl852_note_block_eol.py`, 6 collected, 6 passed. The plants `test_plant_note_under_an_LF_block_of_a_CRLF_ledger_lands_with_no_reterminated_line`,
+  `..._CRLF_block_of_an_LF_ledger_...` and `test_plant_the_tool_refuses_a_result_the_route_would_refuse`
+  are RED on HEAD's tool. The twins and the mixed-block guard are GREEN.
+- `tests/test_cl853_tool_console_utf8.py`, 6 collected, 6 passed. The plants
+  `test_plant_the_fault_doors_help_survives_a_cp1252_pipe` and
+  `test_plant_every_tool_sets_utf8_before_its_main_can_print` are RED on HEAD (59 of 59 named). The twin
+  is GREEN.
+- `tests/test_cl438_note_under_kill_safe.py`: 10 collected, 10 passed.
+- Focused (`tools/suite_time.py focused --scanners`): 2,621 collected, 2,595 passed, 20 skipped,
+  6 failed. None of the 6 is from this change:
+  - `test_r24_proposal_legs` counts 75 nonconforming notes at base 09227420 without this build's note
+    (baseline 72). The note itself conforms. The count is PEER.
+  - Five register-shape tests read the vault's live working copy (HC-LEFTOVER-GATE,
+    HC-LEFTOVER-NIGHTLY, CP-RELOOK, CR-EVIDENCE-IN-TREE, I60). These are live state, not this code.
+
+**Limits, stated:**
+- `scripts/` and `tools/fold_pending/` are outside the census, because the row scopes `tools/*.py`.
+  They were not measured for the crash, so they are reported here and not logged.
+- The 23 tools' own late reconfigure calls are left in place, because they are harmless after the
+  first call.
+- The route's aligner pairs blank lines ambiguously. That is harmless with neighbour endings, and the
+  tool now refuses if it ever is not.
+
+**Learn (step 23):** CL-852 is the second case of one mechanism after CL-820 (the merge-forward).
+In both, a writer chose one line ending for the whole file when the file is mixed. Both fixes keep
+each line's ending where it stands. I found CL-852 myself, while landing a note (F22, 45a871d5). The
+note tool had not been checked when CL-820 named the mechanism. Drill step 3's search for "an existing
+module" should also have searched for siblings that share the mechanism.
+
+RULINGS: none. The `backslashreplace` handler is chosen a priori: it keeps information that `replace`
+drops, and it never kills the tool.
+
+FILES. `adaptive_apex/governance/console.py`, `tools/fold_pending/note_under_addendum.py`, `tools/*.py` (59, `main` only),
+`tests/test_cl852_note_block_eol.py`, `tests/test_cl853_tool_console_utf8.py`,
+`research/R-CL852-CL853-eol-and-console.md` (1490f7b5); `MILESTONE_LEDGER.md` (this addendum).
