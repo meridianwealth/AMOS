@@ -58,7 +58,16 @@ prior on every reading, so any expectation can be recomputed from its record.
 DECIDES NOTHING HERE. The forward judge records the expectation and an
 EB_HC stop-out reading beside the frozen one, as a shadow; the R-F50-4 basis
 stays ``frozen`` until a sitting flips it (see `forward_judge.STOPOUT_BASIS`).
-Pure: no clock, no randomness, no I/O except `judged_rows`.
+Pure: no clock, no randomness, no I/O except `judged_rows` and
+`predictions_of_record`.
+
+THE PREDICTION OF RECORD (CL-722 P1, RULED (a) by Hussain, ledger note
+abc46336; `research/R-CL722-p1-placement.md`, four steps, results e012d43d).
+The expectation is refitted every cycle, so a strategy carries one figure
+per verdict day. The one a later check SCORES is its first verdict row
+whose expectation is ``measured``: the forecast as it stood, with the prior
+that produced it (Croushore & Stark: error scored on latest-available
+information reads deceptively low). `predictions_of_record` names it.
 """
 from __future__ import annotations
 
@@ -300,3 +309,45 @@ def judged_rows(repo, *, need_replay: bool = True) -> List[dict]:
             except ValueError:
                 continue
     return out
+
+
+#: CL-722 P1, RULED (a) (ledger note abc46336): the rule, carried on every reading.
+PREDICTION_OF_RECORD = ("the strategy's first verdict row whose expectation state is 'measured' "
+                        "(CL-722 P1, RULED (a), ledger note abc46336)")
+NO_PREDICTION = "no_prediction"
+#: The verdict ledger `forward_judge.write_verdicts` appends to.
+VERDICT_STORE = ("data", "tester", "telemetry.jsonl")
+
+
+def prediction_of_record(verdict_rows: Iterable[Mapping]) -> Dict[str, dict]:
+    """Per strategy, the FIRST verdict row (in append order) whose expectation
+    is ``measured``, with the prior that produced it. A strategy whose rows
+    never reached ``measured`` reads ``no_prediction``, named, never a figure:
+    a later refit is not a forecast that was held, and an unfitted or error
+    row is not one at all. Pure."""
+    out: Dict[str, dict] = {}
+    for r in verdict_rows:
+        if r.get("shape", "verdict") != "verdict":
+            continue
+        sid = r.get("strategy_id")
+        if not sid:
+            continue
+        sid = str(sid)
+        if out.get(sid, {}).get("state") == MEASURED:
+            continue
+        exp = ((r.get("evidence") or {}).get("expectation")) or {}
+        if exp.get("state") == MEASURED and _num(exp.get("eb_hc")) is not None:
+            out[sid] = {"state": MEASURED, "eb_hc": float(exp["eb_hc"]), "z": exp.get("z"),
+                        "hc": exp.get("hc"), "prior": exp.get("prior"),
+                        "decided_on": r.get("decided_on"), "batch_id": r.get("batch_id"),
+                        "version": exp.get("version"), "rule": PREDICTION_OF_RECORD}
+        elif sid not in out:
+            out[sid] = {"state": NO_PREDICTION, "eb_hc": None, "rule": PREDICTION_OF_RECORD,
+                        "reason": "no verdict row of this strategy carries a measured expectation yet"}
+    return out
+
+
+def predictions_of_record(repo) -> Dict[str, dict]:
+    """`prediction_of_record` over the verdict ledger; ``{}`` when it is absent."""
+    from adaptive_apex.testing.telemetry_store import read_shape
+    return prediction_of_record(read_shape(Path(repo).joinpath(*VERDICT_STORE), "verdict"))

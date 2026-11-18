@@ -117,3 +117,55 @@ def test_twin_forward_judge_records_expectation_and_moves_no_verdict(tmp_path, m
     assert "stopout_eb_hc" in rec
     assert fj.STOPOUT_BASIS == "frozen"
     assert rec["stopout"].get("policy") in (None, "frozen")
+
+
+# CL-722 P1, RULED (a) by Hussain, ledger note abc46336: the expectation stays refitted every cycle in the verdicts,
+# and the PREDICTION OF RECORD is the strategy's first verdict row whose expectation is "measured"
+# (research/R-CL722-p1-placement.md, step 4 results e012d43d).
+
+def _verdict(sid, on, state, eb=None, n_cells=0, batch=None):
+    exp = {"state": state, "eb_hc": eb}
+    if state == "measured":
+        exp.update(z=0.5, hc=eb, prior={"n_cells": n_cells, "m": 0.1, "tau2": 0.2, "fitted": True})
+    return {"shape": "verdict", "strategy_id": sid, "decided_on": on, "batch_id": batch or f"FJ-{on}",
+            "verdict": "hold", "evidence": {"expectation": exp}}
+
+
+def _store(tmp_path, rows):
+    p = tmp_path / "data" / "tester" / "telemetry.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    return tmp_path
+
+
+def test_plant_prediction_of_record_is_the_first_measured_row_not_the_latest_refit(tmp_path):
+    """RED on HEAD before the build (no reader). A scorer reading the LATEST refit retrodicts; reading the first
+    row regardless of state reads an unfitted one. Only the first MEASURED row is the as-then forecast."""
+    from adaptive_apex.research import forward_expectation as fx
+    repo = _store(tmp_path, [
+        _verdict("S1", "2026-12-01", "prior_unfitted"),
+        _verdict("S1", "2026-12-02", "measured", eb=0.40, n_cells=31),
+        _verdict("S1", "2026-12-03", "measured", eb=0.30, n_cells=62),   # refitted: moved on strangers' data
+    ])
+    rec = fx.predictions_of_record(repo)["S1"]
+    assert rec["state"] == fx.MEASURED
+    assert rec["eb_hc"] == 0.40 and rec["decided_on"] == "2026-12-02" and rec["batch_id"] == "FJ-2026-12-02"
+    assert rec["prior"]["n_cells"] == 31          # the prior that produced it, carried
+    assert rec["rule"] == fx.PREDICTION_OF_RECORD
+
+
+def test_twin_never_measured_is_a_named_absence_and_strategies_are_independent(tmp_path):
+    """GREEN twin: same path, healthy. A strategy with no measured row has NO prediction, named, never a figure;
+    a second strategy's rows never lend it one; error rows and non-verdict shapes are not read as forecasts."""
+    from adaptive_apex.research import forward_expectation as fx
+    repo = _store(tmp_path, [
+        _verdict("S2", "2026-12-01", "no_replay"),
+        {"shape": "stage_event", "strategy_id": "S2", "evidence": {"expectation": {"state": "measured", "eb_hc": 9}}},
+        _verdict("S2", "2026-12-02", "error"),
+        _verdict("S3", "2026-12-02", "measured", eb=0.25, n_cells=40),
+    ])
+    out = fx.predictions_of_record(repo)
+    assert out["S2"]["state"] == fx.NO_PREDICTION and out["S2"]["eb_hc"] is None
+    assert "no verdict row" in out["S2"]["reason"]
+    assert out["S3"]["eb_hc"] == 0.25
+    assert fx.predictions_of_record(tmp_path / "absent") == {}
