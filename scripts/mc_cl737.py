@@ -46,6 +46,13 @@ DECISION RULE (pre-registered, section 15; every seed):
       difference printed
   H8  K1's base equals the full walk's base in >= 99% of syncs
   S6 plants: today's arm holds the missed change in NO S6 case (RED)
+
+CORRECTION 2026-11-18 (note section 17; the first run, at 800bc5ee, read RED on H1 only): H1's "that the
+landing did not remove" is scored against the committed version the copy was CUT FROM, so a line a landing
+the copy MISSED removed (and the repair rightly drops) is not counted lost. S6 already scored it so (b0);
+S1 and S2 had been scored against texts[i]. Every one of the 19 lines the first run counted had copy 1,
+landing base 0, committed 0. No threshold moves. Added: H1 PLANTS on every S1/S2 result: drop the peer's
+line, and drop a line the copy's version and the commit both hold; both must be caught on every seed.
 """
 from __future__ import annotations
 
@@ -319,6 +326,25 @@ def lost_lines(before, base, committed, after, injected=()):
     return sum(max(0, k - removed[l] - have[l]) for l, k in need.items())
 
 
+def h1_plants(before, version, committed, after, peer):
+    """CORRECTION 2026-11-18 (note section 17): the corrected H1 must still CATCH a loss. Two plants on
+    NEW's own result: the peer's line dropped, and one line the copy's version AND the commit both
+    hold dropped. Each must count >= 1 lost line; 'caught' is counted per plant."""
+    c = collections.Counter()
+    a = after.split("\n")
+    if peer in a:
+        x = list(a)
+        x.remove(peer)
+        c["peer_caught" if lost_lines(before, version, committed, "\n".join(x)) else "peer_MISSED"] += 1
+    keep = nb_counter(version) & nb_counter(committed) & nb_counter(before)
+    kept = next((ln for ln in a if keep[ln] and ln != peer), None)
+    if kept is not None:
+        x = list(a)
+        x.remove(kept)
+        c["kept_caught" if lost_lines(before, version, committed, "\n".join(x)) else "kept_MISSED"] += 1
+    return c
+
+
 def holds(after, committed, extra=()):
     want = nb_counter(committed)
     want.update(extra)
@@ -351,6 +377,11 @@ def run_seed(seed, new_arm):
             }
             if victim:
                 cases["S4"] = texts[i].replace(victim, "~~" + victim + "~~", 1) + "\n" + peer + "\n"
+            # CORRECTION 2026-11-18 (note section 17): H1 scores each copy against the committed
+            # version it was cut from, as S6 already does with b0. Before this, S1 and S2 were scored
+            # against texts[i], so a line a MISSED landing removed, which the repair rightly drops,
+            # read as lost (19 lines over seeds 7 and 31117, every one with copy 1, base 0, committed 0).
+            version = {"S0": texts[i], "S1": texts[i - 1], "S2": texts[i - 5], "S4": texts[i]}
             res = {}
             for name, copy_text in cases.items():
                 for arm_name, arm in (("today", today), ("new", new_arm)):
@@ -360,8 +391,10 @@ def run_seed(seed, new_arm):
                     ok = holds(after, texts[i + 1], [peer])
                     out[f"{name}.{arm_name}"]["holds_all" if ok else "behind"] += 1
                     if arm_name == "new":
-                        lost += lost_lines(before, texts[i], texts[i + 1], after)
+                        lost += lost_lines(before, version[name], texts[i + 1], after)
                         markers += after.count("<<<<<<<") + after.count(">>>>>>>")
+                        if name in ("S1", "S2"):
+                            out["H1plant"].update(h1_plants(before, version[name], texts[i + 1], after, peer))
             for name in ("S0", "S4"):
                 if name in cases:
                     out["H3"]["equal" if res[(name, "today")] == res[(name, "new")] else "differ"] += 1
@@ -446,6 +479,9 @@ def verdict(res):
         c = r["counts"]
         if r["lost_lines_new"] or r["conflict_markers_new"]:
             fails.append(f"seed {seed}: H1 lost {r['lost_lines_new']} line(s), {r['conflict_markers_new']} marker(s)")
+        hp = c.get("H1plant", {})                     # CORRECTION 2026-11-18: the H1 plants must be caught
+        if hp.get("peer_MISSED") or hp.get("kept_MISSED") or not hp.get("peer_caught") or not hp.get("kept_caught"):
+            fails.append(f"seed {seed}: H1 plant not caught {hp}")
         for s in ("S1", "S2"):
             v = share(c.get(f"{s}.new", {}), "holds_all")
             if v is None or v < 0.95:

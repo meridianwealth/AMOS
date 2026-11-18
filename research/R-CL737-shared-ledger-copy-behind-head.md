@@ -722,3 +722,39 @@ No source is added and none is regraded.
 | A | Myers, "An O(ND) Difference Algorithm and Its Variations", *Algorithmica* 1 (1986) 251–266 (line 495) |
 | A | Kung & Robinson, "On Optimistic Methods for Concurrency Control", *ACM TODS* 6(2), 1981, §3 and §6 (line 496) |
 | B | git-worktree(1), local Git for Windows docs (line 497) |
+
+## 17. Dated addition, 2026-11-18 ~15:30Z: STEP 4, the FIRST RUN of the pre-registered gate (800bc5ee) read RED on H1 alone. The cause is the gate's own accounting, not a lost line. A correction is committed with this section BEFORE the re-run
+
+**The run.** `py -3.14 scripts/mc_cl737.py --seed 31117` on the script exactly as committed at 800bc5ee (seeds 7, 11, 737, 31117), started 2026-11-18 ~14:35Z, the prototype arm over `commit_guard` as of 800bc5ee (before 9d83837d's CL-820 endings, which the gate does not score: it compares CR-folded text). Record: `artifacts/gate/mc_cl737.json`, verdict RED, kept as the first record.
+
+**What it read, per pre-registered gate:**
+
+| Gate | Seed 7 | Seed 11 | Seed 737 | Seed 31117 |
+|---|---|---|---|---|
+| H1 [hard] lost lines / markers | **15** / 0 | 0 / 0 | 0 / 0 | **4** / 0 |
+| H2 S1.new, S2.new holds all | 15/15, 15/15 | 15/15, 15/15 | 15/15, 15/15 | 15/15, 15/15 |
+| H2 every S6 case, NEW | 8/8 | 8/8 | 8/8 | 8/8 |
+| H3 S0 + S4 byte-equal | 30/30 | 30/30 | 30/30 | 30/30 |
+| H4 [hard] S5 unchanged, both arms | 15/15 | 15/15 | 15/15 | 15/15 |
+| H5 S3L.new, S3U.new holds all | 15/15, 15/15 | 15/15, 15/15 | 15/15, 15/15 | 15/15, 15/15 |
+| H7 trimmed = untrimmed `_added` | 2,512 pairs over all seeds, 0 differences ||||
+| H8 K1 = full walk | no failure listed ||||
+| Plants: TODAY on S1, S2, S3L | CONFLICT / CONFLICT / RACED, behind 15/15 each, every seed ||||
+| Plants: TODAY on S6 | the missed change absent in every case, every seed (8/8 RED) ||||
+
+The only failures printed: `FAIL: seed 7: H1 lost 15 line(s), 0 marker(s)` and `FAIL: seed 31117: H1 lost 4 line(s), 0 marker(s)`.
+
+**The diagnosis (R4, routed: step 2, the failing thing's own docstring, then step 5, the record of what happened).** A diagnostic (scratch, not the gate) re-ran seeds 7 and 31117 and recorded each line H1 counted. **All 19** have the same shape: the copy held it once, the landing's base (`texts[i]`) held it 0 times, the commit held it 0 times, the result 0 times. Each is a LEFTOVERS line that a landing the copy had MISSED rewrote (for example `LEFTOVERS: the funnel's fixed 4 MB tail ...` with its tag struck in a later version). They are committed removals the behind copy had not received, and applying them is the repair H2 scores.
+
+**Why the gate counted them.** H1's docstring says a lost line is one the copy held "that the landing did not remove". `run_seed` passed `texts[i]` (the landing's base) as the removal base for EVERY case. That is right for S0 and S4, where the copy was cut from `texts[i]`. For S1 and S2 the copy was cut from `texts[i-1]` and `texts[i-5]`, so a removal by a landing between those and `texts[i]` was invisible to the accounting. S6 already scored it the right way: its removal base is `b0`, the version the copy was cut from. **A contradiction between two scorings of one gate, S1/S2 against S6, is the finding (R4 clause (a)).**
+
+**The correction, committed with this section, before the re-run.**
+- H1 scores each case against the version its copy was cut from: S0 and S4 `texts[i]`, S1 `texts[i-1]`, S2 `texts[i-5]`, S6 unchanged (`b0`). No threshold, scenario or other gate moves.
+- **New H1 plants, so the corrected accounting is shown to still CATCH a loss:** on every NEW result of S1 and S2, (a) the peer's line removed, and (b) one line that the copy's version, the commit AND the copy all hold removed. Each must count as lost on every seed (`peer_caught`, `kept_caught`); a miss fails the verdict.
+- Unit check before committing (not the gate): a three-line version, a commit that removed its first line and appended one, the copy with a peer line; the repair dropping the history-removed line counts 0 lost, and both plants are caught.
+
+**Is this changing the check to fit the build (R3)?** No build exists yet; the prototype was not touched. The correction makes S1/S2 use the scoring S6 already used, and it ADDS plants that the old H1 lacked; it can only fail more often on a real loss, not less. The decision rule, the thresholds and the overturn conditions in §16 are unchanged.
+
+**The overturn rule, applied honestly.** §16: "H1 or H4 fails: D1 and D3 are not built as designed; return to step 1." As read at 800bc5ee, H1 failed. The failure is shown to be the gate's accounting, so the overturn is NOT taken on it; that is a self-resolved reading and goes to amos-assistant as a provisional with this break-test. If the corrected re-run fails H1 or its plants, the overturn stands as written.
+
+**Next.** Re-run the corrected gate on seeds 7, 11, 737 and 31117, then `--timing` (H6, H6b), citing this section's commit, as §18.
