@@ -273,3 +273,29 @@ carrying an `R24` literal.**
   percentile, at an unchanged call count.
 - A FAIL leaves the sampler as it is. The provisional then goes to Hussain as "the newest-read
   churn is a known limit, measured", with this note.
+
+### Step 4, S1 result: the POWER of E1's bar (2026-11-18)
+
+- **Inputs:** `scripts/mc_cl845_p1_sampling.py`, with the fixed seeds 7 and 11 and the fresh
+  seed 20261118. It is GREEN, and each seed reproduces exactly.
+- **Output:** kept verbatim at `research/data/R-CL845-P1/s1_output.txt`.
+- **Deviation from the pre-registration, stated:** τ = ∞ is degenerate. A frozen book has zero
+  churn in both arms, so 0 ≤ 0.5 × 0 would read PASS. The RED plant is τ = 10,000 s instead.
+
+**Plants:**
+- RED, τ = 10,000 s: never PASS (FAIL on all three seeds).
+- GREEN, τ = 2 s: B's p90 is below A's on all three seeds.
+
+**THE POWER FINDING:** E1's registered bar has LOW POWER at N = 106 with two pair-sets.
+- Even where B is genuinely better (τ = 2 s), the p90 ratio B/A ranges from 0.43 to 0.85 over
+  the seeds. The bar reads PASS on 1 of 3 seeds, INCONCLUSIVE on 1 and FAIL on 1.
+- At τ = 30-150 s it reads mostly INCONCLUSIVE.
+- So a real gain will most likely NOT clear the bar.
+
+**What follows, as registered:**
+- The bar is NOT loosened. E1 runs as registered and its result is reported with this power
+  beside it.
+- An E1 FAIL or INCONCLUSIVE therefore does NOT show that O5' is useless. It shows that this
+  experiment cannot see a gain of this size.
+- The honest next measurement is more pair-sets, which become possible once the daily reads
+  accumulate. That is a future pre-registration, not a re-run of this one.
