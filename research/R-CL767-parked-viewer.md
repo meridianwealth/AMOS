@@ -167,3 +167,105 @@ is not parked, and NAMES them as a detection.
 **Agreement:** the code, the vault and the research agree on what the refusal is for (windows
 doing work). They disagree on one fact: the vendor says the viewer listing is fixed, and our
 store shows it is not. The build rests on our measurement.
+
+## 13. Dated addition, 2026-11-18 ~19:10Z: STEP 1 of four, each option broken ALONE
+
+The four steps are owed because the build READS addendum 1147's ruled words (amos-assistant,
+2026-11-18: an ask goes to Hussain only after all four, one commit each). The build stays IN
+FORCE meanwhile, as recorded.
+
+**The question each option answers:** does another live entry under the actor's declared name
+count toward the CL-656 refusal?
+
+**The options:**
+
+- **O1, as built:** a non-bg entry carrying `parkedJobId` does not count, unless the actor is
+  itself parked.
+- **O2:** it does not count only if its `parkedJobId` equals the actor's `jobId` (the row's
+  first idea).
+- **O3:** it does not count if its session has no transcript of its own.
+- **O4, the status quo:** every live namesake counts.
+- **O6:** only a namesake whose registry `status` is "busy" counts.
+
+The script is Appendix E, run against the six cases below and the live registry
+(`~/.claude/sessions`, 16 entries at the run).
+
+| case | should count? | O1 | O2 | O3 | O4 | O6 |
+|---|---|---|---|---|---|---|
+| 2026-11-17 row: bg actor, viewer parked on its own job | no | ok | ok | ok | BREAKS | ok |
+| 2026-11-18: bg actor, viewer parked on a RESPAWNED job | no | ok | **BREAKS** | ok | BREAKS | ok |
+| two working windows | yes | ok | ok | breaks* | ok | breaks* |
+| the viewer itself acting | yes | ok | ok | breaks* | ok | breaks* |
+| two viewers | yes | ok | ok | breaks* | ok | breaks* |
+| bg beside a working window | yes | ok | ok | breaks* | ok | breaks* |
+
+\* **These rows are fixture artefacts and are NOT counted as breaks.** O3 and O6 read live files
+(a transcript, a `status`) that the synthetic entries lack. Each is broken below by its own
+mechanism instead:
+
+- **O3 breaks on two counts.**
+  - A working window before its first turn has no transcript yet, so it does not count. Two
+    fresh windows under one name pass, which is a collision.
+  - A terminal that worked and then parked HAS a transcript, so it still counts, and the bg
+    session is refused. Today's 25584 has none, but a resumed-then-parked terminal would.
+- **O6 breaks because `status` is an instant.** Every working window is "idle" between turns,
+  and the live registry shows all of today's sessions idle at the run. Two windows collide
+  whenever one is between turns.
+- **O2 breaks on the measured respawn** (25584 parked on a8cd58dd, live job 4d40a3f0).
+- **O4 breaks on both recorded instances,** and on a THIRD found by this run: `A8`, terminal
+  45360 parked on 96efd048, which is the live bg 61344's own job. O4 refuses A8's commits today.
+- **O1 holds on every case.** Its own break is pre-mortem §7 (iv): a terminal detached from its
+  job that keeps `parkedJobId` and then works. That cannot be read on our stores (no such entry
+  exists), and it is bounded. The terminal acting counts every namesake, so it is refused. The
+  bg session beside it is allowed, so the collision is one-sided and never two commits.
+
+**Where step 1 leaves the reading:** O1 is the only option unbroken on the stores. O4 (Hussain's
+ruled words read literally) breaks on three live instances. Step 2 fetches the sources at the
+breaks.
+
+### Appendix E — step 1's script, verbatim (run 2026-11-18 ~19:05Z)
+
+```python
+"""CL-767 step 1: each option for 'is this namesake a second session?' read
+alone against (a) the two recorded instances and (b) today's live registry."""
+import json, glob, os, collections, sys
+sys.path.insert(0, r'C:\dev\AdaptiveApex\wt-A10')
+from adaptive_apex.governance import session_identity as SI
+PROJ = os.path.expanduser(r'~\.claude\projects\C--dev-AdaptiveApex-Adaptive-Apex-OneClick-Prod')
+def transcript(sid): return os.path.exists(os.path.join(PROJ, f'{sid}.jsonl'))
+def raw(pid):
+    try: return json.JSONDecoder().raw_decode(open(os.path.expanduser(rf'~\.claude\sessions\{pid}.json'),encoding='utf-8').read().lstrip())[0]
+    except Exception: return {}
+# options: does the OTHER entry o count against actor a?
+OPT = {
+ 'O1 parked field present (built)': lambda a,o,live_jobs: not (o.parked and not a.parked),
+ 'O2 parked id == actor job':       lambda a,o,live_jobs: not (o.parked_job_id and o.parked_job_id == a.job_id),
+ 'O3 no transcript of its own':     lambda a,o,live_jobs: transcript(o.session_id) if o.session_id else True,
+ 'O4 status quo (every namesake)':  lambda a,o,live_jobs: True,
+ 'O6 only a busy namesake counts':  lambda a,o,live_jobs: raw(o.pid).get('status') == 'busy',
+}
+def E(pid,kind,job=None,parked=None,sid=None): return SI.Entry(f'{pid}.json',pid,'X','user',sid or f's{pid}',1,'cli',kind=kind,job_id=job,parked_job_id=parked)
+CASES = [  # (label, actor, other, should_count)
+ ('2026-11-17 row: bg actor, viewer parked on its job', E(80476,'bg','3d7fb0eb'), E(11548,'interactive',parked='3d7fb0eb'), False),
+ ('2026-11-18: bg actor, viewer parked on a respawned job', E(45420,'bg','4d40a3f0'), E(25584,'interactive',parked='a8cd58dd',sid='0855f23c-eb29-4c7d-b512-0a6305c4286d'), False),
+ ('break: two working windows', E(1,'interactive'), E(2,'interactive'), True),
+ ('break: the viewer itself acting', E(25584,'interactive',parked='a8cd58dd'), E(45420,'bg','4d40a3f0'), True),
+ ('break: two viewers', E(3,'interactive',parked='j1'), E(4,'interactive',parked='j2'), True),
+ ('break: bg beside a working window', E(45420,'bg','4d40a3f0'), E(5,'interactive'), True),
+]
+for name, f in OPT.items():
+    res = []
+    for lab, a, o, want in CASES:
+        try: got = f(a, o, None)
+        except Exception as e: got = f'ERR {e}'
+        res.append(('ok' if got == want else 'BREAKS') + f' [{lab}]')
+    print(name); [print('   ', r) for r in res]
+es, unread = SI.read_registry()
+groups = collections.defaultdict(list)
+for e in es:
+    if e.declared and SI.is_alive(e): groups[e.name].append(e)
+print('LIVE registry now:', len(es), 'entries,', sum(1 for g in groups.values() if len(g) > 1), 'names with >1 live entry')
+for n, g in groups.items():
+    if len(g) > 1:
+        print('  ', n, [(e.pid, e.kind, e.job_id, e.parked_job_id, raw(e.pid).get('status'), transcript(e.session_id)) for e in g])
+```
