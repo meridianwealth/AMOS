@@ -12,7 +12,9 @@ The four steps, in strict order, one commit each (Hussain via amos-assistant, 20
 
 ## STEP 1 — each option broken alone, on our stores
 
-Measured by `research/measure_cl843_reopen_options.py` (read-only), run 2026-11-18 at about 17:45Z
+Measured by `research/measure_cl843_reopen_options.py` (read-only), run 2026-11-18 at about ~~17:45Z~~
+17:24Z (dated correction 2026-11-18, step 2: the builder log's progress row for step 1 reads
+17:26:32Z, so the run cannot have been later; the time was written without checking the clock)
 on the live board (`data/governance/assignments/assignments.jsonl`, 1,459 events), the activity
 records `stall_reader.load` reads (commits since 2026-10-01, builder progress, close queue), and the
 session registry folder as it is now. Derived from data, those stores named.
@@ -153,3 +155,117 @@ ran out is not counted as expiring.)
 
 Step 2 researches at B4 and B5 (failure-detector completeness and accuracy, and a startup grace
 period), and at B12 (leases), from full text.
+
+## STEP 2 — graded sources at the breaks, quoted from full text
+
+Every source was fetched on 2026-11-18 as a PDF and read from its own text layer, extracted with
+pypdf in the session scratchpad. The quotes are copied from that text. Hyphenation from the
+extraction is removed, and nothing else is changed. None is from an abstract only.
+
+| Grade | Source, as fetched | Full text? | Bears on |
+|---|---|---|---|
+| A | Chandra and Toueg, "Unreliable Failure Detectors for Reliable Distributed Systems", Journal of the ACM 43(2), March 1996, pp. 225-267 (copy: cs.utexas.edu course mirror; the JACM line is printed in the copy) | yes, 43 pages | B4, B5: why any act on a suspicion must be conservative |
+| A | Das, Gupta and Motivala, "SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol" (copy: cs.cornell.edu; the copy prints no venue line, so the venue is not asserted here) | yes, 10 pages | B4, B5: suspect, then confirm |
+| A | Hayashibara, Défago, Yared and Katayama, "The φ accrual failure detector" (copy: JAIST research report IS-RR-2004-010, 17 pages; the SRDS 2004 version was not fetched, so the quotes are the report's) | yes (the report) | B4, B5: graded acts by confidence |
+| A | Gray and Cheriton, "Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency", SOSP 1989 (copy: courses.cs.duke.edu; ACM 1989 line printed; the Stanford and Wisconsin copies failed, one on a certificate and one as a scan with no text) | yes, 9 pages | B12: leases |
+
+Grade A is given for peer review. Replication is not checked in this note. Chandra-Toueg is a
+proof, so the question does not arise for it. For the other three, a successor should treat each
+as A for its argument, not for any measured figure. No figure from them enters a decision path.
+
+### At B4 and B5: acting on a reading that can be wrong
+
+**Chandra and Toueg 1996.** This is the source that argues against (ii).
+- On why the reading can be wrong: *"the impossibility results for Consensus and Atomic Broadcast
+  stem from the inherent difficulty of determining whether a process has actually crashed or is
+  only 'very slow.'"*
+- On mistakes being expected: *"We assume that each failure detector module can make mistakes by
+  erroneously adding processes to its list of suspects: that is, it can suspect that a process p
+  has crashed even though p is still running. If this module later believes that suspecting was a
+  mistake, it can remove p from its list."*
+- On acting on a suspicion, the passage describing the Isis approach, which is what (ii) is: *"In
+  those cases in which a correct process p is falsely suspected by the failure detector, p is
+  effectively forced 'to crash' (via a group membership protocol that removes p from all the groups
+  that it belongs to). ... Essentially, the Isis failure detector forces the system to conform to
+  its view."* And: *"For the Isis approach to work, the low-level time-outs used to detect crashes
+  must be set very conservatively: Premature time-outs are costly (each results in the removal of a
+  process), and too many of them can lead to system shutdown."*
+- **Bearing.** (ii) as built in step 1 is Isis-style. A pooled hand forces a live session out of its
+  work. The paper's condition is that the act may be taken only on a very conservative reading. One
+  registry read, guarded by a single LIVE entry, is not conservative: B4 is exactly a premature
+  reading.
+
+**SWIM (Das, Gupta and Motivala).**
+- *"The rate of false failure detections in the SWIM system is reduced by modifying the protocol
+  to allow group members to suspect a process before declaring it as failed - this allows the
+  system to discover and rectify false failure detections."*
+- The penalty it removes: *"a perfectly healthy process ... suffers a very heavy penalty, by being
+  forced to drop out of the group at the very first instance that it is mistakenly detected as
+  failed in the group."*
+- The mechanism: *"Suspected members stay on in the membership list and are treated similar to
+  non-faulty members"*. Any sign of life clears the suspicion: *"Such an Alive message un-marks the
+  suspected member"*. And: *"Suspected entries in membership lists expire after a prespecified
+  time-out. If [the member] is suspected at some member ... and this entry times-out before receipt
+  of an Alive message, [that member] declares [it] as faulty"*.
+- The limit, stated by the authors: *"This mechanism reduces (but does not eliminate) the rate of
+  failure detection false positives."*
+- **Bearing.** This is the shape that answers B4. Suspect on the first reading (CL-818's
+  STOPPED_HOLDER already is that suspicion, in shadow). Keep the hand where it is while suspected.
+  Clear the suspicion on any act by the session. Act only when the suspicion survives a second
+  reading. A restart burst of 4 minutes (step 1, C) cannot also cover the next nightly's reading a
+  day later. SWIM's own limit carries over: confirmation lowers B5's unmeasured rate and does not
+  make it zero.
+
+**Hayashibara et al. (φ accrual).**
+- *"It is then left to application processes to set an appropriate suspicion threshold according
+  to their own quality-of-service requirements. A low threshold is prone to generate many wrong
+  suspicions but ensures a quick detection in the event of a real crash. Conversely, a high
+  threshold generates fewer mistakes but needs more time to detect actual crashes."*
+- Its worked example is CL-843's own case, a master handing jobs to workers: *"When the confidence
+  level reaches some low threshold, the master simply flags the worker process pw and temporarily
+  stops sending new jobs to pw. Then, when reaching a moderate threshold, the master cancels all
+  unfinished computations that were running on pw and resubmit them to some other worker processes.
+  Finally, when reaching a high threshold, the confidence that pw has crashed is high, so the master
+  removes pw from its list of available workers and releases all corresponding resources."*
+- **Bearing.** Graded acts, each matched to its confidence. On the estate the grades already exist
+  as separate verbs: flag (CL-818's finding), stop new work (the dispatcher hands nothing new to a
+  STOPPED name), resubmit (release the reopened cluster to the pool), and remove (retire the name).
+  Retiring a name is the sitting's act, not the nightly's, and is not proposed. The paper's own
+  trade-off is B4 against B1: the higher the bar to act, the longer a dead closer's reopen waits.
+  The φ computation itself needs a heartbeat history, and our sessions do not send one.
+  Activity-based silence was rejected on our stores (base note, Differential 1b; B14), so only the
+  grading is taken, not the estimator.
+
+### At B12: leases
+
+**Gray and Cheriton 1989.**
+- The case for short terms: *"Short lease terms have several advantages. One is that they minimize
+  the delay resulting from client and server failures (and partitioning communication failures).
+  When the server cannot communicate with a client, the server must delay writes to a file for
+  which the failed client holds a lease until that lease expires."*
+- The trade-off: *"The choice of lease term is based on the trade-off between minimizing lease
+  extension overhead versus minimizing"* the delay to writers that a long term causes.
+- The claim: *"short-term leases provide near optimal efficiency for a large class of systems in
+  spite of the fault-tolerance provisions."*
+- **Bearing, and why it disagrees with our measurement.** The paper's leases are renewed by a
+  client that is running and wants the datum. Renewal costs a message, so a short term is cheap.
+  Our "renewal" would be a session's activity, and a session waiting on a ruling is running and
+  silent for 43-68 h (base note). That is the overturned assumption: on our stores a short term
+  does not cost overhead, it costs false expiries (step 1, D: 66 at 72 h). The paper's trade-off
+  holds; its premise does not. **B12 stands, and (E) stays dropped.** One element carries over to
+  step 3: a lease is an act that needs no detector at all, because expiry is the default. Applied
+  to the reopen alone (not to every hand), that is a candidate for step 3, and it must be broken
+  on the stores in its own commit before it is pre-registered.
+
+### Agreement, at the end of step 2
+
+- **Agreement:** all four sources and the step-1 measurement agree that one reading of "not
+  running" is not enough to take a session's work. SWIM and φ agree that the remedy is to suspect
+  first and act only on a reading that has survived a refutation window. Chandra-Toueg agrees that
+  any act must be conservative and names its cost: a live process forced out.
+- **Disagreement:** leases (Gray and Cheriton) say no detector is needed if expiry is the default.
+  This holds only where renewal is cheap and automatic, and it is not here.
+- **Carried to step 3:** (ii) refined to suspect-then-confirm, with the second reading on the next
+  nightly and any act by the closer in between as the refutation. The flag-and-stop-new-work grade
+  is checked against the dispatcher, which already never hands to an OPEN holder. A reopen-only
+  lease is a step-3 option, and goes back to step 1 for its breaks.
