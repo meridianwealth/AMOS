@@ -58,3 +58,17 @@ separate "consistent" from "a coin".
 - **kappa < 0.6**: kind is not declarable consistently. The recommendation becomes **O1 with the copied grades**,
   plus the landing report, and O5 is put to the ruler only as a rejected option, with this figure.
 - Either way, both options go to the ruler with their figures. The outcome is reported whichever way it goes.
+
+*Dated addition, 2026-11-18, AFTER the run (session A6). The rules above are unchanged; this records what they
+produced, so the note carries its legs.* Results: `research/R-CL322-o5-results.md` (30037003).
+
+| Grade | Source, as graded in the results note |
+|---|---|
+| A | Kaplow (1992), Rules versus Standards, 42 Duke L.J. 557 |
+| A | Cochrane Handbook ch. V, overviews of reviews |
+
+Measured on our own notes (derived from data, the 40-note sample): raw agreement 35 of 40, Cohen's kappa 0.554. The
+pre-registered simulation (replaying O1 and O5 on the same sample) gives failing 7 and 5, hollow 1 and 0.
+
+**Agreement:** the legs agree that kind is not declarable consistently (kappa below the pre-registered 0.6), so the
+decision rule above selects O1 with the copied grades.

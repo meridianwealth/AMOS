@@ -24,7 +24,10 @@ import r24_conformance as r24  # noqa: E402
 #: in a first-column table (no source added, none regraded; research/R-F74-cl322-cl752-plan.md step 1), and
 #: the count was MEASURED with tools/r24_conformance.survey on this tree: 453 notes, 380 conforming, 73 not.
 #: It moves DOWN only; the scope of R-24 (c) is a separate ask (research/R-CL322-scope-results.md).
-NOTES_NONCONFORMING_BASELINE = 73
+#: ~~NOTES_NONCONFORMING_BASELINE = 73~~   # struck 2026-11-18 by F74 / CL-322 (session A6): the 74th note
+#: at HEAD was A6's own O5 pre-registration (0161d112). It and the first scope pre-registration gained dated
+#: post-run additions carrying their legs, and the count was MEASURED again: 455 notes, 72 nonconforming.
+NOTES_NONCONFORMING_BASELINE = 72
 
 
 def test_a_note_needs_three_legs_and_an_agreement_line():

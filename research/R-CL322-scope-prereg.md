@@ -67,3 +67,17 @@ My working recommendation is O3. It is overturned if O3's **escaped** count exce
 or if the PROPOSAL rule, spot-checked on 20 notes drawn by `random.Random(20261117)` from the population, misclassifies
 more than 4 of the 20 against my own reading recorded BEFORE I look at the class. Either outcome is reported
 whichever way it goes.
+
+*Dated addition, 2026-11-18, AFTER the run (session A6). The rules above are unchanged; this records what they
+produced.* Results: `research/R-CL322-scope-results.md` (6f38889b).
+
+| Grade | Source, as graded in the results note |
+|---|---|
+| A | Cochrane Handbook ch. 14 and ch. V |
+| A | Kaplow (1992), Rules versus Standards, 42 Duke L.J. 557 |
+
+Measured on our own notes (derived from data, 434 notes): the pre-registered replay (a simulation of four options under
+two detectors) fired its own overturn. The heading classifier agreed with a blind reading on 10 of 20.
+
+**Agreement:** the legs agree that scoping by an inferred kind is not workable, which is why O5 was proposed and
+then replayed in `research/R-CL322-o5-prereg.md`.
