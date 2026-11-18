@@ -269,3 +269,68 @@ as A for its argument, not for any measured figure. No figure from them enters a
   nightly and any act by the closer in between as the refutation. The flag-and-stop-new-work grade
   is checked against the dispatcher, which already never hands to an OPEN holder. A reopen-only
   lease is a step-3 option, and goes back to step 1 for its breaks.
+
+## STEP 1, RETURNED TO — the two options step 3 adds, broken alone on the same stores
+
+The rule (2026-11-18): an option that appears only in step 3 is broken on the stores in its own
+commit before step 3 recommends. Section E of `research/measure_cl843_reopen_options.py` (added in
+this commit) measures them on the same 63 reopens, run 2026-11-18 at about 17:33Z.
+
+- **(ii-c) Suspect, then confirm.** The nightly reopens onto the closer as now, and records the
+  closer's guarded registry reading in the `reopened` event. At a LATER nightly the cluster is
+  released (CL-756's verb, its `why` naming both readings), but only when all of these hold: it is
+  still OPEN to that closer since that reopen; both readings were MEASURED (at least one LIVE entry)
+  and read the closer as not running; and the closer has made no act anywhere since the reopen's
+  day (a commit, a progress row, a close). Activity can only PREVENT the release. Only two registry
+  readings can cause it.
+- **(L) Reopen-only lease.** Release the reopened cluster unless the closer acts within L hours.
+
+Measured (E). The board dates a nightly by its day only, so the window between the two readings
+is bracketed at 24 h and 48 h:
+
+| | closers who acted again later (45): not refuted in the window | closers who never acted again (18): released |
+|---|---|---|
+| (ii-c), window 24 h | 10 | 18, one nightly after the reopen |
+| (ii-c), window 48 h | 6 | 18, one nightly after the reopen |
+| (L) 24 h | 10 released | 18 |
+| (L) 72 h | 3 released | 18, three days after |
+| (L) 120 h / 168 h | 1 released | 18, five or seven days after |
+
+The 6 not refuted within 48 h are all October `prod-*` reopens (F05, F10, F105, F82, F93 and F15,
+on prod-2f, 07, 8a, e0, 7a and f7). Those closers came back 59, 60, 108, 110 and 427 h later.
+**Every one of the 25 reopens onto a current name was refuted within 48 h** by the closer's own
+activity.
+
+**Breaks of (ii-c):**
+- **B15: the exposure is conditional and still unmeasurable.** 6 of 45 returning closers were not
+  refuted within 48 h. Each would be released only if the registry also read it as not running at
+  both nightlies, and no store recorded that (B5). Confirmation shrinks the exposure, as SWIM
+  says. It does not make it zero.
+- **B16: it needs the first reading kept.** The second nightly must know what the first one read.
+  Today the reopen records only the verdict. Fixed by recording the reading as one more field on
+  the existing `reopened` event, which keeps the event shape (B8 is not reintroduced). `fold`
+  reads the event type only (`assignments.fold`, the `reopened` branch), so an added field moves
+  no reader.
+- **B17: a session not in this machine's registry always reads not running.** Exposure today is
+  zero: all 12 registry names are local, and the 16 holders are those names or the five `prod-*`
+  (step 1, C). It becomes real the day a hand goes to a session on another machine. Named so a
+  successor finds it.
+- **B18: one count enters a decision path.** "Two readings" is a number. Its basis is chosen a
+  priori: the minimum that separates a suspicion from its confirmation, SWIM's shape (step 2), not
+  tuned on the stores. Under drill step 6 a new number in a decision path goes to the sitting. It
+  is going there anyway, as CL-843's one ask.
+- Holds: B4's burst needs two restart windows on two nights. Releases to the pool, so B9 and B13
+  do not arise. A dead closer's reopen is pooled one nightly after the reopen, against the status
+  quo's median of 7 days (B1).
+
+**Breaks of (L):**
+- **B19: it is silence again.** Any (L) is the activity-silence rule the base note rejected
+  (Differential 1b) and B14 names: a closer waiting on a ruling is alive and silent. At 72 h it
+  releases 3 returning closers. At 120 h it releases 1, and the dead closer waits five days.
+- **B20: a new number, L, with no basis but this table.** Choosing it from the table above is
+  tuning on the data it would then be judged on.
+- **B21: it ignores the registry, the one reading that knows a process is gone.** It is strictly
+  less informed than (ii-c), for no gain in speed: (ii-c) pools the 18 one nightly after the
+  reopen.
+
+**Result:** (L) is dropped (B19-B21). (ii-c) goes to step 3 carrying B15-B18.

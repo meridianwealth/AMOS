@@ -185,6 +185,42 @@ def main(argv=None) -> int:
                 late.append(L)
         print(f"  L={L:>3} h: hands {len(hands)}; would expire under a holder who acted again later "
               f"{false_exp}; under a holder who never acted again {true_exp} (each {L} h after its last act)")
+
+    # ---- E: the step-3 options, broken on the same reopens (added in step 3) ---------------------
+    print("\nE. STEP-3 OPTIONS on the 63 reopens")
+    print("  (ii-c) suspect at the reopen's nightly, confirm at the next one; any act of the closer in")
+    print("  between refutes. Activity can only PREVENT the release; only two registry readings cause it.")
+    print("  The board dates a nightly by day only, so the window between readings is bracketed at 24 h and 48 h.")
+    for W in (24, 48):
+        unref_live, unref_dead, ref_live = 0, 0, 0
+        for r_on, cluster, tgt, cls, alive, kind, lag in rows:
+            t0 = day0(r_on)
+            ts = act.get(SR.norm_session(tgt), [])
+            refuted = any(t0 <= t < t0 + W * 3600 for t in ts)
+            if alive == "acted-after":
+                if refuted:
+                    ref_live += 1
+                else:
+                    unref_live += 1
+            elif not refuted:
+                unref_dead += 1
+        print(f"   window {W} h: closers who acted again later: refuted {ref_live}, NOT refuted {unref_live} "
+              f"(exposed to a false release IF the registry also read them stopped at both nightlies); "
+              f"closers who never acted again, not refuted {unref_dead} (released after one day)")
+    print("  (L) reopen-only lease: release unless the closer acts within L of the reopen's day start")
+    for L in (24, 48, 72, 120, 168):
+        fe, te = 0, 0
+        for r_on, cluster, tgt, cls, alive, kind, lag in rows:
+            t0 = day0(r_on)
+            ts = act.get(SR.norm_session(tgt), [])
+            if any(t0 <= t < t0 + L * 3600 for t in ts):
+                continue
+            if alive == "acted-after":
+                fe += 1
+            else:
+                te += 1
+        print(f"   L={L:>3} h: released though the closer acted again later {fe}; "
+              f"released, closer never acted again {te}")
     return 0
 
 
