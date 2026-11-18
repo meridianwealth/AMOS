@@ -171,7 +171,14 @@ def test_one_trial_is_refused_rather_than_answered():
 
 # -------------------------------------------------- the dominance mislabel
 def test_stochastic_dominance_is_the_sign_of_degradation_and_this_is_pinned():
-    """**THIS PINS A DEFECT, DELIBERATELY.** The paper defines stochastic
+    """*Dated note, 2026-11-18 (CL-775): the correction this test was written
+    to announce HAS HAPPENED. The field is retired and its name reserved in
+    `pbo.RETIRED_FIELDS`; the test now pins the retirement: the pinned
+    identity holds for the RESERVED reading of a stored value (what the 1,138
+    stored blocks say), and no live result carries the name. The text below
+    is the test as it stood before, kept.*
+
+    **THIS PINS A DEFECT, DELIBERATELY.** The paper defines stochastic
     dominance over DISTRIBUTIONS (*"whether the distribution of Rn* across all
     c∈CS stochastically dominates over the distribution of all R"*);
     `pbo.py` compares two medians, so the field is algebraically the sign of
@@ -191,7 +198,10 @@ def test_stochastic_dominance_is_the_sign_of_degradation_and_this_is_pinned():
         trials = [[rng.gauss(0, 0.01) for _ in range(128)]
                   for _ in range(n_t)]
         r = pbo_mod.compute(trials, groups=8, fast=True)
-        assert r.stochastic_dominance == (r.performance_degradation > 0)
+        assert not hasattr(r, "stochastic_dominance")
+        stored = {"stochastic_dominance": r.performance_degradation > 0,
+                  "performance_degradation": r.performance_degradation}
+        assert pbo_mod.retired_reading(stored, "stochastic_dominance")["agrees"] is True
 
 
 def test_dominance_fraction_is_a_real_second_reading():

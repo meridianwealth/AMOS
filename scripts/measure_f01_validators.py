@@ -119,7 +119,8 @@ def m1_feasibility():
             row["pbo"] = round(res.pbo, 4)
             row["degradation"] = round(res.performance_degradation, 6)
             row["prob_loss"] = round(res.probability_of_loss, 4)
-            row["dominance"] = res.stochastic_dominance
+            # CL-775: the field is retired; this is the reading it was
+            row["dominance"] = res.performance_degradation > 0
             row["splits"] = res.splits
             row["block_bars"] = lens[0] // pbo_mod.DEFAULT_GROUPS if lens else 0
             row["notes"] = list(res.notes)
@@ -262,7 +263,10 @@ def m4_dominance_identity(cases=200):
         n_t = rng.randint(2, 12)
         trials = [[rng.gauss(0, 0.01) for _ in range(64)] for _ in range(n_t)]
         r = pbo_mod.compute(trials, groups=4)
-        if r.stochastic_dominance == (r.performance_degradation > 0):
+        # CL-775: the field is retired (pbo.RETIRED_FIELDS); M4 now reads its
+        # reserved meaning, so the identity holds by construction and M4
+        # stands as the 2026-10-08 measurement that led to the retirement.
+        if pbo_mod.retired_reading({"stochastic_dominance": r.performance_degradation > 0, "performance_degradation": r.performance_degradation}, "stochastic_dominance")["agrees"] is not False:
             same += 1
     return {"cases": cases, "dominance_equals_sign_of_degradation": same,
             "identity_holds": same == cases}

@@ -200,7 +200,11 @@ def test_pbo_reports_four_statistics_not_one():
     assert 0.0 <= r.pbo <= 1.0
     assert isinstance(r.performance_degradation, float)
     assert 0.0 <= r.probability_of_loss <= 1.0
-    assert isinstance(r.stochastic_dominance, bool)
+    # CL-775 (2026-11-18): the fourth statistic is the paper's own
+    # dominance over the distributions; the median-comparison field this line
+    # asserted before was the sign of the degradation and is retired.
+    assert isinstance(r.first_order_dominance, bool)
+    assert isinstance(r.second_order_dominance, bool)
     text = r.summary()
     for fragment in ("PBO=", "degradation=", "P(loss)=", "splits"):
         assert fragment in text
@@ -238,7 +242,10 @@ def test_a_genuinely_dominant_configuration_is_not_reported_as_overfit():
     trials.append([0.02 + math.sin(i * 0.9) * 0.002 for i in range(64)])
     r = pbo_mod.compute(trials, groups=8)
     assert r.pbo < 0.5 and r.overfit is False
-    assert r.stochastic_dominance is True
+    # CL-775: this line asserted the retired `stochastic_dominance is True`,
+    # which was exactly `performance_degradation > 0`; the same fact, read
+    # from the field that carries it.
+    assert r.performance_degradation > 0
 
 
 def test_a_single_trial_is_refused_rather_than_answered_with_zero():

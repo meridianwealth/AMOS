@@ -630,7 +630,7 @@ def _broken_fast(matrix, groups):
         pbo=sum(1 for g in logits if g <= 0) / len(logits),
         performance_degradation=_m(win) - _m(med),
         probability_of_loss=sum(1 for v in win if v < 0) / len(win),
-        stochastic_dominance=_m(win) > _m(med), splits=len(logits),
+        splits=len(logits),  # stochastic_dominance retired, CL-775
         trials=len(trials), groups=groups, logits=tuple(logits))
 
 

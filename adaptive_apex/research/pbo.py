@@ -49,6 +49,10 @@ module got wrong, corrected here:
      DESCRIPTIVE and never a test — `PBOResult.first_order_dominance`
      carries the source quotes, the opposing source on dependent samples,
      and the measured power-at-size.
+     *Dated line, 2026-11-18 (CL-775):* "the mislabelled field is untouched
+     and still pinned" is no longer true. It is RETIRED, its name reserved in
+     `RETIRED_FIELDS`, after measuring that every stored value equals the
+     sign of the degradation stored beside it (1,138 of 1,138).
   4. The splits are **enumerated, never sampled** — `itertools.combinations`
      over C(S, S/2). That is what makes the result reproducible without a
      seed, which matters to an estate that forbids unseeded randomness.
@@ -232,6 +236,56 @@ def _ssd_min(winner: Sequence[float], other: Sequence[float]) -> tuple:
     return lo, hi
 
 
+#: **CL-775 (F01; register L32 (b), CR-HOLDOUT-DISCIPLINE), 2026-11-18:
+#: fields this module USED to report and no longer does, by name, with what a
+#: stored value meant.** A name here is RESERVED: no field of `PBOResult` and
+#: no key of `selection_overfit.pbo_block` may carry it again, because rows
+#: written before the retirement still carry it (the stores are append-only)
+#: and a reader could not tell the old quantity from a new one under the same
+#: name. That is the practice the opposing reading of "just delete it" misses
+#: (Protocol Buffers language guide, *"Deleting fields"*: *"you must reserve
+#: the deleted field number"* and *"You should also reserve the field name to
+#: allow JSON and TextFormat encodings of your message to continue to
+#: parse"*; grade B, a vendor documenting its own format). Each entry is
+#: `name -> (meaning, the stored key it is recomputable from, how)`.
+#:
+#: `stochastic_dominance` compared two MEDIANS (`median(winner OOS) >
+#: median(split medians)`), so it was the strict sign of
+#: `performance_degradation` under the name of the paper's fourth statistic,
+#: which the paper defines over DISTRIBUTIONS (see `first_order_dominance`).
+#: Measured before retiring it: 1,138 of 1,138 stored blocks in the live
+#: `bg_failures` store equal `performance_degradation > 0`, 21 of them at a
+#: degradation of exactly 0 reading False
+#: (`research/measure_cl775_stored_dominance.py`), so retiring it loses no
+#: fact. `first_order_dominance` / `second_order_dominance` (and the
+#: `*_vs_mean` pair) are the paper's criterion and are what to read now.
+RETIRED_FIELDS = {
+    "stochastic_dominance": (
+        "the sign of performance_degradation (median of the IS winner's OOS "
+        "score above the median of the split medians), NOT stochastic "
+        "dominance; retired 2026-11-18 under CL-775, read "
+        "first_order_dominance instead",
+        "performance_degradation",
+        "strictly greater than 0"),
+}
+
+
+def retired_reading(block: dict, name: str) -> dict:
+    """What a STORED block's retired key `name` says, read beside the key it
+    restated. `value` is the stored value (None when absent); `agrees` is
+    whether it equals its recomputation (None when either side is missing);
+    `recomputed` is the recomputation's own value. A disagreement is a store
+    that does not say what this module wrote, and is reported, never fixed
+    here."""
+    meaning, source, _how = RETIRED_FIELDS[name]
+    value = block.get(name)
+    src = block.get(source)
+    rec = (src > 0) if isinstance(src, (int, float)) and not isinstance(src, bool) else None
+    agrees = None if value is None or rec is None else (bool(value) == rec)
+    return {"name": name, "meaning": meaning, "value": value,
+            "recomputed": rec, "agrees": agrees}
+
+
 @dataclass(frozen=True)
 class PBOResult:
     """All four CSCV outputs. **PBO alone is a quarter of the answer.**"""
@@ -243,9 +297,10 @@ class PBOResult:
     performance_degradation: float
     #: Fraction of splits where the selected configuration lost money OOS.
     probability_of_loss: float
-    #: Whether the selected configuration's OOS distribution dominates the
-    #: median. False is the warning.
-    stochastic_dominance: bool
+    #: ~~stochastic_dominance: bool~~ *RETIRED 2026-11-18 (CL-775): it was
+    #: the sign of `performance_degradation`; its name is reserved in
+    #: `RETIRED_FIELDS`, and the notes below that speak of it describe the
+    #: field as it stood before the retirement.*
     splits: int
     trials: int
     groups: int
@@ -393,10 +448,11 @@ class PBOResult:
     def summary(self) -> str:
         """Read together, because one number cannot carry this."""
         verdict = "OVERFIT" if self.overfit else "not overfit"
-        dom = "dominates" if self.stochastic_dominance else "DOES NOT dominate"
+        # CL-775: the median "dominates" word is gone with its field; the
+        # per-split share below and SD1/SD2 are the dominance readings.
         frac = ("" if self.dominance_fraction is None
-                else f" (beats the split median on "
-                     f"{self.dominance_fraction:.1%} of splits)")
+                else f" · beats the split median on "
+                     f"{self.dominance_fraction:.1%} of splits")
         # CL-141: the paper's own dominance, said as the paper says it, and
         # with the MARGIN beside the boolean — a bare False over dependent
         # empirical CDFs is the usual case and carries no size.
@@ -409,7 +465,7 @@ class PBOResult:
                   + "; descriptive, not a test)")
         return (f"PBO={self.pbo:.1%} ({verdict}) · "
                 f"degradation={self.performance_degradation:+.4f} · "
-                f"P(loss)={self.probability_of_loss:.1%} · {dom}{frac}{sd} · "
+                f"P(loss)={self.probability_of_loss:.1%}{frac}{sd} · "
                 f"{self.splits} splits over {self.trials} trials (S={self.groups})")
 
 
@@ -540,7 +596,6 @@ def compute(trial_returns: Sequence[Sequence[float]], *,
         pbo=sum(1 for lg in logits if lg <= 0) / len(logits),
         performance_degradation=_median(winner_oos) - _median(median_oos),
         probability_of_loss=sum(1 for w in winner_oos if w < 0) / len(winner_oos),
-        stochastic_dominance=_median(winner_oos) > _median(median_oos),
         splits=len(logits), trials=len(trials), groups=groups,
         logits=tuple(logits), notes=tuple(notes),
         dominance_fraction=beats_split_median / len(logits),

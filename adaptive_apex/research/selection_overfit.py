@@ -191,11 +191,12 @@ def pbo_block(trial_returns: Sequence[Sequence[float]], *,
         "pbo": r.pbo,
         "performance_degradation": r.performance_degradation,
         "probability_of_loss": r.probability_of_loss,
-        # The shipped field, named as the shipped field. It is the sign of the
-        # degradation (measured identical in 200 of 200 cases) and is carried
-        # because it is what `PBOResult` reports, not because it adds a fact.
-        "stochastic_dominance": r.stochastic_dominance,
-        # The paper's question asked per split, which does add one.
+        # CL-775 (2026-11-18): the median-comparison `stochastic_dominance`
+        # is RETIRED and no longer written. It was the sign of the degradation
+        # above; blocks written before today still carry it, and
+        # `pbo.retired_reading` reads them. The name is reserved
+        # (`pbo.RETIRED_FIELDS`) and never written here again.
+        # The paper's question asked per split, which does add a fact.
         "dominance_fraction": r.dominance_fraction,
         # CL-141 (2026-10-08): the paper's section 3.3 criteria, over the two
         # DISTRIBUTIONS rather than between two medians — the correction the
