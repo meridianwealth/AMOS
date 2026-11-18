@@ -1355,3 +1355,58 @@ NEXT: step 4. Pre-register (committed before any code): byte-identical positions
 and every grid point, on two seeds and the real series; the plants (a next-bar read, an `s[-1]`
 read, a full-series normalisation, a rare >2-sigma peek, a planted cached path that peeks, a
 planted future aux row, a second-series peek) each RED; and linear cost. Then simulate.
+
+### Step 4a — PRE-REGISTRATION (committed before any gate code; 2026-11-18, session A1)
+
+**Gate:** `scripts/mc_f199_cl851_stepview.py`, with an `R24` literal. **Seeds:** 851 (fixed) and
+20261118 (fresh). **Series:** two seeded log-normal walks of 2,500 bars, plus the real SPY daily
+(`rs.load_prices()`, last 2,500 bars). **Engine under test:** the StepView of step 3, with the two
+declared whole-series readers (`_ema`, `_vrp_path`) unwrapped. In the gate this is the
+measurement script's leg; the build replaces it with the shipped engine and the gate is re-pointed
+to that.
+
+**Invariants (each chosen a priori, the reason stated):**
+- **I1 identity.** For every family in `rs.SINGLE` and every point of `rs.GRIDS[fam][0]`, on all
+  three series, the O7 positions equal the whole-series loop bar for bar. **Bar:** 0 differences.
+  A causal engine must not move a causal rule, so any difference is either a peek or a dependence
+  on whole-series `len()`, and either one stops adoption.
+- **I2 cost.** The O7 time is at most 4x the whole-series loop for each family. *Chosen a priori:*
+  step 3's worst was 2.8x, and 4x gives headroom for timer noise on sub-millisecond families; it is
+  floored at 0.05 s of absolute cost. **Linearity:** ratio(2,500 bars) is at most 1.5 x
+  ratio(1,250 bars). A quadratic engine would double it.
+- **I3 census.** A planted third whole-series reader that is not declared is REFUSED by the
+  census, and the two declared readers pass.
+
+**Plants: each must read RED.** RED means O7 raises `FutureRead`, OR it NEUTRALISES the leak (O7
+positions equal the plant's causal reference while the whole-series loop differs from it), OR,
+for P5 and P6, the O4/O5 proof reports `moved > 0`. Each plant is first shown to LEAK under the
+whole-series loop. A plant that does not leak there is void and is reported, never counted.
+- **P1:** next-bar read (`s[i+1]`).
+- **P2:** an end read (`s[-1]` / `s[len(s)-1]`), the history-API leak in step 2's grade-C anecdote.
+- **P3:** a full-series normalisation (a close divided by `max` over `s`).
+- **P4, a RARE peek:** it reads `s[i+1]` only after a past move of more than 2 sigma. This must be
+  caught in EVERY world where the condition fires; the fired count is reported per world.
+- **P5:** a declared whole-series cache that peeks (a centred moving average). The view cannot
+  see it, and O4's `rule_bench.causal` on the path must read `moved > 0`.
+- **P6:** a future aux row (an aux rule reading `_aux_at` at the NEXT bar's date). The O5
+  aux-aware cut must read `moved > 0`, and a price-only cut is shown to miss it (the reason O5
+  exists).
+- **P7:** a second-series peek (a leader series read at i+1, the shape of `lead_lag` and the
+  baskets).
+
+**Twins: each must read GREEN.** Every plant's honest version runs on the same path with no raise
+and identical positions, and the O4/O5 proof on it reads `moved = 0`.
+
+**Overturn rules, fixed now:**
+- **I1 fails on a shipped family:** O7 is NOT adopted as the engine until that family is routed
+  (R4). It is reported as a finding, not tuned away.
+- **I2 fails:** the recommendation narrows to O7 on the replay path only.
+- **P7 reads GREEN:** O7 must also view every second series the engine passes, and the build is
+  scoped to include it. This is a stated expansion, not a silent one.
+- **P5 or P6 reads GREEN:** O4/O5 is not a proof, and the recommendation falls back to forbidding
+  whole-series readers outright (O3 with the two caches rebuilt incrementally).
+
+**Scenario coverage after the run.** Each scenario the step 2 sources raise is mapped to the plant
+that covers it: untriggered signals → P4 and the UNSEEN families; history-API leak → P2;
+centred indicator / local extrema → P5; CBOE timing → P6 (DATE leak only). The O6 availability
+stamp has no plant and is stated as uncovered.
