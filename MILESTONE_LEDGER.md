@@ -106674,3 +106674,91 @@ LEFTOVERS: buildable clusters outside the batch are named and never handed — `
 LEFTOVERS: research notes committed before CL-682 and never recorded on a hand are not read (F08's three notes) — `LIMIT — recording is CL-682's route, and an unread note errs toward re-offering`
 LEFTOVERS: a citation is not a reading of a note's depth — `LIMIT — the skip line names the notes, so a wrong skip is visible`
 LEFTOVERS: the stale AS.close stub in test_cl682_research_carry.py reds closes that select it — `LIMIT — door draft with amos-assistant for an owner, not this cluster's mechanism`
+
+
+## Addendum 1323 — F16 / CL-808 BUILT: a zero fill is confirmed FLAT only when the venue's trade ledger agrees, and a live halt pages a person; register L12 (b) and (c), CR-FORWARD-EXPOSURE (session A2, worktree wt-A2, 2026-11-18)
+
+Build a0dfdaad. Note `research/R-CL808-corroborated-flat-and-halt-page.md`, gate
+`scripts/mc_cl808_corroborated_flat.py`, record `artifacts/mc_cl808_corroborated_flat.json`.
+Latent: the live loop last saved its state on 2026-05-01 (FLAT), and no live
+order journal exists, so neither defect has fired.
+
+**The gap, (b).** `live_lifecycle.on_entry_ended` confirmed FLAT on two identical
+reads of the order's OWN record (`vol_exec`). A venue whose order record is wrong
+is wrong twice, so the lifecycle went FLAT and the next tick entered ON TOP of the
+held position. The balance reconcile (CL-71's account sync, the place addendum
+613 sent the drop copy) catches the position only after two disagreeing passes
+60 s apart, and then adopts the doubled quantity silently. **Built:** the bot asks
+the venue's TRADE LEDGER by order id on the confirming read only
+(`LiveBot._ledger_executions` over the adapter's `fill_executions(order_id)`, the
+contract `live_ibkr_adapter` already had; `LiveKrakenAdapter.fill_executions`
+added over TradesHistory filtered by `ordertxid`). A non-empty ledger means two
+venue records disagree: lifecycle ERROR, reconciliation required. An unanswered
+read holds the confirmation and asks again. The ledger can only STOP a FLAT,
+never cause one, because a ledger can lag its order record (Deribit, Nautilus,
+grade B). **Found by the gate, same defect, second path:** `_adopt_unknown`
+closed a lost submit found by client id as ABSENT on the order record's
+"CANCELLED, 0 filled" alone. It is now held to the same rule.
+
+**The gap, (c).** Only `stuck_entry` read the live state. A lifecycle ERROR (the
+HALT after three unfilled entries, a dust short fill, an unsupported partial, and
+now a ledger contradiction) and the bot's `refusal_halt` latched with nobody
+told. **Built:** `alerts.rules.live_halted` pages each P0, keyed per reason, so a
+new reason is a new page. Plain wording is added.
+
+**What it does that the check does not require:** no counter cost on the first
+read; it retries an unanswered read rather than guessing; it records
+`corroborated_by` on every FLAT (None for a direct caller that supplied nothing);
+it holds the lost-submit path to the same rule; it dedups pages per reason.
+
+**Gate (R24 in the script), GREEN.** Same path: the real LiveBot and lifecycle on
+the order-race harness's two venues; the plant swaps only `_ledger_executions`.
+At length 6, of 57,962 misreported-first-fill worlds per venue, the plant enters
+on top of exposure in 35 (no-echo) and 176 (Kraken); the fix in 0 and 0, with 0
+FLAT while the venue holds. Seeded (fixed 20261014 and 20260930, fresh 20261118):
+the plant has 5/8/11 and 33/41/45 such worlds, the fix 0 on every seed. Honest
+worlds: the exhaustive outcome-by-state tallies are byte-identical before and
+after at lengths 5 and 6 (132,860 orderings per venue). **The limit (L3):** a
+ledger lagging the order record at the confirming read gives no protection
+(identical to the plant), so the balance reconcile stays the backstop. The
+harness under-counts the live harm: the live loop ticks every 5 s and reconciles
+every 60 s.
+
+**Sources** (graded in the note): ESMA RTS 6 Art 16 and 17, SEC 15c3-5, SEC
+2013-222 on Knight, FIA 2024 (second-hand), Kraken's TradesHistory spec and rate
+limits (all B); against: NautilusTrader and Deribit (B), a FIX forum anecdote (C).
+
+**Drill notes.** CL-808 is a door row: `fix_loop.py prove` refuses it ("not a
+live row in the queue (state absent); only the checker opens rows"), as
+take, diagnose and contract do. The plants were run instead against a
+`git archive` of 12399568: 13 failed, 4 twins passed; on the build, 17 passed.
+
+**PROVISIONAL, self-resolved (engineering, fail-closed):** an adapter with no
+ledger read now ERRORs on an unfilled entry instead of going FLAT. Only the
+Binance adapter is such, and it is not on the live loop. Two new numbers, both
+a priori and outside any strategy decision: `LEDGER_START_BEFORE_OPEN_S = 1`
+(from TradesHistory's "(exclusive)" start) and `LEDGER_MAX_PAGES = 10` (past
+it the read is unanswered, never "none").
+
+Tests: `tests/test_cl808_corroborated_flat.py` 10 collected, 10 passed;
+`tests/test_cl808_live_halt_page.py` 7 collected, 7 passed; the harness tests
+`test_live_lifecycle_entry_ended.py`, `test_order_race_harness.py` and
+`test_f28_live_path_residue.py` pass with them (90 together); focused
+(`tools/suite_time.py focused --scanners --run` over the changed paths): 1782
+collected, 1781 passed, 1 skipped.
+
+RULINGS: none. The row reads `eng`, needs_ruling `no`; R-F16-1..3 (ratified
+2026-10-07) are kept, and the ledger is an added condition on their second read.
+
+FILES. `adaptive_apex/runtime/live_lifecycle.py`, `adaptive_apex/runtime/live_bot.py`,
+`adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/runtime/order_race_harness.py`,
+`adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/wording.py`,
+`tests/test_cl808_corroborated_flat.py`, `tests/test_cl808_live_halt_page.py`,
+`scripts/mc_cl808_corroborated_flat.py`, `artifacts/mc_cl808_corroborated_flat.json`,
+`research/R-CL808-corroborated-flat-and-halt-page.md` (a0dfdaad); `MILESTONE_LEDGER.md` (this addendum).
+
+**F16's LEFTOVERS** (A2, 2026-11-18).
+
+LEFTOVERS: a trade ledger lagging its order record at the confirming read gives no protection, so the balance reconcile stays the backstop — `LIMIT — the lag is unmeasured on Kraken, an E to pre-register when live trading resumes`
+LEFTOVERS: the held fill store drops ordertxid, so our own stores cannot confirm the field the ledger read filters on — `LIMIT — the venue spec is the evidence, and a trade without it is not counted as this order's`
+LEFTOVERS: the Binance adapter has no ledger read and now ERRORs on an unfilled entry — `LIMIT — not on the live loop, fail-closed, and the page names it`
