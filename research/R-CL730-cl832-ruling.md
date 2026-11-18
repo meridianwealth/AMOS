@@ -131,3 +131,36 @@ the recorded arm and the nightly's EXTRA_HANDS, and is not refused at the close.
 **Agreement:** the measurement (step 1), the simulation and the sources agree on O4 for the writer. They DISAGREE
 on the finish path, where Lamport requires every action and O4 checks one. That disagreement is kept as a recorded
 arm and a stated limit, not resolved by assumption.
+
+## STEP 4a: PRE-REGISTRATION, committed before any code or run of the arms below (2026-11-18)
+
+The simulation extends `research/measure_cl730_options.py` (the gate's `_world` stays unchanged). Every clause
+names its materiality, chosen a priori.
+
+- **Worlds and seeds:** 300 worlds per seed. Fixed seeds 730 and 731 (the gate's own). Fresh seed 20261118, chosen
+  a priori as the date and drawn before any run on it.
+- **Writers:** shipped; the plant (`busy_hands -> []`); red-blind (step 1's mutant).
+- **Finish-path mutants, a NEW recorded arm**, each a patch of the reading `dispatcher.hand_busy` makes of a
+  finished close. Each one runs with the shipped writer:
+  - F1, a PASSING verdict read as red (re-busies a session that finished cleanly);
+  - F2, a red verdict read as passing (the hand is never re-busied);
+  - F3, a red verdict re-busies the session's OTHER open hand instead of its own.
+- **Gradings, per writer and mutant:** W1 as registered; W1_hand; W1_act (O4); W1_nonred (O5, more than one non-red
+  busy hand after any act).
+
+**Pass criteria for O4** (all must hold, on every seed):
+- **P1:** shipped W1_act = 0. Material: any single violation is the writer handing a second busy cluster, which is
+  the rule CL-730 ruled.
+- **P2:** plant W1_act > 0 and red-blind W1_act > 0. Material: a grading that cannot see either is the
+  blindness O2 showed.
+
+**Predictions, recorded whichever way they go:**
+- **Q1:** red-blind W1_nonred = 0 (O5 blind, as argued in step 3). If it reads > 0, step 3's construction is wrong
+  and O5 is re-opened.
+- **Q2:** under F1 to F3, W1_act equals the shipped writer's (0), because O4 does not see the finish path. W1 as
+  registered moves.
+  - Material: an F-mutant that MOVES W1_act would mean O4 sees more than claimed, and the limit is restated.
+  - If it does not move, the limit stands as stated.
+
+**Decision rule:** O4 goes to Hussain as recommended only if P1 and P2 hold on all three seeds. If either fails on
+the fresh seed, the recommendation is withdrawn and the failure is the finding (R3).
