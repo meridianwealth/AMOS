@@ -2238,6 +2238,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a ledger writer ends inserted lines with the file-majority EOL, not the
     # block's own (as CL-820)
     "CL-852": "K05",
+    # tools print non-ASCII to a cp1252 console without UTF-8 output
+    "CL-853": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
