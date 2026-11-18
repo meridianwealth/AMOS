@@ -2220,6 +2220,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-844": "K00:design",
     # non-major venue costs measured once in October and never re-read
     "CL-845": "K04",
+    # screening register: first-vs-latest ratification read by two owners
+    "CL-846": "K05",
+    # screening testing column ruled for T1/T2/live, built only at intake
+    "CL-847": "K09",
     # test scratch-repo git call without git_env.scratch_env
     "CL-848": "K00:design",
 }
