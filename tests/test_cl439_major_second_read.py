@@ -183,7 +183,12 @@ def test_the_major_read_is_a_registered_daily_standing_loop_in_the_ghost_pattern
     from adaptive_apex.runtime.process_identity import STANDING_FLAG
     argv, log = dm.LOOPS["major_cost"]
     assert argv[0] == "scripts/measure_per_instrument_cost.py" and STANDING_FLAG in argv
-    assert "--majors-only" in argv
+    # Dated correction, 2026-11-18 (F10 / CL-845, session A8): this line pinned
+    # `--majors-only` (addendum 978's build choice, never a ruling). The loop
+    # now reads every crypto target with the majors FIRST, so the second read
+    # this test exists for is still taken; tests/test_cl845_cost_cadence.py
+    # pins the order and the kill safety.
+    assert "--majors-only" not in argv
     assert int(argv[argv.index("--interval-seconds") + 1]) == 86400
     assert log.startswith("data/")
     src = open(dm.__file__, encoding="utf-8").read()

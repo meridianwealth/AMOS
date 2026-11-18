@@ -189,8 +189,14 @@ LOOPS = {
     # the store's `run_on` carries). Read-only: Kraken's public book and the
     # read-only TradeVolume fee tier; a cycle that cannot reach either is a
     # log line, never a retry storm.
+    # F10 / CL-845 (2026-11-18): `--majors-only` is dropped. With it, every
+    # minor stayed on its 2026-10-01/03 read, so no fee or book change ever
+    # reached a minor's charge. The cycle reads the majors FIRST, then every
+    # crypto target: ~115 pairs x 3 Depth reads at 1.2 s (~7 min), inside
+    # Kraken's 1/s public guidance, and still ONE private TradeVolume call.
+    # The name `major_cost` is kept (the ghost pattern and health rules key on it).
     "major_cost": (["scripts/measure_per_instrument_cost.py", "--on", LAUNCH_DATE,
-                    "--continuous", "--interval-seconds", "86400", "--majors-only"],
+                    "--continuous", "--interval-seconds", "86400"],
                    "data/health/major_cost_run.log"),
     # CL-244 / addendum 717 ruling 4 (2026-10-17): the weekly GBP 10 probe.
     # Every cycle runs the ratified probe sequence's preflight and a

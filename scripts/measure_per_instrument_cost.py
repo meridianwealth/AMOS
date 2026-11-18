@@ -27,8 +27,16 @@ daemon manager (`--continuous --majors-only`, one read a day), so the ruled
 charge no longer waits on a session running this by hand. Under
 `--continuous` the run day is read from the clock once per cycle at the I/O
 boundary, a failed cycle is a log line and the loop sleeps to the next, and
-every row carries the release id. The whole-target measurement stays on
-demand.
+every row carries the release id. ~~The whole-target measurement stays on
+demand.~~
+
+*Dated correction, 2026-11-18 (F10 / CL-845, session A8):* the line struck
+above no longer holds. The standing loop drops `--majors-only` and reads
+every crypto target once a day, the majors FIRST, each row appended as it is
+folded so a kill keeps what was measured. Before this, 133 of 136 instruments
+had one read, dated 2026-10-01 or 2026-10-03
+(`research/R-CL845-noncore-cost-cadence.md`). `--majors-only` keeps its
+CL-439 meaning on demand.
 
 Writes one row per instrument per sample to its own ledger. **Registration into
 `cost_registry` is NOT done here** — that is a cost act with its own evidence and
@@ -195,7 +203,10 @@ def run_once(a, run_on: str) -> int:
         crypto = [r["instrument"] for r in targets if r["asset_class"] == "crypto"]
         if a.limit:
             crypto = crypto[:a.limit]
-        crypto += [m for m in majors if m not in crypto]
+        # CL-845: the majors FIRST. The standing loop now reads every target
+        # (~7 min a cycle), and a cycle cut short must still have taken the
+        # read CL-439's second-read rule charges from.
+        crypto = list(majors) + [c for c in crypto if c not in majors]
 
     tiers = read_tiers(crypto, run_on)
     by_rate = {}
@@ -212,6 +223,10 @@ def run_once(a, run_on: str) -> int:
               f"SKIPPED, never given another pair's rate")
     pairs = kraken_usd_pairs()
 
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    # CL-442: a standing loop writes this store, so each row is one whole
+    # locked append (F98's census refuses a multi-row append a kill can tear)
+    from adaptive_apex.governance.locked_append import append_line
     rows, absent, failed = [], [], []
     for i, inst in enumerate(crypto, 1):
         base = inst.replace("-USD", "").upper()
@@ -246,16 +261,14 @@ def run_once(a, run_on: str) -> int:
         best = fold_samples(samples, interval_s=a.interval_s)
         best["release"] = _release_id_here()
         rows.append(best)
+        # CL-845: the row is appended as soon as it is folded. It used to be
+        # written after the whole loop, so a wide cycle killed at instrument k
+        # kept NOTHING; now it keeps k rows. Each row is still one whole locked
+        # append (CL-442 / F98).
+        append_line(a.out, json.dumps(best))
         if i % 10 == 0 or i == len(crypto):
             print(f"  {i}/{len(crypto)}  last {inst} "
                   f"spread {best['quoted_spread_bps_median']:.2f} bps")
-
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    # CL-442: a standing loop now writes this store, so each row is one whole
-    # locked append (F98's census refuses a multi-row append a kill can tear)
-    from adaptive_apex.governance.locked_append import append_line
-    for r in rows:
-        append_line(a.out, json.dumps(r))
 
     print()
     print(f"measured {len(rows)} instruments · not listed {len(absent)} · "
