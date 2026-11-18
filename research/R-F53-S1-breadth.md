@@ -320,3 +320,59 @@ construction does not enter the shortfall.
 - **Overturn of §4.4:** if RAW coverage at ρ_w 0.10 is < 0.90 at either shape, the
   recommendation moves. n_eff (Kish, within-member) then belongs IN T-R3, by §46.3, as a
   gate-change proposal, not as an S1-3 reader change.
+
+## 6. S1-3 n_eff — STEP 4, the FIRST RUN of the pre-registered gate (ac44f1fa): NOT CONFIRMED. H2 FAILS by its letter; the OVERTURN TRIGGERS, and §4.4's recommendation MOVES (2026-11-18 ~22:50Z)
+
+The full log is `research/R-F53-S1-gate/mc_s13_neff_run1_ac44f1fa.log`, 105 lines, 4 seeds. Key
+cells, as coverage of the true mean shortfall by a 95% interval:
+
+| cell | seed 7 | seed 11 | seed 767 | seed 31117 |
+|---|---|---|---|---|
+| 2×15, ρ_w 0, ρ_r 0.74: RAW / N1 | 0.942 / 0.987 | 0.935 / 0.984 | 0.943 / 0.985 | (H1 True) |
+| 2×15, ρ_w 0.10, ρ_r 0: RAW / N1 / KISH | 0.775 / 0.788 / 0.861 | 0.775 / 0.786 / 0.862 | 0.773 / 0.784 / 0.850 | 0.776 / 0.786 / 0.858 |
+| 3×10, ρ_w 0.10, ρ_r 0: RAW / KISH | 0.839 / 0.907 | 0.817 / 0.882 | 0.824 / 0.890 | 0.831 / 0.892 |
+| 2×15, ρ_w 0.30, ρ_r 0: RAW / N1 / KISH | 0.568 / 0.581 / 0.768 | 0.569 / 0.578 / 0.759 | 0.559 / 0.571 / 0.764 | 0.547 / 0.559 / 0.761 |
+
+**Read in the pre-registered order:**
+
+- **Plant RED** on every seed. RAW at ρ_w 0.30 covers 0.55 to 0.57, so the model reaches
+  clustering.
+- **H1 HOLDS** on every seed. Return correlation does not hurt T-R3: RAW at ρ_w 0 covers 0.93 to
+  0.95 at every ρ_r. live-review's premise that correlated RETURNS overstate T-R3's evidence is
+  refuted for the object T-R3 measures.
+- **H2 FAILS, by its letter, on every seed.**
+  - Its first half holds: N1 over-discounts, at 0.984 to 0.997 with no clustering.
+  - Its second half fails: N1 at ρ_w 0.30, ρ_r 0 differs from RAW by 0.009 to 0.016, against
+    a bar of 0.01. The cause, read from the model: ρ̂_r on 54 independent noise days, truncated
+    at 0, averages above 0, so N1 always widens a little.
+  - N1 still repairs nothing material (0.56 to 0.58 against 0.95). But the bar was 0.01 and it
+    is missed. **Recorded as a failure, and the threshold is not moved after the fact.**
+- **OVERTURN TRIGGERS** on every seed. At ρ_w 0.10, RAW covers 0.77 to 0.84, below 0.90 at both
+  shapes.
+
+**Pre-registered consequence, APPLIED: §4.4's recommendation MOVES.**
+
+- Within-member clustering of shortfalls, at a modest ρ_w of 0.10, takes T-R3's raw-count CI
+  from 95% to about 78 to 84% coverage at our pool shapes.
+- So an n_eff DOES belong, but **IN T-R3, as Kish's within-member form**, by §46.3's repair
+  route. It does not belong in S1-3's reader, and it is NOT live-review's return-correlation
+  form, which H1 refutes and which N1's cells show repairing nothing.
+- KISH itself repairs only in part with 2 to 3 clusters: 0.85 to 0.91 at ρ_w 0.10, and 0.76 to
+  0.84 at 0.30. With so few clusters the ICC estimate is noisy (S3) and z is too narrow; the
+  standard remedy is t with (clusters − 1) degrees of freedom. That is a design point for the
+  §46.3 proposal, not tested here.
+
+**Limits, stated:**
+
+- ρ_w is UNMEASURED on our stores, because paper shortfalls have zero dispersion today
+  (`containment.py`). The overturn rests on ρ_w 0.10 being plausible, which was chosen a priori.
+  Real fills will measure it.
+- The gate shows the exposure is real if ρ_w ≥ 0.10. It does not show that ρ_w is 0.10.
+
+**The S1-3 ask, therefore, is two items:**
+
+- **(a) The reading** of his 30: cost samples (the gate's) or edge findings. Edge findings route
+  to CL-59 R1's breadth measure.
+- **(b) A proposal, through §46.3 and not decided here:** T-R3 counts fills with Kish's
+  within-member design effect, using t with (clusters − 1) degrees of freedom, once shortfalls
+  carry dispersion. live-review's N1 is dropped (H1).

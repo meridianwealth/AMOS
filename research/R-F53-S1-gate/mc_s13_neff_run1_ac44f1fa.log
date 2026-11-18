@@ -1,0 +1,105 @@
+seed 7
+  m 2 k 15 rho_w 0.00 rho_r 0.00: RAW 0.937  N1 0.945  KISH 0.952
+  m 2 k 15 rho_w 0.00 rho_r 0.57: RAW 0.947  N1 0.981  KISH 0.962
+  m 2 k 15 rho_w 0.00 rho_r 0.74: RAW 0.942  N1 0.987  KISH 0.956
+  m 2 k 15 rho_w 0.05 rho_r 0.00: RAW 0.843  N1 0.852  KISH 0.886
+  m 2 k 15 rho_w 0.05 rho_r 0.57: RAW 0.854  N1 0.924  KISH 0.896
+  m 2 k 15 rho_w 0.05 rho_r 0.74: RAW 0.845  N1 0.936  KISH 0.894
+  m 2 k 15 rho_w 0.10 rho_r 0.00: RAW 0.775  N1 0.788  KISH 0.861
+  m 2 k 15 rho_w 0.10 rho_r 0.57: RAW 0.771  N1 0.867  KISH 0.856
+  m 2 k 15 rho_w 0.10 rho_r 0.74: RAW 0.775  N1 0.886  KISH 0.857
+  m 2 k 15 rho_w 0.30 rho_r 0.00: RAW 0.568  N1 0.581  KISH 0.768
+  m 2 k 15 rho_w 0.30 rho_r 0.57: RAW 0.560  N1 0.666  KISH 0.764
+  m 2 k 15 rho_w 0.30 rho_r 0.74: RAW 0.572  N1 0.690  KISH 0.762
+  m 3 k 10 rho_w 0.00 rho_r 0.00: RAW 0.950  N1 0.956  KISH 0.962
+  m 3 k 10 rho_w 0.00 rho_r 0.57: RAW 0.942  N1 0.990  KISH 0.955
+  m 3 k 10 rho_w 0.00 rho_r 0.74: RAW 0.945  N1 0.997  KISH 0.961
+  m 3 k 10 rho_w 0.05 rho_r 0.00: RAW 0.876  N1 0.887  KISH 0.919
+  m 3 k 10 rho_w 0.05 rho_r 0.57: RAW 0.888  N1 0.978  KISH 0.925
+  m 3 k 10 rho_w 0.05 rho_r 0.74: RAW 0.882  N1 0.984  KISH 0.924
+  m 3 k 10 rho_w 0.10 rho_r 0.00: RAW 0.839  N1 0.850  KISH 0.907
+  m 3 k 10 rho_w 0.10 rho_r 0.57: RAW 0.828  N1 0.948  KISH 0.894
+  m 3 k 10 rho_w 0.10 rho_r 0.74: RAW 0.831  N1 0.965  KISH 0.896
+  m 3 k 10 rho_w 0.30 rho_r 0.00: RAW 0.652  N1 0.668  KISH 0.841
+  m 3 k 10 rho_w 0.30 rho_r 0.57: RAW 0.647  N1 0.822  KISH 0.822
+  m 3 k 10 rho_w 0.30 rho_r 0.74: RAW 0.659  N1 0.862  KISH 0.842
+  plant RED True  H1 True  H2 False  OVERTURN (RAW < 0.90 at rho_w 0.10) True
+seed 11
+  m 2 k 15 rho_w 0.00 rho_r 0.00: RAW 0.939  N1 0.945  KISH 0.954
+  m 2 k 15 rho_w 0.00 rho_r 0.57: RAW 0.940  N1 0.981  KISH 0.955
+  m 2 k 15 rho_w 0.00 rho_r 0.74: RAW 0.935  N1 0.984  KISH 0.950
+  m 2 k 15 rho_w 0.05 rho_r 0.00: RAW 0.857  N1 0.865  KISH 0.903
+  m 2 k 15 rho_w 0.05 rho_r 0.57: RAW 0.851  N1 0.923  KISH 0.897
+  m 2 k 15 rho_w 0.05 rho_r 0.74: RAW 0.854  N1 0.935  KISH 0.896
+  m 2 k 15 rho_w 0.10 rho_r 0.00: RAW 0.775  N1 0.786  KISH 0.862
+  m 2 k 15 rho_w 0.10 rho_r 0.57: RAW 0.770  N1 0.863  KISH 0.851
+  m 2 k 15 rho_w 0.10 rho_r 0.74: RAW 0.767  N1 0.881  KISH 0.849
+  m 2 k 15 rho_w 0.30 rho_r 0.00: RAW 0.569  N1 0.578  KISH 0.759
+  m 2 k 15 rho_w 0.30 rho_r 0.57: RAW 0.565  N1 0.671  KISH 0.762
+  m 2 k 15 rho_w 0.30 rho_r 0.74: RAW 0.557  N1 0.690  KISH 0.762
+  m 3 k 10 rho_w 0.00 rho_r 0.00: RAW 0.946  N1 0.951  KISH 0.957
+  m 3 k 10 rho_w 0.00 rho_r 0.57: RAW 0.938  N1 0.993  KISH 0.954
+  m 3 k 10 rho_w 0.00 rho_r 0.74: RAW 0.934  N1 0.996  KISH 0.948
+  m 3 k 10 rho_w 0.05 rho_r 0.00: RAW 0.873  N1 0.884  KISH 0.912
+  m 3 k 10 rho_w 0.05 rho_r 0.57: RAW 0.882  N1 0.972  KISH 0.923
+  m 3 k 10 rho_w 0.05 rho_r 0.74: RAW 0.874  N1 0.981  KISH 0.914
+  m 3 k 10 rho_w 0.10 rho_r 0.00: RAW 0.817  N1 0.832  KISH 0.882
+  m 3 k 10 rho_w 0.10 rho_r 0.57: RAW 0.825  N1 0.946  KISH 0.892
+  m 3 k 10 rho_w 0.10 rho_r 0.74: RAW 0.817  N1 0.958  KISH 0.883
+  m 3 k 10 rho_w 0.30 rho_r 0.00: RAW 0.658  N1 0.671  KISH 0.838
+  m 3 k 10 rho_w 0.30 rho_r 0.57: RAW 0.649  N1 0.833  KISH 0.845
+  m 3 k 10 rho_w 0.30 rho_r 0.74: RAW 0.652  N1 0.852  KISH 0.827
+  plant RED True  H1 True  H2 False  OVERTURN (RAW < 0.90 at rho_w 0.10) True
+seed 767
+  m 2 k 15 rho_w 0.00 rho_r 0.00: RAW 0.941  N1 0.946  KISH 0.954
+  m 2 k 15 rho_w 0.00 rho_r 0.57: RAW 0.945  N1 0.979  KISH 0.961
+  m 2 k 15 rho_w 0.00 rho_r 0.74: RAW 0.943  N1 0.985  KISH 0.956
+  m 2 k 15 rho_w 0.05 rho_r 0.00: RAW 0.848  N1 0.856  KISH 0.893
+  m 2 k 15 rho_w 0.05 rho_r 0.57: RAW 0.849  N1 0.928  KISH 0.893
+  m 2 k 15 rho_w 0.05 rho_r 0.74: RAW 0.863  N1 0.950  KISH 0.904
+  m 2 k 15 rho_w 0.10 rho_r 0.00: RAW 0.773  N1 0.784  KISH 0.850
+  m 2 k 15 rho_w 0.10 rho_r 0.57: RAW 0.762  N1 0.859  KISH 0.849
+  m 2 k 15 rho_w 0.10 rho_r 0.74: RAW 0.772  N1 0.887  KISH 0.858
+  m 2 k 15 rho_w 0.30 rho_r 0.00: RAW 0.559  N1 0.571  KISH 0.764
+  m 2 k 15 rho_w 0.30 rho_r 0.57: RAW 0.550  N1 0.652  KISH 0.755
+  m 2 k 15 rho_w 0.30 rho_r 0.74: RAW 0.557  N1 0.686  KISH 0.763
+  m 3 k 10 rho_w 0.00 rho_r 0.00: RAW 0.944  N1 0.948  KISH 0.956
+  m 3 k 10 rho_w 0.00 rho_r 0.57: RAW 0.937  N1 0.994  KISH 0.956
+  m 3 k 10 rho_w 0.00 rho_r 0.74: RAW 0.939  N1 0.996  KISH 0.955
+  m 3 k 10 rho_w 0.05 rho_r 0.00: RAW 0.887  N1 0.898  KISH 0.923
+  m 3 k 10 rho_w 0.05 rho_r 0.57: RAW 0.884  N1 0.971  KISH 0.920
+  m 3 k 10 rho_w 0.05 rho_r 0.74: RAW 0.880  N1 0.979  KISH 0.914
+  m 3 k 10 rho_w 0.10 rho_r 0.00: RAW 0.824  N1 0.833  KISH 0.890
+  m 3 k 10 rho_w 0.10 rho_r 0.57: RAW 0.827  N1 0.946  KISH 0.896
+  m 3 k 10 rho_w 0.10 rho_r 0.74: RAW 0.836  N1 0.964  KISH 0.903
+  m 3 k 10 rho_w 0.30 rho_r 0.00: RAW 0.657  N1 0.668  KISH 0.838
+  m 3 k 10 rho_w 0.30 rho_r 0.57: RAW 0.658  N1 0.831  KISH 0.843
+  m 3 k 10 rho_w 0.30 rho_r 0.74: RAW 0.639  N1 0.842  KISH 0.819
+  plant RED True  H1 True  H2 False  OVERTURN (RAW < 0.90 at rho_w 0.10) True
+seed 31117
+  m 2 k 15 rho_w 0.00 rho_r 0.00: RAW 0.941  N1 0.948  KISH 0.953
+  m 2 k 15 rho_w 0.00 rho_r 0.57: RAW 0.943  N1 0.979  KISH 0.959
+  m 2 k 15 rho_w 0.00 rho_r 0.74: RAW 0.943  N1 0.987  KISH 0.955
+  m 2 k 15 rho_w 0.05 rho_r 0.00: RAW 0.849  N1 0.858  KISH 0.901
+  m 2 k 15 rho_w 0.05 rho_r 0.57: RAW 0.852  N1 0.930  KISH 0.894
+  m 2 k 15 rho_w 0.05 rho_r 0.74: RAW 0.852  N1 0.938  KISH 0.896
+  m 2 k 15 rho_w 0.10 rho_r 0.00: RAW 0.776  N1 0.786  KISH 0.858
+  m 2 k 15 rho_w 0.10 rho_r 0.57: RAW 0.771  N1 0.866  KISH 0.848
+  m 2 k 15 rho_w 0.10 rho_r 0.74: RAW 0.768  N1 0.881  KISH 0.841
+  m 2 k 15 rho_w 0.30 rho_r 0.00: RAW 0.547  N1 0.559  KISH 0.761
+  m 2 k 15 rho_w 0.30 rho_r 0.57: RAW 0.573  N1 0.676  KISH 0.763
+  m 2 k 15 rho_w 0.30 rho_r 0.74: RAW 0.567  N1 0.697  KISH 0.761
+  m 3 k 10 rho_w 0.00 rho_r 0.00: RAW 0.944  N1 0.949  KISH 0.963
+  m 3 k 10 rho_w 0.00 rho_r 0.57: RAW 0.941  N1 0.993  KISH 0.955
+  m 3 k 10 rho_w 0.00 rho_r 0.74: RAW 0.947  N1 0.994  KISH 0.956
+  m 3 k 10 rho_w 0.05 rho_r 0.00: RAW 0.876  N1 0.886  KISH 0.916
+  m 3 k 10 rho_w 0.05 rho_r 0.57: RAW 0.887  N1 0.974  KISH 0.920
+  m 3 k 10 rho_w 0.05 rho_r 0.74: RAW 0.883  N1 0.982  KISH 0.922
+  m 3 k 10 rho_w 0.10 rho_r 0.00: RAW 0.831  N1 0.843  KISH 0.892
+  m 3 k 10 rho_w 0.10 rho_r 0.57: RAW 0.826  N1 0.950  KISH 0.892
+  m 3 k 10 rho_w 0.10 rho_r 0.74: RAW 0.829  N1 0.966  KISH 0.896
+  m 3 k 10 rho_w 0.30 rho_r 0.00: RAW 0.650  N1 0.664  KISH 0.828
+  m 3 k 10 rho_w 0.30 rho_r 0.57: RAW 0.659  N1 0.837  KISH 0.840
+  m 3 k 10 rho_w 0.30 rho_r 0.74: RAW 0.663  N1 0.860  KISH 0.844
+  plant RED True  H1 True  H2 False  OVERTURN (RAW < 0.90 at rho_w 0.10) True
+VERDICT: NOT CONFIRMED: read the hypotheses above
