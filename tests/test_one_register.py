@@ -1338,8 +1338,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "515078617cd13d76ebf46b9e64467c1b734cf911"~~   # its pin, struck 2026-11-18 by the F01 / CL-775 fold below
 #: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-18 by the F118 / CL-841, CL-842 fold below; was: 2026-11-18 by the F01 / CL-775 fold (A2, ledger addendum 1318) MEASURED with tools/ratchet_pin.py at vault f3d4271
 #: ~~UNFOLDED_CL_VAULT = "f3d427118256c18e7c53d43064811d67a560fb78"~~   # its pin, struck 2026-11-18 by the F118 / CL-841, CL-842 fold below
-UNFOLDED_CL_BASELINE = 93   # 2026-11-18 by the F118 / CL-841, CL-842 fold (A7, ledger addendum 1319; left since the pin f3d4271: CL-841, CL-842; arrived: none) MEASURED with tools/ratchet_pin.py at vault 08b034b
-UNFOLDED_CL_VAULT = "08b034b7642ddc5247041331e3ce7a8c86bdfd86"
+#: ~~UNFOLDED_CL_BASELINE = 93~~   # struck 2026-11-18 by the F160 / CL-751, CL-822 fold below; was: 2026-11-18 by the F118 / CL-841, CL-842 fold (A7, ledger addendum 1319; left since the pin f3d4271: CL-841, CL-842; arrived: none) MEASURED with tools/ratchet_pin.py at vault 08b034b
+#: ~~UNFOLDED_CL_VAULT = "08b034b7642ddc5247041331e3ce7a8c86bdfd86"~~   # its pin, struck 2026-11-18 by the F160 / CL-751, CL-822 fold below
+UNFOLDED_CL_BASELINE = 93   # 2026-11-18 by the F160 / CL-751, CL-822 fold (A5, ledger addendum 1322; left since the pin 08b034b: CL-751, CL-822; arrived: CL-856, CL-857) MEASURED with tools/ratchet_pin.py at vault bf93668
+UNFOLDED_CL_VAULT = "bf93668a0516ef43470fdcb9103e9e1d197df3c5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2612,6 +2614,8 @@ FOLDED_CL_IDS = frozenset({
     "849",    # FOLDED_DONE - the census reads an aliased git_env as the helper (F22, 436f987f)
     "852",    # FOLDED_DONE - the note tool ends inserted lines as their neighbours do (F21, 1490f7b5)
     "853",    # FOLDED_DONE - every tool sets UTF-8 on both streams before main() prints (F21, 1490f7b5)
+    "751",    # FOLDED_DONE - the dispatcher never re-hands research on record, names outside-batch clusters (F160, 58d1ca4e)
+    "822",    # FOLDED_DONE - an ALONE hold is offered and named before ruling-blocked research (F160, 58d1ca4e)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

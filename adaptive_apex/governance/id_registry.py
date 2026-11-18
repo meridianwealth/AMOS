@@ -2962,6 +2962,12 @@ CL_DISPOSITION: dict = {
     # F21 (2026-11-18, A5): CL-853 every tools/*.py sets UTF-8 on stdout and stderr as main()'s first statement
     # (1490f7b5; ledger addendum 1317; vault 5150786)
     "853": FOLDED_DONE,
+    # F160 (2026-11-18, A5): CL-751 the dispatcher skips a ruling-blocked cluster whose every open row a recorded
+    # note cites, and names READY clusters outside the batch, never handing them (58d1ca4e; addendum 1322; vault a18b1a0)
+    "751": FOLDED_DONE,
+    # F160 (2026-11-18, A5): CL-822 a READY cluster held back by a building ALONE cluster is offered, the ALONE named,
+    # before ruling-blocked research (58d1ca4e; ledger addendum 1322; vault a18b1a0)
+    "822": FOLDED_DONE,
 }
 
 
