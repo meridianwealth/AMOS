@@ -1300,18 +1300,30 @@ def assign(row: str, *, addendum: int, by: str, on: str, session: Optional[str],
     # the `ruled` event (CL-314, addendum 792, built as `record_ruled`): the record that a row was
     # ruled, which the nightly reads against the assignments — written whether or not a session is
     # named. The first form looked for a function named `ruled` and never found one (2026-10-19).
-    ruled = getattr(A, "record_ruled", None) or getattr(A, "ruled", None)
-    if callable(ruled):
-        ruled(cluster, row, addendum=int(addendum), by=by, on=on, root=root)
-    if not session:
-        return Assignment("UNASSIGNED", cluster, note="no session named: the nightly flags it")
-    owner = A.open_owner(cluster, root)
-    if owner == session:
-        A.add_row(cluster, row, by=by, on=on, root=root)
-        return Assignment("ADDED", cluster, session)
-    if owner is not None:
+    # F74 / CL-510 (session A6, 2026-11-18): the owner is checked BEFORE anything is written, and a refusal of
+    # the assignments layer reaches the caller as a RulingRefused, the one exception this layer promises
+    # (tools/record_ruling.py catches it and no other). Before, the `ruled` event was written first, so a second
+    # session's assign was refused by that layer's duplicate check as an AssignmentRefused that crashed the tool,
+    # and an owner refusal came after a write.
+    owner = A.open_owner(cluster, root) if session else None
+    if session and owner is not None and owner != session:
         raise RulingRefused(f"{cluster} is OPEN to {owner}; the row inherits that owner — "
                             f"close it first to hand it to {session}")
-    A.hand(cluster, session, by=by, on=on, rows=[row], root=root,
-           why=f"ruled, ledger addendum {int(addendum)}")
+    ruled = getattr(A, "record_ruled", None) or getattr(A, "ruled", None)
+    if callable(ruled):
+        try:
+            ruled(cluster, row, addendum=int(addendum), by=by, on=on, root=root)
+        except A.AssignmentRefused as e:
+            raise RulingRefused(f"the assignments ledger refused the ruled record: {e}") from e
+    if not session:
+        return Assignment("UNASSIGNED", cluster, note="no session named: the nightly flags it")
+    try:
+        if owner == session:
+            A.add_row(cluster, row, by=by, on=on, root=root)
+            return Assignment("ADDED", cluster, session)
+        A.hand(cluster, session, by=by, on=on, rows=[row], root=root,
+               why=f"ruled, ledger addendum {int(addendum)}")
+    except A.AssignmentRefused as e:
+        # the ruled event above IS written (the nightly reads it against the assignments); the hand is not
+        raise RulingRefused(f"the ruling is recorded, but the hand was refused: {e}") from e
     return Assignment("HANDED", cluster, session)

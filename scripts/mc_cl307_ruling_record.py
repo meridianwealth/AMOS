@@ -243,7 +243,16 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
             w4_detail[row] = "REFUSED: " + str(e)[:120]
     q4 = RR.queued_ids(str(REPO), register(v4))
     res["W4_detail"] = w4_detail
-    res["W4"] = (all(r not in q4 for r in ("CL-279", "CL-284", "CL-143", "CL-72")) and "CL-48" in q4)
+    # F74 / CL-510 (session A6, 2026-11-18), the row's re-measurement of the ruling-record invariants: CL-48 was
+    # the live example of a PARTLY ruled row (still open: links 2 and 4). It was wholly RULED on 2026-11-03
+    # (ledger addendum 1037), so the planner now refuses to write a still-open cell over a whole ruling ("would
+    # read RULED, not OWED"). That refusal is the invariant itself, so W4 accepts it, NAMED, in place of "stays
+    # queued". The four whole rulings must still leave the queue.
+    cl48_ruled_since = str(w4_detail.get("CL-48", "")).startswith("REFUSED") and "would read RULED" in str(
+        w4_detail.get("CL-48", ""))
+    res["W4_CL-48_ruled_since_registration"] = cl48_ruled_since
+    res["W4"] = (all(r not in q4 for r in ("CL-279", "CL-284", "CL-143", "CL-72"))
+                 and ("CL-48" in q4 or cl48_ruled_since))
     # W5 takes the first of the four whose cluster is still LIVE on the board (a DONE cluster is
     # never listed; on 2026-10-17 F10 closed between the pre-registration and the first run)
     spec = importlib.util.spec_from_file_location("_fc_live", REPO / "tools" / "fold_clusters.py")

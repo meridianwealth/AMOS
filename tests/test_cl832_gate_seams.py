@@ -139,3 +139,33 @@ def test_cl508_cl199_criterion_hash_reads_crlf_as_lf(tmp_path, monkeypatch):
     import pytest
     with pytest.raises(SystemExit):
         M.check_criterion()
+
+
+def _ruled_events(root):
+    from adaptive_apex.governance import assignments as A
+    return [e for e in A._rows(A.ledger_path(root)) if e.get("event") == "ruled"]
+
+
+def test_cl510_a_second_session_on_a_held_cluster_is_a_ruling_refusal_and_writes_nothing(tmp_path):
+    """F74 / CL-510: assign wrote its `ruled` event BEFORE the owner check, so a second session's assign was
+    refused by the assignments layer's duplicate check (AssignmentRefused, which tools/record_ruling.py does not
+    catch) and the RulingRefused the ruling layer promises never came. Now the owner is checked first."""
+    import pytest
+    from adaptive_apex.governance import ruling_record as RR
+    root = tmp_path / "assign"
+    RR.assign("CL-9001", addendum=901, by="t", on="2026-11-18", session="s-one", root=root, cluster="F9-X")
+    before = _ruled_events(root)
+    with pytest.raises(RR.RulingRefused, match="OPEN to s-one"):
+        RR.assign("CL-9001", addendum=901, by="t", on="2026-11-18", session="s-two", root=root, cluster="F9-X")
+    assert _ruled_events(root) == before                      # nothing written
+
+
+def test_cl510_an_assignments_refusal_reaches_the_caller_as_a_ruling_refusal(tmp_path):
+    """The twin: the same session recording the same ruling twice is refused by the assignments layer; the caller
+    (tools/record_ruling.py catches RulingRefused only) receives a RulingRefused that names it."""
+    import pytest
+    from adaptive_apex.governance import ruling_record as RR
+    root = tmp_path / "assign"
+    RR.assign("CL-9002", addendum=902, by="t", on="2026-11-18", session=None, root=root, cluster="F9-Y")
+    with pytest.raises(RR.RulingRefused, match="already recorded"):
+        RR.assign("CL-9002", addendum=902, by="t", on="2026-11-18", session=None, root=root, cluster="F9-Y")
