@@ -105795,3 +105795,67 @@ LEFTOVERS: the CL-849 door lines in benchmark.py FAULT_CLASS and fold_clusters.p
 RULINGS: none owed. I60 and I61 were ruled 2026-10-13. CL-772 and CL-773 read eng, no. PROVISIONAL: none.
 
 FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `research/R-CL772-773-leftover-claims.md`, `research/measure_cl772_leftover_tags.py`, `tests/test_cl772_leftover_tags.py`, `tests/test_cl773_leftover_nightly.py` (0fb27406); `tests/test_cl750_sitting_root.py`, `research/R-CL772-773-leftover-claims.md` (0743822e).
+
+## Addendum 1307 — F214 / CL-831 FIXED: ONE stub set for the tester cycle's stations, held to `one_cycle`'s own source, so a station added to the cycle reds its author's focused run in any tree instead of writing a live store in another session's close (session A5, worktree wt-A5, 2026-11-18)
+
+**THE GAP (R3), with its file and quote (R4).** The register row read that `scripts/loop_tester.py` *"passes the live REPO to the CL-04 shadow writer"* and that the fix was to pass *"the root the cycle was given"*. Routed in research/R-CL831-cycle-station-stubs.md (db40cd4b), the reading is wrong. `one_cycle(on)` takes no root, and every station in it is `str(REPO)`-rooted by design. The real defect has two halves:
+- The two tests that drive the cycle each stubbed its stations BY HAND, in their own copies of the list: `tests/test_f132_station_timing.py` (fixture `cycle`) and `tests/test_cl557_tester_bar_refresh.py` (`test_the_tester_cycle_refreshes_before_its_stations_and_only_with_an_instant`).
+- CL-04's `regime_sizing_shadow` station (af5823d2) was in neither copy.
+
+The effect: 7 tests tried to append to the shadow's tester store (under `data/tester/`; it does not exist in the live tree, because the CL-378 guard refused every append, so no evidence snapshot can hold it) in linked-tree close runs, so F122 and F114 closed red. The same tests stayed green in every worktree, which has no tester stores: in wt-A5, 8 passed. Measured `measure(<live root>, "2026-11-18", write=False)` returns `written=761` over 47 strategies. The row's text is corrected in its vault cell.
+
+**BUILT (4deb6bfc).**
+- **`tests/tester_cycle_stubs.py`:** the one table.
+  - `STATIONS` maps each `_timed` name in `one_cycle` to the (module, attribute) it reaches: 9 stations.
+  - `INERT` lists what the cycle reaches that is not a station: `lineage_probe.record_cycle` and `_stamp_cycle`.
+  - `stub_cycle(monkeypatch, make=, progress=, run=)` replaces them all. A test changes one station by its name, never by a copy of the list.
+- **Both drivers stub through it.** f132 also times `regime_sizing_shadow`.
+- **`tests/test_cl831_cycle_stations_stubbed.py`** checks four things:
+  - (census 1) every `_timed(..., "NAME")` in `one_cycle` has a stub, and no stub is stale;
+  - (census 2) every import inside its body is a stubbed target;
+  - (THE PLANT) every test under `tests/` that calls `one_cycle` uses `stub_cycle`;
+  - (THE TWIN) the real `one_cycle`, with `REPO` pointed at a planted root where the real shadow writes (its liveness is asserted by its own test), changes no file under that root.
+
+**What the mechanism does that the check does not require.** The next station added to the cycle, `_timed` or not, reds in its author's own focused run, in any tree. Before, it surfaced in a later close as ENV or UNKNOWN, with no owner. A station whose import moves module is caught by the behavioural leg even though its stub's name still matches.
+
+**PLANT RED ON HEAD.** On HEAD's bytes of both drivers, both call `one_cycle` with no `stub_cycle(`, and neither names `regime_sizing_shadow`. So the plant is RED there and GREEN after.
+
+**SIMULATED (scripts/mc_cl831_station_census.py; pre-registered at b92094f7, before its first run in this context).**
+- **Design:** a mutation gate. Each world is `one_cycle`'s real source with one writing station added, in one of four shapes: timed, bare, import-aliased, or moved (the shadow's import retargeted to a dead module). It runs under the real stub set over a fresh planted root.
+- **Run:** 200 worlds per seed, on seeds 831, 20261118 and fresh 4417.
+- **Verdict: GREEN on all three.**
+  - I1: the pair caught 600 of 600 worlds, in every shape.
+  - I2: the healthy cycle raised no alarm.
+  - I3: the HEAD hand list (every station but the shadow) is RED on the behavioural leg. That is the CL-831 fault reproduced in a tree with no live stores.
+  - Each leg alone also caught every world.
+- **Record:** artifacts/mc_cl831_station_census.json. It is byte-identical across both runs.
+- **Limit, stated and not tuned after the run:** the sim did not draw a station that is a module-local function of `loop_tester`, called with no import and no `_timed`. The census cannot see such a station. The behavioural leg catches it only if it writes under `REPO`.
+
+**CRASH RESIDUE (hard stop ~15:46Z).**
+- A dead context of this session left the five build files uncommitted.
+- The repair, at Hussain's word through amos-assistant, rebuilt wt-A5's index from HEAD. My research note had lost one appended line to NUL; it was restored to db40cd4b and is not reconstructed.
+- I preserved each residue file with its hash in the scratchpad, re-read it line by line against `one_cycle` (9 timed names, 8 body imports, all in the table), and re-ran it before landing.
+- One change against the residue: the gate imported `tests` at module level. The commit route's landed-tree import check (CL-533) exports the code roots only, so it refused. The gate now imports its legs lazily, and its record is unchanged.
+
+**TESTS.**
+- `test_f132_station_timing`: 7 collected before, 7 after.
+- `test_cl557_tester_bar_refresh`: 13 collected before, 13 after.
+- `test_cl831_cycle_stations_stubbed`: new, 6.
+- All three files: 26 collected, 26 passed.
+- Focused with scanners (`tools/suite_time.py focused --scanners`, 40 files): 698 collected, 695 passed, 3 failed. None names this change:
+  - `test_git_env_census` lists the six SCRATCH_UNSCRUBBED sites, which are CL-830 (F22, mine, queued).
+  - `test_cl699_hermetic_aux`'s twin and plant fail with `{12: 'volume_spike'} == {12: 'vrp_timing'}`. They fail alone too, the file references none of these paths, and the reason differs from the census red A1 fixed in de1a5137. It is relayed to amos-assistant for an owner.
+
+**BREAK-TEST.**
+- No figure, no fitting, no holdout.
+- It reopens no ruling; CL-831 is K00:design and unruled.
+- It duplicates nothing: the inventory and a search found no shared tester stub.
+- It edits tests only, so it changes nothing in a decision path.
+- The fix loop does not hold this row ("not a live row in the queue": a door row, not a checker row), so there is no contract or prove on it.
+
+RULINGS: none. A test-only build inside the delegation interval.
+
+FILES. `tests/tester_cycle_stubs.py`, `tests/test_cl831_cycle_stations_stubbed.py`, `tests/test_f132_station_timing.py`, `tests/test_cl557_tester_bar_refresh.py`, `scripts/mc_cl831_station_census.py`, `artifacts/mc_cl831_station_census.json`, `research/R-CL831-cycle-station-stubs.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- CL-830 the six SCRATCH_UNSCRUBBED git sites the census names (F22, my hand, queued)
