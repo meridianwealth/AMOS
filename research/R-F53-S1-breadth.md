@@ -424,3 +424,55 @@ cells, as coverage of the true mean shortfall by a 95% interval:
 - Option 0 stays as ruled until Hussain rules otherwise. Its false pass grows with each window.
 - Step 3 restates and recommends. Step 4 simulates 1, 3, O5 and 0 at book IR 0, 0.5 and 1.0,
   with looks every 63 periods.
+
+## 8. S1-1 read rule — STEP 3 of four, refined and restated, with the RECOMMENDATION (2026-11-18 ~23:15Z)
+
+### 8.1 The question, restated
+
+S1-1 as ruled (334496a8, e58697b6): the lower 95% bound of the book's net excess over the better
+of cash and equal-weight buy-and-hold is above 0, over a 63-period window, and the latest window
+decides. Read every 63 periods, its false-pass rate grows with each window (46% by 12). Its power
+per window is about 0.1 at book IR ≤ 1.0.
+
+**The question for Hussain:** how should S1-1 be read across windows so that "MET" keeps a 5%
+false-pass rate, given that no rule DETECTS a book IR ≤ 1.0 within a few years?
+
+### 8.2 The options after step 2
+
+| option | false pass | power | discipline | basis |
+|---|---|---|---|---|
+| 0, as ruled | grows with each window: 18.5% by 4, 46% by 12 | ~0.1 per window | none | LF05.07 analytic |
+| 1, single pre-registered look | 5% | the highest at its date | the date fixed in advance; no peeking | A (standard) |
+| 3, anytime-valid (Robbins, ρ 1/30) | 5%, however often read | ~1/3 the speed of option 1 (§2.2) | none; reuses `containment.py` | A (T1) |
+| O5, group-sequential, K looks | 5% over K | between 1 and 3 (T3, T4) | K and a final date fixed in advance | E and B only (T3, T4); A not reached |
+| 2 | — | — | — | broken (units, §2.2) |
+| 4 | — | — | — | not a test |
+
+### 8.3 Refinements from the breaks
+
+- **R-a.** Keep the 63-period rows as a recorded TRAIL. They decide nothing, the same way S1-2
+  keeps its rows (run3 §D).
+- **R-b.** Say plainly what NOT MET means under any 5% rule: "not shown", never "shown absent".
+  At book IR 1.0, option 3 needs about 12 years for 80% power, and option 1 needs about 6.2.
+  S1-1 will read NOT MET for most of Stage-1 whatever the rule.
+- **R-c.** Reuse, do not duplicate. Option 3's boundary is `containment.py`'s, one owner, with
+  ρ = 1/30. Its scope at S1-1's horizon was checked in §2.2.
+
+### 8.4 RECOMMENDATION
+
+**Option 3, the anytime-valid boundary, read at every window, with the 63-period rows kept as a
+trail.**
+
+**The reason, in one line:**
+
+- it is the only option that keeps 5% however often S1-1 is read, without fixing an end date
+  Stage-1 does not have;
+- it is decided on an A source (T1);
+- it reuses a built mechanism.
+
+**Its cost, stated with the recommendation:** about 3 times slower to detect than one fixed look
+(§2.2). §D's "9 to 12 months at IR 1.0" does not hold for a BOOK IR (§2.2, the unit break).
+
+**What would change it:** step 4 showing that O5, with K = 12 windows (3 years), reaches at least
+0.10 more power than option 3 by window 12, at book IR 1.0 or 2.0, at 5% overall. Then O5 is
+recommended instead, with K and the final date put to Hussain as a ruling.
