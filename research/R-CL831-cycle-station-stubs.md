@@ -184,3 +184,30 @@ binds every note (CL-322, O1), so the simulation leg tests the mechanism itself.
 because it read the close message, not the signature. The research is split (stub table vs
 injection), and I resolve it on the no-production-change side, recording injection as the
 alternative.
+
+## Pre-registration of the simulation (2026-11-18, after the hard stop; committed before its first run in this context)
+
+*Dated note, 2026-11-18 (A5).* A hard stop at about 15:46Z left this note with one appended
+line turned to NUL bytes, so that line is lost. The repair restored the note to db40cd4b. A
+dead context of this session also left `scripts/mc_cl831_station_census.py` and four test
+files uncommitted. Nothing on record shows whether it ran the gate, and the artifact
+`artifacts/mc_cl831_station_census.json` does not exist. The bar below therefore
+re-registers what the section above fixed, at the gate's own resolution, and it is committed
+before this context runs the gate even once.
+
+- **Gate:** `scripts/mc_cl831_station_census.py`, as it stands in the residue, read line by
+  line against `one_cycle` (9 timed stations, 8 body imports, all in the table).
+- **Worlds:** 200 per seed. Shapes are drawn uniformly from timed, bare, aliased and moved.
+  The moved shape retargets the `regime_sizing_shadow` import to a dead module. **Chosen a
+  priori:** 200 gives each shape about 50 worlds, enough to see a 100% bar fail at least
+  once if the true catch rate is 95% or lower (probability 0.95^50 = 0.077 that it does
+  not, per shape).
+- **Seeds:** fixed 831 and 20261118, plus one fresh seed, 4417, chosen now and run once.
+- **Invariants:**
+  - **I1:** the pair (census OR behavioural) catches 100% of worlds in every shape, on every seed.
+  - **I2:** the unmutated cycle under the stub set raises no census and no behavioural alarm.
+  - **I3:** the HEAD hand list (every station stubbed except `regime_sizing_shadow`), on the
+    unmutated cycle, is RED on the behavioural leg.
+- **Verdict:** GREEN only if I1, I2 and I3 all hold. No threshold, seed or shape changes
+  after the first run. A failure is recorded as it lands, and it goes back to the
+  Differential.
