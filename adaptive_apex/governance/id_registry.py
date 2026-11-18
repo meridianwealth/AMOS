@@ -2585,6 +2585,7 @@ CL_DISPOSITION: dict = {
     "773": FOLDED_DONE,   # F91: the nightly names LEFTOVER_LOST, every addendum from 700 on whose LEFTOVERS block holds an untagged line or an inactive id, in shadow (0fb27406, addendum 1306; vault eabcf28)
     "826": FOLDED_DONE,   # F91: a recorded row move is re-pointed through correct_move, refused unless the board records the named target; the wrong target loses its credit (eb57ace6, addendum 1309; vault 603078f)
     "818": FOLDED_DONE,   # F91: the nightly names STOPPED_HOLDER from the session registry, UNMEASURED with no LIVE entry, no silence threshold (6163cc29, addendum 1312; vault 603078f)
+    "843": FOLDED_DONE,   # F91: closed by ruling, nothing built: R-CL843-1 (A), the status quo (ledger note 57e33e0c); suspect-then-confirm FAILED its pre-registration (930bd83b); vault 37d8736
     "771": FOLDED_DONE,   # F202: an OPEN register item no cluster can own is named by fold_clusters.unowned_items, fails --check and reaches the nightly; all 45 read against the code and carried or closed (25f3d4dd, 6ae57594, addendum 1290; vault 56492ba)
     "749": FOLDED_DONE,   # F104: the off-site remote restored monthly, not only pushed to: cloned back, the acknowledged head found, every object fsck'd (82eea8fa, addendum 1274; vault c19b24b7)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
