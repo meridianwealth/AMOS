@@ -1318,8 +1318,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "eabcf284b7f9fe261ef4ff99e48d4b80a2f88160"~~   # its pin, struck 2026-11-18 by the F10 / CL-845 fold below
 #: ~~UNFOLDED_CL_BASELINE = 108~~   # struck 2026-11-18 by the F214 / CL-831 fold below; was:   # 2026-11-18 by the F10 / CL-845 fold (A8, ledger addendum 1308; left since the pin eabcf28: CL-845; arrived: none) MEASURED with tools/ratchet_pin.py at vault f2873c0
 #: ~~UNFOLDED_CL_VAULT = "f2873c07e4f3ce0c61a5310ea393e10f434849c3"~~   # its pin, struck 2026-11-18 by the F214 / CL-831 fold below
-UNFOLDED_CL_BASELINE = 107   # 2026-11-18 by the F214 / CL-831 fold (A5, ledger addendum 1307; left since the pin f2873c0: CL-831; arrived: none) MEASURED with tools/ratchet_pin.py at vault f2873c0
-UNFOLDED_CL_VAULT = "f2873c07e4f3ce0c61a5310ea393e10f434849c3"
+#: ~~UNFOLDED_CL_BASELINE = 107~~   # struck 2026-11-18 by the F91 / CL-818, CL-826 fold below; was: 2026-11-18 by the F214 / CL-831 fold (A5, ledger addendum 1307; left since the pin f2873c0: CL-831; arrived: none) MEASURED with tools/ratchet_pin.py at vault f2873c0
+#: ~~UNFOLDED_CL_VAULT = "f2873c07e4f3ce0c61a5310ea393e10f434849c3"~~   # its pin, struck 2026-11-18 by the F91 / CL-818, CL-826 fold below
+UNFOLDED_CL_BASELINE = 105   # 2026-11-18 by the F91 / CL-818, CL-826 fold (A2, ledger addenda 1309 and 1312; left since the pin f2873c0: CL-818, CL-826; arrived: none) MEASURED with tools/ratchet_pin.py at vault 603078f
+UNFOLDED_CL_VAULT = "603078fd3043ff7e46ea37f412cf86544f317a64"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1949,6 +1951,8 @@ FOLDED_CL_IDS = frozenset({
     "770",    # FOLDED_DONE - a row whose Status cell reads OPEN never counts as folded; twenty rows read and re-clustered (F91, addendum 1288, 74a919d0)
     "772",    # FOLDED_DONE - the leftover check reads what a tag claims: struck ids, invisible RULING asks, FIXED outside the diff (F91, addendum 1306, 0fb27406)
     "773",    # FOLDED_DONE - the nightly reads every LEFTOVERS block from addendum 700 on, LEFTOVER_LOST in shadow (F91, addendum 1306, 0fb27406)
+    "826",    # FOLDED_DONE - a recorded row move re-pointed through correct_move; the wrong target loses its credit (F91, addendum 1309, eb57ace6)
+    "818",    # FOLDED_DONE - the nightly names STOPPED_HOLDER from the session registry, guarded (F91, addendum 1312, 6163cc29)
     "771",    # FOLDED_DONE - an OPEN non-CL register item no cluster owns fails --check; 45 items carried or closed (F202, addendum 1290, 25f3d4dd)
     "749",    # FOLDED_DONE - the off-site remote restored monthly: cloned back, acknowledged head found, fsck'd (F104, addendum 1274, 82eea8fa)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
