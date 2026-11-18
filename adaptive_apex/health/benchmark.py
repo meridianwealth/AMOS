@@ -2229,6 +2229,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the census and the call disagree on whether an aliased git_env import is
     # git_env
     "CL-849": "K05",
+    # screening register and eligibility registry disagree on ISUS's identity
+    # and verdict
+    "CL-850": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
