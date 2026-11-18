@@ -9,6 +9,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
     py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
     py -3.14 tools/assignments.py move F35-OLD --row CL-384 --to F111-NEW --by S --why "addendum 873, option a"   # CL-388
+    py -3.14 tools/assignments.py correct-move F202-OLD --row CL-780 --recorded-to F208-X --to F211-Y --by S --why "collided key"   # CL-826
 
 Addendum 773: handing a cluster to a session writes a dated row recording the
 cluster, the session, its open rows at that moment, and who handed it. A fault
@@ -165,6 +166,12 @@ def main(argv=None) -> int:
     mv.add_argument("cluster"); mv.add_argument("--row", required=True)
     mv.add_argument("--to", required=True); mv.add_argument("--by", required=True)
     mv.add_argument("--why", required=True); mv.add_argument("--on")
+    cm = sub.add_parser("correct-move", help="re-point a RECORDED row move whose target was wrong (CL-826)")
+    cm.add_argument("cluster"); cm.add_argument("--row", required=True)
+    cm.add_argument("--recorded-to", dest="recorded_to", required=True,
+                    help="the target the board records now (refused if it is not)")
+    cm.add_argument("--to", required=True); cm.add_argument("--by", required=True)
+    cm.add_argument("--why", required=True); cm.add_argument("--on")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
@@ -230,6 +237,18 @@ def main(argv=None) -> int:
                         board_rows=[f"CL-{r}" for r in to.rows])
             owner = AS.open_owner(a.to)
             print(f"MOVED {a.row} {a.cluster} -> {a.to} ({on}); "
+                  + (f"held by {owner}" if owner else
+                     f"{a.to} HAS NO OPEN ASSIGNMENT - hand it now, or the nightly names the "
+                     f"row MOVED_UNHELD"))
+        elif a.cmd == "correct-move":
+            from adaptive_apex.governance.handoff_check import cluster_table
+            to = cluster_table().get(a.to)
+            if to is None:
+                raise AS.AssignmentRefused(f"no cluster {a.to!r} on the board (tools/fold_clusters.py)")
+            AS.correct_move(a.cluster, a.row, recorded_to=a.recorded_to, moved_to=a.to, by=a.by, on=on,
+                            why=a.why, board_rows=[f"CL-{r}" for r in to.rows])
+            owner = AS.open_owner(a.to)
+            print(f"CORRECTED {a.row}'s move out of {a.cluster}: {a.recorded_to} -> {a.to} ({on}); "
                   + (f"held by {owner}" if owner else
                      f"{a.to} HAS NO OPEN ASSIGNMENT - hand it now, or the nightly names the "
                      f"row MOVED_UNHELD"))

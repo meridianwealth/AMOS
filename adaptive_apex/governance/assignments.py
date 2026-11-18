@@ -220,6 +220,11 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
         elif ev == "row_moved":
             if e.get("row"):
                 r = _norm(e["row"])
+                if e.get("corrects"):
+                    # CL-826: a correction re-points a recorded move, so the WRONG target loses its credit
+                    old = (by.get((e.get("corrects") or {}).get("moved_to") or "") or [None])[-1]
+                    if old is not None:
+                        old.moved_in.pop(r, None)
                 cur.moved_out[r] = {"moved_to": e.get("moved_to"), "on": e.get("on"),
                                     "by": e.get("by")}
                 cur.moved_in.pop(r, None)
@@ -599,6 +604,50 @@ def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: st
         return _append(root, {"event": "row_moved", "cluster": cluster, "row": row,
                               "moved_to": moved_to, "session": cur.session, "by": by,
                               "on": on, "why": why})
+
+
+def correct_move(cluster: str, row: str, *, recorded_to: str, moved_to: str, by: str, on: str, why: str,
+                 root=None, board_rows: Optional[Iterable[str]] = None) -> dict:
+    """CL-826: re-point a RECORDED row move (`row_moved`) whose successor was wrong or collided.
+    `move_row` refuses a row already moved out, so before this the only route was a raw `_append`
+    (addendum 1294): no holds-check and no record that it was a correction.
+
+    Refused without a reason, who corrects it or the date; unless `cluster`'s current assignment records
+    `row` as moved out TO `recorded_to` (the caller must name what the board says now, so a correction
+    from a stale belief is refused); onto the recorded target again; back onto `cluster` itself (that is
+    `add_row`, the row logged back in); and, when `board_rows` is given, when the board does not place the
+    row in `moved_to`. Written as a `row_moved` carrying `corrects` (the move it replaces), so the record
+    says it was a correction; the fold drops the wrong target's credit."""
+    if not (str(why).strip() and str(moved_to).strip() and str(recorded_to).strip() and str(row).strip()
+            and by and on):
+        raise AssignmentRefused("a move correction names the row, the target recorded now, the corrected "
+                                "target, who corrects it, the date and a reason")
+    if moved_to == cluster:
+        raise AssignmentRefused(f"{row} back onto {cluster} is not a correction: log it back in "
+                                f"(add_row)")
+    if moved_to == recorded_to:
+        raise AssignmentRefused(f"{row} is already recorded as moved to {moved_to}: nothing to correct")
+    if board_rows is not None and _norm(row) not in {_norm(r) for r in board_rows}:
+        raise AssignmentRefused(f"the board does not place {row} in {moved_to}: move it on the board "
+                                f"first - the board owns membership")
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None:
+            raise AssignmentRefused(f"{cluster} has no assignment")
+        rec = cur.moved_out.get(_norm(row))
+        if rec is None:
+            raise AssignmentRefused(f"{cluster}'s current assignment ({cur.key}) records no move of {row}: "
+                                    f"use `move` for a first move")
+        if rec.get("moved_to") != recorded_to:
+            raise AssignmentRefused(f"{row} is recorded as moved to {rec.get('moved_to')}, not "
+                                    f"{recorded_to}: read the board before correcting it")
+        return _append(root, {"event": "row_moved", "cluster": cluster, "row": row,
+                              "moved_to": moved_to, "session": cur.session, "by": by,
+                              "on": on, "why": why,
+                              "corrects": {"moved_to": recorded_to, "on": rec.get("on"),
+                                           "by": rec.get("by")}})
 
 
 def release(cluster: str, *, by: str, on: str, why: str, root=None) -> dict:
