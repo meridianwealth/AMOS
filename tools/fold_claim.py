@@ -126,13 +126,42 @@ def _behind_note(repo: str, live: str = None):
             "you build on is this tree's)")
 
 
+def _reverify_end(repo: str):
+    """CL-836: (the commit the re-verify reads committed changes up to, the
+    words that say so). A tree BEHIND the live head reads up to the live head
+    (a worktree shares the live object store), else its own HEAD. A live head
+    that cannot be read is SAID, never silently replaced by this tree's."""
+    from adaptive_apex.governance import live_root as _LR
+    from adaptive_apex.governance import git_env as _GE
+
+    def _ok(*args):
+        return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True,
+                              timeout=20, env=_GE.scrubbed()).returncode == 0
+    try:
+        live = str(_LR.live_root(repo))
+        if os.path.normcase(os.path.abspath(live)) == os.path.normcase(os.path.abspath(repo)):
+            return None, ""
+        head = _LR._git_head(Path(live))
+        if not head:
+            raise RuntimeError(f"no HEAD at {live}")
+        if not _ok("cat-file", "-e", f"{head}^{{commit}}"):
+            raise RuntimeError(f"the live head {head[:9]} is not in this tree's object store")
+        if _ok("merge-base", "--is-ancestor", head, "HEAD"):
+            return None, ""                            # at or ahead of the live head
+        return head, f" (read at the live head {head[:9]}: this tree is behind it)"
+    except Exception as exc:                           # noqa: BLE001 - said, not swallowed
+        return None, (f" (this tree's HEAD only: the live head was not read, {exc}; a peer's "
+                      f"landed change since research may be missing from the lines below)")
+
+
 def _print_reverify(repo: str, units, since: str) -> None:
     paths = sorted({FCL.split_unit(u)[0] for u in units})
     mine = {FCL.split_unit(u) for u in units}
+    upto, said = _reverify_end(repo) if since else (None, "")
     print(f"BUILD-START RE-VERIFY — every surface file WHOLE since "
-          f"{since[:9] if since else '(no research commit recorded)'}:")
+          f"{since[:9] if since else '(no research commit recorded)'}{said}:")
     for p in paths:
-        ch = SC.changes_since(repo, p, since)
+        ch = SC.changes_since(repo, p, since, upto=upto)
         names = {n for (pp, n) in mine if pp == p}
         def mark(xs):
             return ", ".join(f"{x}{' <- YOURS' if x in names else ''}" for x in xs)
@@ -142,7 +171,8 @@ def _print_reverify(repo: str, units, since: str) -> None:
                 print(f"      {c[:96]}")
             print(f"      touched: {mark(ch['committed'] or [])}")
         elif since:
-            print(f"  {p}: unchanged since research")
+            print(f"  {p}: unchanged since research"
+                  + (f", at the live head {upto[:9]}" if upto else ""))
         if ch["uncommitted"]:
             print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
 

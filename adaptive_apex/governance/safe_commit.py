@@ -731,25 +731,33 @@ def sync_index(repo: str, paths: List[str]) -> Optional[str]:
     return None
 
 
-def changes_since(repo: str, path: str, since: Optional[str]) -> dict:
+def changes_since(repo: str, path: str, since: Optional[str],
+                  upto: Optional[str] = None) -> dict:
     """BUILD-START RE-VERIFY for one surface file, WHOLE — never scoped to the
     declared functions (the break test's I3 plant: a scoped re-verify lets
     stale research reach a build uncaught). What committed changes landed on
     `path` since `since` (the HEAD the research measured), which top-level
     names they touched, and which names the working tree touches beyond HEAD
-    (a peer's uncommitted edit, or your own)."""
+    (a peer's uncommitted edit, or your own).
+
+    `upto` (CL-836): the commit the COMMITTED changes are read up to, the live
+    head for a tree behind it; a behind tree's own HEAD reports a peer's landed
+    change as no change. The uncommitted names are still read against the
+    tree's own HEAD, which is what its working files differ from."""
     head = rev(repo, "HEAD")
     head_txt = show(repo, head, path)
+    end = rev(repo, upto) if upto else head
+    end_txt = show(repo, end, path) if end != head else head_txt
     out = {"path": path, "commits": [], "committed": None, "uncommitted": None}
     if since:
-        log = git(repo, "log", "--format=%h %s", f"{since}..{head}", "--",
+        log = git(repo, "log", "--format=%h %s", f"{since}..{end}", "--",
                   path).stdout.strip()
         out["commits"] = [ln for ln in log.splitlines() if ln]
         old = show(repo, rev(repo, since), path)
-        if old != head_txt:
+        if old != end_txt:
             try:
                 out["committed"] = sorted(FCL.touched_symbols(old or "",
-                                                              head_txt or "")[0]) \
+                                                              end_txt or "")[0]) \
                     if path.endswith(".py") else ["(whole file)"]
             except SyntaxError:
                 out["committed"] = ["(unparseable)"]
