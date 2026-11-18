@@ -2240,6 +2240,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-852": "K05",
     # tools print non-ASCII to a cp1252 console without UTF-8 output
     "CL-853": "K00:design",
+    # screening register's hard-coded fund identity vs eligibility registry's
+    # identity of ISUS
+    "CL-854": "K05",
+    # reds on closed rows recur in every promotion attempt and are escalated
+    # by nothing
+    "CL-855": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
