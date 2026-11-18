@@ -1304,8 +1304,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "30a19210aa3f98275c1c3b8081bf522092631edd"~~   # its pin, struck 2026-11-17 by the F74 fold below
 #: ~~UNFOLDED_CL_BASELINE = 104~~   # struck 2026-11-17 by the F74 / CL-752, CL-833 fold below; was: 2026-11-17 by the F74 / CL-512, CL-757 fold (A6, ledger addendum 1277; left since the pin 30a1921: CL-512, CL-757; arrived: CL-832) MEASURED with tools/ratchet_pin.py at vault 6852f05
 #: ~~UNFOLDED_CL_VAULT = "6852f05c189d2783473bab22a389f79c2bda467c"~~   # its pin, struck 2026-11-17 by the F74 / CL-752, CL-833 fold below
-UNFOLDED_CL_BASELINE = 104   # 2026-11-17 by the F74 / CL-752, CL-833 fold (A6; left since the pin 6852f05: CL-752; arrived: CL-834; CL-833 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 3545b2e
-UNFOLDED_CL_VAULT = "3545b2efbba77de3b5e889e96a8657087aac82a3"
+#: ~~UNFOLDED_CL_BASELINE = 104~~   # struck 2026-11-18 by the F74 / CL-322, CL-835 fold below; was: 2026-11-17 by the F74 / CL-752, CL-833 fold (A6; left since the pin 6852f05: CL-752; arrived: CL-834; CL-833 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault 3545b2e
+#: ~~UNFOLDED_CL_VAULT = "3545b2efbba77de3b5e889e96a8657087aac82a3"~~   # its pin, struck 2026-11-18 by the F74 / CL-322, CL-835 fold below
+UNFOLDED_CL_BASELINE = 103   # 2026-11-18 by the F74 / CL-322, CL-835 fold (A6; left since the pin 3545b2e: CL-322; arrived: none; CL-835 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault fd2fb54
+UNFOLDED_CL_VAULT = "fd2fb543261e2db333de4ae7e0e785632dca51c7"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2546,6 +2548,8 @@ FOLDED_CL_IDS = frozenset({
     "757",    # FOLDED_DONE - the gate's plants all run; a reader refusal under a plant is a breach (F74, addendum 1277, 90f577ff)
     "752",    # FOLDED_DONE - the dead salted-hash arm deleted, output identical (F74, 4c58fa2d)
     "833",    # FOLDED_DONE - ProportionalCharge.__hash__ explained to the census (F74, 4c58fa2d)
+    "322",    # FOLDED_DONE - R-24 (c) binds every note (ruled O1); own grades restated, landing report, baseline 72 (F74, 94c963d8)
+    "835",    # FOLDED_DONE - a non-dict R24 reads malformed, the survey cannot crash (F74, 34284754)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

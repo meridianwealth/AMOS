@@ -2890,6 +2890,11 @@ CL_DISPOSITION: dict = {
     "752": FOLDED_DONE,
     # F74 (2026-11-17, A6): CL-833 ProportionalCharge.__hash__ explained to the salted-hash census (4c58fa2d; vault 3545b2e)
     "833": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-322 R-24 (c) binds every note (RULED O1, Hussain 2026-11-18); 63 notes restate their own
+    # grades, a landing report, the baseline measured down from 2 to 72 (94c963d8, f13605ca, 0878ee8c; vault fd2fb54)
+    "322": FOLDED_DONE,
+    # F74 (2026-11-18, A6): CL-835 read_r24 reads a non-dict R24 as malformed, so the survey cannot crash (34284754; vault fd2fb54)
+    "835": FOLDED_DONE,
 }
 
 
