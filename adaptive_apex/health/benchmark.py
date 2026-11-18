@@ -2220,6 +2220,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-844": "K00:design",
     # non-major venue costs measured once in October and never re-read
     "CL-845": "K04",
+    # test scratch-repo git call without git_env.scratch_env
+    "CL-848": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
