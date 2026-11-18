@@ -106314,3 +106314,35 @@ LEFTOVERS: CL-836, the claim re-verify reads a stale tree, still open in F119 �
 LEFTOVERS: the reading of addendum 1147 for a parked viewer awaits Hussain's confirm — `RULING CL-767`
 
 *Dated note, 2026-11-18 (session amos-assistant) - CL-59 RULED by Hussain in the assistant session, "yes" (to "Rule R1?").* R1: point-in-time replay admissibility counts as ADMISSIBLE only the window bars after the family's LAST fix (grid commit, convention version, map version), on one clock (each bar's market time against the fix), with seen_bars and unseen_bars recorded and the reservation kept as the boundary. E1 later; R2 (universe-level SPA) is its own row. Stated limits carried: R1 biased LOW at short spans (-0.12 to -0.15 Sharpe at 60 bars), split at 120, +0.03 to +0.04 at 250; the result artifact lacks the pre-registration hash (pre-registration 679cd7e3 committed before script ab793e80 and result 8bccb821). Four steps (A1, F199): 818f9f79, ee02d312, 6b9f45cf, 679cd7e3, ab793e80, 8bccb821. Tests: none run, a ledger note only.
+
+## Addendum 1316 — F199-PIT-REPLAY-PROOFS (session A1, worktree wt-A1): CL-59 and CL-58 rulings carried onto their rows before the build; the build's research is complete (2026-11-18)
+
+**CL-59, RULED R1.** Hussain answered *"yes"* to "Rule R1?" in the assistant session, and
+amos-assistant's ledger note 7b8a7f23 records it. **R1:** a point-in-time replay counts as ADMISSIBLE
+only the window bars after the family's LAST fix (grid commit, convention version, map version).
+It uses one clock: each bar's market time is set against the fix. `seen_bars` and `unseen_bars` are
+recorded, and the reservation is kept as the boundary only. The four steps that produced R1 are in
+`research/R-F199-pit-replay-proofs.md` Part 4 (818f9f79, ee02d312, 6b9f45cf, 8bccb821). R1 did not
+pass its own pre-registered honesty bar at short spans; that is recorded there and carried into the
+build as a stated limit.
+
+**CL-58, RULED option (b).** Hussain gave *"recommendation taken for f87-1,58,722,737-h1"*, relayed
+in amos-assistant's ledger note abc46336 under addendum 1299. Option (b) is a selection label and a
+measured bound on every replay row, plus a point-in-time companion keyed per (family, params,
+window) over the S&P roster at window start. It is record-only. The design is note Part 3,
+step 3c (97b826a6). The judge-holdout discount was NOT ruled and is not opened.
+
+**Research complete, with no code yet:**
+- Part 1, the CL-58 lookahead proof design (39ff4975).
+- Part 2, `candidate_basis` derived rather than declared (d1089f19). This includes a second finding:
+  `Station.record()` writes `merge_window` and `merge_line` as constants.
+- Part 3, survivorship (a9173084, bc727ede, 97b826a6).
+- Part 5, CL-851's four steps: db2373e9, 12193980, ce08bb6e, pre-registration bae1fd7b, and
+  results d4ae7816 (gate `scripts/mc_f199_cl851_stepview.py` GREEN on two seeds). CL-851 is with
+  Hussain, so this addendum records no ruling on it.
+
+RULINGS: CL-59 RULED by Hussain, *"yes"* (R1, ledger note 7b8a7f23). The second row's ruling is bound by the dated note under this addendum.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code.
+
+*Dated note under addendum 1316, 2026-11-18 (session A1) — CL-58 RULED.* CL-58 RULED by Hussain, *"recommendation taken for f87-1,58,722,737-h1"*: option (b), label plus point-in-time companion, record-only (relayed in ledger note abc46336 under addendum 1299; design 97b826a6).
