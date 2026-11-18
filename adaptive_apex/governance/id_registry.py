@@ -2610,6 +2610,12 @@ CL_DISPOSITION: dict = {
     "469": FOLDED_DONE,
     "612": FOLDED_DONE,
     "753": FOLDED_DONE,
+    # F118 (2026-11-18, A7, addenda 1275, 1293 and 1300): CL-550 and CL-627 a git failure inside a gate's own scratch
+    # repository exits HARNESS_ERROR_RC, not RED (a7f181ff); CL-587 the live-lane tests resolve the tree they answer for
+    # (dfdac2f1). Carries retired 9af1181e after promotion 300370030ba9 read them passing. Vault 7220412, 3942d843
+    "550": FOLDED_DONE,
+    "627": FOLDED_DONE,
+    "587": FOLDED_DONE,
     # F118 (2026-11-16, A7, addenda 1250 and 1255): release-gate clearing. CL-565 mc_cl404 H1 read after the next sync
     # (RULED, f66eab7c); CL-626 mc_f57 CURRENCY-BLIND on a structural line (RULED, d93dff5a); CL-585 and CL-586 the
     # CL-460 pin (084b0b47); CL-735 mc_f93 I8 reads the gap text (provisional, 26dded17); CL-596 the import closure

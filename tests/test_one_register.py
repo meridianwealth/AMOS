@@ -1310,8 +1310,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fd2fb543261e2db333de4ae7e0e785632dca51c7"~~   # its pin, struck 2026-11-18 by the F128 / CL-823 fold below
 #: ~~UNFOLDED_CL_BASELINE = 104~~   # struck 2026-11-18 by the F10 / CL-802, CL-839 fold below; was: 2026-11-18 by the F128 / CL-823 fold (A4; left since the pin fd2fb54: CL-823; arrived: CL-836, CL-837) MEASURED with tools/ratchet_pin.py at vault ea1a796
 #: ~~UNFOLDED_CL_VAULT = "ea1a79644f01f0528a029293ec7a2a7006644de1"~~   # its pin, struck 2026-11-18 by the F10 / CL-802, CL-839 fold below
-UNFOLDED_CL_BASELINE = 113   # 2026-11-18 by the F10 / CL-802, CL-839 fold (A8; left since the pin ea1a796: CL-802; arrived: CL-838, CL-840, CL-841, CL-842, CL-843, CL-844, CL-845, CL-846, CL-847, CL-848; CL-839 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault e283185
-UNFOLDED_CL_VAULT = "e283185cf38bed8faf919f4ef3a5aadaaf062c74"
+#: ~~UNFOLDED_CL_BASELINE = 113   # 2026-11-18 by the F10 / CL-802, CL-839 fold (A8; left since the pin ea1a796: CL-802; arrived: CL-838, CL-840, CL-841, CL-842, CL-843, CL-844, CL-845, CL-846, CL-847, CL-848; CL-839 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault e283185~~   # struck 2026-11-18 by the F118 fold below
+#: ~~UNFOLDED_CL_VAULT = "e283185cf38bed8faf919f4ef3a5aadaaf062c74"~~   # its pin, struck 2026-11-18 by the F118 fold below
+UNFOLDED_CL_BASELINE = 111   # 2026-11-18 by the F118 / CL-550, CL-627, CL-587 fold (A7; left since the pin e283185: CL-550, CL-587, CL-627; arrived: CL-849) MEASURED with tools/ratchet_pin.py at vault 948ca37
+UNFOLDED_CL_VAULT = "948ca37da1dd639d1a047945052d66d9dfdca278"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1907,6 +1909,9 @@ FOLDED_CL_IDS = frozenset({
     "469",    # FOLDED_DONE - mc_cl351 J5 read solo, the loaded reading recorded (F118, addendum 1266)
     "612",    # FOLDED_DONE - hold rows excluded by name from F06 keys and label until CL-738 (F118, addendum 1266)
     "753",    # FOLDED_DONE - the carried set follows the fold (F118, addendum 1266)
+    "550",    # FOLDED_DONE - git failing inside a gate's own scratch repo exits HARNESS_ERROR_RC (F118, addendum 1275, a7f181ff)
+    "627",    # FOLDED_DONE - git failing inside a gate's own scratch repo exits HARNESS_ERROR_RC (F118, addendum 1275, a7f181ff)
+    "587",    # FOLDED_DONE - the live-lane tests resolve the tree they answer for (F118, addendum 1293, dfdac2f1)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
     "728",    # FOLDED_DONE - the ask run budget is read as the stop trigger, its overshoot recorded per answer (F190, addendum 1259, 93c26677)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
