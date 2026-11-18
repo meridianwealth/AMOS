@@ -182,3 +182,63 @@ Bühlmann-Straub 1970, *Loss Models*, Herzog, Nosek's full text. Every PDF came 
    while `n` is small, rather than trusting a moment estimate at `n` = 30. It goes to step 3 to be broken.
 3. The floor of 30 has no source behind it (none was found for a moment-fit minimum). It is A7's a-priori choice and
    stays stated as such; step 4 measures what it costs.
+
+---
+
+## Step 3 — refined and restated (2026-11-18)
+
+### The figure has two jobs; the refined options give each its own rule
+
+**Job 1, the PREDICTION OF RECORD (scoring EB_HC on T1 later).** Every option below shares one rule, and it needs no
+simulation because it is a naming rule over a store that already exists: **the prediction of record is the
+strategy's FIRST verdict row whose `evidence.expectation.state` is `measured`**, with the prior recorded beside it.
+That row is append-only (`write_verdicts`), dated, carries no forward information about the strategy (its `hc` and `v`
+come from the creation row; the prior reads dev, holdout and replay of judged cells only), and exists before scoring.
+Croushore & Stark and Nosek (step 2) are its basis. It answers O-A 2 without O-B's second store, and so removes O-C's
+reason to exist (O-C 3, duplication). **O-C is dropped**: what it adds over this rule is a second copy of a figure the
+ledger already holds, and its first break (two figures for one decision) is then avoidable only by the same rule.
+
+**Job 2, the OPERATIVE figure (the stop-out shadow today; the basis if a sitting flips it).** This is what step 4
+decides. Four candidates go forward:
+
+- **A, refit every cycle** (as built). The prior over every judged cell to date.
+- **B, frozen at judgement.** The prior over the cells judged up to the strategy's own, never revised. Built as a
+  READING of the verdict ledger (the prediction of record above), not as a write on the creation row, so O-B 3 (the
+  creation path) is designed out. What remains of B is its statistics: O-B 1 and 2.
+- **V, vintage.** The prior is refitted only when the cell count first reaches 30 x 2^k (30, 60, 120, 240, ...), and
+  the operative figure uses the latest vintage. Movement on strangers' data happens on a few known days instead of
+  every cycle, and the step sizes shrink as the vintages fill (Efron 2014's 1/√N). **The schedule is a new number,
+  chosen a priori**: doubling is picked because each vintage then has at least as many cells as all before it, so a
+  vintage change can only follow a doubling of the evidence. No source supports it beyond that.
+- **J, small-sample shrinkage (Bastani et al.'s "widen the early prior", in its parameter-free form).** The
+  positive-part James-Stein factor, `B = min(1, (k - 3) v / S)` with `S` the sum of squared deviations of `hc` from
+  its mean and `Z = 1 - B`, in place of the moment `Z`. At large `k` it equals the moment `Z`; at small `k` it shrinks
+  more conservatively and never reaches the `tau2 = 1e-9` floor's hard Z = 0 by a sampling dip alone. **Basis:**
+  Efron & Morris 1975, quoted at primary depth in `research/R-F183-shadow-comparator.md` line 191 by an earlier run,
+  NOT re-fetched in this one; graded A with that caveat. J is tested in both a refit and a frozen form (A-J, B-J).
+
+### Each refinement broken alone (before the simulation)
+
+- **The prediction-of-record rule.** If the prior is unfitted on the strategy's first verdict days, its first
+  `measured` row comes later than its T1 entry. Forward bars between entry and that row are then outside the
+  prediction. Honest as long as the scoring window starts at the prediction's date, and the rule says so. If the basis
+  ever flips, a strategy whose first measured row is still missing is stopped by the frozen basis, which is today's
+  behaviour, so nothing is lost.
+- **V.** A new number (the doubling schedule) in what may become a decision path: under FIX_DRILL step 6 a NEW NUMBER
+  in a decision path parks for the sitting. Today it is a shadow, so it can be recorded; it is surfaced as a number
+  for him and never flipped silently. A vintage day still moves every strategy at once; V only makes it rarer and
+  predictable.
+- **J.** It changes the gated estimator. `test_plant_shipped_estimator_reproduces_the_gated_eb_hc` pins the shipped
+  estimator to A7's EB_HC to 2e-6; J would break that pin and needs the gate re-run. It re-opens the CHOICE of
+  estimator only at small `k` (they converge at large `k`), so it is adopted only if step 4 shows it material at small
+  `k`, and then it goes to the ruler as a change to R-L02-3's estimator, never in the same act as a build (R3).
+- **B (as a reading).** Statistically it is unchanged from step 1: the noisiest prior frozen.
+- **A.** Unchanged from step 1: it moves on strangers' data every cycle.
+
+### Restated question for step 4
+
+For the OPERATIVE figure, across the gate's four worlds plus a drifting one: (i) which of A, B, V, A-J and B-J has
+the lowest error against the true forward Sharpe over a pass's life; (ii) how often each one's sign flips during a
+pass's life (a non-positive expectation is the stop-out calculator's own refusal, so a sign flip turns a limit on or
+off); (iii) how often each puts `Z` below 0.05 for a pass judged near the floor. The pre-registration fixes the
+criteria before any run.
