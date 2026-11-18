@@ -106312,3 +106312,5 @@ FILES. `adaptive_apex/governance/session_identity.py` (`Entry`, `read_registry`,
 
 LEFTOVERS: CL-836, the claim re-verify reads a stale tree, still open in F119 — `CL-836`
 LEFTOVERS: the reading of addendum 1147 for a parked viewer awaits Hussain's confirm — `RULING CL-767`
+
+*Dated note, 2026-11-18 (session amos-assistant) - CL-59 RULED by Hussain in the assistant session, "yes" (to "Rule R1?").* R1: point-in-time replay admissibility counts as ADMISSIBLE only the window bars after the family's LAST fix (grid commit, convention version, map version), on one clock (each bar's market time against the fix), with seen_bars and unseen_bars recorded and the reservation kept as the boundary. E1 later; R2 (universe-level SPA) is its own row. Stated limits carried: R1 biased LOW at short spans (-0.12 to -0.15 Sharpe at 60 bars), split at 120, +0.03 to +0.04 at 250; the result artifact lacks the pre-registration hash (pre-registration 679cd7e3 committed before script ab793e80 and result 8bccb821). Four steps (A1, F199): 818f9f79, ee02d312, 6b9f45cf, 679cd7e3, ab793e80, 8bccb821. Tests: none run, a ledger note only.
