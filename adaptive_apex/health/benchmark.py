@@ -2235,6 +2235,9 @@ FAULT_CLASS: Dict[str, str] = {
     # causality guard exists but is not applied to every family and the engine
     # does not truncate
     "CL-851": "K03",
+    # a ledger writer ends inserted lines with the file-majority EOL, not the
+    # block's own (as CL-820)
+    "CL-852": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
