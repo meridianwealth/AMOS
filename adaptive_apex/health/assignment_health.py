@@ -53,6 +53,11 @@ FOUR CONDITIONS, each named with the session it belongs to
                  (CL-692 / R-CL667-1). `assignments.hand` refuses a new one
                  since CL-730; this names any written before or around it. The
                  receipt is keyed by SESSION, in the cluster field.
+  LEFTOVER_LOST  (CL-773, register I61) an addendum from 700 on whose
+                 LEFTOVERS block holds an untagged line, an id that no longer
+                 resolves, or a RULING tag the sitting cannot see. EVERY block
+                 is read, not only closing addenda; it names (keyed
+                 `addendum-N`, the heading's session) and reopens nothing.
 
 N = 3 run days (R-F91-1, PROVISIONAL), derived from data: git log since
 2026-10-01 has 156 gaps between consecutive commits naming the same cluster,
@@ -97,7 +102,11 @@ RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
          "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING", "EXTRA_HANDS",
-         "UNOWNED_ITEM")
+         "UNOWNED_ITEM", "LEFTOVER_LOST")
+#: CL-773: the first addendum under the LEFTOVERS tag rule. Primary source: ledger
+#: addendum 700 (2026-10-13), which ruled the tags; a block before it was under no tag
+#: rule, so reading it would name lines no rule bound.
+LEFTOVER_RULE_ADDENDUM = 700
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -357,6 +366,42 @@ def extra_hands_findings(state: Dict[str, List[AS.Assignment]], jobs: dict) -> L
             for s, keys in sorted(DP.extra_hands(state, jobs).items())]
 
 
+_HEAD_SESSION = re.compile(r"\bsession ([A-Za-z0-9][A-Za-z0-9-]*)")
+
+
+def leftover_findings(ledger: str, *, known_cl: Callable[[str], bool],
+                      active_f: Optional[Callable[[str], Optional[bool]]] = None,
+                      ruling_f: Optional[Callable[[str], Optional[bool]]] = None,
+                      since: int = LEFTOVER_RULE_ADDENDUM) -> List[dict]:
+    """CL-773 (F91, register I61): one LEFTOVER_LOST per addendum, from `since`
+    on, whose LEFTOVERS block holds an untagged line, an id that no longer
+    resolves, or a RULING tag the sitting cannot see (FIX_DRILL.md's
+    2026-10-13 addition, rule 4: *"The nightly reads the block"*).
+
+    It reads EVERY block - a dated note, a row finished mid-cluster, a release -
+    where REOPENED re-verifies one closing addendum per CLOSED cluster. It
+    reads the structured block only, never free text (I61: 672's keyword scan
+    made 24 false hits in 60 rows). The FIXED-in-diff leg is the close's
+    (`handoff_check.verify`): a build's diff is history and cannot change after
+    it, so re-reading it nightly adds nothing. Register I61 keeps the question
+    in shadow until the detector gate admits it, so it NAMES and reopens
+    nothing; the session is the one the addendum's heading names."""
+    from adaptive_apex.governance import handoff_check as HC
+    out = []
+    for n, _d, text in HC.addendum_blocks(ledger):
+        if n < since or HC.leftovers_lines(text) is None:
+            continue
+        ok, why = HC.check_leftovers(text, known_cl, active_f=active_f, ruling_f=ruling_f)
+        if ok:
+            continue
+        m = _HEAD_SESSION.search(text.splitlines()[0] if text else "")
+        out.append({"kind": "LEFTOVER_LOST", "cluster": f"addendum-{n}",
+                    "session": _norm_session(m.group(1)) if m else UNASSIGNED,
+                    "detail": f"addendum {n}'s LEFTOVERS block: {why}: tag each line "
+                              f"(FIX_DRILL.md, 2026-10-13) in a dated note under it"})
+    return out
+
+
 def unowned_findings(items: Sequence[dict]) -> List[dict]:
     """CL-771 (F202): one UNOWNED_ITEM per OPEN register item no cluster can
     own (`tools/fold_clusters.py` `unowned_items`). The board reads clusters,
@@ -552,6 +597,10 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         result["findings"] += extra_hands_findings(state, AS.close_jobs())    # CL-730; unreadable -> ERROR
         result["findings"] += unowned_findings(                               # CL-771; unreadable -> ERROR
             HC._tools_module("fold_clusters").unowned_items())
+        readers = HC.live_leftover_readers(open_now)                          # CL-773; unreadable -> ERROR
+        result["findings"] += leftover_findings(
+            HC.ledger_at_head(root), known_cl=readers["known_cl"],
+            active_f=readers["active_f"], ruling_f=readers["ruling_f"])
         board = AS.scoreboard(AS.load(), result["half_finished"], standings=standings)
         if live:
             write_record(result, run_on, shadow, board, root)

@@ -36,7 +36,12 @@ THE SIX CHECKS (all must hold; a FAIL names each one that did not)
                with one of addendum 700's tags (`FIXED CL-n`, `RULING CL-n`,
                `CL-n`, `LIMIT — reason`, `ROW <Seq>`, or `none`), and every
                CL id it names is issued. A LIMIT is checked for a reason, never
-               for its truth (FIX_DRILL's own known gap).
+               for its truth (FIX_DRILL's own known gap). Since CL-772, over the
+               live fault log: every id still resolves (not struck), a
+               `RULING CL-n` names a row the rulings sitting can see (not an
+               OPEN row whose Needs-a-ruling cell reads NOT_OWED), and a
+               `FIXED CL-n` row has a file in the build's own diff (the cited
+               commits and the commit that landed the addendum).
   H  HAND-OFF  a record in the assistant's hand-off ledger for this cluster
                and this session, dated on or after the hand-out, with all
                five sections.
@@ -1027,21 +1032,154 @@ def _tagged(item: str) -> bool:
     return bool(_TAG.match(item) or _TRAILING_TAG.search(item))
 
 
-def check_leftovers(block: str, known_cl: Callable[[str], bool]) -> Tuple[bool, str]:
+def _tag_of(item: str) -> str:
+    m = _TAG.match(item) or _TRAILING_TAG.search(item)
+    return re.sub(r"\s+", " ", m.group(1)).upper() if m else ""
+
+
+def check_leftovers(block: str, known_cl: Callable[[str], bool], *,
+                    active_f: Optional[Callable[[str], Optional[bool]]] = None,
+                    ruling_f: Optional[Callable[[str], Optional[bool]]] = None,
+                    where_f: Optional[Callable[[str], Sequence[str]]] = None,
+                    diff_f: Optional[Callable[[], Optional[set]]] = None) -> Tuple[bool, str]:
+    """Check L. Addendum 700's tags, read for SHAPE and, since CL-772 / CL-773
+    (F91, register I60 and I61), for what each tag CLAIMS
+    (FIX_DRILL.md's 2026-10-13 addition; research/R-CL772-773-leftover-claims.md):
+
+    - every CL id RESOLVES: issued (`known_cl`) and, given `active_f`, not
+      struck since (an id `active_f` reads False is dead);
+    - a `RULING CL-n` names a row the rulings sitting can SEE: given
+      `ruling_f`, a row it reads False (OPEN, with a Needs-a-ruling cell that
+      reads NOT_OWED, `ruling_reader`) holds its ask only in a ledger sentence,
+      which rule 2 forbids;
+    - a `FIXED CL-n` lands in the build's OWN diff (rule 1(a)): given `diff_f`
+      (the files the build changed, `build_diff`) and `where_f` (the row's
+      Where paths), at least one of the row's files is in that diff.
+
+    A leg whose reader is not given is not applied, so a planted world reads
+    only what it plants. A reader answering None (a row it does not know) is
+    left to `known_cl`."""
     items = leftovers_lines(block)
     if items is None:
         return False, "the addendum carries no LEFTOVERS block (addendum 700)"
     if not items:
         return False, "the LEFTOVERS block is empty: write 'none' when there is nothing"
     bad = [i for i in items if not _tagged(i)]
-    dead = sorted({f"CL-{n}" for i in items for n in _CLID.findall(i)
-                   if not known_cl(f"CL-{n}")})
+    ids = {f"CL-{n}" for i in items for n in _CLID.findall(i)}
+    dead = sorted(i for i in ids if not known_cl(i))
+    struck = sorted(i for i in ids if i not in dead and active_f is not None
+                    and active_f(i) is False)
+    unseen, outside, nofile = [], [], []
+    diff: Optional[set] = None
+    for item in items:
+        tag = _tag_of(item)
+        kind, _, cl = tag.partition(" ")
+        if kind == "RULING" and ruling_f is not None and ruling_f(cl) is False:
+            unseen.append(cl)
+        if kind == "FIXED" and diff_f is not None and where_f is not None:
+            if diff is None:
+                diff = set(diff_f() or ())
+            paths = {_path_key(p) for p in (where_f(cl) or ())}
+            if not paths:
+                nofile.append(cl)
+            elif not paths & {_path_key(p) for p in diff}:
+                outside.append(cl)
     why = []
     if bad:
         why.append(f"{len(bad)} untagged LEFTOVERS line(s): " + " | ".join(b[:60] for b in bad[:3]))
     if dead:
         why.append(f"LEFTOVERS names unissued id(s) {dead}")
+    if struck:
+        why.append(f"LEFTOVERS names id(s) {struck} that no longer resolve (struck since issue)")
+    if unseen:
+        why.append("; ".join(f"RULING {c} names an OPEN row whose Needs a ruling cell asks for "
+                             f"none, so the sitting cannot see the ask (FIX_DRILL 2026-10-13 rule 2)"
+                             for c in sorted(set(unseen))))
+    if nofile:
+        why.append(", ".join(f"FIXED {c}" for c in sorted(set(nofile)))
+                   + ": the row names no file, so the fix cannot be shown inside the build's own diff")
+    if outside:
+        why.append(", ".join(f"FIXED {c}" for c in sorted(set(outside)))
+                   + ": none of the row's files is in the build's own diff (FIX_DRILL 2026-10-13 rule 1(a))")
     return (not why), ("; ".join(why) or f"{len(items)} line(s), each tagged")
+
+
+def ruling_reader(cell_f: Callable[[str], Optional[str]], open_rows: Iterable
+                  ) -> Callable[[str], Optional[bool]]:
+    """CL-772: can the rulings sitting see the ask a `RULING CL-n` leftover
+    makes? False only for an OPEN row whose Needs-a-ruling cell reads NOT_OWED,
+    read by `alerts/rulings.ruling_cell`, the sitting's own reader (CL-641).
+    A settled row's ask is moot (True). None for a row `cell_f` does not know.
+
+    Measured on the ledger at eb1510a2 (research/measure_cl772_leftover_tags.py):
+    168 RULING tags, 142 on a cell that asks, 25 on a settled row, ONE on an
+    open row whose cell reads `no` (CL-676, addendum 1230)."""
+    from adaptive_apex.alerts.rulings import NOT_OWED, ruling_cell
+    live = {str(r).replace("CL-", "") for r in open_rows}
+
+    def needs(cl: str) -> Optional[bool]:
+        cell = cell_f(cl)
+        if cell is None:
+            return None
+        if cl.replace("CL-", "") not in live:
+            return True
+        return ruling_cell(cell)[0] != NOT_OWED
+    return needs
+
+
+def git_landing(n: int, repo: Path = REPO) -> str:
+    """The commit that first ADDED addendum N's heading to the ledger, or ''."""
+    r = subprocess.run(["git", "log", "--reverse", "--format=%H", "-S", f"## Addendum {n} ",
+                        "--", "MILESTONE_LEDGER.md"], cwd=str(repo), capture_output=True, text=True)
+    shas = r.stdout.split()
+    return shas[0] if shas else ""
+
+
+def commit_files(sha: str, repo: Path = REPO) -> set:
+    r = git("show", "--name-only", "--format=", sha, repo=repo)
+    return {l.strip() for l in r.stdout.splitlines() if l.strip()}
+
+
+def build_diff(text: str, n: int, *, is_commit_f: Callable[[str], bool],
+               landing_f: Callable[[int], str], files_f: Callable[[str], Iterable[str]]) -> set:
+    """CL-772: the files the build changed - every commit of this repository
+    the addendum cites, and the commit that LANDED it. An addendum usually lands
+    in the build's own commit and cannot cite its own sha: measured, 27 of the
+    ledger's 33 FIXED tags sit inside the cited commits' diff and 32 once the
+    landing commit counts."""
+    evidence = set(_EVIDENCE.findall(text))
+    shas = [t for t in sorted(set(_HEX.findall(text)) - evidence) if is_commit_f(t)]
+    land = landing_f(n)
+    if land:
+        shas.append(land)
+    out: set = set()
+    for s in dict.fromkeys(shas):
+        out |= set(files_f(s))
+    return out
+
+
+#: A Where cell's backticked paths, the fault door's own form (`fault_intake._PATH`).
+#: Copied, not imported: nothing unattended may import the door (HC-39d,
+#: tests/test_fault_intake.py), and the nightly reaches this module.
+#: tests/test_cl772_leftover_tags.py pins the two patterns equal.
+WHERE_PATH = re.compile(r"`([^`]+\.(?:py|jsonl|json|yaml|csv|md))(?!\w)[^`]*`")
+
+
+def where_paths(where: str) -> List[str]:
+    return WHERE_PATH.findall(where or "")
+
+
+def live_leftover_readers(open_rows: Iterable, index=None) -> dict:
+    """known_cl, active_f, ruling_f and where_f over the live fault log: the
+    one set the close (`verify`) and the nightly (`assignment_health`) read."""
+    from adaptive_apex.governance.id_registry import build_index
+    idx = index or build_index()
+    rows = {f"CL-{i.local}": i for i in idx.issuances if i.prefix == "CL"}
+    return {"known_cl": rows.__contains__,
+            "active_f": lambda c: rows[c].is_active if c in rows else None,
+            "ruling_f": ruling_reader(lambda c: rows[c].cell("Needs a ruling") if c in rows else None,
+                                      open_rows),
+            "where_f": lambda c: where_paths(rows[c].cell("Where")) if c in rows else []}
 
 
 #: a standalone F-number: never the F67 inside R-F67-1
@@ -1894,13 +2032,26 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     live = open_rows if open_rows is not None else live_open_rows()
     if done is None:
         done = {k for k, cc in clusters.items() if cc.rows and all(r not in live for r in cc.rows)}
+    legs: dict = {}
     if known_cl is None:
-        from adaptive_apex.governance.id_registry import build_index
-        issued = {f"CL-{i.local}" for i in build_index().issuances if i.prefix == "CL"}
-        known_cl = issued.__contains__
+        # CL-772: the live fault log answers the claim legs too; a planted
+        # known_cl plants a world those legs do not read, so they stay off
+        legs = live_leftover_readers(live)
+        known_cl = legs.pop("known_cl")
     ledger = ledger if ledger is not None else ledger_at_head(repo)
     out["head"] = head if head is not None else head_commit(repo)
     checks: Dict[str, Tuple[bool, str]] = {}
+    if is_commit_f is None:
+        # CL-772: checks A and L's diff leg ask git about the same tokens; ask once
+        _commits: Dict[str, bool] = {}
+
+        def is_commit_f(t: str) -> bool:
+            if t not in _commits:
+                _commits[t] = is_commit(t, repo)
+            return _commits[t]
+        _proof_default = True
+    else:
+        _proof_default = False
 
     checks["R"] = check_rows(c, a, live, clusters, state)
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
@@ -1942,12 +2093,16 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                 checks["A"] = (False, "close-only hand: the builder's report names no addendum "
                                       "headed by this cluster")
     if "A" not in checks:
-        checks["A"] = check_addendum(block, is_commit_f=is_commit_f or (lambda t: is_commit(t, repo)),
+        checks["A"] = check_addendum(block, is_commit_f=is_commit_f,
                                      is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)),
                                      is_proof_f=is_proof_f or (
-                                         (lambda t: is_proof(t, repo)) if is_commit_f is None
+                                         (lambda t: is_proof(t, repo)) if _proof_default
                                          else None))
-    checks["L"] = (check_leftovers(block[2], known_cl) if block is not None
+    if legs and block is not None:
+        legs["diff_f"] = lambda: build_diff(
+            block[2], block[0], is_commit_f=is_commit_f,
+            landing_f=lambda n: git_landing(n, repo), files_f=lambda s: commit_files(s, repo))
+    checks["L"] = (check_leftovers(block[2], known_cl, **legs) if block is not None
                    else (False, "no addendum to read a LEFTOVERS block from"))
     checks["H"] = (h_ok, h_why)
 
