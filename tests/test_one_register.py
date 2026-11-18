@@ -1308,8 +1308,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3545b2efbba77de3b5e889e96a8657087aac82a3"~~   # its pin, struck 2026-11-18 by the F74 / CL-322, CL-835 fold below
 #: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-18 by the F128 / CL-823 fold below; was: 2026-11-18 by the F74 / CL-322, CL-835 fold (A6; left since the pin 3545b2e: CL-322; arrived: none; CL-835 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault fd2fb54
 #: ~~UNFOLDED_CL_VAULT = "fd2fb543261e2db333de4ae7e0e785632dca51c7"~~   # its pin, struck 2026-11-18 by the F128 / CL-823 fold below
-UNFOLDED_CL_BASELINE = 104   # 2026-11-18 by the F128 / CL-823 fold (A4; left since the pin fd2fb54: CL-823; arrived: CL-836, CL-837) MEASURED with tools/ratchet_pin.py at vault ea1a796
-UNFOLDED_CL_VAULT = "ea1a79644f01f0528a029293ec7a2a7006644de1"
+#: ~~UNFOLDED_CL_BASELINE = 104~~   # struck 2026-11-18 by the F10 / CL-802, CL-839 fold below; was: 2026-11-18 by the F128 / CL-823 fold (A4; left since the pin fd2fb54: CL-823; arrived: CL-836, CL-837) MEASURED with tools/ratchet_pin.py at vault ea1a796
+#: ~~UNFOLDED_CL_VAULT = "ea1a79644f01f0528a029293ec7a2a7006644de1"~~   # its pin, struck 2026-11-18 by the F10 / CL-802, CL-839 fold below
+UNFOLDED_CL_BASELINE = 113   # 2026-11-18 by the F10 / CL-802, CL-839 fold (A8; left since the pin ea1a796: CL-802; arrived: CL-838, CL-840, CL-841, CL-842, CL-843, CL-844, CL-845, CL-846, CL-847, CL-848; CL-839 arrived and folded inside the window) MEASURED with tools/ratchet_pin.py at vault e283185
+UNFOLDED_CL_VAULT = "e283185cf38bed8faf919f4ef3a5aadaaf062c74"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2553,6 +2555,8 @@ FOLDED_CL_IDS = frozenset({
     "322",    # FOLDED_DONE - R-24 (c) binds every note (ruled O1); own grades restated, landing report, baseline 72 (F74, 94c963d8)
     "835",    # FOLDED_DONE - a non-dict R24 reads malformed, the survey cannot crash (F74, 34284754)
     "823",    # FOLDED_DONE - the registered-count pin moved 18 -> 50 after CL-694, measured on the live table (F128, c4767934)
+    "802",    # FOLDED_DONE - the cost relook: a parked base re-asked once on a later venue measurement (F10, d6c5da45)
+    "839",    # FOLDED_DONE - the presence recut no longer raises on a cost park (F10, d6c5da45)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

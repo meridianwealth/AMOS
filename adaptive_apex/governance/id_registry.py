@@ -2898,6 +2898,11 @@ CL_DISPOSITION: dict = {
     # F128 (2026-11-18, A4): CL-823 test_cost_coverage's registered-count pin 18 -> 50 after CL-694, measured on the
     # live targeting table (c4767934; vault ea1a796); the wider live-lane gap is CL-837 (F140)
     "823": FOLDED_DONE,
+    # F10 (2026-11-18, A8): CL-802 the cost relook (G23 CP-RELOOK): a parked base is re-asked once on a strictly
+    # later venue measurement, under addendum 381's eight pins (d6c5da45; vault e196579f)
+    "802": FOLDED_DONE,
+    # F10 (2026-11-18, A8): CL-839 the presence recut no longer raises on a cost park's outcome (d6c5da45; vault e196579f)
+    "839": FOLDED_DONE,
 }
 
 
