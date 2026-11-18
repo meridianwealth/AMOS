@@ -89,3 +89,45 @@ The legs, so far:
 **Agreement:** the measurement and Alpern and Schneider agree that grading the writer's act (O4) is a sound safety
 check, and that it catches a mutant O2 misses. They DISAGREE with Lamport on scope. O4 leaves the failed-finish
 action unchecked, and an invariant every action preserves (step 3) would check it.
+
+## STEP 3: refine, and the recommendation (2026-11-18)
+
+**O5, from Lamport's INV1: a weaker invariant that EVERY action preserves.** For each session, at most one busy
+hand whose close did not come back red ("non-red"), checked after every act, finishes included. This is the
+invariant the ruled design does satisfy.
+- Broken alone, by construction. Take the red-blind mutant's violating hand: a session with A submitted (not
+  busy), A comes back red (busy again), and the mutant writes C. The session then holds {A red, C}. The legitimate
+  G3 state is a session that took B at submit, after which A came back red: {A red, B}. Both are one red and one
+  non-red hand. No state invariant over the busy set tells them apart, because the difference is ORDER (C was
+  written after the red verdict, B before it). So O5 is blind to the mutant, as O2 measured blind (0).
+- Fixing it needs a history variable: when each hand was written relative to each verdict. That is O4's act
+  attribution under another name.
+- O5 is NOT measured as a separate grading. That is argued here and goes to step 4's pre-registration as a
+  measured arm.
+
+**O4, refined.** Grade the writer's act: a hand WRITTEN after which its session holds more than one busy hand. Zero
+is required on the shipped writer, and the plant and the red-blind mutant must each read more than zero. Then two
+further things:
+- **report** G3 (W1 as registered and A3's decomposition, unchanged), so the residual stays visible;
+- **add** step 2's grade-E finish-path plants (re-busy the wrong hand, re-busy twice, re-busy on a PASSING verdict)
+  as a RECORDED arm. That arm states what O4 leaves unchecked, which is Lamport's objection made a measurement
+  instead of an assumption.
+
+What O4 does that the check did not require: it attributes each violation to the act that made it, so a writer
+regression is named, not drowned in G3's counts.
+
+**Recommendation: O4, as refined, through section 46.3 (a re-registered v2 of the gate; W1 as registered stays
+reported).** The reasons, from steps 1 and 2:
+- It is the only grading that separates shipped (0), the plant (3,663) and the red-blind mutant (332).
+- O1 carries no signal.
+- O2 and O5 are blind to the mutant.
+- O3 costs a median of 9.3 h of idle wait per close, and re-opens CL-667.
+- Alpern and Schneider license an action property as safety.
+- Lamport's objection is answered by recording the finish path rather than leaving it unchecked.
+
+The stated limit: O4 does not GATE the finish path. A fault there (the dispatcher misreading a verdict) is seen by
+the recorded arm and the nightly's EXTRA_HANDS, and is not refused at the close.
+
+**Agreement:** the measurement (step 1), the simulation and the sources agree on O4 for the writer. They DISAGREE
+on the finish path, where Lamport requires every action and O4 checks one. That disagreement is kept as a recorded
+arm and a stated limit, not resolved by assumption.
