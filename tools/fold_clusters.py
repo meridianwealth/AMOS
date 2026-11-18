@@ -1743,7 +1743,7 @@ CLUSTERS = (
     Cluster(
         key="F142-RULE-BREADTH",
         mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
-        rows=("577", "576", "622", "662", "777"),
+        rows=("577", "576", "622", "662", "777", "840"),
         founded_on=("577",),
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,

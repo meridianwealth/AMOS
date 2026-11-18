@@ -2201,6 +2201,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the re-ask gate's date parse misreads a suffixed cell key (rejudge) and
     # the base is never re-asked
     "CL-838": "K14",
+    # CL-777 wave 3: rule_programme.hunt_holds reads programme-only owners, so
+    # an older known-known family the loop hunts reads not hunted
+    "CL-840": "K05",
     # CL-753's stale-carry guard is built but not called at landing; folds
     # land with stale carries
     "CL-841": "K03",
