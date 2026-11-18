@@ -106525,3 +106525,39 @@ FILES. `tools/carried.py`, `tools/safe_commit.py`, `adaptive_apex/governance/pro
 *Dated note, 2026-11-18 (session amos-assistant) - CL-851 RULED by Hussain in the assistant session, "yes" (to "Rule (a)? And may A1 log O6 ...?").* Option (a): the replay and the backtest hand each rule a STEPPING VIEW, one object per bar (len i+1, a read past bar i raises, slices clipped), applied to every second series too (leader, basket members); the two causal caches _ema and _vrp_path are DECLARED whole-series readers, each proven per code fingerprint by a causality check that also moves future aux rows, and a census keeps that declared list closed. Measured (fresh run on unused seeds 5851 and 77851, gate blob ef4d4278 pinned at 2033f834 before the run bc40ad9a): 0 position differences in 258 checks per seed, worst cost 2.98x against the pre-registered 4x, plants P1-P7 RED and twins GREEN. O6 (aux availability stamps) is to be logged through the door as its own row; logging a fault needs no ruling. Four steps (A1, F199): db2373e9, 12193980 (strengthened f38a5590), ce08bb6e, bae1fd7b, 2033f834, bc40ad9a. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-18 (session amos-assistant) - CL-845 minor-charge provisional RULED by Hussain in the assistant session, "yes" (to "Take the recommendation?").* (a) The 965 rule stands: a minor crypto pair is charged from its newest daily read, and the sampler is not changed; (b) the churn is recorded as a MEASURED known limit (two reads minutes apart move a minor's charged round trip a median of about 4-7 bps, p90 about 50 bps, all spread; the fee is an exact 80 bps a side); (c) O6, the median of the last 5 daily reads (odd k, nothing older), is re-broken under a NEW pre-registration once 5 daily reads exist, about 5 days after the next adoption. Four steps (A8, F10): 2b967e74, 87a06e8a, ca4e2dc7, pre-registration 226a6213, S1 a8b20e7b, E1 115995c1; E1's arm-B script research/data/R-CL845-P1/o5_read.py was uncommitted at the ruling and lands as run. Tests: none run, a ledger note only.
+
+## Addendum 1320 — F87 / CL-295 (session A8, worktree wt-A8, 2026-11-18): R-F87-5 ENTERED, so scripts/mc_f183_shadow_comparator.py is RED by ruling on the one clause "d aligned", read by the f183_print reader
+
+**What this closes.** F87's close F87-20261117T004654Z-198 came back NOT_CLOSED on one OWN red: the
+gate scripts/mc_f183_shadow_comparator.py went ABSENT->RED inside the fold (its shipped mirror was
+re-pointed to the ruled comparator d at 2cb9c7fc, mismatches 514 -> 0), and its reader `f183_print`
+landed at bd7c45d7 with no entry in `accepted_reds.ACCEPTED`. A gate with no entry is never ACCEPTED.
+
+**The ruling.** Hussain, in the assistant session: *"recommendation taken for f87-1,58,722,737-h1"*
+(amos-assistant ledger note abc46336, under addendum 1299). Item (1) of that note accepts the gate's
+RED on exactly one clause, "d aligned": d's aligned-twin loss is 0.12-0.15 against the gate's NO_LOSS
+0.02, the trade measured in the research behind CL-718's "adopt d" (ledger note 13089836). Every other
+clause still fails the close. The assistant's correction note of the same day records the ask under
+the id R-F87-5, because R-F87-1 already names CL-295's rule E (addendum 1209); the words and the
+content are unchanged. This addendum carries R-F87-5 so the ledger's ruling index resolves it here,
+and leaves R-F87-1 resolving to 1209 (checked with `adopt_authority.ruled_index` before landing).
+
+**Measured before the entry, on this tree at bc40ad9a** (derived from data: the gate's own run with
+`--run-on 2026-11-18`): `shipped-path ticks 1620, mismatches 0`, `qualifying: []`, `RESULT RED`; the
+reader returns exactly ["d aligned"]. So the entry accepts the gate as it stands and nothing wider.
+
+**The build.** `adaptive_apex/governance/accepted_reds.py` gains one entry,
+`AcceptedRed("R-F87-5", 1320, "2026-11-18", frozenset({"d aligned"}), "f183_print")`.
+`tests/test_cl474_accepted_reds.py`: the entries pin (by function identity) carries the fifth entry,
+with a dated line in its docstring; two new nodes judge the entry itself:
+`test_f183_entry_accepts_the_heads_red_on_d_aligned_alone` (the GREEN twin) and
+`test_plant_f183_entry_still_fails_any_other_clause_a_timeout_or_an_unreadable_print` (the RED plants:
+a shipped mismatch, no ticks, a dead plant, a lost measured or depleting gain, an unreadable print,
+and a TIMEOUT each still FAIL). The entry leaves the list when the gate is GREEN again (CL-444 names
+it STALE). No gate, threshold or criterion changed.
+
+RULINGS: CL-295 RULED by Hussain, *"recommendation taken for f87-1,58,722,737-h1"* (R-F87-5: the RED of scripts/mc_f183_shadow_comparator.py accepted on the one clause d aligned, every other clause still failing; note abc46336); none self-resolved.
+
+FILES. `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl474_accepted_reds.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+Tests: focused (tools/suite_time.py focused, test-select-4): 29 collected, 29 passed; with tests/test_fold_close_gates.py, 53 collected, 53 passed. The new twin read FAIL on HEAD's list ("no accepted-RED entry"), PASS with the entry. The closure set is the close's. Renumbered 1319 -> 1320 after a race (A7 took 1319).

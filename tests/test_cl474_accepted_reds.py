@@ -18,6 +18,7 @@ G410 = "scripts/mc_cl410_series_clock.py"
 G245 = "scripts/mc_cl245_weekly_cadence.py"
 GSBE = "scripts/mc_size_by_evidence.py"
 GF59 = "scripts/mc_f59_regime_proposals.py"
+GF183 = "scripts/mc_f183_shadow_comparator.py"
 OTHER = "scripts/mc_unlisted_gate.py"
 REPO = Path(RG.__file__).resolve().parents[2]
 
@@ -73,12 +74,15 @@ def _res(gate, out, verdict="RED"):
 def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     """(dated 2026-11-03, session prod-8a: four entries since F65 / CL-203, R-CL203-1 of addendum
     1046 — the name stays so a deleted test cannot hide behind a renamed one; the F59 entry carries
-    R-CL203-2 of addendum 1058, which extends 1046 to the hindsight plant and names all four checks)"""
+    R-CL203-2 of addendum 1058, which extends 1046 to the hindsight plant and names all four checks;
+    dated 2026-11-18, session A8: five since F87 / CL-295, R-F87-5 of addendum 1320, mc_f183 RED on
+    "d aligned" alone)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
         GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
         GF59: ("R-CL203-2", 1058, ["discrimination", "plant hindsight", "plant uncorrected", "twin"]),
+        GF183: ("R-F87-5", 1320, ["d aligned"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -352,3 +356,18 @@ def test_f183_an_unreadable_print_or_a_rule_restated_wrong_is_a_clause_no_entry_
     lying = _f183().replace("'passes_rule': False}}", "'passes_rule': True}}")
     assert _read183(lying) == [AR.UNREADABLE]
     assert _read183(_f183(d={"aligned_loss": 0.01}, verdict="RED")) == [AR.UNREADABLE]
+
+
+# --- F87 / CL-295, R-F87-5 (addendum 1320): the entry accepts the head's RED and nothing wider ------------
+def test_f183_entry_accepts_the_heads_red_on_d_aligned_alone():
+    """GREEN twin: the gate's print as it stands at the fold's head (d aligned, alone) is ACCEPTED."""
+    ok, why = AR.judge(GF183, {"verdict": "RED", "red_clauses": AR.red_clauses(GF183, _f183())})
+    assert ok, why
+
+
+def test_plant_f183_entry_still_fails_any_other_clause_a_timeout_or_an_unreadable_print():
+    """RED plants: each clause outside R-F87-5's set, and every non-RED verdict, still FAILS the close."""
+    for out in (_f183(mism=514), _f183(ticks=0), _f183(plant=False),
+                _f183(d={"measured_gain": 0.01}), _f183(d={"depleting_gain": 0.0}), "no print"):
+        assert not AR.judge(GF183, {"verdict": "RED", "red_clauses": AR.red_clauses(GF183, out)})[0]
+    assert not AR.judge(GF183, {"verdict": "TIMEOUT", "red_clauses": ["d aligned"]})[0]

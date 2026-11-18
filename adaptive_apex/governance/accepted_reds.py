@@ -220,6 +220,12 @@ ACCEPTED: Dict[str, AcceptedRed] = {
                                                       frozenset({"twin", "plant uncorrected",
                                                                  "discrimination", "plant hindsight"}),
                                                       "f59_print"),
+    # R-F87-5, CL-295 RULED in addendum 1320 ("recommendation taken for f87-1,58,722,737-h1", the
+    # assistant's note abc46336, recorded as R-F87-5 because R-F87-1 names rule E in 1209): RED on
+    # d's aligned twin alone (loss 0.12-0.15 against NO_LOSS 0.02, the trade CL-718's "adopt d"
+    # measured, 13089836); a shipped mismatch, a dead plant or a lost d gain still FAILS
+    "scripts/mc_f183_shadow_comparator.py": AcceptedRed("R-F87-5", 1320, "2026-11-18",
+                                                        frozenset({"d aligned"}), "f183_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
