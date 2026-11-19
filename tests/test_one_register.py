@@ -1346,8 +1346,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7adbbd19790e013c3e239dc565ffcbaff45bb681"~~   # its pin, struck 2026-11-18 by the F119 fold below
 #: ~~UNFOLDED_CL_BASELINE = 89~~   # struck 2026-11-18 by the F199 / CL-851 fold below; was: 2026-11-18 by the F119 / CL-737, CL-767, CL-836 fold (A10, ledger addenda 1304, 1315, 1324; left since the pin 7adbbd1: CL-737, CL-767, CL-836; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7adbbd1
 #: ~~UNFOLDED_CL_VAULT = "7adbbd19790e013c3e239dc565ffcbaff45bb681"~~   # its pin, struck 2026-11-18 by the F199 / CL-851 fold below
-UNFOLDED_CL_BASELINE = 89   # 2026-11-18 by the F199 / CL-851 fold (A1, ledger addendum 1325; left since the pin 7adbbd1: CL-851; arrived: CL-858) MEASURED with tools/ratchet_pin.py at vault 4633b4b
-UNFOLDED_CL_VAULT = "4633b4b23c6b95c7cb7a5215a26e152303fdc330"
+#: ~~UNFOLDED_CL_BASELINE = 89~~   # struck 2026-11-19 by the F215 / CL-844 fold below; was: 2026-11-18 by the F199 / CL-851 fold (A1, ledger addendum 1325; left since the pin 7adbbd1: CL-851; arrived: CL-858) MEASURED with tools/ratchet_pin.py at vault 4633b4b
+#: ~~UNFOLDED_CL_VAULT = "4633b4b23c6b95c7cb7a5215a26e152303fdc330"~~   # its pin, struck 2026-11-19 by the F215 / CL-844 fold below
+UNFOLDED_CL_BASELINE = 90   # 2026-11-19 by the F215 / CL-844 fold (A4, ledger addendum 1326; left since the pin 4633b4b: CL-844; arrived: CL-859, CL-860) MEASURED with tools/ratchet_pin.py at vault ed0a902
+UNFOLDED_CL_VAULT = "ed0a902f44c2a14615cd3abbb8d064e33ca18f21"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2627,6 +2629,7 @@ FOLDED_CL_IDS = frozenset({
     "767",    # FOLDED_DONE - a terminal parked on a bg job is a viewer, not a namesake (F119, b26aa65e)
     "836",    # FOLDED_DONE - the claim re-verify reads a behind worktree up to the live head (F119, 0851b28b)
     "851",    # CR-PIT-REPLAY - every engine hands each rule a stepping view (F199, 5842831b)
+    "844",    # FOLDED_DONE - interim release r20261118-9af1181 adopted (F215, addendum 1326)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

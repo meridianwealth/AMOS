@@ -2981,6 +2981,9 @@ CL_DISPOSITION: dict = {
     "737": FOLDED_DONE,
     "767": FOLDED_DONE,
     "836": FOLDED_DONE,
+    # F215 (2026-11-19, A4): CL-844 interim release r20261118-9af1181 built, verified, inventoried and adopted by
+    # Hussain (ledger addendum 1326, ruling bdf935f8; vault ed0a902f)
+    "844": FOLDED_DONE,
 }
 
 
