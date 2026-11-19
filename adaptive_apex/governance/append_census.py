@@ -80,7 +80,8 @@ _LOCKNAME = re.compile(r"lock", re.I)
 _OWED_A3 = ("OWED", "A3's F176 claim holds scripts/loop_background.py::main and ::run_cell_pipeline "
             "(2026-11-19); the move is one call, open_append(<path>, \"a\", encoding=\"utf-8\")")
 _OWED_A14 = ("OWED", "A14's F201 claim holds this file (2026-11-19); the move is one call, open_append")
-_OWED_A2 = ("OWED", "A2's F03 claim holds scripts/t2_live_run.py (2026-11-19); the move is one call, open_append")
+# _OWED_A2 retired 2026-11-19 (A2, F03): scripts/t2_live_run.py's three LIVE_ORDERS
+# appends moved to open_append, so their OWED declarations are gone with it.
 _LB = "scripts/loop_background.py"
 
 #: (file, function, line text) -> (class, reason). A SITE, never a file waiver.
@@ -134,9 +135,6 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
      'with open(os.path.join(health_root, HISTORY_BASENAME), "a", encoding="utf-8") as fh:'): _OWED_A14,
     ("adaptive_apex/health/freeze_board.py", "record_refusal",
      'with open(os.path.join(health_root, REFUSALS_BASENAME), "a", encoding="utf-8") as fh:'): _OWED_A14,
-    ("scripts/t2_live_run.py", "_book_adopted", 'with LIVE_ORDERS.open("a", encoding="utf-8") as fh:'): _OWED_A2,
-    ("scripts/t2_live_run.py", "_live_order_held", 'with LIVE_ORDERS.open("a", encoding="utf-8") as fh:'): _OWED_A2,
-    ("scripts/t2_live_run.py", "_settle_held", 'with LIVE_ORDERS.open("a", encoding="utf-8") as fh:'): _OWED_A2,
     (_LB, "main", 'with _store.open("a", encoding="utf-8") as fh:'): _OWED_A3,
     (_LB, "main", "with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open("): _OWED_A3,
     (_LB, "main", 'with BATCH_CONTROL.open("a", encoding="utf-8") as fh:'): _OWED_A3,

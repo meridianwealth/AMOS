@@ -59,6 +59,8 @@ from adaptive_apex.testing.shortfall_pool import (      # noqa: E402
 from adaptive_apex.testing.promotion_judge import (     # noqa: E402
     t2_promotion_gate)
 from adaptive_apex.execution.live_route import live_route_absent_reason
+# F200 (CL-100): every append to a live store is under the store's OS lock
+from adaptive_apex.governance.locked_append import open_append  # noqa: E402
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
     LiveGateClosed, LiveGateMisuse, order_notional_gbp, require_authority)
 from adaptive_apex.testing.containment import (          # noqa: E402
@@ -350,7 +352,7 @@ def _book_adopted(outcome, as_of: str) -> "dict | None":
                        "decision_id": it.get("decision_id"),
                        "basis": outcome.basis}}
     LIVE_ORDERS.parent.mkdir(parents=True, exist_ok=True)
-    with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
+    with open_append(LIVE_ORDERS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, default=str) + "\n")
     return row
 
@@ -647,7 +649,7 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
             _journal_fill(journal, fill, venue_order_id=(result or {}).get("order_id"),
                           client_order_id=client_id, venue=venue,
                           strategy_id=strategy_id)
-        with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
+        with open_append(LIVE_ORDERS, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"as_of": as_of, "order": order,
                                  "result": result,
                                  "strategy_id": strategy_id, "side": "buy",
@@ -727,7 +729,7 @@ def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
                "reference_px": ref_px, "reference_basis": ref_basis,
                "submission_reference_px": r.get("reference_px"),
                "settled_of": r.get("as_of"), "fill": blk, "fill_why": why}
-        with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
+        with open_append(LIVE_ORDERS, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, default=str) + "\n")
         written.append(row)
         # F132 / CL-524: the settlement on the order journal too, joined by
