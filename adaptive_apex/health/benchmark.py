@@ -2330,6 +2330,8 @@ FAULT_CLASS: Dict[str, str] = {
     # two owners of the live switch's location: the money path and the bar
     # loop's cwd
     "CL-886": "K05",
+    # the kill switch is built and the IBKR execution probe never calls it
+    "CL-887": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

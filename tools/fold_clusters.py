@@ -2211,7 +2211,7 @@ CLUSTERS = (
     Cluster(
         key="F204-KILL-SCOPE-UNCONSULTED",
         mechanism="`runtime/kill_switch.py`'s VENUE, INSTRUMENT and STRATEGY scopes are written and no production component consults them",
-        rows=("796", "885", "886"),
+        rows=("796", "885", "886", "887"),
         founded_on=("796",),
         files=("adaptive_apex/runtime/kill_switch.py", "scripts/run_live_loop.py"),
         tier=2,
