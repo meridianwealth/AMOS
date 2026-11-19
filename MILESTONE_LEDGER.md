@@ -107058,6 +107058,13 @@ FILES. `adaptive_apex/governance/shell_law.py`; `tests/test_cl768_wrapped_forms.
 `research/R-CL768-wrapped-forms.md` (new); `research/R-CL768-replay.py` (new); `MILESTONE_LEDGER.md` (this
 addendum).
 
+**F121's LEFTOVERS** (A5, 2026-11-19, after the fold 6766a7fe).
+
+LEFTOVERS: whether a ruled form behind a wrapper refuses from landing or gets a report-only week — `RULING CL-768` (R-CL768-1, provisional, with amos-assistant)
+LEFTOVERS: splatted Start-Process arguments and cmd start with a quoted title are not seen by the unwrapping — `LIMIT — the tokenizer drops the quoting, and the replay shows no such call`
+LEFTOVERS: watch, setsid, flock, chrt and taskset are not in the wrapper table — `LIMIT — never typed in 72,283 transcript calls, so not built`
+LEFTOVERS: a program that runs git itself is unseen by any text reader — `LIMIT — R-LAW-2's own carried limit (addendum 941)`
+
 ## Addendum 1329 — F173 / CL-743: R-CL693-1 (close CL-693 on its first read) put through the four steps again, in strict order, one commit each. The first read's behavioural figures are confounded three ways (measured), no second read can be honest on these stores (two pre-registered runs), and R-CL743-1, close with R-CL693-1 corrected, goes to Hussain (session A14, worktree wt-A14, 2026-11-19)
 
 **What this is.** CL-743 (cluster F173-CUTOVER-MEASUREMENT, dispatched to A14 from batch B-7, Hussain
