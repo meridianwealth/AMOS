@@ -77,3 +77,13 @@ def test_build_gate_reads_a_false_done_only_against_the_live_vault():
     assert not BUILD.live_predictions({"false_dones": 2, "register_source": "vault absent"}, True)[
         "no_false_done_without_keys"]
 
+# ------------------------------------------------------------------ the first key
+def test_every_declared_key_names_issued_faults():
+    """CL-511: the first key, HC.arch.cited_values -> (CL-106, CL-868), names faults the door issued."""
+    from adaptive_apex.governance.id_registry import CONDITION_FAULTS
+    from adaptive_apex.health.benchmark import FAULT_CLASS
+    assert CONDITION_FAULTS, "CL-511: at least one key is declared"
+    for cond, cls in CONDITION_FAULTS.items():
+        assert cond.startswith(("F-MECH-", "F-CAP-")), cond
+        for cl in cls:
+            assert cl in FAULT_CLASS, f"{cond} keys {cl}, which the fault log never issued"

@@ -3031,6 +3031,15 @@ CL_DISPOSITION: dict = {
 #: forward-only (REG-36b's floor): nothing retrofits keys to the orders
 #: standing on 2026-10-19. Each key names the addendum that declared it.
 CONDITION_FAULTS: dict = {
+    # F74 / CL-511 (session A6, 2026-11-19, research/R-CL511-first-keys.md; the F74 addendum records it): the first key. The order
+    # WO-2026-10-06-0003 is CL-106's own detector (CL-106's row: "measured 2026-10-05 by
+    # `HC.arch.cited_values`"). At d1a92fb1 the receipt names 10 UNBACKED constants and 2 misnamed
+    # titles: CL-106 covers 6 of the 10 and R-EST-9, plus a third R-CL-16 95% claim (mc_cl199 SIZE_MAX)
+    # of its own class; CL-868 is the other four and the second misnamed title, which are the detector
+    # reading non-claims. Both must be DONE, and the detector quiet after, to retire the order; a key
+    # to CL-106 alone would read FALSE DONE the day CL-106 is fixed. Every other order's candidate was
+    # read and refused (research/R-CL511-first-keys.md).
+    "F-MECH-ARCHITECTURE-HC.arch.cited_values": ("CL-106", "CL-868"),
 }
 
 
