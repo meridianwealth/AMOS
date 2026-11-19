@@ -133,3 +133,40 @@ false alarm is a family id that goes non-GREEN on the control copy. Nothing dupl
 The pre-registration (the two aimed plants' targets, the twin rule above, seeds, and what counts as a
 fail) is committed ALONE before the plants are written, as drill step 13 and the 2026-11-19 lesson
 require.
+
+## Pre-registration (2026-11-19, A8; committed ALONE, before any plant code)
+
+### Hypotheses
+
+- **H1, `ARCH.append_only`** (`scripts/run_health_checker.py:176`, outcome from
+  `AppendOnlyMonitor.check_and_update`): rewriting one EXISTING row (not the last) of one watched
+  `.jsonl` store in the benchmark's estate copy turns that store's id non-GREEN with the detail
+  "MUTATION", and turns no other `ARCH.append_only.*` id non-GREEN.
+- **H2, `H38a.chain`** (`adaptive_apex/health/closure_chain.py:673`, AMBER iff the order is in
+  `summary["false_closures_caught"]`): planting a non-GREEN receipt for an original question of one
+  CLOSED work order, dated after its close, turns that order's `H38a.chain.<oid>` AMBER, and no other
+  order's id.
+
+### The twin rule (size)
+
+The benchmark's own healthy CONTROL copy (`benchmark.observe` on the unplanted copy) is the twin. For
+each family, the false-alarm count is the number of that family's ids non-GREEN on the control.
+
+### Pass / fail, per family, per seed
+
+PROVEN iff, in the same run: flips of the TARGET id ≥ 1; flips of other ids in the family = 0; flips of
+the family's ids on the control = 0. Anything else is a FAIL, recorded with all three counts. The
+mechanism's own tests are the plants' RED/GREEN pins; this registration scores the plants on the
+benchmark copy.
+
+### Seeds
+
+20261119 and 20261120 (chosen a priori: the build date and the next; the target store and order are
+drawn by the benchmark's `_pick` from the seed). No other seed is run before the result commit; any
+extra seed run is declared in the results.
+
+### What would make this registration wrong
+
+- If the control copy already reads a family id non-GREEN (a standing false alarm), the family is
+  reported FAIL on size, not re-planted until it passes.
+- If H2 has no CLOSED order in the copy, H2 is VOID (not passed), and that is the finding.
