@@ -107589,3 +107589,45 @@ LEFTOVERS: CL-869, the execution-delay record refreshed by no loop — `CL-869`
 LEFTOVERS: R-CL815-1 owes its four steps before it can be presented — `RULING CL-815`
 
 FILES. Build commit 95c90732: `adaptive_apex/research/fill_convention.py`, `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl815_horizon_wait.py` (new), `scripts/mc_cl815_horizon_wait.py` (new), `research/R-CL815-horizon-wait.md` (new), `artifacts/mc_cl815_horizon_wait.json` (new). CL-869: vault 76e53c6, class lines 99cdacae.
+
+## Addendum 1338 — F43: CL-873 BUILT (HC.data.trusted_prefix_reach, in shadow), and CL-62's four steps done with the gate GREEN: KRX recommended at 15:30:30, the other five keep the withhold (session A1, worktree wt-A1, 2026-11-19)
+
+**CL-873 (logged by addendum 1334's build; repo 4ed4b7ea, vault 66eb71b4), built at 9e19ffcd.**
+`adaptive_apex/health/trusted_prefix_reach.py` asks HC.data.trusted_prefix_reach at step 6v2 of `scripts/run_health_checker.py`
+(born in shadow; a `Registered` F43 entry in `adaptive_apex/health/detector_changes.py`; a dated line in `amos_health_checker_v10.yaml`).
+It reads the sweep's own fold, `data/loop_state/bg_trusted_prefix.json`, which was written every run and read by nothing.
+- **AMBER on any cell whose record and series disagree** (LENGTH_DISAGREES, RECORD_PREDATES_SERIES, DECLARATION_EXCEEDS_DATA,
+  BOUNDARY_UNSTATED). **R1: chosen a priori, because the healthy count was measured at 0**: L31, 0 of 3,215 length
+  disagreements (2026-10-08); the stamp rule, 0 of 1,890 (2026-11-19, `artifacts/f43_residue/run2_after.json`). So one cell
+  is a change in kind, and no threshold number is introduced.
+- **AMBER on the record absent or unreadable** (UNMEASURED, R4 clause (c)).
+- **Legacy sidecar states are counted, not raised.**
+- Live reading 2026-11-19: AMBER, LENGTH_DISAGREES 1,120 of 2,518. That is CL-864, which this would have named on its first night.
+
+Tests, per file, collected and passed, before -> after:
+- `tests/test_cl873_trusted_prefix_reach.py`: new, 6/6.
+- `tests/test_health_detector_changes.py`: 10/10 -> 10/10.
+- `tests/test_health_spec_true_up.py`: 3/3 -> 3/3.
+- `tests/test_46_7_not_satisfiable.py`: 14/14 -> 14/14.
+- 27 -> 33 in all.
+
+**CL-62, the venues with no calendar: four steps, one commit each.** Steps 1, 2 and 3 are at c9f1a395, 9a5b4af0 and 3e617542;
+the pre-registration and gate at 5b77fd29, committed before the first run; the results at b214a27e. The note is
+`research/R-F43-trusted-prefix-residue.md` Part 6.
+- **Step 1, measured:** all 49 UNDETERMINED daily and `_ohlcv` bars (`.KO` 17, `.SW` 17, `.PA` 3, `.AS` 4, `.CO` 4,
+  `.XETRA` 4) were fetched at least 124 min after their venue's published closing-auction end, so every withheld bar had
+  closed (`artifacts/f43_cl62/step1_run1.json`).
+- **Step 2, sources:** KRX (A) states a hard bound, *"Every periodic call auction is closed at the random time that KRX decides
+  within 30 seconds from the closing point."* SIX, Euronext and Xetra (A) state only an earliest end or an unbounded window;
+  Copenhagen has a B source only.
+- **Step 3:** O1 recommended. O2 is refused (a margin would be a new number); O4 is refused (it drops the published 30 s).
+- **Step 4 gate** (`scripts/mc_f43_cl62_venues.py`, `artifacts/f43_cl62/gate_run1.json`): GREEN on seeds 7, 11 and 20261119.
+  - O1: OPEN-TRUSTED 0 on every ordinary day; it regains every closed `.KO` bar.
+  - The O4 plant alarms (0.00345) and the O1 twin stays at 0.
+  - O2 at M = 15 trusts open bars under the stress tails (0.044 and 0.241).
+  - Reported, not gated: on the KRX CSAT day, a fetch in the hour after 15:30 trusts an open bar (0.99 in the stress world;
+    0 on our fetch times).
+
+RULINGS: one asked of Hussain via amos-assistant, CL-62: register a KRX session calendar (`.KO`) at its published closing-auction end plus its published 30 s random-end bound, 15:30:30 Asia/Seoul, carrying the CSAT-day one-hour shift as a named known gap; keep `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` on addendum 768's UNDETERMINED-withhold fallback until each has an A-grade upper bound; recommended. None self-resolved.
+FILES. `MILESTONE_LEDGER.md` (this addendum). CL-873 in 9e19ffcd. CL-62 in c9f1a395, 9a5b4af0, 3e617542, 5b77fd29 and b214a27e.
+LEFTOVERS: KRX's CSAT-day one-hour session shift is announced year by year and is not in any rulebook found, so O1 would trust an open bar on a fetch in that hour — `RULING — carried in the CL-62 ask`
