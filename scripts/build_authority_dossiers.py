@@ -19,7 +19,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 import pathlib
 import sys
 
@@ -144,17 +143,12 @@ def main() -> None:
             if e.get("symbol") and e["symbol"] not in hand_fx:
                 universe.setdefault("forex", []).append(e)
                 discovered_notes[e["symbol"]] = str(e.get("note", ""))
-    register = {}
-    for line in REG.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            r = json.loads(line)
-            # The fold prefers an operator RATIFICATION over the screen's
-            # own verdict (instrument_screening.ratify, addendum 137);
-            # otherwise the first row stands — screens never re-ask.
-            if r.get("kind") == "ratification":
-                register[r["instrument"]] = r
-            else:
-                register.setdefault(r["instrument"], r)
+    # The fold prefers an operator RATIFICATION over the screen's own verdict
+    # (instrument_screening.ratify, addendum 137); otherwise the first row
+    # stands — screens never re-ask. F03 / CL-846 (2026-11-19): the register
+    # owner's one fold, not a third copy of it.
+    from adaptive_apex.compliance.instrument_screening import standing
+    register = standing(REG)
 
     for cls, spec in CLASSES.items():
         if args.only and cls != args.only:

@@ -134,26 +134,63 @@ class ScreeningVerdict:
                 "(R1)")
 
 
-def _read(path) -> dict:
-    """First SCREEN verdict stands; a RATIFICATION row supersedes it.
+def fold(rows) -> dict:
+    """THE one rule for an instrument's standing verdict (F03 / CL-846).
+
+    First SCREEN verdict stands; a RATIFICATION row supersedes it, and the
+    LATEST ratification supersedes an earlier one.
 
     Two kinds, two rules, both append-only: an ordinary screen is never
     re-asked (the first answer stands), while a `kind: "ratification"`
     row is an OPERATOR RULING — a different event, recorded by `ratify`,
     which overrides the screen's verdict without erasing it (the screen
-    row stays in the file; the fold prefers the ratification)."""
+    row stays in the file; the fold prefers the ratification). A later
+    ruling on the same instrument is the operator correcting his own
+    earlier one (a quarantine, then its lifting), so the later one stands,
+    as a dated note corrects the text above it (CLAUDE.md S6).
+
+    *Dated note, 2026-11-19 (F03 / CL-846, session A2):* until today this
+    module kept the FIRST ratification (`ratified.setdefault`) while
+    `research/screening_stage.read_register` and
+    `scripts/build_authority_dossiers.py` kept the LATEST, each with its own
+    copy of the loop. No instrument carried two ratifications, so they
+    agreed; the first second ratification would have split the intake from
+    `passed()`/`rejected()`. Every reader now calls this function. Keys are
+    upper-cased, as `screen()` and `ratify()` write them."""
     out, ratified = {}, {}
-    p = pathlib.Path(path)
-    if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                if row.get("kind") == "ratification":
-                    ratified.setdefault(row["instrument"], row)
-                else:
-                    out.setdefault(row["instrument"], row)  # first stands
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = str(row.get("instrument") or "").strip().upper()
+        if not key:
+            continue
+        if row.get("kind") == "ratification":
+            ratified[key] = row                     # latest ruling stands
+        else:
+            out.setdefault(key, row)                # first screen stands
     out.update(ratified)
     return out
+
+
+def standing(path) -> dict:
+    """Every instrument's standing verdict, READ-ONLY (never appends).
+
+    Read through `governance/jsonl_rows.rows`, the estate's one row reader:
+    a hard stop's NUL tail is named and skipped, and a genuinely unparsable
+    line RAISES rather than being skipped — a dropped FAIL row would let the
+    instrument fall through to its universe string, which is failing open on
+    a Sharia record."""
+    p = pathlib.Path(path)
+    if not p.exists():
+        return {}
+    from adaptive_apex.governance import jsonl_rows
+    return fold(jsonl_rows.rows(str(p)))
+
+
+def _read(path) -> dict:
+    """The register's standing verdicts — `standing()`, kept under its old
+    name for this module's own callers."""
+    return standing(path)
 
 
 def ratify(path, instrument: str, *, verdict: str, basis: str,

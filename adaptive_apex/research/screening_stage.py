@@ -44,11 +44,9 @@ DETERMINISM. No clock, no randomness; the register is read, never written.
 
 from __future__ import annotations
 
-import json
 import os
 from dataclasses import dataclass
 from typing import Mapping, Optional
-from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 PASS = "PASS"
 FAIL = "FAIL"
@@ -114,27 +112,16 @@ def classify_string(text: Optional[str], *, research_only: bool = False) -> str:
 
 
 def read_register(path: str) -> dict:
-    """Latest verdict per upper-cased key, ratification superseding screen —
-    `instrument_screening._read`'s rule, re-implemented read-only here so a
-    lookup can never append."""
-    out: dict = {}
-    if not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as fh:
-        for line in _jsonl_rows.lines(fh):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            key = str(r.get("instrument", "")).strip().upper()
-            if not key:
-                continue
-            if r.get("kind") == "ratification" or key not in out:
-                out[key] = r
-    return out
+    """Standing verdict per upper-cased key, ratification superseding screen.
+
+    *Dated note, 2026-11-19 (F03 / CL-846, session A2):* this function used to
+    say it re-implemented `instrument_screening._read`'s rule; it did not (it
+    kept the LATEST ratification, that one the FIRST), and it skipped an
+    unparsable line silently. It now CALLS the register owner's one read-only
+    fold, `instrument_screening.standing`, which never appends, so a lookup
+    still cannot write."""
+    from adaptive_apex.compliance import instrument_screening
+    return instrument_screening.standing(path)
 
 
 def resolve(instrument: str, spec: Mapping, *, register: Mapping,
