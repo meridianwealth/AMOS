@@ -108132,3 +108132,48 @@ FILES. `adaptive_apex/governance/fold_runner.py` (new); `tools/close_queue.py`; 
 *Dated note, 2026-11-19 (session amos-assistant) - R-CL814-1 RULED (A) by Hussain in the assistant session, verbatim "A", to the question "Take A?".* CL-814 (F03, A2): the 48 forward-pool passes judged before R-CL476-1 ("new judgements only"). (A) = O4 for the 13 live legacy single-rule passes: each is re-checked ONCE through the loop's own full judge at the worst executable convention its series can price, fixed in code beforehand; the re-check can only HOLD, never create a pass; it counts as the row's second look in the KC4 pool (R-CL520-1's ruled shape, addendum 1148); a pass that fails it waits at T2 with WAITS ON FINER DATA until its hourly leg or a measured delay prices it; it is re-owed only when the series fingerprint changes. O1 (as now) for the 35 buy-and-hold passes. Not taken: B (O1 for all), C (O3, hold on the SE word), D (O2, hold all 48). Four steps (A2): step 1 e476167e, 2 adb99ff5, 3a 88caee0b (O4 broken alone), 3 6da3eb48, pre-registration bf219c52, gate alone 05a32934, results c2f2085b. Stated with the ask and carried with the ruling: C1 and C2 PASS; C3 FAILS (in reversal-type worlds O4 holds about 4 in 5 partly-surviving passes; false-hold 0.04-0.18 in trend and no-effect worlds), which the pre-registered rule sends to Hussain with its cost; C4 FAILS, by A2's own named defect (the twin criterion was wrongly two-sided), a case the pre-registered rule did not cover, presented to him as such; nothing was re-scored. The re-check route is to be built. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-19 (session amos-assistant) — CL-814 RULED.* CL-814 RULED by Hussain, *"A"*: R-CL814-1, option (A), the hold-only one-time re-check of the 13 live legacy single-rule passes; the full record, the C3 cost and A2's C4 defect are in the note fbdf37fe above. This note exists only so the ruling reader binds the row (the note above named the ruling id, not the row). Tests: none run, a ledger note only.
+
+## Addendum 1349 — F74 / CL-341, CL-364, CL-508, CL-509, CL-510, CL-513, CL-511, CL-855, CL-863, CL-868, CL-870, CL-871 and CL-884: every row of the cluster built, reproduced, or routed. The first CONDITION_FAULTS key is declared, and the promotion's ownerless reds each have an owner (session A6, worktree wt-A6, 2026-11-19)
+
+**What the cluster closes.** F74 (#2) held the standing reds that no open row owned. Three earlier addenda (1277, 1297/1298, 1311/1313) recorded CL-512, CL-757, CL-752, CL-833, CL-322, CL-835 and CL-832. This addendum records the rest.
+
+**Built (each its own commit; the commit messages carry the tests, S2):**
+- CL-341 and CL-364, BUILT as ruled in 96b44b16 (`tests/cost_block_reconcile.py`). Both are dormant on today's stores and proved by planted loaders.
+- CL-508 FIXED in 6c283714: mc_cl199 bare is `--determinism`, and its criterion hash reads CRLF as LF.
+- CL-509 FIXED in 1a1a5b59: mc_register_row_shape bare is `--all`.
+- CL-510 FIXED in 22d97100: `ruling_record.assign` checks the owner before it writes. mc_cl307 is GREEN 6 of 6.
+- CL-513 NOT REPRODUCED: every close run on record reads both joint_signal_replay gates GREEN, 13 of 13. A RED in a later close re-opens it.
+- Those six rows were FOLDED in 1c5196e8 (vault cells 01d1d91). 6c72a35d retired the two carries the fold had made stale.
+- CL-511 FIXED. b8d67af8 scored the F86 gates' dated live predictions on their committed first-run records. 95953a0b declared the first `CONDITION_FAULTS` key, `F-MECH-ARCHITECTURE-HC.arch.cited_values` -> (CL-106, CL-868); research is `research/R-CL511-first-keys.md` (1e5be521). On the live stores at 626d1397, WO-2026-10-06-0003 reads OPEN_WORK (not FALSE DONE), and both F86 gates read GREEN.
+- CL-868 FIXED in 4452856c: HC.arch.cited_values no longer reads four non-claims as claims, so the keyed order can go quiet once CL-106 is fixed.
+- CL-870 FIXED in b8d67af8: forward_expectation's VERDICT_STORE is one path.
+- CL-871 FIXED in 911bec74, with the S1 follow-up 195e81e3 (the births sidecar is written through durable_replace).
+- CL-863 BUILT in 21097e96: a commit that adds a nonconforming research note is refused at landing.
+- CL-884, logged and FIXED this session (vault df07dadd, build 75242a1d; Status cell ed278a63). mc_f04_shape_map I4 now reads rule_programme.yaml's ADMITTED intervals in place of a hard-coded 1d, so CL-777 wave 3's ruled abnormal_fall_fx fx 8h cells are no longer a leak. Gate GREEN 8 of 8.
+- CL-855 FIXED: each of the 17 promotion reds is owned.
+  - Fixed: mc_cl636 (CL-871); mc_cl666, mc_cl703, mc_f101 and mc_fault_intake (b8d67af8); the mc_cl686, mc_f87 and mc_cl460 TIMEOUTs, budgeted under addendum 984's rule (536eac85); test_cl463 x3 and test_cl682 (8191102b); test_cl575 x2 (43ed874f; sealed hermetic proof 14,766 collected, the cl575 nodes gone).
+  - Accepted as ruled state: mc_cl721 (149f1760).
+  - Decided on comparator d: mc_f170 (b8d67af8).
+  - NOT REPRODUCED at 626d1397: test_cl655 (3 runs, 10 of 10) and mc_cl358 (rc 0, no failed leg).
+  - Routed: mc_cl742 to its ruling.
+  - Not F74's: test_register_schema_conformance reads RED today on two PEER Status cells, A10's 0dcada5 and A11's 0291547.
+  - The four MC reds the assistant named new in release r20261118-9af1181: mc_f28 L1 GREEN alone at HEAD (9 of 9), so a load red; mc_f69 I4 GREEN at HEAD (rc 0), so ENV; mc_cl472 V5 is CL-870; mc_f04 I4 is CL-884.
+
+**CL-511's key and the forward-only comment, stated (R4 (a)).** The comment above `CONDITION_FAULTS` reads *"Coverage is forward-only (REG-36b's floor): nothing retrofits keys to the orders standing on 2026-10-19"*, and WO-2026-10-06-0003 stood on that day. CL-511's row disposes: *"the first keys are declared through `tools/order_keys.py`'s candidates for the folded CLs whose detectors are known"*, and `tools/order_keys.py` says a key is *"DECLARED by the session that logs or folds the fault"*. Session A6 logged CL-868. My reading, chosen a priori: the floor forbids keys inferred in bulk from name matches (33 of 40 such matches were false on 2026-10-16). It does not forbid one key read against its own detector, which is the act the row directs. Every other candidate was read and refused in the research note. If Hussain reads the floor as forbidding this key too, the revert is deleting one dict entry.
+
+RULINGS: none asked of Hussain. Three self-resolved provisionals under addendum 718 stand IN FORCE, as amos-assistant holds them:
+- CL-863's landing refusal with the four-step marker.
+- mc_cl721's G1 RED accepted under R-L02-1.
+- mc_f170 deciding on comparator d.
+One reading of my own is stated above (R1, chosen a priori): CL-511's key.
+
+LEFTOVERS:
+- WO-2026-10-06-0003 retires only when CL-106 is DONE and the detector is quiet after it `CL-106`
+- mc_cl742's red waits on its ruling `RULING CL-742`
+- the three self-resolved provisionals wait on Hussain's confirm from the hand-off `RULING CL-863`
+- test_register_schema_conformance reads RED on two peer Status cells (A10 0dcada5, A11 0291547) `LIMIT — a peer red, reported to amos-assistant`
+- the R-24 notes ratchet reads RED above its pin of 72 on notes peers added since 2026-11-18 `LIMIT — peer notes, listed to amos-assistant by session`
+- CL-513's cause is not located; a RED in a later close re-opens it `LIMIT — not reproduced in 13 close runs`
+- the three gate budgets are loaded figures, not solo; the first TIMEOUT under a budget re-opens them `LIMIT — measured beside peers`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Vault register cells: 50017e79 (CL-511, CL-855, CL-863, CL-868, CL-870 and CL-871) and ed278a63 (CL-884). The builds are in the commits named above. Research: `research/R-CL511-first-keys.md`.
