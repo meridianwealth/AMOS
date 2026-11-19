@@ -147,3 +147,89 @@ the only measurement in scope. Step 4 pre-registers the experiment. On the
 re-judged at its executable fill, pass or fail at the same bar), not the SE
 word. The 35 buy-and-hold passes are priced once at their entry, the one
 place the convention touches them.
+
+**Four-step: step 3a of 4 (an option added while refining, broken alone on the stores before step 3)**
+
+## STEP 3a — O4, found while refining, and broken on the stores
+
+**Where O4 comes from.** It is a ruled precedent, not a new idea. R-CL520-1 was
+RULED by Hussain (ledger, dated note under addendum 1148, 2026-11-11): *"the
+one-time re-check when a derived delay bound replaces the a-priori one stays
+RETIRE-ONLY, as built"*. Addendum 1148 adds that *"a re-score under a figure
+fixed in code beforehand adds no model to N (Bailey and López de Prado;
+White)"*, with *"the re-check counted in the KC4 pool and as the row's second
+look"*.
+
+**O4: a one-time re-check, used only to hold.** Each legacy SINGLE-RULE pass
+is re-judged ONCE through the loop's own full path: G1 doors, KC1, KC4 SPA,
+G2 and G3, with parameters frozen at T0 and the executable convention fixed in
+code beforehand (the worst one its series can price). The re-check is counted
+in the KC4 pool as the row's second look. A pass that FAILS the re-check waits
+at T2, with WAITS ON FINER DATA (addendum 665: *"never passed on bars and
+never refused for it"*). A pass that holds proceeds. A buy-and-hold pass
+proceeds with no re-check, because the convention touches only its single
+entry. The re-check is re-owed only when the series it stood on changes
+(`series/fingerprint.py`), never on a calendar.
+
+**The stores, read 2026-11-19 (`artifacts/mc_cl476_fill_convention/run.json`
+`live_leg.passes`, joined to `data/loop_state/bg_passes.jsonl` by
+strategy_id).** There are 14 legacy single-rule passes. Every one has
+judged_under same_close and the holdout_note *"background sweep; holdout read
+once, here"*:
+
+| strategy | instrument | family | word | worst move (SE) | KC4 SPA p | effective trials |
+|---|---|---|---|---|---|---|
+| S-BG-0238 | AMD.US | breakout | ROBUST | next_open -0.27 | 0.0061 | 2 |
+| S-BG-0239 | AMD.US | ma_cross | ROBUST | next_open -0.04 | 0.0091 | 2 |
+| S-BG-8878 | ABBN.SW | ma_cross | ROBUST | next_close -0.11 | 0.0322 | 2 |
+| S-BG-7669 | CHFSGD.FOREX | stretch_reversion | ROBUST | next_open 0.00 | 0.0467 | 5 |
+| S-BG-7685 | CHFZAR.FOREX | stretch_reversion | ROBUST | next_open 0.00 | 0.0009 | 2 |
+| S-BG-7900 | MXNZAR.FOREX | stretch_reversion | SENSITIVE (VOID) | next_close -6.25 | 0.0 | 2 |
+| S-BG-7903 | MXNZAR.FOREX | stoch_rsi | ROBUST | next_close -0.63 | 0.0003 | 2 |
+| S-BG-10385 | 009150.KO | breakout | ROBUST | next_close -0.23 | 0.0459 | 2 |
+| S-BG-10696 | AIQUY.US | divergence | ROBUST | next_close +0.17 | 0.0002 | 2 |
+| S-BG-10924 | ATEYY.US | macd | ROBUST | next_open +0.89 | 0.0474 | 2 |
+| S-BG-11265 | CHRW.US | rsi_reversion | ROBUST | next_close +0.12 | 0.0009 | 2 |
+| S-BG-12567 | DPLM.LSE | ma_crossover | ROBUST | next_close -0.15 | 0.001 | 2 |
+| S-BG-14325 | MCK.US | stoch_rsi | ROBUST | next_close +0.71 | 0.0412 | 2 |
+| S-BG-15164 | PSO.US | stretch_reversion | ROBUST | next_close -0.90 | 0.0337 | 4 |
+
+**What this measurement adds to step 1 (derived from data, the two stores
+named):** O3's break (i) is no longer only argued. **Six of the 13 ROBUST
+passes have a KC4 SPA p between 0.032 and 0.047, against the 0.05 bar.**
+S-BG-15164 moves -0.90 SE at p = 0.0337. A ROBUST word does not say whether a
+pass survives, and step 2's sources 1 and 2 say why it cannot.
+
+**O4, broken alone:**
+* **(a) No route exists today.** `fill_convention.bound_rejudges_due` covers
+  bound-priced rows only. `scripts/counterfactual_cost_rejudge.py` re-judges
+  crypto cells at a COST, not under a convention. A convention re-check is
+  therefore a BUILD, reusing the loop's own judge as that script does (scratch
+  trial pools, never the counted ledger, except the one counted second look
+  R-CL520-1 rules).
+* **(b) It re-opens a settled ruling's SCOPE.** R-CL476-1's "new judgements
+  only" would gain one retire-only exception. That is the question Hussain is
+  asked; it is not resolved here.
+* **(c) Reused holdout.** Each pass row says *"holdout read once, here"*. O4
+  is a second read. It is one-sided: it can only hold a pass, never create one.
+  That is the shape R-CL520-1 ruled admissible, and step 2's source 4 binds a
+  look that can SELECT. A hold-only look cannot add a false pass; it can only
+  hold a true one wrongly. Step 4 measures that cost.
+* **(d) Small N.** 13 re-checks, one each. N per cell is the single strategy,
+  so no pooled statistic is formed.
+* **(e) Uncounted trials.** Each re-check is counted in the KC4 pool as the
+  row's second look. This moves the SPA bar for LATER judgements by 13 trials
+  out of a pool of thousands. The size of that shift is a step-4 reading.
+* **(f) Cost differences.** None. The convention moves; the registry cost does
+  not.
+* **(g) Duplication.** It reuses the judge and the convention pricer
+  (`fill_convention`) and duplicates neither.
+* **(h) The way out of the wait.** A held daily pass waits on finer data: its
+  hourly leg (`close_plus_latency`, *"priced only in the hourly leg"*) or a
+  measured delay. Unlike O2, the hold has a named route out. Where no hourly
+  cache exists for the instrument, the hold stands until one does. That is a
+  wait with a named input, not a refusal.
+
+**Today's stores do not settle O4's outcome.** Whether any of the six near-bar
+passes FAILS the full judgement at its executable fill is unknown until the
+re-check runs. That reading is step 4's, pre-registered.
