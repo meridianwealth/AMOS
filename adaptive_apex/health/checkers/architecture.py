@@ -319,19 +319,61 @@ def kept_in(old_line: str, new_line: str) -> bool:
     return bool(old) and all(w in it for w in old)
 
 
+#: F192 / CL-736: a C0 control byte other than TAB, LF and CR, or DEL — a byte
+#: no text record means to hold, and one that makes grep and ripgrep read the
+#: whole file as binary (measured on the ledger, research/R-F192-ledger-nul-byte.md)
+CONTROL_BYTE = re.compile(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]")
+
+
+def escape_controls(line: str) -> str:
+    """`line` with each control byte written as its four-character escape,
+    backslash-x and two lowercase hex digits — the one spelling ruled for
+    CL-736 (Hussain, "yes", ledger note under addendum 1255)."""
+    return CONTROL_BYTE.sub(lambda m: "\\x%02x" % ord(m.group(0)), line)
+
+
+def escaped_controls(gone: Iterable[str], added: Iterable[str]) -> List[Tuple[str, str]]:
+    """F192 / CL-736: the (gone, added) pairs where the added line is the gone
+    line with its control bytes, and nothing else, written as escapes. Each
+    added line answers one gone line. A gone line with no control byte is
+    never a candidate, so this cannot excuse any other edit."""
+    pool: Dict[str, int] = {}
+    for ln in added:
+        pool[ln] = pool.get(ln, 0) + 1
+    out = []
+    for g in gone:
+        if not CONTROL_BYTE.search(g):
+            continue
+        e = escape_controls(g)
+        if pool.get(e, 0) > 0:
+            pool[e] -= 1
+            out.append((g, e))
+    return out
+
+
 def classify_text_change(old_text: str, new_text: str) -> Tuple[str, List[str], int]:
     """("GREEN" | "RED", lost lines, sanctioned corrections) for a text
     ledger whose prefix changed. A line that vanished is KEPT when its words
     survive in order in a new line carrying a strike or a dated-correction
-    mark — the ledger's own rule. Anything else is history lost."""
+    mark — the ledger's own rule. Anything else is history lost.
+
+    F192 / CL-736, the one byte-level allowance: a vanished line is also KEPT
+    when an added line is exactly it with its control bytes written as escapes
+    (`escaped_controls`). A strike cannot remove such a byte — the struck copy
+    still carries it — so this is the only correction that can; its words are
+    unchanged, and any other difference on the line still reads as lost."""
     from collections import Counter as _C
     old_c, new_c = _C(old_text.split("\n")), _C(new_text.split("\n"))
     gone = [ln for ln, n in (old_c - new_c).items() for _ in range(n) if ln.strip()]
     added = [ln for ln, n in (new_c - old_c).items() for _ in range(n)]
     marked = [ln for ln in added if _SANCTION.search(ln)]
+    escaped = _C(g for g, _e in escaped_controls(gone, added))
     lost, corrected = [], 0
     for ln in gone:
-        if any(kept_in(ln, m) for m in marked):
+        if escaped[ln] > 0:
+            escaped[ln] -= 1
+            corrected += 1
+        elif any(kept_in(ln, m) for m in marked):
             corrected += 1
         else:
             lost.append(ln)

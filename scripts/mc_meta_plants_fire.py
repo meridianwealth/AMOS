@@ -138,7 +138,7 @@ def run(path: str, extra: list, *, worlds: int, timeout: int):
     # the gate's OWN verdict line, for the detail only — never for the verdict
     said = ""
     for l in reversed(lines):
-        if re.match(r"^(MC.*)?(PLANTED\s+)?(GREEN|RED)", l) or                 re.search(r"(GREEN|RED)\s*$", l):
+        if re.match(r"^(MC\b.*)?(PLANTED\s+)?(GREEN|RED)\b", l) or                 re.search(r"\b(GREEN|RED)\b\s*$", l):
             said = l[:120]
             break
     detail = said or (lines[-1][:120] if lines else "(no output)")

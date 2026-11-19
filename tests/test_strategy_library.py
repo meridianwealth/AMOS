@@ -45,7 +45,7 @@ def test_the_library_is_read_and_never_transcribed():
     # "S076 ·" and failed on the DOCSTRING that explains the id parser — the
     # same false-positive shape as the cost guard matching FEED for FEE.
     # Prose may name a strategy; a TRANSCRIPTION would carry hundreds of ids.
-    ids = set(re.findall(r"S\d{3}", src))
+    ids = set(re.findall(r"\bS\d{3}\b", src))
     assert len(ids) < 10, (
         f"{len(ids)} distinct strategy ids appear in the module — that is a "
         "transcription, not prose, and the workbook is no longer the only "

@@ -34,6 +34,9 @@ F21 (2026-10-17; `adaptive_apex/governance/commit_guard.py`, research note
   * a commit touching code is refused when it adds a census finding HEAD did
     not have — the in-place and record-writer censuses, read with the
     commit's own `gate_report` (CL-275).
+  * a raw control byte (C0 other than TAB, LF and CR, or DEL) that the commit
+    ADDS to a text path is refused; `--allow-control-byte PATH` names a
+    deliberate one, and the message records it (F192 / CL-736).
   * `--repo PATH` commits another repository through the same route — the
     vault (CL-241). Claims still come from this estate's claims ledger; the
     live-store classes (this tree's `data/`) do not apply there.
@@ -139,6 +142,9 @@ def main(argv=None, repo: str = None) -> int:
     ap.add_argument("--allow-eol-rewrite", action="append", default=[],
                     help="PATH: a path whose line endings this commit deliberately "
                          "rewrites on lines it keeps (CL-755; refused otherwise)")
+    ap.add_argument("--allow-control-byte", action="append", default=[],
+                    help="PATH: a text path this commit deliberately adds a raw "
+                         "control byte to (F192 / CL-736; refused otherwise)")
     ap.add_argument("--allow-import-break", action="append", default=[],
                     help="PATH: a module this commit knowingly leaves failing to "
                     "import in the landed tree (CL-533); recorded in the message")
@@ -191,7 +197,8 @@ def main(argv=None, repo: str = None) -> int:
         p = SC.plan(repo, a.paths, blobs=blobs, base=base, session=a.session,
                     claims_ledger=ledger, untrack=untrack,
                     allow_revert=a.allow_revert, estate=estate,
-                    allow_eol_rewrite=a.allow_eol_rewrite)
+                    allow_eol_rewrite=a.allow_eol_rewrite,
+                    allow_control_byte=a.allow_control_byte)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1
@@ -267,6 +274,9 @@ def main(argv=None, repo: str = None) -> int:
     if a.allow_eol_rewrite:
         message = (message.rstrip("\n") + "\n\nAcknowledged line-ending rewrite(s), named "
                    "with --allow-eol-rewrite: " + ", ".join(a.allow_eol_rewrite) + "\n")
+    if a.allow_control_byte:
+        message = (message.rstrip("\n") + "\n\nAcknowledged control byte(s), named "
+                   "with --allow-control-byte: " + ", ".join(a.allow_control_byte) + "\n")
     if a.allow_import_break:
         message = (message.rstrip("\n") + "\n\nAcknowledged import break(s), named with "
                    "--allow-import-break: " + ", ".join(a.allow_import_break) + "\n")

@@ -274,6 +274,56 @@ class ByteChange:
                 f"{self.eol_lines:,} unchanged line(s) re-terminated")
 
 
+#: F192 / CL-736: the suffixes read as TEXT records by the control-byte guard.
+#: Chosen a priori: the estate's own text formats, and nothing whose bytes are
+#: binary by design (.png, .zip, .xlsx, .docx, .gz, .parquet); measured over
+#: 8,732 tracked files at 43800e60, research/R-F192-ledger-nul-byte.md §5.
+TEXT_SUFFIXES = (".md", ".py", ".txt", ".yaml", ".yml", ".json", ".jsonl", ".toml",
+                 ".cfg", ".ini", ".csv", ".ps1", ".sh", ".bat", ".cmd", ".html",
+                 ".js", ".css")
+#: the bytes counted: C0 controls other than TAB (9), LF (10) and CR (13), and DEL
+_CONTROL = frozenset(range(0, 32)) - {9, 10, 13} | {127}
+
+
+@dataclass(frozen=True)
+class ControlBytes:
+    """F192 / CL-736: the raw control bytes one commit ADDS to a text path.
+    `added` is {byte: how many more than HEAD}; `inherited` how many HEAD
+    already carried there, named and never refused (the census rule)."""
+    added: Dict[int, int]
+    inherited: int
+    example: str
+
+    def describe(self) -> str:
+        n = sum(self.added.values())
+        kinds = ", ".join(f"0x{b:02x} x{k}" for b, k in sorted(self.added.items()))
+        return f"adds {n} raw control byte(s) ({kinds}), e.g. {self.example}"
+
+
+def control_byte_change(path: str, head_raw: Optional[bytes],
+                        new_raw: Optional[bytes]) -> Optional[ControlBytes]:
+    """What `head_raw` -> `new_raw` does to the raw control bytes of a TEXT
+    path, or None when the path is not text or nothing is added and nothing
+    inherited. Counted per byte value, so an edit that keeps HEAD's bytes and
+    adds one more is still read as adding one; a removal is never refused."""
+    if not path.lower().endswith(TEXT_SUFFIXES) or new_raw is None:
+        return None
+    head_c = collections.Counter(b for b in (head_raw or b"") if b in _CONTROL)
+    new_c = collections.Counter(b for b in new_raw if b in _CONTROL)
+    added = {b: k for b, k in (new_c - head_c).items()}
+    inherited = sum((new_c & head_c).values())
+    if not added and not inherited:
+        return None
+    ex = ""
+    if added:
+        seen = set(head_raw.split(b"\n")) if head_raw else set()
+        for i, ln in enumerate(new_raw.split(b"\n"), 1):
+            if ln not in seen and any(b in _CONTROL for b in ln):
+                ex = f"line {i} {ln[:70].decode('utf-8', 'replace')!r}"
+                break
+    return ControlBytes(added, inherited, ex)
+
+
 def byte_change(head_raw: Optional[bytes], new_raw: Optional[bytes]) -> ByteChange:
     """Line counts and the EOL rewrite of `head_raw` -> `new_raw`, from ONE
     alignment on line text. A line both sides end (neither is the file's
@@ -353,7 +403,8 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          untrack: Optional[List[str]] = None,
          allow_revert: Optional[List[str]] = None,
          estate: bool = True,
-         allow_eol_rewrite: Optional[List[str]] = None) -> Plan:
+         allow_eol_rewrite: Optional[List[str]] = None,
+         allow_control_byte: Optional[List[str]] = None) -> Plan:
     """Everything decided BEFORE anything is written. `reasons` empty = ok.
 
     F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
@@ -372,12 +423,18 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
 
     F21 / CL-755 (2026-11-17): every path's change is also read on BYTES
     (`byte_change`); a line whose text is kept and whose terminator changes is
-    refused unless the path is in `allow_eol_rewrite`."""
+    refused unless the path is in `allow_eol_rewrite`.
+
+    F192 / CL-736 (2026-11-19): a raw control byte this commit ADDS to a text
+    path (`control_byte_change`) is refused unless the path is in
+    `allow_control_byte`; one HEAD already carries there is named, never
+    refused."""
     from adaptive_apex.governance import commit_guard as CG
     from adaptive_apex.governance import live_stores as LS
     blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
     untrack = [FCL.norm_path(u) for u in (untrack or [])]
     allow_eol = {FCL.norm_path(x) for x in (allow_eol_rewrite or [])}
+    allow_ctl = {FCL.norm_path(x) for x in (allow_control_byte or [])}
     # F119 / CL-429 (ARCH-06 §28.F v1.7): from a LINKED worktree a landing goes
     # onto the WORKING LINE — the main tree's branch — never onto the tree's
     # own `s/<session>` branch, which only ever fast-forwards behind it
@@ -463,8 +520,22 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         # so a blob that rewrites every line ending passed them as "+1 -0"
         # (660b60e5). Read the BYTES: a kept line whose terminator changes is
         # refused unless the path is named as a deliberate EOL rewrite.
-        bc = byte_change(raw_blob(repo, f"{expected}:{p}") if head_txt is not None else None,
-                         raw_blob(repo, sha) if sha else None)
+        head_raw = raw_blob(repo, f"{expected}:{p}") if head_txt is not None else None
+        new_raw = raw_blob(repo, sha) if sha else None
+        bc = byte_change(head_raw, new_raw)
+        # F192 / CL-736: one raw 0x00 in the ledger made grep and the session
+        # Grep tool read every later addendum as binary; nothing here refused it
+        cb = control_byte_change(p, head_raw, new_raw)
+        if cb is not None and cb.added and p not in allow_ctl:
+            reasons.append(
+                f"{p}: {cb.describe()} — a text record holding one is read as "
+                "binary by grep and ripgrep, which then return silent partial "
+                "results. Write the escape (backslash-x and two hex digits) "
+                "instead of the byte; if the byte is deliberate, name the path "
+                "with --allow-control-byte")
+        elif cb is not None and cb.inherited and not cb.added:
+            print(f"  {p}: already carries {cb.inherited} raw control byte(s) at "
+                  "HEAD; this commit adds none (named, not refused)")
         if bc.eol_lines and p not in allow_eol:
             reasons.append(
                 f"{p}: re-terminates {bc.eol_lines:,} line(s) whose text it keeps "

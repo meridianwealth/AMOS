@@ -175,6 +175,7 @@ from adaptive_apex.governance.citation_check import split_addenda
 from adaptive_apex.governance.merged_correction import replacements, twins
 from adaptive_apex.health.checkers.architecture import (_SANCTION,
                                                         classify_text_change,
+                                                        escaped_controls,
                                                         kept_in)
 
 RULINGS_SEAM = re.compile(r"^RULINGS[.:]", re.M | re.I)
@@ -248,8 +249,16 @@ def _tally(number: int, title: str, old: str, new: str):
     if not lines:
         return None
     gone_l = [ln for ln, k in gone.items() for _ in range(k) if ln.strip()]
-    corr = sum(1 for ln in lines
-               if _SANCTION.search(ln) and any(kept_in(g, ln) for g in gone_l))
+    # F192 / CL-736: a line rewritten only to escape its control bytes is a
+    # correction of the record's bytes, not a note (the classifier's allowance)
+    esc = Counter(e for _g, e in escaped_controls(gone_l, lines))
+    corr = 0
+    for ln in lines:
+        if esc[ln] > 0:
+            esc[ln] -= 1
+            corr += 1
+        elif _SANCTION.search(ln) and any(kept_in(g, ln) for g in gone_l):
+            corr += 1
     return BlockNote(number, title, len(lines) - corr, corr)
 
 
