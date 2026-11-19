@@ -2271,6 +2271,14 @@ FAULT_CLASS: Dict[str, str] = {
     # trusted_series restates get_bars' resample (// k) and drifted from the
     # clock cut (CL-518)
     "CL-864": "K05",
+    # safe_commit --repo: is-None vs truthiness disagree on an empty path;
+    # estate repo committed with estate guards off
+    "CL-865": "K05",
+    # regexes holding a raw 0x08 where backslash-b was meant: a test and two
+    # scripts whose patterns can never match
+    "CL-866": "K01",
+    # raw control bytes in vault register text where an escape was meant
+    "CL-867": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
