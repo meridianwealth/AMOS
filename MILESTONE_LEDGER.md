@@ -108170,7 +108170,7 @@ One reading of my own is stated above (R1, chosen a priori): CL-511's key.
 LEFTOVERS:
 - WO-2026-10-06-0003 retires only when CL-106 is DONE and the detector is quiet after it `CL-106`
 - mc_cl742's red waits on its ruling `RULING CL-742`
-- the three self-resolved provisionals wait on Hussain's confirm from the hand-off `RULING CL-863`
+- the three self-resolved provisionals wait on Hussain's confirm from the hand-off ~~RULING CL-863~~ (struck 2026-11-19 by A6: CL-863's row asks for no ruling, handoff_check L) `LIMIT — provisionals held in force by amos-assistant, confirmed from the hand-off`
 - test_register_schema_conformance reads RED on two peer Status cells (A10 0dcada5, A11 0291547) `LIMIT — a peer red, reported to amos-assistant`
 - the R-24 notes ratchet reads RED above its pin of 72 on notes peers added since 2026-11-18 `LIMIT — peer notes, listed to amos-assistant by session`
 - CL-513's cause is not located; a RED in a later close re-opens it `LIMIT — not reproduced in 13 close runs`
