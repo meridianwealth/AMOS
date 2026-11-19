@@ -288,3 +288,86 @@ often does it wrongly hold a true one? Each is compared with O1 and O3 on
 fixed seeds and on fresh seeds. The scenarios the research covered (a
 family-specific timing effect, a friction-fragile daily rule, a reused
 holdout) must each be a world.
+
+**Four-step: step 4 of 4 — PRE-REGISTRATION, committed before any code is written or run**
+
+## STEP 4 — pre-registration
+
+**The gate:** `scripts/mc_cl814_first_tradable.py`. It is committed ALONE,
+after this pre-registration and before any scored run; its blob is pinned in
+the results commit. It prints to stdout only and writes no file.
+
+**THE WORLD (grade E: a proxy, not the judge).**
+* One row is one legacy single-rule candidate with T = 2,256 holdout bars
+  (S-BG-0238's count, `live_leg`).
+* Per-bar returns at the decision close: r_t = mu0 + sigma * e_t.
+* At the executable fill: r'_t = mu0 * (1 - k) + sigma * (sqrt(w) * e_t + sqrt(1 - w) * z_t).
+  e_t is SHARED (the holdout is reused); z_t is the part of the bar return
+  that depends on when the fill lands.
+* The values of w are {0.3, 0.6, 0.9}.
+* **The legacy pass (the selection, so the winner's curse is in the world):**
+  the row's decision-close t-stat exceeds T_PASS = 1.645, a one-sided 5%
+  proxy for the KC4 SPA bar of p < 0.05. Only passing rows go on.
+* **The candidate mix:** half nulls (mu0 = 0) and half edges. An edge's
+  decision-close t is drawn as N(2.5, 1), so that it is near the bar, as six
+  of ours are.
+* **THE TRUTH:** a row is GOOD if its executable edge mu0 * (1 - k) > 0, and
+  BAD otherwise. That is addendum 665's criterion in population form.
+* **Families (each a scenario a step-2 source covered):**
+  * **GAP** (source 1, reversal-type): k ~ U(0.6, 1.6), so the edge shrinks,
+    vanishes or reverses at the next fill.
+  * **TREND** (source 1, momentum-type over days): k ~ U(0, 0.3).
+  * **NONE** (the GREEN twin): k = 0.
+  * **FRAGILE** (source 2): the GAP family with the edge drawn smaller,
+    t ~ N(1.9, 0.5).
+
+**THE POLICIES.**
+* **O1:** promote every legacy pass.
+* **O3:** hold a pass whose shift (t_exec - t_same) is below -1, i.e.
+  SENSITIVE beyond 1 SE.
+* **O4:** hold a pass whose executable t_exec is at or below T_PASS (the
+  re-check fails), and promote the rest.
+* **O2:** hold all. It is reported, not scored, since it holds everything by
+  construction.
+
+**THE MEASURES**, per family and per w, each as a Wilson 95% CI over rows:
+* BAD-PROMOTED = the share of BAD passes promoted.
+* FALSE-HOLD = the share of GOOD passes held.
+
+**CRITERIA (chosen a priori, the reasoning stated):**
+* **C1 (the point of O4):** in GAP and in FRAGILE, at every w, O4's
+  BAD-PROMOTED is below O1's, and the two-proportion 95% CI of the difference
+  excludes 0. Why: a BAD pass promoted reaches live money, which is the
+  defect addendum 665 names.
+* **C2 (O4 against the SE word):** in GAP and in FRAGILE, at every w, O4's
+  BAD-PROMOTED is at or below O3's, with the upper CI of (O4 - O3) at most
+  0.02. Why: step 3 claims the SE word is the weaker test, and this checks it.
+* **C3 (O4's cost):** at w >= 0.6, O4's FALSE-HOLD upper CI is at most 0.25
+  in every family. At w = 0.3 it is reported only. Why, chosen a priori: a
+  hold DELAYS and never refuses (addendum 665's wait), so up to one true pass
+  in four delayed is tolerable. w = 0.3 means a fill-dependent part of 70%,
+  more than the daily bars we hold carry. That is a reading, not a measured
+  figure, so it is reported, not gated.
+* **C4 (the GREEN twin):** in NONE, at every w, O4's BAD-PROMOTED and O1's
+  BAD-PROMOTED agree within CI. This is the null side: with no timing effect,
+  O4 adds nothing bad.
+* **THE TRIAL COUNT, arithmetic and not simulated:** adding 13 to a KC4 pool
+  of 235,113 rows (`data/trials/kc4_pool.jsonl`, 2026-11-19) scales the
+  expected maximum Sharpe by `pool_deflation.expected_bar_change(235113,
+  235126)`, which is about 1.000002. It is negligible and recorded in the
+  results.
+
+**R24.**
+* RED plant: GAP at w = 0.6. O1's BAD-PROMOTED must be at least 0.25, or the
+  world plants no defect and the run is void.
+* GREEN twin: NONE at w = 0.6, on the same path (`simulate()`).
+* Fixed seeds: 814, 1019 and 20261119. A fresh seed comes from `--seed`, and
+  its verdict must match the fixed seeds'.
+* Rows: 20,000 candidates per (family, w, seed).
+
+**DECISION RULE.** If C1, C2, C3 and C4 all hold on the fixed seeds and on a
+fresh one, step 3's recommendation stands and goes to Hussain as the ask. If
+C1 or C2 fails, that is the finding: the recommendation is withdrawn and the
+note says why. If only C3 fails, O4 goes to Hussain with its false-hold cost
+stated as measured. No criterion, threshold or world is changed after the
+first run.
