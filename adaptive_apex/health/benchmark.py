@@ -2319,6 +2319,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-877": "K03",
     # a cost bound the red-cause localisation was never designed with
     "CL-878": "K00:design",
+    # hook collision line omits CL-767's parked-viewer exemption that
+    # session_identity.reading applies
+    "CL-883": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
