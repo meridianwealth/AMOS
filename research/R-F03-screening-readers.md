@@ -1,0 +1,241 @@
+# R-F03 — the screening register's readers, the ISUS record, and holds after admission
+
+F03-DATA-GATE-GATES-NOTHING, session A2, worktree wt-A2, 2026-11-19. Rows:
+CL-846, CL-850, CL-854, CL-847 (this note) and CL-814 (its own section, later).
+Claimed at d1a92fb1.
+
+## 0. Own measurement first (drill step 10), on the live stores at d1a92fb1
+
+Script: the scratchpad `m1.py` (re-runnable from this text). Store:
+`data/compliance/screening_register.jsonl` in the live tree, and
+`data/tester/registry.jsonl`.
+
+* Register: **187 rows** = 177 screen + 10 ratification. Verdicts: PASS 118,
+  FAIL 43, NEEDS_LOOKTHROUGH 26. Ten instruments carry two rows, all of them fx
+  pairs with ONE screen and ONE ratification (EURUSD.FOREX ... USDZAR.FOREX). **No
+  instrument carries two ratifications.** No key is mixed-case.
+* The two named readers (`instrument_screening._read`, `screening_stage.
+  read_register`) agree on all 177 instruments today.
+* The forward pool (`data/tester/registry.jsonl`): **49 admitted strategies;
+  48 read PASS, 1 reads FAIL**, through `testing/forward_holds.screening_of`:
+  **BH-ISUS-001 on ISUS, FAIL, source "register"**. That FAIL is the row CL-850 and
+  CL-854 name. **Consequence for ordering:** CL-847 (holds after admission) cannot
+  land before the ISUS record is settled, or the first thing it would do is stop
+  the one instrument the account holds, on a premise about a different fund.
+
+## CL-846 — one fold for every reader
+
+### Route (R4)
+
+The claim, with its file and quote: `adaptive_apex/compliance/instrument_screening.py`
+`_read`: *"ratified.setdefault(row["instrument"], row)"* (keeps the FIRST
+ratification); `adaptive_apex/research/screening_stage.py` `read_register`:
+*"if r.get("kind") == "ratification" or key not in out: out[key] = r"* (keeps the
+LATEST), with the docstring *"`instrument_screening._read`'s rule, re-implemented
+read-only here"*.
+
+1. Our cached data: step 0. They agree today; there is no second ratification.
+2. The failing thing's own docstring: `_read` says *"a RATIFICATION row supersedes
+   it"*, silent on two. `read_register` claims to be `_read`'s rule; it is not.
+3. Provenance and scope: both date from addendum 137 (the fx ratifications), one
+   ratification per instrument; neither was written for a second one.
+4. Consumers: `_read` feeds `screen()`, `passed()`, `rejected()`; `read_register`
+   feeds `forward_holds.screening_of` (the intake hold) and the creation loop's
+   screening stage. **A third copy found by a Grep of `screening_register`:**
+   `scripts/build_authority_dossiers.py` folds the register inline and keeps the
+   LATEST ratification. `scripts/screen_crypto_universe.py` and
+   `scripts/screen_equity_universe.py` read only "is the key present", not a verdict.
+5. The store: step 0.
+6. The ledger: addendum 1326 (CL-844) prepares five NEEDS_LOOKTHROUGH
+   ratifications on AMGN, DE, HON, TTE, SHEL, so a second ratification is a
+   prepared act, not a hypothetical.
+
+**Step that answered: 2 with clause (a).** Two owners of one rule disagree, and the
+contradiction is the finding.
+
+### Differential
+
+* **G1:** the rule is right in one reader and wrong in the other. Which one is
+  right is decided by what a ratification IS: `ratify()`'s docstring says *"Record
+  an operator ratification over an instrument's standing verdict"*, an OPERATOR
+  RULING. A later ruling on the same instrument corrects the earlier one, and the
+  estate's own correction convention (CLAUDE.md S6: strike and append a dated
+  note; the cost registry's versioned schedules, where a later version supersedes
+  the one before it) is that the later record stands. Lifting a quarantine, which
+  is CL-844's prepared act, means nothing under first-wins. **So latest-wins.**
+* **G2:** the defect is the COPIES, not one copy's rule. Three folds in three
+  files drift independently; the docstring that claimed equality was already false.
+  Evidence: the third copy existed, and the claim of equality was untrue on the
+  day it was written.
+
+Both hold. The build closes G2 (one function) and settles G1 in it (latest wins).
+
+### Gap (R3)
+
+**Missing:** one owner of the fold. **Today, in its absence:** three readers, two
+rules; the intake and the dossiers would read a lifted quarantine as PASS while
+`screen()`, `passed()` and `rejected()` keep the quarantine. A third difference,
+found on the way: `read_register` SKIPPED an unparsable line silently, while
+`_read` crashed on a hard stop's NUL tail. **What the mechanism does that the
+check does not require:** it removes the copies, which the check never asked for,
+and it reads through `jsonl_rows.rows`. That reader names and skips a NUL tail,
+and RAISES on a genuinely unparsable row. A silently dropped FAIL row would let the
+instrument fall through to its universe string, which fails open on a Sharia record.
+
+### Classification
+
+Engineering. No money, no venue order, no universe change. **Compliance: no
+verdict moves.** Measured on the live register, the old and new readers give
+identical verdicts on all 177 instruments (scratchpad `m2.py`, old code from a
+`git archive` of d1a92fb1). The rule change binds only on a second ratification,
+which does not exist. The unparsable-row change is fail-closed: a reader that
+skipped now raises. No new number. **PROVISIONAL, self-resolved:** latest-wins
+for a second ratification (G1 above). It is the rule two of the three readers
+already applied, and the one CL-844's prepared lifting presupposes.
+
+### Pre-mortem
+
+Assume this failed in a month:
+* **A peer wrote a fourth fold.** Mitigation: a test pins that the dossier script
+  holds no loop of its own. A future copy elsewhere is not caught by name, and that
+  is the known limit.
+* **A ratification is appended out of date order** (a back-dated ruling written
+  after a newer one). The fold keeps FILE order, not `screened_on` order, so it
+  would read the back-dated one. Accepted: the register is append-only and
+  `ratify()` takes the ruling's date as given. A back-dated ratification is an
+  operator act whose meaning is "this is the ruling now".
+* **The strict reader raises at a loop's startup on a torn row.** `jsonl_rows`
+  retries a torn tail (`retry_torn`) and tolerates NUL runs. A whole unparsable
+  line is a real corruption, and stopping is the intended answer.
+
+### Research (graded)
+
+| Source | Grade | What it supports |
+|---|---|---|
+| The estate's own correction convention: CLAUDE.md S6 (append-only, a dated note supersedes the text above it); `execution/cost_registry.py` (a later version supersedes, the earlier stays true of its own period) | D (our own record) | latest-wins is the estate's existing reading of "a later record about the same thing" |
+| *Lex posterior derogat legi priori*: the later rule of equal rank repeals the earlier | C (doctrine, cited as a maxim, not measured) | the same reading in law; shapes, does not decide |
+| **Against:** first-wins as the register's own design for SCREENS (*"the same instrument is never searched twice"*, `instrument_screening` module docstring) | D | first-wins is right for screens, which are observations; it was carried over to rulings without a reason given. Kept for screens. |
+
+Decided on D (our own records), consistent with C; no A source governs an
+internal record's fold, and none is claimed.
+
+### Reconciliation
+
+* **Code:** two rules (latest in two places, first in one).
+* **Vault:** the CL-846 row names the split. The F03 table (addendum 665) reads the
+  register's verdict as THE screening status, and assumes one.
+* **Research:** a later ruling supersedes.
+
+They disagree only in `_read`, and the reason is an **unbuilt intent**:
+`read_register`'s docstring intended equality, and nobody checked it.
+
+### Simulation
+
+Not owed. No figure, threshold or policy moves on any stored row (measured: 177
+of 177 identical).
+
+### Break-test before adopting (step 14)
+
+* **Reused holdout, hindsight labels, small N per cell, uncounted trials, cost
+  differences:** not applicable. No model, no fit, no figure.
+* **A settled ruling it re-opens:** none. Addendum 137 ratified the fx pairs, one
+  ratification each, and they are unchanged. Addendum 665's table reads one status,
+  and it still does.
+* **An existing module it duplicates:** the opposite. It removes two duplicates,
+  and the owner module (`instrument_screening`) now holds the one fold.
+
+### Plants
+
+`tests/test_cl846_one_screening_fold.py`, run on a `git archive` of d1a92fb1:
+**5 failed, 2 passed** (the RED plants: a lifted quarantine, a quarantine after a
+PASS ruling, a NUL tail, an unparsable row, the dossier's own fold; the GREEN twins:
+one ratification over a screen, a screen after a ratification). On the build:
+**7 passed**. With `test_instrument_screening.py`, `test_cl652_screen_basis.py`
+and `test_f03_data_gate.py`: **78 collected, 78 passed**.
+
+**Agreement:** code, vault and research agree on latest-wins once the copies are
+one. They disagreed only through an unchecked docstring claim. The own measurement
+agrees that nothing stored moves.
+
+## CL-850 and CL-854 — the ISUS record (one defect, two rows)
+
+CL-854 duplicates CL-850 and adds the source line, `instrument_screening.py:107`
+(the STRUCTURAL_FAILS entry). The two rows are one disposition.
+
+### Route (R4)
+
+The claim, with its file and quote: `adaptive_apex/compliance/instrument_screening.py`
+`STRUCTURAL_FAILS["ISUS"]`: *"conventional unscreened S&P 500 UCITS fund"*. It wrote
+`data/compliance/screening_register.jsonl` line 1: verdict FAIL, equivalent SPUS,
+screened_on 2026-08-28. Against it: `compliance/eligibility_registry.py`
+`interim_isus_ibkr`: *"ISUS (iShares MSCI USA Islamic UCITS ETF)"*, status
+CONDITIONAL, evidence S4, condition *"appointed Sharia authority (DR02)"*.
+
+1. **Our cached data answers the identity:**
+   * STRATEGY_HISTORY.md:943-974 records the IBKR contract details for conid
+     59731455: ISIN IE00B296QM64, currency GBX.
+   * `compliance/instrument_catalogue.py:27`: *"ISUS and ISDU are one fund
+     (iShares MSCI USA Islamic) in two currencies"*.
+   * `CERTIFIED["ISDU"]` in the same module already PASSes that fund.
+   * `data/backtests/s023/isus_daily.csv.provenance.json` names the same fund.
+3. **Provenance and scope:** the FAIL's basis describes a different fund. It was
+   written 2026-08-28. MILESTONE_LEDGER.md:3544 had already moved the traded
+   instrument from SPUS to ISUS because SPUS is UK-blocked (PRIIPs KID), and the
+   FAIL names SPUS, the instrument ISUS replaced, as ISUS's "screened equivalent".
+
+**Step that answered: 1, with clause (a)** (two owners of one instrument's
+Sharia record contradict each other). The row is a defect, not a reading.
+
+### The primary sources (graded)
+
+PDFs fetched by the research leg (saved under the session's tool-results) and read
+with pypdf, because the leg's own fetch could not decode them.
+
+| Source | Grade | Verbatim | Supports |
+|---|---|---|---|
+| iShares MSCI USA Islamic UCITS ETF KIID, ISIN IE00B296QM64 (iShares II plc) | B, BlackRock sells the fund | *"in a manner consistent with Shari'ah principles ... as interpreted by Islamic scholars including, in this instance, by the Shari'ah Panel (a panel of Islamic scholars appointed to provide guidance relating to the Fund's compliance with Shari'ah principles)"* | The fund has an appointed Sharia panel, the screen's own CERTIFIED criterion (*"funds whose issuer maintains a Sharia supervisory board"*). |
+| MSCI Islamic Index Series Methodology, Oct 2024, sections 1 and 2.2 | B, MSCI sells index licences | *"The MSCI Islamic Index Series uses Total Assets as the denominator"*; ratio table *"Total Debt 33.33%"*; *"approved as Sharia compliant by MSCI's Sharia advisors' committee of Sharia scholars"*; s3.4 *"MSCI's Sharia advisors will issue a periodic certification"* | The benchmark is screened by business activity and by financial ratios, under a named advisory committee. |
+| iShares fund page (CH), product 251393 | B, BlackRock | benchmark *"MSCI US Islamic"*; *"comply with Shariah investment principles"* | the benchmark |
+| **Against:** Derigs & Marzban 2008, IJIMEFM 1(4):285-303 (abstract) | A, peer-reviewed; no replication found | *"for every index there is a substantial number of assets which are specified as halal or haram ... but classified the opposite way for other indexes"* | A provider's Islamic label is a methodology CHOICE. That is why AMOS says SCREENED, never compliant (S13), and why the eligibility registry's DR02 condition stays. |
+| **Against:** Khatkhatay & Nisar 2007, Islamic Economic Studies 15 (abstract) | A | *"an independent set of norms is proposed"* | The same, on a different market. |
+
+Not established: AAOIFI SS21's wording (members-only), so no AAOIFI-vs-MSCI
+claim is made here.
+
+### Options, each broken alone on the stores (step 0's pool and register)
+
+* **(A) Correct the record: a ratification row, ISUS → PASS.** The basis would
+  read: the KIID's Shari'ah Panel, the MSCI Islamic methodology, and "the same fund
+  as ISDU, ISIN IE00B296QM64". Also correct the code: ISUS moves from
+  STRUCTURAL_FAILS to CERTIFIED, alongside ISDU, so a fresh register screens it
+  right. Measured effect:
+  * BH-ISUS-001 reads PASS, and so does the whole pool (49/49 PASS).
+  * `rejected()` loses ISUS (43 → 42 FAIL instruments).
+  * The dossiers list ISUS PASS.
+  * No other instrument moves.
+  * The eligibility registry is untouched: CONDITIONAL, DR02, still the deployment
+    authority.
+
+  Breaks: none found on the stores. Its limit: PASS here is a SCREEN verdict
+  resting on a B-grade issuer and index certification. It is not a certificate
+  (module docstring: *"a screening PASS is the loop's basis for nomination, not a
+  certificate"*).
+* **(B) A ratification, ISUS → NEEDS_LOOKTHROUGH** (wait for DR02). Breaks: under
+  the F03 table that is *"held until screened"* for T1 paper, T2 and live. Once
+  CL-847 holds after admission, BH-ISUS-001, the instrument the account holds, is
+  held while the eligibility registry carries it CONDITIONAL and tradeable: a new
+  R4(a) contradiction. It also screens ISUS differently from ISDU, the same fund.
+* **(C) Status quo, FAIL.** Breaks: the basis is false (step 1). Once CL-847
+  lands, BH-ISUS-001 reads *"screened FAIL — never tested"*, and the register keeps
+  nominating SPUS, a UK-blocked fund, as the equivalent.
+
+**Recommendation: (A).** It is the screen's own rule applied to the right fund. The
+eligibility registry's CONDITIONAL (DR02) is unchanged and still governs
+deployment.
+
+### Classification
+
+**Compliance: a Sharia record of a held instrument changes.** Drill step 6 says
+STOP. The ratification is an operator ruling (`ratify()`), and the code change
+moves which verdict a fresh screen writes. **Both are PARKED for Hussain's ruling
+(R-CL850-1)**, asked through amos-assistant. Nothing is applied before he answers.
