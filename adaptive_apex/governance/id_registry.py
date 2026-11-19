@@ -3022,6 +3022,9 @@ CL_DISPOSITION: dict = {
     # F192 (2026-11-19, A15): CL-867 raw control bytes in two vault registers rewritten to the characters meant
     # (vault e765288c; ledger addendum 1336)
     "867": FOLDED_DONE,
+    # F131 (2026-11-19, A4): CL-815 the declared-horizon rule (addendum 665) holds a cell at T2 as condition (g)
+    # (95c90732; ledger addendum 1337; vault 0f18064)
+    "815": FOLDED_DONE,
 }
 
 
