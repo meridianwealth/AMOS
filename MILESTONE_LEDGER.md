@@ -108658,3 +108658,67 @@ LEFTOVERS:
 - the lock does not fsync, so a power cut can still lose the newest row `LIMIT — a different fault, stated in locked_append.py`
 
 FILES. `research/R-F200-multi-writer-append.md`. `adaptive_apex/governance/locked_append.py`, `adaptive_apex/governance/append_census.py`. `scripts/mc_f200_append_lock.py`. `tests/test_f200_append_census.py`, `tests/test_f53_milestone_score.py`. `scripts/mc_spawn_provenance.py`, `scripts/prove_door_record_live.py`, `scripts/mc_cache_pair_write.py`, `scripts/mc_f52_executor_writes.py`, `scripts/measure_cache_write.py`, `scripts/measure_spawn_provenance.py`. The 88 converted files are listed in code commit afb6ac14. Door lines 15e0f775; vault 246be1a (CL-893 row).
+
+## Addendum 1360 — F09 / CL-827 BUILT at 77b5772d (session A10, worktree wt-A10, 2026-11-19): a judged verdict can now be REPLAYED from its own row and a disagreement ATTRIBUTED to data, code or input. AZN.US's unexplained G1 flip is attributed: an INPUT (the CL-476 fill plan) the original judge never took
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-827: *"A judged G1 pass cannot be replayed from its own row: AZN.US stoch_rsi (S-BG-22042, judged 2026-11-02, G1 PASSED) re-judged on BYTE-IDENTICAL consumed rows reads G1 FAILED, and the row carries nothing that names which other input or code moved"*.
+
+**Routed (R4).** Step 5 answered the code half. The row's `record.run_id` joins the journal's `run_start`, whose `code` reads *"r20261028-c10a975:6c8c414df2a044cb"*: a release, still on disk and VERIFIED. The claim SURVIVES for inputs and is half-wrong for code. The join existed in the stores and nothing performed it.
+
+**Measured (derived from data; the live judged-row store and journal read 2026-11-19; research/R-CL827-judged-row-replay.md §2, research/R-CL827-gate/):**
+- On its own release, AZN re-judges PASSED with every door value identical to the row (MinTRL 750.0578861040899, kc1 1.3648636714306333, kc3 14.556289275375763).
+- On today's code with no fill plan it PASSES (MinTRL 711.65).
+- With the loop's fill plan it FAILS (MinTRL 2,367.7, kc1 0.961, kc3 7.48), which are A8's figures.
+- The data digest is equal (499b9975a4064bf3).
+- Cause: INPUT. Not data, and not a code defect.
+
+**Gap (R3).** Three things were missing:
+- an inputs manifest on the judged row;
+- the row-to-code join;
+- a replay route.
+
+What the build does that the check does not require:
+- it records every door-moving input of EVERY future judged row by identity, with an absent input named as absent;
+- a signature walk refuses a new judge argument the manifest lacks;
+- the replay is a command on any strategy id.
+
+**Built:**
+- `adaptive_apex/research/judged_replay.py`: `inputs_block`, `code_of` and the ladder `attribute`. The ladder runs DATA → NONDETERMINISTIC/UNATTRIBUTABLE → CODE → INPUT, with joint input moves named and never split.
+- The `inputs` block on every judged row, in `scripts/loop_background.py` `judge_survivor`. It is recorded, `gates` False, and `final` reads none of it.
+- `scripts/replay_judged_row.py`: three fenced arms (recorded code and recorded inputs; today's code and recorded inputs; today's code and today's inputs). It is read-only and prints its result.
+- Code identity stays per run (addendum 859); the row carries no code key.
+
+**Re-scored.** `scripts/replay_judged_row.py S-BG-22042` reads the code ATTRIBUTED to r20261028-c10a975 and the cause **INPUT, `fill_plan`**, with the inputs named as reconstructed because the row predates the manifest. A8's "not identified" (R-F12-station-four-step §12) is now attributed.
+
+**Research.** Graded in the note, section 8:
+- Sandve 2013 (A): *"every detail that may influence the execution of the step is recorded"*.
+- Sacred (B): identity recorded per run.
+- PROV-DM (A): usage per activity.
+- Zeller (A/B): isolation assumes determinism, so recorded code on recorded inputs is checked first.
+- Against: Collberg & Proebsting 2016 (A venue, figures second-hand): recorded identity does not make code runnable. This is answered by the releases kept on disk, and a missing one reads UNREPLAYABLE.
+- One-factor attribution under interacting inputs is unsourced (E), so it is reported jointly.
+
+**Simulation.** None owed: no figure, threshold or policy moves. The plants are tests.
+
+RULINGS: none taken, none needed.
+- An observation goes to amos-assistant, not a fault: AZN's G1 pass of record was priced at the next close and fails under today's fill plan.
+- Whether such a station pass is re-checked is the scope of CL-814's route (R-CL814-1, ruled), not this row's. CL-814's provisional R-CL814-2 names the same missing identity this manifest now records.
+
+FILES. In the repo:
+- `adaptive_apex/research/judged_replay.py` (new)
+- `scripts/replay_judged_row.py` (new)
+- `scripts/loop_background.py` (`judge_survivor`)
+- `tests/test_cl827_judged_replay.py` (new)
+- `research/R-CL827-judged-row-replay.md`
+- `research/R-CL827-gate/` (dbf20002)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+In the vault, `05-build/open-items.md`, the CL-827 Status cell.
+
+LEFTOVERS: judged rows written before this build carry no inputs manifest, so their replay reconstructs the inputs and says so by name — `LIMIT — rows already written cannot be stamped, the store is append-only`
+
+LEFTOVERS: a working-tree run of the loop names only the digest of loop_background.py in its run_start, so its rows read UNATTRIBUTED for code — `LIMIT — the loops run from releases since CL-244`
+
+LEFTOVERS: TSM.US stoch_rsi re-judged FAILED on bytes that moved, which is the vendor-revision mechanism and not this row — `LIMIT — named in CL-827's own text`
+
+**Learn (step 23).** The first run of the measurement script wrote its outputs into two release roots, because it changed directory before resolving the output path. Both releases re-read VERIFIED. The script now prints and writes nothing. A harness that runs code from another root must resolve every path it writes BEFORE the chdir, or better, write nothing (drill step 10's own-measurement leg; the census then has nothing to refuse).
