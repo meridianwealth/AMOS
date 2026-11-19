@@ -107251,8 +107251,15 @@ LEFTOVERS: worktree landings starve while the working line moves faster than the
 
 RULINGS: none raised. One observation for the sitting, not a ruling asked: E2-4's oracle passes on a DETECTED divergence in either direction (`family_e.py`:281, "a divergence from quoted is detected"), so real price-improved fills could pass a scenario whose stressor is "consistently worse". Not a defect by the oracle's own text, and not taken in the same act as a build (R3).
 
-LEFTOVERS: once a probe records a row, tests/test_prediction_scoring.py and tests/test_scenario_results_apex.py pin E2-4's two-leg shape and become live-state in the live tree; declare them in tests/live_state_tests.json then — `LIMIT — the store exists in no tree today and a probe is Hussain's venue order`
+
+~~LEFTOVERS: once a probe records a row, tests/test_prediction_scoring.py and tests/test_scenario_results_apex.py pin E2-4's two-leg shape and become live-state in the live tree; declare them in tests/live_state_tests.json then — `LIMIT — the store exists in no tree today and a probe is Hussain's venue order`~~ *(struck 2026-11-19, corrected on the next line: a semicolon split the item and the close read its halves untagged)*
+LEFTOVERS: once a probe records a row, tests/test_prediction_scoring.py and tests/test_scenario_results_apex.py pin E2-4's two-leg shape and become live-state in the live tree, so declare them in tests/live_state_tests.json then — `LIMIT — the store exists in no tree today and a probe is Hussain's venue order`
 LEFTOVERS: scenario_changes.py's docstring and change_ordering say an entry outside repair needs no prediction, while test_every_declared_change_has_its_prediction_before_the_change requires one — `LIMIT — a contradiction between two owners (R4 a), not logged yet`
-LEFTOVERS: the live bot holds each order's quote in memory only (LiveOrder.quote_bid), and its order-event journal does not carry it, so a live fill would not reach the record — `LIMIT — no live order is placed at Stage 0; the probe is the only producer`
+
+~~LEFTOVERS: the live bot holds each order's quote in memory only (LiveOrder.quote_bid), and its order-event journal does not carry it, so a live fill would not reach the record — `LIMIT — no live order is placed at Stage 0; the probe is the only producer`~~ *(struck 2026-11-19, corrected on the next line: a semicolon split the item and the close read its halves untagged)*
+LEFTOVERS: the live bot holds each order's quote in memory only (LiveOrder.quote_bid), and its order-event journal does not carry it, so a live fill would not reach the record — `LIMIT — no live order is placed at Stage 0 and the probe is the only producer`
 
 FILES. Build commit 7d58d6fc. `adaptive_apex/runtime/execution_record.py` (new), `adaptive_apex/scenarios/apex_harness.py` (`e2_4`), `adaptive_apex/scenarios/builder_pin.py`, `adaptive_apex/scenarios/scenario_changes.py`, `scripts/run_execution_probe.py`, `tests/test_cl798_execution_record.py` (new), `research/R-CL798-e2-4-reads-the-record.md` (new), `artifacts/cl798_e2_4_prediction_2026-11-19.md` (c3ac074e), `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-11-19 (session A12):* two LEFTOVERS lines of this addendum are struck and re-spelled without a semicolon, because the close splits an item on one and read each half untagged (`tools/handoff_check.py` pre-check, BAD L). Their content is unchanged.
+
