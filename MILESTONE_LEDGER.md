@@ -108454,3 +108454,73 @@ LEFTOVERS: the dispatcher and the close's R and B checks still read the working 
 LEFTOVERS: nothing re-syncs or names a working-copy register cell that reverts a committed one, and the crash-recovery restores re-applied this one twice — `CL-890`
 
 FILES. Vault `05-build/open-items.md` (the CL-292 working-copy line, restored to HEAD; the CL-890 row, 2190d8f7); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-890 door lines, bf3384bb); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1356 — F201 / CL-114 BUILT: the freeze board is READ (a question, the report's top lines, a page), with I59's P2 (two sections that crashed on RED now read RED) and P3 (a zero-tolerance P0, provisional); I59's P1 built SWITCHED OFF behind R-CL114-1 (2026-11-19)
+
+**What this is.** Cluster F201-FREEZE-BOARD-UNREAD (row CL-114, with I59's three parts named in its
+mechanism), dispatched to A14 from batch B-7 (Hussain, 2026-11-19, *"yes"*). The research note is
+`research/R-CL114-freeze-board-unread.md`. The gate is `scripts/mc_cl114_freeze_read.py`, pinned at
+a177b611 before its results.
+
+**The gap (R3), measured on the live stores 2026-11-19.** 43 freeze boards since 2026-10-04, all
+empty, and that emptiness is the ruled state under R-7. But the board's one line went to the nightly's
+stdout (`print(board_line(_board))`, the line before `run_full_assurance`). `FREEZE` appeared 0 times
+on `full_assurance_report.txt`, no question asked whether a loop was frozen, and nothing read
+`freeze_refusals.jsonl`. A non-empty board would have been as invisible as an empty one.
+
+**BUILT.**
+1. `adaptive_apex/health/freeze_board.py`: `report_block`, `refusals_since`, `read_refusals` and
+   `freeze_receipt`, which is **HC.freeze**, read back from disk as the loops read it. It is AMBER
+   when a loop is frozen (named), when tonight's board is absent, stale or disagrees with tonight's
+   authority pass, or when a refusal stands on no freeze. A frozen loop is never GREEN.
+2. `scripts/run_health_checker.py`: HC.freeze is asked right after the board is written, and the
+   board is passed to the report.
+3. `adaptive_apex/health/full_assurance.py`: the board's lines lead the page under the checker
+   words, every night, and the JSON carries a `freeze` block. **I59 P2:** `item3.shadow_proposals`
+   and `item11.size_by_evidence` report under CORRECT, finishing R-4 at its two missed sites. On a
+   HEAD copy a planted broken 2x-Kelly bound read *"could not run (ValueError: CAPABILITY may not
+   emit RED"*; it now reads RED. **I59 P3:** `is_zero_tolerance` (items 3, 10 and 11 and
+   `ARCH.append_only.*`), and a raw RED among them is named as `zero_tolerance_red` and on the page.
+4. `adaptive_apex/alerts/rules.py`: `frozen_loops` (P1, LOOP FROZEN, from a fresh board) and
+   `zero_tolerance` (P0, one key per question; a report older than FRESH_DAYS is a diagnostic, not a
+   page).
+5. `adaptive_apex/health/detector_changes.py` registers F201/HC.freeze, and
+   `amos_health_checker_v10.yaml` names it (dated line).
+6. **I59 P1, SWITCHED OFF:** `self_test.drill_architecture` (3/3) and `drill_double_loop` (1/1) run
+   the shipped checks and score zero when the healthy twin reds.
+   `false_alarms.SUITES_PENDING_RULING` names the two suites, and nothing consults it.
+
+**What the mechanism does that the check does not require:** HC.freeze grades the path when NO
+freeze is in force. A board that disagrees with the pass, or a refusal without a freeze, is the path
+breaking silently. The page counts the refusals, which is what a freeze actually stopped.
+
+**Gate (pinned a177b611, blob 64ddd290; results in this commit).** It PASSes on seeds 114 and
+20261119 and on the extra seed 770114. The declared fresh seed, the run day, coincided with fixed
+seed 20261119 today, which is stated. Leg B replayed 75 live nights: the P0 would have paged 4 times
+in the 45 days since the I58 fix (0.622 a week, under bar B1 of 1.0 stated before the run), and the
+2026-11-10 page was a real loss of 11 lines of addendum 1094.
+
+**Tests.** `tests/test_cl114_freeze_board_read.py` (new): 19 collected, 19 passed. On a HEAD copy
+(`git archive 953d53cf`), the plants FAIL (12 of the first 12 nodes). Closure set (`tools/suite_time.py
+select --base 953d53cf --run`): 6663 collected, 6652 passed, 11 failed, 2 skipped (35 min, -n 6). Three of the 11 were mine (the alert-wording census, CL-544 guarded row readers, and a source-text split in test_cost_sensitivity); all fixed in the landed commit, and re-run with eight neighbouring files: 82 collected, 82 passed. The other eight are not this build: CL-517 KRX session clock (A1), register_order x4 (vault Order column), CL-853 family_fixes.py; CL-841 and F192 pass on re-run (peer fold timing; .git Permission denied). **Code landed at 52cb439c.**.
+
+RULINGS: **R-CL114-1 OPEN, for Hussain:** give ARCHITECTURE and DOUBLE_LOOP drill suites (flip
+`SUITES_PENDING_RULING` into `SUITE_OF_CHECKER` and run both drills in `run_self_test`)? The case
+for: their 5 false alarms on record are charged to no suite, so they sit outside H10 both ways. The
+case against: a DOUBLE_LOOP suite at RED_TRIGGER (at least 60 clean runs, `MIN_RUNS_FOR_RED`, chosen
+a priori) could freeze the creation loop's spawn_and_judge. Bainbridge 1983 (A) argues for automatic
+stops when cheap, and Wickens 2009 (A, abstract) weakens the zero-false-alarm bar. Recommendation:
+(A) yes for both, since ARCHITECTURE cannot freeze a loop and DOUBLE_LOOP is about 60 nights away
+from any freeze. **R-CL114-2 PROVISIONAL (self-resolved, delegation interval):** the zero-tolerance
+P0 and its four-member set, for Hussain's confirm.
+
+FILES. `adaptive_apex/health/freeze_board.py`, `adaptive_apex/health/full_assurance.py`,
+`scripts/run_health_checker.py`, `adaptive_apex/alerts/rules.py`,
+`adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/self_test.py`,
+`adaptive_apex/health/false_alarms.py`, `amos_health_checker_v10.yaml`,
+`tests/test_cl114_freeze_board_read.py` (new), `research/R-CL114-freeze-board-unread.md` (results
+section), `scripts/mc_cl114_freeze_read.py` (pinned a177b611).
+
+LEARN (drill step 23). The first claim was 11 files, including `run_health_checker.py` whole, which
+held A5 and earlier A1. The assistant flagged it. A claim on a shared nightly file should be landed
+first and released, ahead of the rest of the build.
