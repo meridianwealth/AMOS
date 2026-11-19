@@ -339,3 +339,51 @@ UNSTABLE for that criterion and goes to Hussain as such. Nothing is re-tuned.
   reads a number (GREEN).
 - I2: the blob pins match.
 - I3: a repeated seed reproduces every figure.
+
+## Step 4c — results (run after 9a147b8f; artifact `artifacts/mc_cl762_redo.json`)
+
+**Invariants**
+- I2 blob pins: GREEN.
+- I1: GREEN on every seed, with 0 of 2,400 dials None where the truth crosses. The plant (`--plant-legacy`, seed 7621) reads I1 RED, with 1,920 of 2,400 None.
+- I3: GREEN.
+- The fixed seeds 7621 and 20261120 and the fresh seed 4418 AGREE on every criterion below, so nothing is UNSTABLE.
+
+**Every pre-registered criterion FIRES, on all three seeds**
+
+| Criterion | Fixed 7621 | Fixed 20261120 | Fresh 4418 | Overturns |
+|---|---|---|---|---|
+| F-a: isotonic late exceeds point late by more than 0.10 | fires | fires | fires | R-CL762-1 |
+| F-b: isotonic false twin crossing above 0.05 where k* > 2 | fires | fires | fires | R-CL762-1 |
+| F-c: isotonic worst late at N ≥ 60 above 0.35 | fires (0.60) | fires (0.60) | fires (0.60) | R-CL762-1, so the ask becomes CURVE ONLY |
+| P2: K = 20 worse than K = 10 by more than 0.05 | fires | fires | fires | R-CL762-2 |
+| P3: censor recall at N ≥ 60 below 0.80 | fires (0.65) | fires (0.575) | fires (0.60) | R-CL762-3 |
+
+**Each reading at N ≥ 60, by signal-to-noise (seed 7621)**
+
+| Reading | SNR | Late (max / mean) | Early (max / mean) | False twin crossing (max) | Censor recall (min) |
+|---|---|---|---|---|---|
+| first_point_crossing @20 | 1.7 / 2.5 / 5.0 | 0.38 / 0.28; 0.40 / 0.31; 0.40 / 0.23 | 0.75 / 0.51; 0.60 / 0.41; 0.62 / 0.28 | 0.50; 0.45; 0.33 | 0.35; 0.35; 0.90 |
+| isotonic_crossing @20 | 1.7 / 2.5 / 5.0 | 0.57 / 0.45; 0.60 / 0.44; 0.50 / 0.28 | 0.53 / 0.36; 0.50 / 0.28; 0.40 / 0.19 | 0.20; 0.12; 0.00 | 0.65; 0.72; 0.95 |
+| lower_band_crossing @20 | 1.7 / 2.5 / 5.0 | 0.15 / 0.05; 0.10 / 0.05; 0.12 / 0.05 | 1.00 / 0.86; 1.00 / 0.80; 0.93 / 0.65 | **0.95; 0.90; 0.80** | 0.00; 0.05; 0.47 |
+| isotonic_crossing @10 | 1.7 / 2.5 / 5.0 | 0.40 / 0.29; 0.55 / 0.30; 0.40 / 0.16 | 0.57 / 0.40; 0.47 / 0.27; 0.40 / 0.17 | 0.23; 0.12; 0.00 | 0.70; 0.80; 0.95 |
+
+### What the step-4 results decide, by the pre-registration's own words
+
+**R-CL762-1 is OVERTURNED.** The isotonic reading is late (the costly direction) on up to 60% of draws, even at 260 round trips. The pre-registered consequence of F-c is: *"the ask becomes CURVE ONLY at the failing N"*. F-c fails at every N ≥ 60 and every signal-to-noise level tested.
+
+**The NEW ask:** the dial records None. The basis says it was MEASURED, that no reading of one strategy's curve places the crossing reliably at the estate's trade counts, and that the curve with its standard errors is on the record. The curve stays.
+
+No reading is reliable, and the in-force one is the worst on the consumer's terms. The lower band, the provisional in force since 5e4da2a3, puts up to 95% of dials at or under 1.0 bar where the true crossing is beyond 2. With T1's built-in 1.0-bar fill, that would read "delay crossed" on every telemetry row of a new pass.
+
+**R-CL762-2 is OVERTURNED.** K = 20 reads worse than K = 10 (the many-looks cost). K stays 10 (24 on 1h, unmeasured). Under curve-only, K sets only how long a curve is recorded.
+
+**R-CL762-3 is OVERTURNED.** At N ≥ 60 the reading reports "survives the sweep" on only 0.575 to 0.65 of the true no-crossing worlds, so a censored bound is not trustworthy either. Under curve-only the question is moot: no dial is recorded either way.
+
+**What this does to the gap (R3).** The row's mechanism, *"a reading of how much of its edge survives the delay"*, IS built: the curve, measured on every judgement. The dial `attribute` compares against cannot be honestly filled from ONE strategy's curve at our trade counts.
+
+This is the build-not-moving-the-verdict finding R3 names: the gap is larger than the build. A trustworthy delay dial needs either many more trades per strategy, or pooling across a family. Pooling would be a new mechanism with its own four steps, and it is not built here. The decay monitor keeps skipping the delay dial, now with a TRUE reason: measured, and not reliable.
+
+**Agreement:**
+- The stores (step 1), the full-text sources (step 2) and the fresh simulation (step 4) AGREE: one strategy's delay curve is too noisy at 17 to 264 round trips to place a crossing within a bar. Huang et al. (A, the contrary source) said this of per-asset evidence, and the simulation reproduces it on the shipped path.
+- They DISAGREED with step 3's recommendation. Step 3 read the stores' split-half stability as reliability. The simulation shows stability is not accuracy: the isotonic fit is stable and late.
+- That disagreement is resolved by the pre-registered rule, not by re-tuning: CURVE ONLY.
