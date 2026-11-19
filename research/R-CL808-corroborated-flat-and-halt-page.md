@@ -244,3 +244,19 @@ contrary sources and our own L3 show a lagging ledger buys nothing. The build
 takes the narrow reading (the ledger can only stop a FLAT), keeps the balance
 reconcile as the backstop, and names the lag as an E to measure when live
 trading resumes.
+
+*Dated note, 2026-11-19 (A2, at CL-863's request; R-24 (c)):* this note's source
+table puts the grade in its SECOND column, and the R-24 (c) reader
+(`tools/r24_conformance.py`, `_GRADE_ROW`) reads it from the FIRST. The same rows,
+restated grade-first, with nothing added or changed:
+
+| Grade | Source | Bears on |
+|---|---|---|
+| B | ESMA RTS 6, Reg. (EU) 2017/589 Arts 16-17 (regulation, no measurement) | reconcile logs with outstanding orders; real-time alerts |
+| B | FIA 2024 Best Practices, via posttrade360 (FIA represents brokers and exchanges; second-hand) | drop-copy reconciliation |
+| B | SEC Rule 15c3-5(c)(2)(iv) (regulation) | execution reports reach people |
+| B | SEC press release 2013-222, Knight Capital (regulator) | a halt that reaches no one |
+| B | Kraken TradesHistory docs (the venue's own spec) | the ledger read's fields and `start` exclusivity |
+| B | Kraken spot REST rate limits (the venue) | the read's cost |
+| B | AGAINST: NautilusTrader reconciliation docs (open source with a commercial offering) | inferring fills without the venue's record |
+| B | AGAINST (lag): Deribit docs (exchange) | a history read can lag |

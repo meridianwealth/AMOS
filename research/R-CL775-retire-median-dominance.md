@@ -181,3 +181,14 @@ after. Its pin is kept under its name, with a dated note, and now pins the
 retirement. New: `tests/test_cl775_dominance_retired.py`, 5 collected (on
 09227420: 4 failed and the twin passed; after: 5 passed). Focused
 (`tools/suite_time.py focused --scanners --run`): 988 collected, 988 passed.
+
+*Dated note, 2026-11-19 (A2, at CL-863's request; R-24 (c)):* this note's source
+table (§ graded sources above) puts the grade in its SECOND column, and the R-24
+(c) reader (`tools/r24_conformance.py`, `_GRADE_ROW`) reads it from the FIRST.
+The same rows, restated grade-first, with nothing added or changed:
+
+| Grade | Source | Bears on |
+|---|---|---|
+| A | Bailey, Borwein, López de Prado & Zhu, *The Probability of Backtest Overfitting*, §3.3-3.4 | stochastic dominance is over distributions |
+| A | Linton, Maasoumi & Whang, *Consistent Testing for Stochastic Dominance under General Sampling Schemes* | AGAINST: SD as inference needs its own critical values |
+| B | Protocol Buffers language guide (proto3), "Deleting fields" (Google, selling adoption of its format) | retiring a field without reusing its name |

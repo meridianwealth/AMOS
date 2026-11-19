@@ -456,3 +456,15 @@ first and took (g) for `g_declared_horizon_rule`. This section's "(g)" and "(h)"
 name the ROW's two parts: the spread, then the first tradable price. They are not
 the gate's letters. With both merged, the related tests read 123 collected, 123
 passed.
+
+*Dated note, 2026-11-19 (A2, at CL-863's request; R-24 (c)):* this note's source
+tables put the grade in a later column, and the R-24 (c) reader
+(`tools/r24_conformance.py`, `_GRADE_ROW`) reads it from the FIRST. The A/B rows
+of R-CL850-1's step 2, restated grade-first, with nothing added or changed:
+
+| Grade | Source | Bears on |
+|---|---|---|
+| B | iShares MSCI USA Islamic UCITS ETF KIID, IE00B296QM64 (BlackRock sells the fund; read in full) | ISUS's identity and its appointed Shari'ah Panel |
+| B | MSCI Islamic Index Series Methodology, Oct 2024, §1, §2.2, §3.4 (MSCI sells index licences; read in full) | business-activity and ratio screens, and the Sharia advisors' certification |
+| B | iShares fund page, product 251393 (BlackRock) | the benchmark |
+| A | AGAINST: Derigs and Marzban 2008, IJIMEFM 1(4):285-303 (ABSTRACT ONLY; paywalled) | providers classify the same stocks opposite ways |

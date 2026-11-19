@@ -136,3 +136,13 @@ nobody, and that silence alone cannot say so quickly.
 
 **Disagreement:** whether the nightly may ACT on the registry's reading (CL-843 ii). Left to the
 sitting.
+
+*Dated note, 2026-11-19 (A2, at CL-863's request; R-24 (c)):* this note names
+no simulation leg in words the R-24 (c) reader finds. The leg exists for CL-843:
+`scripts/mc_cl843_reopen_release.py`, pre-registered at 8cf6e5e0 and run at
+930bd83b (`artifacts/mc_cl843_reopen_release.json`; the four steps are in
+`research/R-CL843-reopen-onto-stopped-closer.md`). Option (ii-c) FAILED its
+pre-registration, and Hussain ruled (A), the status quo (ledger note 57e33e0c).
+CL-818 and CL-826 moved no figure, threshold or policy, so drill step 13 owed
+them no simulation; their legs are the board measurements above. Stated so the
+reader sees the leg rather than its absence.
