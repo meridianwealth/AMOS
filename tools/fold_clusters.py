@@ -1896,7 +1896,7 @@ CLUSTERS = (
     Cluster(
         key="F160-LIVE-DISPATCHER",
         mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
-        rows=("658", "667", "668", "669", "670", "681", "751", "822", "890"),
+        rows=("658", "667", "668", "669", "670", "681", "751", "822"),
         founded_on=("658",),
         files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
         tier=1,
@@ -2405,6 +2405,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py"),
         tier=3,
         note="follow-on of F233 / CL-878 (addendum 1353), asked for by amos-assistant DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: release gate clearing decides what a release may adopt; this is timing a close's phases; F129-TELEGRAM-ACTIVITY-FEED: an activity feed to Hussain; this is the close's own output; F139-SUITE-TIME-ONE-RUNNER: selects and runs the suite; this times T apart from G inside a close, and changes no selection.",
+    ),
+    Cluster(
+        key="F238-WC-HEAD-DISAGREE",
+        mechanism="the dispatcher and the close's R/B checks read the vault WORKING COPY alone, and nothing names a disagreement between the working copy and HEAD, so a stale working-copy cell hands out a phantom cluster",
+        rows=("890",),
+        founded_on=("890",),
+        files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/handoff_check.py"),
+        tier=2,
+        note="moved out of F160-LIVE-DISPATCHER by amos-assistant 2026-11-19: F160's hand (A5) has its close queued and an added open row would fail it; logged by A3 from the F29 phantom hand; pooled",
     ),
 )
 
