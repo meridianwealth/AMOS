@@ -276,3 +276,36 @@ eligibility registry spells them `BTC-USD` and the universe spells them
 `BTC-USD.CC`, and under the universe key both read PASS (`PASS-ratified`). The
 script tries both spellings. **Not a defect in the estate;** it is noted so a
 successor's own measurement does not raise it as one.
+
+### STEP 2 of four: the sources, graded, quoted from FULL TEXT where full text could be read
+
+How each was read: the KIID and the MSCI methodology are PDFs the research leg
+fetched and could not decode. I extracted them with pypdf (`py -3.14 -I`) and quote
+them from the full text. The arXiv paper was read in full as HTML. **Derigs and
+Marzban 2008 is NOT available in full text:** Emerald's PDF is subscriber-only
+(DOI 10.1108/17538390810919600), and no open copy was found. It is quoted from the
+abstract only, labelled as such, and does not carry the "against" case alone.
+
+| # | Source (read in full unless marked) | Grade | Verbatim | Bears on |
+|---|---|---|---|---|
+| 1 | iShares MSCI USA Islamic UCITS ETF, Key Investor Information, ISIN IE00B296QM64, iShares II plc (full text) | B, BlackRock sells the fund | *"invest so far as possible and practicable, and in a manner consistent with Shari'ah principles ... as interpreted by Islamic scholars including, in this instance, by the Shari'ah Panel (a panel of Islamic scholars appointed to provide guidance relating to the Fund's compliance with Shari'ah principles)"* | **Identity and the screen's rule.** The ISIN is ISUS's IBKR contract ISIN (STRATEGY_HISTORY.md:943-974), and the fund has an appointed Sharia panel, the CERTIFIED criterion. |
+| 2 | MSCI Islamic Index Series Methodology, October 2024 (full text), §1, §2.2, §3.4 | B, MSCI sells index licences | §1 *"The MSCI Islamic Index Series uses Total Assets as the denominator ... The MSCI Islamic Index Methodology has been approved as Sharia compliant by MSCI's Sharia advisors' committee of Sharia scholars."* §2.2 table: *"Total Debt 33.33%"*, *"Sum of a company's cash and interest-bearing securities 33.33%"*. §3.4: *"MSCI's Sharia advisors will issue a periodic certification covering that period of review"* | The benchmark is screened on business activity AND on ratios, under an advisory committee that certifies each review. |
+| 3 | Qadi, Sharma and Medda, "From Binary Screens to Continuous Compliance", UCL, arXiv:2512.22858v2, 11 March 2026 (full text) | Below A: an unrefereed preprint with no seller. It shapes; it does not decide. | §II.A *"Despite a shared objective, these standards are far from harmonised."*; *"MSCI's Islamic Index Series also uses total assets but with differentiated thresholds"*; the AAOIFI SS21 rule as it reports it: *"interest-bearing debt and interest-bearing deposits must each not exceed 30% of the firm's market capitalisation"*; §II.A.1 the denominators, liquidity treatment and averaging windows *"produce materially different compliance universes"* | **AGAINST** treating any one provider's label as THE verdict. MSCI's total-assets denominator is not AAOIFI's market-cap one. |
+| 4 | Derigs and Marzban 2008, IJIMEFM 1(4):285-303 (**ABSTRACT ONLY**, paywalled) | A, peer-reviewed; no replication found | *"for every index there is a substantial number of assets which are specified as halal or haram ... but classified the opposite way for other indexes"* | **AGAINST**, the same point on 2008's screens and the S&P 500. It agrees with #3. |
+
+**What the sources settle, and what they do not.**
+* **Settled at B (two sellers, each about its own product, and consistent with our
+  own IBKR record):** ISUS is the MSCI USA Islamic fund, screened by business
+  activity and ratios, with a Sharia panel at the fund and an advisory committee at
+  the index. The register's basis, *"conventional unscreened S&P 500 UCITS fund"*,
+  is false.
+* **Not settled, and not claimed:** that MSCI's screen satisfies AAOIFI. #3 says
+  the denominators differ (total assets against market capitalisation), and #4 says
+  providers' universes disagree. **This is why the honest word stays SCREENED and the
+  eligibility registry's DR02 condition (an appointed Sharia authority) is untouched
+  by any option.** AAOIFI SS21's own text is members-only and was not read; the
+  30% is quoted only as #3 reports it.
+* **The screen's own v1 method already decides at this level** (module
+  docstring): *"Issuer-certified funds PASS: funds whose issuer maintains a Sharia
+  supervisory board ... the screen defers to a named certification rather than
+  re-deriving it."* ISDU, the same fund, passes on that rule today.
