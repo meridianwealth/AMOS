@@ -107547,3 +107547,43 @@ FILES. `research/R-F192-ledger-nul-byte.md`. `adaptive_apex/governance/safe_comm
 *Dated note, 2026-11-19 (session amos-assistant) - CL-875 MOVED out of F194-SCREEN-KNOWN-CASES into its own cluster at Hussain's "yes" (relayed to the assistant by A10).* CL-875 (the GICS exclusion map is keyed on a pre-2023 taxonomy vintage and still read against 2023 codes; K04; vault row 20be093, logged by A10 through the door during CL-760) is a separate mechanism from F194's missing known-case test set, so it now founds F218-GICS-MAP-VINTAGE (tier 2; files adaptive_apex/compliance/ratio_screen.py, tests/test_instrument_screening.py). CLUSTERS and FAULT_CLASS lines fb6bf438 (HEAD-plus-mine blobs; CL-874 K00:design joins F21 in the same commit, vault b4ee7e2). Board: assignments.py move F194 -> F218, 2026-11-19. F218 is left unheld (pooled) under the standing release below. Tests: none run, a ledger note only.
 
 *Dated note, 2026-11-19 (session amos-assistant) - STANDING RELEASE, by Hussain's "yes" in the assistant session on 2026-11-19.* Any hand the door (tools/log_fault.py) assigns to amos-assistant may be released to the pool (assignments.py release) without a fresh ask, each release recorded in this ledger with its cluster and date. The assistant routes and does not build, so a hand left on it is held by no builder. Scope: hands assigned to amos-assistant only; it moves no ruling and no other session's hand. First uses pending: F14-VENDOR-FETCH-AND-TIME, and A11's two drafted faults once logged. Tests: none run, a ledger note only.
+
+## Addendum 1337 — F131 / CL-815 BUILT: the ratified declared-horizon rule (addendum 665) now holds a cell at T2, as condition (g), apart from R-CL517-2's (f); nothing held changes today; CL-869 logged (session A4, worktree wt-A4; 2026-11-19)
+
+**The hand.** F131-INTRADAY-HORIZON#7, CL-815, dispatched to A4 from batch B-6b (Hussain, 2026-11-18: "yes"). Rows: CL-815, plus CL-869, logged during the build.
+
+**Route (R4).** The row says: *"The ruled at-least-15-minutes horizon is read only for reason text, so nothing makes a cell wait at that horizon."* Its one reader is `adaptive_apex/research/fill_convention.py` `measured_latency_s`, which reads `horizon_rule` only to word a reason. The claim was answered at step 4 (the consumers): `runtime/execution_delay.py` `horizon_rule_state` writes the ruled verdict, and no verdict reads it. Addendum 674 had deferred the wiring as "its own act". The claim SURVIVES. R-CL517-2 (addendum 1057) is not the same wait: its (f) lifts once a delay is MEASURED, whatever the value, so a 15m or 1h cell on a venue measured SLOW reached T2, though addendum 665 says such a cell *"waits on faster execution"*.
+
+**Built (commit 95c90732).**
+- `fill_convention.horizon_wait_reason` and `interval_seconds` read the delay record's own verdict, at bar sizes of an hour or less:
+  - WAITS_ON_EXECUTION (a leg SLOW or UNMEASURED): the cell WAITS ON FASTER EXECUTION.
+  - HORIZON_RULE_APPLIES with a bar under 60 minutes: WAITING ON FINER DATA.
+  - JUDGED_AT_MEASURED_DELAY (R-F63-2): no wait.
+  - Over an hour, or a row with no interval (daily, the estate's reading): outside the rule.
+  - No record, no venue state, an unknown verdict word or an unreadable interval: it waits.
+- `promotion_judge.t2_promotion_gate` has a new condition (g) `g_declared_horizon_rule`. It defaults to None, so every other caller is unchanged.
+- `scripts/t2_live_run.py` passes `_horizon_wait_reason(sid)` at the one production gate call. The pass-row lookup is factored into `_pass_row_and_delay_record` for (f) and (g).
+- **What it does that the check does not require:** it carries the FAST branch (finer data), it fails closed on four unread states, and it keeps (g) apart from (f), so a hold names the rule that held it.
+
+**Measured on the live stores, 2026-11-19.** `data/live/execution_delay.json` (as of 2026-11-03): 0 orders, both venues WAITS_ON_EXECUTION. Of 1,146 judged 15m and 1h rows in `bg_failures.jsonl` and `bg_passes.jsonl`, none passed. The T2 hold set is the same before and after today. The gap is latent until a venue is measured.
+
+**Simulation.** `scripts/mc_cl815_horizon_wait.py` is GREEN on seeds 20261119 and 20261120 and on the fresh seed of the run day:
+- I1: 0 disagreements with addendum 665's table.
+- I2: a SLOW world's 15m and 1h cells are held 100% from n = 60.
+- I3: 4h and 1d are never held.
+- I4: a FAST world's 15m cell is held and its 1h cell released, 100% each.
+- Plants `--plant-ignore`, `--plant-lift-on-measure` and `--plant-fast-ignored` are all RED.
+- Stated limit, from the owner's ratified R-F63-1: below 29 orders a 30-minute venue reads BETWEEN, not proven slow, and is judged at its conservative delay. At n = 10 it is held in 42% of draws.
+
+**Tests.** `tests/test_cl815_horizon_wait.py`: 14 collected, 14 failed on HEAD (plants), 14 passed after. Focused (`tools/suite_time.py focused --run`): **774 collected, 774 passed**. Re-checked on 3f6c72f0 before landing: 91 of 91 across the new test file, `test_t2_promotion`, `test_cl517_intraday_family` and `test_fill_convention`.
+
+**Logged through the door: CL-869** (K09, F131, owned by A4; vault 76e53c6). `data/live/execution_delay.json` is refreshed by no loop: `scripts/measure_execution_delay.py` runs only by hand, and the judge, (f) and (g) trust it with no age check. Its class lines landed in id order behind the queue (commit 99cdacae).
+
+**Learn (step 23).** The commit route starved: 11 consecutive "HEAD MOVED" refusals while peers landed about once a minute, inside the ~70 s sync-and-import-check cycle. amos-assistant logged this as CL-874 (F21). It landed under a 3-minute hold, on the second try.
+
+RULINGS: none raised. One self-resolved reading, PROVISIONAL and IN FORCE as built (not presented: it has not had the four steps, per amos-assistant 2026-11-19): R-CL815-1, a cell's declared horizon is its BAR. A bar under 60 minutes is a sub-hour horizon, WAITING ON FINER DATA once its venue is FAST. Rejected: the recorded holding period, which would re-open CL-49 (a stored metric made a gate is a ruling); and a per-family declared horizon, which would be a new a-priori number. Bearing today: none, since no venue is FAST.
+
+LEFTOVERS: CL-869, the execution-delay record refreshed by no loop — `CL-869`
+LEFTOVERS: R-CL815-1 owes its four steps before it can be presented — `RULING CL-815`
+
+FILES. Build commit 95c90732: `adaptive_apex/research/fill_convention.py`, `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl815_horizon_wait.py` (new), `scripts/mc_cl815_horizon_wait.py` (new), `research/R-CL815-horizon-wait.md` (new), `artifacts/mc_cl815_horizon_wait.json` (new). CL-869: vault 76e53c6, class lines 99cdacae.
