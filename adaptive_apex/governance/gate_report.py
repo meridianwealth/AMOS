@@ -1139,6 +1139,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F193 (2026-11-19, A11, CL-748): one world's sealed plants, written into a tempfile.TemporaryDirectory
+    'scripts/mc_cl748_gate_measurement.py': {
+        'with open(os.path.join(plants, f"truth_{seed}.json"), "w", encoding="utf-8") as fh:':
+            "one world's planted truth, inside the tempfile.TemporaryDirectory arm M opens per world and removes; never a live store, never under artifacts/",
+        'with open(os.path.join(plants, f"manifest_{seed}.json"), "w", encoding="utf-8") as fh:':
+            "that world's manifest (the truth's hash), same scratch folder; never a live store, never under artifacts/",
+        'with open(os.path.join(plants, f"verdicts_{seed}.jsonl"), "w", encoding="utf-8") as fh:':
+            "that world's judged rows, same scratch folder; the gate's record goes through write_record; never a live store, never under artifacts/",
+    },
     # F10 R-CL845-P1 step 4 (2026-11-18, A8): E1's arm B, a research reader of Kraken's public book
     'research/data/R-CL845-P1/o5_read.py': {
         'with open(a.out, "w", encoding="utf-8") as f:':

@@ -1163,6 +1163,32 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(False, "no commit has yet carried the trailer - "
                                     "shadow until the first is read on its night"),
         can_shadow=True),
+    Registered(
+        _c("F193", "the break-test lens's skim and misclassification rates",
+           "CL-781 (I57 HC-LENS-RECORD; X24's lens ratified in addendum 602): the "
+           "lens is justified only above 6% skim and below 20% misclassification, "
+           "the record that measures both was read by nothing, and a section-25-"
+           "inadmissible row could be written and counted",
+           "HC.governance.lens_record (AMBER when a measured skim rate is below "
+           "the ratified skim threshold, a measured misclassification rate is "
+           "above its threshold, or the store holds a row section 25 does not "
+           "admit; SKIPPED, UNMEASURED, below the floor of 30)"),
+        ("HC.governance.lens_record",), (), 25,
+        (True, "tests/test_cl781_lens_record.py: a skim below 6%, a "
+               "misclassification above 20% and an inadmissible row each read "
+               "AMBER; the twin inside both bounds GREEN; below the floor and a "
+               "missing store UNMEASURED"),
+        (True, "the live reading of 2026-11-19: SKIPPED, UNMEASURED - 19 of 30 "
+               "prescribed items and 13 of 30 found faults over 3 tests, no row "
+               "inadmissible, the store unwritten since 2026-10-06"),
+        (True, "one receipt a night and one read of a 19-row file (milliseconds)"),
+        adjacent_by_hand=(True, "scripts/mc_breaktest_record.py: 600 stores, "
+                                "the rates as measurements against planted "
+                                "estimates and rewrites"),
+        prospective_by_hand=(False, "neither rate has reached its floor - "
+                                    "shadow until the first is read measured "
+                                    "on its night"),
+        can_shadow=True),
 )
 
 

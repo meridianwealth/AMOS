@@ -108,9 +108,18 @@ def newest_complete_seed(plants_dir: str, sound: bool = False) -> Optional[int]:
     and judged nothing (2026-10-05: seed 20261004 raised FileNotFoundError on
     192 of 192 cells, and the tally over it would have read every door as
     "came out more than one way" — a vacuous GREEN on a crashed harness)."""
+    seeds = complete_seeds(plants_dir, sound=sound)
+    return seeds[0] if seeds else None
+
+
+def complete_seeds(plants_dir: str, sound: bool = False) -> List[int]:
+    """Every seed `newest_complete_seed` would accept, NEWEST FIRST — one
+    reading of "complete" for every reader of the harness (F193 / CL-748:
+    H45's gate measurement reads as many sound seeds as its floor needs)."""
     seeds = []
+    out: List[int] = []
     if not os.path.isdir(plants_dir):
-        return None
+        return out
     for name in os.listdir(plants_dir):
         if name.startswith("manifest_") and name.endswith(".json"):
             try:
@@ -132,8 +141,8 @@ def newest_complete_seed(plants_dir: str, sound: bool = False) -> Optional[int]:
                 rows = _rows(v)
                 if rows and all(_raised(r) for r in rows):
                     continue
-            return seed
-    return None
+            out.append(seed)
+    return out
 
 
 def _rows(path: str) -> List[dict]:
@@ -146,15 +155,25 @@ def _rows(path: str) -> List[dict]:
     return out
 
 
-def tally(seed: int, plants_dir: str) -> Dict[str, object]:
-    """The reading from the files the harness wrote. Raises on a broken
-    seal (the truth's hash must match the manifest)."""
+def sealed_truth(seed: int, plants_dir: str) -> Dict[str, dict]:
+    """symbol -> its planted truth, read ONLY through the seal: raises
+    ValueError when the truth's hash does not match the manifest's."""
     manifest = json.load(open(os.path.join(plants_dir, f"manifest_{seed}.json"), encoding="utf-8"))
     truth_text = open(os.path.join(plants_dir, f"truth_{seed}.json"), encoding="utf-8").read()
     if hashlib.sha256(truth_text.encode("utf-8")).hexdigest() != manifest["truth_sha256"]:
         raise ValueError("the sealed truth does not match the manifest's hash")
-    truth = json.loads(truth_text)
-    by_symbol = {v["symbol"]: v for v in truth.values()}
+    return {v["symbol"]: v for v in json.loads(truth_text).values()}
+
+
+def verdict_rows(seed: int, plants_dir: str) -> List[dict]:
+    """The seed's judged rows as the harness wrote them, raised rows included."""
+    return _rows(os.path.join(plants_dir, f"verdicts_{seed}.jsonl"))
+
+
+def tally(seed: int, plants_dir: str) -> Dict[str, object]:
+    """The reading from the files the harness wrote. Raises on a broken
+    seal (the truth's hash must match the manifest)."""
+    by_symbol = sealed_truth(seed, plants_dir)
     rows = _rows(os.path.join(plants_dir, f"verdicts_{seed}.jsonl"))
     raised = [r for r in rows if _raised(r)]
     rows = [r for r in rows if not _raised(r)]

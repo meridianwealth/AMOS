@@ -706,6 +706,30 @@ def main() -> int:
     receipts.append(task_receipt(
         run_on, ".", shadow="HC.nightly.task_result" in in_shadow)[0])
 
+    # 6zl. F193 / CL-748 (2026-11-19): H45's gate measurement (ratified,
+    # addendum 222) was built and never called. One receipt per gate - the
+    # seven G1 doors, G1, KC4 and the final verdict - with its false-
+    # negative and false-positive rates over the newest sound sealed-plant
+    # seeds, as few as reach the ruled floor; SKIPPED below it. The truth is
+    # the PLANTS' (live cells carry none) and every receipt says so. A
+    # measurement is information: it never alarms (H45). Reads a few hundred
+    # rows; guarded so it never takes the nightly down.
+    try:
+        from adaptive_apex.health.gate_measurement import measurement_receipts
+        receipts.extend(measurement_receipts(run_on, "."))
+    except Exception as _exc748:                              # noqa: BLE001
+        print(f"H45 GATE MEASUREMENT ({run_on}): could not run - {type(_exc748).__name__}: {_exc748}")
+
+    # 6zm. F193 / CL-781 (I57 HC-LENS-RECORD, 2026-11-19): the break-test
+    # lens's skim and misclassification rates, each with its denominator,
+    # beside the two thresholds X24 ratified (read from
+    # config/delegation_interval.yaml); UNMEASURED below the floor of 30; the
+    # misclassification rate a LOWER BOUND; every section-25-inadmissible row
+    # named and never counted. One small file read. Born in shadow (H68).
+    from adaptive_apex.health.lens_record import lens_receipt
+    receipts.append(lens_receipt(
+        run_on, ".", shadow="HC.governance.lens_record" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

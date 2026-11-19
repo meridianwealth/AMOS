@@ -1,0 +1,46 @@
+{
+ "gate": "mc_cl748_gate_measurement",
+ "seed": 7,
+ "plants": [],
+ "arm_m": {
+  "worlds": 400,
+  "quoted": 302,
+  "within_3se": 302,
+  "within_share": 1.0,
+  "mean_signed_error": -0.0076,
+  "multi_seed_worlds": 302,
+  "multi_quoted": 302,
+  "multi_two_seeds": 302,
+  "one_seed_worlds": 98,
+  "one_seed_quoted": 0,
+  "I1": true,
+  "I2": true
+ },
+ "arm_l": {
+  "worlds": 400,
+  "injected": 191,
+  "order_identical": 400,
+  "admission_held": 400,
+  "I3": true,
+  "I4": true
+ },
+ "verdict": "GREEN",
+ "R24": {
+  "red": [
+   "--plant-all-families: TREND owed a pass by every family; I1 RED (the FN estimate is biased toward 1 - (p_t + p_r)/2)",
+   "--plant-one-seed-window: the window stops after one seed; I2 RED (FN never quoted)",
+   "--plant-count-all: admissible returns every row; I4 RED (an out-of-order PERFORMED counted)"
+  ],
+  "green": [
+   "the shipped plant_window / measure_gate and admissible / rates: I1-I4 hold"
+  ],
+  "same_path": "every arm drives the shipped functions over files written to a scratch folder; each plant changes one function on that path and nothing else",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day as an integer"
+  }
+ }
+}

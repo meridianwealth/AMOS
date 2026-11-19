@@ -67,6 +67,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -173,9 +174,36 @@ def _read(path) -> List[dict]:
 
 
 def append(path, row: Mapping) -> None:
-    """Append one row. The store is append-only by contract."""
+    """Append one row. The store is append-only by contract.
+
+    This writes WITHOUT the §25 order check; `record` is the door that
+    refuses, and is what a caller writing the estate's store should use.
+    """
     with io.open(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(dict(row), sort_keys=True) + "\n")
+
+
+#: The estate's one store of the record, relative to the tree's root
+#: (F193 / CL-781). It was first written 2026-10-06 (X07-EFFN) and every
+#: reader names it through this constant, never a second spelling.
+STORE_REL = os.path.join("data", "research", "break_tests.jsonl")
+
+
+def record(path, row: Mapping) -> None:
+    """Write one row THROUGH the §25 order check, under the store's lock.
+
+    F193 / CL-781: `check_order` existed and `append` never called it, so an
+    inadmissible row — a PERFORMED with no prescription, a second
+    prescription — could be written and then counted. Here the store is read,
+    the row is checked against it, and only then appended, all inside one
+    lock, so two writers cannot each pass the check against a store the
+    other is about to change. A refusal raises BreakTestRecordMisuse and
+    writes nothing.
+    """
+    from adaptive_apex.governance.locked_append import append_line, pair_lock
+    with pair_lock(path):
+        check_order(_read(path), row)
+        append_line(path, json.dumps(dict(row), sort_keys=True))
 
 
 def check_order(rows: Sequence[Mapping], new: Mapping) -> None:
@@ -217,6 +245,8 @@ class Rates:
     faults_found: int = 0
     misclassified: int = 0
     unmapped_catchers: Tuple[str, ...] = field(default_factory=tuple)
+    #: rows §25 does not admit, named and never counted (F193 / CL-781)
+    inadmissible: Tuple[str, ...] = field(default_factory=tuple)
 
     @property
     def skim_rate(self) -> Optional[float]:
@@ -252,11 +282,51 @@ class Rates:
             "list above 20% misclassification\n"
             "  NOTE: the misclassification rate is over DISCOVERED faults "
             "and is a LOWER BOUND on the true one"
+            + (f"\n  NOT COUNTED, §25 inadmissible: {len(self.inadmissible)} "
+               f"row(s): {'; '.join(self.inadmissible)}"
+               if self.inadmissible else "")
         )
 
 
+def admissible(rows: Sequence[Mapping]) -> Tuple[List[Mapping], Tuple[str, ...]]:
+    """(the rows §25 admits, in store order; the ones it does not, named).
+
+    F193 / CL-781: the rates were read over the whole store as if order did
+    not matter, so a PERFORMED sequenced BEFORE its own prescription — a
+    prediction registered after the run — was counted. Each row is checked
+    against the rows admitted before it, exactly as `record` checks it at
+    write time; a refused row is never counted and is named instead.
+
+    ORDER IS `seq`, the threaded parameter, never the file position (the
+    pinned invariant: the rates are order-independent given seq). At one
+    seq a prescription precedes its performance and its catches; rows with
+    no seq keep their file order, after every sequenced row.
+    """
+    rank = {PRESCRIBED: 0, PERFORMED: 1, CAUGHT: 2}
+
+    def key(pair):
+        i, r = pair
+        s = r.get("seq")
+        sequenced = isinstance(s, int) and not isinstance(s, bool)
+        return (0 if sequenced else 1, s if sequenced else 0,
+                rank.get(r.get("kind"), 3), i)
+
+    kept: List[Mapping] = []
+    refused: List[str] = []
+    for _i, r in sorted(enumerate(rows), key=key):
+        try:
+            check_order(kept, r)
+        except BreakTestRecordMisuse:
+            refused.append(f"seq {r.get('seq')} {r.get('kind')} {r.get('test_id')}")
+            continue
+        kept.append(r)
+    return kept, tuple(refused)
+
+
 def rates(rows: Sequence[Mapping]) -> Rates:
-    """Both rates over a whole store. Pure; no clock, no I/O."""
+    """Both rates over a whole store, counting only what §25 admits. Pure;
+    no clock, no I/O."""
+    rows, refused = admissible(rows)
     presc: Dict[str, dict] = {}
     for r in rows:
         if r.get("kind") == PRESCRIBED:
@@ -291,7 +361,8 @@ def rates(rows: Sequence[Mapping]) -> Rates:
 
     return Rates(prescribed_items=prescribed_n, skipped_items=skipped_n,
                  tests=tests, faults_found=found, misclassified=mis,
-                 unmapped_catchers=tuple(sorted(set(unmapped))))
+                 unmapped_catchers=tuple(sorted(set(unmapped))),
+                 inadmissible=refused)
 
 
 def rates_from_store(path) -> Rates:
