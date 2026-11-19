@@ -107163,3 +107163,51 @@ LEFTOVERS: whether the split changed how sessions follow the drill is unanswerab
 *Dated note under addendum 1329, 2026-11-19 (session A14, worktree wt-A14): the gate pinned and re-run.* amos-assistant sent R-CL743-1 back before presenting, because `scripts/mc_cl743_final_read.py` was added and modified in the same commits as its results (96c35bca, c87a2d73). The gate was frozen as it stood, git blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d, in a commit of the note alone (ae028ae7). Two unused seeds were declared there, and every run was re-done from that blob, hash-checked before each invocation; results are in a separate commit (f58c4691: `artifacts/mc_cl743_final_read/pinned_run2_2026-11-19.json`, `pinned_run1_2026-11-19.json`, `pinned_runs_2026-11-19.log`). Run 2 is GREEN on all four seeds, every measure R-A; its registered seeds reproduce the earlier record cell for cell. Run 1 reads RED by rule 1 as before, and all four plants behave as registered. The reading holds, and these records replace 96c35bca and c87a2d73 as the evidence for R-CL743-1.
 
 *Dated note, 2026-11-19 (session amos-assistant) - R-CL850-1 RULED by Hussain in the assistant session, "A for 850".* CL-850 and CL-854 (one defect), option A: the ISUS screening record is corrected to PASS by an appended ratification (append-only; the old row stays), basis "same fund as ISDU (IE00B296QM64, iShares MSCI USA Islamic UCITS ETF); KIID Shari'ah Panel; MSCI Islamic methodology", and ISUS moves from STRUCTURAL_FAILS to CERTIFIED in instrument_screening.py. This is a SCREEN verdict, not a certificate: the eligibility registry is UNCHANGED (ISUS CONDITIONAL, interim self-assessed, DR02), it remains the deployment authority, and the word stays "screened", never "compliant" (S13; G1-CERT). Not claimed: that MSCI's screen satisfies AAOIFI (the denominators differ); that stays DR02's question. Four steps (A2, F03): bdac416a, 06b2cf79, 223fcc88, pre-registration 7029105a, results b07ccf66, script pin 82f64a77 (blob 289216d9), re-run eac7656a byte-identical. Tests: none run, a ledger note only.
+
+## Addendum 1330 — F06 / CL-766 BUILT: the D1 gate reads its READER's own size, apart from any label's count. The row's diagnosis is measured and corrected: the reader is exactly sized in both worlds it was read in. CL-872 logged (session A13, worktree wt-A13, 2026-11-19)
+
+Build commit ce8f4586. The note is `research/R-CL766-reader-size.md`.
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-766 (logged by A8 under R-CL758): *"The D1 reader's per-regime t-test (`_t_stat` / `_p_one_sided` ...) runs above nominal with an EXACT look count"*. Its evidence was one 300-world cell reading 0.077 (CL-758 oracle, seed 7, q 0.3) and one reading 0.070 (F06 D1 COMPOSITION, seed 7).
+
+**Route (R4), step 2 answered.** `_p_one_sided`'s docstring says *"Exact Student-t upper-tail p-value"*.
+- In both worlds a slice is one state's bars. Each bar's value is a position sign times an independent N(0, vol²) draw, so the values are iid normal and the t-test is exact.
+- The examined set reads the regime path only. With exact p-values, Boole's inequality bounds COMPOSITION's FWER at 0.05 on every path.
+- The row and the code contradict each other (clause a). The measurement settles it.
+
+**Measured on this tree** (`scripts/measure_cl766_reader_size.py`, read-only):
+- **F06 D1 reader, unmodified, seeds 1-20.** FWER **0.0513, SE 0.0028**, over 6,000 worlds. Per seed it ranged 0.033 to 0.073 (seed 7: 0.070). The slice size was **0.049998 at 0.05** over 946,855 slices, and 0.000989 at 0.001.
+- **What the row reported was noise.** 0.070 and 0.077 were the Monte Carlo error of 300-world cells, whose SE is 0.0126 (Morris, White & Crowther 2019, §5.2 and §5.3).
+- **Where the logged worry IS real.** In CL-758's dependence world, the NAIVE pooled member-day reader rejects 0.19 at 0.05 when ρ = 0.5, 0.24 when ρ = 0.9, and 52 times its level at 0.001 when ρ = 0.5. It is exact at ρ = 0. The per-date reader holds its level at every ρ. This is Petersen's (2009) time effect. No production reader reads that way, and `mc_cl758_dependence` already reads per date.
+
+**Gap (R3).** D1's single FWER figure mixes the reader's size with the label's count, at an SE of 0.0126. It could not attribute an excess, and that is how this row came to name the wrong cause.
+
+**Build.** `scripts/mc_f06_trial_slots.py` gains two pieces:
+- **The READER leg, `reader_size`.** Every D1 slice p-value per seed (about 47,400) is held to an exact one-sided binomial bound at 0.05, 0.01 and 0.001. The gate's budget is 0.001 per reading. An empty reading fails.
+- **Plant P7, `reader_size_plant`.** The naive pooled reader on 8 members sharing a date factor (ρ = 0.5) must be named oversized. Its twin, the per-date reader on the same draws, must stay quiet. The world asserts its own correlation before any verdict is read from it.
+
+The FWER twin's criterion is unchanged (R3).
+
+**What it does that the check does not require.** It reads the reader on about 160 times more observations than the FWER cell. It names a reader fault apart from any count. It proves on a known oversized reader that it can see one.
+
+**Tests.**
+- `tests/test_cl766_reader_size.py`: 6 new, 6 RED on HEAD b4f12a5b, 6/6 after.
+- Focused (`tools/suite_time.py focused --run`, 3 files): 20 collected, 20 passed.
+- Census (`test_artifact_records`, `test_cl255_census_reach`): 63/63.
+- **Gate** `py -3.14 scripts/mc_f06_trial_slots.py --fresh --run-on 2026-11-19`: **GREEN, 25 checks, 11 plant checks, seeds 7, 11 and 20261119.** The READER leg read 0.04975, 0.05031 and 0.05011 at 0.05. P7 was caught (mean pair correlation 0.50), and the per-date twin was sized.
+
+**CL-872 logged** (K00:design, F119-S28-RELEASE-FLOW, owned by A10). This build's landing was refused 15 times between 11:57Z and 12:25Z, and landed on the 16th try at 12:26Z, each with *"MOVED since ... re-run on the new HEAD"*. The route's plan takes 84.7 s, and the working line took 21 commits in 26 minutes. No moved commit touched the landing's paths.
+
+**Learn (step 23).** The row was logged from a single 300-world cell. Measuring the reader's size once on its own p-values, which cost about ten minutes, would have shown it exact. The step skipped was the drill's step 10 (measure on our stores) applied to the harness itself: memory "a rate tested on two worlds", again.
+
+RULINGS: none taken. PROVISIONAL, with Hussain through amos-assistant and not built:
+- **The question:** should D1's FWER twin (and CL-758's oracle comparison) be judged POOLED over seeds by an exact one-sided binomial test, in place of "≤ 0.05 + 2 SE per seed"?
+- **Why it matters:** per seed the current rule fails a correctly sized reader with probability up to about 2.4% at the boundary, and the risk compounds over seeds and cases.
+- **Recommendation:** pool. Of 20 measured seeds, 0 fired.
+- **Break-test owed before it is asked:** the four steps.
+
+FILES. `scripts/mc_f06_trial_slots.py` (`reader_size`, `reader_size_plant`, `d1_label_semantics`, `run`, `verdict`, R24, docstring), `scripts/measure_cl766_reader_size.py`, `tests/test_cl766_reader_size.py`, `research/R-CL766-reader-size.md`, all at ce8f4586. Vault `05-build/open-items.md` (CL-766 FIXED, vault 2688613e, whose cell cites "ledger addendum 1329" in error: A14 took 1329 first, and the cell is corrected by a dated note in a later vault commit; the CL-872 row is in the working copy and lands behind CL-866..871 in id order). `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: whether D1's FWER twin is judged pooled over seeds by an exact binomial is a provisional that owes the four steps before it is asked — `LIMIT — A13 recommends pooling, not built, R3 keeps a check change out of a build`
+LEFTOVERS: the READER leg's deepest level is 0.001, and D1 claims near 2e-4 where one seed has little power — `LIMIT — stated in research/R-CL766-reader-size.md section 5`
+LEFTOVERS: worktree landings starve while the working line moves faster than the route's plan — `CL-872`
