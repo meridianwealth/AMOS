@@ -123,7 +123,33 @@ for a per-stream default: recorded here as a finding, value unchanged.
 
 ## 7. Research, graded
 
-*(Filled from the research leg's return; see section 7 when committed.)*
+A research leg ran on 2026-11-19. **WebFetch could not extract text from any PDF in
+this run**, so every source below is ABSTRACT-depth or secondary, and nothing here
+is decided on an A source read in full.
+
+| Grade / depth | Source | Quote | What it settles here |
+|---|---|---|---|
+| A, ABSTRACT only | Lo 2002, *FAJ* 58(4):36-52, https://ideas.repec.org/a/taf/ufajxx/v58y2002i4p36-52.html | "monthly Sharpe ratios cannot be annualized by multiplying by √12 except under very special circumstances" | The iid scaling of Sharpe's error is conditional. Its SE formula was NOT read in Lo |
+| Preprint, not A (nothing sold); SECONDARY for Lo | Benhamou, arXiv:1808.04233, App. A eq. 37 | "Var(SR̂) = 1/n + SR²/(2n) ... This is the result obtained by Lo 2002" | SE scales with n. "Span, not frequency" is the leg's algebra and is UNSOURCED here |
+| A (venue), ABSTRACT | Polakow & Gebbie, arXiv:physics/0601166 | "The breadth of a market provides a measure of the number of independent bets available to the investor." | Breadth is a correlation-reduced count, not N. No scaling formula |
+| A, ABSTRACT; **argues the other way** (related point) | Sneddon 2020, *J. Asset Mgmt* 21(7):626-635 | "All else equal, active managers should be more aggressive when return correlations are expected to be high, not low." | "Correlation always shrinks breadth" fails for forecast-driven books. It concerns asset returns, not strategy streams: transfer to our B is OPEN |
+| Preprint, not A, PRIMARY | Noguer i Alonso, arXiv:2606.12612, Thm 3.9 proof | "S_max² = μₑᵀΣ⁻¹μₑ"; Thm 4.7: max-diversification is tangency "if and only if all Sharpe ratios are equal" | With unequal Sharpes the book's Sharpe is sqrt(sᵀR⁻¹s), not s̄·sqrt(B_eff). The Σ=DRD substitution is the leg's algebra |
+
+NOT REACHED in full text, so NOT leaned on: Grinold 1989; Clarke, de Silva & Thorley
+2006 (JOIM 404); Ding & Martin 2017 (SSRN 403; its abstract carries no breadth
+sentence); Buckle 2004 (only "How to calculate breadth", J. Asset Mgmt 4(6), was
+found, and it was not fetched).
+
+**What the research does to the restatement.** No source read in full states the
+sqrt(B) scaling or its failure. The one structural result is that, when Sharpes are
+unequal, the book's Sharpe is sqrt(sᵀR⁻¹s) (preprint, plus algebra), and the B_eff
+form is exact only under equal Sharpes and a common rho. **That is the reason
+section 3's direct check was run in exactly that form, on our own streams:** it gives
+3.77 (optimal) and 3.57 (equal-risk) against the representative rank's 3.97. The
+restatement therefore rests on our own measurement (grade D, our stores), and the
+literature only shapes it. Lo's caveat (serial correlation breaks the iid error) is
+carried as a stated limit: the years figures assume iid per-stream returns, as M0's
+did.
 
 ## 8. Reconciliation — code, vault, research
 
@@ -136,7 +162,11 @@ for a per-stream default: recorded here as a finding, value unchanged.
   and **not true of the book** (D-c), because the premise moved a second time: the
   held book is no longer the traded universe. Cause: a STALE DOCUMENT (the done-when
   was written when `traded_universe` was the book).
-- **Research**: see section 7.
+- **Research** (section 7, abstract-depth only) agrees that breadth is a
+  correlation-reduced count, and adds that B_eff scaling is exact only at equal
+  Sharpes. The code's statistics carry no Sharpe vector. Cause of the gap: an
+  ASSUMPTION carried from M0 (equal per-stream Sharpe), now tested on our own
+  streams rather than assumed.
 
 ## 9. Measurement on our stores — the restated table
 
