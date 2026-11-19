@@ -239,3 +239,40 @@ deployment.
 STOP. The ratification is an operator ruling (`ratify()`), and the code change
 moves which verdict a fresh screen writes. **Both are PARKED for Hussain's ruling
 (R-CL850-1)**, asked through amos-assistant. Nothing is applied before he answers.
+
+## R-CL850-1, FOUR STEPS (amos-assistant, 2026-11-19: only four-step asks reach Hussain, one commit per step)
+
+The options section above was written before the split. It stands, and the four
+steps below are the record of the ask.
+
+### STEP 1 of four: each option broken ALONE on the live stores
+
+Script: `scripts/measure_cl850_isus_options.py --root <live tree>`. It is
+read-only: each option's ratification is appended IN MEMORY and folded by
+`instrument_screening.fold`. Output: `research/data/R-CL850/step1_options.json`.
+Stores read: the screening register (187 rows), the forward pool (49
+strategies), the merged universe, and `eligibility_registry.build_default_registry`
+(4 records: BTC-USD, SPUS, ISUS, XRP-USD).
+
+| Option | ISUS reads | Pool (49) | FAIL instruments | Contradictions with the eligibility registry |
+|---|---|---|---|---|
+| A ratify PASS | PASS | 49 PASS | 42 | **0** |
+| B ratify NEEDS_LOOKTHROUGH | NEEDS_LOOKTHROUGH | 48 PASS, 1 held (BH-ISUS-001) | 42 | 1: ISUS/ibkr CONDITIONAL vs NEEDS_LOOKTHROUGH |
+| C status quo | FAIL (false basis) | 48 PASS, 1 FAIL (BH-ISUS-001) | 43 | 1: ISUS/ibkr CONDITIONAL vs FAIL |
+
+**What breaks each, alone:**
+* **A** breaks nothing on the stores. Its limit is not a store break: the PASS rests
+  on B-grade issuer and index certification (step 2). It is a screen verdict, not a
+  certificate, and the DR02 condition stays on the eligibility record.
+* **B** breaks R4(a). The deployment authority carries ISUS CONDITIONAL, and the
+  screen would hold it. B also screens ISUS differently from ISDU, the same fund
+  (CERTIFIED PASS).
+* **C** breaks on the fact: the basis describes a different fund. It keeps the same
+  R4(a) contradiction as B, and it nominates SPUS, which is UK-blocked (PRIIPs).
+
+**A trap found and fixed in the measurement itself:** the first run showed BTC-USD
+and XRP-USD as NO_RECORD contradictions. That was my lookup's spelling. The
+eligibility registry spells them `BTC-USD` and the universe spells them
+`BTC-USD.CC`, and under the universe key both read PASS (`PASS-ratified`). The
+script tries both spellings. **Not a defect in the estate;** it is noted so a
+successor's own measurement does not raise it as one.
