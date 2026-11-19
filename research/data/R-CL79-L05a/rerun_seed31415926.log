@@ -1,0 +1,14 @@
+twin: void=False B-s pass=True guard green=True GREEN=True others_fail={'A': True, 'C': True, 'Cp': True, 'D': True}
+  kc1_risk_gate: worlds 20000 sign 7996 near 4077 diff 7996 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis4077 Cp:cov1.00/dis4077 D:cov1.00/dis3444
+  kc2_return_floor: worlds 20000 sign 8031 near 4085 diff 8031 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis0 Cp:cov1.00/dis0 D:cov1.00/dis1183
+margin: void=False B-s pass=False guard green=False GREEN=False others_fail={'A': True, 'C': False, 'Cp': True, 'D': True}
+  kc1_risk_gate: worlds 20000 sign 7996 near 4077 diff 7996 guard_moves 4077 A:cov0.00/dis0 B-s:cov1.00/dis4077 C:cov1.00/dis0 Cp:cov1.00/dis4077 D:cov1.00/dis669
+  kc2_return_floor: worlds 20000 sign 8031 near 4085 diff 8031 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis0 Cp:cov1.00/dis0 D:cov1.00/dis1183
+fold-all: void=False B-s pass=False guard green=True GREEN=False others_fail={'A': True, 'C': True, 'Cp': True, 'D': True}
+  kc1_risk_gate: worlds 20000 sign 7996 near 4077 diff 7996 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis0 C:cov1.00/dis4077 Cp:cov1.00/dis4077 D:cov1.00/dis3444
+  kc2_return_floor: worlds 20000 sign 8031 near 4085 diff 8131 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis24 C:cov1.00/dis14 Cp:cov1.00/dis31 D:cov1.00/dis1189
+sign-blind: void=False B-s pass=False guard green=True GREEN=False others_fail={'A': True, 'C': True, 'Cp': True, 'D': True}
+  kc1_risk_gate: worlds 20000 sign 7996 near 4077 diff 7996 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis4077 C:cov1.00/dis4077 Cp:cov1.00/dis4077 D:cov1.00/dis3444
+  kc2_return_floor: worlds 20000 sign 8031 near 4085 diff 8031 guard_moves 0 A:cov0.00/dis0 B-s:cov1.00/dis3400 C:cov1.00/dis0 Cp:cov1.00/dis0 D:cov1.00/dis1183
+VERDICT PASS
+wrote C:\dev\AdaptiveApex\wt-A8\artifacts\mc_cl79_l05a_step_basis_2026-11-19_seed31415926.json

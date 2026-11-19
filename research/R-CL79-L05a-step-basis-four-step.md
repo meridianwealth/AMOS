@@ -445,3 +445,53 @@ arms, quotas, plants and withdrawal conditions are those pre-registered at
 7dc858f4, unchanged. The results go in a SEPARATE later commit, and the run
 first checks that the gate's blob is the one pinned here. If the reading
 changes, that is the finding.
+
+### Correction 1a — two section labels in Correction 1 were wrong (2026-11-19)
+
+Checked against the PDF's own headings: the quote attributed to ~~§1.3~~ is in
+**§1.1** ("The problem setting and study objectives"), and the one attributed to
+~~§5 (conclusions)~~ is in the unnumbered **"Conclusions"** section. The quoted
+words are unchanged.
+
+### RE-RUN RESULTS on the pinned gate (2026-11-19) — the evidence for the ask
+
+Before running, the gate's working copy and its HEAD blob were both checked
+equal to the pinned blob **6269cd3e** (cff8423f). Then
+`--all --write --seed 31415926` and `--seed 27182818` were run. Artifacts:
+`artifacts/mc_cl79_l05a_step_basis_2026-11-19_seed31415926.json` and
+`..._seed27182818.json`. Console logs are in
+`research/data/R-CL79-L05a/rerun_seed*.log`. Quotas were met on both seeds
+(sign-crossed 7,996 / 8,031 and 8,079 / 8,037; near-comparator 4,077 / 4,085
+and 4,049 / 4,076), so the run is **not VOID**.
+
+The twin (no plant). Each cell is difference-arm coverage / disagreements
+with the oracle:
+
+| arm | KC1 s=31415926 | KC2 s=31415926 | KC1 s=27182818 | KC2 s=27182818 |
+|---|---|---|---|---|
+| A | 0% / 0 | 0% / 0 | 0% / 0 | 0% / 0 |
+| **B-s** | **100% / 0** | **100% / 0** | **100% / 0** | **100% / 0** |
+| C | 100% / 4,077 | 100% / 0 | 100% / 4,049 | 100% / 0 |
+| C′ | 100% / 4,077 | 100% / 0 | 100% / 4,049 | 100% / 0 |
+| D | 100% / 3,444 | 100% / 1,183 | 100% / 3,425 | 100% / 1,130 |
+
+The guard moved 0 verdicts on both seeds. Each plant read RED on both seeds:
+
+| plant | effect, s=31415926 | effect, s=27182818 |
+|---|---|---|
+| margin | guard 4,077, B-s disagrees 4,077 (C 0) | guard 4,049, B-s disagrees 4,049 (C 0) |
+| fold-all | B-s disagrees 24 of 100 forced | B-s disagrees 17 of 100 forced |
+| sign-blind | B-s disagrees 4,077 and 3,400 | B-s disagrees 4,049 and 3,292 |
+
+VERDICT PASS on both seeds. **The reading is unchanged from 00771e76**: B-s
+passes the pre-registered bar, A fails on coverage, C / C′ / D disagree, and
+every plant is seen.
+
+**Agreement:** (re-stated on the re-run) the store (step 1), the sources
+(step 2, Saltelli et al. 2019 now in full text and Saltelli & Annoni 2010 not
+used) and the simulation on the pinned gate with unused seeds agree on B-s.
+The one place they do not fully agree is carried as a printed limit: the
+contrary source's point is that the arm switch is a second input, which no
+one-step reading measures.
+
+**R-CL79-1 stands: B-s.**
