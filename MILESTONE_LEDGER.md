@@ -107263,3 +107263,48 @@ FILES. Build commit 7d58d6fc. `adaptive_apex/runtime/execution_record.py` (new),
 
 *Dated note, 2026-11-19 (session A12):* two LEFTOVERS lines of this addendum are struck and re-spelled without a semicolon, because the close splits an item on one and read each half untagged (`tools/handoff_check.py` pre-check, BAD L). Their content is unchanged.
 
+
+## Addendum 1332 — F02 / CL-79 BUILT as ruled: R-CL79-1 (L05.a) = B-s. The KC1/KC2 difference-arm door records are reported as a DECLARED STRUCTURAL count (the gate does not enter the arm; a step moves none of them) instead of WITHHELD, the declaration owned by the rule and proven against it with the gate moved (session A8, worktree wt-A8, 2026-11-19)
+
+**Asked for.** F02-GATES-THAT-CANNOT-FAIL, row CL-79 (re-clustered by addendum 1288 under Hussain's "yes", ledger note f33d2db7). Its one residue was ruling L05.a, raised at addendum 589 §9 and never answered: *"which ±1-step basis do the KC1/KC2 difference-scale arms use?"*
+
+**Ruled.** R-CL79-1 RULED B-s by Hussain, *"yes for cl79-1"* (amos-assistant's ledger note 5a50f593). It came after the four steps in research/R-CL79-L05a-step-basis-four-step.md:
+- step 1, 43800e60;
+- step 2, 5d94f4d9;
+- step 3, b223f7d0;
+- pre-registration 7dc858f4.
+
+The first ask was SENT BACK before presenting, because the gate had landed in the same commit as its results and two A sources were read at abstract depth only. It was redone in this order:
+- the gate pinned at cff8423f, blob 6269cd3e, with two unused seeds declared;
+- a fresh run, with results in 464cf43a: PASS, reading unchanged;
+- Saltelli & Annoni 2010 marked NOT USED, and Saltelli et al. 2019 read in full.
+
+**The finding the ruling rests on.** KC1's sign-crossed arm is `strategy > comparator`, and KC2's is `strategy >= 0`. Neither expression in `kill_criteria` contains `KC1_GATE` or `KC2_FLOOR`; addendum 130 ruled that a losing comparator is compared by difference. So a ±1 step of the gate moves none of these verdicts. The publisher printed them as WITHHELD, which reports a known zero as unknown. Measured on the live judged-row stores: 107 KC1 and 110 KC2 such records, all of which replay their stored state.
+
+**Built (0e1a3d3a).**
+- `adaptive_apex/strategy_testing/kill_criteria.py` gains `GATE_FREE_BRANCHES`, declared beside the expressions. KC1 and KC2 `sign_crossed` are gate-free. `BRANCH_RETURN_FLOOR` is deliberately NOT declared: its threshold reads the floor, and its record does not carry the floor it was written under, so it stays ABSENT.
+- `adaptive_apex/reporting/l_emitter.py` changes in two places:
+  - `door_replay` counts a record on a declared gate-free branch in `structural` and `structural_pass`. It never counts such a record in `step_absent`, and never folds it into the stepped figures.
+  - `_door_rows` prints the count with its reason and its limit: *"their verdict turns on the comparator's sign, which this line does not measure"*.
+- `tests/test_cl79_door_step_structural.py` is new, with 11 tests. It re-runs the SHIPPED comparisons with the gate moved one step each way. A ruling that gives a difference arm a gate-tied margin turns it RED. That is what the mechanism does that the check does not require: it holds the declaration to the rule, not to the printer.
+
+**Unchanged.** Every gate, threshold and verdict. The 0.05 step stays the C8b a priori figure. The legacy records are still read under the door's own table (L05 (b)).
+
+**Two pins and one gate invariant changed, each because it encoded the replaced behaviour (the addendum 589 §10 precedent).**
+- `tests/test_door_record_self_stating.py`: `test_the_publisher_reads_the_declared_comparison_not_a_table` and `test_the_publishers_counts_account_for_every_row`. Both failed first on the fix. They were edited by function identity, with the old assertion struck and a dated note. The file has 23 tests collected before and after.
+- `scripts/mc_door_record.py` `check_consumer` (I7). It failed first: CLEAN read *"183 records are on a foreign scale, the publisher withheld 0"*. The foreign records now split, with gate-free records matched against `structural` and the rest against `step_absent`. GREEN on seeds 20261005 and 4242, and all eight plants are still RED. The committed `artifacts/mc_door_record.json` is not rewritten.
+
+**Verification.**
+- New tests: on HEAD 9 failed (the plants) and 2 passed (the twins). With the fix, 11 of 11 pass.
+- Focused set: the 15 test files that touch `door_replay`, `kill_criteria` or the KC comparisons, plus the new file and the R-24 tests. Before: 235 collected, 234 passed, 1 skipped. After: 259 collected, 258 passed, 1 skipped.
+- Gate census (`test_artifact_records`, `test_cl255_census_reach`, `test_cl699_hermetic_aux`, `test_r24_two_way`): 76 passed.
+
+**Found on the way: CL-863** was logged through the door into F74-STANDING-REDS-UNOWNED (owner A6), vault 340f2c71, repo lines 9921530e. The R-24 (c) note ratchet is red again a day after CL-322, because nothing at landing refuses a nonconforming note and the four-step method lands step-1 notes before step 2.
+
+**Learn (step 23).** A correction of my own: the first ask landed the gate in the results commit, so drill step 13's simulation leg could not show the gate was fixed before it was scored. An mc_ gate is committed alone, after the pre-registration and before any scored run; the results follow in their own commit.
+
+RULINGS: CL-79 RULED by Hussain, *"yes for cl79-1"* (R-CL79-1 = L05.a, option B-s; ledger note 5a50f593). None raised.
+
+FILES. `adaptive_apex/strategy_testing/kill_criteria.py`, `adaptive_apex/reporting/l_emitter.py`, `tests/test_cl79_door_step_structural.py` (new), `tests/test_door_record_self_stating.py` (two pins), `scripts/mc_door_record.py` (I7), `scripts/mc_cl79_l05a_step_basis.py` (new, pinned cff8423f), `research/R-CL79-L05a-step-basis-four-step.md` (new), `research/data/R-CL79-L05a/` (new), `artifacts/mc_cl79_l05a_step_basis_2026-11-19*.json` (four records; the seed-31415926 and seed-27182818 pair is the evidence), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the verdict's sensitivity to the ARM SWITCH (the comparator's sign) is not measured by any one-step reading, and the published line says so — `LIMIT — a one-step reading measures one input, and the arm switch is a second`
