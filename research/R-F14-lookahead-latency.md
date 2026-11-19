@@ -4,11 +4,11 @@ Session A11, worktree wt-A11, 2026-11-19. Cluster F14-VENDOR-FETCH-AND-TIME (row
 CL-856, CL-858). Sent out by Hussain's word in ledger note fe8a297e: *"the lookahead-and-latency
 design research ... as a four-step investigation; no rule of it is ruled by this note."*
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Four steps, one commit each: (1) break every rule ALONE on our stores, (2) research at each break,
-full text and graded, (3) refine and recommend, (4) pre-register, then simulate. **This commit is
-step 1 only. It carries no recommendation.**
+full text and graded, (3) refine and recommend, (4) pre-register, then simulate. **Step 1 landed as d4a93269. Step 2 is added below it in its own commit. Neither carries a
+recommendation.**
 
 The eight candidate rules, as handed:
 
@@ -251,3 +251,117 @@ Two more readings from the same log:
 
 What step 1 did NOT measure: the Sharpe effect of any rule on any cell (step 4's, after a
 pre-registration); the arrival of an individual intraday bar; any order or fill delay.
+
+## Step 2 — the sources at each break, graded
+
+**How these were read.** Two research legs found candidates. Their quotes came through a fetch
+tool's extraction, so none was taken from them. Each source below was then downloaded whole
+(2026-11-19), its text extracted locally (`pdftotext`, or the page's own HTML), and every quote
+searched for in that text and read in its surrounding passage. A quote that was not found in the
+source's own text is not used. This is full text obtained and each quoted passage read in context;
+it is not a cover-to-cover reading of each paper, and the scope lines say what was not read.
+
+| # | Source | Grade | Read | Bears on |
+|---|---|---|---|---|
+| S1 | Croushore & Stark, "A Real-Time Data Set for Macroeconomists", Philadelphia Fed WP 99-4 (1999); the working paper of the 2001 J. Econometrics article | A | full text obtained; sections I, V, VI read at the quotes | B3, B2.6 |
+| S2 | Ljungqvist, Malloy & Marston, "Rewriting History", J. Finance 64(4), 2009 | A | full text obtained; abstract, introduction read at the quotes | B3.1, B3.2 |
+| S3 | Akey, Robertson & Simutin, "Noisy Factors", working paper (2023/2024) | A-pending (working paper) | full text obtained; introduction read | B3.4 |
+| S4 | Fama & French, "The Cross-Section of Expected Stock Returns", J. Finance 47(2), 1992 | A | full text obtained; section I.A read | B2.1 |
+| S5 | Akidau et al., "The Dataflow Model", PVLDB 8(12), 2015 | B (Google; sells Cloud Dataflow) | full text obtained; sections 1.3, 2.3 read | B2.2, B2.6, rule 1 |
+| S6 | Kulkarni & Michels, "Temporal features in SQL:2011", SIGMOD Record 41(3), 2012 | B (IBM; sells DB2) | full text obtained; section on system-versioned tables read | B3 |
+| S7 | Croushore, "Frontiers of Real-Time Data Analysis", Philadelphia Fed WP 08-4 (2008); a survey | A (secondary) | full text obtained; forecasting section read | CONTRARY, B3 |
+| S8 | Kurth, Eisler, Rej & Bouchaud, "Is Trend Still Your Friend?", arXiv 2607.01550 | B (preprint; two authors at Capital Fund Management, which sells trend funds) | HTML full text; section 4.1 read | CONTRARY, B2.4, B7.2 |
+| S9 | "Generative AI for Stock Selection", arXiv 2602.00196 | E (unreplicated preprint) | HTML full text; sections 3.2, 5.5 and Table 10 read | B2.4, B7.2 |
+| S10 | QuantConnect LEAN documentation, "Timeslices" and "Live Trading Reconciliation" | B (sells a backtest and live-trading platform) | both pages read at the quotes | B2, B7, B8 |
+| S11 | backtrader documentation, "Broker" | C (a tool's own specification; no measurement) | page read at the quote | B2.4 |
+| S12 | Zipline API reference, `BarData.history` | C (a tool's own specification) | passage read | B3.4 |
+
+**NOT USED, because not obtained in full text:** Perold (1988); Lo & MacKinlay (1990, already cited
+from its abstract in `contracts/origin_time.py`); Bailey, Borwein, López de Prado & Zhu (2014);
+Budish, Cramton & Shim (2015); Nagel (2012); Baron et al. (2019); Babbedge & Kerson (2019);
+Scholtus & van Dijk (2012); the S&P "Point-In-Time vs. Lagged Fundamentals" paper (the download
+returned a redirect page); Croushore & Stark (2001) and Croushore (2011) in their journal texts.
+Not carried from any earlier note.
+
+### What the full texts say, by break
+
+**B3 (overwritten cache, restatement) — the literature's name for it is the vintage.**
+- S1: *"We refer to each data set corresponding to the information set at a particular date as a
+  'vintage'"*, and *"Basing estimates of policy reaction functions on the latest version of the data
+  is likely to be misleading."* Scope: US quarterly macro aggregates. Not prices.
+- S2: across seven downloads of one vendor's database, *"between 6,580 (1.6%) and 97,582 (21.7%) of
+  matched observations are different from one download to the next"*, and *"3-day event returns to
+  upgrades average 3.02% on the 2007 tape but only 2.30% on the 2004 tape"*. Scope: analyst
+  recommendations, US equities, 2000-2007. The closest published analogue to our vendor's silent
+  restatement, and it is not price bars.
+- S6: the storage rule itself, *"any update or delete of a row must automatically preserve the old
+  state of the row before performing the update or delete."* A specification, no measurement.
+- S5 on a value that changes after it was first emitted: *"a retraction for the previous value will
+  be emitted first, followed by the new value"*. That is B2.6's two `observed_at`s, named.
+
+**B3.4 (back-adjustment).**
+- S3: *"the average HML return is 0.57% per year higher in the 2022 vintage than the 2005 vintage"*,
+  and *"The bulk of these changes cannot be explained by updates to the underlying raw data."* The
+  restatement there is the producer's METHOD moving, not the raw data. Scope: monthly factor files.
+- S12 states one convention: history *"adjusted for splits, dividends, and mergers as of the current
+  simulation time."* No measurement of the error of either choice was obtained.
+
+**B2.1 (no arrival stamp for history) — an imputed lag is accepted practice, with a known failure.**
+- S4: *"The 6-month (minimum) gap between fiscal yearend and the return tests is conservative"*, set
+  against a 90-day filing rule that *"on average 19.8% do not comply"* with (second-hand there, from
+  Alford, Jones & Zmijewski 1992, not fetched). The convention is: pick a lag at or beyond the
+  observed tail of arrival, not at its centre. Scope: annual accounting data. It covers WHEN a value
+  is seen; it does not undo a restated value.
+
+**B2.2, rule 1 (two times, whose clock).**
+- S5: *"Event Time, which is the time at which the event itself actually occurred"* and *"Processing
+  Time, which is the time at which an event is observed at any given point during processing within
+  the pipeline"*. Processing time is defined at a point IN A PIPELINE, so it is the reader's, not the
+  datum's: B2.2 in the source's own words.
+- S5 on trusting an estimate of arrival: watermarks *"are sometimes too fast, meaning there may be
+  late data that arrives behind the watermark."* An imputed arrival bound will sometimes be wrong
+  on the unsafe side; the source's remedy is to handle late data explicitly, not to assume none.
+
+**B2.4, B7.2 (does a day of delay matter on daily bars) — the sources DISAGREE.**
+- S9, Table 10 (2,500 US equities, daily, 2019-2024): Sharpe 1.88 at lag 0, 1.22 at lag 1, 0.58 at
+  lag 5 for the baseline; the paper says *"Lag 0 is not implementable due to timing constraints."*
+  One unreplicated preprint (E): a same-close reading overstated a next-day one by about a third.
+- S8, the contrary source (about 100 futures, daily, 1995-2025): *"Recomputing the PnL with positions
+  executed at the same day's close ... produces equally flat post-2008 returns, even without costs."*
+  There, removing the one-day lag changed nothing.
+- Our own stores sit between them: R-CL762's curves show capture at delay 0 against delay 1 falling
+  from 878 to 362 bps on one strategy and from 548 to 533 on another. The effect is per strategy,
+  which is step 1's B6.4 again.
+- S11 names the same-close fill: *"This is actually \*cheating\*, because the bar is \*closed\* and any
+  order should first be matched against the prices in the next bar"*.
+
+**B7, B8 (delayed fills, one reader).**
+- S10: *"To avoid look-ahead bias, you can only access data from before this Time Frontier."* and
+  *"In backtests, orders fill immediately. In live trading, they are sent to your brokerage and take
+  about half a second to execute."* and *"Algorithms usually perform differently between backtesting
+  and live trading over the same time period."* A vendor with ONE code path for both still lists
+  data and fill differences; one reader does not by itself make the two agree. The half second is
+  the vendor's statement, not a measurement.
+
+**The contrary reading on vintages (S7, and inside S1 and S2).**
+- S7: *"sometimes such a difference in the data matters, but other times it makes no difference"*,
+  and *"the predictability of revisions may be small relative to the forecast error."*
+- S1: *"the vintage of the data set doesn't matter very much, at least at lower frequencies."*
+- S2: *"the three tests we examine are generally not overturned directionally across the tapes"*.
+- Read together: restatement moves MAGNITUDES more reliably than it flips CONCLUSIONS. Whether it
+  flips a pass or a fail at our gates is not answered by any source; it is step 4's to measure.
+
+### What step 2 changes against step 1
+
+1. **Rule 6 has no source.** Neither leg found a "latency budget" as a published practice for bar
+   strategies, under that name or another. B6 stands on our own stores and CL-762 alone.
+2. **No source measures our case**: daily or intraday price bars that arrive hours late and are
+   silently restated by a vendor. S2 is the nearest and is about recommendations. The vintage log
+   measured in step 1 is the only evidence on it, here or (as far as two legs found) in print.
+3. **The imputed lag of B2.1 has a pedigree and a rule of thumb** (S4: conservative, beyond the
+   tail), and a named failure (S5: an arrival estimate is sometimes too fast).
+4. **Step 1's B2.3 ("nothing moves on daily next-close") is consistent with S8 and not with S9.**
+   The sources do not settle it; the size is strategy-specific.
+5. **The 498 future-stamped vintage rows of 1.9 are routed** (R4 step 2, the code's own comment):
+   `market_data.py:560-561` names *"the frozen, committed list of the rows the old shared-folder key
+   (CL-483) wrote"*, ruled under CL-686 (ledger 0266d802). Known residue, not a new fault.
