@@ -226,6 +226,30 @@ TIMEOUT.**
   - mc_f69_ghost_identity: I4 "live" FAIL on the live process list, likely ENV.
 - The 41 no-signal, 8 needs-args and 54 ungated entries were not read further.
 
+**Inventory, 2026-11-19 02:08-02:25Z: CONDITION HOLDS.**
+- Writes into the release: none.
+- Git subprocesses: tester and alerts.
+- Live-direct reads: tester, venue_fees, alerts, bar_loop, fill_capture,
+  major_cost.
+- Never ran: none.
+- shared_watch exited 2. That is the tool's missing `--once`, the same reading
+  addendum 1130 accepted for b88fad4.
+- Record: `artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json`.
+
+**GO / NO-GO (A4's recommendation): GO for an `--interim` adoption of
+r20261118-9af1181, the reds accepted BY NAME.**
+- Build, verify and inventory all hold.
+- The 7 code-red nodes are test-side, and both causes are fixed at head.
+- The 22 other NEW nodes are ENV.
+- 44 of the 48 MC reds were already red in promotion seq 14. The 4 unattributed
+  ones (cl472, f04_shape_map, f28_live_path, f69_ghost_identity) must be named
+  in the ruling.
+- The alternative is a rebuild at head (fb23df83 or later). It carries CL-831,
+  the CL-848 class, A6's gate repairs, cl575, CL-845 and F21. It costs about 5
+  hours with the MC gates, or about 1 hour `--no-mc-gates`. It also re-runs the
+  same base suite, which now has a known hang and no deadline (CL-860).
+- **The choice is Hussain's, and adoption is his act.**
+
 ## 7. 24-hour smoke plan, after adoption
 
 | When | Check | Where | Rollback if |
