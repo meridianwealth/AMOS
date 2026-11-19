@@ -1,0 +1,61 @@
+{
+ "root": "C:/dev/AdaptiveApex/releases/r20261119-784e31a",
+ "arm": "N",
+ "digest": "499b9975a4064bf3",
+ "bars": 3279,
+ "trips": 0.07862570201519656,
+ "hermetic": true,
+ "g1_state": "PASSED",
+ "final": true,
+ "doors": {
+  "sample_sufficiency": [
+   "PASSED",
+   752.0,
+   711.6542335318629
+  ],
+  "parameter_plateau": [
+   "PASSED",
+   null,
+   null
+  ],
+  "regime_lag": [
+   "PASSED",
+   null,
+   null
+  ],
+  "cost_speed_limit": [
+   "PASSED",
+   0.04420637810605163,
+   0.25962902715608016
+  ],
+  "kc1_risk_gate": [
+   "PASSED",
+   1.3648636714306333,
+   1.0
+  ],
+  "kc2_return_floor": [
+   "PASSED",
+   0.7063551795093906,
+   0.5
+  ],
+  "kc3_fragility": [
+   "PASSED",
+   14.556289275375763,
+   12.970857780220696
+  ]
+ },
+ "held_perf": {
+  "n": 752,
+  "mean": 0.0009079525430053022,
+  "sd": 0.014681530638386025,
+  "sharpe": 0.06184318007220503,
+  "skewness": 0.0672485618751469,
+  "kurtosis": 10.14678763536889
+ },
+ "dev_perf": {
+  "n": 2255,
+  "mean": 0.000723114208134917,
+  "sd": 0.015601669223977719,
+  "sharpe": 0.04634851551804376
+ }
+}
