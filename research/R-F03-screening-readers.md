@@ -349,3 +349,33 @@ which is DR02's question and Hussain's.
 **Ordering consequence for this cluster:** CL-847, which holds strategies already
 admitted, lands only after this ruling. Under A it holds nothing today (step 1:
 49/49 PASS). Under B or C its first act is to hold BH-ISUS-001.
+
+### STEP 4 of four: pre-registered (7029105a), then run
+
+Script: `scripts/mc_cl850_isus_options.py` (R24 literal *"R-CL850-1 step 4, prereg
+7029105a"*). Output: `research/data/R-CL850/step4_result.json`. Two runs are
+byte-identical (**R0 holds**).
+
+| World | A | B | C |
+|---|---|---|---|
+| W1 (live register), held by the CL-847 hold | **none** | BH-ISUS-001 | BH-ISUS-001 |
+| W1, contradictions with the eligibility registry | **0** | 1 (ISUS/ibkr CONDITIONAL vs NEEDS_LOOKTHROUGH) | 1 (ISUS/ibkr CONDITIONAL vs FAIL) |
+| W2 (+ CL-844 quarantine, simulated on AMGN.US, DE.US, HON.US, SHEL.US, TTE.US), held | **HOLD-DE.US-1d** | BH-ISUS-001, HOLD-DE.US-1d | BH-ISUS-001, HOLD-DE.US-1d |
+| W3 (a fresh register), ISUS / ISDU | with A's code half: PASS / PASS | (no code half): FAIL / PASS | same as B |
+
+**P1 holds, P2 holds, P3 holds, P4 holds, R0 holds.** By the rule fixed before the
+run, **A stays recommended.**
+
+**What W2 adds:** under A the quarantine still bites. HOLD-DE.US-1d, the one pool
+strategy on the five instruments, is held, and only it, so A neither masks nor
+distorts a later quarantine. Under B and C, every quarantine would also sweep up
+the held instrument. W2 also measures the reach of CL-847: once built, the
+prepared quarantine holds exactly HOLD-DE.US-1d. Addendum 1326 recorded that as
+out of reach of an admission-only hold (*"needs its own suspend act"*).
+
+**Scenarios the research covered and the replay does not:** the MSCI-against-AAOIFI
+denominator question (step 2, source #3) cannot be replayed on our stores. We hold no
+issuer fundamentals for ISUS's constituents. It stays DR02's question, outside every
+option, and is not claimed. The E-grade experiment the research leg proposed is to
+screen ISUS's current holdings under both denominators. It is recorded as an E, not
+run.
