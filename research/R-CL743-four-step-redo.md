@@ -600,3 +600,25 @@ before anything is done about them:
   conditioning is honest only if the change did not alter who submits, which these worlds assume. And
   the `build_method` before rate is not constant. The disagreement is a scenario the worlds lack, not a
   result the worlds refute. The next section registers it before running it.
+
+## Step 1 again: the before window's constancy, measured (2026-11-19, after run 1; before-window data only)
+
+Run 1 named non-constancy as a scenario it lacked, so it is measured here before run 2 is registered.
+`research/data/R-CL743/step4b_constancy.py` writes `step4b_out.json`. It reads before-window sessions
+only, split at the build-method skill's landing, 625a62d3 at 2026-11-11T11:19:21Z.
+
+| before window | sessions (submitted) | `handoff_check` skip, submitters | `build_method` skip, all | `log_fault` skip, submitters | `record_ruling` skip, submitters |
+|---|---|---|---|---|---|
+| early (11-06 to 11-11 11:19Z) | 23 (17) | **12 / 17 = 71%** (Wilson 95%: 47% to 87%) | **21 / 23** | 4 / 17 = 24% | 14 / 17 = 82% |
+| late (11-11 11:19Z to 11-12) | 43 (37) | **1 / 37 = 2.7%** (Wilson 95%: 0.5% to 13.8%) | **1 / 43** | 12 / 37 = 32% | 32 / 37 = 86% |
+
+**What it breaks.** The pooled before rates that every option compares against are mixtures of two
+regimes for `handoff_check` (71% then 3%) and `build_method` (91% then 2%).
+- **Every option judged against the pooled before window is broken for these two measures.** That covers
+  the first read itself, O2, O3, O4 and R-B, and it is FDA's constancy assumption failing, measured. On
+  the first read: its `handoff_check` -13 points and its `build_method` 33% to 5% are both mostly the
+  skill's landing on 11-11, not the split (1239 D2 said this for `build_method`; it holds for
+  `handoff_check` too).
+- **R-A's correction must say this as well.**
+- **For `log_fault` and `record_ruling` the window is roughly constant** (24% to 32%, 82% to 86% among
+  submitters), and run 1's worlds stand for them.
