@@ -1189,6 +1189,30 @@ CHANGES: Tuple[Registered, ...] = (
                                     "shadow until the first is read measured "
                                     "on its night"),
         can_shadow=True),
+    Registered(
+        _c("F43", "R-TB-4's reach over the cells the sweep fitted",
+           "CL-873: the sweep's trusted-prefix fold "
+           "(data/loop_state/bg_trusted_prefix.json) was written every run and "
+           "read by nothing, so LENGTH_DISAGREES on 1,120 of 2,518 cells (CL-864, "
+           "the 4h/8h translation broken by CL-518) went unalarmed for 15 days",
+           "HC.data.trusted_prefix_reach (AMBER on any cell whose record and "
+           "series disagree - LENGTH_DISAGREES, RECORD_PREDATES_SERIES, "
+           "DECLARATION_EXCEEDS_DATA, BOUNDARY_UNSTATED - healthy count 0; AMBER "
+           "on the record absent or unreadable, UNMEASURED; legacy sidecar "
+           "states counted, not raised)"),
+        ("HC.data.trusted_prefix_reach",), (), 25,
+        (True, "the live record of 2026-11-19 reads AMBER: LENGTH_DISAGREES on "
+               "1,120 of 2,518 cells, the CL-864 instance"),
+        (True, "tests/test_cl873_trusted_prefix_reach.py: every cell reached, "
+               "some excluding a tail, reads GREEN; legacy RECORD_MALFORMED is "
+               "counted and not raised"),
+        (True, "one receipt a night and one read of a ~1.7 MB JSON file"),
+        adjacent_by_hand=(True, "tests/test_cl873_trusted_prefix_reach.py: "
+                                "each of the four disagreement states raises on "
+                                "its own; every unreached state is classified"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until the "
+                                    "benchmark catches one"),
+        can_shadow=True),
 )
 
 

@@ -563,6 +563,16 @@ def main() -> int:
     receipts.append(provenance_receipt(
         run_on, ".", shadow="HC.data.series_provenance" in in_shadow)[0])
 
+    # 6v2. F43 / CL-873 (2026-11-19): did R-TB-4 REACH the cells the sweep
+    # fitted? The loop's own fold (data/loop_state/bg_trusted_prefix.json)
+    # named 1,120 of 2,518 cells it could not reach for 15 days and nothing
+    # read it (CL-864). AMBER on any record/series disagreement or on the
+    # record going dark. Born in shadow (H68).
+    from adaptive_apex.health.trusted_prefix_reach import (
+        trusted_prefix_reach_receipt)
+    receipts.append(trusted_prefix_reach_receipt(
+        run_on, ".", shadow="HC.data.trusted_prefix_reach" in in_shadow)[0])
+
     # 6u. CL-20, the general form (2026-10-07, F20 / L14): has each of the
     # checker's OWN questions ever come out the other way — live, or under a
     # benchmark plant? UNPROVEN is named, never called broken; a GREEN streak
