@@ -1,0 +1,339 @@
+"""Has the PAPER BOOK gone silent? (F195 / CL-761, session A12, 2026-11-19.)
+
+THE GAP, NAMED BEFORE THE BUILD (R3). The forward engine writes a word for
+every strategy's every period (`testing/forward_exposure.py`, CL-63): ACTIVE
+(it saw bars and traded), QUIET (it saw bars, the rule gave no trade), WAITING,
+and three engine FAULTS, STALE, BLOCKED and STUCK. Nothing that raises read
+those words, and nothing compared the book's trading with its own history. The
+only related readings are whether the tester loop runs (`tester.loop.A1`) and
+whether its stores grow (`H32.tester.stage3_filling`); the activity feed shows
+the words and "decides nothing" (`alerts/activity.py`). So a book whose legs
+were all faulted, or whose rules had all stopped trading, read healthy for as
+long as the loop kept writing rows. Measured on the live store the day this
+was built: on 2026-10-29 34 legs read STALE and every reading above was green.
+
+WHAT THE ROW ASKED, AND WHY THIS IS NOT IT LITERALLY. The row asked for a
+reading on "a day with zero paper fills". Measured on the same store, the
+timing book traded on 17 of the 40 period days since 2026-10-06 (18 trades in
+370 exposed leg-days): a zero day is the book's NORMAL day, and a per-day
+alarm would fire most nights. The failure the row describes, a book that
+SILENTLY STOPS, is two different things, and this module asks each:
+
+  HC.paper_book.faults   the newest period's words: any leg in an engine fault
+                         (STALE, BLOCKED, STUCK) is named, with the engine's own
+                         reason; and a book whose newest period is older than
+                         the exposure vocabulary's own stale limit has stopped
+                         being stepped at all.
+  HC.paper_book.drought  the timing book's trailing run of exposed leg-days with
+                         no trade, against the book's OWN measured trade share,
+                         by the estate's existing quiet-run rule
+                         (`loop_stages.quiet_run_files`): the run files only
+                         when its chance under that share is below the same 5%
+                         bound. A rule whose signal path broke reads QUIET, so
+                         this is the reading that sees it.
+
+Both are AMBER only (R-12's rule for a new reading) and born in shadow until
+the detector gate adopts them. Whether either PAGES Hussain stays his, under
+the alert rules; nothing here reaches `alerts/rules.py`.
+
+R1 - BASES. No number here is new:
+  * the stale limit is `forward_exposure.STALE_AFTER_DAYS["default"]` (5 days,
+    chosen a priori there, UNRULED), used both for the book standing still and
+    for an ADMISSION GRACE: a leg whose first period is within that limit and
+    whose fault is the engine's "no bar has ever reached the engine since
+    admission" is counted as ADMITTING, not raised. Measured: the 34 STALE
+    words of 2026-10-29 to 10-31 were all that, the HOLD legs admitted on
+    10-29, whose first bar arrived on 11-02;
+  * the chance bound and the smoothing are `loop_stages.QUIET_BOUND` and
+    `quiet_run_files`'s Laplace share, MC-gated there
+    (`scripts/mc_loop_stages.py`) and re-gated for this stream in
+    `scripts/mc_cl761_paper_book.py`;
+  * hold legs are told apart by `reporting/trading_headline.HOLD_LEG_PREFIXES`:
+    a hold trades once, at entry, so its silence is its design and is not
+    counted in the drought.
+
+WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The row needed a zero-fill day
+noticed. This tells an engine fault from a quiet rule (the row's "no fill"
+covers both and they need different hands), judges silence against the book's
+own rate rather than a fixed day count, so it neither fires on the book's
+normal quiet days nor waits for a week it did not need, and names each faulted
+leg with the engine's reason.
+
+LIMIT, STATED. The drought reading is BOOK-level: one leg whose rule broke
+while its siblings trade is not seen here, because one leg's history (a trade
+every few weeks) is too short to say anything at a 5% bound. Trades cluster
+(they are not independent leg-days), which makes the rule fire somewhat more
+often than its bound says; the MC measures that rate on clustered worlds.
+
+DETERMINISM: `judge` is a pure function of the rows and `run_on`; no clock.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows
+from adaptive_apex.testing.forward_exposure import (
+    ACTIVE, EXPOSED, FAULTS, STALE, STALE_AFTER_DAYS, exposure_of, period_word)
+from adaptive_apex.reporting.trading_headline import HOLD_LEG_PREFIXES
+
+from .ledger import CheckReceipt
+from .loop_stages import QUIET_BOUND, quiet_run_files
+
+QUESTION_FAULTS = "HC.paper_book.faults"
+QUESTION_DROUGHT = "HC.paper_book.drought"
+QUESTIONS = (QUESTION_FAULTS, QUESTION_DROUGHT)
+TELEMETRY_REL = os.path.join("data", "tester", "telemetry.jsonl")
+
+#: The days a book may stand still, and the admission grace: the exposure
+#: vocabulary's own default stale limit, reused (see the docstring, R1).
+BOOK_STALE_DAYS = STALE_AFTER_DAYS["default"]
+#: The engine's own reason for a leg no bar has yet reached
+#: (`forward_exposure.classify_leg_step`).
+ADMISSION_REASON = "no bar has ever reached the engine since admission"
+#: How many faulted legs a receipt names before it counts the rest.
+NAMED_MAX = 6
+
+
+@dataclass
+class Period:
+    word: Optional[str]
+    #: leg key -> (status, reason) from the last cycle that carried the word
+    legs: Dict[str, Tuple[str, str]] = field(default_factory=dict)
+
+
+def _day(v) -> Optional[str]:
+    s = str(v or "")[:10]
+    try:
+        _dt.date.fromisoformat(s)
+    except ValueError:
+        return None
+    return s
+
+
+def periods(rows: Iterable[Mapping]) -> Dict[Tuple[str, str], Period]:
+    """{(strategy_id, period day): Period} from telemetry rows.
+
+    T1 writes a period row every cycle, so a period is named by its most
+    informative word (`forward_exposure.period_word`, CL-545), and its legs'
+    reasons are taken from the newest cycle that carried that word."""
+    cycles: Dict[Tuple[str, str], List[Mapping]] = {}
+    for r in rows:
+        if r.get("shape") != "period" or not r.get("strategy_id"):
+            continue
+        d = _day(r.get("period_end"))
+        if d is None:
+            continue
+        cycles.setdefault((str(r["strategy_id"]), d), []).append(r)
+    out: Dict[Tuple[str, str], Period] = {}
+    for key, rs in cycles.items():
+        word = period_word([exposure_of(r) for r in rs])
+        legs: Dict[str, Tuple[str, str]] = {}
+        for r in rs:
+            if exposure_of(r) != word:
+                continue
+            e = r.get("exposure") or {}
+            for leg, v in (e.get("legs") or {}).items():
+                if isinstance(v, Mapping):
+                    legs[str(leg)] = (str(v.get("status")), str(v.get("reason") or ""))
+        out[key] = Period(word, legs)
+    return out
+
+
+def read_rows(root: str) -> Optional[List[dict]]:
+    """The telemetry's period rows, or None when the store is absent. Lines
+    that do not parse are skipped (their integrity is HC.row.parse's)."""
+    p = os.path.join(root, TELEMETRY_REL)
+    if not os.path.exists(p):
+        return None
+    out: List[dict] = []
+    with open(p, encoding="utf-8") as fh:
+        for raw in _jsonl_rows.lines(fh):
+            if '"period"' not in raw:
+                continue
+            try:
+                r = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(r, dict) and r.get("shape") == "period":
+                out.append(r)
+    return out
+
+
+def is_hold(strategy_id: str) -> bool:
+    return str(strategy_id).startswith(HOLD_LEG_PREFIXES)
+
+
+def _days_between(a: str, b: str) -> int:
+    return (_dt.date.fromisoformat(b) - _dt.date.fromisoformat(a)).days
+
+
+# ----------------------------------------------------------------- faults
+
+def judge_faults(ps: Mapping[Tuple[str, str], Period], run_on: str) -> dict:
+    """The newest period's engine faults, and whether the book stands still."""
+    if not ps:
+        return {"state": "UNMEASURED", "why": "no period row with a word on record"}
+    newest = max(d for _, d in ps)
+    first: Dict[str, str] = {}
+    for sid, d in ps:
+        if sid not in first or d < first[sid]:
+            first[sid] = d
+    behind = _days_between(newest, run_on)
+    faults: List[dict] = []
+    admitting: List[str] = []
+    words: Dict[str, int] = {}
+    for (sid, d), p in sorted(ps.items()):
+        if d != newest:
+            continue
+        w = p.word or "UNRECORDED"
+        words[w] = words.get(w, 0) + 1
+        if p.word not in FAULTS:
+            continue
+        bad = [(leg, s, why) for leg, (s, why) in sorted(p.legs.items()) if s in FAULTS]
+        if (p.word == STALE and bad
+                and all(s == STALE and why.startswith(ADMISSION_REASON) for _, s, why in bad)
+                and _days_between(first[sid], newest) <= BOOK_STALE_DAYS):
+            admitting.append(sid)
+            continue
+        faults.append({"strategy_id": sid, "word": p.word,
+                       "legs": [{"leg": leg, "status": s, "reason": why[:160]}
+                                for leg, s, why in bad]})
+    return {"state": "AMBER" if (faults or behind > BOOK_STALE_DAYS) else "GREEN",
+            "newest": newest, "behind": behind, "faults": faults,
+            "admitting": admitting, "words": words}
+
+
+# ----------------------------------------------------------------- drought
+
+def timing_days(ps: Mapping[Tuple[str, str], Period]) -> List[Tuple[str, int, int]]:
+    """[(day, exposed timing leg-days, of them ACTIVE)], oldest first. Holds
+    and periods that were not exposure (WAITING, faults, unrecorded) are not
+    counted: only an exposed period says anything about whether a rule trades."""
+    by: Dict[str, List[int]] = {}
+    for (sid, d), p in ps.items():
+        if is_hold(sid) or p.word not in EXPOSED:
+            continue
+        v = by.setdefault(d, [0, 0])
+        v[0] += 1
+        v[1] += 1 if p.word == ACTIVE else 0
+    return [(d, e, a) for d, (e, a) in sorted(by.items())]
+
+
+def judge_drought(ps: Mapping[Tuple[str, str], Period]) -> dict:
+    """The trailing run of exposed timing leg-days with no trade, judged by
+    `quiet_run_files` against the book's own trade share (the run included)."""
+    days = timing_days(ps)
+    exposed = sum(e for _, e, _ in days)
+    active = sum(a for _, _, a in days)
+    run = run_days = 0
+    since = None
+    for d, e, a in reversed(days):
+        if a:
+            break
+        run += e
+        run_days += 1
+        since = d
+    history = [True] * active + [False] * (exposed - active)
+    files = quiet_run_files(history, run)
+    p = (active + 1) / (exposed + 2)
+    chance = (1.0 - p) ** run if run else 1.0
+    if exposed == 0 or active == 0:
+        # A book that has never traded has no rate to fall from: the
+        # smoothed share never lets the rule file, and the receipt says so.
+        state = "UNMEASURED"
+    elif run == 0:
+        state = "GREEN"
+    elif files is None:
+        state = "UNMEASURED"
+    else:
+        state = "AMBER" if files else "GREEN"
+    return {"state": state, "exposed": exposed, "active": active,
+            "share": p, "run": run, "run_days": run_days, "since": since,
+            "chance": chance, "days": len(days),
+            "newest": days[-1][0] if days else None}
+
+
+# ----------------------------------------------------------------- receipts
+
+def _receipt(run_on, qid, outcome, detail, note, shadow) -> CheckReceipt:
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", (
+            "SHADOW - not adopted by the detector gate, so not raised; it "
+            "would read AMBER: " + detail)
+    return CheckReceipt(
+        run_on=run_on, checker="ALIVE", component_no=50,
+        component_label="Harness itself", question_id=qid, outcome=outcome,
+        seed=None, inputs_note=note + ("; shadow" if shadow else ""),
+        detail=detail)
+
+
+def faults_detail(f: dict) -> Tuple[str, str]:
+    if f["state"] == "UNMEASURED":
+        return "SKIPPED", "UNMEASURED - " + f["why"]
+    words = ", ".join(f"{k} {v}" for k, v in sorted(f["words"].items()))
+    parts = []
+    if f["behind"] > BOOK_STALE_DAYS:
+        parts.append(f"the book's newest period is {f['newest']}, {f['behind']} "
+                     f"days before the run (> {BOOK_STALE_DAYS}): the book is not "
+                     "being stepped")
+    if f["faults"]:
+        shown = "; ".join(
+            f"{x['strategy_id']} {x['word']}"
+            + (f" ({x['legs'][0]['reason']})" if x["legs"] else "")
+            for x in f["faults"][:NAMED_MAX])
+        more = (f" (+{len(f['faults']) - NAMED_MAX} more)"
+                if len(f["faults"]) > NAMED_MAX else "")
+        parts.append(f"{len(f['faults'])} strateg(ies) in an engine fault on "
+                     f"{f['newest']}: {shown}{more}")
+    adm = (f"; {len(f['admitting'])} admitting (no first bar yet, within "
+           f"{BOOK_STALE_DAYS} days of admission), not raised"
+           if f["admitting"] else "")
+    if parts:
+        return "AMBER", " | ".join(parts) + f". Words on {f['newest']}: {words}{adm}"
+    return "GREEN", (f"no engine fault on {f['newest']} ({words}){adm}; the "
+                     f"book was stepped {f['behind']} day(s) before the run")
+
+
+def drought_detail(g: dict) -> Tuple[str, str]:
+    base = (f"timing book: {g['active']} trade-days in {g['exposed']} exposed "
+            f"leg-days over {g['days']} period days (smoothed share "
+            f"{g['share']:.3f})")
+    if g["state"] == "UNMEASURED":
+        return "SKIPPED", ("UNMEASURED - " + base + "; the book has no trade on "
+                           "record to measure a rate from")
+    if g["run"] == 0:
+        return "GREEN", base + f"; it traded on its newest exposed day, {g['newest']}"
+    run = (f"no trade in the last {g['run']} exposed leg-days ({g['run_days']} "
+           f"period days since {g['since']}); chance of that under the book's own "
+           f"share {g['chance']:.3f}, bound {QUIET_BOUND:.0%}")
+    if g["state"] == "AMBER":
+        return "AMBER", (run + ": quiet beyond chance - the rules may have "
+                         "stopped trading. " + base)
+    return "GREEN", run + ": within chance. " + base
+
+
+def paper_book_receipts(run_on: str, root: str = ".",
+                        shadow: Sequence[str] = (),
+                        rows: Optional[List[Mapping]] = None) -> List[CheckReceipt]:
+    """The two receipts. `rows` lets a test hand its own; otherwise the live
+    telemetry is read. `shadow` names the questions not yet adopted."""
+    note = f"{TELEMETRY_REL} period rows"
+    if rows is None:
+        rows = read_rows(root)
+    if rows is None:
+        why = f"UNMEASURED - {TELEMETRY_REL} is absent"
+        return [_receipt(run_on, q, "SKIPPED", why, note, q in shadow)
+                for q in QUESTIONS]
+    ps = periods(rows)
+    out = []
+    o, d = faults_detail(judge_faults(ps, run_on))
+    out.append(_receipt(run_on, QUESTION_FAULTS, o, d, note,
+                        QUESTION_FAULTS in shadow))
+    o, d = drought_detail(judge_drought(ps))
+    out.append(_receipt(run_on, QUESTION_DROUGHT, o, d,
+                        note + "; holds excluded", QUESTION_DROUGHT in shadow))
+    return out

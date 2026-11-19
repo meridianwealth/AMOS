@@ -1,0 +1,206 @@
+"""MONTE CARLO gate for the silent paper book (F195 / CL-761, session A12, 2026-11-19).
+
+    py -3.14 scripts/mc_cl761_paper_book.py [--seed N] [--worlds N]
+                                            [--plant-no-grace | --plant-day-share]
+
+Runs the PRODUCTION judges, `adaptive_apex/health/paper_book.py` `judge_drought`
+and `judge_faults`, every night of synthetic books built in the live book's
+measured shape (data/tester/telemetry.jsonl, 2026-11-19: about 12 timing legs on
+a weekday and 2 at the weekend; 18 trades in 370 exposed leg-days, a share of
+about 0.05). A night's judgement sees only the periods up to that night.
+
+INVARIANTS (each threshold CHOSEN A PRIORI before the first run, stated here):
+  I1  independent healthy books (per leg-day trade share 0.02, 0.05, 0.10):
+      drought ONSETS (a night AMBER after a night that was not) at most 3 per
+      100 nights. A priori: under one a month for a book judged daily, inside
+      H31's three-a-week budget for the whole estate.
+  I2  regime-CLUSTERED healthy books (a two-state Markov rate, hot 2.5x and
+      cold 0.2x the base, mean stay 10 days: overdispersed, the case the
+      research leg's zero-inflated source warns of): at most 6 onsets per 100
+      nights. A priori: twice I1's bound, because clustering is the known cost.
+  I3  a book whose rules STOP (share to zero from day 30): at least 95% of
+      stops filed within 21 days of the stop. A priori: three weeks, against
+      the weekly headline that would show it only at a week's end.
+  I4  engine faults: a leg STALE, BLOCKED or STUCK past the admission grace
+      is named on 100% of worlds; a leg admitted and STALE "since admission"
+      within the grace is never raised (0%); a book whose periods stop is
+      raised once it is more than 5 days behind, and not before.
+  All four are checked again on a fresh seed.
+
+R-24 two-way ratchet: the plants below must turn the gate RED and the twin
+(no flag) must stay GREEN.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import os
+import random
+import sys
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _ROOT)
+
+from adaptive_apex.health import paper_book as pb          # noqa: E402
+
+R24 = {
+    "red": [
+        "--plant-no-grace: the admission grace is removed (BOOK_STALE_DAYS "
+        "read as -1 for it), so a leg STALE 'since admission' on its first "
+        "day is raised. I4 goes RED - the 2026-10-29 false alarm the grace "
+        "was built against.",
+        "--plant-day-share: the drought is judged against a run of DAYS with a "
+        "per-leg-day share, the unit error the research leg named (a day "
+        "holds ~12 leg-days). I1 goes RED.",
+    ],
+    "green": [
+        "the same gate, the same worlds and seed, no flag: I1-I4 OK, exit 0. "
+        "The twin differs from each plant by one substituted attribute.",
+    ],
+    "same_path": (
+        "`paper_book.judge_drought` and `paper_book.judge_faults` over "
+        "`paper_book.Period` maps built night by night; a plant swaps one "
+        "module attribute and restores it in a finally block, so plant and "
+        "twin read the identical worlds from the same seed."
+    ),
+    "seeds": {"fixed": [20261119], "fresh": "--seed, any value the caller gives"},
+}
+
+START = dt.date(2026, 1, 5)            # a Monday; the calendar only sets weekends
+DAYS = 90
+WARM = 10                              # nights before judging starts (a new book)
+
+
+def _legs_on(day: dt.date) -> int:
+    return 2 if day.weekday() >= 5 else 12
+
+
+def book(rng: random.Random, share: float, *, clustered: bool, stop_at=None):
+    """{(sid, day): Period} for a timing book; QUIET or ACTIVE per leg-day."""
+    ps = {}
+    hot = rng.random() < 0.5
+    for i in range(DAYS):
+        day = START + dt.timedelta(days=i)
+        if clustered and rng.random() < 0.1:
+            hot = not hot
+        p = share * (2.5 if hot else 0.2) if clustered else share
+        if stop_at is not None and i >= stop_at:
+            p = 0.0
+        for leg in range(_legs_on(day)):
+            word = pb.ACTIVE if rng.random() < p else "QUIET"
+            ps[(f"S-{leg}", day.isoformat())] = pb.Period(word, {})
+    return ps
+
+
+def nights(ps):
+    days = sorted({d for _, d in ps})
+    for k, d in enumerate(days):
+        if k < WARM:
+            continue
+        yield d, {key: v for key, v in ps.items() if key[1] <= d}
+
+
+def onsets(ps) -> tuple:
+    n = alarms = 0
+    prev = False
+    for _, sub in nights(ps):
+        n += 1
+        now = pb.judge_drought(sub)["state"] == "AMBER"
+        alarms += 1 if (now and not prev) else 0
+        prev = now
+    return alarms, n
+
+
+def i1_i2(rng, worlds, clustered) -> float:
+    a = n = 0
+    for w in range(worlds):
+        share = (0.02, 0.05, 0.10)[w % 3]
+        x, y = onsets(book(rng, share, clustered=clustered))
+        a += x
+        n += y
+    return 100.0 * a / n
+
+
+def i3(rng, worlds) -> float:
+    hit = 0
+    for w in range(worlds):
+        share = (0.02, 0.05, 0.10)[w % 3]
+        ps = book(rng, share, clustered=False, stop_at=30)
+        stop = START + dt.timedelta(days=30)
+        for d, sub in nights(ps):
+            if d < stop.isoformat():
+                continue
+            if pb.judge_drought(sub)["state"] == "AMBER":
+                hit += (dt.date.fromisoformat(d) - stop).days <= 21
+                break
+    return 100.0 * hit / worlds
+
+
+def i4(rng, worlds) -> dict:
+    named = admitted_raised = early = late_ok = 0
+    for _ in range(worlds):
+        ps = book(rng, 0.05, clustered=False)
+        last = max(d for _, d in ps)
+        ps1 = dict(ps)
+        word = rng.choice(["STALE", "BLOCKED", "STUCK"])
+        ps1[("S-0", last)] = pb.Period(word, {"S-0": (word, "planted fault")})
+        named += pb.judge_faults(ps1, last)["state"] == "AMBER"
+        ps2 = dict(ps)
+        ps2[("HOLD-NEW", last)] = pb.Period(
+            "STALE", {"HOLD-NEW": ("STALE", pb.ADMISSION_REASON)})
+        admitted_raised += pb.judge_faults(ps2, last)["state"] == "AMBER"
+        d0 = dt.date.fromisoformat(last)
+        early += pb.judge_faults(ps, (d0 + dt.timedelta(days=5)).isoformat())["state"] == "AMBER"
+        late_ok += pb.judge_faults(ps, (d0 + dt.timedelta(days=6)).isoformat())["state"] == "AMBER"
+    return {"named": 100.0 * named / worlds, "admitted": 100.0 * admitted_raised / worlds,
+            "early": 100.0 * early / worlds, "late": 100.0 * late_ok / worlds}
+
+
+def run(seed: int, worlds: int) -> bool:
+    rng = random.Random(seed)
+    r1 = i1_i2(rng, worlds, False)
+    r2 = i1_i2(rng, worlds, True)
+    r3 = i3(rng, worlds)
+    r4 = i4(rng, worlds)
+    ok1, ok2, ok3 = r1 <= 3.0, r2 <= 6.0, r3 >= 95.0
+    ok4 = (r4["named"] == 100.0 and r4["admitted"] == 0.0
+           and r4["early"] == 0.0 and r4["late"] == 100.0)
+    print(f"seed {seed}, {worlds} worlds per invariant")
+    print(f"  I1 independent healthy: {r1:.2f} onsets / 100 nights (<= 3)  {'OK' if ok1 else 'FAIL'}")
+    print(f"  I2 clustered healthy:   {r2:.2f} onsets / 100 nights (<= 6)  {'OK' if ok2 else 'FAIL'}")
+    print(f"  I3 stop filed <= 21d:   {r3:.1f}% (>= 95)  {'OK' if ok3 else 'FAIL'}")
+    print(f"  I4 faults: named {r4['named']:.0f}%, admission raised {r4['admitted']:.0f}%, "
+          f"behind 5d raised {r4['early']:.0f}%, behind 6d raised {r4['late']:.0f}%  "
+          f"{'OK' if ok4 else 'FAIL'}")
+    return ok1 and ok2 and ok3 and ok4
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=REPLAY_SEED)
+    ap.add_argument("--worlds", type=int, default=150)
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--plant-no-grace", action="store_true")
+    g.add_argument("--plant-day-share", action="store_true")
+    a = ap.parse_args(argv)
+    orig_grace, orig_days = pb.BOOK_STALE_DAYS, pb.timing_days
+    orig_reason = pb.ADMISSION_REASON
+    try:
+        if a.plant_no_grace:
+            pb.ADMISSION_REASON = "\x00never matches"
+        if a.plant_day_share:
+            def per_day(ps):
+                return [(d, 1, 1 if x else 0) for d, e, x in orig_days(ps)]
+            pb.timing_days = per_day
+        ok = run(a.seed, a.worlds)
+    finally:
+        pb.BOOK_STALE_DAYS, pb.timing_days = orig_grace, orig_days
+        pb.ADMISSION_REASON = orig_reason
+    print("GREEN" if ok else "RED")
+    return 0 if ok else 1
+
+
+REPLAY_SEED = R24["seeds"]["fixed"][0]
+
+if __name__ == "__main__":
+    sys.exit(main())
