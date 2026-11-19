@@ -277,3 +277,33 @@ LEFTOVER rather than built on a reading with no exposure.
     gate alone would not have caught CL-864. The CLOCK-cut coverage is
     `tests/test_f43_resample_trust.py`, which resamples through the shipped
     `_clock_cut_hours` on three fixed seeds.
+
+---
+
+## Part 6 — CL-62, the venue calendars: the four steps (2026-11-19, asked by amos-assistant)
+
+### Step 1 — the options, measured on our stores
+
+`research/measure_f43_cl62_venues.py`, `artifacts/f43_cl62/step1_run1.json`. For each of the 49 daily and
+`_ohlcv` sidecars reading UNDETERMINED, the fetch moment (`observed_at`) is compared with the venue's
+published closing-auction end on the withheld bar's date.
+
+| suffix | files | fetched after the published end | fewest minutes after |
+|---|---|---|---|
+| `.KO` | 17 | 17 | 124 |
+| `.SW` | 17 | 17 | 725 |
+| `.PA` | 3 | 3 | 743 |
+| `.AS` | 4 | 4 | 576 |
+| `.CO` | 4 | 4 | 936 |
+| `.XETRA` | 4 | 4 | 723 |
+
+**Measured: every one of the 49 withheld bars had closed when it was fetched.** The withhold costs a
+closed bar on all of them and protects against nothing on today's stores.
+
+| option | what it does | on today's stores |
+|---|---|---|
+| O1 | register KRX at its published latest end, 15:30:30 Asia/Seoul; the rest keep the withhold | regains 17 closed bars, trusts 0 open bars |
+| O2 | register all six at the published "earliest" end plus an a-priori margin M | regains 49 for any M below 124 min; needs M, a NEW NUMBER |
+| O3 | keep all six on addendum 768's withhold (today) | regains 0, trusts 0 open bars |
+| O4 | register KRX at 15:30 with no random-end allowance | as O1 on today's stores; trusts an open bar if a fetch lands in the 30 s window |
+
