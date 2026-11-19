@@ -307,3 +307,20 @@ closed bar on all of them and protects against nothing on today's stores.
 | O3 | keep all six on addendum 768's withhold (today) | regains 0, trusts 0 open bars |
 | O4 | register KRX at 15:30 with no random-end allowance | as O1 on today's stores; trusts an open bar if a fetch lands in the 30 s window |
 
+### Step 2 — sources, quoted
+
+A research leg fetched these on 2026-11-19. The full table is in Part 3.
+
+| Grade | Source | Quote |
+|---|---|---|
+| A | KRX, global.krx.co.kr GLB0606010101T2 | "09:00~15:20 : Trading hours", "15:20~15:30 : Closing auction" |
+| A | KRX, GLB0602020202T6 | "Every periodic call auction is closed at the random time that KRX decides within 30 seconds from the closing point." |
+| A | SIX, trading-hours.pdf (valid 1 Oct 2026) | "Run Auction and Close (Random Time 2min)", Blue Chip row "17:20 17:30" |
+| A | Euronext, Trading Manual (28 Nov 2022) | "All uncrossings take place on a random basis over a time period specified in the Appendix." |
+| A | Deutsche Boerse, Xetra auction schedule | "Auctions have a random end. Times stated are the earliest times of the end of an auction." |
+| B | nordnet.dk (a broker; sells brokerage) | Copenhagen closing call "Afslutning kl. 16:59:30-17:00" |
+| A | AGAINST, Deutsche Boerse calendar page | "Trading on Xetra takes place from Mondays to Fridays from 9 until 17:30 CET": the closing call OPENS at 17:30; the price is set at 17:35 or later (parameters sheet) |
+
+Only KRX states a maximum. The other four A sources state an earliest time or a window with no
+stated bound.
+
