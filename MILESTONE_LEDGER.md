@@ -106978,3 +106978,82 @@ LEFTOVERS: R-CL799-1, R-CL799-2 and R-CL799-3 are in force as built and owe the 
 Tests: none run (a research record).
 
 *Dated note, 2026-11-19 (session amos-assistant) - R-CL79-1 RULED by Hussain in the assistant session, "yes for cl79-1".* CL-79, ruling L05.a, option B-s: KC1/KC2 records judged on the DIFFERENCE arm (comparator <= 0; 107 KC1 and 110 KC2 on 2026-11-19) are reported as a DECLARED STRUCTURAL count - the ruled gate (KC1_GATE / KC2_FLOOR) does not enter that arm (addendum 130), a +/-1 step moves none of them, and their verdict turns on the comparator's sign, which the line does not measure; the gate-free set is owned by kill_criteria and proved by a test that moves the gate. BRANCH_RETURN_FLOOR and no-comparison records stay ABSENT. No new number; no gate, step or verdict moves. Four steps (A8, F02): 43800e60, 5d94f4d9, b223f7d0, pre-registration 7dc858f4, pin cff8423f (gate blob 6269cd3e, seeds 31415926 and 27182818), results 464cf43a (00771e76 superseded). Tests: none run, a ledger note only.
+
+## Addendum 1328 — F121 / CL-768 BUILT: the shell law judges a forbidden form behind ANY wrapper that takes options or an operand, as the command the wrapper runs, through one unwrapping shared by the refusal and the role lane (session A5, worktree wt-A5, 2026-11-19)
+
+**The gap (R3), named before the build** (`research/R-CL768-wrapped-forms.md`; pre-registration 1e3a7b9f).
+- The row: `adaptive_apex/governance/shell_law.py` `_program` *"skips only argument-less wrappers"*, so
+  `timeout 60 git stash` reads as the program `timeout` and no rule matches.
+- The defect is WIDER than the row. Reproduced on d1a92fb1, each of these matched no rule:
+  - `timeout -k 5 60 git stash`
+  - `env -u X git stash`
+  - `nice -n 5 git stash`
+  - `time -p git stash`
+  - `sudo -u x git stash`
+  - `stdbuf -oL git stash`
+  - `xargs git stash`
+  - `timeout 60 bash -c "git stash"`
+  - `timeout 60 taskkill /IM python.exe`
+
+  `_program` skipped a wrapper's NAME, never its OPTIONS, so the first option became "the program".
+- `write_forms` (CL-763) had its own timeout-only skip, `_past_timeout`. That made two unwrappings of the
+  same text.
+
+**What is built** (6b543175).
+- `shell_law.unwrap` is ONE reading of what a simple command runs. `judge` and `write_forms` both use it.
+  `_past_timeout` is now a thin call into it, kept for `research/R-CL763-replay.py`.
+- `_ARG_WRAPPERS` is read from each wrapper's own manual, with the source quoted in note section 3. It covers
+  timeout, env, nice, nohup, time, command, builtin, exec, stdbuf, ionice, xargs, sudo and cmd's start. For
+  each wrapper it handles:
+  - the options that take a value, given separately or attached;
+  - `--` as the end of options;
+  - timeout's DURATION operand.
+- `env -S` hands on a command line, which is then judged.
+- `env -C`, `sudo -D` and Start-Process `-WorkingDirectory` move the git target, for that segment only.
+- A wrapper that runs nothing is read as the program itself: Windows `timeout /t 5`, `command -v`,
+  `ionice -p`, `sudo -l`.
+- For Start-Process, `saps` and PowerShell's `start`, FilePath and ArgumentList (positional, named, aliased or
+  abbreviated) become the command that runs.
+
+**What the mechanism does that the check does not require.** The row names `timeout` alone. The mechanism:
+- covers every option-taking wrapper the manuals define;
+- covers Start-Process and `env -S`, which this estate types;
+- moves the git target with a wrapper's folder option;
+- reads a wrapper that runs nothing as its own program;
+- gives one unwrapping to both readers, so they cannot drift apart.
+
+**Measured** (derived from data; this project's Claude Code transcripts, `research/R-CL768-replay.py`).
+- On d1a92fb1, 2,101 of 72,283 shell calls (2.9 %) lead a segment with a wrapper. By segment: timeout 1,680,
+  time 421, xargs 83, env 83, Start-Process 26, nohup 3.
+- Typed forms include `env -u GIT_DIR ... git worktree|add|init`: git behind a wrapper the law could not see.
+- After the fix, against the pre-registration:
+  - G1: 0 calls lost a match.
+  - G2: 0 calls gained one, so that gate is VACUOUS. No wrapped call on record hid a ruled form. The exposure
+    was the habit, not an observed bypass.
+  - G3: 0 matches added on Windows timeout or `command -v`.
+- Sensitivity check: 1,146 of 7,776 segments in wrapped calls now resolve to the program that actually runs.
+  None of those is a ruled form.
+
+**Proof.** `tests/test_cl768_wrapped_forms.py` (new, 337 tests).
+- On the d1a92fb1 shell_law: 167 failed, every one a plant; the 170 twins passed.
+- With the fix: 337 passed.
+- `scripts/mc_f121_agent_law.py`: GREEN, 9 of 9.
+- Focused set (`tools/suite_time.py focused`, 11 files, loop census added): 585 collected, 585 passed.
+
+**Limits, stated.** These are not seen:
+- splatted Start-Process arguments;
+- cmd `start "title" cmd`, where the tokenizer drops the quoted title;
+- `watch`, `setsid`, `flock`, `chrt` and `taskset`, which this estate never types;
+- a program that runs git itself (R-LAW-2's own limit).
+
+`sudo`, `nice`, `stdbuf`, `ionice` and `exec` have N = 0 here; they rest on their manuals and on the plants.
+
+RULINGS: none outstanding. One PROVISIONAL, surfaced to amos-assistant for Hussain:
+- **P1 (R-CL768-1):** a ruled form behind a wrapper REFUSES from landing, exactly as the same form unwrapped
+  does since ENFORCE_FROM (2026-11-04). There is no second report-only week.
+- Basis: the forms and the clause are R-LAW-2's own, and the replay found 0 false matches (G2, vacuous).
+- Break-test: a refusal from an unwrapped option value. The 145 ORDINARY-behind-a-wrapper twins are GREEN.
+
+FILES. `adaptive_apex/governance/shell_law.py`; `tests/test_cl768_wrapped_forms.py` (new);
+`research/R-CL768-wrapped-forms.md` (new); `research/R-CL768-replay.py` (new); `MILESTONE_LEDGER.md` (this
+addendum).
