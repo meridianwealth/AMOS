@@ -237,3 +237,44 @@ failure drops that part of the shrink, never the turn.
 | existing module duplicated | `gate_slots` / `locked_append` provide the lock primitive, and it is reused |
 
 **Agreement:** see the section of that name, appended after the build.
+
+## Results after the build (2026-11-19, appended; nothing above is changed)
+
+- **I1, I2, I3 (MC).** `scripts/mc_cl874_landing_turn.py` PASSES on seeds 874 and
+  20261119, FIFO and unfair. P3 lands every commit in one run with 0 refusals. The turn
+  wait p99 is 16.5-18.3 s at 1× and 36.4-57.1 s at 3× (budgets 60 s and 120 s). The P0
+  plant is RED: ledger first-run share 0.289, up to 13 runs.
+- **I4 (census equivalence).** In the replay over the newest 40 working-line commits
+  touching `.py` (`--replay 40`), the per-file and whole-tree censuses agree on 40 of 40.
+  **Limit, stated:** none of the 40 carried a census finding, so the replay shows only
+  that both readings agree on clean commits. The NEW-finding case is shown by the test
+  `test_per_file_census_equals_whole_tree_census_on_a_planted_finding`, which plants a
+  record writer and sees it refused.
+- **I5 (trimmed `lost_lines`).** 0 disagreements on the same 40 commits.
+- **I6 (re-measured W, same profiler and commits).**
+
+  | commit | plan | census | imports | ledger proof | total | budget |
+  |---|---|---|---|---|---|---|
+  | `.py` | 0.96 s | 0.21 s | 9.07 s | — | ~10.3 s | ≤ 16 s, met |
+  | ledger addendum | 2.39 s | — | — | 3.23 s | ~5.6 s | ≤ 10 s, met |
+
+  Both totals are before interpreter start.
+- **Plants.** `tests/test_cl874_landing_turn.py` has 12 tests, and all pass on the built
+  tree.
+  - `test_plant_two_landers_without_the_turn_one_is_refused_moved` reproduces the fault
+    on the route's own `plan`/`land`.
+  - Its twin, `test_twin_two_landers_inside_the_turn_both_land`, lands both.
+  - On a HEAD export carrying only the new module and the test, three route tests FAIL:
+    `..._takes_the_turn_...`, `..._refuses_when_the_turn_is_not_free` and
+    `..._names_an_outside_mover`. That is the fix being needed.
+- **Focused set** (`tools/suite_time.py focused --run` over the six changed paths):
+  602 passed, 0 failed, 0 skipped. Collected = 602, since no other outcome was reported.
+
+**Agreement:** the three legs agree. The code had no ordering, the research (K&R,
+2nd-hand) says optimistic validation starves and the remedy is a lock, and our own
+measurement and simulation reproduce the starvation and show the turn ends it.
+**Where they disagree:** a turn alone is not enough. The convoy literature (Blasgen) and
+our P1/P3u arms both say a lock held across a slow check diverges at load. That is why
+the shrink is part of the build and not a later improvement. The one external source
+that argues the other way, Agrawal et al. (restart wins at low utilisation), holds for
+the quiet hours. The turn costs a free lock about 0 s, so nothing is lost there.

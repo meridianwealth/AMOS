@@ -918,11 +918,29 @@ def census_regressions(repo: str, expected: str,
                        planned: Dict[str, Optional[str]]) -> List[str]:
     """Refusals: census findings the commit's tree has and HEAD's does not.
     `planned` is {path: new text, or None for a deletion}. Every finding HEAD
-    already carries is inherited and never refused."""
-    head_src = _tree_sources(repo, expected)
+    already carries is inherited and never refused.
+
+    F232 / CL-874: every census finding is a function of ONE file's text and
+    `gate_report`'s declarations (`record_writers`, `redirect_records` and
+    `in_place_writers` each judge one source at a time), so when the commit
+    leaves `gate_report` alone, `after - before` can differ only on the
+    commit's own files. Both sides are then read on those files alone (about
+    1 s, where the whole tree twice took 43 s inside the landing turn).
+    Findings on every other file appear identically on both sides and cancel,
+    which the whole-tree reading also did. A commit that changes `gate_report`
+    still reads the whole tree, because its declarations judge every file."""
     head_gr = show(repo, expected, GATE_REPORT)
     if head_gr is None or not census_relevant(planned):
         return []
+    if GATE_REPORT in planned:
+        head_src = _tree_sources(repo, expected)
+    else:
+        head_src = {}
+        for p in planned:
+            if p.endswith(".py") and not p.startswith(_OUT_OF_SCOPE):
+                txt = show(repo, expected, p)
+                if txt is not None:
+                    head_src[p] = txt
     new_src = dict(head_src)
     for p, txt in planned.items():
         if not p.endswith(".py") or p.startswith(_OUT_OF_SCOPE):

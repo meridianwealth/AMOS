@@ -249,12 +249,92 @@ def run(seed: int, plant_p0: bool, unfair: bool):
     return verdict
 
 
+def replay(n: int, repo: str = None) -> int:
+    """I4 and I5, pre-registered: on the newest `n` working-line commits that
+    touch `.py` (and not `gate_report`), the per-file census must refuse
+    exactly what the whole-tree census refuses, and the trimmed `lost_lines`
+    is compared with the untrimmed one, every disagreement printed."""
+    import collections
+    import difflib
+    import pathlib
+    root = repo or str(pathlib.Path(__file__).resolve().parents[1])
+    sys.path.insert(0, root)
+    from adaptive_apex.governance import commit_guard as CG
+    from adaptive_apex.governance import safe_commit as SC
+
+    def full_census(expected, planned):          # the census as it stood before CL-874
+        head_src = CG._tree_sources(root, expected)
+        head_gr = CG.show(root, expected, CG.GATE_REPORT)
+        new_src = dict(head_src)
+        for p_, t in planned.items():
+            if p_.endswith(".py") and not p_.startswith(CG._OUT_OF_SCOPE):
+                if t is None:
+                    new_src.pop(p_, None)
+                else:
+                    new_src[p_] = t
+        before = CG._violations(CG._load_gate_report(head_gr, root), head_src, root)
+        after = CG._violations(CG._load_gate_report(head_gr, root), new_src, root)
+        ran = ("in_place_writers", "ran", "")
+        if (ran in before) != (ran in after):
+            before = {v for v in before if v[0] != "in_place_writers"}
+            after = {v for v in after if v[0] != "in_place_writers"}
+        before.discard(ran)
+        after.discard(ran)
+        return sorted(after - before)
+
+    def untrimmed_lost(base, head, new):         # lost_lines as it stood before CL-874
+        if head is None or base == head:
+            return []
+        b, h = (base or "").splitlines(), head.splitlines()
+        added = collections.Counter()
+        for tag, _a, _b, j1, j2 in difflib.SequenceMatcher(None, b, h, autojunk=False).get_opcodes():
+            if tag in ("insert", "replace"):
+                added.update(ln for ln in h[j1:j2] if ln.strip())
+        have = collections.Counter((new or "").splitlines())
+        return [ln for ln, k in added.items() if have[ln] < k]
+
+    shas = SC.git(root, "log", "--format=%H", "-n", "400", "m14/kc4-spa-and-library-backtesting",
+                  "--", "*.py").stdout.split()
+    done = i4_bad = i5_diff = 0
+    for c in shas:
+        names = SC.git(root, "diff-tree", "--no-commit-id", "-r", "--name-only", f"{c}^", c).stdout.split()
+        if CG.GATE_REPORT in names or not CG.census_relevant(names):
+            continue
+        planned = {p_: CG.show(root, c, p_) for p_ in names if p_.endswith(".py")}
+        per_file = CG.census_regressions(root, f"{c}^", planned)
+        whole = full_census(f"{c}^", planned)
+        per_file_keys = sorted((r.split(":", 1)[0], "new" if ": a NEW " in r else "stale")
+                               for r in per_file)
+        whole_keys = sorted((name, kind) for _c, kind, name in whole)
+        same = per_file_keys == whole_keys
+        i4_bad += not same
+        for p_ in names:
+            if not p_.endswith(".py"):
+                continue
+            b_, h_, n_ = CG.show(root, f"{c}^^", p_), CG.show(root, f"{c}^", p_), CG.show(root, c, p_)
+            t, u = sorted(SC.lost_lines(b_, h_, n_)), sorted(untrimmed_lost(b_, h_, n_))
+            if t != u:
+                i5_diff += 1
+                print(json.dumps({"I5_disagree": c[:9], "path": p_, "trimmed_only": [x for x in t if x not in u][:3],
+                                  "untrimmed_only": [x for x in u if x not in t][:3]}))
+        print(json.dumps({"commit": c[:9], "files": len(names), "per_file": per_file_keys,
+                          "whole": whole_keys, "I4_same": same}), flush=True)
+        done += 1
+        if done >= n:
+            break
+    print(json.dumps({"replayed": done, "I4_disagreements": i4_bad, "I5_disagreements": i5_diff}))
+    return 0 if (done >= n and i4_bad == 0) else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, action="append")
     ap.add_argument("--plant-p0", action="store_true")
     ap.add_argument("--unfair", action="store_true")
+    ap.add_argument("--replay", type=int, help="I4/I5: replay the newest N .py commits")
     a = ap.parse_args(argv)
+    if a.replay:
+        return replay(a.replay)
     seeds = a.seed or R24["seeds"]["fixed"]
     allok = True
     for s in seeds:

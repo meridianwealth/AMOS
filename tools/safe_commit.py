@@ -189,6 +189,24 @@ def main(argv=None, repo: str = None) -> int:
         if heads:
             base = heads[0]
             print(f"base: {base[:9]} (the HEAD your claim recorded)")
+    if a.dry_run:                     # a dry run lands nothing and takes no turn
+        return _land(a, repo, estate, message, blobs, ledger, base)
+    # F232 / CL-874: one landing at a time. The turn is taken BEFORE the plan
+    # and held through every check and the CAS, so no route landing can move
+    # the line under this one (`adaptive_apex/governance/landing_turn.py`)
+    from adaptive_apex.governance import landing_turn as LT
+    try:
+        with LT.turn(repo, label=f"{a.session or '?'} safe_commit"):
+            return _land(a, repo, estate, message, blobs, ledger, base, in_turn=True)
+    except LT.TurnTimeout as exc:
+        print(f"REFUSED: {exc}")
+        print("Nothing committed.")
+        return 1
+
+
+def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: bool = False) -> int:
+    """Plan, check and land: `main`'s body from the plan on, run inside the
+    landing turn for a real run (F232 / CL-874) and outside it for a dry run."""
     try:
         untrack = list(a.untrack)
         if a.untrack_file:
@@ -290,6 +308,10 @@ def main(argv=None, repo: str = None) -> int:
         new = SC.land(repo, p, message, session=a.session)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
+        if in_turn and "MOVED" in str(exc):
+            print("  the line moved while this landing HELD the landing turn: the mover came "
+                  "from OUTSIDE the route (a plain git commit or a hand update-ref); "
+                  "HC.governance.commit_route names it")
         print("Nothing committed.")
         return 1
     wt_main = SC.working_tree_main(repo) if estate else None

@@ -366,10 +366,20 @@ def lost_lines(base: Optional[str], head: Optional[str], new: Optional[str]) -> 
     b = (base or "").splitlines()
     h = head.splitlines()
     added = collections.Counter()
+    # F232 / CL-874: the common head and tail are trimmed first (`align`'s
+    # rule): a line in them is in both files, so it was not ADDED. Untrimmed,
+    # this ran the whole ledger through difflib on every retry
+    lo = 0
+    while lo < len(b) and lo < len(h) and b[lo] == h[lo]:
+        lo += 1
+    hi = 0
+    while hi < len(b) - lo and hi < len(h) - lo and b[-1 - hi] == h[-1 - hi]:
+        hi += 1
+    bm, hm = b[lo:len(b) - hi], h[lo:len(h) - hi]
     for tag, _i1, _i2, j1, j2 in difflib.SequenceMatcher(
-            None, b, h, autojunk=False).get_opcodes():
+            None, bm, hm, autojunk=False).get_opcodes():
         if tag in ("insert", "replace"):
-            added.update(ln for ln in h[j1:j2] if ln.strip())
+            added.update(ln for ln in hm[j1:j2] if ln.strip())
     have = collections.Counter((new or "").splitlines())
     return [ln for ln, n in added.items() if have[ln] < n]
 
@@ -562,13 +572,10 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
             if truncated:
                 print(f"  {p}: more than {CG.MAX_HUNKS} changed hunks; only the "
                       "first were read for reverts")
-        a = r_ = 0
-        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
-                None, (head_txt or "").splitlines(), (new_txt or "").splitlines(),
-                autojunk=False).get_opcodes():
-            if tag != "equal":
-                r_ += i2 - i1
-                a += j2 - j1
+        # F232 / CL-874: the count goes through CL-755's trimmed `align`. The
+        # untrimmed diff took 55 s of a ledger addendum's 59 s plan (104k lines),
+        # inside the landing turn every other landing waits on
+        _eq, r_, a = align((head_txt or "").splitlines(), (new_txt or "").splitlines())
         touched, new = None, set()
         if p.endswith(".py") and new_txt is not None:
             try:
