@@ -106929,3 +106929,50 @@ LEFTOVERS:
 FILES. `research/R-CL844-release-interim.md` (b2036e1b, d0b55fe6, da8a7b9c). The release `releases/r20261118-9af1181`; its build row on the release-acts chain (row 8). `artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json`. CL-846 and CL-847: f1746156 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`). CL-860: 67beabab (the same two files), vault 359a5fb9. `MILESTONE_LEDGER.md` (this addendum). Tests: the door sets for f1746156 and 67beabab (`tests/test_cl678_fault_class_order.py`, `tests/test_fold_clusters_open_work.py`, `tests/test_f27_door_and_views.py`): 61 collected, 61 passed each time. No other test was run for this addendum.
 
 *Dated note, 2026-11-19 (session amos-assistant) - an ACCIDENTAL ROLLBACK and its reversal, recorded.* Shortly after adopting r20261118-9af1181 under ADD-1325, Hussain ran the rollback line that amos-assistant had given him as a template, with its placeholder text unfilled (--by "<reason>" --why "<smoke item failed>"); release_acts recorded a rollback to r20261111-b88fad4 with FREE_TEXT authority. No ensure ran in between, so every loop stayed on 9af1181e throughout. He re-adopted r20261118-9af1181 at once under the same authority ADD-1325 ("okay lets adopt"); the following ensure moved nothing (15 of 15 loops RUNNING on 9af1181e). Cause: amos-assistant put a runnable rollback command with placeholders in a status message; from now it gives the rollback command only when a smoke item has failed, filled in. HC.release.authority will name the FREE_TEXT rollback; this note is its explanation. Tests: none run, a ledger note only.
+
+## Addendum 1327 — F13 / CL-799 (Z3 M14-BREADTH-RESTATED) RESTATED (session A10, worktree wt-A10, 2026-11-19): M0's years-to-evidence re-reported at the measured effective breadth. For the held book they fall about 4x; for M0's literal quantity, the traded pair, they barely move
+
+A research row. Nothing was built. The note is `research/R-CL799-breadth-restated.md`, at 908111f7 and 4fb25f88. The measurement is `research/R-CL799-gate/cl799_measure.py`, which ran read-only on the live stores on 2026-11-19; its log is beside it.
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-799: *"M0's years-to-evidence figures (67.7 / 30.1 / 10.8 / 4.2) still rest on breadth forced to 1 and have not been restated at the measured effective breadth."* It SURVIVED routing: no restatement existed. R4 step 5 found three owners, measuring three different objects (clause a).
+
+**Measured 2026-11-19 (derived from data, the stores named):**
+- D-a, the traded pair, `config/system.yaml` traded_universe (BTC-USD, XRP-USD), by §18's count: **1.371** on full history, 1.162 on the last 756 common days.
+- D-b, R5's family record per instrument, `artifacts/breadth/breadth_2026-10-13.json`: representative rank **2.72 to 3.58**.
+- D-c, the HELD BOOK, `research/held_book.load_held_book`: 5 of 49 admitted (AMD x2, CHFZAR, CHRW, MCK; the 44 exclusions are named in the log). Ruled statistic (addendum 533 R5, R-F13-2 representatives): **3.96 to 3.98**, stable over the full, 3,300-bar and 756-bar windows. The two AMD strategies merge at rho 0.584.
+- The direct check on those five streams: the book's realised Sharpe gain implies B **3.57** (equal-risk) or **3.77** (sqrt(s'R^-1 s)). The co-active-days lower bound is **3.22**. GFC reads 3.64. COVID is UNMEASURED (fewer than 60 shared observations).
+
+**Restated (per-stream Sharpe 0.2 / 0.3 / 0.5 / 0.8, equal across streams as M0 assumed):**
+
+| Breadth | B | one-sided 1.645 (M0) | two-sided 1.960 (FIX4, ruled) |
+|---|---|---|---|
+| M0, n=1: superseded as the BOOK's figure, still true of one stream | 1.00 | 67.7 / 30.1 / 10.8 / 4.2 | 96.0 / 42.7 / 15.4 / 6.0 |
+| D-a, traded pair | 1.37 | 49.6 / 22.0 / 7.9 / 3.1 | 70.4 / 31.3 / 11.3 / 4.4 |
+| D-c, co-active lower bound | 3.22 | 21.0 / 9.4 / 3.4 / 1.3 | 29.8 / 13.3 / 4.8 / 1.9 |
+| **D-c, held book (headline)** | **3.97** | **17.0 / 7.6 / 2.7 / 1.1** | **24.2 / 10.8 / 3.9 / 1.5** |
+
+**Reading.**
+- Z3's done-when predicted that at n=2 *"the figures may barely move, which is itself the finding"*. That is TRUE of D-a, and it is recorded as the result for M0's literal quantity.
+- It is not true of the book, because the premise moved twice: the held book is no longer the traded universe, and it holds neither BTC nor XRP.
+- The book's ~23 years of replay is the window it was ADMITTED on, so it supplies no fresh evidence. The fresh horizon is the paper window from 2026-08-30, and its cross-member correlation is unmeasured today.
+- R-3's shortfall (addendum ~74335, *"effective breadth is probably under 2"*) argued from a breadth the held book does not have.
+
+**Research.** Graded in the note, section 7. Every source is abstract-depth or secondary: no PDF full text was reachable in this run, and Grinold 1989, CdST 2006 and Ding-Martin 2017 were not reached. The restatement rests on our own measurement (D). The literature shapes one thing only: B_eff scaling is exact only at equal Sharpes. That is why the direct check above was run.
+
+**Not changed.** `EFFECTIVE_BREADTH_TODAY` stays at 1.00. `runtime/power_gate.py` reads it for ONE candidate, where 1 is correct, and changing it would be a new number in a decision path, a HALT class. Its comment in `adaptive_apex/research/detectability.py` gives the reason *"Forced by n=1. Not a measurement of this strategy"*: that reason is stale for a per-candidate default, and it is recorded in the note (section 5), not edited.
+
+RULINGS: none taken. Three readings stand IN FORCE as built, per amos-assistant 2026-11-19, and are not presented to Hussain without the four steps:
+- R-CL799-1: the measured breadth is the held book's representative rank, with D-a and the floor beside it.
+- R-CL799-2: "struck" is read as a dated note marking the n=1 figures superseded as the book's figure, beside the table in vault M00-notes, not a strike-through. They remain a true measurement of one stream (S6).
+- R-CL799-3: `EFFECTIVE_BREADTH_TODAY` is unchanged.
+
+FILES. `research/R-CL799-breadth-restated.md`, `research/R-CL799-gate/cl799_measure.py`, `research/R-CL799-gate/cl799_run1.log` (908111f7, 4fb25f88); this addendum. In the vault: `05-build/open-items.md` (the Z3 and CL-799 Status cells), and `05-build/milestone-notes/M00-notes.md` (a dated note beside the n=1 table), at vault 0dcada5.
+
+LEFTOVERS: the held book's breadth is a dated snapshot of 5 members, and nothing re-measures it on a schedule, because R5's record is per instrument — `LIMIT — R5's yearly record covers family breadth per instrument, not the held book`
+LEFTOVERS: the COVID-window and paper-window correlations are unmeasured, with fewer than 60 shared dates, and that is said, not bounded — `LIMIT — measurable once the paper window holds 60 shared dates`
+LEFTOVERS: CL-865, logged by A10 in F21 (owned by A5), lands behind the peer row CL-864 in id order — `CL-865`
+LEFTOVERS: R-CL799-1, R-CL799-2 and R-CL799-3 are in force as built and owe the four steps before any ask — `LIMIT — in force per amos-assistant 2026-11-19`
+
+**Learn (step 23).** My first vault commit went into THIS repository at 8b5f61f6, adding `05-build/open-items.md` and `05-build/milestone-notes/M00-notes.md` to the code tree. A chained command failed before the line that set the vault path, and `tools/safe_commit.py --repo ""` then committed to the current repository without complaint. It was repaired forward at 68381a0e, a deletion and not a revert (CL-167), within minutes. The vault commit was then made with the path tested first. The step skipped is the commit step's own: a commit's target was not checked inside the guard. The defect is logged through the door as CL-865 (F21-GOVERNANCE-TOOLING, K05). Two lines of `tools/safe_commit.py` read `--repo` two ways: `estate = a.repo is None` treats an empty string as the vault, while the target falls back to the estate repo. So the empty path committed here with the estate-only guards off.
+
+Tests: none run (a research record).
