@@ -43,15 +43,21 @@ def _world(phi=0.6, A=0.004, H=5, trips=60, sigma=0.0, seed=1):
 
 # ── PLANTS ────────────────────────────────────────────────────────────────
 
-def test_plant_f28_block_records_a_measured_delay_dial():
+def test_plant_f28_block_records_the_measured_delay_curve():
+    # Four-step redo (c827779e): curve only. The sweep is MEASURED and its curve
+    # is on the record; the dial stays None with a TRUE basis, never "never
+    # measured".
     from adaptive_apex.research import delay_sweep as ds
     s, pm, dates, tpb = _world()
     rec = ds.record(s, pm, dates, warmup=5, trips_per_bar=tpb, cost=0.004,
                     interval="1d")
     f28 = cf.f28_block(capture_per_trip_bps=None, g1_doors=(), delay=rec)
-    assert isinstance(f28["delay_dial_bars"], float)
     assert f28["delay_sweep"]["state"] == "MEASURED"
+    assert len(f28["delay_sweep"]["curve"]) == 11
+    assert all(p["se"] is not None for p in f28["delay_sweep"]["curve"])
+    assert f28["delay_dial_bars"] is None
     assert "never measured" not in f28["basis"]["delay"]
+    assert "MEASURED" in f28["basis"]["delay"] and "no dial" in f28["basis"]["delay"]
 
 
 def test_plant_the_creation_judge_hands_f28_a_delay_sweep():
@@ -118,8 +124,8 @@ def test_noise_free_decay_crosses_where_the_truth_does():
 def test_an_edge_that_outlasts_the_sweep_is_a_censored_lower_bound():
     from adaptive_apex.research import delay_sweep as ds
     pts = [{"k": k, "capture": 0.05, "se": 0.001} for k in range(11)]
-    d = ds.dial(pts, 0.004)
-    assert d == {"bars": 10.0, "censored": True, "rule": ds.DIAL_RULE}
+    d = ds.dial(pts, 0.004, rule=ds.POINT)
+    assert d == {"bars": 10.0, "censored": True, "rule": ds.POINT}
 
 
 def test_a_curve_already_at_cost_reads_zero():
@@ -134,13 +140,16 @@ def test_isotonic_fit_is_non_increasing_and_pools_violators():
     assert fit == [5.0, 3.5, 3.5, 1.0]
 
 
-def test_the_rule_in_force_is_the_gates_choice_and_an_early_bound():
+def test_the_rule_in_force_is_curve_only_and_a_named_reading_still_computes():
     from adaptive_apex.research import delay_sweep as ds
-    assert ds.DIAL_RULE == ds.LOWER_BAND
+    assert ds.DIAL_RULE == ds.CURVE_ONLY
     pts = [{"k": 0, "capture": 0.010, "se": 0.002},
            {"k": 1, "capture": 0.006, "se": 0.002},
            {"k": 2, "capture": 0.003, "se": 0.002}]
-    assert ds.dial(pts, 0.004)["bars"] <= ds.dial(pts, 0.004, rule=ds.POINT)["bars"]
+    with pytest.raises(ds.DelaySweepUnmeasurable):
+        ds.dial(pts, 0.004)
+    lb = ds.dial(pts, 0.004, rule=ds.LOWER_BAND)["bars"]
+    assert lb <= ds.dial(pts, 0.004, rule=ds.POINT)["bars"]
 
 
 def test_record_never_raises_and_gates_nothing():
@@ -157,12 +166,19 @@ def test_the_sweep_length_by_interval(iv, k):
     assert ds.max_delay_for(iv) == k
 
 
-def test_the_dial_reaches_the_decay_monitors_profile():
+def test_the_decay_monitor_profile_reads_no_delay_dial_under_curve_only():
+    # T1 telemetry reads observed_delay_bars 1.0 by construction: a dial at or
+    # under it would read "delay crossed" every day (redo step 1, F1).
     from adaptive_apex.research import delay_sweep as ds
+    from adaptive_apex.research.forward_feedback import Telemetry, attribute
     from adaptive_apex.testing.forward_intake import profiles_from_passes
     s, pm, dates, tpb = _world()
     rec = ds.record(s, pm, dates, warmup=5, trips_per_bar=tpb, cost=0.004,
                     interval="1d")
     f28 = cf.f28_block(capture_per_trip_bps=None, g1_doors=(), delay=rec)
     profiles, _ = profiles_from_passes([{"strategy_id": "S-X", "f28": f28}])
-    assert profiles["S-X"].delay_dial_bars == f28["delay_dial_bars"]
+    prof = profiles["S-X"]
+    assert prof.delay_dial_bars is None
+    a = attribute(Telemetry("S-X", observed_delay_bars=1.0, observed_drawdown=0.01),
+                  prof.__class__(bad_luck_dial_drawdown=0.2))
+    assert a.cause != "delay crossed"

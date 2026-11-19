@@ -75,7 +75,16 @@ RULES = (POINT, ISOTONIC, LOWER_BAND)
 #: that is LOWER_BAND on both seeds (worst late 0.08 / 0.10; early up to 0.90).
 #: So the dial is a ONE-STANDARD-ERROR EARLY bound: the delay by which net
 #: capture may already be gone, never a point estimate of where it is.
-DIAL_RULE = LOWER_BAND
+#: ~~DIAL_RULE = LOWER_BAND~~ (struck 2026-11-19, same session, A5: Hussain sent
+#: the asks back for the four steps; the redo's fresh pre-registered gate,
+#: `scripts/mc_cl762_redo.py`, pre-registration 85981ce2, results c827779e, found
+#: the lower band reads a dial at or under 1.0 bar on up to 95% of draws whose
+#: true crossing is past 2 bars, which on T1's built-in 1.0-bar fill reads "delay
+#: crossed" every day; and NO reading of one strategy's curve is reliable at
+#: 17-264 round trips. Its pre-registered consequence is CURVE ONLY, in force at
+#: amos-assistant's GO pending Hussain's ruling on R-CL762-1.)
+CURVE_ONLY = "curve_only"
+DIAL_RULE = CURVE_ONLY
 
 #: The band of LOWER_BAND, in standard errors. CHOSEN A PRIORI (one standard
 #: error, the materiality line `fill_convention.MATERIAL_SE` uses).
@@ -177,6 +186,11 @@ def dial(points: Sequence[Mapping], cost: float, *, rule: str = None
     """The delay dial from a curve: ``bars`` (None never; censored at the
     sweep's end as a LOWER bound), ``censored``, and the rule that read it."""
     rule = rule or DIAL_RULE
+    if rule == CURVE_ONLY:
+        raise DelaySweepUnmeasurable(
+            "the rule in force is curve only: no reading of one strategy's "
+            "curve is reliable (research/R-CL762-four-step-redo.md); name a "
+            "reading to compute one")
     if rule not in RULES:
         raise DelaySweepUnmeasurable(f"unknown dial rule {rule!r}")
     caps = [float(p["capture"]) for p in points]
@@ -208,13 +222,22 @@ def record(series: Sequence, posmap: Mapping[int, object],
     try:
         pts = curve(series, posmap, dev_dates, warmup=warmup,
                     trips_per_bar=trips_per_bar, max_delay=k_max)
-        d = dial(pts, cost)
+        d = None if DIAL_RULE == CURVE_ONLY else dial(pts, cost)
     except Exception as exc:                            # noqa: BLE001
         return {**base, "state": "UNMEASURED", "dial_bars": None,
                 "reason": f"{type(exc).__name__}: {exc}"[:200]}
     c0 = pts[0]["capture"]
     for p in pts:
         p["retained"] = (p["capture"] / c0) if c0 > 0 else None
+    if d is None:
+        return {**base, "state": "MEASURED", "dial_bars": None,
+                "censored": None, "rule": CURVE_ONLY, "curve": pts,
+                "basis": (f"delay sweep 0..{k_max} bars MEASURED on the "
+                          "development dates and recorded as a curve with its "
+                          "standard errors; no dial, because no reading of one "
+                          "strategy's curve places the crossing reliably at the "
+                          "estate's trade counts (pre-registered gate "
+                          "mc_cl762_redo, 85981ce2 / c827779e)")}
     basis = (f"delay sweep 0..{k_max} bars on the development dates: the "
              f"delay at which gross capture per trip meets the round-trip "
              f"cost, rule {d['rule']}")

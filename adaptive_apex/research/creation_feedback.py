@@ -391,6 +391,9 @@ def f28_block(*, capture_per_trip_bps: Optional[float], g1_doors,
     _dial = _num(_d.get("dial_bars")) if _d else None
     if _d is None:
         _dbasis = "never measured: no delay sweep was run for this row"
+    elif _dial is None and _d.get("state") == "MEASURED":
+        # CL-762 curve only (four-step redo, c827779e): measured, no dial
+        _dbasis = str(_d.get("basis"))
     elif _dial is None:
         _dbasis = ("delay sweep UNMEASURED: "
                    + str(_d.get("reason") or "no reason given"))[:200]
