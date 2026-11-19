@@ -2995,6 +2995,9 @@ CL_DISPOSITION: dict = {
     # (006f0e88; the F193 ledger addendum, A11, landed after this commit)
     "748": FOLDED_DONE,
     "781": FOLDED_DONE,
+    # F72 (2026-11-19, A12): CL-798 E2-4 reads the execution record, and the probe records every execution it
+    # measured with its quote (7d58d6fc; ledger addendum 1331; vault 639cdb27)
+    "798": FOLDED_DONE,
 }
 
 
