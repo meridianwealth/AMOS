@@ -65,6 +65,7 @@ from pathlib import Path
 from typing import Iterable, List, Optional, Sequence
 
 from adaptive_apex.runtime.execution_quality import Execution, Quote
+from adaptive_apex.governance.locked_append import open_append
 
 STORE_RELATIVE = Path("data") / "forward" / "execution_quotes.jsonl"
 
@@ -209,7 +210,7 @@ def append_executions(path, executions: Iterable[Execution], *, source: str,
     data = "".join(json.dumps(stamp_row(r), ensure_ascii=False) + "\n"
                    for r in rows)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(data)
     return len(rows)
 

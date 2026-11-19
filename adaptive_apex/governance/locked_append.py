@@ -24,6 +24,10 @@ flushes, and releases. Every writer that goes through it is serialised; a
 writer that does not is the exposure, and `CL-100`'s row names the stores
 that still have one.
 
+`open_append(path, mode, encoding=...)` (F200 / CL-100, 2026-11-19) is the
+same lock around a caller's own append HANDLE, for a record written through a
+handle (the bytes stay the ones a bare text append wrote). See its section.
+
 **WHAT IT DOES NOT DO.** It does not make two writers safe if one bypasses it.
 It does not fsync (a power cut can still lose the newest line — a different
 fault, stated). It refuses a line containing a newline: one call, one row.
@@ -78,6 +82,51 @@ def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) 
     path = os.fspath(path)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     data = (text + "\n").encode("utf-8")
+    with _append_lock(path, timeout, poll):
+        with open(path, "ab") as fh:
+            fh.seek(0, os.SEEK_END)
+            start = fh.tell()
+            fh.write(data)
+            fh.flush()
+    return start
+
+
+# ------------------------------------------------------- the APPEND BLOCK lock
+#
+# F200 / CL-100 (2026-11-19). `append_line` serialises one ROW. The estate's
+# other ~150 append sites write through a handle — `with p.open("a",
+# encoding="utf-8") as fh: fh.write(...)` — in text mode (so on Windows each
+# "\n" lands as CRLF), sometimes several writes per record. Moving them to
+# `append_line` would change every store's bytes (CRLF to LF) and split their
+# multi-write records. `open_append` is the drop-in: the SAME `<path>.lock`
+# sidecar as `append_line` (so the two serialise against each other on one
+# store), the caller's own mode, encoding and newline (so the bytes written are
+# the bytes the bare open wrote), and the lock held until the handle is CLOSED
+# — a buffered text handle flushes at close, so releasing before it would
+# publish the write unlocked. `append_census.py` is what keeps a new bare
+# append out.
+#
+# RE-ENTRANT PER THREAD, as `pair_lock` is and for the same reason: a writer
+# inside `open_append(p)` that calls a helper which appends to `p` again would
+# otherwise take the same byte range on a second handle and wait out its own
+# timeout. Two threads still serialise.
+
+_APPEND_HELD = threading.local()
+
+
+@contextlib.contextmanager
+def _append_lock(path: str, timeout: float, poll: float):
+    key = os.path.abspath(path)
+    depth = getattr(_APPEND_HELD, "depth", None)
+    if depth is None:
+        depth = _APPEND_HELD.depth = {}
+    if depth.get(key):
+        depth[key] += 1
+        try:
+            yield
+        finally:
+            depth[key] -= 1
+        return
     deadline = time.monotonic() + timeout
     with open(path + ".lock", "a+b") as lk:
         while True:
@@ -88,15 +137,39 @@ def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) 
                 if time.monotonic() > deadline:
                     raise AppendLockTimeout(f"no append lock on {path} within {timeout}s; nothing written")
                 time.sleep(poll)
+        depth[key] = 1
         try:
-            with open(path, "ab") as fh:
-                fh.seek(0, os.SEEK_END)
-                start = fh.tell()
-                fh.write(data)
-                fh.flush()
+            yield
         finally:
+            depth[key] = 0
             _unlock(lk)
-    return start
+
+
+@contextlib.contextmanager
+def open_append(path, mode: str = "a", *, encoding=None, newline=None,
+                timeout: float = 30.0, poll: float = 0.002):
+    """``open(path, mode, encoding=, newline=)`` for APPENDING, under the same
+    OS lock as `append_line`, held until the handle is closed.
+
+    ``mode`` must be an append mode without ``+`` (``"a"``, ``"ab"``,
+    ``"at"``): a reading handle under a write lock is a different contract.
+    Raises AppendLockTimeout when the lock is not obtained within ``timeout``
+    seconds, before anything is opened or written. Never yields an unlocked
+    handle."""
+    if "a" not in mode or "+" in mode or any(c in mode for c in "rwx"):
+        raise ValueError(f"open_append takes an append mode, not {mode!r}")
+    path = os.fspath(path)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    # The mode is spelled as a literal in each branch, so a static census of
+    # writes (F98's `store_write_census`) reads an APPEND, never a variable
+    # mode it must assume truncates.
+    with _append_lock(path, timeout, poll):
+        if "b" in mode:
+            with open(path, "ab") as fh:
+                yield fh
+        else:
+            with open(path, "a", encoding=encoding, newline=newline) as fh:
+                yield fh
 
 
 # --------------------------------------------------------------- the PAIR lock

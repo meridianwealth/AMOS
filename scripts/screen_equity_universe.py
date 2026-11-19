@@ -43,7 +43,8 @@ def _register(symbol, verdict, basis, run_on):
         return
     v = ScreeningVerdict(instrument=symbol, verdict=verdict, basis=basis,
                          screened_on=run_on)
-    with SCREENING.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(SCREENING, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(asdict(v), ensure_ascii=False) + "\n")
 
 
@@ -102,7 +103,8 @@ def main() -> None:
                      f"field: adjusted_close, region: {region}, "
                      f"sector: {sector}, screening: PASS-business+index, "
                      f"bars: {bars}, from: '{first}'}}")
-    with UNIVERSE.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(UNIVERSE, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
     print(f"\nverdicts: {len(passes) + n_fail + n_look} screened — "

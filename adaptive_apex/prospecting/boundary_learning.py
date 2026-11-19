@@ -62,6 +62,7 @@ from adaptive_apex.research.forward_feedback import ROUTE_DECAY
 from adaptive_apex.testing.g3_resolution import (
     HORIZON_PERIODS, paper_daily_returns)
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 MATURED_FILLS = 30
 MATURITY_BASIS = (f"matured = {HORIZON_PERIODS} distinct paper periods AND "
@@ -282,7 +283,7 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     outcomes, m_rep = matured_outcomes(telemetry=tel, state=state,
                                        handoffs=handoffs)
     r_rep, credits = route_and_apply(outcomes, entries, boundary_on=on)
-    with (out_dir / "router_credits.jsonl").open("a", encoding="utf-8") as fh:
+    with open_append(out_dir / "router_credits.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"boundary_on": on, "credits": credits,
                              "routed": r_rep, "maturity": m_rep,
                              "basis": MATURITY_BASIS},

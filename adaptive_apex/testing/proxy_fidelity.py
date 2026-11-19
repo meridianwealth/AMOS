@@ -49,6 +49,7 @@ import math
 import pathlib
 import tempfile
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance.locked_append import open_append
 
 #: A trade-route series whose newest bar trails the research object's by
 #: more than this many calendar days is STALE and the row is UNMEASURED.
@@ -326,6 +327,6 @@ def append_once(path, row: Mapping) -> bool:
             last.get("reason")) == sig:
         return False
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     return True

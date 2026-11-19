@@ -51,6 +51,7 @@ import json
 import pathlib
 from dataclasses import asdict, dataclass
 from typing import Optional
+from adaptive_apex.governance.locked_append import open_append
 
 VERDICTS = ("PASS", "FAIL", "NEEDS_LOOKTHROUGH")
 
@@ -217,7 +218,7 @@ def ratify(path, instrument: str, *, verdict: str, basis: str,
                          screened_on=ratified_on)
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         row = asdict(v)
         row["kind"] = "ratification"
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -258,7 +259,7 @@ def screen(path, instrument: str, *, screened_on: str) -> ScreeningVerdict:
             screened_on=screened_on)
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(asdict(v), ensure_ascii=False) + "\n")
     return v
 

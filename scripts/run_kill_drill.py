@@ -43,6 +43,7 @@ from adaptive_apex.runtime.kill_conditions import (
     ObservedState, build_default_kill_conditions, KillSwitchMonitor)
 from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.reporting import receipts
+from adaptive_apex.governance.locked_append import open_append
 
 STORE = os.path.join("data", "health", "adversarial_runs.jsonl")
 
@@ -123,7 +124,7 @@ def run_drill(root: str, *, run_on: str, live: bool = False) -> dict:
 
     store = os.path.join(root, STORE)
     os.makedirs(os.path.dirname(store), exist_ok=True)
-    with open(store, "a", encoding="utf-8", newline="\n") as fh:
+    with open_append(store, "a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return row
 

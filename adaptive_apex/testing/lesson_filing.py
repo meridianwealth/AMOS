@@ -39,6 +39,7 @@ import json
 import os
 from typing import Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 REAL = "REAL"
 SEEN = "SEEN"
@@ -120,6 +121,6 @@ def file_lesson(path: str, row: dict, *, on: str) -> str:
                              "lesson was filed once and is seen again",
                    "first_filed": seen_on}
         outcome = "seen"
-    with open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(payload, ensure_ascii=False) + "\n")
     return outcome

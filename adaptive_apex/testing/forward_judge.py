@@ -156,6 +156,7 @@ from adaptive_apex.research.forward_feedback import ROUTE_DECAY
 from adaptive_apex.testing.promotion_judge import (
     PrecisionResult, Verdict, discriminate_decay, judge_promotion)
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 JUDGE_VERSION = "forward_judge v2 (F50 CL-199, 2026-10-09)"
 
@@ -580,7 +581,7 @@ def _lessons_by_strategy(lessons_rows: Sequence[Mapping],
 def _append_jsonl(path, row: Mapping) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
@@ -731,7 +732,7 @@ def run_cycle(repo, *, on: str,
             seen.add(e["event_id"])
     if write and new_events:
         events_path.parent.mkdir(parents=True, exist_ok=True)
-        with events_path.open("a", encoding="utf-8") as fh:
+        with open_append(events_path, "a", encoding="utf-8") as fh:
             for e in new_events:
                 fh.write(json.dumps(e, ensure_ascii=False) + "\n")
                 fh.flush()  # F98 / CL-336: one write call per record

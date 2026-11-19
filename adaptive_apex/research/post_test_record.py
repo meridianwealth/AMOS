@@ -41,6 +41,7 @@ import json
 import pathlib
 from dataclasses import asdict, dataclass, field
 from typing import Optional
+from adaptive_apex.governance.locked_append import open_append
 
 #: One line per run, appended. Named to match the workbook sheet it feeds.
 FILENAME = "post_test.jsonl"
@@ -199,7 +200,7 @@ def append(record: PostTestRecord,
     """
     target = path_for(record.strategy_id, root)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with open(target, "a", encoding="utf-8") as handle:
+    with open_append(target, "a", encoding="utf-8") as handle:
         handle.write(record.to_json() + "\n")
     return target
 

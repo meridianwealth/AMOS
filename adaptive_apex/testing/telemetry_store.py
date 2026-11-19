@@ -45,6 +45,7 @@ from __future__ import annotations
 import json
 import pathlib
 from typing import Mapping, Optional, Sequence
+from adaptive_apex.governance.locked_append import open_append
 
 SHORTFALL_PARTS = ("delay", "explicit", "implicit", "opportunity")
 VERDICTS = ("promote", "hold", "demote", "retire")
@@ -69,7 +70,7 @@ def _require(row: Mapping, fields: Sequence[str], shape: str) -> None:
 def _append(path, row: Mapping) -> None:
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         from adaptive_apex.governance.live_root import stamp_row
         fh.write(json.dumps(stamp_row(dict(row)), ensure_ascii=False) + "\n")  # CL-244, addendum 717 ruling 1: every record row carries the release id
 

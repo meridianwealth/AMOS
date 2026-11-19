@@ -95,6 +95,7 @@ from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 # ------------------------------------------------------------ vocabularies
 
@@ -505,7 +506,7 @@ class CellPredictionSeam:
 
     def _append(self, row: Mapping) -> None:
         self.record.parent.mkdir(parents=True, exist_ok=True)
-        with self.record.open("a", encoding="utf-8") as fh:
+        with open_append(self.record, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def register(self, *, cell: str, effect: str, family: str, sym: str,

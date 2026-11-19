@@ -68,7 +68,8 @@ def run_survey(root: str, *, run_on: str) -> dict:
                  "run_full_assurance)"}
     store = os.path.join(root, STORE)
     os.makedirs(os.path.dirname(store), exist_ok=True)
-    with open(store, "a", encoding="utf-8", newline="\n") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(store, "a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return row
 

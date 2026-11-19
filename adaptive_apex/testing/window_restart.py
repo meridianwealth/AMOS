@@ -38,6 +38,7 @@ import json
 import os
 from typing import Dict, Iterable, List, Mapping, Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 LEDGER_REL = os.path.join("data", "tester", "window_restarts.jsonl")
 
@@ -69,7 +70,7 @@ def restart(repo, strategy_id: str, *, on: str, release: str, reason: str,
     except ImportError:                                   # pragma: no cover
         p = ledger_path(repo)
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "a", encoding="utf-8") as fh:
+        with open_append(p, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
     return row
 

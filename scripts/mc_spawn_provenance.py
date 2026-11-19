@@ -68,7 +68,11 @@ import re
 import sys
 import tempfile
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+# F200 (2026-11-19): reconfigure in place, never rebind. A rebound wrapper drops
+# the old one, whose collection CLOSES the shared buffer: imported by
+# `governance/landed_imports.py`'s one-interpreter sweep, this line closed
+# stdout and every later module that touches stdout at import read as broken.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.research import spawn as sp                        # noqa: E402

@@ -61,6 +61,7 @@ from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional
 
 from . import HEALTH_DATA_DIR
+from adaptive_apex.governance.locked_append import open_append
 
 DEFERRALS_BASENAME = "finding_deferrals.jsonl"
 
@@ -143,7 +144,7 @@ class DeferralStore:
 
     def append(self, deferral: Deferral) -> None:
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(asdict(deferral), ensure_ascii=False) + "\n")
 
     def all(self) -> List[Deferral]:

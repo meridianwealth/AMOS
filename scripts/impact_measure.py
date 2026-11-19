@@ -258,7 +258,8 @@ def main(argv=None) -> int:
                       f"p90 {st['p90']:7.3f}  min {st['min']:7.3f}  max {st['max']:7.3f}  "
                       f"range {st['max_over_min']}x")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(args.out, "a", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, sort_keys=True, default=str) + "\n")
     measured = sum(report_row(r) for r in rows)

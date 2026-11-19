@@ -62,6 +62,7 @@ import symtable
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 DECISIONS = os.path.join("data", "daemon", "deploy_decisions.jsonl")
 LAUNCH_CODE = os.path.join("data", "daemon", "launch_code")
@@ -264,6 +265,6 @@ def record(root: str, d: Decision, *, head: str, fp_running: Optional[str],
     if extra:
         row.update(extra)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return True

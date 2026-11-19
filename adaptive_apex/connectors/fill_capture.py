@@ -77,6 +77,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Mapping, Optional, Sequence
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 OK, UNREACHABLE, NO_CREDENTIALS = "OK", "UNREACHABLE", "NO_CREDENTIALS"
 #: A run whose OK the venue's own evidence refutes (CL-530); read-side only.
@@ -181,7 +182,7 @@ def read_runs(runs_path) -> list:
 def append_run(path, run: CaptureRun) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(run.as_record(), ensure_ascii=False) + "\n")
 
 
@@ -303,7 +304,7 @@ def capture_once(*, captured_on: str, captured_at: str,
         n_tel = 0
         if attributed:
             Path(telemetry_path).parent.mkdir(parents=True, exist_ok=True)
-            with Path(telemetry_path).open("a", encoding="utf-8") as fh:
+            with open_append(Path(telemetry_path), "a", encoding="utf-8") as fh:
                 for f in attributed:
                     fh.write(json.dumps(to_telemetry_row(
                         f, telemetry_id=f"REAL-{f.venue}-{f.fill_id}"),

@@ -73,6 +73,7 @@ from pathlib import Path
 
 import numpy as np
 from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
+from adaptive_apex.governance.locked_append import open_append
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -247,7 +248,7 @@ def judge(seed, families, trap_leak):
                 print(f"  NOT HERMETIC: {len(fence['refused'])} write(s) refused, "
                       f"{len(fence['unmediated'])} unmediated child(ren): "
                       f"{(fence['refused'] or fence['unmediated'])[:2]}", flush=True)
-            with out.open("a", encoding="utf-8") as fh:
+            with open_append(out, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, sort_keys=True) + "\n")
             print(f"{sym:16s} {fam:18s} {'LEAK ' if trap_leak else '     '}-> {'PASS' if rec['final'] else 'fail'} {rec['judgement']}", flush=True)
     if leaks:

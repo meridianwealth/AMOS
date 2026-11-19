@@ -44,6 +44,7 @@ from . import HEALTH_DATA_DIR
 from .capability import capability_receipt
 from .finding import Finding, REQUIRED_VERIFICATION, stable_finding_id
 from .ledger import CheckReceipt
+from adaptive_apex.governance.locked_append import open_append
 
 OPPORTUNITY_LIST_BASENAME = "opportunity_list.json"
 TRACE_BASENAME = "opportunity_traces.jsonl"
@@ -338,7 +339,7 @@ class OpportunityReplay:
         findings: List[Finding] = []
         traces = [trace_opportunity(o, probe) for o in opps]
         os.makedirs(self.root, exist_ok=True)
-        with open(self.trace_path, "a", encoding="utf-8") as fh:
+        with open_append(self.trace_path, "a", encoding="utf-8") as fh:
             for t in traces:
                 fh.write(json.dumps(
                     {"run_on": run_on, **asdict(t)}, sort_keys=True) + "\n")

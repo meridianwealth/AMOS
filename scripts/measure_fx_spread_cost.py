@@ -94,6 +94,7 @@ from adaptive_apex.execution.cost_registry import (  # noqa: E402
 from adaptive_apex.prospecting.cost_coverage import (  # noqa: E402
     BLOCK_NOTIONAL_USD,
 )
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENUE = "ibkr"
@@ -401,7 +402,7 @@ def main() -> int:
         print("\n--dry-run: nothing written")
         return 0
     os.makedirs(os.path.dirname(store), exist_ok=True)
-    with open(store, "a", encoding="utf-8") as fh:
+    with open_append(store, "a", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, sort_keys=True) + "\n")
     print(f"\nappended {len(rows)} row(s) to "

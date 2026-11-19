@@ -63,6 +63,7 @@ from adaptive_apex.execution.cost_registry import (
     MEASUREMENT_SPREAD_TOLERANCE_REL as SPREAD_TOLERANCE_REL,
     CostRegistry, CostScheduleAbsent, build_default_registry)
 from adaptive_apex.health import HEALTH_DATA_DIR
+from adaptive_apex.governance.locked_append import open_append
 
 LEDGER_BASENAME = "venue_fee_measurements.jsonl"
 IBKR_PREVIEWS_BASENAME = "ibkr_cost_previews.jsonl"
@@ -207,7 +208,7 @@ def append_rows(rows: Sequence[dict], root: str = HEALTH_DATA_DIR) -> str:
     os.makedirs(root, exist_ok=True)
     path = os.path.join(root, LEDGER_BASENAME)
     from adaptive_apex.governance.live_root import stamp_row
-    with open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         for r in rows:
             r = stamp_row(dict(r))  # CL-244, addendum 717 ruling 1: every record row carries the release id
             fh.write(json.dumps(r, sort_keys=True, ensure_ascii=False, default=str) + "\n")

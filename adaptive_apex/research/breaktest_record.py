@@ -70,6 +70,7 @@ import json
 import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance.locked_append import open_append
 
 #: The estate's ruled observation floor, the same one `evidence_sizing` uses
 #: for a forward series. Below it both rates read UNMEASURED.
@@ -179,7 +180,7 @@ def append(path, row: Mapping) -> None:
     This writes WITHOUT the §25 order check; `record` is the door that
     refuses, and is what a caller writing the estate's store should use.
     """
-    with io.open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(dict(row), sort_keys=True) + "\n")
 
 

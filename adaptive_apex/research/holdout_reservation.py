@@ -40,6 +40,7 @@ import os
 from dataclasses import asdict, dataclass
 from typing import Optional, Tuple
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 DEFAULT_BASENAME = "holdout_reservations.jsonl"
 
@@ -125,7 +126,7 @@ def reserve(path, *, instrument: str, bar_size: str, series_end: str, total_bars
             f"moving it to {new.boundary_index} of {new.total_bars} is resizing the split after the "
             f"fact — the mechanism §46.9's split exists to prevent")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(asdict(new), sort_keys=True) + "\n")
     return new
 

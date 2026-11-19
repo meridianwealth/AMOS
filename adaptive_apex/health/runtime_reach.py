@@ -127,6 +127,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from . import HEALTH_DATA_DIR
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 #: The one store. Append-only, one row per flush.
 STORE_BASENAME = "runtime_reach.jsonl"
@@ -266,7 +267,7 @@ def flush(health_root: str = HEALTH_DATA_DIR, *, run_on: str = "") -> Optional[s
         "basis": "sys.monitoring PY_START + DISABLE, root tagged at the "
                  "standing entry point (R-9 overturned 2026-10-06)",
     }
-    with io.open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return path
 

@@ -74,6 +74,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 #: The one store, under the health data root (no loop owns it, so no loop
 #: can be graded by it as one of its own stores — the mirror guard
@@ -209,7 +210,7 @@ class StampLedger:
 
     def append(self, stamp: ActivityStamp) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(_to_json(stamp), sort_keys=True) + "\n")
 
     @staticmethod

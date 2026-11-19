@@ -352,7 +352,8 @@ def main() -> None:
                 "basis": "T-R20: documentation contract",
             }
             if not pbw.repeats_last(written.get((pbw.BUCKET, key)), bucket_row, pbw.BUCKET):
-                with TELEMETRY.open("a", encoding="utf-8") as fh:
+                from adaptive_apex.governance.locked_append import open_append
+                with open_append(TELEMETRY, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps(bucket_row) + "\n")
         exposure = period_exposure(leg_status, as_of=args.fetched_on)
         if not leg_results:

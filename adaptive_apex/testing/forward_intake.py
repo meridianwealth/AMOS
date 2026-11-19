@@ -65,6 +65,7 @@ from adaptive_apex.research.family_fade import member_trends
 from adaptive_apex.research.forward_feedback import F28Profile
 from adaptive_apex.research.held_book import latest_declared_scores
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 SOURCE = "tester.T1"
 KIND = "REAL"
@@ -310,7 +311,7 @@ def sync(repo, *, intake_path=None) -> dict:
                                       restatement_flat_side=_deployed_flat_side(repo))
     if rows:
         intake.parent.mkdir(parents=True, exist_ok=True)
-        with intake.open("a", encoding="utf-8") as fh:
+        with open_append(intake, "a", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
                 fh.flush()  # F98 / CL-336: one write call per record

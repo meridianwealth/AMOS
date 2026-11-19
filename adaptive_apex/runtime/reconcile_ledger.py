@@ -46,6 +46,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
+from adaptive_apex.governance.locked_append import open_append
 
 DEFAULT_PATH = "data/live/reconciliation.jsonl"
 
@@ -105,7 +106,7 @@ def record(path, report: Mapping, *, as_of: str, source: str) -> dict:
     row = make_row(report, as_of=as_of, source=source)
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return row
 

@@ -43,6 +43,7 @@ from typing import Callable, Mapping, Optional
 
 from adaptive_apex.compliance import crypto_screening
 from adaptive_apex.compliance.equity_screen import RATIO_GAP, TABLE
+from adaptive_apex.governance.locked_append import open_append
 
 STORE_VERSION = 1
 
@@ -460,7 +461,7 @@ def futures_screener_v1(pass_valid_until: str, *,
                 from pathlib import Path as _Path
                 p = _Path(review_queue_path)
                 p.parent.mkdir(parents=True, exist_ok=True)
-                with p.open("a", encoding="utf-8") as fh:
+                with open_append(p, "a", encoding="utf-8") as fh:
                     fh.write(_json.dumps({
                         "asset": instrument, "class": "futures",
                         "admitted_on": on,
@@ -530,7 +531,7 @@ def crypto_screener_v1(pass_valid_until: str,
                     from pathlib import Path as _Path
                     p = _Path(review_queue_path)
                     p.parent.mkdir(parents=True, exist_ok=True)
-                    with p.open("a", encoding="utf-8") as fh:
+                    with open_append(p, "a", encoding="utf-8") as fh:
                         fh.write(_json.dumps({
                             "asset": asset, "instrument": instrument,
                             "category": category, "rule": rule,
@@ -563,7 +564,7 @@ def crypto_screener_v1(pass_valid_until: str,
                 from pathlib import Path as _Path
                 p = _Path(review_queue_path)
                 p.parent.mkdir(parents=True, exist_ok=True)
-                with p.open("a", encoding="utf-8") as fh:
+                with open_append(p, "a", encoding="utf-8") as fh:
                     fh.write(_json.dumps({
                         "asset": asset, "instrument": instrument,
                         "category": category, "rule": rule,

@@ -38,6 +38,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 OUTBOX_REL = os.path.join("data", "alerts", "outbox.jsonl")
 
@@ -67,7 +68,7 @@ def append(root: str, row: dict) -> dict:
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     p = path(root)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
     return row
 

@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from adaptive_apex.execution.maker_fill_replay import (  # noqa: E402
     FillRate, Trade, replay_resting_order,
 )
+from adaptive_apex.governance.locked_append import open_append
 
 PAIR = "XXBTZUSD"
 OUT = os.path.join("data", "health", "maker_fill_windows.jsonl")
@@ -91,7 +92,7 @@ def collect(*, pair: str, minutes: float, book_every_s: float, out: str) -> dict
            "basis": ("Kraken PUBLIC Depth and Trades only; no key, no "
                      "authentication, no order placed")}
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "a", encoding="utf-8") as fh:
+    with open_append(out, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")
     print(f"collected {len(books)} book snapshots and {len(trades)} trades "
           f"over {(rec['collected_to'] - t0) / 60:.1f} min -> {out}")

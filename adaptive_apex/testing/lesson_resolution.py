@@ -37,6 +37,7 @@ import json
 import os
 from typing import Dict, Iterable, List, Optional, Sequence, Set
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 LESSONS = "data/forward/lessons.jsonl"
 RESOLUTIONS = "data/forward/lesson_resolutions.jsonl"
@@ -178,7 +179,7 @@ def append_resolutions(root: str, recorded_on: str) -> dict:
     path = os.path.join(root, RESOLUTIONS)
     if new:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
+        with open_append(path, "a", encoding="utf-8") as fh:
             for r in new:
                 fh.write(json.dumps(dict(r, recorded_on=recorded_on), ensure_ascii=False) + "\n")
                 fh.flush()  # F98 / CL-336: one write call per record

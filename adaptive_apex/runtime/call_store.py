@@ -72,6 +72,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Optional, Sequence
 
 from adaptive_apex.runtime.regime_assess import RegimeCall
+from adaptive_apex.governance.locked_append import open_append
 
 #: Bumped when a stored field is added or its meaning changes. A record at an
 #: unknown version is refused rather than read best-effort — the sidecar
@@ -366,7 +367,7 @@ class RegimeCallStore:
         self._records.append(record)
         if self.path is not None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a", encoding="utf-8") as f:
+            with open_append(self.path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(record.as_dict(), sort_keys=True) + "\n")
         return record
 

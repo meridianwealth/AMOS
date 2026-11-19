@@ -63,6 +63,7 @@ from adaptive_apex.reporting.runs_projection import (      # noqa: F401
     POLL_INTERVAL_S, RUNS_BASENAME, RUNS_DIRNAME, TERMINAL, fold,
     heartbeat_path, map_path, project, read_heartbeat, read_map, read_rows,
     runs_dir, runs_path)
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -205,7 +206,7 @@ def append_row(path: str, row: dict) -> dict:
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     row["seq"] = len(rows)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+    with open_append(path, "a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
         fh.flush()
         try:

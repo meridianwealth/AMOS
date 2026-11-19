@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Callable, Dict, List, Optional, Set, Tuple
+from adaptive_apex.governance.locked_append import open_append
 
 QUEUE_PATH = "data/compliance/kraken_listing_queue.jsonl"
 CACHE_PATH = "data/cache/kraken_asset_pairs.json"
@@ -128,7 +129,7 @@ def run_feed(on: str, *, queue_path: str = QUEUE_PATH,
     new = sorted(bases - known - queued)
     if new:
         os.makedirs(os.path.dirname(queue_path), exist_ok=True)
-        with open(queue_path, "a", encoding="utf-8") as fh:
+        with open_append(queue_path, "a", encoding="utf-8") as fh:
             for sym in new:
                 fh.write(json.dumps({
                     "symbol": sym, "pair": f"{sym}/USD",

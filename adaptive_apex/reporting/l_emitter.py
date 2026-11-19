@@ -35,6 +35,7 @@ from typing import Optional
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
 from adaptive_apex.reporting import receipts
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -3551,7 +3552,7 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
                 vpath = os.path.join(root, "data", "health",
                                      "emit_violations.jsonl")
                 os.makedirs(os.path.dirname(vpath), exist_ok=True)
-                with open(vpath, "a", encoding="utf-8") as fh:
+                with open_append(vpath, "a", encoding="utf-8") as fh:
                     for v in violations:
                         fh.write(json.dumps(
                             {"on": obj.get("asOf"), "identity": v}) + "\n")

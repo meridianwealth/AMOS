@@ -131,6 +131,7 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
+from adaptive_apex.governance.locked_append import open_append
 
 
 class TrialRegistryMisuse(Exception):
@@ -711,7 +712,7 @@ def unresolved(path) -> tuple:
 def _append(path, row: dict) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         # version 3's `w_form` is read with `.get`: every row this module
         # builds carries it (`Trial.as_row`); a version-2 row handed in by a
         # gate's planted append (scripts/mc_cl88_pool_witness.py) writes None,

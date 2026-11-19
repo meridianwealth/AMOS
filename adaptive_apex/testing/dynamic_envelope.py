@@ -62,6 +62,7 @@ from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.research.drawdown_limit import calculate
 from adaptive_apex.research.monte_carlo import path_risk
+from adaptive_apex.governance.locked_append import open_append
 
 SEED = 20260831
 KELLY_FRACTION = 0.25          # MacLean–Thorp–Ziemba; Samuelson read
@@ -290,7 +291,7 @@ def compute_envelope(out_path, *, computed_on: str,
         effective_budget_fraction=effective, notes=tuple(notes))
     p = pathlib.Path(out_path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         row = asdict(out)
         row["sizings"] = [asdict(s) for s in out.sizings]
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")

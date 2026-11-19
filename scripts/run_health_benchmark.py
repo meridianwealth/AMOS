@@ -230,7 +230,8 @@ def main() -> int:
                                   text=True).stdout.strip()
         except OSError:
             head = ""
-        with open(HISTORY, "a", encoding="utf-8") as fh:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(HISTORY, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({
                 "run_on": run_on, "head": head, "fixed_seeds": fixed,
                 "fresh_seed": fresh, "classes": classes,

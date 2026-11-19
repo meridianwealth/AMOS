@@ -231,7 +231,8 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
                         "as spread_estimate.quote_rth_summary folds them."}
         out.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(out_path, "a", encoding="utf-8") as fh:
         for row in out:
             fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
     return out

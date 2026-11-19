@@ -86,6 +86,7 @@ from adaptive_apex.governance.id_registry import (
     BUILD_DIR, DEFAULT_VAULT, ISSUANCE_SITES, RegisterShapeChanged, _cells,
     _is_rule_row, _parse_heading_site, _parse_table_site)
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 ALIGNED_MIN_LINES = 3
 ALIGNED_SHARE = 0.9
@@ -523,7 +524,7 @@ def snapshot(root: str, *, stamp: str, vault: Optional[Path] = None,
         with gzip.open(tmp, "wb") as fh:
             fh.write(text.encode("utf-8"))
         os.replace(tmp, d / name)
-        with open(index, "a", encoding="utf-8") as fh:
+        with open_append(index, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"stamp": stamp, "file": name,
                                  "sha256": rep.sha256, "chars": rep.chars}) + "\n")
         _prune(d, _read_index(index), keep)

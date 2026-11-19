@@ -60,6 +60,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Mapping, Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 
 class FabricLedgerMisuse(Exception):
@@ -254,7 +255,7 @@ class FabricLedger:
                 "new row with a new id, never a rewrite."
             )
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(_to_json(entry), sort_keys=True) + "\n")
         self._seen_ids.add(entry.entry_id)
 

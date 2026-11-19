@@ -40,6 +40,7 @@ import pathlib
 import tempfile
 from typing import Mapping, Optional, Sequence
 from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -404,7 +405,7 @@ def _read_jsonl(path) -> list:
 def _append(path, row) -> None:
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 

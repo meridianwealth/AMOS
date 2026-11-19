@@ -139,7 +139,8 @@ def _progress(row: dict) -> None:
     from adaptive_apex.governance.live_root import stamp_row
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
-    with PROGRESS.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
@@ -164,7 +165,8 @@ def _settle_park(sid: str, on: str, why: str) -> None:
     the id is gone from this file's gate (see intake_sweep: settled ids
     are re-checked against the scorecard before skipping)."""
     SETTLED_PARKS.parent.mkdir(parents=True, exist_ok=True)
-    with SETTLED_PARKS.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(SETTLED_PARKS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"strategy_id": sid, "settled_on": on,
                              "why": why[:300]}, ensure_ascii=False) + "\n")
 

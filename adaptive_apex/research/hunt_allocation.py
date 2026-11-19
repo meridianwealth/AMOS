@@ -122,6 +122,7 @@ from adaptive_apex.prospecting.family_coverage import (
 from adaptive_apex.prospecting.focus_allocator import SHADOW_SLICE, TIER_SPLIT
 from adaptive_apex.research.tier_budget import OPENING_SPLIT
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 REASK_BARS = 21
 BARS_PER_DAY = {"1d": 1.0, "8h": 3.0, "4h": 6.0, "1h": 24.0, "15m": 96.0}
@@ -624,5 +625,5 @@ def quota_spent_in_phase(plans: Sequence[Mapping], phase: str) -> set:
 def append(path, row: Mapping) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")

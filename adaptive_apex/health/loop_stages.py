@@ -77,6 +77,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .ledger import CheckReceipt
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 #: The three standing loops: entry scripts (the runners they subprocess
 #: included, as the learning-wire audit lists them), the data directories
@@ -729,7 +730,7 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
     os.makedirs(os.path.dirname(snapshot_path), exist_ok=True)
     already = any(str(s.get("run_on")) == run_on for s in _jsonl(snapshot_path))
     if not already:
-        with open(snapshot_path, "a", encoding="utf-8") as fh:
+        with open_append(snapshot_path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"run_on": run_on, "stores": tonight}, sort_keys=True) + "\n")
     report["snapshot_written"] = not already
     report["derived"] = {loop: {"own": sorted(d["own"]),

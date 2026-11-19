@@ -94,7 +94,8 @@ def _append(manifest: pathlib.Path, entries: list) -> int:
     if not entries:
         return 0
     manifest.parent.mkdir(parents=True, exist_ok=True)
-    with open(manifest, "a", encoding="utf-8", newline="\n") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(manifest, "a", encoding="utf-8", newline="\n") as fh:
         for e in entries:
             fh.write(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n")
     return len(entries)

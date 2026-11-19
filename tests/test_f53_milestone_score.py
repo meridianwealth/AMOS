@@ -325,7 +325,13 @@ def test_the_history_is_append_only_idempotent_and_the_only_write(tmp_path):
     M.milestone_receipt(RUN_ON, root)
     M.milestone_receipt(RUN_ON, root)
     after = {os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs}
-    assert after - before == {os.path.join(root, M.HISTORY_REL)}
+    # F200 / CL-100 (2026-11-19): the history is appended under the estate's
+    # append lock (`locked_append.open_append`), whose OS lock lives on the
+    # store's own `<store>.lock` sidecar — an empty lock file, no row. That one
+    # name is admitted; any OTHER new file is still a write the firewall refuses.
+    hist = os.path.join(root, M.HISTORY_REL)
+    assert after - before - {hist + ".lock"} == {hist}
+    assert os.path.getsize(hist + ".lock") == 0
     rows = open(os.path.join(root, M.HISTORY_REL), encoding="utf-8").read().splitlines()
     assert len(rows) == 1
     assert json.loads(rows[0])["criteria_version"] == M.CRITERIA_VERSION

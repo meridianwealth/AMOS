@@ -188,7 +188,8 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
         if err:
             row["stamp_error"] = err
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
-    with PROGRESS.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     return row
 

@@ -70,6 +70,7 @@ from typing import Any, Mapping, Optional, Sequence
 from adaptive_apex.execution.venue_errors import READ, VenueError
 from adaptive_apex.runtime.order_rejection import RejectionClass
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 AUTHENTICATED = "AUTHENTICATED"
 NOT_AUTHENTICATED = "NOT_AUTHENTICATED"
@@ -214,7 +215,7 @@ def should_record(prev: Optional[Mapping], reading: SessionReading, *, beat_s: i
 def append(path, reading: SessionReading) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(reading.as_record(), ensure_ascii=False) + "\n")
         fh.flush()
 

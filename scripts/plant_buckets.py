@@ -111,6 +111,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import scripts.plant_strategies as ps  # noqa: E402  — generators and constants, imported not copied
 from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = ps.REPO
 PLANTS = ps.PLANTS
@@ -307,7 +308,7 @@ def judge(seed, level, families):
                 rec["fence_refused"] = fence["refused"][:20]
                 rec["fence_unmediated"] = fence["unmediated"][:20]
                 print(f"  NOT HERMETIC: {(fence['refused'] or fence['unmediated'])[:2]}", flush=True)
-            with out.open("a", encoding="utf-8") as fh:
+            with open_append(out, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, sort_keys=True) + "\n")
             print(f"[{level}] {sym:16s} {fam:14s} -> {'PASS' if rec['final'] else 'fail'} {rec['judgement']}", flush=True)
     print(f"[{level}] judge phase complete: {len(symbols) * len(families)} cells on record", flush=True)

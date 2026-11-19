@@ -73,6 +73,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.research.edge_screen import ScreenRecord
 from adaptive_apex.research.shape_family_map import SHAPE_TO_FAMILY
+from adaptive_apex.governance.locked_append import open_append
 
 MIN_MECHANISM_CHARS = 20
 #: The Brier score of an uninformed 0.5 forecast — the skill reference.
@@ -140,7 +141,7 @@ def _rows(path: Path) -> List[dict]:
 def _append(path: Path, row: Mapping) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 

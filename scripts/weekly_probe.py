@@ -160,7 +160,8 @@ def cadence_decision(runs_path, on: str) -> tuple:
 def _append(runs_path, row: dict) -> None:
     p = pathlib.Path(runs_path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
 
 

@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
+from adaptive_apex.governance.locked_append import open_append
 
 
 EvidenceType = Literal[
@@ -40,7 +41,7 @@ class EvidenceRecorder:
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def record(self, row: EvidenceRow) -> None:
-        with self.path.open("a", encoding="utf-8") as f:
+        with open_append(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(row), sort_keys=True, default=str) + "\n")
 
     def record_candidate_decision(

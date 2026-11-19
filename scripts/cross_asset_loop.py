@@ -714,7 +714,8 @@ def main(argv=None) -> int:
                       version=ESTIMATOR_VERSION),
         effective_from=models["effective_from"] if models else None)
     age, prev, written = 0, None, 0
-    with LOG.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(LOG, "a", encoding="utf-8") as fh:
         for rec in sweep:
             age = age + 1 if rec["declared_regime"] == prev else 0
             prev = rec["declared_regime"]
@@ -751,7 +752,8 @@ def main(argv=None) -> int:
                   + refresh_outcome(refreshed)))
         stall["panel_definition"] = DEFINITION
         stall["estimator_version"] = ESTIMATOR_VERSION
-        with LOG.open("a", encoding="utf-8") as fh:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(LOG, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(_stamp(stall)) + "\n")
         print(f"  PANEL STALLED — panel ends {stall['panel_newest_bar']}, "
               f"newest emittable call {stall['newest_call_bar']}, nothing "
@@ -773,7 +775,8 @@ def main(argv=None) -> int:
         if reason and reason != last_refusal:
             # One row per DISTINCT refusal, so a producer that cannot advance
             # is on the record without a row every fifteen minutes.
-            with LOG.open("a", encoding="utf-8") as fh:
+            from adaptive_apex.governance.locked_append import open_append
+            with open_append(LOG, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(_stamp({
                     "recorded_at": datetime.now(timezone.utc).isoformat(),
                     "phase": PANEL_REFUSED, "panel_definition": DEFINITION,
@@ -815,7 +818,8 @@ def main(argv=None) -> int:
         rec.update(fragility_fields(
             models, ts=w[-1]["ts"], state=top, margin=margin, age=age,
             row=w[-1], prior=w[-1 - RX.HORIZON_BARS]))
-        with LOG.open("a", encoding="utf-8") as fh:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(LOG, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(_stamp(rec)) + "\n")
         print(f"  new bar {w[-1]['ts']}  ->  {top}")
 

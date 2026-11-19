@@ -63,6 +63,7 @@ import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Optional, Sequence
+from adaptive_apex.governance.locked_append import open_append
 
 
 class VenueTelemetryMisuse(Exception):
@@ -423,7 +424,7 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
             seen.add((row["venue"], row["fill_id"]))
     written = 0
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         for fill in fills:
             if fill.strategy_id or (fill.venue, fill.fill_id) in seen:
                 continue

@@ -83,6 +83,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 from adaptive_apex.governance import live_stores as LS
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 TAIL = 65536
 FLOORS = "floors.json"
@@ -267,7 +268,7 @@ class Floors:
                 self.floors[rel] = new
             self._save()
             row = {"on": on, "path": rel, "old": old, "new": new, "reason": reason}
-            with open(os.path.join(self.root, ACCEPTS), "a", encoding="utf-8") as fh:
+            with open_append(os.path.join(self.root, ACCEPTS), "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, sort_keys=True) + "\n")
         return row
 
@@ -345,7 +346,7 @@ def record_refusal(repo: str, verdict: GuardVerdict, on: str, action: str,
            "remedy": "restore the store from the evidence branch "
                      "(tools/evidence_snapshot.py restore) or, knowing what was lost, "
                      "tools/evidence_snapshot.py accept <path> --reason ..."}
-    with open(os.path.join(root, REFUSALS), "a", encoding="utf-8") as fh:
+    with open_append(os.path.join(root, REFUSALS), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
 
 

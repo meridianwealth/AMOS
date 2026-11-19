@@ -61,6 +61,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 HORIZON_PERIODS = 63
 HORIZON_BASIS = ("63 T1 periods, chosen a priori, UNRULED: one quarter of "
@@ -212,7 +213,7 @@ def step(repo, *, on: str, record_path=None) -> dict:
                        state_rows=state, on=on)
     if rows:
         record.parent.mkdir(parents=True, exist_ok=True)
-        with record.open("a", encoding="utf-8") as fh:
+        with open_append(record, "a", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
                 fh.flush()  # F98 / CL-336: one write call per record

@@ -54,6 +54,7 @@ from typing import Optional
 
 from adaptive_apex.research.forward_feedback import (
     Attribution, F28Profile, ROUTE_DECAY, Telemetry, attribute)
+from adaptive_apex.governance.locked_append import open_append
 
 #: Routes that require no lesson: nothing to act on, nothing to file.
 NO_LESSON_ROUTES = frozenset({
@@ -278,5 +279,5 @@ def resolve_lesson(lessons_path, *, lesson_id: str, resolution: str,
 def _append(path, row) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")

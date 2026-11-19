@@ -40,6 +40,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from . import HEALTH_DATA_DIR
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 LINEAGE_BASENAME = "lineage.jsonl"
 
@@ -195,7 +196,7 @@ class LineageRecorder:
         os.makedirs(self.root, exist_ok=True)
         row = asdict(event)
         row["run"] = row.get("run") or _run_stamp()
-        with open(self.path, "a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
 
     def _raw_lines(self) -> List[bytes]:
@@ -244,7 +245,7 @@ class LineageRecorder:
                                "rule": rule, "reason": reason,
                                "voided_on": voided_on, "run": _run_stamp()}}
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
         return True
 

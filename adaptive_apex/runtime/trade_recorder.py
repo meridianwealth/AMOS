@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from typing import Any
+from adaptive_apex.governance.locked_append import open_append
 
 
 class TradeRecorder:
@@ -53,7 +54,7 @@ class TradeRecorder:
 
     def _append(self, path: Path, payload: dict) -> None:
         safe_payload = self._to_jsonable(payload)
-        with path.open("a", encoding="utf-8") as f:
+        with open_append(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(safe_payload, ensure_ascii=False) + "\n")
 
     def record_decision(self, payload: dict) -> None:

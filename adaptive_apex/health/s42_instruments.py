@@ -58,6 +58,7 @@ import statistics
 from dataclasses import dataclass
 from datetime import date
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance.locked_append import open_append
 
 #: 334496a8: "a pre-registered window of 63 periods (the g3 horizon S1-2 uses)". RULED.
 WINDOW = 63
@@ -237,7 +238,7 @@ def record_ask(root: str, *, item: str, klass: str, asked_on: str, by: str) -> d
     row = {"item": item, "class": klass, "asked_on": asked_on[:10], "by": by}
     p = os.path.join(root, ASKS_REL)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return row
 

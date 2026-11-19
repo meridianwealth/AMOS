@@ -55,6 +55,7 @@ from typing import Dict, List, Optional, Tuple
 
 from .finding import REQUIRED_VERIFICATION
 from .ledger import CheckReceipt, HarnessLedger
+from adaptive_apex.governance.locked_append import open_append
 
 HEARTBEAT_BASENAME = "watcher_heartbeat.json"
 #: CL-89 component 7 (2026-10-03). Thirty minutes = the notifier's own
@@ -305,7 +306,7 @@ def record_funnel_day(snap: Dict[str, object], day: str,
         return
     days[day] = _progress_signature(snap)
     os.makedirs(root, exist_ok=True)
-    with open(os.path.join(root, FUNNEL_BASENAME), "a",
+    with open_append(os.path.join(root, FUNNEL_BASENAME), "a",
               encoding="utf-8") as fh:
         fh.write(json.dumps({"day": day, **snap}, sort_keys=True,
                             default=str) + "\n")
@@ -388,7 +389,7 @@ def append_cadence(health_root: str, heartbeat: dict) -> None:
     row = {"epoch": heartbeat.get("last_cycle_epoch"),
            "day": heartbeat.get("day"),
            "alarms": heartbeat.get("alarms_this_cycle", 0)}
-    with open(os.path.join(health_root, CADENCE_BASENAME), "a",
+    with open_append(os.path.join(health_root, CADENCE_BASENAME), "a",
               encoding="utf-8", newline="\n") as fh:
         fh.write(_json.dumps(row) + "\n")
 

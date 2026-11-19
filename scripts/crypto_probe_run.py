@@ -55,7 +55,8 @@ def _env() -> dict:
 
 
 def _record(payload: dict) -> None:
-    with (OUT / "live_orders.jsonl").open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(OUT / "live_orders.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
 

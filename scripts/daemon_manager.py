@@ -799,7 +799,8 @@ def _record_kill(row: dict) -> None:
         os.makedirs(PID_DIR, exist_ok=True)
         row = dict(row, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    root=ROOT)
-        with open(os.path.join(PID_DIR, GHOST_RECORD), "a", encoding="utf-8") as f:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(os.path.join(PID_DIR, GHOST_RECORD), "a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
     except OSError:
         pass

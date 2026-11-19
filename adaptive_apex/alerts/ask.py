@@ -67,6 +67,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 ASKS_REL = os.path.join("data", "alerts", "asks.jsonl")
 DRAFTS_REL = os.path.join("data", "alerts", "drafts.jsonl")
@@ -375,7 +376,7 @@ def _append(root: str, rel: str, row: dict) -> dict:
     p = os.path.join(root, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with _LOCK:
-        with open(p, "a", encoding="utf-8") as fh:
+        with open_append(p, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
     return row
 

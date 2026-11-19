@@ -79,6 +79,7 @@ from typing import Callable, Mapping, Optional, Sequence
 from zoneinfo import ZoneInfo
 
 from adaptive_apex.connectors.venue_telemetry import VenueFill
+from adaptive_apex.governance.locked_append import open_append
 
 #: The backfill record's name, beside the run records.
 BACKFILLS_NAME = "fill_capture_backfills.jsonl"
@@ -264,7 +265,7 @@ def append_backfill(path, row: Mapping) -> bool:
     if any(r.get("sha256") == row.get("sha256") for r in read_rows(p)):
         return False
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(stamp_row(dict(row)), ensure_ascii=False) + "\n")
         fh.flush()
     return True

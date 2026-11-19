@@ -315,7 +315,8 @@ def main() -> int:
             # stopped bar. It is a diagnostic: it has no `instrument` and no `as_of_bar`, so it is no call.
             refused_deflator_bar, refused_said = _last_bar, True
             print(f"  USD-deflated twins refused: {DEFLATOR} last bar {_last_bar}, {_age}d old", flush=True)
-            with LOG.open("a", encoding="utf-8") as _fh:
+            from adaptive_apex.governance.locked_append import open_append
+            with open_append(LOG, "a", encoding="utf-8") as _fh:
                 _fh.write(json.dumps({"recorded_at": now.isoformat(), "event": "deflator-stalled",
                                       "deflator": DEFLATOR, "last_bar": _last_bar, "age_days": _age,
                                       "twins_refused": sorted(s for s in hist if s.endswith("/USD-DEFLATED"))})
@@ -374,7 +375,8 @@ def main() -> int:
                                  "bar-roll" if rolled else "label-change"),
                 "release": _release_id_here(),  # CL-244, addendum 717 ruling 1: every record row carries the release id
             }
-            with LOG.open("a", encoding="utf-8") as fh:
+            from adaptive_apex.governance.locked_append import open_append
+            with open_append(LOG, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec) + "\n")
             if changed or polls == 1:
                 print(f"  {now.strftime('%H:%M:%S')}  {sym:<9}{state:<22}"

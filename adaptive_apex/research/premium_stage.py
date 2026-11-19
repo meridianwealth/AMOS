@@ -142,6 +142,7 @@ from adaptive_apex.research import bucket_verdict as bv
 from adaptive_apex.research import creation_route
 from adaptive_apex.research import hold_route as hr
 from adaptive_apex.research import hold_selection as hsel
+from adaptive_apex.governance.locked_append import open_append
 
 VERSION = "premium-stage-1"           # 2026-10-26, F15
 HOLD_INTERVAL = "1d"
@@ -264,7 +265,7 @@ class PremiumStage:
 
     def _append(self, path: Path, row: dict) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as fh:
+        with open_append(path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
 
     def _data_block(self, series, source: Optional[Mapping]) -> dict:

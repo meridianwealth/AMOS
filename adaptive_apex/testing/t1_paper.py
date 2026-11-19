@@ -88,6 +88,7 @@ from typing import Dict, List, Mapping, Optional, Sequence
 
 from adaptive_apex.testing.t0_parity import _rule_signals
 from adaptive_apex.testing.telemetry_store import write_trade
+from adaptive_apex.governance.locked_append import open_append
 
 #: declared per-side costs by instrument class (fraction, not bps).
 #: R1 — equity: the measured IBKR interim (5.51bps/side, live
@@ -259,7 +260,7 @@ def _append(path, row) -> None:
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id (ruling 3: on the window's own rows)
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 

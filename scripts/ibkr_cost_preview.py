@@ -411,7 +411,8 @@ def run(*, on: str, specs: List[Tuple[str, float]], session, base: str,
                             "wrong (Y08, addendum 473)"}
             rows.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(out_path, "a", encoding="utf-8") as fh:
         for row in rows:
             fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
             fh.flush()  # F98 / CL-336: one write call per record

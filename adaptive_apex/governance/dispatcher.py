@@ -56,6 +56,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -195,7 +196,7 @@ def write_batch(path, *, batch_id: str, on: str, clusters: Sequence[str], quote:
                "quote": quote, "by": by}
         if why:
             row["why"] = why
-        with open(p, "a", encoding="utf-8") as fh:
+        with open_append(p, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
         return row
 
@@ -212,7 +213,7 @@ def withdraw_batch(path, *, batch_id: str, on: str, by: str, why: str,
         if batch_id not in batches(read_rows(p)):
             raise DispatchRefused(f"no standing batch {batch_id!r}")
         row = {"event": "withdrawn", "batch_id": batch_id, "on": on, "by": by, "why": why}
-        with open(p, "a", encoding="utf-8") as fh:
+        with open_append(p, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
         return row
 

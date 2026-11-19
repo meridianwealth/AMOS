@@ -61,7 +61,8 @@ def rebase(path: str, *, strategy_id: str, date: str, recomputed: int,
            "rebased": {"from_recorded": recorded, "to": _signal(recomputed), "reason": reason,
                        "by": by, "on": on, "defect_rows_seen": len(flips),
                        "route": "owner_page_D (H38a)"}}
-    with open(path, "a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
     return row
 

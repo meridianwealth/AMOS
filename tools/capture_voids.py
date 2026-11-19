@@ -135,7 +135,8 @@ def main(argv=None) -> int:
         return 0
     if res["void"]:
         vpath.parent.mkdir(parents=True, exist_ok=True)
-        with vpath.open("a", encoding="utf-8") as fh:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(vpath, "a", encoding="utf-8") as fh:
             for v in res["void"]:
                 fh.write(json.dumps(v, ensure_ascii=False) + "\n")
                 fh.flush()

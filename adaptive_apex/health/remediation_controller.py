@@ -58,6 +58,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .ledger import CheckReceipt
+from adaptive_apex.governance.locked_append import open_append
 
 SHADOW_BASENAME = "shadow_ledger.jsonl"
 CHAIN_BASENAME = "closure_chain.jsonl"
@@ -219,7 +220,7 @@ class ChainedOrder:
 
     def persist(self, root: str = HEALTH_DATA_DIR) -> None:
         os.makedirs(root, exist_ok=True)
-        with open(os.path.join(root, CHAIN_BASENAME), "a",
+        with open_append(os.path.join(root, CHAIN_BASENAME), "a",
                   encoding="utf-8") as fh:
             fh.write(json.dumps(asdict(self), sort_keys=True) + "\n")
 
@@ -319,7 +320,7 @@ class ShadowLedger:
             "live_authority": e.live_authority,   # always False in v0
         }
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as fh:
+        with open_append(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, sort_keys=True) + "\n")
         return e
 

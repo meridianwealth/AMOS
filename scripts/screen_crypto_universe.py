@@ -69,7 +69,8 @@ def _register(symbol_cc, verdict, basis, run_on, equivalent=None):
     v = ScreeningVerdict(instrument=symbol_cc, verdict=verdict,
                          basis=basis, screened_on=run_on,
                          equivalent=equivalent)
-    with SCREENING.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(SCREENING, "a", encoding="utf-8") as fh:
         from dataclasses import asdict
         fh.write(json.dumps(asdict(v), ensure_ascii=False) + "\n")
     return True
@@ -131,7 +132,8 @@ def main() -> None:
             f"  - {{symbol: {sym}-USD.CC, source: eodhd, "
             f"screening: PASS-category-v1-{cat}, {venue}, "
             f"bars: {bars}, from: '{first}'}}")
-    with UNIVERSE.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(UNIVERSE, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
     total = len(GROUP_A_SPOT_ROUTE) + len(extension)

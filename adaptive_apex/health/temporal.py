@@ -35,6 +35,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .finding import FindingMalformed
+from adaptive_apex.governance.locked_append import open_append
 
 TTC_BASENAME = "ttc_ledger.jsonl"
 CALIBRATION_BASENAME = "calibration_ledger.jsonl"
@@ -94,7 +95,7 @@ class TTCLedger:
 
     def append(self, run_on: str, record: TTCRecord) -> None:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        with io.open(self.path, "a", encoding="utf-8") as f:
+        with open_append(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps({"run_on": run_on, **asdict(record)},
                                sort_keys=True) + "\n")
 
@@ -171,7 +172,7 @@ class CalibrationLedger:
 
     def _append(self, row: Dict[str, object]) -> None:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        with io.open(self.path, "a", encoding="utf-8") as f:
+        with open_append(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
 
     def register(self, p: Prediction) -> None:

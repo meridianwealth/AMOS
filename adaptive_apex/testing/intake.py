@@ -69,6 +69,7 @@ import pathlib
 from dataclasses import asdict, dataclass
 from typing import Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -409,6 +410,6 @@ def admit(registry_path, strategy: VerifiedStrategy) -> bool:
     for k in ("judged_params", "judged_on"):   # CL-663: written only when known
         if row.get(k) is None:
             row.pop(k, None)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     return True

@@ -91,6 +91,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .ledger import CheckReceipt
+from adaptive_apex.governance.locked_append import open_append
 
 QUESTION = "HC.milestone.stage_exit"
 CONTRACT_REL = os.path.join("data", "health", "goal_contract.json")
@@ -1080,7 +1081,7 @@ def append_history(root: str, ms: MilestoneScore) -> bool:
         if r.get("run_on") == ms.run_on and r.get("criteria_version") == ms.criteria_version:
             return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(history_row(ms), ensure_ascii=False, sort_keys=True) + "\n")
     return True
 

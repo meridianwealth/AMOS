@@ -50,6 +50,7 @@ from adaptive_apex.research.tier_budget import (
 from adaptive_apex.testing.g3_resolution import (
     paper_daily_returns, shortfalls_by_family)
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+from adaptive_apex.governance.locked_append import open_append
 
 MIN_OBS_REGIME_CELL = 30
 MIN_OBS_BASIS = ("30 per regime cell, chosen a priori (the CLT rule of thumb, "
@@ -328,7 +329,7 @@ def simplicity_for_row(*, strategy_id: str, instrument, pool_path, on: str,
     if verdict_store is not None:
         p = Path(verdict_store)
         p.parent.mkdir(parents=True, exist_ok=True)
-        with p.open("a", encoding="utf-8") as fh:
+        with open_append(p, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"strategy_id": strategy_id, "on": on,
                                  **rec}, ensure_ascii=False) + "\n")
     return rec

@@ -108,7 +108,8 @@ def main(argv=None) -> int:
         return 2
     path = os.path.join(args.health_root, ACTS_BASENAME)
     os.makedirs(args.health_root, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(act, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"recorded act {act_id(act)} on {args.order}: {act['kind']} "
           f"{act.get('to_state', act.get('fix_class', act.get('reason', '')))} -> {path}")

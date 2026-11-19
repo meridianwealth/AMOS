@@ -26,6 +26,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .finding import FindingMalformed
+from adaptive_apex.governance.locked_append import open_append
 
 BLIND_SPOTS_BASENAME = "blind_spot_register.jsonl"
 OBSERVABILITY_BASENAME = "observability_ledger.jsonl"
@@ -35,7 +36,7 @@ EXTERNAL_BASENAME = "external_discoveries.jsonl"
 
 def _append_jsonl(path: str, row: Dict[str, object]) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with io.open(path, "a", encoding="utf-8") as f:
+    with open_append(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, sort_keys=True) + "\n")
 
 

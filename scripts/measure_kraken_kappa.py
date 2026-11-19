@@ -44,6 +44,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.execution import kappa_estimate as ke          # noqa: E402
+from adaptive_apex.governance.locked_append import open_append
 
 API = "https://api.kraken.com/0/public/"
 
@@ -117,7 +118,7 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
                 seen[sym].add(f.trade_id)
             if not fills:
                 continue
-            with open(out, "a", encoding="utf-8") as fh:
+            with open_append(out, "a", encoding="utf-8") as fh:
                 for run in ke.group_runs(fills):
                     snap = ke.snapshot_before(snaps[sym], run.ts)
                     if snap is None:
@@ -143,7 +144,7 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
     summary["collector_started"] = round(started, 3)
     # APPENDED, one line per collector run: a summary is never overwritten.
     spath = os.path.join(os.path.dirname(out), "kraken_kappa_summaries.jsonl")
-    with open(spath, "a", encoding="utf-8") as fh:
+    with open_append(spath, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, sort_keys=True) + chr(10))
     log(f"summary appended -> {spath}")
     return summary

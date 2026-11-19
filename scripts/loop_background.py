@@ -1826,7 +1826,8 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     if judged:
         row["strategy_id"] = judged.get("strategy_id")
         row["batch_id"] = judged.get("batch_id")
-    with PROGRESS.open("a", encoding="utf-8") as fh:
+    from adaptive_apex.governance.locked_append import open_append
+    with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     if _PRED_SEAM is not None and _PRED_SEAM.is_open(cell):
         try:

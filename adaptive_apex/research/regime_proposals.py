@@ -105,6 +105,7 @@ from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
 from adaptive_apex.runtime.regime_estimator import (
     LABELLER_VERSION, filtered_labels, labeller_depth)
+from adaptive_apex.governance.locked_append import open_append
 
 RECORD_REL = "data/loop_state/bg_regime_proposals.jsonl"
 
@@ -258,7 +259,7 @@ def _jsonl(path) -> List[dict]:
 def _append(path, row: Mapping) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
+    with open_append(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
