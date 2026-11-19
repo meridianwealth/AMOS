@@ -222,6 +222,55 @@ def check_here(session: Optional[str], cwd, *, paths=None, root=None) -> Verdict
     return check(session, cwd, events=events, main_tree=main, paths=paths)
 
 
+#: CL-676 step 4 (RULED by Hussain, "yes", ledger 1493bd2b): the close runner's stamp, written by the runner when it
+#: takes its lock - {"pid": ..., "create_time": ...}. The lock file itself is held locked, so the stamp is a sidecar.
+RUNNER_STAMP_REL = "data/governance/close_queue.runner.json"
+
+
+def runner_refusal(paths, *, stamp: Optional[dict], chain: Sequence[int], creation) -> Optional[str]:
+    """CL-676 step 4: None when an act under the declared name `close-runner` may proceed, else the refusal.
+    The ONE amendment to 28.F's binding, as ruled: the name is admitted only (a) when the runner's stamp names a
+    process, (b) that process is the acting process or one of its ancestors (`chain`, the acting pid first), alive
+    with the stamped create time (`creation(pid)`, whole seconds as `session_identity.creation_time` gives them),
+    and (c) every path a commit lands is one of the fold's two files. A claim (`paths` None) needs (a) and (b).
+    Pure: the stamp, the ancestry and the clock-free creation reader are passed in."""
+    from adaptive_apex.governance import fold_runner as FR
+    why = f"{FR.RUNNER_NAME} is the close runner's name (CL-676, 28.F as amended by ruling 1493bd2b)"
+    if not stamp or not stamp.get("pid"):
+        return f"REFUSED: {why}, and no runner has stamped {RUNNER_STAMP_REL}: no close runner is running"
+    pid = int(stamp["pid"])
+    if pid not in list(chain):
+        return (f"REFUSED: {why}; the runner stamped pid {pid}, which is neither this process nor an ancestor "
+                f"of it: only the close runner itself acts under that name")
+    try:
+        born = creation(pid)
+        same = born is not None and abs(float(born) - float(stamp.get("create_time"))) < 2.0
+    except (TypeError, ValueError):
+        same = False
+    if not same:
+        return f"REFUSED: {why}; pid {pid} is not the process the runner stamped (it ended, and its pid was reused)"
+    if paths is not None:
+        bad = sorted(str(p).replace("\\", "/") for p in paths
+                     if str(p).replace("\\", "/") not in FR.FOLD_PATHS)
+        if bad:
+            return (f"REFUSED: {why}; it lands only the fold's two files ({', '.join(FR.FOLD_PATHS)}), "
+                    f"not {', '.join(bad[:6])}")
+    return None
+
+
+def _runner_reading(est_main, paths) -> Optional[str]:
+    """`runner_refusal` over the live stamp, this process's ancestry and the process table."""
+    import json
+    from adaptive_apex.governance import session_identity as SI
+    try:
+        stamp = json.loads((Path(est_main) / RUNNER_STAMP_REL).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        stamp = None
+    table = SI.process_table() or {}
+    chain = [os.getpid()] + list(SI.ancestors(os.getpid(), table))
+    return runner_refusal(paths, stamp=stamp, chain=chain, creation=SI.creation_time)
+
+
 def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
                   events: Optional[Sequence[dict]] = None, identity=None) -> Optional[str]:
     """The commit route's and the claim route's one call: None when the act
@@ -241,6 +290,9 @@ def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
     top, common = where(repo)
     if top is None or canon(common) != canon(Path(est_main) / ".git"):
         return None
+    from adaptive_apex.governance import fold_runner as _FR
+    if session == _FR.RUNNER_NAME:                              # CL-676 step 4: the runner's one admission
+        return _runner_reading(est_main, paths)
     # F119 / CL-643: WHO runs the act, observed from its own process ancestry
     # (`session_identity`): a session whose name Claude Code generated holds no
     # hand and is refused; another declared name is DETECTED and printed, never

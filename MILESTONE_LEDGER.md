@@ -108075,3 +108075,56 @@ LEFTOVERS: RATIO_GAP and the equity_screen.py docstring say EODHD fundamentals r
 **Learn (step 23).** The fault door's cluster join made my own cluster ruling-blocked, and the claim extension was then refused. A defect found mid-build whose fix needs a ruling should open its OWN cluster, handed through the coordinator, not join the cluster being built.
 
 Tests: the three touched files went from 34 collected / 34 passed to 46 / 46. On HEAD without the constant: 3 failed, 23 passed. Focused (the selector's 4 files plus the 7 screen-path files): 143 collected, 143 passed.
+
+## Addendum 1348 — F140 / CL-676 steps 3 and 4 BUILT (session A9, worktree wt-A9): after a close is written CLOSED, the close runner applies that cluster's fold note and lands it under its own declared name `close-runner`, which `session_binding` admits only from the runner's stamped process tree and only for the fold's two files (2026-11-19)
+
+**Ruling carried.** CL-676 was RULED by Hussain, "yes" (ledger 1493bd2b): the close runner folds a PASSED cluster and commits under its own declared name, builders commit only their fold note, and every existing check on the files is kept. Steps 1 and 2 (the note `fold_note.py` and the pure applier `fold_apply.py`) landed 2026-11-17 (addendum 1283, bf628979). This addendum is steps 3 and 4. Resumed at Hussain's direction via amos-assistant, 2026-11-19 ("Then CL-857, then CL-676").
+
+**Gap (R3).** No process applied a PASSED cluster's fold. The builder hand-edited `CL_DISPOSITION`, `FOLDED_CL_IDS` and the ratchet pair after the close, so every builder raced every other on the same two files, at the cost of a session round trip per fold (`research/R-CL676-close-does-the-fold.md`, Route and Results).
+
+**What the mechanism does that no check requires:**
+- it keeps the claim check, so a peer's claim DEFERS a fold and never bypasses it, and the runner's waiting claim is released at once;
+- a deferred fold stays on the close record and is retried;
+- the runner's name works only from its own process tree;
+- it lands nothing outside the two files.
+
+**The build.**
+- `adaptive_apex/governance/fold_runner.py` (new):
+  - `plan`: dispositions, then the pin MEASURED by `id_registry.measure_pin` over the dispositions the fold carries, then `apply_pin`;
+  - `fold_closed`: note, claim as `close-runner`, plan at the tip, land with HEAD-plus-fold blobs. A moved tip is re-read up to `FOLD_TRIES` = 3, chosen a priori as `MAX_ATTEMPTS`'s bound, then the fold is deferred, never dropped;
+  - `owed`, `unapplied` and `live_seams`.
+- `tools/close_queue.py`:
+  - `stamp_runner` writes `data/governance/close_queue.runner.json` when the runner takes its lock;
+  - `fold_pass` runs every pass, writing one `folded`, `fold_deferred` or `fold_none` row per outcome; `CQ.fold` ignores those rows, so no job moves;
+  - a test runner (`argv_for`) neither stamps nor folds unless given a `folder`.
+- `adaptive_apex/governance/session_binding.py`: `runner_refusal` (pure) and `_runner_reading`. `route_refusal` sends the name `close-runner`, and only it, to them. Every other name is unchanged.
+- Measured on HEAD's real files: a fold touches exactly the four names the runner claims (`fold_claims.touched_symbols`).
+
+**Break test.**
+- Nothing is estimated, so no holdout, label, N or trial question arises.
+- **Cost:** one claim, one measure and one `safe_commit` per CLOSED close, under the runner lock, replacing the builder's hand fold.
+- **Re-opens no ruling:** it carries 1493bd2b, and the open design point, the claim check, is KEPT.
+- **Duplicates no module:** it composes `fold_note`, `fold_apply`, `measure_pin`, `fold_claims` and `safe_commit`.
+- **Two breaks found and fixed during the build:**
+  - a deferred claim first stayed WAITING on the ledger;
+  - `land`'s scratch blob writes were in-place writes in a standing loop's reach (`test_no_standing_loop_rewrites_a_store_in_place`), now routed through `durable_replace`.
+
+**Proof.**
+- `tests/test_cl676_fold_runner.py`: new, 16 collected, 16 passed.
+- `tests/test_cl676_runner_identity.py`: new, 7 collected, 7 passed.
+- Both files are RED on HEAD, where the module and names are absent. Their plants are the act done wrong, run through each twin's assertion.
+- With the CL-861 and CL-673 files: 62 collected, 62 passed.
+- Focused (`tools/suite_time.py focused --run -n 12`, test-select-4 direct, 25 files, loop census added): 563 collected, 562 passed, 1 failed.
+  - The one failure was `tests/test_f98_store_writes.py::test_no_standing_loop_rewrites_a_store_in_place`. My two `land` findings in it are fixed.
+  - Its remaining finding is a PEER red at HEAD: `adaptive_apex/health/benchmark.py:2442` `_write_births`, from 911bec74 (A6, F74 / CL-871). It was reported to amos-assistant.
+
+RULINGS: none asked, none self-resolved. One choice of my own, stated (R1, chosen a priori): the claim check is kept by DEFERRAL, so the runner never lands over a peer's claim. That is the reading of "every existing check on the files is kept" that removes nothing.
+
+LEFTOVERS:
+- the live land seam (a real safe_commit as close-runner) is first exercised by the first CLOSED close after the runner loads this code; its folded or fold_deferred row shows the outcome `LIMIT — a test would commit to the estate`
+- a health line reading fold_runner.unapplied is owed `CL-676`
+- the vault register cell of a folded row stays the assistant's, per the ruling's item 5 `RULING CL-676`
+- a deferred fold whose runner has exited is retried only at the next runner start `LIMIT — stated in the note`
+- benchmark.py _write_births writes in place in a loop's reach (A6, 911bec74) `LIMIT — a peer red, A6 is fixing it in its own commit`
+
+FILES. `adaptive_apex/governance/fold_runner.py` (new); `tools/close_queue.py`; `adaptive_apex/governance/session_binding.py`; `tests/test_cl676_fold_runner.py` (new); `tests/test_cl676_runner_identity.py` (new); `research/R-CL676-close-does-the-fold.md` (steps 3 and 4: pre-registration and build); `MILESTONE_LEDGER.md` (this addendum).

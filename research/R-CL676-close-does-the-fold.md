@@ -236,3 +236,116 @@ No source is added and none is regraded.
 | Grade | Source, as graded in this note |
 |---|---|
 | A | Shapiro, Preguica, Baquero, Zawirski, "Conflict-free Replicated Data Types", SSS 2011 (line 87) |
+
+## Steps 3 and 4: pre-registration (session A9, 2026-11-19, written before any code)
+
+Resumed at Hussain's direction through amos-assistant ("Then CL-857, then CL-676"). CL-861 landed first (it edits
+`tools/close_queue.py` too), so the runner step is built as its own module and wired into the runner last.
+
+**Gap (R3).** No process applies a PASSED cluster's fold note. Today the builder hand-edits `CL_DISPOSITION`,
+`FOLDED_CL_IDS` and the ratchet pair after the close. That is the round trip and the merge race this row exists to
+remove (sections Route and Results).
+
+**Design, step 3: `adaptive_apex/governance/fold_runner.py`.**
+- `fold_closed(cluster, ...)` runs one fold. Each act is a seam passed in, so the orchestration is tested on the
+  REAL applier with fake git.
+- The order is: read the note (`fold_note.check`, refusals stop it); make a clean tree at the working-line tip;
+  `apply_dispositions`; measure (`id_registry.measure_pin`, over the tree that now carries the dispositions);
+  `apply_pin`; and `fold_apply.prove` on each file.
+- It then CLAIMS the touched names as `close-runner`, through the claims ledger
+  (`id_registry.py::CL_DISPOSITION`, `test_one_register.py::FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`,
+  `UNFOLDED_CL_VAULT`). Then it commits through `safe_commit` with `--blob` (HEAD-plus-fold) and `--base` set to
+  the tip, then releases.
+- **Every existing check is kept, the claim check included.** A claim held by a peer DEFERS the fold. It never
+  bypasses. The fold is tried again at the next runner pass, and a deferred or failed fold is visible (below).
+- A moved HEAD retries on the new head: at most `FOLD_TRIES` = 3, chosen a priori, the same bound as
+  `MAX_ATTEMPTS`. Past that, the fold is deferred, never dropped.
+- Its outcome is one row on the close record: `folded` (with the commit), `fold_deferred` (with the reason) or
+  `fold_none` (no note: nothing to fold). An idempotent re-run writes `folded` with `noop`.
+
+**Visibility.** `fold_runner.unapplied(jobs, ...)` names every CLOSED cluster whose note ids are not in HEAD's
+`CL_DISPOSITION`. The runner prints it each pass, and `close_queue.py status` reads it. A health line is owed and is
+named as a LEFTOVER if not built in this step.
+
+**Design, step 4: the identity.** `session_binding.route_refusal("close-runner", ...)` is admitted only when all of
+these hold:
+- (a) the runner lock records a pid and create time, written by the runner when it takes the lock;
+- (b) that pid is the acting process or one of its ancestors, and is alive with that create time;
+- (c) every path landed is one of the fold's two files.
+
+Anything else under that name is REFUSED with the clause named. No other refusal changes.
+
+**Plants, each with a GREEN twin, on the real applier:**
+1. a NOT CLOSED close writes nothing;
+2. a re-run after DIED does not fold twice;
+3. two CLOSED finishes in one pass both land, the second on the first's head;
+4. the pin written is the measured one;
+5. a peer's claim defers the fold and never bypasses it;
+6. `close-runner` from a process the lock does not name is refused;
+7. `close-runner` landing a path outside the two files is refused.
+
+## Steps 3 and 4 BUILT (session A9, 2026-11-19)
+
+- **Step 3.** `adaptive_apex/governance/fold_runner.py`:
+  - `plan`: dispositions, then the pin measured over the dispositions the fold now carries, then `apply_pin`. The
+    applier proves its own bytes.
+  - `fold_closed`: the note, the claim as `close-runner`, plan at the tip, then land with HEAD-plus-fold blobs. A
+    moved tip is re-read up to `FOLD_TRIES`; past that, the fold is DEFERRED. A peer's claim defers it, and the
+    WAITING claim is released at once.
+  - `owed`: the CLOSED closes whose fold is not settled on the close record.
+  - `unapplied`: the visibility reader.
+  - `live_seams`: git of the main tree, the note as committed at the tip, the assignments ledger,
+    `id_registry.measure_pin`, the claims ledger, and `tools/safe_commit.py --session close-runner --blob ...
+    --base <tip>`.
+- **Wiring.** In `tools/close_queue.py`:
+  - `stamp_runner` writes `data/governance/close_queue.runner.json` (pid, create time) when the runner takes its lock.
+  - `fold_pass` runs every pass after the blind reads. It writes one row per outcome (`folded`, `fold_deferred`,
+    `fold_none`) on the close record, which `CQ.fold` ignores, so no job moves. It retries a deferred fold at most
+    once per `CQ.RERUN_CHECK_S`.
+  - A runner given `argv_for` (every test) neither stamps nor folds unless it is given a `folder`.
+- **Step 4.** In `adaptive_apex/governance/session_binding.py`:
+  - `runner_refusal`, which is pure;
+  - `_runner_reading`, over the live stamp, this process's ancestry (`session_identity.ancestors`) and
+    `creation_time`;
+  - `route_refusal` sends the name `close-runner`, and only that name, to them. Every other name is answered as
+    before.
+- **What the mechanism does that the checks do not require:**
+  - it keeps the claim check, deferring to a peer rather than bypassing;
+  - a deferred fold stays visible on the record and is retried;
+  - the runner's name works only from its own process tree;
+  - it lands nothing outside the two files.
+- **Measured on HEAD's real files.** The fold touches exactly `module::CL_DISPOSITION`, `module::FOLDED_CL_IDS`,
+  `module::UNFOLDED_CL_BASELINE` and `module::UNFOLDED_CL_VAULT` (`fold_claims.touched_symbols`), which is
+  `FOLD_NAMES`.
+
+**Break test (addendum 411's seven).**
+- Reused holdout, hindsight labels, small N and uncounted trials: none; nothing is estimated.
+- **Cost:** one claim, one measure and one `safe_commit` per CLOSED close, under the runner lock. This is the act
+  each builder did by hand before.
+- **A settled ruling it re-opens:** none.
+  - It carries 1493bd2b as ruled: the runner folds and commits under its own name, builders commit only the note,
+    and every check on the files is kept.
+  - The claim check was the open design point, and it is KEPT (deferral, not a bypass).
+- **A module it duplicates:** none. It composes `fold_note`, `fold_apply`, `measure_pin`, `fold_claims` and
+  `safe_commit`; nothing is re-implemented.
+- **Broke during the build, fixed:** a claim deferred by a peer first left the runner's claim WAITING on the ledger,
+  which queues it behind the peer. It is released at once now (`test_a_peers_claim_defers_the_fold_and_nothing_lands`).
+
+**Not built here, stated:**
+- The live `land` seam (a real `safe_commit` as `close-runner`) is not run by any test. That would commit to this
+  estate. Its first real use is the first CLOSED close after the runner loads this code. The record's `folded` or
+  `fold_deferred` row, and `unapplied`, make that first use visible.
+- A health line reading `unapplied` is owed (LEFTOVER).
+- The vault register cell stays the assistant's, per the ruling's item 5 (LEFTOVER).
+- A deferred fold whose runner exits is retried only at the next runner start.
+
+**Plants:**
+- `tests/test_cl676_fold_runner.py`, 16 tests:
+  - plants: a fold that ignores the tip, a pin carried over, a fold on every finish;
+  - twins: idempotent re-fold, two folds in one pass, moved-tip retry and deferral, measured pin, claim deferral,
+    exact claim names, no note or a refused note, re-fold to another value, the runner's fold pass, a folder that
+    raises, the stamp.
+- `tests/test_cl676_runner_identity.py`, 7 tests: the name alone; an unstamped, wrong, reused or ended pid; the
+  runner and its children admitted; a path outside the two files; the route's dispatch; the live reading refusing
+  this test process.
+- All of them are RED on HEAD: the modules and names are absent.

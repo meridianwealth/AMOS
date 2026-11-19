@@ -340,13 +340,17 @@ def cleared_head(job: CQ.Job, repo: Path = REPO):
 
 
 def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, watch_code: bool = True,
-               successor=None, cleared=None, clock=time.time, blind_starter=None) -> int:
-    """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
+               successor=None, cleared=None, clock=time.time, blind_starter=None, folder=None) -> int:
+    """The runner: holds the lock, runs closes up to the cap, and exits when none is left. `folder(cluster, on)`
+    (CL-676) folds a CLOSED cluster; the real runner folds through `fold_runner.live_seams`, a runner given
+    `argv_for` (a test) folds only through a `folder` it is given."""
     live = live or _live()
     fh = _try_runner_lock(live)
     if fh is None:
         print("a runner already holds the lock")
         return 0
+    if not argv_for:
+        stamp_runner(live)                                      # CL-676 step 4: the name close-runner is this process
     path = live / CQ.RECORD_REL
     runs = live / CQ.RUNS_REL
     runs.mkdir(parents=True, exist_ok=True)
@@ -395,6 +399,7 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
             return ""
 
     handover = False
+    folds_tried: dict = {}                                      # CL-676: job id -> when its fold was last tried
     checked: dict = {}
     blind_launched: set = set()                                 # F149 / CL-619: reads this runner started
 
@@ -426,6 +431,8 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
                 start_blind_reads(live, blind_launched, blind_starter)
             except Exception as exc:                            # noqa: BLE001
                 print(f"runner: the blind-read pass did not complete ({type(exc).__name__}: {exc})")
+            if folder is not None or not argv_for:              # CL-676 step 3: never stops a close
+                fold_pass(path, live, folder, folds_tried, clock)
             if not active and not waiting:
                 break
             d = code_decision(REPO, watch(REPO, known), launch_commit, record_root=live) if watch_code else None
@@ -443,6 +450,42 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
         except Exception as exc:                                # noqa: BLE001 - the next command starts one
             print(f"runner: the successor did not start ({type(exc).__name__}: {exc}); the next command starts one")
     return 0
+
+
+def stamp_runner(live: Path) -> None:
+    """CL-676 step 4: write the runner's pid and create time beside its lock, so `session_binding` admits the
+    declared name `close-runner` from this process and its children only. The lock itself is held locked."""
+    import json
+    from adaptive_apex.governance import session_binding as SB
+    from adaptive_apex.runtime import durable_replace as DR
+    try:
+        p = live / SB.RUNNER_STAMP_REL
+        p.parent.mkdir(parents=True, exist_ok=True)
+        DR.write_bytes(str(p), json.dumps({"pid": os.getpid(), "create_time": _create_time(os.getpid())},
+                                          sort_keys=True).encode("utf-8"))
+    except Exception as exc:                                    # noqa: BLE001 - no stamp: close-runner is refused
+        print(f"runner: the runner stamp was not written ({type(exc).__name__}: {exc}); folds will be refused")
+
+
+def fold_pass(path: Path, live: Path, folder, tried: dict, clock=time.time) -> None:
+    """CL-676 step 3: fold each close finished CLOSED whose fold the record has not settled, one at a time, under
+    the runner lock (serial by construction). A deferred fold is tried again at most once per `CQ.RERUN_CHECK_S`.
+    Every outcome is one row on the close record; nothing here stops a close."""
+    from adaptive_apex.governance import fold_runner as FR
+    now = clock()
+    for jid, cluster in FR.owed(CQ.read(path)):
+        if not cluster or now - tried.get(jid, -CQ.RERUN_CHECK_S) < CQ.RERUN_CHECK_S:
+            continue
+        tried[jid] = now
+        on = _iso(now)[:10]
+        try:
+            out = (folder(cluster, on) if folder is not None else
+                   FR.fold_closed(cluster, FR.live_seams(live, cluster, on=on), on=on))
+        except Exception as exc:                                # noqa: BLE001 - deferred, never dropped
+            out = {"event": FR.DEFERRED, "cluster": cluster, "why": [f"{type(exc).__name__}: {exc}"]}
+        CQ.write(path, {**out, "id": jid, "t": _iso(now)})
+        print(f"runner: {jid} ({cluster}) {out['event']}" + (f" at {out['commit'][:10]}" if out.get("commit") else
+                                                              f": {'; '.join(out.get('why') or [])[:300]}"))
 
 
 def submit_pin(at: str | None, tree_head: str | None, tip: str | None, is_ancestor) -> tuple:
