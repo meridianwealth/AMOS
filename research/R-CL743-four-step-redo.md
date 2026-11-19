@@ -538,3 +538,65 @@ paragraph above contradicts its commit message (b1dec7ef, *"plants ... must read
   - GREEN means no read is honest, and R-A stands;
   - RED means rule 1 overturns R-A for the measures named.
 - **`--plant-no-reproduction` reads RED** through rule 2.
+
+## Step 4 result, run 1 (appended 2026-11-19 after the run; the sections above are unchanged)
+
+**Runs** (`scripts/mc_cl743_final_read.py`; record `artifacts/mc_cl743_final_read/run_2026-11-19.json`,
+whose `prereg` field cites b1dec7ef and cead95e3):
+- **Healthy, seeds 743 and 20261119:** **RED** by rule 1. The reproduction check (rule 2) holds:
+  - seed 743: useful 0.775, wrong 0.075;
+  - seed 20261119: useful 0.810, wrong 0.095;
+  - against A4's 0.72 and 0.03, each within 0.10.
+- **`--plant-a4-world`:** RED, as required. It adds `handoff_check` P-O3 and P-O4 and `record_ruling`
+  P-O2 to the overturns, which shows the gate sees an honest read when the exposure shift and the
+  placebo regime are absent.
+- **`--plant-no-reproduction`:** RED, as required (rule 2 fails: useful 0.995, wrong 0.710).
+
+**W-M, the measured world (seed 743, fresh seed in brackets).** a = false harm, c15 = wrong reassurance at
+a 15-point harm, d0 = useful reassurance with no change.
+
+| measure | policy | a | c15 | d0 | meets rule 1 |
+|---|---|---|---|---|---|
+| handoff_check | P-O2 (naive re-read) | 0.158 (0.122) | **0.547 (0.542)** | 0.843 (0.877) | no |
+| handoff_check | P-O3 (NI 15, unconditional) | **0.550 (0.578)** | 0.000 (0.000) | 0.010 (0.018) | no |
+| handoff_check | **P-O4 (A4's recommendation)** | 0.158 (0.122) | 0.000 (0.000) | **0.010 (0.018)** | no |
+| handoff_check | P-RB (conditional, never-read) | 0.055 (0.028) | 0.037 (0.037) | 0.755 (0.767) | **yes** |
+| log_fault | P-O3 / P-O4 / P-RB | <= 0.06 | <= 0.055 | 0.72 to 0.79 | **yes** (all three) |
+| record_ruling | P-RB | 0.007 (0.018) | 0.037 (0.050) | 0.860 (0.853) | **yes** |
+| record_ruling | P-O3 / P-O4 | 0.000 to 0.013 | **0.17 to 0.19** | 0.93 to 0.96 | no |
+| build_method | P-O3 / P-O4 / P-RB | <= 0.035 | <= 0.055 | 0.71 to 0.83 | **yes** (all three) |
+| build_method | P-O2 | 0.000 | **1.000** | 1.000 | no (the -67 placebo hides everything) |
+
+**Read against the rule committed in step 4:**
+- **Rule 1 overturns R-A, in the modelled worlds, for all four measures.** There is at least one honest
+  policy per measure: P-RB for every measure, and P-O3 and P-O4 also for `log_fault` and `build_method`.
+  **By the rule I committed, the step-3 recommendation (R-A, close with no read) is overturned.** That
+  is recorded here as the pre-registered finding, and it is not softened.
+- **A4's recommendation (P-O4) fails on `handoff_check` exactly as step 1 predicted.** It reassures 1
+  to 2% of the time when nothing changed, because the exposure shift defeats the margin. Its P-O3 arm
+  alone calls false harm 55 to 58% of the time. The naive re-read reassures wrongly 54% of the time at a
+  15-point harm.
+
+**Scenarios the simulation MISSES, which the research covered (drill step 13, second half).** Stated
+before anything is done about them:
+1. **Post-treatment selection (Hazlett et al.; step 1's bound of [0%, 35%]).** In these worlds
+   submission is independent of skipping, so P-RB's conditioning is harmless by construction. **The
+   break that step 1 measured for P-RB is exactly the one these worlds assume away.** P-RB's 0.75 is
+   therefore a figure for a world that step 1 says cannot be assumed.
+2. **The before window's non-constancy (FDA's constancy assumption; step 2).** The worlds draw the before
+   window from one regime. On the record, `build_method` moved from 21 of 23 sessions skipping to 1 of
+   43 inside the before window, when the skill landed (1239 D2). `handoff_check`'s route moved on 11-06
+   and 11-11. A before rate that mixes two regimes makes "not worse" against it meaningless for
+   `build_method`. It is unmeasured for the others.
+3. **Co-interventions (Bernal et al.):** attribution is not in any world. Even a clean read says the
+   after window differs, not that the split caused it.
+
+**Agreement (run 1):**
+- **Where the legs agree:** the stores (step 1), the sources (step 2) and the simulation agree that A4's
+  combined read and the naive re-read are not honest on these stores, and that an unconditional
+  non-inferiority read fails on `handoff_check`.
+- **Where they disagree:** the simulation finds honest conditional reads (P-RB) on all four measures, and
+  honest unconditional reads on `log_fault` and `build_method`. Step 1's bound and step 2's sources say
+  conditioning is honest only if the change did not alter who submits, which these worlds assume. And
+  the `build_method` before rate is not constant. The disagreement is a scenario the worlds lack, not a
+  result the worlds refute. The next section registers it before running it.
