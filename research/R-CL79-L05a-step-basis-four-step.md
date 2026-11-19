@@ -387,3 +387,61 @@ not measured) is carried as a printed limit, not resolved.
 
 **R-CL79-1 stands as recommended in step 3: B-s.** Sent to amos-assistant as
 the ask; nothing is built until it is ruled.
+
+## Sent back 2026-11-19 (amos-assistant, before presenting): two corrections, in order
+
+The ask R-CL79-1 was SENT BACK on two grounds, the CL-851 ground among them:
+(1) `scripts/mc_cl79_l05a_step_basis.py` landed IN the results commit
+00771e76, so nothing proves the gate was fixed before the run that scored it;
+(2) the A sources were read at abstract depth only. **The step-4 RESULTS
+section above is therefore NOT the evidence for the ask.** It stays in place
+(this note is corrected by appending), and the evidence is the re-run below.
+
+### Correction 1 — step 2's sources (2026-11-19)
+
+* **Saltelli & Annoni (2010) is NOT USED.** Its full text could not be reached
+  (the JRC repository record JRC60144 carries no file; ScienceDirect 403; no
+  other open copy found). Its row in the step-2 table is withdrawn as evidence;
+  nothing in steps 3-4 rests on it.
+* **Saltelli et al. (2019) is now read in FULL** (arXiv:1711.11359, the
+  36-page preprint of Env. Modelling & Software 114:29-39; downloaded and read
+  2026-11-19). It reproduces the 2010 paper's geometric argument in its own
+  §1.4. Quoted from the full text:
+  * §1.3: *"In an OAT (for moving One factor At a Time) approach to SA, e.g.
+    using partial derivatives Sj = ∂Y/∂Xj, one computes the effect of the
+    variation of a factor when all others are kept constant at the central
+    (nominal) value."*
+  * §1.4: *"moving factors OAT in ten dimensions leaves over 99.75% of the
+    input space unexplored ... and the reason why an OAT SA is perfunctory,
+    unless the model is proven to be linear."*
+  * §1.5: *"We have also called OAT approaches where the factors are moved by
+    a finite step xi – provided that only one factor is moved."*
+  * §3.2: *"If all models were linear, an OAT or derivative based approach
+    would be adequate. This is because, in the linear case, the partial
+    derivative of the output with respect to a given input is the same
+    anywhere in the input space. Therefore, the partial derivative is a
+    complete representation of sensitivity. In the nonlinear case, the partial
+    derivative is not constant across the input space, so derivatives must be
+    repeatedly sampled in different locations"*
+  * §5 (conclusions): *"OAT fails elementary considerations of experimental
+    design and does not properly explore the space of the input factors."*
+
+  | Grade | Source | Depth | Bears on |
+  |---|---|---|---|
+  | A | Saltelli, Aleksankina, Becker, Fennell, Ferretti, Holst, Li, Wu (2019), "Why so many published sensitivity analyses are false", Env. Modelling & Software 114:29-39 (arXiv:1711.11359) | **full text** | ARGUES THE OTHER WAY on OAT in general. The ±1-step replay IS a finite-step OAT by §1.5's own definition. Read in full, §3.2 also states the condition under which OAT is adequate: the derivative is the same everywhere in the input space. On a difference arm the derivative of the verdict with respect to the gate is identically zero at EVERY point of that arm, not only at a nominal point, so within the arm the one-step reading is complete. It is not complete across the arm SWITCH (the comparator's sign), which is a second input; B-s prints that limit. This is our reading of §3.2 applied to a piecewise rule, and is stated as ours. |
+
+* The step-2 graded A row that remains at full text is Iooss & Lemaître
+  (HTML, §1-§2). With Saltelli et al. 2019 now at full text, the contrary
+  source is read in full.
+
+### Correction 2 — the gate PINNED before a fresh run (2026-11-19)
+
+The gate is frozen AS IT STANDS at 00771e76, unchanged:
+`scripts/mc_cl79_l05a_step_basis.py`, git blob
+**6269cd3e38d40692001b1e215413497f648d552e** (this commit cites it; the
+working copy hashes to the same blob). The re-run uses **two seeds never run
+before: 31415926 and 27182818**, declared here before running. The bar,
+arms, quotas, plants and withdrawal conditions are those pre-registered at
+7dc858f4, unchanged. The results go in a SEPARATE later commit, and the run
+first checks that the gate's blob is the one pinned here. If the reading
+changes, that is the finding.
