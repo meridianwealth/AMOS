@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "888"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2387,6 +2387,15 @@ CLUSTERS = (
         files=("scripts/measure_execution_delay.py", "adaptive_apex/research/fill_convention.py", "scripts/t2_live_run.py"),
         tier=3,
         note="split on 2026-11-19 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a), on amos-assistant's word: CL-869, logged by A4 while building CL-815, left F131-INTRADAY-HORIZON unable to close; not into F132-LOOP-SCHEDULER, whose close is queued; pooled, unheld",
+    ),
+    Cluster(
+        key="F236-R24-SIM-LEG-FROM-WORDS",
+        mechanism="the R-24 (c) conformance reader counts a research note's simulation leg from words (a planned or scratchpad mc_ script, \"simulated\", \"N worlds\") rather than from an existing script, run record or artifact, so a note passes on a plan alone; 59 landed notes conform on text alone",
+        rows=("888",),
+        founded_on=("888",),
+        files=("tools/r24_conformance.py", "adaptive_apex/governance/safe_commit.py", "tests/test_r24_proposal_legs.py"),
+        tier=2,
+        note="moved out of F74-STANDING-REDS-UNOWNED by amos-assistant 2026-11-19 at A6's measurement (73 non-conforming today; 143 or 132 under a stricter reader): its scope re-fails landed notes against the ratchet pin, so it is an ask for Hussain through the four steps; logged by A4; pooled",
     ),
 )
 
