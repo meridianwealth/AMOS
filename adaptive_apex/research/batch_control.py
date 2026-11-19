@@ -306,6 +306,30 @@ def rejudge_cell_key(cell: str, late_batch_id: str) -> str:
     return f"{cell}|rejudge-{late_batch_id}"
 
 
+REJUDGE_TOKEN = "|rejudge-"
+
+
+def asked_date(key: str) -> Optional[str]:
+    """The date a done cell key was ASKED on, or None when it carries none.
+
+    CL-838 (K14, F176): the continuous re-ask gate read the LAST `|` token as
+    the date, so an admission key `<cell>|rejudge-<id>` read "rejudge-<id>",
+    which sorts above every bar date, and the base was never re-asked. The
+    admission is "an ordinary on-time judgement" (389323d5), so it counts as an
+    ask on its own cell's data date: the suffix is stripped first. Any token
+    that is not date-shaped (four digits, a dash) is never read as a date."""
+    k = str(key or "")
+    i = k.find(REJUDGE_TOKEN)
+    if i >= 0:
+        k = k[:i]
+    if "|" not in k:
+        return None
+    last = k.rsplit("|", 1)[1]
+    if len(last) >= 10 and last[:4].isdigit() and last[4] == "-":
+        return last
+    return None
+
+
 def admitted_row(*, late_batch_id: str, cell: str, run_on: str) -> dict:
     """The row that consumes a re-judge entry, written when the cell RUNS."""
     return {"kind": ADMITTED, "late_batch_id": late_batch_id, "cell": cell,

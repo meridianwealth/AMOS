@@ -1082,3 +1082,46 @@ K-b is admissible in every cell, but its EDGE pass rate is 0.0005-0.014 against 
   - **Consequence, stated plainly: the basket lane then judges NO basket. It is built and records refusals until a basket kill-criteria reading is designed.**
   - **Alternative:** K-a for US, accepting about +1-1.5 points of false passes at KC (KC is one gate of several: the timing test, the cross-rule door and G6-2 still follow).
   - **Second alternative:** a basket-calibrated KC. This re-opens the ratified thresholds, so it needs its own route (§51 / §46.3), never this build.
+
+
+## Dated addition, 2026-11-19 (A3, session A3, worktree wt-A3): part 2b BUILT as ruled (c1703b0e), and CL-838 (K14) FIXED
+
+### Part 2b, the refusal record
+
+**Route.** The claim: the ruling "REFUSED at KC, recorded and never judged" (ledger note c1703b0e) had no record behind it. File `adaptive_apex/research/basket_lane.py`, its docstring: "This module is that object's definition ... It does not decide anything". Step 4 (who consumes) answered: `grep basket_lane scripts/` finds no caller, so the loop never formed a basket and a refused trial left no trace.
+
+**Differential.** (a) Build nothing: the lane judges no basket, so silence equals refusal. (b) Record each basket trial once. What separates them is the build method's "uncounted trials": under (a) a later basket-KC route cannot count how many baskets the lane formed, or on which member sets. The ruling's own word is "recorded". So (b).
+
+**Gap.** Missing: a record of each basket trial the ruled lane forms. Today, in its absence, nothing is written and the trial count is unknowable.
+
+**Classification.** Not money, a venue order, the universe or compliance; no threshold or number moves. It writes one new append-only store, `data/loop_state/bg_basket_refusals.jsonl`, one row per open (F98).
+
+**Pre-mortem.** (1) The universe changes daily and every change forms a new trial: correct by the ruling (c4fe9d04: a new member set is a new trial), and each is written once. (2) The registry cannot price a member: it is recorded NOT priced with its reason, never defaulted. (3) R-a cannot form a US basket: one UNFORMED row per distinct reason, not one per pass. (4) Someone later wires the basket to a judge with an empty `RulePool`: `basket_cross_rule_pool()` returns `PoolUnavailable`, pinned by a plant.
+
+**Reconciliation.** Code: the lane is a definition with no caller. Vault and ledger: R-2 RULED refuse-and-record (c1703b0e). Research: this note's step 3 and results (c1fe8d08, efba3ad3). They agree. The build adds only the record; it judges nothing.
+
+**Own measurement.** On this tree with the live universe and registry (derived from data: `config/instrument_universe.yaml`, `build_default_registry()`), as of 2026-11-19: US AMD.US, LIN.US, COST.US and fx EURUSD.FOREX, CHFZAR.FOREX, both `REFUSED_KC_UNDESIGNED` (pinned by `tests/test_cl697_basket_refusal.py` `test_twin_the_live_universe_gives_the_two_ruled_refusals`).
+
+**Simulation leg.** None owed. No figure, threshold or policy moves. The KC simulation that decided R-2 is `scripts/mc_cl697_basket_r_legs.py` (efba3ad3).
+
+**Agreement:** the three legs agree. The one disagreement is the one the ruling settles: the research measured K-a near its bound on US, and the ruling refused anyway on the conservative reading.
+
+### CL-838 (K14), the re-ask gate
+
+**Route.** The claim, ledger addendum 1302: "the continuous re-ask gate reads the last `|` token of a done key as its asked date, so a CL-697 admission key `<cell>|rejudge-<id>` sorts above every bar date and the base is never re-asked." File `scripts/loop_background.py`, `run_cell_pipeline`, quote: `dated = sorted(d.rsplit("|", 1)[1] for d in prior`. Step 2 answered it: `needs_reask`'s docstring compares dates, and "rejudge-W..." > "2026-..." lexically, so `series_dates[-1] <= last` holds forever.
+
+**Differential.** (a) The key form is wrong: put the date last, as CL-802's relook key does. (b) The gate's reading is wrong: it trusts any last token. What separates them: (a) moves a key that `open_rejudges` and `admitted_row` already write and read, and leaves the gate able to misread the next suffix anyone adds. (b) fixes the reader for every suffix. The relook path's own `d[:4].isdigit()` filter is the same repair, applied at one site only. So (b), with one reader for both sites.
+
+**Gap.** Missing: one reader of a done key's ASKED date. Today two sites each parse the raw last token: the relook site filters non-dates, and the re-ask site does not.
+
+**Classification.** Code-only; no number moves; not in the delegation interval.
+
+**Pre-mortem.** (1) A future suffix after the date reads as no date, so that ask is NOT counted: the base is re-asked sooner, never blocked. It fails open toward a fresh look, which the re-ask floor still governs. (2) A date token without a dash, such as `20261102`, is not read. Measured: 0 such keys on the live store.
+
+**Reconciliation.** Code: as above. Ruling 389323d5: the admission runs "as an ordinary on-time judgement", so `asked_date` counts it as an ask on its own cell's data date, not as no ask. Research: a parsing defect with no external literature to grade; none claimed.
+
+**Own measurement.** Live store `data/loop_state/bg_progress.jsonl`, 2026-11-19 ~11:30Z: 487,845 rows, 0 keys whose last token is not date-shaped. CL-838 is latent, as logged; the fix changes no live verdict.
+
+**Simulation leg.** None owed: no figure, threshold or policy moves.
+
+**Agreement:** code and ruling agree once the reader strips the admission suffix. No disagreement.

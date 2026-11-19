@@ -196,3 +196,128 @@ def mean_cost(costs: Mapping[str, float]) -> float:
     if any(math.isnan(x) for x in v):
         raise BasketLaneMisuse("a member cost is NaN")
     return sum(v) / len(v)
+
+
+# ---------------------------------------------------------------------------
+# PART 2b (R-2): REFUSED AT KC, RECORDED, NEVER JUDGED.
+#
+# RULED by Hussain 2026-11-18, "yes" (ledger note c1703b0e): both ruled
+# baskets are refused at KC because no kill-criteria reading is admissible for
+# a basket yet (K-a's false pass exceeded its reference on one of two seeds;
+# K-b passes almost no real edge; the four steps 7c07a50f, af438bfe,
+# c1fe8d08, pre-registration 9b52f931, results efba3ad3). The lane judges no
+# basket until a basket KC is designed, which takes its own route.
+#
+# What this does that the ruling's words alone do not: every basket TRIAL the
+# lane forms (one per member set, `Basket.trial_key`) is written ONCE, with
+# each member's own cost at N/B, so a later basket-KC route starts from a
+# COUNTED number of looks (the build method's "uncounted trials"), and a
+# member the registry cannot price is on record with its reason.
+#
+# Limits carried from the ruling: R-3's plant was not seen and its step-3
+# break withdrawn; R-5 rests on White (2000) and Sullivan, Timmermann & White
+# (1999), with no power measured here; R-3, R-5 and R-6 are unreachable until a
+# basket KC exists, so none is wired into a judge.
+# ---------------------------------------------------------------------------
+REFUSALS_BASENAME = "bg_basket_refusals.jsonl"
+REFUSED_STATE = "REFUSED_KC_UNDESIGNED"
+UNFORMED_STATE = "UNFORMED"
+REFUSAL_RULING = ("CL-697 part 2b (R-2), RULED by Hussain 2026-11-18, ledger "
+                  "note c1703b0e: refused at KC, recorded, never judged")
+
+
+def universe_rows_from(repo) -> list:
+    """Every row carrying a "symbol" in `config/instrument_universe.yaml`.
+
+    R-a step 1 names this file, so the basket reads it, never the loop's merged
+    universe (synced and discovered instruments are not in the ruling)."""
+    import yaml
+    from pathlib import Path
+    u = yaml.safe_load((Path(repo) / "config" / "instrument_universe.yaml")
+                       .read_text(encoding="utf-8"))
+    rows: list = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if "symbol" in x:
+                rows.append(x)
+            else:
+                for v in x.values():
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(u)
+    return rows
+
+
+def basket_cross_rule_pool(reason: str = "") -> "object":
+    """The R-5 seam. A basket's cross-rule pool is UNAVAILABLE, never an empty
+    `RulePool`: an empty pool reads as `not_consulted` and lets own-grid KC4
+    judge alone (four-step note af438bfe), which is the leak R-5 names."""
+    from adaptive_apex.research import cross_rule_door as xrd
+    return xrd.PoolUnavailable(
+        "basket cross-rule pool not designed (R-5 unbuilt; " + REFUSAL_RULING
+        + ")" + (": " + reason if reason else ""))
+
+
+def _member_row(sym: str, cost) -> dict:
+    priced = bool(getattr(cost, "priced", False))
+    rt = getattr(cost, "round_trip", None) if priced else None
+    return {"symbol": sym, "priced": priced,
+            "round_trip": (float(rt) if rt is not None else None),
+            "basis": str(getattr(cost, "basis", "") or ""),
+            "reason": "" if priced else str(getattr(cost, "reason", "")
+                                            or "not priced, no reason given")}
+
+
+def refusals_due(*, on: date, universe_rows: Sequence[Mapping],
+                 recorded: Sequence[Mapping],
+                 price_fn: Optional[Callable[[str, float], Optional[float]]] = None,
+                 cost_fn: Optional[Callable[..., object]] = None) -> list:
+    """The refusal rows to append on `on`: one per ruled basket whose trial key
+    is not in `recorded`. Pure: no clock, no store; the caller appends.
+
+    `cost_fn(symbol, *, basket_size, on)` returns a `RegistryCost`-shaped
+    answer; by default `member_cost` (the member at N/B, condition (b)). A
+    member it cannot price is recorded NOT priced with its reason, never
+    given a default. A US basket R-a cannot form is recorded once, keyed by
+    its reason, so the absence is on record and not re-written each pass."""
+    from adaptive_apex.research.cell_cost import CREATION_NOTIONAL_USD
+    if cost_fn is None:
+        def cost_fn(sym, *, basket_size, on):
+            return member_cost(sym, basket_size=basket_size, on=on)
+    seen = {str(r.get("trial_key")) for r in recorded if r.get("trial_key")}
+    out = []
+    baskets = []
+    try:
+        baskets.append(select_us(universe_rows, on=on, price_fn=price_fn))
+    except BasketLaneMisuse as exc:
+        reason = str(exc)
+        key = ("BASKET:us:UNFORMED:"
+               + hashlib.sha1(reason.encode()).hexdigest()[:10])
+        if key not in seen:
+            out.append({"recorded_on": on.isoformat(), "lane": "us",
+                        "trial_key": key, "members": [], "rule": "R-a",
+                        "state": UNFORMED_STATE, "reason": reason,
+                        "judged": False, "ruling": REFUSAL_RULING})
+            seen.add(key)
+    baskets.append(fx_basket(on))
+    for b in baskets:
+        if b.trial_key in seen:
+            continue
+        size = len(b.members)
+        members = [_member_row(s, cost_fn(s, basket_size=size, on=on))
+                   for s in b.members]
+        out.append({
+            "recorded_on": on.isoformat(), "lane": b.lane,
+            "trial_key": b.trial_key, "members": list(b.members),
+            "rule": b.rule, "decided_on": b.decided_on,
+            "member_notional_usd": CREATION_NOTIONAL_USD / size,
+            "member_costs": members,
+            "unpriced_members": [m["symbol"] for m in members if not m["priced"]],
+            "state": REFUSED_STATE, "judged": False,
+            "reason": "no basket kill-criteria reading is designed",
+            "ruling": REFUSAL_RULING})
+        seen.add(b.trial_key)
+    return out

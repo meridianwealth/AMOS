@@ -3394,6 +3394,37 @@ def main() -> None:
     except Exception as exc:                            # noqa: BLE001
         log(f"batch control UNAVAILABLE ({type(exc).__name__}: {exc}); "
             "pending passes stay PENDING, none promoted")
+    # F176 / CL-697 part 2b (R-2, RULED c1703b0e): both ruled baskets are
+    # REFUSED at KC, recorded and never judged. Each basket trial (one per
+    # member set) is appended once, with its members' costs at N/B; nothing
+    # here reaches a judge. Fail-safe: a refusal that cannot be recorded is
+    # logged, and no basket is judged either way.
+    try:
+        from datetime import date as _bdate
+        from adaptive_apex.research import basket_lane as _bl
+        _bl_store = STATE / _bl.REFUSALS_BASENAME
+        _bl_seen = []
+        if _bl_store.exists():
+            for _l in _jsonl_rows.lines(
+                    _bl_store.read_text(encoding="utf-8").splitlines()):
+                if _l.strip():
+                    try:
+                        _bl_seen.append(json.loads(_l))
+                    except ValueError:
+                        pass
+        _bl_due = _bl.refusals_due(
+            on=_bdate.fromisoformat(str(run_on)),
+            universe_rows=_bl.universe_rows_from(REPO), recorded=_bl_seen)
+        for _br in _bl_due:
+            STATE.mkdir(parents=True, exist_ok=True)
+            # one record per open and per write (F98 / CL-336)
+            with _bl_store.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_br, ensure_ascii=False) + "\n")
+            log(f"basket lane: {_br['lane']} {_br['members']} "
+                f"{_br['state']} ({_br['trial_key']}); never judged")
+    except Exception as exc:                            # noqa: BLE001
+        log(f"basket lane refusals UNAVAILABLE ({type(exc).__name__}: {exc}); "
+            "no basket is judged either way")
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -4042,11 +4073,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         if _rj is None and cell_ctx.cost_measured_on:
             _rl_entry = _relooks().get((sym, hunt_iv, eff_name))
             if _rl_entry is not None:
-                _asked = [d.rsplit("|", 1)[1] for d in done
+                # CL-838: the one reader of a done key's asked date
+                from adaptive_apex.research import batch_control as _bck
+                _asked = [_bck.asked_date(d) for d in done
                           if d.startswith(base + "|")
                           and not _crl.is_relook_cell(d)
                           and (hunt_iv != "1d" or "|@" not in d[len(base):])]
-                _asked = [d for d in _asked if d[:4].isdigit()]
+                _asked = [d for d in _asked if d]
                 if _crl.relook_due(_rl_entry, cell_ctx.cost_measured_on,
                                    last_asked_date=(max(_asked) if _asked
                                                     else None)):
@@ -4076,9 +4109,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             prior = [d for d in done
                      if (d == base or d.startswith(base + "|"))
                      and not _crl.is_relook_cell(d)]
-            dated = sorted(d.rsplit("|", 1)[1] for d in prior
-                           if "|" in d[len(base):] and
-                           d != base)
+            # CL-838 (K14): never the raw last token. A re-judge admission's
+            # `|rejudge-<id>` sorted above every date and blocked the base's
+            # re-asks forever; `asked_date` reads it on its own data date and
+            # never reads a non-date token as a date.
+            from adaptive_apex.research import batch_control as _bck
+            dated = sorted(x for x in (_bck.asked_date(d) for d in prior
+                                       if "|" in d[len(base):] and
+                                       d != base) if x)
             if base in done and not dated:
                 mark(cell, "seeded: legacy cell credited at "
                            "this data date, not re-asked")
