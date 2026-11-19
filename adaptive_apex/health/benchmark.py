@@ -2339,6 +2339,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-890: the dispatcher's open rows read the vault working copy alone; a
     # stale OPEN cell against a committed FIXED one hands a finished cluster
     "CL-890": "K05",
+    # a close phase (tests vs gates) is untimed, so its cost cannot be
+    # attributed
+    "CL-891": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

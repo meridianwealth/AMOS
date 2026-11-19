@@ -2397,6 +2397,15 @@ CLUSTERS = (
         tier=2,
         note="moved out of F74-STANDING-REDS-UNOWNED by amos-assistant 2026-11-19 at A6's measurement (73 non-conforming today; 143 or 132 under a stricter reader): its scope re-fails landed notes against the ratchet pin, so it is an ask for Hussain through the four steps; logged by A4; pooled",
     ),
+    Cluster(
+        key="F237-CLOSE-PHASE-SPLIT",
+        mechanism="a close's checks T and G are timed as one phase, so where a close's hours go cannot be read from its record",
+        rows=("891",),
+        founded_on=("891",),
+        files=("adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py"),
+        tier=3,
+        note="follow-on of F233 / CL-878 (addendum 1353), asked for by amos-assistant DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: release gate clearing decides what a release may adopt; this is timing a close's phases; F129-TELEGRAM-ACTIVITY-FEED: an activity feed to Hussain; this is the close's own output; F139-SUITE-TIME-ONE-RUNNER: selects and runs the suite; this times T apart from G inside a close, and changes no selection.",
+    ),
 )
 
 
