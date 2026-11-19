@@ -108530,3 +108530,57 @@ first and released, ahead of the rest of the build.
 LEFTOVERS: I59 P1, drill suites for ARCHITECTURE and DOUBLE_LOOP, is built switched off and waits on Hussain's R-CL114-1 (a DOUBLE_LOOP suite could freeze the creation loop after 60 clean runs) — `RULING CL-114`
 LEFTOVERS: the zero-tolerance P0 and its four-member set are self-resolved under the delegation interval and wait on Hussain's confirm as R-CL114-2 — `RULING CL-114`
 LEFTOVERS: a refusal recorded on the same day a freeze begins is read against the previous board, so the first night of a freeze can read HC.freeze AMBER for no freeze ordering it, named in the detail and clear the next night — `LIMIT — first-night refusal attribution`
+
+## Addendum 1357 — F195 / CL-761 BUILT: the paper book's fault words and its trade rate are read by the nightly, as two questions born in shadow. The row's literal ask, a reading on a day with zero fills, is NOT built, because on the live store it fires on 30 of 45 nights (session A5, worktree wt-A5, 2026-11-19)
+
+**The gap (R3), named before the build** (`research/R-CL761-silent-paper-book.md`, started by A12 and parked at c855a88b, then the four steps by A5).
+- The forward engine writes a word for every strategy on every cycle (`adaptive_apex/testing/forward_exposure.py`): ACTIVE, QUIET, WAITING, and the faults STALE, BLOCKED and STUCK.
+- **(G1)** Nothing that raises read the fault words. `Q32.C1` checks only that a strategy's newest row carries an exposure field. It read GREEN on 2026-10-29 with 34 legs STALE.
+- **(G2)** Nothing judged the book's trading against any rate. A book whose rules had stopped read QUIET, which is also the word of its normal day.
+
+**What the row asked, and why that is not what is built.** The row asks for a reading on *"a day with zero paper fills across the whole book, or zero signals"*. Measured on the live telemetry (derived from data, 2026-11-19, read-only): the timing book made 18 trade-days in 370 exposed leg-days over 40 period days, and a "no trade today" reading is AMBER on 30 of 45 nights. The failure the row describes, a book that silently stops, is the two gaps above.
+
+**What already existed and is not rebuilt.** The one recorded silent book, 2026-10-15 to 10-18 (the tester stepped 1 of 13 strategies for four days, every tester reading green), is F97 / CL-334. `Q32.A1` in `adaptive_apex/health/forward_lane.py` has read each lane against its own series since 2026-10-19. A coverage reading was drafted, measured to duplicate it, and dropped.
+
+**The four steps, each its own commit.**
+- Step 1, 5d625beb: seven drought options, four fault options and three coverage options, each replayed alone, night by night, on the live stores. Two findings changed the design. A period row is filed under the leg's LAST BAR date, so the parked fault reader could not see an ordinary STALE leg: planted through `classify_leg_step`, it read GREEN while `latest_exposure` read STALE. And coverage was already `Q32.A1`'s.
+- Step 2, 6ef59229: sources read in full text and quoted, with the sources that argue the other way (Szarka 2011, Jones & Steiner 2012, Kim & Lee 2015, Steiner & MacKay 2004, the SEC's Knight Capital order paragraphs 19 and 41, RTS 6, Drew et al. 2014, and practitioner pages graded B or C). A12's eight abstract-depth rows are marked NOT USED.
+- Step 3a, a8e89530, and step 3, a65b0c38: the four options that refining added were broken on the stores first, then the recommendation was stated, before any simulation.
+- Step 4: pre-registration a033a8e7; the judges alone 09ecc3a5; the gate alone 059b7a5d; the results ec84e989.
+
+**What is built** (f8da6017, with the judges at 09ecc3a5). `adaptive_apex/health/paper_book.py`, asked at step 6v3 of `scripts/run_health_checker.py`.
+- `HC.paper_book.faults`. Each strategy's LATEST word by cycle date (`exposure.as_of`). A strategy in STALE, BLOCKED or STUCK is named with the engine's own reason. One grace: a STALE strategy that has never had an exposed period is ADMITTING for the stale limit from its first row. The grace ends on the first observed bar and reads no text. There is no persistence rule. A strategy with no row on the newest cycle is counted and left to `Q32.A1`.
+- `HC.paper_book.drought`. The timing book's trailing run of exposed leg-days with no trade, AMBER when its chance under each strategy's replay rate is under the bound. A strategy with no replay rate is judged on the book's own share. A second leg reads AMBER when the whole record holds fewer trades than the replay rates allow at the same bound. Hold legs are left out.
+- Both are AMBER only and born in shadow (the detector gate's `Registered` entry F195, `prospective` False). Neither reaches the alert rules.
+
+**No number is new (R1).**
+- The grace is `forward_exposure.STALE_AFTER_DAYS["default"]`, 5 days, reused.
+- The bound is `loop_stages.QUIET_BOUND`, 5%, reused.
+- Two trade-bars per closed round trip is derived from data: the replay counts closed round trips and the forward word counts bars with a trade. On the live record, one bar per round trip expects 7.1 ACTIVE periods against 18 seen (chance of 18 or more: 0.000) and two expects 14.2 (chance 0.19).
+- `RATE_CAP` 0.99 is chosen a priori so that a rate is never a certainty.
+
+**The gate** (`scripts/mc_cl761_paper_book.py`; record `artifacts/mc_cl761_paper_book.json`; R24 dict; four plants, each RED on its named criterion with the twin GREEN). 400 worlds per world type on the pre-registered seeds 20261119 and 20261120.
+- The built drought reading: 1.30 and 1.35 onsets per 100 healthy nights against a bound of 3; 2.73 and 2.63 on clustered books against 6; a full stop, a stop on a low-rate book and a book that never trades each filed in 100% of worlds.
+- The parked own-share rule failed the pre-registered criteria: it filed 60.5% and 65.0% of stops on the low-rate book against 95%, and no book that never trades.
+- The cumulative leg met its bounds and cut onsets from 3.5 to 2.3 per 100 nights where the forward book trades at half its replay rate, so by the pre-registered rule 4 it raises.
+- The fault reader: a healthy book raised in 0% of worlds, a fault named on its first fault night in 100%, an admission never raised in its first six nights, a leg still without a bar on its seventh night raised in 100%.
+- The fresh seed 90411 read the same and decides nothing.
+
+**What the mechanism does that the check does not require.** The row needs a silent day noticed. The build tells an engine fault from a quiet rule, names each faulted strategy with the engine's reason, judges silence against each strategy's own long-run rate instead of a day count, sees a book that has never traded, and says in the receipt which leg fired.
+
+**First live reading** (2026-11-19, read-only on the live tree): both GREEN. Faults: 47 strategies WAITING, 2 with no row on the newest cycle (the voided pair). Drought: no trade in the last 35 exposed leg-days, chance 0.246; 18 trades seen where 14.2 were expected.
+
+**Limits, stated.**
+- The drought is book-level. Six of twelve strategies stopping is filed within 21 days in about two worlds in three, and within 42 days in nine in ten.
+- Where the forward book trades at half its replay rate the reading files about 2.3 times per 100 nights. That was reported by the gate and not bounded.
+- A slowly drifting trade rate is tested by no world.
+- The replay rates are a store measured once, on 2026-10-17. A strategy admitted since falls back to the book's own share.
+- A leg admitted broken is graced for the stale limit before it is raised.
+
+**Pre-adoption checklist.** Reused holdout: none, the gate's worlds are synthetic and the store replay is descriptive. Hindsight labels: step 1's replay was re-keyed to the cycle date for this reason. Small N per cell: the forward record holds 18 trades, which is why the baseline is the replay's roughly 1,900 round trips. Uncounted trials: fourteen options were broken and every one is in the note. Cost differences: none, no trade is decided. A settled ruling it re-opens: none found. An existing module it duplicates: the coverage option duplicated `Q32.A1` and was dropped.
+
+**Learn (drill step 23).** A12's parked design was built before its options were broken one by one, and its fault reader stood on the wrong key. Step 1 of the four steps, run first, found it in a single plant.
+
+RULINGS: none outstanding. Four provisionals are self-resolved under Hussain's 2026-10-05 word on health-checker upgrades and addendum 718, each with its break-test in the research note, and go to amos-assistant with the hand-off. R-CL761-1: the row's literal zero-fill-day reading is not built (step 1.1, 30 of 45 nights). R-CL761-2: the drought is judged against replay rates at two trade-bars per round trip (steps 3a and 4c). R-CL761-3: the cumulative leg raises (pre-registered rule 4). R-CL761-4: the admission grace is the stale limit with no persistence rule (steps 1.2 and 3a, and criterion CF).
+
+FILES. `adaptive_apex/health/paper_book.py` (new), `scripts/mc_cl761_paper_book.py` (new), `tests/test_cl761_paper_book.py` (new, 31 tests), `artifacts/mc_cl761_paper_book.json` (new), `scripts/run_health_checker.py` (step 6v3), `adaptive_apex/health/detector_changes.py` (the F195 entry), `amos_health_checker_v10.yaml` (one dated line), `research/R-CL761-silent-paper-book.md`, `research/wip/CL761-step1-break1.py.txt` to `-break3.py.txt` and `research/wip/CL761-step3a-break4.py.txt`, `-break5.py.txt`, `MILESTONE_LEDGER.md` (this addendum). Tests: `tests/test_cl761_paper_book.py` 31 collected, 31 passed. Focused: 638 collected, 638 passed.
