@@ -2261,6 +2261,9 @@ FAULT_CLASS: Dict[str, str] = {
     # release gate's compared suite runs without the per-test deadline built
     # for closes
     "CL-860": "K03",
+    # the re-run tip rule (CL-673) is not applied to a first run that waited
+    # past fixes
+    "CL-861": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
