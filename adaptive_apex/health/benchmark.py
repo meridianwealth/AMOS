@@ -2325,6 +2325,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's scope oracle hard-codes 1d and lags a ruled sub-day admission
     # (CL-777 wave 3)
     "CL-884": "K00:design",
+    # the kill switch is built and the T2 order edge never calls it
+    "CL-885": "K03",
+    # two owners of the live switch's location: the money path and the bar
+    # loop's cwd
+    "CL-886": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
