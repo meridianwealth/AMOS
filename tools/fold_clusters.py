@@ -495,7 +495,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865", "874"),
         founded_on=("12", "93", "94", "101", "103", "111"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
@@ -2315,6 +2315,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/selection_overfit.py", "adaptive_apex/research/holdout_discipline.py"),
         tier=1,
         note="split on 2026-11-18 by session A2 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a, which names this case): a ruling-pending row joined by the F202 / CL-771 sweep left F01-JUDGE-VALIDATION-SET ruling-blocked while CL-775 needs no ruling; re-cluster only, no row, cell or ruling changes; left unheld (pooled); its ruling still comes to him through the four steps",
+    ),
+    Cluster(
+        key="F218-GICS-MAP-VINTAGE",
+        mechanism="the Sharia business screen's GICS exclusion map is keyed on a superseded taxonomy vintage (pre-2023 GICS names) and is still read against 2023 codes, so a reclassified business can pass the screen unread",
+        rows=("875",),
+        founded_on=("875",),
+        files=("adaptive_apex/compliance/ratio_screen.py", "tests/test_instrument_screening.py"),
+        tier=2,
+        note="moved out of F194 at Hussain's yes (2026-11-19, relayed to amos-assistant by A10); logged by A10 through the door during CL-760; left unheld (pooled) under Hussain's standing pool-release yes",
     ),
 )
 

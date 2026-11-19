@@ -2294,6 +2294,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-870": "K00:design",
     # a gate leg that reads a file-system time the estate copy does not carry
     "CL-871": "K00:design",
+    # commit route refuses a moved HEAD after a long check cycle; large
+    # commits starve under concurrent landings
+    "CL-874": "K00:design",
+    # the GICS exclusion map is keyed on a superseded taxonomy vintage
+    # (pre-2023) and is still read against 2023 codes
+    "CL-875": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
