@@ -199,3 +199,21 @@ the corrected aims are H1' (draw from the watched D/E set) and H2' (an order at 
 a post-apply RED on one of its questions). They need their OWN pre-registration, committed alone, then
 the planter change, then a new run (~5 h at today's copy speed). `question_proof` reads these rows and,
 correctly, covers no family: FAIL covers nothing.
+
+## Pre-registration 2 (2026-11-19, A8; committed ALONE, before the planter change) — H1' and H2'
+
+Basis: the results above (10e865c1). The scoring rule, the twin rule and the PROVEN definition are
+UNCHANGED from pre-registration 1 (ba1ecb9f); only the aim moves.
+
+- **H1'** (`ARCH.append_only`): the planter draws ONLY from the stores the nightly watches, i.e.
+  `adaptive_apex.governance.live_stores.on_disk(<copy>, SNAPSHOT)` filtered to `.jsonl` with >= 3 rows
+  (the same list `scripts/run_health_checker.py` reads), and rewrites one existing non-last row. Expected:
+  the target id goes RED ("MUTATION"), no other `ARCH.append_only` id goes non-GREEN.
+- **H2'** (`H38a.chain`): the planter picks an order whose NEWEST chain row is at `REMEDIATION_APPLIED`
+  with questions, and appends a RED receipt for one of its questions dated the run day (after the apply).
+  Expected: `resolution` reads RETURNED, the order enters `false_closures_caught`, its `H38a.chain.<oid>`
+  goes AMBER, and no other order's id. If the copy holds no order at REMEDIATION_APPLIED, H2' is VOID.
+- Seeds: 20261121 and 20261122 (chosen a priori: the next two after pre-registration 1's, so no seed
+  is re-used against a corrected aim). No other seed is run before the result commit.
+- A FAIL with the target NOT ASKED again is recorded as a second mis-aim, and the family is reported
+  UNPROVEN with both attempts named; no third aim in the same act.
