@@ -122,13 +122,16 @@ _SUMMARY = re.compile(r"(?:(\d+) passed)?(?:, )?(?:(\d+) failed)?(?:, )?(?:(\d+)
 
 def run_suite(root: Path, *, python: str) -> dict:
     """The suite inside `root`. Returns counts, the failing nodes, seconds."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
+    # F118 / CL-860: every test under F140's per-test deadline, the plugin supplied from its own folder
+    from adaptive_apex.governance import test_deadline as TDL
+    env = TDL.with_plugin_path(dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8"))
     t0 = time.monotonic()
-    out = subprocess.run([python, *SUITE_ARGV, *_LN.parallel_deselect()], cwd=str(root),
+    out = subprocess.run([python, SUITE_ARGV[0], SUITE_ARGV[1], *TDL.PLUGIN_ARGS, *SUITE_ARGV[2:],
+                          *_LN.parallel_deselect()], cwd=str(root),
                          capture_output=True, text=True, env=env, encoding="utf-8", errors="replace")
     # F157 / CL-653: the serial-only tests, run serially after the pool, on the
     # same verdict - before, deselected here and run by nothing after
-    tail = subprocess.run([python, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfE",
+    tail = subprocess.run([python, "-m", "pytest", *TDL.PLUGIN_ARGS, "-q", "-p", "no:cacheprovider", "-rfE",
                            *_LN.serial_nodes()], cwd=str(root), capture_output=True,
                           text=True, env=env, encoding="utf-8", errors="replace")
     seconds = time.monotonic() - t0

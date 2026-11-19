@@ -93,11 +93,26 @@ def run_side(root, python: str, argv: Sequence[str], *, env: Optional[Mapping[st
                                encoding="utf-8", errors="replace", env=dict(env) if env else None,
                                timeout=timeout)
             code = r.returncode
+            dump = deadline_dump(r.stderr)
         except subprocess.TimeoutExpired:
-            code = None
+            code, dump = None, None
         oc = outcomes_from_junit(xml)
     return {"outcomes": oc, "collected": len(oc) if oc is not None else None, "exit": code,
-            "seconds": round(time.monotonic() - t0, 1)}
+            "seconds": round(time.monotonic() - t0, 1), "deadline_dump": dump}
+
+
+#: F118 / CL-860: faulthandler's header when `dump_traceback_later` fires ("Timeout (0:00:05)!").
+DEADLINE_HEADER = "Timeout ("
+DEADLINE_DUMP_CAP = 8000
+
+
+def deadline_dump(stderr: Optional[str]) -> Optional[str]:
+    """The stacks a per-test deadline printed in one side's run, from its first firing on (capped), or
+    None. Each dump names the file, line and function the cut test was stuck in; under xdist the
+    worker's stderr reaches the controller's, so a pool run carries it too."""
+    if not stderr or DEADLINE_HEADER not in stderr:
+        return None
+    return stderr[stderr.index(DEADLINE_HEADER):][:DEADLINE_DUMP_CAP]
 
 
 def suspects(base: Mapping[str, str], cand: Mapping[str, str]) -> List[str]:
@@ -196,7 +211,8 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
                  env: Optional[Mapping[str, str]] = None, vault: Optional[str] = None,
                  data_root: Optional[str] = None, retry_cap: int = 200,
                  deny_network: bool = True, quarantine: Iterable[str] = (),
-                 guard_stores: bool = True, serial: Sequence[str] = ()) -> dict:
+                 guard_stores: bool = True, serial: Sequence[str] = (),
+                 deadline: bool = True) -> dict:
     """Both sides in this one call, then one same-run retry of the suspects
     on each side. More than `retry_cap` suspects is not retried item by item
     (an environment-sized difference is not flakiness): they stand, named.
@@ -213,7 +229,15 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
     `serial` (F157 / CL-653) names tests kept OUT of each side's parallel pool
     and run serially on that side afterwards, on the same verdict: their
     outcomes join the side's before the comparison, and a serial suspect is
-    retried serially. A deselection with no such tail read PASS vacuously."""
+    retried serially. A deselection with no such tail read PASS vacuously.
+    `deadline` (F118 / CL-860) runs every test of both sides under F140's
+    per-test deadline (`test_deadline`), supplied by the gate like the guards:
+    the plugin's own folder on PYTHONPATH and `-p amos_test_deadline`, because
+    the base is an older commit that may not carry it. Before, one test that
+    never returned held a release build 2.7 h and nothing named it; now that
+    test's worker is cut at the deadline, the test reads failed (or the side
+    INCOMPLETE, never PASS), and the stack it was stuck in is kept in
+    `runs[side]["deadline_dump"]`."""
     env = dict(env if env is not None else os.environ)
     serial = [str(n) for n in serial]
     argv = list(argv)
@@ -227,6 +251,10 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
             _write_store_guard_plugin(plugin_dir)
         env["PYTHONPATH"] = plugin_dir + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
         argv = _with_plugin(argv, plugins)
+    if deadline:
+        from adaptive_apex.governance import test_deadline as TDL
+        env = TDL.with_plugin_path(env)
+        argv = _with_plugin(argv, [TDL.PLUGIN_ARGS[1]])
     net = "denied" if deny_network else "open"
     stores = "guarded" if guard_stores else "open"
     fp_b = fingerprint(base_root, python, vault=vault, data_root=data_root, network=net, stores=stores)
@@ -248,8 +276,9 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
         cr = _retry(cand_root, python, argv, present, serial, env) if present else {}
     res = compare(b["outcomes"], c["outcomes"], base_fp=fp_b, cand_fp=fp_c,
                   base_retry=br, cand_retry=cr, quarantine=quarantine)
-    res["runs"] = {"base": {k: b[k] for k in ("collected", "exit", "seconds")},
-                   "candidate": {k: c[k] for k in ("collected", "exit", "seconds")},
+    keep = ("collected", "exit", "seconds", "deadline_dump")
+    res["runs"] = {"base": {k: b.get(k) for k in keep},
+                   "candidate": {k: c.get(k) for k in keep},
                    "retried": len(sus) if br is not None else 0, "suspects": len(sus),
                    "serial": {"nodes": serial, **tails}}
     res["candidate_outcomes"] = c["outcomes"]
