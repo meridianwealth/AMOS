@@ -106877,3 +106877,53 @@ LEFTOVERS: a leak that fires once in a window is not tested by the proof's 20 cu
 *Dated note under addendum 1325, 2026-11-18 (session A1) — LEFTOVERS lines corrected in place.* Two LEFTOVERS lines above carried a semicolon, which the close's reader splits on, so each read as untagged (tools/handoff_check.py check L). Each word carrying a semicolon is struck whole on the same line and rewritten after it with a comma or 'and', so the close's split on a semicolon followed by a space no longer cuts the line; every HEAD word is kept in order.
 
 *Dated note, 2026-11-19 (session amos-assistant) - ADOPTION OF r20261118-9af1181 RULED.* Adoption of release r20261118-9af1181 (commit 9af1181e) as an INTERIM, UNPROMOTED release RULED by Hussain in the assistant session, *"okay lets adopt"*, after the F215 go/no-go (A4, research/R-CL844-release-interim.md at da8a7b9c): export the folder is the commit; build record release-acts row 8 (gate FAIL, environment SAME); verify VERIFIED; inventory CONDITION HOLDS (artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json). Reds accepted BY NAME: suite 29 new against b88fad4 (6 x tests/test_f132_station_timing.py, CL-831, fixed after the candidate at 4deb6bfc; 1 x tests/test_git_env_census.py, the CL-848 class, fixed after; 22 ENV, each passing or skipping outside the gate's estate copy); MC gates 48 of 436 failing, 44 already red in promotion seq 14 with owners named, and 4 new and unattributed accepted by name: mc_cl472_store_name_resolution, mc_f04_shape_map, mc_f28_live_path, mc_f69_ghost_identity. Limits: the CL-697 basket lane stays dark (ruled c1703b0e); today's later fixes (CL-845, CL-851, CL-58/59, CL-808, F21) arrive with a second interim at the head after CL-860 (per-test deadline) is fixed. The Sharia quarantine of AMGN, DE, HON, TTE, SHEL and the suspension of HOLD-DE.US are NOT part of this ruling. Rollback: tools/release.py rollback (break-glass, to r20261111-b88fad4). Tests: none run, a ledger note only.
+
+## Addendum 1326 — F215-RELEASE-INTERIM / CL-844: interim release r20261118-9af1181 PREPARED (built, verified, inventoried) and ADOPTED by Hussain; the Sharia quarantine PREPARED and NOT applied; CL-860 logged (session A4, worktree wt-A4, 2026-11-18 to 19)
+
+**The row (R3, with file and quote, R4).** CL-844 (vault aa01db76): *"No release has been adopted since r20261111-b88fad4 (2026-11-11), and no promotion has ever passed, so every Stage-1 fix built since ... is dark to the standing loops."* The brief was Hussain's, routed by amos-assistant in its ledger note of 2026-11-18 (ROUTING, item 2), and it asked for six things:
+- a candidate at or after d6118f40;
+- a close audit;
+- the CL-841 and CL-842 blockers;
+- the Sharia quarantine of AMGN, DE, HON, TTE and SHEL, prepared but NOT applied;
+- the rollback and adoption commands;
+- a 24h smoke plan.
+
+Adoption is Hussain's (Tier 0). This row is an ACT of preparation; no mechanism is built. The research note is `research/R-CL844-release-interim.md` (b2036e1b, d0b55fe6, da8a7b9c).
+
+**What was done.**
+- **Candidate 9af1181e** (A7, 16:10Z). It descends from 5471ce7d and d6118f40. All 17 Stage-1 build commits are ancestors of it and of no part of b88fad4a, measured with `git merge-base --is-ancestor`.
+- **Close audit:** every Stage-1 row is FIXED in the register except CL-697 (PARTLY BUILT; the loop wiring is open, so the basket lane stays dark). No owning cluster has a passed close: all are QUEUED, and F169 is RUNNING.
+- **Built:** `tools/release.py build --commit 9af1181e --unpromoted`. Release-acts row 8, stamp 8ee3d14f29d1, gate FAIL, environment SAME. **verify:** VERIFIED. **inventory:** CONDITION HOLDS (`artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json`).
+- **Suite in the release:** 14,871 collected, 14,699 passed, 97 failed. 29 failures are NEW against b88fad4, and each was re-run, both in the release with the gate's net and store guards and at head:
+  - 7 are CODE and PEER: CL-831 x6 (fixed at 4deb6bfc), and the CL-848 class x1, `tests/test_git_env_census.py`, with 6 SCRATCH_UNSCRUBBED sites (passes at head).
+  - 22 are ENV: they fail against the gate's estate copy, or are in the live-state lane.
+- **MC gates:** 48 of 436 failing (40 RED, 8 TIMEOUT). 44 were already red in promotion seq 14. Four are unattributed: mc_cl472_store_name_resolution, mc_f04_shape_map, mc_f28_live_path, mc_f69_ghost_identity.
+- **Quarantine, PREPARED, NOT APPLIED.** Five NEEDS_LOOKTHROUGH rows for the screening register (the live store `compliance/instrument_screening` writes), through `compliance/instrument_screening`.
+  - `adaptive_apex/research/screening_stage.py` reads the register before the universe string, and the F03 table (addendum 665) gives NEEDS_LOOKTHROUGH *"held until screened"* for testing.
+  - Measured limit: the hold is checked at ADMISSION only (`scripts/loop_tester.py`, `forward_holds.hold_reason` before `admit`). HOLD-DE.US-1d, already on paper, keeps trading unless it is suspended by its own act.
+- **ADOPTED by Hussain:** *"okay lets adopt"*, recorded in amos-assistant's dated note under addendum 1325 (bdf935f8, ADD-1325). amos-assistant reports smoke +0 passed: CURRENT, environment SAME, 15 loops on 9af1181e.
+
+**Found on the way and logged (R4 form, the same turn as confirmed).**
+- **CL-846 and CL-847** (vault 5c3e47a, door f1746156; F03): two screening-reader defects found while preparing the quarantine.
+- **CL-860** (vault 359a5fb9, door 67beabab; K03, joins F118-RELEASE-GATE-CLEARING, owner A7).
+  - Defect: the release gate's compared suite loads no per-test deadline. `adaptive_apex/governance/suite_compare.py` `run_compared`: *"plugins = ([GUARD_PLUGIN] if deny_network else []) + ([STORE_GUARD_PLUGIN] if guard_stores else [])"*.
+  - Effect: the BASE run (b88fad4's code) hung 2.7 h on one unnamed test. I killed the worker by pid, and the comparison then read *"regressions possible but invisible: 142 item(s) not GREEN at base"*.
+- **The orphan export r20261118-abce320** (15:36Z): no build row, so it cannot be adopted. It is byte-clean against abce3208 (3,677 of 3,677 blobs), checked read-only at amos-assistant's request after the 15:46Z crash. It is left in place.
+
+**Drill steps not run, and why.** CL-844 has no fix-loop row (`fix_loop.py show` reads *"held by None"*). It is an act, not a mechanism, so the plant, contract, prove and blind read do not apply; nothing is built. No ruling is raised here. The quarantine and the adoption rest on rulings that are Hussain's, and they are presented as prepared.
+
+**Learn (step 23).** The release gate's long silence was read as progress for 2.7 h, because the build prints nothing until the gate ends. Step 10 (measure on our stores) applied to my own process: worker CPU, not wall time, was what showed the hang. CL-860 builds the fix.
+
+RULINGS: none raised. The adoption was ruled by Hussain (bdf935f8). The quarantine waits on DR02 item 5, which is his and is not asked here.
+
+LEFTOVERS:
+- the release gate runs without a per-test deadline; a second interim at the head is owed once it lands (A7) `CL-860`
+- the basket lane is not wired, so it stays dark in this release `CL-697`
+- a fold leaves a stale promotion carry `CL-841`
+- carried.py refuses on LF checkouts `CL-842`
+- the Sharia quarantine of AMGN DE HON TTE SHEL is prepared and not applied, pending DR02 item 5 `LIMIT — Hussain's act`
+- HOLD-DE.US-1d on paper is untouched by an admission-only hold and needs its own suspend act `LIMIT — Hussain's act`
+- four MC reds new since promotion seq 14 have no owner named: cl472, f04_shape_map, f28_live_path, f69_ghost_identity `LIMIT — accepted by name in the adoption ruling`
+- the orphan export r20261118-abce320 is left in the releases folder `LIMIT — no build row, not adoptable`
+
+FILES. `research/R-CL844-release-interim.md` (b2036e1b, d0b55fe6, da8a7b9c). The release `releases/r20261118-9af1181`; its build row on the release-acts chain (row 8). `artifacts/release_inventory/r20261118-9af1181/2026-11-19T020848.json`. CL-846 and CL-847: f1746156 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`). CL-860: 67beabab (the same two files), vault 359a5fb9. `MILESTONE_LEDGER.md` (this addendum). Tests: the door sets for f1746156 and 67beabab (`tests/test_cl678_fault_class_order.py`, `tests/test_fold_clusters_open_work.py`, `tests/test_f27_door_and_views.py`): 61 collected, 61 passed each time. No other test was run for this addendum.
