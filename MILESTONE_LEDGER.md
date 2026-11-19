@@ -108338,3 +108338,54 @@ LEFTOVERS: `tests/test_universe_applicability.py` keeps the stale name test_the_
 LEFTOVERS: the focused selector picks only the new test file when `config/system.yaml` alone changes, so a drift there is caught by the nightly full suite, not at the commit — `LIMIT — the nightly promotion is the full-suite proof by addendum 1079`
 
 FILES. Build commit 1b943972. `adaptive_apex/compliance/traded_universe_check.py` (new), `tests/test_traded_universe_check.py` (new), `scripts/mc_cl806_universe_reconcile.py` (new), `research/R-CL806-traded-universe-one-source.md` (new)
+
+## Addendum 1353 — F233 / CL-878 BUILT: a close's red-cause localisation is timed, selects each commit once, and tries a turn an earlier close already proved before bisecting (2026-11-19)
+
+Session A13, worktree wt-A13. Pre-registration a2711644 (committed alone); build f22b377e. The note is
+`research/R-CL878-close-localisation-cost.md`.
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-878 (logged by A9): *"A close's red-cause localisation bisects a window of hundreds of commits per red ... and is now the bulk of a long close's hours; the close prints no time per phase"*.
+
+**Route (R4), step 1 answered, and in part.** The close queue's record (`data/governance/close_queue.jsonl`, `close_runs/`; evidence@19870c4792fd), measured by `research/measure_cl878_close_localisation.py` (read-only):
+- 114 finished runs, 42 of them with localisation. Median 2.12 h with localisation, 1.99 h without.
+- 592 test-red probes in all. **224 of them (38%) re-located a (node, commit) turn an earlier finished close had already located** (13 of 32 located turns).
+- `test_select` ran once per commit for EVERY red: 1.5 to 1.7 s a call warm, 22 s cold, about 9 min a red.
+- A probe costs about 35 s (vault clone 11.9 s, linked checkout about 20 s, pytest start 3 s) plus the node, 2 s to 285 s.
+- On the long runs localisation is about 25 to 45% (F142-139 about 3 h of 12.5 h; F114-135 about 2.5 h of 6.5 h, grade D, an estimate). That is a large share on the tail, not "the bulk": clause (a), the row and the record disagree, and the record is the finding.
+
+Step 3, the provenance's scope: CL-599's break test priced *"about 20 s a probe ... at most about 20 minutes on a close"* from ONE fast probe. The figure held for that probe and fails as a bound.
+
+**Gap (R3).** No memory of a proven turn, neither inside a close (selection per red) nor across closes (bisection per close). No record of the time localisation takes.
+
+**Build.**
+- `red_cause.find_turn` takes a `hint`. After the head and start probes, the hint's pair is probed and re-run once. Only a pair reading green then red both times is the turn; anything else falls through to the unchanged bisection, at most `HINT_PROBES` (4) probes later. A hint is tried past the bisection budget too, where a failed one reads UNKNOWN, never the hint.
+- `locate_test_red` takes `hint_sha`.
+- `red_cause_probe.close_causes` adds four things:
+  - hints from `prior_causes()`, the queue record's located test causes, so no store is added;
+  - the hint commit and its first parent added to the red's timeline, so the pair is exact;
+  - `test_select` memoised per commit per close;
+  - each red and the whole timed from a clock threaded in from the edge (S8), on `Cause.seconds` and two log lines.
+- `tools/handoff_check.py` stamps each phase (verify, red cause) in UTC.
+
+**What it does that the check does not require.** It locates a window over the bisection budget when a proven turn applies, where today reads UNKNOWN. At flake 0.10 it names the wrong turn less often than bisection (1.1 to 1.95% against 3.5 to 5.65%).
+
+**Tests.**
+- `tests/test_cl878_close_localisation_cost.py`: 17 new. On HEAD a2711644, 15 FAILED and both GREEN twins PASSED; after the build, 17 collected, 17 passed.
+- Focused (`tools/suite_time.py focused --run`, 11 files, loop census added): **299 collected, 298 passed, 1 failed.** The failure is `tests/test_f91_session_accountability.py::test_q12f_twin_a_pin_moved_forward_names_what_arrived_and_left`, git's *"failed to insert into database"* in its temp repo under xdist. It passes alone (1 passed): ENV, not this change.
+- **Gate** `scripts/mc_cl878_turn_hint.py`:
+  - PASS on seeds 878 and 20261119, and on the fresh seed 2026111916 (the run day is already a fixed seed);
+  - plant `--plant` H5 RED as required: reuse-by-label names the wrong commit in 100% of wrong-hint worlds;
+  - with a correct hint a red costs 6 probes, against 9.7 / 11.7 / 13.3 by bisection at n = 50 / 200 / 600.
+- **Replay on the record, no new probes:** about 146 of 592 probes saved (25%), about 6 probe-hours over 2026-11-10..19.
+- `scripts/fix_blast.py` not run: it replays the pipeline, and this change touches only the close's attribution.
+- Blind read not owed: the row is not in the fix-loop queue (`fix_loop.py take` refused, "only the checker opens rows").
+
+**Learn (step 23).** CL-599's cost bound was one measurement read as a bound. The step skipped was step 10, measuring on our stores across the range of what will run: a slow node and the selector were both unmeasured.
+
+RULINGS: none taken. PROPOSED to Hussain through amos-assistant, not built: a wall-time budget on a close's localisation. Beyond a set time, no new red is started and the rest read "not located: over the time budget". It would decide labels, and labels gate CL-611's ruled re-run, so it is a new number in a decision path (drill step 6). The phase lines this build adds are the evidence for setting it. No figure is recommended yet: a week of them first.
+
+FILES. `adaptive_apex/governance/red_cause.py` (`HINT_PROBES`, `Cause.seconds`, `find_turn`, `locate_test_red`, docstring correction), `adaptive_apex/governance/red_cause_probe.py` (`prior_causes`, `with_hint`, `close_causes`), `tools/handoff_check.py` (`print_causes`, `phase`, `main`), `tests/test_cl878_close_localisation_cost.py` (new), `scripts/mc_cl878_turn_hint.py` (new), `research/R-CL878-close-localisation-cost.md` (new), `research/measure_cl878_close_localisation.py` (new), `adaptive_apex/governance/fold_notes/F233-CLOSE-LOCALISATION-COST.json` (new: CL-878 DONE, for the close runner).
+
+LEFTOVERS: a wall-time budget on a close's localisation is proposed, not built, and waits on a week of phase lines — `LIMIT — a new number gating CL-611's re-run is Hussain's to set`
+LEFTOVERS: checks T and G remain most of a long close's hours, and this build does not touch them — `LIMIT — CL-560's open ruling on which gates a close runs governs that`
+LEFTOVERS: CL-878's vault register cell (Status DONE) — `LIMIT — the assistant's, per CL-676's ruling item 5`
