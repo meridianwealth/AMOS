@@ -35,6 +35,23 @@ HOW IT COUNTS, and the traps it is built against:
   * Everything is AS OF THE WEEK'S LAST DAY: rows and path points after it are not
     read, so a headline for a past week is reproducible. The caller passes the day;
     nothing here reads the clock (S8, CL-72).
+  * A leg is IN A WEEK'S SET from the day it ENTERED paper: the earlier of its paper
+    registry admission (`verified_on`, through `forward_registry.read`, the one
+    registry reader) and its first DATED t1 row (F168 / CL-817). Each leg's first t1
+    row is UNDATED (49 of 49 on the live store, 2026-11-19), and the earlier filter
+    passed an undated row for ANY week, so stage 2 read every leg in every past week
+    (14 timing legs from 2026-W16, months before any was in paper). The undated row
+    still feeds the path reader; it never decides membership. Measured on the live
+    stores 2026-11-19: every leg's first dated row falls 1 to 3 days AFTER its
+    `verified_on` (40, 4 and 5 legs), so the registry arm covers a leg admitted late
+    in a week whose first bar lands the next. A missing registry leaves the dated-bar
+    arm alone, which lags by those days and never counts a leg before its first bar;
+    it is not read as a zero. A leg with neither date is in no week's set.
+  * A VOIDED leg leaves the set from the day its ruling voided it (F168 / CL-892;
+    ledger addendum 665: *"VOID as not evidence and out of the forward book"*),
+    read through `forward_holds.voided_on`, the void list's one parse. Its steps
+    dated on or after that day are not counted as trades either. Before the
+    ruling it counts as it then stood, so a past week still re-measures as it was.
   * A missing store RAISES `HeadlineAbsent` naming it, never a zero.
 
 WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE: it measures each stage separately, so
@@ -55,6 +72,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 PASSES_REL = "data/loop_state/bg_passes.jsonl"
 T1_REL = "data/tester/t1_state.jsonl"
+REGISTRY_REL = "data/tester/registry.jsonl"
 
 #: The weekday the headline is carried on (Monday), for the ISO week just ended.
 #: Chosen a priori with R-CL685-1, to align with `datetime.isocalendar`.
@@ -132,6 +150,44 @@ def _passes(root: str) -> List[dict]:
     return rows
 
 
+def admitted_on(root: str) -> Dict[str, str]:
+    """{strategy_id: the day it was admitted to paper}, the EARLIEST `verified_on`
+    across live and void rows, through the one registry reader. A missing registry
+    is an empty map (module docstring: the dated-bar arm then stands alone)."""
+    if not os.path.exists(os.path.join(root, REGISTRY_REL)):
+        return {}
+    from adaptive_apex.testing import forward_registry as FR
+    view = FR.read(root)
+    out: Dict[str, str] = {}
+    for r in list(view.live) + list(view.void):
+        sid, d = r.get("strategy_id"), str(r.get("verified_on") or "")[:10]
+        if sid and d and (str(sid) not in out or d < out[str(sid)]):
+            out[str(sid)] = d
+    return out
+
+
+def entered_paper(rows: Sequence[Mapping], admitted: Mapping[str, str]) -> Dict[str, str]:
+    """{strategy_id: the day it entered paper} for every leg with a t1 row: the
+    earlier of its admission and its first DATED t1 row. A leg with neither is left
+    out: an undated row never places a leg in a week (CL-817)."""
+    first: Dict[str, str] = {}
+    ids = set()
+    for r in rows:
+        sid = r.get("strategy_id")
+        if not sid:
+            continue
+        ids.add(str(sid))
+        d = str(r.get("last_date") or "")[:10]
+        if d and (str(sid) not in first or d < first[str(sid)]):
+            first[str(sid)] = d
+    out = {}
+    for s in ids:
+        days = [d for d in (first.get(s), admitted.get(s)) if d]
+        if days:
+            out[s] = min(days)
+    return out
+
+
 def step_trades(rows: Sequence[Mapping], end: str) -> Dict[Tuple[str, str], int]:
     """{(strategy, last_date): trades} as the MAXIMUM written for that step, steps
     after `end` left out. Never the last row: a replay writes 0 (module docstring)."""
@@ -165,14 +221,19 @@ def measure(root: str, *, day: str) -> Headline:
     passes = [p for p in _passes(root) if _in(p.get("run_on"), start, end)]
     rows = _t1_rows(root)
     rows_asof = [r for r in rows if not r.get("last_date") or str(r["last_date"])[:10] <= end]
-    legs = sorted({str(r["strategy_id"]) for r in rows_asof if r.get("strategy_id")})
+    from adaptive_apex.testing.forward_holds import voided_on
+    void_on = voided_on(root)
+    entered = entered_paper(rows, admitted_on(root))
+    legs = sorted(s for s, d in entered.items()
+                  if d <= end and not (s in void_on and void_on[s] <= end))
     timing = [s for s in legs if not is_hold_leg(s)]
 
-    steps = step_trades(rows, end)
+    steps = {k: n for k, n in step_trades(rows, end).items()
+             if not (k[0] in void_on and k[1] >= void_on[k[0]])}
     week_steps = {k: n for k, n in steps.items() if k[1] >= start and n}
     trades_timing = sum(n for (s, _d), n in week_steps.items() if not is_hold_leg(s))
     trades_hold = sum(n for (s, _d), n in week_steps.items() if is_hold_leg(s))
-    traded = {s for (s, _d) in week_steps if not is_hold_leg(s)}
+    traded = {s for (s, _d) in week_steps if not is_hold_leg(s)} & set(timing)
 
     past = early = early_hold = g62 = 0
     for s in legs:

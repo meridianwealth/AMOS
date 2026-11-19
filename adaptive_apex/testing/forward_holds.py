@@ -67,16 +67,27 @@ SCREENING_REQUESTS = os.path.join("data", "tester", "screening_requests.jsonl")
 def voided(root: str = ".") -> Set[str]:
     """Every strategy id a ruling has voided. A missing file voids nothing;
     an entry without its ruling is refused, never read as a void."""
+    return set(voided_on(root))
+
+
+def voided_on(root: str = ".") -> Dict[str, str]:
+    """{strategy_id: the day the ruling voided it} (the EARLIEST `ruled_on` when two
+    entries name one id), from the same one parse `voided` reads, so a reader
+    that must place a void in time (F168 / CL-892: the weekly trading headline
+    measures past weeks) never parses the list a second time."""
     p = os.path.join(root, VOID_CONFIG)
     if not os.path.exists(p):
-        return set()
+        return {}
     import yaml
     doc = yaml.safe_load(open(p, encoding="utf-8")) or {}
-    out = set()
+    out: Dict[str, str] = {}
     for e in doc.get("voided") or []:
         if not (e.get("ruling") and e.get("ruled_on")):
             raise ValueError(f"{VOID_CONFIG}: {e!r} carries no ruling")
-        out.update(str(s) for s in e.get("strategy_ids") or [])
+        day = str(e["ruled_on"])[:10]
+        for s in e.get("strategy_ids") or []:
+            if str(s) not in out or day < out[str(s)]:
+                out[str(s)] = day
     return out
 
 
