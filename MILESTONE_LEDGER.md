@@ -107972,3 +107972,25 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Code and tests in acc626a2.
 LEFTOVERS: tests/test_f98_store_writes.py fails on HEAD from benchmark.py _write_births writing a store in place — `LIMIT — a peer's, reported to amos-assistant`
 
 *Dated note, 2026-11-19, same day (session A1) — CL-62 RULED.* CL-62 RULED by Hussain, *"recommendation takena and yes send the research out"*, option (a) (ledger note fe8a297e): the Korea Exchange registered at 15:30:30 Asia/Seoul, the five unbounded venues keep the withhold, the CSAT day a known gap. The RULINGS line of this addendum states the same ruling in a form `tools/record_ruling.py` does not bind (its "(a)" before "by Hussain" and its plain quote); this note carries it in the form the reader reads. No word of the ruling changes.
+
+
+## Addendum 1346 — F118 / CL-877 FIXED: the sealed suite (the nightly promotion's stage 1) runs every test under F140's per-test deadline, and names a test it cut (session A7, worktree wt-A7, 2026-11-19)
+
+**The gap (R3), named before the build.** A sealed lane had only a whole-lane bound, `timeout: Optional[float] = 3600` in `sealed_suite.run`, passed as `SEALED_TIMEOUT_S = 7200` by `tools/promote.py`. A looping test held the lane to that bound, then `_pytest` recorded "timed out after {timeout} s", the lane read INCOMPLETE, and the promotion was refused with no verdict and no test named. Logged by A7 at amos-assistant's ask while building CL-860 (vault row aa973458, door lines 26dff8ec, behind A2's CL-876).
+
+**Built (d61b24c4):**
+- `adaptive_apex/governance/sealed_suite.py`: `BASE_ARGV` loads `-p amos_test_deadline`, so both `lane_argv` and `serial_argv` carry it. `environment()` appends `test_deadline`'s plugin folder to PYTHONPATH after the guard folder. `KEEP_ENV` carries `AMOS_TEST_DEADLINE_S`, the operator's one-run override, through the allow-list. `_pytest` keeps faulthandler's dump as `run["deadline_dump"]` (`suite_compare.deadline_dump`, CL-860).
+
+**What the mechanism does that the check does not require:** the cut test reads failed by name while the rest of the lane runs on in a replacement worker, so the promotion still reaches a verdict. The stack is kept. The override reaches the lane.
+
+**Basis (R1):** DEADLINE_S is F140's 3,600 s, reused. The hermetic lane ran alone in 1,627 s at 625d5818 (`tools/promote.py`'s own comment); the slowest test measured is 795.6 s. There is no new number in a decision path.
+
+**Proof:** plants in `tests/test_cl877_sealed_suite_deadline.py` were 3 of 3 RED on HEAD's `sealed_suite.py` (the lane ran into a 150 s outer bound uncut; a healthy tree did not load the plugin), and 3 of 3 after. Focused (cl877, cl860, sealed_suite_residue, cl653_serial_only, f118_promote_sealed_timeout, close_test_deadline, promotion, cl678_fault_class_order, fold_clusters_open_work, f27_door_and_views): 134 collected, 134 passed. **Sealed live lane on the landed commit d61b24c4** (`tools/sealed_suite.py --lanes live --commit d61b24c4`): 186 collected, 186 passed, so every live-lane test runs under the plugin. The hermetic lane is next judged by the nightly promotion.
+
+**Research:** `research/R-CL877-sealed-suite-deadline.md`, graded grade-first (A: Python docs on faulthandler and sys.path, the pytest docs on `-p` early loading; B, against: pytest-timeout). **Agreement:** code, vault and research agree.
+
+**Learn (step 23):** found by this session's own read of every pytest-under-subprocess caller after CL-860 (the step-9 reconciliation run wider than the row). Also from this session: two of my research notes failed CL-863's R-24 (c) graded-row check, because the grade sat in column 2. Fixed in 50843b5d; R-CL877 was written grade-first.
+
+RULINGS: none. This is an engineering fix to promotion tooling that reuses a ruled mechanism and its figure.
+
+FILES. `adaptive_apex/governance/sealed_suite.py`, `tests/test_cl877_sealed_suite_deadline.py`, `research/R-CL877-sealed-suite-deadline.md` (d61b24c4), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines 26dff8ec), `MILESTONE_LEDGER.md` (this addendum).
