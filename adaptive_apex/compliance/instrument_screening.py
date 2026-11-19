@@ -68,6 +68,16 @@ CERTIFIED = {
              "Sharia certification"),
     "ISDU": ("iShares MSCI USA Islamic UCITS ETF",
              "MSCI Islamic Index Series methodology"),
+    # R-CL850-1, RULED A by Hussain 2026-11-19 ("A for 850"; amos-assistant
+    # ledger note under addendum 1329): ISUS is the SAME fund as ISDU -
+    # iShares MSCI USA Islamic UCITS ETF, ISIN IE00B296QM64 (IBKR conid
+    # 59731455, GBX line) - and was listed below as a structural FAIL on the
+    # premise of a different fund. A SCREEN verdict, never a certificate: the
+    # eligibility registry (CONDITIONAL, DR02) is unchanged and governs.
+    "ISUS": ("iShares MSCI USA Islamic UCITS ETF (GBX line of ISDU's fund, "
+             "ISIN IE00B296QM64)",
+             "MSCI Islamic Index Series methodology; the fund's KIID names "
+             "an appointed Shari'ah Panel"),
     "ISDE": ("iShares MSCI EM Islamic UCITS ETF",
              "MSCI Islamic Index Series methodology"),
     "HLAL": ("Wahed FTSE USA Shariah ETF",
@@ -104,11 +114,10 @@ STRUCTURAL_FAILS = {
             "itself is screenable; debt screens decide per fund)",
             "SPRE"),
     "QQQ": ("conventional unscreened Nasdaq-100 fund", "HLAL"),
-    "ISUS": ("conventional unscreened S&P 500 UCITS fund — carried as "
-             "CONDITIONAL in the eligibility registry by operator "
-             "ruling, which this screen records rather than overrides; "
-             "the screened equivalent is named for the loop's own "
-             "nominations", "SPUS"),
+    # (R-CL850-1, 2026-11-19: the ISUS entry that stood here - "conventional
+    # unscreened S&P 500 UCITS fund", equivalent SPUS - described a different
+    # fund. It is removed; ISUS is in CERTIFIED beside ISDU. The register row
+    # it wrote on 2026-08-28 stays, superseded by a ratification.)
 }
 
 
