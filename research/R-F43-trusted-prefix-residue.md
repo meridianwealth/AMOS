@@ -344,3 +344,38 @@ venue's own close, applied exactly as addendum 768 applied HKEX, ASX and TSX.
   - The CSAT-day one-hour shift (16:30 close; news sources, C): a fetch between 15:30:30 and 16:30 KST
     on that one day would trust an open bar. Named, and bounded by the simulation.
 
+### Step 4 — PRE-REGISTRATION (written and committed BEFORE `scripts/mc_f43_cl62_venues.py` is run)
+
+**World.** One withheld daily bar per (venue, day). The true auction end is the published end plus a
+random draw:
+- KRX: uniform 0–30 s; on a CSAT day, +60 min.
+- The others: uniform over 0–2 min plus an extension tail drawn exponential with mean 2, 10 or 30 min
+  (stress, because no bound is published).
+
+The fetch moment is drawn from (a) the empirical step-1 offsets, resampled, or (b) uniform over the
+60 minutes after the earliest end (stress where it matters, a fetch near the close; a 24-hour window would leave the O4 plant about 3.5 expected hits in 20,000 and let it read 0 by chance).
+
+**Arms.** O1, O3, O4, and O2 at M = 15 and 60 min, measured but not proposed.
+
+**Metrics.**
+- OPEN-TRUSTED: the share of fetches where the option trusts a bar whose true end is after the fetch.
+- REGAINED: the share of closed bars the option no longer withholds.
+
+**Decision rule, fixed now.**
+- An option is ADMISSIBLE only if OPEN-TRUSTED = 0 on every world except the named CSAT day.
+  Materiality: one open bar trusted in any non-CSAT world refuses the option.
+- Predictions:
+  - O1: OPEN-TRUSTED 0 on every non-CSAT world, REGAINED ≈ 1 on (a).
+  - O3: 0 and 0.
+  - O4: OPEN-TRUSTED > 0 on world (b).
+  - O2: OPEN-TRUSTED > 0 on (b) at the 10 and 30 min tails for M = 15.
+- O1's CSAT-day rate is reported, not gated, and goes in the ask.
+
+**Seeds.** Fixed 7 and 11; fresh: the run day. 20,000 fetches per arm, world and seed.
+
+**Plants (R24).**
+- RED: an O4 calendar on world (b) must alarm OPEN-TRUSTED.
+- GREEN twin: the O1 calendar on the same path must stay at 0.
+
+**Agreement:** step 1 (stores) and step 2 (sources) agree that O1 regains closed bars at no stated risk.
+The simulation is the leg that can disagree, and it is pre-registered above.
