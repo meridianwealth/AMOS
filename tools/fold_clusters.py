@@ -1653,7 +1653,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517", "519", "568", "578", "815", "869"),
+        rows=("517", "519", "568", "578", "815"),
         founded_on=("517",),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
@@ -2378,6 +2378,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/test_select.py", "tools/suite_time.py"),
         tier=2,
         note="moved out of F140-CLOSE-COST by amos-assistant 2026-11-19 so F140 can close and the CL-676 fold runner gets its first live use; logged by A4; pooled",
+    ),
+    Cluster(
+        key="F235-EXECUTION-DELAY-REFRESH",
+        mechanism="the execution-delay record `data/live/execution_delay.json` that the creation judge, T2 (f) and T2 (g) read is written only when `scripts/measure_execution_delay.py` is run by hand: no loop refreshes it and no reader bounds its age",
+        rows=("869",),
+        founded_on=("869",),
+        files=("scripts/measure_execution_delay.py", "adaptive_apex/research/fill_convention.py", "scripts/t2_live_run.py"),
+        tier=3,
+        note="split on 2026-11-19 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a), on amos-assistant's word: CL-869, logged by A4 while building CL-815, left F131-INTRADAY-HORIZON unable to close; not into F132-LOOP-SCHEDULER, whose close is queued; pooled, unheld",
     ),
 )
 
