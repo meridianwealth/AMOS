@@ -703,3 +703,64 @@ run cannot choose it:**
 Run 2 tests exactly the two breaks run 1 lacked, on the policies of point 2:
 - post-treatment selection, at the measured 82% to 56% (86% to 56% for the late baseline);
 - the late baseline's one-event uncertainty.
+
+## Step 4, run 2 — PRE-REGISTERED (committed before its code is written or run; registered after run 1 was seen, and labelled so)
+
+**Script:** `scripts/mc_cl743_final_read.py`, a `--run2` mode added after this commit. **Record:**
+`artifacts/mc_cl743_final_read/run2_2026-11-19.json`, whose `prereg` field cites this commit.
+
+### Worlds
+
+**Before windows:**
+
+| measures | before window | sessions | submitting | P(skip \| submitted) | P(skip \| not) |
+|---|---|---|---|---|---|
+| `log_fault`, `record_ruling` | pooled before window (constant, measured) | 66 | 0.818 | 0.296 and 0.852 | 0.333 and 0.750 |
+| `handoff_check` | late before window | 43 | 0.860 | **drawn per world** from Beta(1 + 1, 1 + 36) | 5/6 = 0.833 |
+| `build_method` | late before window | 43 | 0.860 | **drawn per world** from Beta(1 + 0, 1 + 37) | 1/6 = 0.167 |
+
+For `handoff_check` and `build_method`, the true late rate among submitters is drawn per world from that
+Beta distribution (a uniform prior, **chosen a priori**). This is the baseline's one-event uncertainty.
+
+**The after window:** 388 never-read sessions.
+- Each would submit under the before regime with that window's share (0.818, or 0.860 for the late
+  baseline).
+- Its latent skip-if-submitting is drawn at the true rate plus Delta.
+- Would-be submitters are then turned into non-submitters until the after share is **0.558** (the trim).
+  - **Selection s** tilts who is turned. A would-be skipper is turned with weight (1 + s), a would-be
+    complier with weight (1 - s), scaled so the expected trimmed share is right (capped at 1).
+  - s is in **{-1, -0.5, 0, +0.5, +1}**. +1 turns skippers first, which hides harm. -1 turns compliers
+    first, which fakes harm.
+  - Turned sessions skip at the non-submitter rate plus Delta.
+
+**Delta** is in {0, +0.15, +0.25}; also reported at +0.10 without gating it. The run is 400 worlds per
+cell, on seeds 743 and 20261119.
+
+### Policies (submitters only, never-read sessions)
+
+- **P-RB** for `log_fault` and `record_ruling`: as in run 1 (bootstrap, 500 resamples).
+- **P-RD** for `handoff_check` and `build_method`: Newcombe's hybrid score interval for a difference of
+  two proportions (Newcombe 1998, method 10, built from Wilson intervals).
+  - *harm:* the 95% interval excludes zero on the worse side;
+  - *not worse:* the 90% interval's upper end (one-sided 95%) is below 0.15.
+  - For `build_method`, P-RD is unconditional, over all sessions.
+
+### Decision rule, fixed now
+
+Thresholds as in rule 1: false harm <= 0.10, wrong reassurance at 0.15 <= 0.10, useful reassurance at 0
+>= 0.50, on both seeds.
+- **READ (strict):** the thresholds are met at every s in {-1, -0.5, 0, +0.5, +1}. That measure's read is
+  recommended.
+- **READ (assumption named):** the thresholds are met at every |s| <= 0.5 but not at both ends. The read
+  is recommended with the selection assumption stated to Hussain.
+- **otherwise R-A** for that measure.
+
+### R24
+
+- **The verdict:** RED where any measure reaches READ (strict or named); GREEN where none does. The
+  healthy run's verdict is the finding.
+- **Plant `--plant-pooled-baseline`:** `handoff_check` is judged by P-RB against the pooled mixture
+  before window (0.241 among submitters), while the after window continues the late regime. It must NOT
+  reach READ for `handoff_check` (the constancy break is seen). A plant that reaches READ there failed.
+- **Plant `--plant-no-selection`:** s = 0 everywhere. `log_fault` and `record_ruling` must reach READ
+  (strict), which reproduces run 1's overturn for them. A plant that does not failed.
