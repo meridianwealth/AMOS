@@ -495,3 +495,63 @@ contrary source's point is that the arm switch is a second input, which no
 one-step reading measures.
 
 **R-CL79-1 stands: B-s.**
+
+## Build — R-CL79-1 RULED B-s (Hussain, "yes for cl79-1", ledger note 5a50f593), 2026-11-19
+
+**The gap (R3).** Today the publisher reports the KC1/KC2 difference-arm
+records as WITHHELD. It counts them in `step_absent`, and the line says "no ±1
+step is taken on them". That is the line's word for "we cannot know". But the
+rule makes the answer exact: the gate does not enter these arms. Nothing in
+the estate declares which arms are gate-free, so nothing would notice if a
+ruling made one of them read the gate.
+
+**Built:**
+* `kill_criteria.GATE_FREE_BRANCHES`, owned by the rule beside its
+  expressions. KC1 and KC2 `sign_crossed` are declared gate-free.
+  `BRANCH_RETURN_FLOOR` is deliberately NOT declared, because it reads the
+  floor.
+* `l_emitter.door_replay` counts a record on a declared gate-free branch in
+  `structural`, with `structural_pass`. It does not count it in `step_absent`,
+  and it never folds it into the stepped figures.
+* `l_emitter._door_rows` prints the count with its reason and its limit:
+  *"N rows on a difference arm do not read the gate: a step of it moves none
+  of them (k pass at every step; addendum 130, R-CL79-1); their verdict turns
+  on the comparator's sign, which this line does not measure"*.
+
+**What the mechanism does that the check does not require.**
+`tests/test_cl79_door_step_structural.py` re-runs the SHIPPED
+`kc1_comparison` / `kc2_comparison` with the gate moved one step each way, on
+a grid that reaches every declared branch. A later ruling that gives a
+difference arm a gate-tied margin turns it RED (the plant
+`test_plant_an_arm_that_reads_the_gate_is_seen`). The declaration is
+therefore held to the rule, not to the printer.
+
+**Plants and twins.** The new test file has 11 tests. On HEAD 9 failed (the
+plants) and 2 passed (the twins: ratio-arm stepping unchanged, and the guard is
+not vacuous). With the fix, 11 of 11 pass.
+
+**Two pre-existing pins and one gate invariant were changed. Each encoded the
+behaviour this ruling replaces (the addendum-589 §10 precedent). They were
+edited by function identity, with the old assertion struck and a dated note.**
+* `tests/test_door_record_self_stating.py`:
+  `test_the_publisher_reads_the_declared_comparison_not_a_table` and
+  `test_the_publishers_counts_account_for_every_row`. Both failed first on the
+  fix. Each now asserts `structural`, and still asserts no digit on the wrong
+  scale. The file had 23 tests collected before the edit and 23 after.
+* `scripts/mc_door_record.py` `check_consumer` (I7). It failed first (CLEAN:
+  *"183 records are on a foreign scale, the publisher withheld 0"*). The
+  foreign records now split into gate-free records, matched against
+  `structural`, and the rest, matched against `step_absent`. The gate reads
+  GREEN on seeds 20261005 and 4242, and all eight plants are still RED,
+  including `--plant-consumer-computes` (I7). The committed
+  `artifacts/mc_door_record.json` is NOT rewritten, because artifacts are
+  append-only; these runs went to C:/t.
+
+**Unchanged:** every threshold, gate, the 0.05 step and every verdict. The
+2,192 legacy records are still read under the door's own table (L05 (b)).
+
+**Focused set** (the 15 test files that touch door_replay, kill_criteria or
+the KC comparisons, plus the new file and the R-24 tests). Before: 235
+collected, 234 passed, 1 skipped. After: 259 collected, 258 passed, 1
+skipped. Gate census: `test_artifact_records`, `test_cl255_census_reach`,
+`test_cl699_hermetic_aux` and `test_r24_two_way` gave 76 passed.

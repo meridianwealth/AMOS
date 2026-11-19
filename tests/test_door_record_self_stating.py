@@ -275,8 +275,14 @@ def test_the_publisher_reads_the_declared_comparison_not_a_table():
                              kc1_record=crossed.as_record())])
     rp = door_replay(rows, "kc1_risk_gate")["replay"]
     # the record is on `return_over_maxdd`; the step is measured on `ratio`.
-    # ABSENT with the reason, never a figure on the wrong scale.
-    assert rp["step_absent"] == 1 and rp["with_values"] == 0
+    # Never a figure on the wrong scale.
+    # ~~assert rp["step_absent"] == 1 and rp["with_values"] == 0~~
+    # Dated note 2026-11-19 (F02 / CL-79, ruling R-CL79-1 RULED B-s, ledger
+    # note 5a50f593): the sign-crossed arm does not read the gate, so its
+    # record is a declared STRUCTURAL count, not an absence. Still no digit on
+    # the wrong scale: it stays out of with_values and the stepped counts.
+    assert rp["structural"] == 1 and rp["step_absent"] == 0
+    assert rp["with_values"] == 0 and rp["structural_pass"] == 1
     assert rp["pass_now"] == rp["pass_looser"] == rp["pass_tighter"] == 0
     assert rp["step_scale"] == "ratio"
 
@@ -310,8 +316,15 @@ def test_the_publishers_counts_account_for_every_row():
     records.append({"kc1_risk_gate": {"state": "PASSED", "value": 2.0,
                                       "threshold": 1.0, "reason": "legacy"}})
     rp = door_replay(_rows(records), "kc1_risk_gate")["replay"]
-    assert (rp["with_values"] + rp["step_absent"] + rp["no_values"]) == 4
-    assert rp["no_values"] == 1 and rp["step_absent"] == 1
+    # ~~assert (rp["with_values"] + rp["step_absent"] + rp["no_values"]) == 4~~
+    # ~~assert rp["no_values"] == 1 and rp["step_absent"] == 1~~
+    # Dated note 2026-11-19 (F02 / CL-79, R-CL79-1 RULED B-s, 5a50f593): the
+    # sign-crossed record moved from step_absent to structural; every row is
+    # still accounted for, now across four counts.
+    assert (rp["with_values"] + rp["step_absent"] + rp["no_values"]
+            + rp["structural"]) == 4
+    assert rp["no_values"] == 1 and rp["step_absent"] == 0
+    assert rp["structural"] == 1
     assert rp["with_values"] == 2 and rp["legacy"] == 1
 
 

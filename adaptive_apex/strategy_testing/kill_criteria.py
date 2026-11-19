@@ -170,6 +170,27 @@ BRANCH_RETURN_FLOOR = "return_floor"
 #: compared directly.
 BRANCH_RESTORED = "restored"
 
+#: THE BRANCHES OF EACH KC DOOR THAT DO NOT READ THAT DOOR'S RULED GATE
+#: (F02 / CL-79, ruling R-CL79-1 = L05.a, RULED B-s by Hussain, "yes for
+#: cl79-1", ledger note 5a50f593). Primary source: addendum 130 (2026-08-28),
+#: *"a losing comparator is compared by difference"* — KC1's sign-crossed arm
+#: is `strategy > comparator` and KC2's is `strategy >= 0`; neither expression
+#: below contains `KC1_GATE` or `KC2_FLOOR`. So a +-1 step of the gate moves
+#: NO verdict on these branches, and `l_emitter.door_replay` reports their
+#: records as a declared STRUCTURAL count rather than as an absence.
+#:
+#: The claim is true only while the expressions say so: a ruling that gives a
+#: difference arm a gate-tied margin makes it false, and
+#: `tests/test_cl79_door_step_structural.py` re-runs the shipped comparisons
+#: with the gate moved to catch that. `BRANCH_RETURN_FLOOR` is NOT here: its
+#: threshold is `KC2_FLOOR * comparator`, so it reads the floor, and its record
+#: does not carry the floor it was written under, so it stays ABSENT.
+#: Evidence: research/R-CL79-L05a-step-basis-four-step.md.
+GATE_FREE_BRANCHES = {
+    "kc1_risk_gate": frozenset({BRANCH_SIGN_CROSSED}),
+    "kc2_return_floor": frozenset({BRANCH_SIGN_CROSSED}),
+}
+
 
 @dataclass(frozen=True)
 class DoorComparison:

@@ -1983,14 +1983,28 @@ def door_replay(rows: list, door: str) -> dict:
     * `legacy` counts records written before the declaration existed. They fall
       back to `DOOR_STEP`'s comparison, which is what produced them, and are
       REPORTED as legacy rather than read as verified.
+
+    AMENDED 2026-11-19 (F02 / CL-79, ruling R-CL79-1 = L05.a, RULED B-s,
+    ledger note 5a50f593). A record whose declared `branch` is one the rule's
+    owner declares GATE-FREE for this door
+    (`kill_criteria.GATE_FREE_BRANCHES`, the difference arms) is counted in
+    `structural`, never in `step_absent`: the gate does not enter its
+    expression, so a step of the gate moves none of them — a known zero, not
+    an absence. `structural_pass` is how many of them pass at every step.
+    They are NOT folded into `pass_looser` / `pass_tighter`, so the stepped
+    figures stay the sensitivity of the records a step can move.
     """
+    from adaptive_apex.strategy_testing.kill_criteria import (
+        GATE_FREE_BRANCHES)
     spec = DOOR_STEP.get(door)
     if spec is None:
         return {"replay": None, "note": "verdict-only door: no value to replay"}
     cmp, step, unit = spec
     step_scale = DOOR_SCALE.get(door)
+    gate_free = GATE_FREE_BRANCHES.get(door, frozenset())
     sign = 1.0 if cmp in (">=", ">") else -1.0     # looser = lower bar for >= doors
     with_values = no_values = step_absent = legacy = 0
+    structural = structural_pass = 0
     now_pass = loose_pass = tight_pass = 0
     for r in rows:
         dv = ((r.get("g1_door_values") or {}).get(door)) or {}
@@ -2009,6 +2023,11 @@ def door_replay(rows: list, door: str) -> dict:
             # pair does not express). Nothing to replay, and nothing invented.
             step_absent += 1
             continue
+        if dv.get("branch") in gate_free:
+            # R-CL79-1: the gate does not enter this arm; a step moves none.
+            structural += 1
+            structural_pass += _passes(declared, v, t)
+            continue
         if step_scale is not None and scale not in (step_scale, None, ""):
             step_absent += 1
             continue
@@ -2020,7 +2039,9 @@ def door_replay(rows: list, door: str) -> dict:
                        "pass_now": now_pass, "pass_looser": loose_pass,
                        "pass_tighter": tight_pass, "step": step, "unit": unit,
                        "cmp": cmp, "step_absent": step_absent,
-                       "legacy": legacy, "step_scale": step_scale},
+                       "legacy": legacy, "step_scale": step_scale,
+                       "structural": structural,
+                       "structural_pass": structural_pass},
             "note": None}
 
 
@@ -2051,9 +2072,21 @@ def _door_rows(root: str, now: float, window_days: int = 7) -> list:
     out = []
     for door, c in sorted(counts.items(), key=lambda kv: -kv[1].get("FAILED", 0)):
         rp = door_replay(windowed, door)
+        # R-CL79-1 (ruled B-s, ledger note 5a50f593): the difference-arm
+        # records are a declared STRUCTURAL count, printed with the limit the
+        # contrary source names (the arm switch is not measured here).
+        structural_txt = ""
+        if rp["replay"] is not None and rp["replay"].get("structural"):
+            R = rp["replay"]
+            structural_txt = (
+                f" · {R['structural']} rows on a difference arm do not read "
+                f"the gate: a step of it moves none of them "
+                f"({R['structural_pass']} pass at every step; addendum 130, "
+                f"R-CL79-1); their verdict turns on the comparator's sign, "
+                f"which this line does not measure")
         if rp["replay"] is None:
             replay_txt = " · replay at ±1 step: " + rp["note"]
-        elif rp["replay"]["with_values"] == 0:
+        elif rp["replay"]["with_values"] == 0 and not rp["replay"].get("structural"):
             R = rp["replay"]
             replay_txt = (" · replay at ±1 step: no judged row in the window "
                           "persisted this door's value yet (C8b persists them "
@@ -2084,6 +2117,7 @@ def _door_rows(root: str, now: float, window_days: int = 7) -> list:
                              f"this step's ({R['step_scale']}), so no ±1 step "
                              f"is taken on them"
                              if R.get("step_absent") else "")
+                          + structural_txt
                           + (f" · {R['legacy']} rows pre-date the declaration "
                              f"and are read under this door's own table"
                              if R.get("legacy") else "")

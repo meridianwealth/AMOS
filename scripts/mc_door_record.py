@@ -362,19 +362,38 @@ def check_consumer(worlds_recs: list, note: dict) -> list:
         # foreign SCALE is only a withholding where there was a figure to
         # withhold. Caught by running the gate on a known-good world, not by
         # reading it.
-        foreign = sum(
-            1 for r in rows
+        #
+        # AMENDED 2026-11-19 (F02 / CL-79, ruling R-CL79-1 RULED B-s, ledger
+        # note 5a50f593): a foreign-scale record on a branch the rule's owner
+        # declares GATE-FREE (`kill_criteria.GATE_FREE_BRANCHES`) is reported
+        # as a STRUCTURAL count, not withheld. So the foreign records split in
+        # two, and each half must match its own count: gate-free ones against
+        # `structural`, the rest against `step_absent`. Neither half may carry
+        # a digit into the stepped figures.
+        from adaptive_apex.strategy_testing.kill_criteria import (
+            GATE_FREE_BRANCHES)
+        free = GATE_FREE_BRANCHES.get(door, frozenset())
+        foreign_recs = [
+            d for r in rows
             for d in [(r["g1_door_values"].get(door) or {})]
             if isinstance(d.get("value"), (int, float))
             and isinstance(d.get("threshold"), (int, float))
             and d.get("comparison") is not None
-            and d.get("scale") not in (le.DOOR_SCALE.get(door), None, ""))
+            and d.get("scale") not in (le.DOOR_SCALE.get(door), None, "")]
+        structural = sum(1 for d in foreign_recs if d.get("branch") in free)
+        foreign = len(foreign_recs) - structural
         note[f"foreign_{door}"] = foreign
+        note[f"structural_{door}"] = structural
         if rp["step_absent"] != foreign:
             bad.append(("I7", f"{door}: {foreign} records are on a foreign "
                               f"scale, the publisher withheld {rp['step_absent']}"))
-        # a withheld row may not be counted in the sensitivity digits
-        if rp["with_values"] + rp["step_absent"] + rp["no_values"] != len(rows):
+        if rp.get("structural", 0) != structural:
+            bad.append(("I7", f"{door}: {structural} records are on a declared "
+                              f"gate-free branch, the publisher counted "
+                              f"{rp.get('structural', 0)} as structural"))
+        # a withheld or structural row may not be counted in the digits
+        if (rp["with_values"] + rp["step_absent"] + rp["no_values"]
+                + rp.get("structural", 0)) != len(rows):
             bad.append(("I7", f"{door}: the counts do not add up: {rp}"))
     return bad
 
