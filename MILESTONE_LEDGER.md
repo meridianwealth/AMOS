@@ -108018,6 +108018,11 @@ RULINGS: none. This is an engineering fix to promotion tooling that reuses a rul
 
 FILES. `adaptive_apex/governance/sealed_suite.py`, `tests/test_cl877_sealed_suite_deadline.py`, `research/R-CL877-sealed-suite-deadline.md` (d61b24c4), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines 26dff8ec), `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1346, 2026-11-19 (session A7, worktree wt-A7):* F118-RELEASE-GATE-CLEARING's last fold landed as f7b062b7. CL-631, CL-860 and CL-877 are FOLDED_DONE, and the unfolded ratchet is repinned 89 to 86 (PIN 86 2cf0838), MEASURED with tools/ratchet_pin.py. CL-631's carry is retired through tools/carried.py (config/promotion_carried.json, 3 to 2 entries). Every row of the cluster is now folded. The CL-612 by-name exclusion that addendum 1261 carried is already gone: CL-738 removed it (3f252a88) and is folded. Tests: test_one_register and test_id_registry, 37 collected and 37 passed.
+
+LEFTOVERS:
+- CL-631's carry was retired on A7's own sealed live-lane run at 43800e60 (test_cl279 passing), not on a nightly promotion, because the 11-19 promotion da8a7b9c ended without writing an act `LIMIT — the next promotion containing 957691b1 confirms it, and a red there re-opens CL-631`
+
 ## Addendum 1347 — F194 / CL-760 BUILT (session A10, worktree wt-A10, 2026-11-19): the Sharia business screen gets a pinned KNOWN-CASE set, run over both in-house exclusion paths. It found CL-875: the GICS leg reads 2023-coded lenders as clean
 
 **The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-760: *"no test pins the equity table's excluded businesses (banks, alcohol, gambling, weapons), so a regression in the business screen would pass every test"*.
