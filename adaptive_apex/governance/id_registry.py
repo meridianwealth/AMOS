@@ -3040,6 +3040,11 @@ CL_DISPOSITION: dict = {
     # F194 (2026-11-19, A10): CL-760 the Sharia business screen's known-case set over both in-house paths
     # (37e8215f; ledger addendum 1347 at bf496538; vault c11dcc88)
     "760": FOLDED_DONE,
+    # F43#3 (2026-11-19, A1): CL-864 and CL-873 the trusted prefix's door files and its health reach
+    # (0c2c7a9d and 9e19ffcd; ledger addenda 1334 and 1338; vault 2cf08385); CL-62, CL-83 and CL-142
+    # already hold their CR dispositions above (addenda 588 and 648), unchanged
+    "864": "CR-TRUSTED-PREFIX",
+    "873": "CR-TRUSTED-PREFIX",
 }
 
 
