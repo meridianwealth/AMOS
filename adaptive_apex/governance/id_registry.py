@@ -2987,6 +2987,9 @@ CL_DISPOSITION: dict = {
     # F13 (2026-11-19, A10): CL-799 M0's years-to-evidence restated at the measured breadth, a research row with
     # nothing built (908111f7, 4fb25f88; ledger addendum 1327 at f6b3b0f3; vault 0dcada5, Z3 RESTATED)
     "799": FOLDED_DONE,
+    # F121 (2026-11-19, A5): CL-768 the shell law judges a forbidden form behind any option-taking wrapper or
+    # Start-Process, one unwrapping for judge and write_forms (6b543175; ledger addendum 1328; vault 56ae5e3)
+    "768": FOLDED_DONE,
 }
 
 
