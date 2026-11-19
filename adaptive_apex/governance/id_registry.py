@@ -3030,6 +3030,9 @@ CL_DISPOSITION: dict = {
     # F196 (2026-11-19, A5): CL-762 the delay sweep MEASURED at judgement and recorded in F28 as a curve
     # (5e4da2a3); the dial curve-only after the four-step redo (3cb57456; ledger addendum 1335; vault c4dc7d4b)
     "762": FOLDED_DONE,
+    # F198 (2026-11-19, A1): CL-786 the trade count in BOTH units on the judged row (trade_unit) and the pilot
+    # row (2b75c3e7; ledger addendum 1367; vault c690ab17); CL-37 and CL-38 were folded by L01 and are FIXED there too
+    "786": FOLDED_DONE,
     # F195 (2026-11-19, A5): CL-761 the paper book's fault words and its trade rate read by the nightly as
     # HC.paper_book.faults and HC.paper_book.drought, born in shadow (f8da6017; ledger addendum 1357; vault f3865ddf)
     "761": FOLDED_DONE,
