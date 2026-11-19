@@ -93,3 +93,15 @@ no module: it reuses `test_deadline`.
 
 **Agreement:** code, vault and research agree on the gap. They disagreed on one point, whether the
 dump reaches stderr. The research was right and the plugin's docstring was wrong. Fixed in the plugin.
+
+## Graded sources, grade first (dated addition, 2026-11-19, session A7)
+
+*Added after CL-863's R-24 (c) check (21097e96) read this note as having no graded A/B row: the table
+above puts the grade in its second column, and the check reads the first. Same sources, same grades, re-laid.*
+
+| Grade | Source | Finding |
+|---|---|---|
+| A | Python docs, `faulthandler.dump_traceback_later` | a watchdog thread dumps every thread's traceback after the timeout; `exit=True` calls `_exit(1)` |
+| A | pytest docs, "How to capture stdout/stderr output" | fd capture (the default) redirects fd 2 to a temporary file while a test runs |
+| A | pytest-xdist docs, worker crash handling | a worker that dies mid-test is reported as a failure of that test id, and a replacement worker continues |
+| B | pytest-timeout README (its author; it sells adoption) | thread method: dump stacks and `os._exit`, the same shape. AGAINST adding it: not installed here; F140 chose the standard library |
