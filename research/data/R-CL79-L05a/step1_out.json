@@ -1,0 +1,22 @@
+{
+ "kc1_risk_gate": {
+  "declared": 1317,
+  "diff": 107,
+  "state_replays": 107,
+  "flip_C": 0,
+  "flip_D": 2,
+  "flip_Cprime": 0,
+  "C_computable": 107,
+  "gap_zero": 0
+ },
+ "kc2_return_floor": {
+  "declared": 1317,
+  "diff": 110,
+  "state_replays": 110,
+  "flip_C": 0,
+  "flip_D": 21,
+  "flip_Cprime": 0,
+  "C_computable": 0,
+  "gap_zero": 3
+ }
+}
