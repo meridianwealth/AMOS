@@ -2933,6 +2933,18 @@ CL_DISPOSITION: dict = {
     # F74 (2026-11-18, A6): CL-513 NOT REPRODUCED: both joint-signal replay gates GREEN in 13 of 13 close runs on record;
     # the cause of the recorded RED is not located, and a RED in a later close re-opens it (vault 01d1d91)
     "513": FOLDED_DONE,
+    # F74 (2026-11-19, A6, ledger addendum 1349; vault 50017e79, ed278a63): CL-511 the first CONDITION_FAULTS key
+    # (95953a0b) and the F86 gates' dated predictions (b8d67af8); CL-855 every promotion red owned (8191102b, b8d67af8,
+    # 536eac85, 43ed874f, 149f1760); CL-863 the landing refusal (21097e96); CL-868 cited_values precision (4452856c);
+    # CL-870 forward_expectation VERDICT_STORE (b8d67af8); CL-871 estate births (911bec74, 195e81e3); CL-884 mc_f04 I4
+    # reads the admitted intervals (75242a1d)
+    "511": FOLDED_DONE,
+    "855": FOLDED_DONE,
+    "863": FOLDED_DONE,
+    "868": FOLDED_DONE,
+    "870": FOLDED_DONE,
+    "871": FOLDED_DONE,
+    "884": FOLDED_DONE,
     # F128 (2026-11-18, A4): CL-823 test_cost_coverage's registered-count pin 18 -> 50 after CL-694, measured on the
     # live targeting table (c4767934; vault ea1a796); the wider live-lane gap is CL-837 (F140)
     "823": FOLDED_DONE,

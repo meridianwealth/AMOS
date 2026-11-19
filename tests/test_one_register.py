@@ -1376,7 +1376,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5eabeeec49855e38d0aa80a9785501933ac3cedf"~~   # its pin, struck 2026-11-19 by the F194 fold below
 #: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-19 by the F43 / CL-864, CL-873 fold below; was: 2026-11-19 by the F194 / CL-760 fold (A10, ledger addendum 1347; left since the pin 5eabeee: CL-760; arrived: CL-885, CL-886) MEASURED with tools/ratchet_pin.py at vault ebe925e
 #: ~~UNFOLDED_CL_VAULT = "ebe925e72072bef8f360fb2a82b9933bea17cedf"~~   # its pin, struck 2026-11-19 by the F43 fold below
-UNFOLDED_CL_BASELINE = 96   # 2026-11-19 by the F43 / CL-864, CL-873 fold (A1, ledger addenda 1334, 1338, 1345; left since the pin ebe925e: CL-864, CL-873; arrived: CL-887, CL-888, CL-889) MEASURED with tools/ratchet_pin.py at vault 2cf0838
+#: ~~UNFOLDED_CL_BASELINE = 96~~   # struck 2026-11-19 by the F74 / CL-511, 855, 863, 868, 870, 871, 884 fold below; was: 2026-11-19 by the F43 / CL-864, CL-873 fold (A1, ledger addenda 1334, 1338, 1345; left since the pin ebe925e: CL-864, CL-873; arrived: CL-887, CL-888, CL-889) MEASURED with tools/ratchet_pin.py at vault 2cf0838
+#: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F74 fold below
+UNFOLDED_CL_BASELINE = 89   # 2026-11-19 by the F74 / CL-511, CL-855, CL-863, CL-868, CL-870, CL-871, CL-884 fold (A6, ledger addendum 1349; left since the pin 2cf0838: those seven; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2cf0838
 UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2639,6 +2641,13 @@ FOLDED_CL_IDS = frozenset({
     "509",    # FOLDED_DONE - mc_register_row_shape bare runs every plant (F74, 1a1a5b59)
     "510",    # FOLDED_DONE - ruling_record.assign checks the owner first, wraps AssignmentRefused (F74, 22d97100)
     "513",    # FOLDED_DONE - NOT REPRODUCED: replay gates GREEN 13 of 13 close runs (F74, vault 01d1d91)
+    "511",    # FOLDED_DONE - the first CONDITION_FAULTS key, cited_values -> CL-106 and CL-868 (F74, 95953a0b)
+    "855",    # FOLDED_DONE - every promotion red with no open row owned (F74, addendum 1349)
+    "863",    # FOLDED_DONE - a new nonconforming research note is refused at landing (F74, 21097e96)
+    "868",    # FOLDED_DONE - cited_values reads no non-claim as a claim (F74, 4452856c)
+    "870",    # FOLDED_DONE - forward_expectation VERDICT_STORE is one path (F74, b8d67af8)
+    "871",    # FOLDED_DONE - the estate copy carries live births and repo git facts (F74, 911bec74, 195e81e3)
+    "884",    # FOLDED_DONE - mc_f04 I4 reads the rule programme's admitted intervals (F74, 75242a1d)
     "823",    # FOLDED_DONE - the registered-count pin moved 18 -> 50 after CL-694, measured on the live table (F128, c4767934)
     "802",    # FOLDED_DONE - the cost relook: a parked base re-asked once on a later venue measurement (F10, d6c5da45)
     "839",    # FOLDED_DONE - the presence recut no longer raises on a cost park (F10, d6c5da45)
