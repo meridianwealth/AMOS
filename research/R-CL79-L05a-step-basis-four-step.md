@@ -141,3 +141,54 @@ Today's store cannot separate B from C on KC1 (both 0 flips): **the
 separating evidence has to come from planted near-boundary worlds**, which
 is what the step-4 simulation is for, with the rule itself re-run at the
 shifted gate as the oracle.
+
+## Step 2 — graded sources, quoted (2026-11-19)
+
+Gathered by a research leg (read-only, web) and re-read here. **Depth is
+stated per row and it is the limit of this step:** the Primer (Saltelli et al.
+2008), *Sensitivity Analysis in Practice* (2004), the full text of Saltelli &
+Annoni (2010), Bishop, Fienberg & Holland (1975) and Agresti could NOT be
+reached (PDFs undecodable, 403 or 404); nothing below is quoted from memory.
+
+| Grade | Source | Depth | Quote (verbatim) | Bears on |
+|---|---|---|---|---|
+| A | Iooss, B. & Lemaître, P., "A review on global sensitivity analysis methods", arXiv:1404.2405 (review chapter; venue not re-verified) | full text (HTML), §1-§2 | §1: *"This deterministic approach consists in calculating or estimating the partial derivatives of the model at a specific point."* §2: *"the so-called "One At a Time" (OAT) design, where each input is varied while fixing the others"* | Local sensitivity to an input is the derivative at a point. A ±1 step of the gate is OAT on one input. **That a parameter absent from an arm's expression has zero derivative there is OUR inference**, not the source's words. Supports B as a statement about the local measure |
+| B | EU JRC SAMO group, "Sensitivity analysis: methods" (Saltelli's former unit; sells nothing commercial, promotes its own global methods over OAT) | full page | *"Local SA is usually carried out by computing partial derivatives of the output functions"*; *"the OAT methods have a limitation in that they do not enable estimation of interactions among factors"* | Same definition (shapes B); the limit B must carry: the measure is local and blind to interactions |
+| A | Saltelli, A. & Annoni, P. (2010), "How to avoid a perfunctory sensitivity analysis", Env. Modelling & Software 25(12):1508-1517 | **abstract only** | *"The most popular SA practice seen in the literature is that of 'one-factor-at-a-time' (OAT)."* *"While the shortcomings of OAT are known from the statistical literature, its widespread use among modellers raises concern on the quality of the associated sensitivity analyses."* | **ARGUES THE OTHER WAY**, against OAT reporting as such. It cuts against EVERY option equally (the replay is OAT by design), and against B specifically in one place: "unmoved by a step of g" says nothing about how close a record is to the ARM SWITCH (comparator ≤ 0) |
+| A | Saltelli, A. et al. (2019), "Why so many published sensitivity analyses are false", Env. Modelling & Software 114:29-39 | **abstract only** | *"most UA and SA still explore the input space; moving along mono-dimensional corridors which leave the space of variation of the input factors mostly unscathed."* | **ARGUES THE OTHER WAY**: a ±1-step table must be labelled the sensitivity to the ruled gate ALONE, never "the" sensitivity of the door |
+| E | Sharifi Far, Papathomas & King, "Parameter Redundancy and the Existence of MLEs in Log-Linear Models", arXiv:1902.10009 (venue not verified, so not graded A) | full text (HTML), §1 | *"If the expectation and variance of a cell count are zero, then the entry is a structural zero."* *"A sampling zero is an observed zero entry to a cell with positive expectation."* | A zero fixed by construction is a different object from an observed zero, and from a missing value. **The analogy to "the gate cannot enter this arm" is ours.** Against A (ABSENT) |
+| B | SAS Institute, SAS/STAT User's Guide, PROC CATMOD, "Structural and Sampling Zeros" (sells SAS/STAT) | full page | *"the diagonal cells of the table are structural zeros"*; the DATA step *"replaces the structural zeros with missing values"*, with MISSING=STRUCTURAL to *"remove these zeros from the analysis"* | **Mixed, partly the other way**: practice stores a structural zero AS missing, then DECLARES it structural. The encoding resembles A; the declared reason is what keeps it from reading as unknown, i.e. B with the reason printed |
+| C | Junker, B. (1998), CMU 36-402 lecture notes, "Fixed and Random Zeroes" | full page | *"A Fixed Zero, comes about when the cell in the cross-classification is not possible."* | Context only; never leaned on |
+
+**No source was found that supports translating a step of a parameter into a
+branch where the parameter does not appear (C, D).** Searched as recorded by
+the leg ("sensitivity analysis discontinuous piecewise model threshold switch
+...", two further queries). Absence of a source is not a finding against C or
+D on its own; their step-1 breaks stand on the code and the store.
+
+### What step 2 changes
+
+1. **B is supported at A depth only as an inference** (derivative of an
+   expression with respect to a symbol it does not contain is zero). The
+   inference is elementary, but it is ours, and it is stated as ours.
+2. **The contrary sources do not favour A, C or D; they bound B.** Saltelli &
+   Annoni (2010) and Saltelli et al. (2019) say a one-parameter step is a
+   narrow corridor. For B that means two obligations, carried to step 3:
+   (i) the line must name what it measures (the verdict's sensitivity to the
+   RULED GATE only) and (ii) the difference-arm records are invariant to the
+   gate but NOT to the arm switch, so the line must not imply they are
+   robust.
+3. **SAS's practice is a live alternative form of B**: keep the records out
+   of the stepped denominator (as A does today) but print them as a declared
+   STRUCTURAL zero ("these N rows do not read the gate: a step moves none of
+   them") instead of "ABSENT". Call it **B-s** (separate count) against
+   **B-f** (folded into pass_looser / pass_tighter at their state). Carried to
+   step 3.
+
+**Agreement:** (as of step 2) the store (step 1: 217 records, all replaying,
+none able to move on a gate step by the code's own expressions) and the
+graded sources (local sensitivity is a derivative; OAT is a narrow corridor;
+a structural zero is not a missing value) agree that A misreports a known
+zero and that C and D have no basis; they DISAGREE on nothing measured, but
+the contrary sources narrow what B may claim. The simulation leg is owed by
+step 4.
