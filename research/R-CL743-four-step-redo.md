@@ -526,3 +526,15 @@ MEASURED? If one does, the step-3 recommendation is overturned for that measure.
   the run is RED.
 - **Plant `--plant-no-reproduction`:** the before window is drawn at the wrong rate (0.5), so rule 2
   must fail and the run reads RED.
+
+*Dated clarification, 2026-11-19, committed before the script is written (no data read):* the R24
+paragraph above contradicts its commit message (b1dec7ef, *"plants ... must read RED"*) on
+`--plant-a4-world`. The meaning is now fixed in the R24 convention:
+- **The gate's verdict is RED whenever any measure meets the overturn test**, and that is so in both
+  runs, the plant and the healthy one. RED means "a read is honest here".
+- **Under `--plant-a4-world`, RED is expected.** It shows the gate can see an honest read.
+- **A plant run that reads GREEN is a failed plant.**
+- **On the healthy run (W-M), the gate's verdict IS the finding, whichever way it goes:**
+  - GREEN means no read is honest, and R-A stands;
+  - RED means rule 1 overturns R-A for the measures named.
+- **`--plant-no-reproduction` reads RED** through rule 2.
