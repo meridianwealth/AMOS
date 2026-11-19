@@ -552,3 +552,135 @@ measured arrival curves of step 1 and the fetch cadence of 1b. It must be able t
   (Australia 653 fetches), uncounted trials, cost differences (none charged), a settled ruling
   re-opened (1129: no), an existing module duplicated (`publication_lag`, `bar_refresh`,
   `execution_delay`, (f) and (g): each is reused, none rebuilt).
+
+## Step 4a — FRESH pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_f14_lookahead_latency.py`. It is written AFTER this commit and committed
+alone, with its blob named in the commit message, before its first scored run. Results are a
+third, separate commit.
+
+**Shipped code the gate runs through, pinned by blob.** The gate refuses to run if any differs.
+- `adaptive_apex/series/fingerprint.py` blob `049ba625b1fd624d7df22232cd035b63d7e89921`
+  (`fingerprint_text`, `locate`, the change kinds and year blocks R-F14L-1 stands on).
+- `adaptive_apex/runtime/publication_lag.py` blob `c7f168af9e9fb622180edcfdbc7869ffe46a0c76`
+  (`Sighting`, `observed_lags`, `summarise`: R-F14L-2's reader).
+- `adaptive_apex/runtime/execution_delay.py` blob `26b38f88f8220ee52500557e915f8d474d07e072`
+  (`quantile_upper_bound`: R-F14L-3's statistic).
+
+None of the four recommendations is built. Each is a REFERENCE mechanism inside the gate script,
+written to the wording of step 3, standing on the shipped functions above. The gate tests whether
+the mechanism as recommended can work; it proves nothing about a build that does not exist.
+
+**Seeds.** Fixed: `1411`, `20261119`. Fresh: `9057`, declared now and run once, after the fixed
+seeds. **Replications:** 200 per world per seed.
+
+### Worlds for R-F14L-2 and R-F14L-3 (arrival)
+
+A source's bars close once a day at a fixed hour. Each bar's TRUE arrival lag is drawn from one of
+four shapes, set from step 1's curves (derived from data, `artifacts/f14_latency_arrival.json`):
+
+- **FAST** (US daily): lognormal, median 0.4 h, 99.9th percentile 3.75 h.
+- **SLOW** (US intraday, from the session close): lognormal, median 4 h, 99.9th percentile 12.5 h.
+- **HEAVY** (London and Hong Kong intraday tails): FAST for 97 of 100 bars; the other 3 arrive
+  uniformly between 24 and 70 h. The 0.03 is chosen a priori, above the 0.02 tolerance below, so
+  that the world is a true positive for a tail a p90 statistic cannot see.
+- **DRIFT**: FAST during the estimation window, SLOW after it. Reported, NOT gated: no bound
+  estimated on the past can cover a source that changes, and the figure is recorded as the limit.
+
+We fetch **f** times a day at uniform random instants, f in {2, 6} (1b's medians), over an
+estimation window of **D** days, D in {35, 120} (35 is what the stores hold; 120 is chosen a
+priori as what four months would hold). A bar's SIGHTING is the first fetch at or after its
+arrival, minus its close, built as `publication_lag.Sighting` rows and read through
+`observed_lags`. Two readings of the bound, named now, none added after:
+
+- `p90_upper_bound`: `quantile_upper_bound(sightings, 0.90)`, the step-3 recommendation;
+- `max_sighting`: the largest sighting, S4's "beyond the tail" convention.
+
+**Cells checked against the bound** (the invariant flags a cell iff its fill offset, in hours after
+the bar's close, is below its reader's bound; an UNMEASURED reader is flagged as unmeasured):
+
+| Cell | Fill offset | Reader | Is it a plant? |
+|---|---|---|---|
+| next close | 24 h | FAST, SLOW | healthy |
+| next open | 17.5 h | FAST, SLOW | healthy |
+| next open | 17.5 h | HEAVY | PLANT (3 bars in 100 arrive after the fill) |
+| same close | 0 h | any | PLANT |
+| close plus an hour | 1 h | SLOW | PLANT |
+| aux value published next morning, read at its reference close (CL-856) | 0 h | a declared aux reader with a 14 h lag | PLANT |
+| the same aux value, no reader declared | 0 h | none | PLANT (must flag as UNMEASURED) |
+| any cell whose reader has fewer sightings than `publication_lag.min_observations()` | any | under-observed | PLANT (must flag as UNMEASURED) |
+
+**Metrics.** For each (shape, f, D, reading): `miss` = share of replications in which a plant is
+not flagged; `false_refusal` = share in which a healthy cell is flagged; `residual` = among passed
+cells, the true share of bars that arrive after the fill; `coverage` = the true share of fresh
+bars (drawn after the window, same shape) that arrive at or before the bound.
+
+**FALSIFICATION.**
+- **R-F14L-2 (the log as an arrival measurement) is OVERTURNED** if, in any stationary world
+  (FAST, SLOW, HEAVY), `coverage` under `p90_upper_bound` is below **0.85** on average over
+  replications. 0.85 is chosen a priori: the statistic claims the 90th percentile, and 0.05 is
+  allowed for our fetch times censoring the sightings.
+- **R-F14L-3 (the invariant) under `p90_upper_bound` is OVERTURNED** if any of:
+  - **F3-a:** some plant has `miss` above **0.05**;
+  - **F3-b:** some healthy cell has `false_refusal` above **0.05**;
+  - **F3-c:** some passed cell has mean `residual` above **0.02** (one bar in fifty read before it
+    could have arrived; chosen a priori).
+  If it is overturned and `max_sighting` passes F3-a, F3-b and F3-c, the ask changes its statistic
+  to `max_sighting`. If neither passes, the ask becomes REPORT ONLY, with the residual stated and
+  no pass or fail word. Both 0.05s are chosen a priori: one wrong word in twenty.
+- DRIFT's `coverage` and `miss` are recorded beside these and decide nothing.
+
+### Worlds for R-F14L-1 (keep what a fetch replaces)
+
+A daily series of 12 years (about 3,000 bars) is fetched 70 times (35 days at 1b's median of 2 a
+day). Each fetch's change is drawn at the US daily rates measured in step 1 (derived from data):
+SAME 0.69, EXTENDED 0.24, CORRECTED 0.044, BACK_ADJUSTED 0.009, RESPANNED 0.002, the remainder
+SAME. A CORRECTED fetch rewrites one to three bars, in the newest year with probability 0.9 and in
+an older year otherwise; a BACK_ADJUSTED fetch rescales every bar before a random date; a RESPANNED
+fetch drops the first year. Change is detected with `fingerprint.locate`, as shipped.
+
+The reference mechanism keeps, on each fetch whose history differs, the replaced lines of every
+changed year (the whole old file on RESPANNED). The as-of reader rebuilds the series as served at
+any earlier fetch from the current file, the kept blocks, and each vintage row's `last`.
+
+- **F1-a: OVERTURNED** if any as-of rebuild differs by one byte from the series served at that
+  fetch, in any replication.
+- **F1-b: OVERTURNED** if the mean kept bytes exceed **25 KB per series per day**. Basis: 1b
+  measured 0.71 GB over 35 days on 1,761 daily and ohlcv series, about 11.5 KB per series-day;
+  25 KB is roughly twice that, chosen a priori as the room a budget should leave.
+- **Plant (must read RED):** a mechanism that keeps only the newest year's replaced lines. It must
+  fail F1-a on a back-adjustment or an old-year correction.
+
+### Worlds for R-F14L-4 (naming a stale decision bar)
+
+Synthetic journals of daily sends over 120 calendar days with weekends and 4 holidays. Each send
+has a send time, the decision bar the cache held, and a fill time. Four planted states, 0.25 each:
+late vendor (the newest closed session's bar had not arrived; venue fills in 5 s), slow venue (bar
+fresh; fill after 20 minutes), both, neither. Send times fall uniformly in the first 6 h after a
+session close or before the next open, including Monday and post-holiday mornings. Two readings,
+named now:
+
+- `calendar_now`: stale iff a session close later than the decision bar's lies at or before the
+  send time, by a calendar that knows weekdays but not the 4 holidays, which is all a calendar
+  without a holiday table can know;
+- `retrospective_vintage`: stale iff a LATER fetch of the same series shows a bar newer than the
+  decision bar whose close is at or before the send time (R-F14L-2's log).
+
+- **F4-a: a reading is OVERTURNED** if its false-stale rate exceeds **0.01** or its missed-stale
+  rate exceeds **0.01** (chosen a priori: the name is only worth recording if it is nearly never
+  wrong). If both readings are overturned, R-F14L-4 is withdrawn and the indirect count through
+  the delay record (1b, O-C) stands alone.
+
+### Confirmation, invariants, and what is NOT tested
+
+- The fresh seed must agree with the fixed seeds on every overturn-or-stand verdict. A
+  disagreement is recorded as UNSTABLE for that criterion and goes to Hussain as such. Nothing is
+  re-tuned after a run.
+- **I1:** each plant row named above reads RED where the criteria say it must. **I2:** the blob
+  pins match. **I3:** a repeated seed reproduces every figure.
+- NOT tested, and said so in the results: the effect of any rule on any strategy's Sharpe (no
+  verdict is re-judged; step 1b found the invariant binds nowhere today); intraday storage; rule 8.
+- Scenario coverage against step 2: late data behind the bound is HEAVY and DRIFT (S5); a restated
+  value after first use is the CORRECTED world (S2); a producer's method change is BACK_ADJUSTED
+  (S3); the contrary case, where nothing moves, is the healthy cells, which must read "not flagged"
+  and are counted as such, not as passes of a verdict (S7, S8).
