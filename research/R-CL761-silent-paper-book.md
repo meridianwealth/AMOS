@@ -313,3 +313,17 @@ book reads AMBER.
   argues for the long replay (about 1,900 round trips) over the forward record (18 events).
   Szarka's seasonal result and Jones & Steiner's in-control caveat argue against trusting a
   long record blindly. No source tests a rate moved from one record to another.
+
+## Step 3a — the options that refining added, each broken alone on the stores (2026-11-19)
+
+Refining from the breaks of step 1 and the sources of step 2 added four options. Before any
+of them is recommended, each was replayed alone on the same live stores, read-only, keyed by
+cycle date (`research/wip/CL761-step3a-break4.py.txt` and `-break5.py.txt`). All figures are
+derived from data.
+
+| Option | What it is | Nights AMBER (of 44) | Where it breaks, measured |
+|---|---|---|---|
+| F4 | Each strategy's latest word by cycle date. A STALE strategy that has never had an exposed period, within the stale limit (5 days) of its first row, is ADMITTING and not raised. BLOCKED and STUCK are never graced. No persistence. The grace reads no text | 0. It graced 51 leg-nights (34 on 10-29, 17 on 10-30) | Planted through `classify_leg_step`: a leg admitted and never priced is graced for 6 nights and RAISED from the 7th; a leg priced once whose bars stop is RAISED on the first STALE night; a BLOCKED leg is raised on its first night. Limit: the grace hides a leg that is admitted broken for its first 6 nights. A leg not stepped at all keeps its old word, and that is `Q32.A1`'s to raise, not this reading's |
+| D8 | D6 with a fallback: run length in leg-days against each strategy's replay rate (two trade-bars per closed round trip), and the book's own pooled Laplace share for a strategy with no replay rate. Judged from the first night | 0 (closest 0.055 on 10-28). With the store's rates used only from the night the store existed: 0. With NO replay rates, every leg on the fallback: 2 (10-27, 10-28) | With every trade removed from the record (a book that never trades) it files 12 days after the first word and stays AMBER 32 nights: it sees the dead book that D1 cannot. Today's 12 legs cross the bound after 6.3 weekdays of silence. If only the six slowest legs were exposed it would take 19.7 days. The unit (two bars per round trip) and the move from replay to forward are assumptions no source tests |
+| D9 | D8 with every replay rate scaled down by the forward book's own calibration, c = min(1, (trades + 1) / (expected + 1)), so a book that trades less than its replay is judged against a lower rate | 0 | **Cannot see a dead book.** With every trade removed its smallest chance over 44 nights is 0.392: the longer the silence, the lower the rate it is judged against, and the chance tends to 1/e. The same self-dilution as D1, made fatal. Dropped |
+| D10 | D8 plus a second leg: the chance of seeing this few trades in the WHOLE forward record under the replay rates (a Poisson lower tail on the cumulative count), which is the leg that would see a book trading at a fraction of its replay rate | Second leg alone: 0 (smallest 0.563; tonight 18 trades against 14.2 expected, chance 0.870) | On the dead book it files the same night as D8 (2026-10-19). It is looked at every night at a fixed 5%, and step 2 names repeated looks as a source of false alarms. The store has no healthy stretch long enough to measure that. It goes to the simulation |
