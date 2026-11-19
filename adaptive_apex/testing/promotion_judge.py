@@ -274,6 +274,7 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       own_flat_round_trip_bps: Optional[float] = None,
                       own_sample_source: Optional[str] = None,
                       measured_delay_absent_reason: Optional[str] = None,
+                      measured_spread_absent_reason: Optional[str] = None,
                       horizon_wait_reason: Optional[str] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
@@ -309,6 +310,16 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     (`research/fill_convention.delay_wait_reason`); set, it REFUSES the gate,
     the reason reading WAITS ON A MEASURED DELAY. None leaves (f) met, and
     every existing caller unchanged.
+
+    **(h) A MEASURED SPREAD.** F03 / CL-814, addendum 665, *"proposal 1 is
+    ratified"*: *"Any instrument with a strategy that passes or nearly passes
+    needs a measured spread before promotion; until then it waits."*
+    `measured_spread_absent_reason` is the caller's lookup
+    (`execution.quote_coverage.spread_wait_reason`); set, it REFUSES the gate,
+    the reason reading WAITS ON A MEASURED SPREAD. None leaves (h) met and every
+    existing caller unchanged (None: the caller asked and found a measurement,
+    or did not ask; the T2 runner is the caller that asks). Written above (g)
+    only so (g)'s lines stay as CL-815 landed them.
 
     **(g) THE DECLARED-HORIZON RULE, at bar sizes of an hour or less.** CL-815,
     ledger addendum 665 (ratified 2026-10-09): such a cell waits on faster
@@ -354,6 +365,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     # (f) R-CL517-2: a verdict priced on the declared delay bound waits on
     # the venue's measured delay before T2.
     conditions["f_measured_delay_if_bound"] = measured_delay_absent_reason is None
+    # (h) CL-814, addendum 665 proposal 1: a measured spread before promotion.
+    conditions["h_measured_spread"] = measured_spread_absent_reason is None
     # (g) CL-815: addendum 665's declared-horizon rule, read from the verdict.
     conditions["g_declared_horizon_rule"] = horizon_wait_reason is None
     passed = all(conditions.values())
@@ -368,6 +381,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                    if live_route_absent_reason else "")
                 + (f"; {measured_delay_absent_reason}"
                    if measured_delay_absent_reason else "")
+                + (f"; {measured_spread_absent_reason}"
+                   if measured_spread_absent_reason else "")
                 + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")),
         containment=containment)
 

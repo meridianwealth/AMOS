@@ -379,3 +379,80 @@ issuer fundamentals for ISUS's constituents. It stays DR02's question, outside e
 option, and is not claimed. The E-grade experiment the research leg proposed is to
 screen ISUS's current holdings under both denominators. It is recorded as an E, not
 run.
+
+## CL-814 — the T2 data gate: (g) a measured spread, (h) the first tradable price
+
+### Route (R4)
+
+The claim, with its file and quote: the CL-814 row says *"A pass can reach T2 on
+an interim cost with no measured spread, and a decision-price pass that fails at
++15 minutes (the first tradable price) is never detected"*. The locus is
+`testing/promotion_judge.t2_promotion_gate`, conditions a-f, and none of them
+asks either question.
+
+The ruled text (addendum 665, 2026-10-09):
+* the noise-share note: *"Drop the 10% cut-off. Any instrument with a strategy
+  that passes or nearly passes needs a measured spread before promotion; until
+  then it waits."* RATIFIED, *"proposal 1 is ratified"*, with the effect recorded
+  then: *"all 11 non-void pass instruments owe a measured spread before
+  promotion, and the IBKR names wait on the gateway login"*;
+* the retention note: *"a strategy that passes at the decision price but fails at
+  the first price we could really have traded is never passed on bars and never
+  refused for it. It WAITS on finer data"*, RULED *"yes"*.
+
+1. **Our own data (step 10, below)** answered most of the row.
+2. **The docstring of an owner the row did not name:**
+   `research/fill_convention.py`. Since R-CL476-1 (addendum 1019, 2026-11-02),
+   *"The creation judge prices each decision at the fill its VENUE can give ...
+   New judgements only."* So (h)'s MECHANISM exists for new passes, under other
+   words (executable fill, latency plan, next open). The row's evidence grep
+   (`FINER DATA|first.tradable|WAITING_ON_FINER`) could not find it: a
+   vocabulary miss, which is the trap S4 names.
+3. **Provenance and scope of that mechanism:** *"New judgements only"*. Every
+   admitted strategy predates it (measured below).
+
+**The step that answered: 2, then 3.** The (h) gap is NARROWER than the row
+says. It is not "never detected" in general: it is the admitted pool, judged at
+the decision close before R-CL476-1 and never re-judged.
+
+### Own measurement (live stores, 2026-11-19)
+
+Script: `scripts/measure_cl814_t2_data_gate.py --root <live tree>`. Output:
+`research/data/R-CL814/measure_2026-11-19.json`. Measured spreads come from the
+venue-fee measurements ledger (Kraken, `measured` true) and from the IBKR quote
+sampler's store (only its `counted` REALTIME samples, as its own basis says).
+
+* **Pool 49; T2 status 47 HOLDING_AT_T1 and 2 VOID.** No strategy has passed
+  T2, so neither condition would demote anything today. Each would add a reason
+  to keep holding.
+* **(g):** only BTC-USD (Kraken), CHFZAR and EURUSD (IBKR realtime) have a
+  measured spread, so (g) would hold **47 of 49**. The IBKR US and LSE names
+  have no counted sample: every quote came back delayed (`counted 0`,
+  2026-09-30 and 2026-10-20). That is what the ruling's *"the IBKR names wait on
+  the gateway login"* foresaw, and a realtime data entitlement, not code, is what
+  lifts it.
+* **(h):** **48 of 48 pool pass rows** in the loop's passes store carry no
+  `fill_convention` plan (one pool id has no pass row at all). Every admitted
+  strategy was judged at the decision close.
+
+### Classification and what follows
+
+* **(g)** is RULED (proposal 1) and is a refusal at promotion: fail-closed, and
+  it moves no strategy that is at T2 today (none is). Built in the shape of
+  (f): a caller's lookup that, when set, refuses the gate with the reason
+  WAITS ON A MEASURED SPREAD. The wiring is in `scripts/t2_live_run.py`, held by
+  A4 (F131), so it lands when that claim is released.
+* **(h)** collides with a SETTLED RULING (drill step 14): R-CL476-1 says *"New
+  judgements only"*, and addendum 665 says such a pass *"WAITS on finer data"*.
+  Applied at T2 to the legacy pool, (h) holds all 48 until each is re-judged at
+  its executable fill, and no route re-judges a legacy pass today
+  (`fill_convention.bound_rejudges_due` covers only rows priced under the bound).
+  **Which of the two rulings governs the legacy pool is Hussain's question.** It
+  goes as a four-step ask (R-CL814-1), not a build.
+
+*Dated note, 2026-11-19, same day (A2):* in the gate, the measured-spread
+condition is **(h) `h_measured_spread`**, not (g). A4's CL-815 (95c90732) landed
+first and took (g) for `g_declared_horizon_rule`. This section's "(g)" and "(h)"
+name the ROW's two parts: the spread, then the first tradable price. They are not
+the gate's letters. With both merged, the related tests read 123 collected, 123
+passed.

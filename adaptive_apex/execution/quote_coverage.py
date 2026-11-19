@@ -55,7 +55,7 @@ rather than reading it as zero"*, which is the same refusal one layer down.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 #: Venues whose quotes can be sampled WITHOUT credentials. Declared per
 #: venue rather than inferred: "has an endpoint" and "we may call it
@@ -179,3 +179,69 @@ def unmeasured_names(rows: Sequence[Coverage]) -> List[str]:
     """
     return sorted(f"{r.instrument}@{r.venue} ({r.state})"
                   for r in rows if not r.is_measured)
+
+
+# ---------------------------------------------------------------------------
+# F03 / CL-814 (2026-11-19): the T2 gate's condition (g), addendum 665's
+# "proposal 1 is ratified": *"Any instrument with a strategy that passes or
+# nearly passes needs a measured spread before promotion; until then it waits."*
+# ---------------------------------------------------------------------------
+
+#: The two stores that hold a MEASURED spread, both read-only here: the
+#: venue-fee measurements ledger (the Kraken public-quote loop) and the IBKR
+#: quote sampler's store, of which only REALTIME-graded samples count
+#: (`counted`, the sampler's own field: delayed and frozen quotes are recorded
+#: and never counted).
+SPREAD_STORES = (("data", "health", "venue_fee_measurements.jsonl"),
+                 ("data", "health", "ibkr_quote_spreads.jsonl"))
+
+
+def spread_key(symbol: str) -> str:
+    """One spelling across the stores: `BTC-USD.CC`, `BTC-USD` and `BTCUSD`
+    are one instrument; so are `CHFZAR.FOREX` and `CHFZAR`."""
+    s = str(symbol).upper()
+    for suf in (".CC", ".FOREX", ".US", ".LSE"):
+        if s.endswith(suf):
+            s = s[: -len(suf)]
+    return s.replace("-", "").replace("/", "")
+
+
+def measured_spreads(root: str = ".") -> Dict[str, Tuple[str, str, float]]:
+    """{spread_key: (venue, on, median_bps)} — the NEWEST dated measured spread
+    per instrument. An undated row, a row with no median, or an IBKR row with
+    no REALTIME sample is not a measurement and is skipped (never a zero)."""
+    import os
+    from adaptive_apex.governance import jsonl_rows
+    out: Dict[str, Tuple[str, str, float]] = {}
+    for parts in SPREAD_STORES:
+        p = os.path.join(root, *parts)
+        if not os.path.exists(p):
+            continue
+        ibkr = parts[-1].startswith("ibkr")
+        for r in jsonl_rows.rows(p, strict=False):
+            sym = str(r.get("symbol") or r.get("instrument") or "")
+            on = str(r.get("run_on") or r.get("on") or "")
+            med = r.get("median_spread_bps")
+            if not sym or not on or med is None:
+                continue
+            if ibkr and int(r.get("counted") or 0) <= 0:
+                continue
+            if not ibkr and not r.get("measured"):
+                continue
+            k = spread_key(sym)
+            if k not in out or on > out[k][1]:
+                out[k] = ("ibkr" if ibkr else "kraken", on, float(med))
+    return out
+
+
+def spread_wait_reason(instruments: Iterable[str], *,
+                       measured: Mapping) -> Optional[str]:
+    """The T2 gate's (g): None when EVERY instrument a strategy trades carries
+    a dated measured spread; otherwise the reason, naming each one that does
+    not. `measured` is `measured_spreads(root)`, read once by the caller."""
+    missing = [str(i) for i in instruments if spread_key(i) not in measured]
+    if not missing:
+        return None
+    return ("WAITS ON A MEASURED SPREAD: no dated measured spread for "
+            + ", ".join(missing)
+            + " (addendum 665, proposal 1: a measured spread before promotion)")
