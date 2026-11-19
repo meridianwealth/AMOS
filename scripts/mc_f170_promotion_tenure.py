@@ -114,7 +114,10 @@ def _evidence(w, t, cum_a, cum_h):
             patch_id=p, looks=looks,
             finds=float(w["sent"][p][t] + cum_h[p] + w["prior_h"][p]),
             spend=float(looks), trials_in_cluster=cum_a[p] + w["prior"][p],
-            crowding=w["crowd"][p]))
+            crowding=w["crowd"][p],
+            # CL-718 (ledger note 13089836, built f78a2f37): comparator d reads judged
+            # passes per attempt; here a creation hit is the pass, an attempt the attempt
+            passes=cum_h[p] + w["prior_h"][p], pass_attempts=cum_a[p] + w["prior"][p]))
     return out
 
 
@@ -176,9 +179,9 @@ def _mirror(policy, evidence, tick, pending, holders):
         off = sum(ord(c) for c in tick) % len(rs)
         chosen = [rs[(off + i) % len(rs)] for i in range(min(n_shadow, len(rs)))]
         weakest = focus[-1][0]
+        rates = FA.class_pass_rates(evidence)
         for e, _ in chosen:
-            if (_yield(e) > _yield(weakest) * (1 + FA.SHADOW_MARGIN)
-                    and e.spend > 0):
+            if FA._d_verdict(e, weakest, rates)[0]:  # CL-718: d decides, as shipped
                 promoted = (e.patch_id, weakest.patch_id)
                 break
     return [e.patch_id for e, _ in focus], promoted, applied, new_holders

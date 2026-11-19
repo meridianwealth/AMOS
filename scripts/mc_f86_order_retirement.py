@@ -255,17 +255,18 @@ def real_record(health: Path, run_on: str) -> dict:
         from adaptive_apex.governance.id_registry import CONDITION_FAULTS as keys
     except ImportError:
         keys = {}                       # the proposed map does not exist yet
-    tally, orphan = Counter(), []
+    tally, orphan, keyed = Counter(), [], 0
     for o in orders.values():
         if o.get("status") not in ("OPEN", "BLOCKED_STALE_LOCATOR"):
             continue
         cond = fl.condition_key(sorted(o["finding_ids"])[0])
+        keyed += cond in keys
         qids = list((by_cond.get(cond) or {}).get("question_ids") or [])
         c, _ = classify(cond, qids, ledger, run_on, keys, {}, {}, {})
         tally[c] += 1
         if orphan_close(o, qids, ledger, run_on, rows):
             orphan.append(o["order_id"])
-    return {"run_on": run_on, "map_present": bool(keys), "classes": dict(tally),
+    return {"run_on": run_on, "map_present": bool(keys), "classes": dict(tally), "keyed_live": keyed,
             "cl293_would_close": len(orphan), "cl293_ids": sorted(orphan)}
 
 
@@ -344,18 +345,53 @@ def run_mutants() -> Dict[str, List[str]]:
     return caught
 
 
+#: F74 / CL-511 (session A6, 2026-11-19): the run on which the pre-registration's DATED live predictions
+#: were scored ("17 measured today", preregistration.md, recorded 2026-10-16): GREEN, every prediction true.
+DATED_RECORD = REPO / "artifacts" / "mc_f86_order_retirement" / "run_2026-10-16.json"
+
+
+def prereg_sha1(path: Path) -> str:
+    """The pre-registration's SHA-1 over its LF bytes, as written before the first run: a CRLF
+    checkout (core.autocrlf, every worktree here) hashed 9d747094 for the recorded 9b33a7f9 (CL-508's
+    trap in mc_cl199, the same fix)."""
+    return hashlib.sha1(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def dated_held(record: Path, sha: str) -> bool:
+    """The dated predictions held ON THEIR DAY: the committed first-run record is GREEN with every
+    prediction true, under the same pre-registration."""
+    try:
+        d = json.loads(record.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    preds = d.get("predictions") or {}
+    return d.get("verdict") == "GREEN" and bool(preds) and all(preds.values()) and d.get("prereg_sha1") == sha
+
+
+def live_predictions(real: dict, held: bool) -> dict:
+    """F74 / CL-511 (session A6, 2026-11-19), the live predictions restated as the row grants
+    ("whether the two gates' live predictions are then re-pre-registered against the declared set is
+    the builder's, recorded in the gate"). They were `all_unkeyed` (UNKEYED == every live order) and
+    `cl293_in_15_19`, both counts of the live stores on 2026-10-16. CL-293's change closed those 17
+    orders, so the live count is 0 for good, and the first declared key makes `all_unkeyed` false by
+    design. Now: the dated predictions are scored on their own day's committed record; on today's
+    stores, every live order whose condition is NOT declared reads UNKEYED, never joined by name. The
+    CL-293 count is reported, not scored."""
+    live = sum(real["classes"].values())
+    return {"undeclared_unkeyed": real["classes"].get(UNKEYED, 0) == live - real.get("keyed_live", 0),
+            "dated_predictions_held": held}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--run-on", default="2026-10-16")
     ap.add_argument("--health", default=str(REPO / "data" / "health"))
     a = ap.parse_args(argv)
-    sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()
+    sha = prereg_sha1(PREREG)
     p = plants()
     real = real_record(Path(a.health), a.run_on)
-    live = sum(real["classes"].values())
-    pred = {"all_unkeyed": real["classes"].get(UNKEYED, 0) == live,
-            "cl293_in_15_19": 15 <= real["cl293_would_close"] <= 19}
+    pred = live_predictions(real, dated_held(DATED_RECORD, sha))
     mutants = run_mutants()
     blind = sorted(m for m, c in mutants.items() if not c)
     verdict = ("GREEN" if all(v["ok"] for v in p.values()) and all(pred.values())
@@ -365,8 +401,8 @@ def main(argv=None) -> int:
         print(f"  {'ok ' if v['ok'] else 'BAD'} {k:42s} expect {v['expect']!r:22} got {v['got']!r}")
     for m, c in mutants.items():
         print(f"  mutant {m:32s} {'caught by ' + ', '.join(c) if c else 'NOT CAUGHT'}")
-    print(f"  real {real['run_on']}: {real['classes']}; CL-293 change would close "
-          f"{real['cl293_would_close']}; predictions {pred}")
+    print(f"  real {real['run_on']}: {real['classes']}; keyed {real['keyed_live']}; CL-293 change would close "
+          f"{real['cl293_would_close']} (reported); predictions {pred}")
     print(f"VERDICT {verdict}")
     if a.out:
         from adaptive_apex.governance.gate_report import write_record

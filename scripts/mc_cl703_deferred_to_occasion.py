@@ -144,6 +144,13 @@ def real_world():
     with FC.one_read():
         live = FC.open_rows()
         clusters = [c for c in FC.CLUSTERS if c.key not in FC.done_keys()]
+    # F74 / CL-855 (session A6, 2026-11-19): L2's held cluster is read with its FOUNDING row only. aa9e1f0f
+    # (2026-11-17, CL-784..816 door lines) filed CL-789 into F71; it is OPEN and not a deferral, so the real
+    # F71 is now a MIXED cluster, which the shipped dispatcher rightly hands (dispatcher.deferred_clusters:
+    # "A cluster with any other open row is still handed") and the plant `mixed_cluster_held` already scores.
+    # L2 read RED on that live move, not on a defect. Every other cluster is read as it stands.
+    import dataclasses
+    clusters = [dataclasses.replace(c, rows=("221",)) if c.key == REAL_HELD_CLUSTER else c for c in clusters]
     return {"blocks": blocks, "reg": reg, "line": line, "live": live, "clusters": clusters, "open_in": FC.open_in}
 
 

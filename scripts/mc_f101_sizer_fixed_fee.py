@@ -147,7 +147,11 @@ def checks(seed: int) -> dict:
         rets = [rng4.gauss(0.0004, 0.01) * (rng4.random() < 0.7) for _ in range(n)]
         new = ES.evidence_sizing(rets).as_record()
         was = old.evidence_sizing(rets).as_record()
-        new_core = {k: v for k, v in new.items() if not k.startswith("netted_")}
+        # F74 / CL-855 (session A6, 2026-11-19): F178 / CL-704 (e184463c) added the g62_ single-look fields to
+        # every record, orthogonal to the fee; the test was fixed in that commit, the gate was not. Only the
+        # netted_ and g62_ keys may be new, and every other field must still equal the pre-build sizer.
+        assert all(k.startswith(("netted_", "g62_")) for k in set(new) - set(was))
+        new_core = {k: v for k, v in new.items() if not k.startswith(("netted_", "g62_"))}
         same += (new_core == was and new["netted_total"] == 0.0 and new["netted_steps"] == 0)
     res["S4"] = same == N_WORLDS
     res["S4_detail"] = {"worlds": N_WORLDS, "identical": same}

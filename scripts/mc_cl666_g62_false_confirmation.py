@@ -91,7 +91,10 @@ P = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(P)
 
 H = 1260
-REPS = 10
+# F74 / CL-855 (session A6, 2026-11-19): the bare run is TRIAL 2, the pre-registered and counted trial the ledger
+# records GREEN (docstring, "REPS 10 -> 40"); trial 1's 10 reps stands RED on its own record
+# (g62_trial1_2026-11-13.json) and stays reachable with --reps 10. The bare run read trial 1 and was RED since 27b309fe.
+REPS = 40
 Z = 1.959963984540054          # evidence_sizing.Z_95, verbatim
 ALPHA_ONE = 0.025
 ROWS_90D = 1800

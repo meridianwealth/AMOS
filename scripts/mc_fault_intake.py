@@ -145,15 +145,18 @@ PLANTS = {
     "OWNER_MODULE": dict(owner_module=""),
     "OWNER_MODULE_NOT_FIRST": dict(owner_module="tools/log_fault.py"),
     "NEW_CLUSTER_TIER": dict(cluster=None, new_cluster={
-        "key": "F199-PLANTED-TIER", "mechanism": "m", "files": ["a.py"], "tier": 9},
+    # F74 / CL-855 (session A6, 2026-11-19): the planted new-cluster keys use F999. F199 was issued as a real
+    # cluster (F199-PIT-REPLAY-PROOFS, 74a919d0), so NEW_CLUSTER_NUMBER_TAKEN fired in place of each plant's
+    # own refusal and I1 read 21 of 22 plants RED.
+        "key": "F999-PLANTED-TIER", "mechanism": "m", "files": ["a.py"], "tier": 9},
         not_joined=NJ, assign_to={"session": "planted-new-owner", "handed_by": "planted"}),
     "NOT_JOINED_UNREASONED": dict(cluster=None, new_cluster={
-        "key": "F199-PLANTED-NEW", "mechanism": "m", "files": ["a.py"], "tier": 3},
+        "key": "F999-PLANTED-NEW", "mechanism": "m", "files": ["a.py"], "tier": 3},
         assign_to={"session": "planted-new-owner", "handed_by": "planted"}),
     "OWNER_CONFLICT": dict(assign_to={"session": "someone-else", "handed_by": "planted"}),
     # an UNOWNED cluster is the only place OWNER_FIELDS can fire (owner_check order)
     "OWNER_FIELDS": dict(cluster=None, new_cluster={
-        "key": "F199-PLANTED-FIELDS", "mechanism": "m", "files": ["a.py"], "tier": 3},
+        "key": "F999-PLANTED-FIELDS", "mechanism": "m", "files": ["a.py"], "tier": 3},
         not_joined=NJ, assign_to={"session": "planted-new-owner"}),
 }
 

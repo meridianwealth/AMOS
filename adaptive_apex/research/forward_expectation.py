@@ -316,7 +316,10 @@ PREDICTION_OF_RECORD = ("the strategy's first verdict row whose expectation stat
                         "(CL-722 P1, RULED (a), ledger note abc46336)")
 NO_PREDICTION = "no_prediction"
 #: The verdict ledger `forward_judge.write_verdicts` appends to.
-VERDICT_STORE = ("data", "tester", "telemetry.jsonl")
+# F74 / CL-855 (session A6, 2026-11-19): one path literal, not a tuple splatted into joinpath. The loop-stage
+# parser (loop_stages.path_literals) reads literals, `/` chains and os.path.join; the tuple read as a bare
+# basename, ambiguous between data/forward/ and data/tester/, and mc_cl472 V5 (live) read RED from c8d85acb.
+VERDICT_STORE = "data/tester/telemetry.jsonl"
 
 
 def prediction_of_record(verdict_rows: Iterable[Mapping]) -> Dict[str, dict]:
@@ -350,4 +353,4 @@ def prediction_of_record(verdict_rows: Iterable[Mapping]) -> Dict[str, dict]:
 def predictions_of_record(repo) -> Dict[str, dict]:
     """`prediction_of_record` over the verdict ledger; ``{}`` when it is absent."""
     from adaptive_apex.testing.telemetry_store import read_shape
-    return prediction_of_record(read_shape(Path(repo).joinpath(*VERDICT_STORE), "verdict"))
+    return prediction_of_record(read_shape(Path(repo) / VERDICT_STORE, "verdict"))

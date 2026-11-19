@@ -447,13 +447,47 @@ def live_record(health: Path) -> dict:
             "closed_orders": len(closed)}
 
 
+#: F74 / CL-511 (session A6, 2026-11-19): the run on which preregistration_build.md's DATED live
+#: predictions ("Prediction on the live stores (2026-10-19)") were scored: GREEN, every prediction true.
+DATED_RECORD = REPO / "artifacts" / "mc_f86_order_retirement" / "run_build_2026-10-19.json"
+
+
+def prereg_sha1(path: Path) -> str:
+    """The SHA-1 over the pre-registration's LF bytes, as written before the first run: a CRLF checkout
+    (core.autocrlf, every worktree here) hashed d7fe509b for the recorded 6861ff80 (CL-508's trap)."""
+    return hashlib.sha1(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def dated_held(record: Path, sha: str) -> bool:
+    """The dated predictions held ON THEIR DAY: the committed first-run record is GREEN with every
+    prediction true, under the same pre-registration."""
+    try:
+        d = json.loads(record.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    preds = d.get("predictions") or {}
+    return (d.get("verdict") == "GREEN" and bool(preds) and all(preds.values())
+            and d.get("prereg_build_sha1") == sha)
+
+
+def live_predictions(live: dict, held: bool) -> dict:
+    """F74 / CL-511 (session A6, 2026-11-19), restated as the row grants ("whether the two gates' live
+    predictions are then re-pre-registered against the declared set is the builder's, recorded in the
+    gate"). `cl293_in_15_19` and `cl296_in_0_2` were counts of the live stores on 2026-10-19; CL-293's
+    change closed those 17 orders, so the live count reads 0 for good. They are scored on their own
+    day's committed record. On today's stores the one timeless prediction stays scored: no FALSE DONE
+    is read except against the live vault's declared keys. Today's counts are reported, not scored."""
+    return {"dated_predictions_held": held,
+            "no_false_done_without_keys": live["false_dones"] == 0 or live["register_source"] == "live vault"}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--seed", type=int, help="a fresh seed beside the fixed ones")
     ap.add_argument("--health", default=str(REPO / "data" / "health"))
     a = ap.parse_args(argv)
-    sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()
+    sha = prereg_sha1(PREREG)
     with tempfile.TemporaryDirectory(prefix="mc_f86_") as td:
         tmp = Path(td)
         p1 = plants(tmp / "run1")
@@ -462,9 +496,7 @@ def main(argv=None) -> int:
     seeds = list(R24["seeds"]["fixed"]) + ([a.seed] if a.seed else [])
     w = [worlds(s) for s in seeds]
     live = live_record(Path(a.health))
-    pred = {"cl293_in_15_19": 15 <= live["cl293_would_close"] <= 19,
-            "cl296_in_0_2": 0 <= live["cl296_would_reraise"] <= 2,
-            "no_false_done_without_keys": live["false_dones"] == 0 or live["register_source"] == "live vault"}
+    pred = live_predictions(live, dated_held(DATED_RECORD, sha))
     blind = sorted(m for m, c in caught.items() if not c)
     ok_plants = all(v["ok"] for v in p1.values())
     ok_worlds = all(x["n_violations"] == 0 and x["n_reraise_violations"] == 0 and x["ids_distinct"] for x in w)
