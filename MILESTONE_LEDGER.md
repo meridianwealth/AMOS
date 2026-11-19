@@ -108524,3 +108524,9 @@ section), `scripts/mc_cl114_freeze_read.py` (pinned a177b611).
 LEARN (drill step 23). The first claim was 11 files, including `run_health_checker.py` whole, which
 held A5 and earlier A1. The assistant flagged it. A claim on a shared nightly file should be landed
 first and released, ahead of the rest of the build.
+
+*Dated note under addendum 1356, 2026-11-19 (session A14): the LEFTOVERS of F201, and the vault close of CL-114 at 59bdeece.*
+
+LEFTOVERS: I59 P1, drill suites for ARCHITECTURE and DOUBLE_LOOP, is built switched off and waits on Hussain's R-CL114-1 (a DOUBLE_LOOP suite could freeze the creation loop after 60 clean runs) — `RULING CL-114`
+LEFTOVERS: the zero-tolerance P0 and its four-member set are self-resolved under the delegation interval and wait on Hussain's confirm as R-CL114-2 — `RULING CL-114`
+LEFTOVERS: a refusal recorded on the same day a freeze begins is read against the previous board, so the first night of a freeze can read HC.freeze AMBER for no freeze ordering it, named in the detail and clear the next night — `LIMIT — first-night refusal attribution`
