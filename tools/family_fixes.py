@@ -195,6 +195,8 @@ def check(repo: Path = REPO) -> List[str]:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     verb = (argv or sys.argv[1:] or ["check"])[0]
     if verb == "build":
         REGISTER.write_text(render(derive()), encoding="utf-8", newline="\n")
