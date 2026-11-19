@@ -187,9 +187,14 @@ def test_the_moved_statistics_are_the_old_arithmetic(seed):
     dated = list(sb.dated)
     dev_n = sb.dev_n
     tb = 0.07
+    # F198 / CL-37 (2026-11-19, session A1): `capture_per_trip` now takes
+    # COMPLETED round trips per bar, and the old inline code took FLIPS per bar
+    # and halved them. The same arithmetic, one copy, is the old figure at
+    # `tb` flips and the new one at `tb / 2` round trips (bit-exact: a halving).
+    # ~~`trips_per_bar=tb) == _old_capture(`~~
     assert fr.capture_per_trip(series, posmap, iidx,
                                [d for d, _ in dated[:dev_n]], warmup=WARMUP,
-                               trips_per_bar=tb) == _old_capture(
+                               trips_per_bar=tb / 2) == _old_capture(
         series, posmap, iidx, dated, dev_n, tb, WARMUP)
     assert fr.screen(series, posmap, iidx, [d for d, _ in dated[:dev_n]],
                      warmup=WARMUP).present == _old_screen(

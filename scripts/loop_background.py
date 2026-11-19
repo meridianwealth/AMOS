@@ -4270,8 +4270,31 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 flips += 1
             pos = nxt
             posmap[i] = pos
-        trips_bar = (flips / len(posmap)) if posmap else 0.0
-        trips_bar = trips_bar or TURNOVER.get(family, 0.02)
+        # F198 / CL-37, CL-38 (2026-11-19, session A1;
+        # research/R-F198-pilot-trade-unit-wiring.md): ONE trade unit, COMPLETED
+        # round trips, read off the DEVELOPMENT span's positions (`pilot_test.
+        # trade_unit`), the unit `window_bars_for`, the pilot's count and the
+        # toll gate all state. ~~`trips_bar = (flips / len(posmap)) if posmap
+        # else 0.0`~~ was position FLIPS per bar (two per round trip) over the
+        # WHOLE series, holdout included; ~~`trips_bar = trips_bar or
+        # TURNOVER.get(family, 0.02)`~~ filled a zero with a table in flips. A
+        # cell with no completed round trip in its development span is refused
+        # here, ex ante: no pilot window can count one (`window_bars_for`'s own
+        # docstring), and measured, every such cell stopped before the spawn
+        # anyway (toll gate or infeasible window), so no trial is lost.
+        iidx = {d: i for i, (d, _) in enumerate(series)}
+        from adaptive_apex.research.pilot_test import trade_unit as _trade_unit
+        _dev_idx = [iidx[d] for d, _ in dated[:dev_n]]
+        dev_positions = [posmap.get(i, 0) for i in _dev_idx]
+        dev_unit = _trade_unit(
+            dev_positions,
+            prior=posmap.get(_dev_idx[0] - 1, 0) if _dev_idx else 0)
+        trips_bar = dev_unit.trips_per_bar
+        if not dev_unit.completed:
+            mark(cell, "no completed round trip in the development span: "
+                       "no pilot window can count one (F198)",
+                 tier=tier, family=family)
+            continue
         min_trades, min_trades_basis = min_trades_for(family)
         need = window_bars_for(minimum_trades=min_trades,
                                trips_per_bar=trips_bar)
@@ -4279,7 +4302,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             mark(cell, "infeasible window ex ante", tier=tier, family=family)
             continue
         bpy = BARS_PER_YEAR[hunt_iv]
-        trips_yr = trips_bar / 2 * bpy
+        # ~~`trips_yr = trips_bar / 2 * bpy`~~: the halving converted flips
+        trips_yr = trips_bar * bpy
         if max_trips_yr and trips_yr > float(max_trips_yr):
             mark(cell, f"hunt-config: {trips_yr:.0f} trips/yr "
                        f"over the {max_trips_yr} cap",
@@ -4287,7 +4311,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             continue
         # the toll gate: dev GROSS capture per round trip must
         # clear the registry round-trip cost x the ruled multiple
-        iidx = {d: i for i, (d, _) in enumerate(series)}
+        # (F198: `iidx` is built above, with the development unit)
         # F176 / CL-697: ONE copy of the statistic, so a fold's refit re-asks
         # exactly this gate on its training span. ~~the inline sum of
         # `gross_dev` over `dated[:dev_n]` divided by `trips_dev`~~ — moved,
@@ -4548,7 +4572,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     minimum_trades_provenance=min_trades_basis,
                     trips_per_bar=trips, regime_labels=plabels,
                     run_on=use_run_on,
-                    reservation=_reservation, reservation_mode="record")
+                    reservation=_reservation, reservation_mode="record",
+                    # F198 / CL-38: the pilot counts COMPLETED round trips
+                    # off the positions, aligned bar for bar with
+                    # `in_sample`, never off net-return runs
+                    in_sample_positions=dev_positions)
             except PilotRefused as exc:
                 resolve(POOL, strategy.strategy_id,
                         result_summary=f"pilot REFUSED: {exc}"[:400],
@@ -4664,14 +4692,24 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # window test, cost band, toll gate and screen, through the same one
         # copy of each statistic. The pilot is not re-asked: it reads trade
         # counts and regimes, never a return (fold_refit's docstring).
-        def _fold_select(train_dates, _pm=posmap, _ix=iidx, _tb=trips_bar,
+        # F198 / CL-37: a fold's turnover is ITS training span's, in completed
+        # round trips; ~~`_tb=trips_bar`~~ handed every fold the whole series'
+        # flips, holdout bars included.
+        def _fold_select(train_dates, _pm=posmap, _ix=iidx,
                          _need=need, _band=_cost_band, _mult=toll_multiple,
                          _cost=cost):
             if _need > len(train_dates):
                 return False, (f"infeasible window: {_need} bars needed, "
                                f"{len(train_dates)} in the training span")
+            _tu = _trade_unit([_pm.get(_ix[d], 0) for d in train_dates],
+                              prior=(_pm.get(_ix[train_dates[0]] - 1, 0)
+                                     if train_dates else 0))
+            if not _tu.completed:
+                return False, ("no completed round trip on the training span: "
+                               "no per-trip capture to gate")
             _cap = _fr.capture_per_trip(series, _pm, _ix, train_dates,
-                                        warmup=rs.WARMUP, trips_per_bar=_tb)
+                                        warmup=rs.WARMUP,
+                                        trips_per_bar=_tu.trips_per_bar)
             if _band is not None:
                 from adaptive_apex.research.cost_abstain import cost_verdict
                 if cost_verdict(edge_bps=_cap * 1e4, band=_band).not_sure:
@@ -4729,6 +4767,18 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # shares with its frozen record and its KC4 row, so a fold by route
         # (`creation_route.fold_judged`) reads a field and never prose.
         row["route"] = strategy.route
+        # F198 / CL-786 (I30 (2), HC-PERSIST-ASK, addendum 545 §2 item 2): the
+        # trade count in BOTH units, flips and round trips, as the cell sized
+        # and as the pilot counted, so K08's `count` relation (flips ~ 2 x
+        # trips on a 0/1 rule) has a field to read. Recorded, never gating.
+        row["trade_unit"] = {
+            "development": dev_unit.record(),
+            "pilot_window": {"bars": pilot.window_bars,
+                             "flips": pilot.window_flips,
+                             "round_trips_opened": pilot.window_opened,
+                             "round_trips_completed": pilot.completed_trades,
+                             "count_basis": pilot.count_basis},
+            "gates": False}
         # F12 / CL-783 (I30 (3), HC-PERSIST-ASK): the weight form the judged
         # strategy was FROZEN with, read off the strategy and never a literal,
         # on the failure and the pass row alike, so K02's constant-field rule

@@ -90,13 +90,22 @@ def capture_per_trip(series: Sequence, posmap: Mapping[int, object],
     the position held into the bar, per estimated round trip.
 
     ONE copy: `run_cell_pipeline` calls this for the development span and
-    `refit_reading`'s selector for each fold's training span."""
+    `refit_reading`'s selector for each fold's training span.
+
+    **F198 / CL-37 (2026-11-19, session A1).** `trips_per_bar` is COMPLETED
+    ROUND TRIPS per bar over `dates` (`pilot_test.trade_unit(...).trips_per_bar`),
+    the unit `pilot_test.window_bars_for` already declares. ~~`trips =
+    max(trips_per_bar * max(len(dates), 1) / 2, 1e-9)`~~ divided by two because
+    every caller handed position FLIPS per bar; the halving was a local unit
+    conversion, and with the unit fixed at the source it would halve a correct
+    figure (`research/R-F198-pilot-trade-unit-wiring.md`, G2: measured on 237
+    cells, the corrected capture moves 1 toll verdict)."""
     gross = 0.0
     for d in dates:
         i = iidx[d]
         if i > warmup and posmap.get(i - 1):
             gross += math.log(series[i][1] / series[i - 1][1])
-    trips = max(trips_per_bar * max(len(dates), 1) / 2, 1e-9)
+    trips = max(trips_per_bar * max(len(dates), 1), 1e-9)
     return gross / trips
 
 

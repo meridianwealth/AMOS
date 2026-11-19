@@ -142,7 +142,10 @@ def curve(series: Sequence, posmap: Mapping[int, object],
     if len(use) < 2:
         raise DelaySweepUnmeasurable(
             f"{len(use)} development bars past the warmup plus the sweep")
-    trips = max(trips_per_bar * len(use) / 2, 1e-9)
+    # F198 / CL-37 (2026-11-19): `trips_per_bar` is the judge's `trips`, the
+    # pilot's COMPLETED round trips per bar; ~~`* len(use) / 2`~~ halved it as
+    # if it were flips, and `capture_per_trip` no longer halves it either.
+    trips = max(trips_per_bar * len(use), 1e-9)
     out = []
     for k in range(max_delay + 1):
         pm = shifted(posmap, k)

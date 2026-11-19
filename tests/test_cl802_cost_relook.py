@@ -228,6 +228,15 @@ class _Drive:
         monkeypatch.setattr(m, "EFFECTS", (("trend", "ts_momentum"),))
         monkeypatch.setattr(m, "f04_gate", lambda **k: None)
         monkeypatch.setattr(m, "window_bars_for", lambda **k: 1)
+        # F198 / CL-37 (2026-11-19, session A1): the cell must TRADE to reach
+        # the cost door. On `_series` the real ts_momentum candidate opens once
+        # and never closes (0 completed round trips), which the loop's old
+        # FLIPS unit read as turnover and F198's unit refuses ex ante. The
+        # harness stubs the rule to one that completes trips, as it stubs the
+        # window and the capture; nothing it asserts changes.
+        _rs = m.rs
+        monkeypatch.setitem(_rs.SINGLE, "ts_momentum",
+                            lambda view, i, params, pos: 1 if (i // 10) % 2 else 0)
         monkeypatch.setattr(m, "_PRED_SEAM", None)
         monkeypatch.setattr(m, "_RELOOK", None, raising=False)
         monkeypatch.setattr(m, "log", lambda *a, **k: None)

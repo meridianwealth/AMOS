@@ -139,6 +139,10 @@ class PilotVerdict:
     #: How `completed_trades` was counted — "positions" (the one definition) or
     #: "return runs (approximation)" when the caller supplied no positions.
     count_basis: str = "return runs (approximation)"
+    #: F198 / CL-786: the window's trades in the other unit, from positions
+    #: only (None on the return-runs approximation, which has no positions).
+    window_flips: Optional[int] = None
+    window_opened: Optional[int] = None
 
 
 def window_bars_for(*, minimum_trades: int, trips_per_bar: float) -> int:
@@ -213,6 +217,52 @@ def trips_per_bar_from_positions(positions: Sequence, *, prior=0) -> float:
         return 0.0
     _opened, completed = round_trips(positions, prior=prior)
     return completed / n
+
+
+@dataclass(frozen=True)
+class TradeUnit:
+    """A position sequence's trades in BOTH units (F198 / CL-37, CL-786).
+
+    `flips` counts every change of the position the return engine charges a
+    half cost on (`run_specifications.single_returns`: ``positions[i] !=
+    held``), a size change included; `opened` and `completed` are
+    `round_trips` (sign only). For a 0/1 rule flips == opened + completed; a
+    sequence where it is not (a scaled rule, an over-counted series) is what
+    the health track's K08 `count` relation reads (ledger addendum 545 §2,
+    item 2). One copy: the cell pipeline sizes from it, the pilot counts with
+    it, and the judged and pilot rows record it.
+    """
+    bars: int
+    flips: int
+    opened: int
+    completed: int
+
+    @property
+    def trips_per_bar(self) -> float:
+        """COMPLETED round trips per bar: the unit `window_bars_for` and
+        `fold_refit.capture_per_trip` take."""
+        return self.completed / self.bars if self.bars else 0.0
+
+    def record(self) -> dict:
+        return {"bars": self.bars, "flips": self.flips,
+                "round_trips_opened": self.opened,
+                "round_trips_completed": self.completed,
+                "trips_per_bar": self.trips_per_bar,
+                "unit": ("trips_per_bar is COMPLETED round trips per bar; flips "
+                         "are position changes, size changes included")}
+
+
+def trade_unit(positions: Sequence, *, prior=0) -> TradeUnit:
+    """`TradeUnit` of `positions`; `prior` is the position held before the
+    first, so a slice counts the transition into its first bar."""
+    flips, prev = 0, prior
+    for p in positions:
+        if p != prev:
+            flips += 1
+        prev = p
+    opened, completed = round_trips(positions, prior=prior)
+    return TradeUnit(bars=len(positions), flips=flips, opened=opened,
+                     completed=completed)
 
 
 def run_pilot(pool_path, *, strategy: SpawnedStrategy,
@@ -328,11 +378,14 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
 
     if in_sample_positions is not None:
         prior = in_sample_positions[start - 1] if start > 0 else 0
-        _opened, trades = round_trips(in_sample_positions[start:holdout_start_index],
-                                      prior=prior)
+        # F198 / CL-786: the window in BOTH units, one copy (`trade_unit`).
+        _wu = trade_unit(in_sample_positions[start:holdout_start_index],
+                         prior=prior)
+        trades, w_opened, w_flips = _wu.completed, _wu.opened, _wu.flips
         count_basis = "positions"
     else:
         trades = _count_round_trips(window)
+        w_opened = w_flips = None
         count_basis = "return runs (approximation)"
     mean = sum(window) / len(window) if window else 0.0
     var = (sum((x - mean) ** 2 for x in window) / (len(window) - 1)
@@ -375,7 +428,9 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
         f"{trades} trades over {bars} bars spanning {len(states)} regimes; "
         "performance recorded, threshold unruled")) + (
         f" || trades counted from {count_basis}"
-        f" || holdout boundary {res_state}: {res_reason}")
+        + (f" ({trades} completed, {w_opened} opened, {w_flips} flips)"
+           if w_flips is not None else "")
+        + f" || holdout boundary {res_state}: {res_reason}")
     resolve(pool_path, trial_id, result_summary=f"{outcome}: {reason}",
             date=run_on)
     return PilotVerdict(
@@ -383,4 +438,5 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
         window_start_index=start, window_end_index=holdout_start_index,
         completed_trades=trades, minimum_trades=minimum_trades,
         regimes_spanned=len(states), pilot_sharpe=sharpe,
-        pilot_net_return=net, reason=reason, count_basis=count_basis)
+        pilot_net_return=net, reason=reason, count_basis=count_basis,
+        window_flips=w_flips, window_opened=w_opened)
