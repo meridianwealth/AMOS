@@ -286,6 +286,17 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
             date=run_on)
 
 
+def _pair_dev_end(bars, labels):
+    """F62 / CL-185: the pair's development boundary as a DATE, on the boundary
+    owner's input (`holdout.boundary_for_dated` over the label-filtered bars
+    from WARMUP, the same sequence the pair's pilot splits below), never over
+    the raw common dates. The raw split sat 63 bars earlier than the pilot's
+    on 2026-11-19 (2024-02-27 against 2024-05-28), so the screen's walk and
+    the pilot read two different development windows."""
+    keys = [bars[j] for j in range(rs.WARMUP, len(bars)) if bars[j] in labels]
+    return boundary_for_dated([(d, 0.0) for d in keys]).boundary_label
+
+
 def _screen_carry(effects_rec, effect, run_on, pool_ids):
     """carry -> ratio rotation on the one eligible pair (ISUS, BTC-USD)."""
     rec = effects_rec.setdefault("ISUS/BTC-USD", {})
@@ -318,9 +329,11 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
     bars = sorted(set(idx["ISUS"]) & set(idx["BTC-USD"]))
     held, switches, held_bars = None, 0, 0
     chosen_r, other_r = [], []
-    dev_bar_n = boundary_for_dated(bars).index
-    for j in range(rs.WARMUP, dev_bar_n):
+    dev_end = _pair_dev_end(bars, labels)
+    for j in range(rs.WARMUP, len(bars)):
         d, prev = bars[j], bars[j - 1]
+        if d >= dev_end:
+            break                   # the holdout starts here (CL-185)
         if j < params["look"]:
             continue
         hist = []
