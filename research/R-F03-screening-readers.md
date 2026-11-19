@@ -309,3 +309,43 @@ abstract only, labelled as such, and does not carry the "against" case alone.
   docstring): *"Issuer-certified funds PASS: funds whose issuer maintains a Sharia
   supervisory board ... the screen defers to a named certification rather than
   re-deriving it."* ISDU, the same fund, passes on that rule today.
+
+### STEP 3 of four: refine the options, and the recommendation
+
+**One refinement tested and rejected: A' = correct the CODE only** (move ISUS from
+STRUCTURAL_FAILS to CERTIFIED) and append no ratification. It breaks on the
+register's own rule. `fold` keeps the FIRST screen, and `screen()` never re-asks,
+so the stored FAIL stands and every reader still reads FAIL (step 1's C row,
+unchanged). A' fixes only a FRESH register (tests, estate copies). **The stored
+record changes only through a ratification, which `ratify()` documents as an
+OPERATOR RULING.** That is why this is Hussain's.
+
+**One refinement adopted into A: the basis text.** The ratification's basis says
+what the screen rests on and what it does not claim. The proposed row (ready to
+append through `instrument_screening.ratify`, NOT appended):
+
+    instrument: ISUS   verdict: PASS   kind: ratification   ratified_on: <the ruling's date>
+    basis: "operator ruling <date>, R-CL850-1 (A): ISUS is the iShares MSCI USA
+    Islamic UCITS ETF, ISIN IE00B296QM64 (IBKR conid 59731455), the same fund as
+    ISDU; the screen's issuer-certified rule applies (KIID: an appointed Shari'ah
+    Panel; MSCI Islamic Index Series methodology approved by MSCI's Sharia
+    advisors). The 2026-08-28 FAIL described a different fund. A SCREEN verdict,
+    not a certificate and not AAOIFI-verified; the eligibility registry's
+    CONDITIONAL (DR02, an appointed Sharia authority) governs deployment."
+
+**The code half of A** (lands with the ruling, not before): `CERTIFIED["ISUS"]`
+gets the same entry as ISDU, and `STRUCTURAL_FAILS["ISUS"]` is removed. A test pins
+that a fresh register screens ISUS and ISDU alike.
+
+**RECOMMENDATION: (A)**, with the basis text above. Reasons, from steps 1 and 2:
+* It is the only option with **0** contradictions against the deployment authority.
+* It applies the screen's own rule, under which ISDU, the same fund, already passes.
+* It claims nothing the sources do not support. The SCREENED word and DR02 stay.
+
+**What A does NOT do:** it does not touch the eligibility registry and it does not
+assert "compliant" (S13, G1-CERT). It also does not settle MSCI-against-AAOIFI,
+which is DR02's question and Hussain's.
+
+**Ordering consequence for this cluster:** CL-847, which holds strategies already
+admitted, lands only after this ruling. Under A it holds nothing today (step 1:
+49/49 PASS). Under B or C its first act is to hold BH-ISUS-001.
