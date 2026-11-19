@@ -107962,3 +107962,5 @@ addendum 1338 and `research/R-F43-trusted-prefix-residue.md` Part 6:
 RULINGS: CL-62 RULED (a) by Hussain on 2026-11-19, verbatim "recommendation takena and yes send the research out" (ledger note fe8a297e): register the Korea Exchange (.KO) session closing at 15:30:30 Asia/Seoul, keep .SW, .AS, .PA, .CO and .XETRA on the withhold, and carry the CSAT day as a known gap. Built here.
 FILES. `MILESTONE_LEDGER.md` (this addendum). Code and tests in acc626a2.
 LEFTOVERS: tests/test_f98_store_writes.py fails on HEAD from benchmark.py _write_births writing a store in place — `LIMIT — a peer's, reported to amos-assistant`
+
+*Dated note, 2026-11-19, same day (session A1) — CL-62 RULED.* CL-62 RULED by Hussain, *"recommendation takena and yes send the research out"*, option (a) (ledger note fe8a297e): the Korea Exchange registered at 15:30:30 Asia/Seoul, the five unbounded venues keep the withhold, the CSAT day a known gap. The RULINGS line of this addendum states the same ruling in a form `tools/record_ruling.py` does not bind (its "(a)" before "by Hussain" and its plain quote); this note carries it in the form the reader reads. No word of the ruling changes.
