@@ -540,3 +540,23 @@ That candidate is itself to be broken alone first.
 |---|---|---|---|
 | A | Saltzer & Schroeder, The Protection of Information in Computer Systems, Proc. IEEE 63(9), 1975 | "Fail-safe defaults: Base access decisions on permission rather than exclusion." | section 14.4 |
 | B | code.claude.com/docs/en/agent-view.md, changelog row v2.1.260 (the vendor's own documentation; the vendor sells the product). **Graded A in the table above; corrected to B here**, because addendum 411's A is peer-reviewed and replicated, and B names the seller | "that terminal could stay listed as a second interactive session under the conversation's name" | source table, row 1 |
+
+## 18. Dated addition, 2026-11-19 ~15:10Z: the first detach observation does NOT separate world C from world K
+
+**Four-step: step 3 of 4** (re-opened by s17's applied overturn. The verdict waits on the s17 measurement, and no ask is sent).
+
+**Observed (relayed by amos-assistant from Hussain's terminal):**
+- Before: A1's terminal, pid 27168, recorded `parkedJobId` 8d7b92a1.
+- Hussain DETACHED and then EXITED that terminal. After that, `~/.claude/sessions/27168.json` is GONE.
+- A new interactive "A1" (pid 14088) is parked on job 025363e5. The bg A1 is pid 22324.
+
+**Read (R4 clause (b): silence is not an answer).**
+- s17 asks what `parkedJobId` reads on a terminal that detaches and STAYS ALIVE, working again. World K is exactly that terminal still looking parked while it works.
+- This observation shows only that an EXITED terminal leaves no entry. That is true in both worlds, and an exited terminal cannot collide in either.
+- Nothing was read between the detach and the exit.
+- The new pid 14088's parking is a fresh attach and says nothing about a detach.
+- **Neither world is ruled out.** The build stays in force with s17's exposure stated.
+
+**Still needed:** a parked terminal (14088 today) detached and NOT exited, one prompt typed so it works, and `~/.claude/sessions/<pid>.json` read for `parkedJobId` and `updatedAt`. This was asked of amos-assistant 2026-11-19 ~15:00Z.
+- If `parkedJobId` is absent: world C, O1 confirmed by H1, and one ask.
+- If it is still present: world K, and step 3 refines O1 (s17's `updatedAt`-frozen candidate, broken alone first).
