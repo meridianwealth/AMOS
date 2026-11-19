@@ -2306,6 +2306,8 @@ FAULT_CLASS: Dict[str, str] = {
     # sealed suite lanes run with no per-test deadline, only a whole-lane
     # timeout that names no test (CL-860's class)
     "CL-877": "K03",
+    # a cost bound the red-cause localisation was never designed with
+    "CL-878": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
