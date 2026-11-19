@@ -219,3 +219,99 @@ from the break above). Pre-registered before any after-window value of it is see
    RP-BUILD-1.
 5. Options left for step 2: **O1**, **O3** and **O6** (each with its breaks to research); **O5** (as a
    dependency, not an act of this row); **O2** and **O4** (kept only as comparators). **O7** is dropped.
+
+## Step 2 — research at each break, graded, quoted from full text (2026-11-19)
+
+**How it was read.**
+- **Who read it:** three research legs, one per break family, run from this session (research-leg agents,
+  WebFetch).
+- **How the quotes came back:** every quote passed through the fetch tool's summariser, which caps a quote
+  at 125 characters. So each quote is a verbatim fragment, not a whole sentence.
+- **Checked by this session:** three of them were re-fetched against the source, Lakens 2017 (Europe PMC
+  XML), Schumi and Wittes 2011 (Europe PMC XML) and Bernal et al. 2017 (OUP). All three matched.
+- **The FDA guidance** was read page by page, with exact text.
+
+**Sources NOT read and therefore NOT used.** Each one is named because a successor might assume it was read:
+- **Lipsitch, Tchetgen Tchetgen and Cohen 2010** (negative controls): PMC gave a captcha, the KI copy
+  returned 500, and Europe PMC timed out. Nothing is quoted from it, and the placebo's validity rests on
+  the measurement in step 1, not on this paper.
+- **Montgomery, Nyhan and Torres 2018:** the abstract and the journal's own summary only. That is not
+  enough under the method, so it is not leaned on.
+- **Rouder 2014:** behind a login.
+- **Lakens, Scheel and Isager 2018:** not loaded.
+- **Frangakis and Rubin 2002:** captcha.
+- **Johari et al., "Peeking at A/B tests" (KDD 2017):** not fetched.
+- **A4's citations of Pocock 1977, O'Brien-Fleming 1979 and Lan-DeMets 1983:** not re-read. Superseded
+  here by Ciolino et al. 2023, which was read.
+
+| Grade | Source (URL read) | Break | Verbatim, with location |
+|---|---|---|---|
+| A (expository note) | Altman and Bland, BMJ 1995;311:485 (full text, third-party copy acsu.buffalo.edu/~wdmccall/os512d/EvidAbs.html) | O1, reading absence | *"all that has been shown is an absence of evidence of a difference."*; *"One consequence of such low statistical power was a wide confidence interval for the treatment difference."* |
+| Regulator guidance (non-binding; sells nothing) | US FDA, Non-Inferiority Clinical Trials, Nov 2016 (fda.gov/media/78504/download, 56 pp, exact text) | O3, the margin | §III.A p.5: M is set to *"some clinically relevant portion of M1 ... based on clinical judgment."* §III.C p.10: *"The choice of M2 is a matter of clinical judgment, but M2 can never be greater than M1"*. §IV.G p.31: *"An unplanned determination of non-inferiority following failure to show superiority, when the margin was not determined until results of the trial were known, would not be sufficient for demonstrating non-inferiority of the test drug."* §III.C p.9: the *"constancy assumption"*, that the control's effect now *"is similar to that observed in the past studies"*. **Partly the other way**, §V Q2 p.33: *"A typical value for M2 is often 50% of M1, at least partly because the sample sizes needed to retain a larger amount ... become impractically large."* |
+| A | Lakens, "Equivalence Tests: A Practical Primer", SPPS 2017 (europepmc PMC5502906 fullTextXML; checked by this session) | O3, the margin | **Partly the other way**, as a fallback, Introduction: *"researchers set the bounds to the smallest effect size they have sufficient power to detect"*, offered *"To bootstrap the specification of equivalence bounds in psychology"*. Setting Equivalence Bounds: *"By far the best solution would be for researchers to specify their SESOI"*. A result can be *"undetermined (neither statistically different from zero nor statistically equivalent)."* |
+| A (peer-reviewed review) | Schumi and Wittes, "Through the looking glass: understanding non-inferiority", Trials 2011;12:106 (europepmc PMC3113981; checked by this session) | O3, the margin | Choice of M2: *"Sometimes, investigators do not carry out such a formal analysis; instead they figure out how much money they can spend."* / *"From there, they determine the largest trial that they can run, and justify the margin after the fact."* / *"The EMA Guidance specifically warns investigators not to increase their non-inferiority margin" "when the scientifically derived margin produces an impractically large sample size."* (the EMA text itself second-hand) |
+| A | Ciolino, Kaizer and Bonner, "Guidance on interim analysis methods in clinical trials", J Clin Transl Sci 2023;7:e124 (cambridge.org, open access, read to the Discussion) | O2, O4, repeated looks | Implications: *"Without appropriate methodology, the overall type I error is inflated as we introduce interim analyses."* Discussion: *"Modifications to the analysis plan or protocol that were not planned will be met with larger scrutiny."* |
+| B (sells Optimizely's A/B platform: *"LP was employed by Optimizely, Inc., when this work was carried out"*) | Johari, Pekelis and Walsh, "Always Valid Inference", arXiv 1512.04922v3 (HTML, read to §7.3) | O2, repeated looks | §1: *"Even with 10,000 samples (...), Type I error can easily increase fivefold."* Scope: continuous monitoring with a data-chosen stop. Not one added look. |
+| A (authors' standing; unpublished draft, a conceptual argument) | Gelman and Loken, "The garden of forking paths", 2013 (stat.columbia.edu PDF, 17 pp via a text extractor) | O4, O6, choices after data | p.1: *"the details of data selection and analysis were not pre-specified and, as a result, were contingent on data."* p.13: *"The idea is to perform two experiments, the first being exploratory but still theory-based, and the second being purely confirmatory with its own preregistered protocol."* |
+| A | de Heide and Grünwald, "Why optional stopping can be a problem for Bayesians", Psychon Bull Rev 2021 (ar5iv 1708.08278, read to §6) | **argues the other way** on O2 | §5.1: *"Bayesian updating from prior to posterior is not affected by the employed stopping rule."* Its own caveat, §6: *"these senses become problematic for every test that makes use of default priors."* Scope: Bayesian posteriors with subjective priors. Our reads are frequentist. |
+| A (peer-reviewed tutorial) | Bernal, Cummins and Gasparrini, "Interrupted time series regression ...", IJE 2017;46:348 (academic.oup.com; checked by this session) | O2, O3, drift and composition | *"A special category of time-varying confounders are other events that occur around the same time as the intervention."* With routine data, *"it is especially important to understand the potential impact of changes to data collection or recording"*, *"when these coincide with the implementation of the intervention."* A control: *"a control group or control outcome which would not have been affected by the intervention."* |
+| Peer-reviewed, new, not replicated (short of A) | Hazlett, McMurry and Shinkre, "Post-Treatment Problems", Political Analysis 2026 (cambridge.org; read to §4.1) | O6, conditioning | §2.1: *"since M is post-treatment, conditioning on it blocks part of the effect of D on Y"*; it also *"can create an association between D and U"*. The remedy is to target those who would reach M under both regimes (Frangakis and Rubin's principal stratum) and report bounds. |
+| Unreviewed preprint (no grade fits; sells nothing) | arXiv 2403.13398, "A unified framework for bounding causal effects on the always-survivor ..." (HTML, first 100k characters) | O6, conditioning | Comparing arms *"among only the observed survivors ... will result in selection bias"*; the always-survivor effect *"cannot be point identified without further assumptions"*. |
+
+### What the research says at each break
+
+- **O1 (reading absence).** Altman and Bland, A: the first read showed *"an absence of evidence of a
+  difference"* and no more. R-CL693-1's "no detectable change" must carry its interval and its
+  detectable size, never "no change". Step 1 adds what A4's O1 did not: the interval itself is confounded
+  by exposure. Bernal et al.'s *"other events that occur around the same time"* and *"changes to data
+  collection or recording"* name exactly what step 1 measured:
+  - the four process rulings inside the after window;
+  - `handoff_check`'s two rule changes inside the before window (11-06, the close queue runs it, *"one
+    started by hand is not on the record"*, FIX_DRILL.md line 211; 11-11, the `--no-tests` pre-check
+    enters the build-method skill, 625a62d3).
+- **O3 (the 15-point margin).** The A sources and the regulator agree:
+  - a margin is fixed from what matters (FDA *"clinical judgment"*; Lakens *"By far the best solution
+    ... specify their SESOI"*);
+  - a margin set from what the design can reach is a fallback (Lakens) or a known abuse (Schumi and
+    Wittes: *"justify the margin after the fact"*).
+
+  A4's 15 points was *"the smallest harm the design could approach"*, so it is the fallback, without a
+  SESOI. It was proposed after the first read was published, and FDA §IV.G says a margin *"not
+  determined until results ... were known"* is *"not sufficient"*. FDA's *"constancy assumption"* has a
+  direct analogue: the before window's own `handoff_check` rate is not constant (two rule changes inside
+  it). **No source supports a design-derived margin as evidence of no harm.** No source was found that
+  gives a SESOI for a skip rate in agent sessions.
+- **O2 and O4 (a second look).** Ciolino et al., A: unplanned looks inflate the error and *"will be met
+  with larger scrutiny"*. Gelman and Loken, A: a later read should be a **separate confirmatory study
+  with its own preregistered protocol**, not a re-read of the exploratory one. On our stores, that means
+  only after sessions that were never read: the 42 of the first read excluded.
+- **Arguing the other way (de Heide and Grünwald, A).** For a Bayesian with a subjective prior, the
+  stopping rule does not matter. This does not rescue O2: our rule is frequentist (a bootstrap interval
+  and a placebo leg), and the authors' own caveat excludes default priors. It is the strongest argument
+  for "read again", and it does not reach our design.
+- **O6 (conditioning on submission).** Hazlett et al. and the 2403.13398 preprint agree. Restricting to
+  sessions that submitted gives a clean effect **only if the change did not alter who submits**.
+  Otherwise the target is those who would submit either way, and only bounds are honest. Step 1 measured
+  submission falling from 82% to 56%, and that fall is not shown to be unrelated to the split:
+  - the one-cluster-per-session and dispatcher rulings are the likelier causes;
+  - but they and the split share the after window (Bernal's co-interventions), so neither can be ruled
+    out.
+
+  O6 is therefore not a fix. At best it is a bound with an assumption that cannot be checked. With 26
+  points of the sample moving out of the reached stratum, the bound is wide.
+- **O5 (the replay).** Bernal's control *"which would not have been affected by the intervention"* is
+  what O5 supplies by design: the same build, both setups, one moment. No source weakens it. Its only
+  break is availability (step 1).
+
+### Patterns from other fields at the breaks
+
+- **Clinical non-inferiority (FDA; Schumi and Wittes).** When no external effect estimate exists to anchor
+  M1, regulators do not accept an NI claim at all. A before/after process measurement has no M1. So on
+  this design "not worse" can be argued, but it cannot be shown.
+- **Software release engineering (canaries).** A guardrail metric is judged against a fixed pre-change
+  baseline on a CONCURRENT control (canary against baseline fleet). The A/B pattern exists because
+  before/after on a moving system cannot attribute. This is O5's pattern, at estate scale.
+- **Epidemiology (controlled ITS; Bernal).** A control outcome unaffected by the intervention separates
+  co-interventions. On this estate, every M2 step is named in the drill that both CLAUDE.md versions
+  point to, so no M2 step is known to be unaffected by the split. No control outcome is available on
+  these stores.
