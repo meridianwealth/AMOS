@@ -1,0 +1,99 @@
+admitted 49 members 5 excluded 44
+  S-BG-0238 AMD.US 9072 1.176
+  S-BG-0239 AMD.US 9072 0.254
+  S-BG-7685 CHFZAR.FOREX 6368 1.784
+  S-BG-11265 CHRW.US 7318 0.224
+  S-BG-14325 MCK.US 9288 2.699
+  EXCL BH-ISUS-001 negative score is not a weight (judge.py)
+  EXCL S-BG-7669 negative score is not a weight (judge.py)
+  EXCL S-BG-7900 VOID by ruling: listed in config\void_evidence.yaml (testing/forward_holds.voided)
+  EXCL S-BG-7903 VOID by ruling: listed in config\void_evidence.yaml (testing/forward_holds.voided)
+  EXCL S-BG-8878 negative score is not a weight (judge.py)
+  EXCL S-BG-10385 negative score is not a weight (judge.py)
+  EXCL S-BG-10696 declared absence (13A): T1: zero variance: a flat path measures no risk
+  EXCL S-BG-10924 negative score is not a weight (judge.py)
+  EXCL S-BG-12567 negative score is not a weight (judge.py)
+  EXCL S-BG-15164 declared absence (13A): T1: zero variance: a flat path measures no risk
+  EXCL HOLD-LRCX.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-AAPL.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-MSFT.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-AVGO.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-BTC-USD.CC-1d negative score is not a weight (judge.py)
+  EXCL HOLD-COST.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-TJX.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-LIN.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-CAT.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-DE.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-005930.KO-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-1308.HK-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-ADI.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-AI.PA-1d declared absence (13A): T1: 13 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-ASML.AS-1d declared absence (13A): T1: 13 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-AZO.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-BHP.AU-1d declared absence (13A): T1: 15 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-CAH.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-COR.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-CTAS.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-DOL.TO-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-DPLM.LSE-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-EXPD.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-FAST.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-GWW.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-IMO.TO-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-ORLY.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-PME.AU-1d declared absence (13A): T1: 15 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-RSG.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-SCCO.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-STN.TO-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-TIH.TO-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-TT.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+  EXCL HOLD-WM.US-1d declared absence (13A): T1: 14 bar points < the 20-point floor: a score on a handful of ba
+dir(fc): ['Breadth', 'CollinearityMisuse', 'CollinearityVerdict', 'Dict', 'List', 'Mapping', 'NoiseCeiling', 'Optional', 'Sequence', 'Tuple', 'analytic_clustered_pr', 'annotations', 'bounds_hold', 'correlation_matrix', 'dataclass', 'effective_number_of_bets', 'eigenvalues', 'equicorrelation_for', 'math', 'measure', 'noise_ceiling', 'participation_ratio', 'planted_streams', 'random', 'scale_invariance_breach', 'verdict']
+rho_bar 0.0866228318160835 eff 3.713354775302191
+==== pairwise (date-aligned)
+  S-BG-0238 S-BG-0239 0.584 overlap 9072
+  S-BG-0238 S-BG-11265 0.062 overlap 7318
+  S-BG-0238 S-BG-14325 0.024 overlap 9072
+  S-BG-0238 S-BG-7685 -0.006 overlap 5778
+  S-BG-0239 S-BG-11265 0.078 overlap 7318
+  S-BG-0239 S-BG-14325 0.056 overlap 9072
+  S-BG-0239 S-BG-7685 -0.003 overlap 5778
+  S-BG-11265 S-BG-14325 0.124 overlap 7318
+  S-BG-11265 S-BG-7685 -0.025 overlap 5778
+  S-BG-14325 S-BG-7685 -0.028 overlap 5778
+common dates 5778 2003-12-02 2026-11-18
+PR 4.291 ENB(eq principal) 4.583 eig [1.644, 1.13, 0.991, 0.843, 0.392]
+noise ceiling NoiseCeiling(n_streams=5, n_bars=5778, draws=40, mean_pr=4.9966061221646125, sd_pr=0.0015155925786474818, min_pr=4.991845381052043, seed=799)
+==== instrument breadth, config traded_universe BTC-USD + XRP-USD
+  BTC-USD.CC BTC-USD.CC 5974 2010-07-13 2026-11-19
+  XRP-USD.CC XRP-USD.CC 4854 2013-08-05 2026-11-18
+  rho 0.459 eff 1.371
+  rho last 756 common 0.721 eff 1.162
+==== years to evidence
+  B=1.000  one-sided: [67.7, 30.1, 10.8, 4.2]  two-sided: [96.0, 42.7, 15.4, 6.0]
+  B=1.364  one-sided: [49.6, 22.0, 7.9, 3.1]  two-sided: [70.4, 31.3, 11.3, 4.4]
+  B=3.713  one-sided: [18.2, 8.1, 2.9, 1.1]  two-sided: [25.9, 11.5, 4.1, 1.6]
+  B=4.291  one-sided: [15.8, 7.0, 2.5, 1.0]  two-sided: [22.4, 9.9, 3.6, 1.4]
+  B=4.583  one-sided: [14.8, 6.6, 2.4, 0.9]  two-sided: [21.0, 9.3, 3.4, 1.3]
+==== break-tests on the held book
+  active-days only (both nonzero, full): (0.138, 3.218)
+  GFC: (0.093, 3.642)
+  COVID: ('NM', 'no usable pairs — every pair shared fewer than 60 dated obse')
+  2022: (0.014, 4.738)
+  last 3y: (0.062, 4.01)
+  zero-return share: {'S-BG-0238': 0.58, 'S-BG-0239': 0.45, 'S-BG-11265': 0.59, 'S-BG-14325': 0.48, 'S-BG-7685': 0.75}
+  paper window 2026-08-30..: ('NM', 'no usable pairs — every pair shared fewer than 60 dated obse')
+==== ruled statistic (addendum 533 R5, breadth_admission) on the held book
+  full common: n=5778 erank 4.583 rep 3.963 clusters (('S-BG-0238', 'S-BG-0239'), ('S-BG-11265',), ('S-BG-14325',), ('S-BG-7685',))
+  last 3300 common: n=3300 erank 4.541 rep 3.977 clusters (('S-BG-0238', 'S-BG-0239'), ('S-BG-11265',), ('S-BG-14325',), ('S-BG-7685',))
+  last 756 common: n=756 erank 4.417 rep 3.98 clusters (('S-BG-0238', 'S-BG-0239'), ('S-BG-11265',), ('S-BG-14325',), ('S-BG-7685',))
+==== years at ruled-statistic breadths
+  B=2.721  one-sided: [24.9, 11.0, 4.0, 1.6]  two-sided: [35.3, 15.7, 5.6, 2.2]
+  B=2.842  one-sided: [23.8, 10.6, 3.8, 1.5]  two-sided: [33.8, 15.0, 5.4, 2.1]
+  B=3.000  one-sided: [22.6, 10.0, 3.6, 1.4]  two-sided: [32.0, 14.2, 5.1, 2.0]
+  B=3.500  one-sided: [19.3, 8.6, 3.1, 1.2]  two-sided: [27.4, 12.2, 4.4, 1.7]
+  B=4.000  one-sided: [16.9, 7.5, 2.7, 1.1]  two-sided: [24.0, 10.7, 3.8, 1.5]
+==== does s*sqrt(B) hold on our streams? (replay Sharpes, IN-SAMPLE, selection-biased: a CHECK of the scaling, not of edge)
+  per-member Sharpe: {'S-BG-0238': 0.906, 'S-BG-0239': 0.804, 'S-BG-11265': 0.689, 'S-BG-14325': 0.765, 'S-BG-7685': 0.75}
+  equal-risk book Sharpe 1.479 | mean single 0.783 | implied B=(S_book/s_mean)^2 3.568
+  optimal book Sharpe sqrt(s'C^-1 s) 1.52 | implied B 3.768
