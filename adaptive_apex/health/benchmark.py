@@ -2332,6 +2332,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-886": "K05",
     # the kill switch is built and the IBKR execution probe never calls it
     "CL-887": "K03",
+    # R-24 simulation leg read from words, not from a run or artifact
+    "CL-888": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
