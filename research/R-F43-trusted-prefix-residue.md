@@ -379,3 +379,31 @@ The fetch moment is drawn from (a) the empirical step-1 offsets, resampled, or (
 
 **Agreement:** step 1 (stores) and step 2 (sources) agree that O1 regains closed bars at no stated risk.
 The simulation is the leg that can disagree, and it is pre-registered above.
+
+### Step 4 — RESULTS (gate run 2026-11-19 from commit 5b77fd29; the pre-registration and the gate landed in that commit, before this run)
+
+`scripts/mc_f43_cl62_venues.py --run-on 2026-11-19`, `artifacts/f43_cl62/gate_run1.json`. The script was
+byte-identical to 5b77fd29 when run. Seeds 7, 11 and 20261119; 20,000 fetches per arm, world and seed.
+**GREEN on all three seeds; every pre-registered check passed.**
+
+| arm | world (a): our fetch times | world (b): fetches in the 60 min after the earliest end |
+|---|---|---|
+| O1, KRX at 15:30:30 | OPEN-TRUSTED 0, REGAINED 1.000 | OPEN-TRUSTED 0, REGAINED 0.995 |
+| O3, the withhold | 0, 0 | 0, 0 |
+| O4, KRX at 15:30 (the PLANT) | 0, 1.000 | **0.00345** (alarms, as predicted) |
+| O2, M = 15 min, EU tail mean 2 / 10 / 30 min | 0 | 0.0001 / **0.044** / **0.241** (open bars trusted, as predicted) |
+| O2, M = 60 min | 0 | 0, but regains 0 in a 60-min world (vacuous there) |
+
+Figures for seed 7; seeds 11 and 20261119 agree in every verdict.
+
+**O1 on the CSAT day, reported and not gated, as pre-registered.**
+- World (a): OPEN-TRUSTED **0.0000** on all seeds, because our fetches land 124 min or more after the close.
+- World (b): **0.991–0.992**. A fetch between 15:30:30 and 16:30 KST on that one day trusts an open bar.
+- **This is a stated limit of O1.** It goes in the ask, with its remedy: register the CSAT shift as a dated
+  exception when KRX announces it, or accept it as a known gap like HKEX's typhoon closures.
+
+**Agreement:**
+- Stores (step 1), sources (step 2) and simulation agree. O1 trusts no open bar on any ordinary day and
+  regains every closed `.KO` bar.
+- They DISAGREE on one named day, the CSAT. The simulation finds the risk there that the stores could
+  not show, because no store fetch fell in that hour.
