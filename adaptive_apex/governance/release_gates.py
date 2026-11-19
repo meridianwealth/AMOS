@@ -187,6 +187,11 @@ WORKERS = 4
 # ran beside it. Its time is the real-record leg, `HC.verify` on every cluster the live assignments ledger holds
 # (171 at the time; about 6.4 s each on OPEN ones), so it GROWS with the ledger. That growth is CL-832's stated
 # limit, and the first TIMEOUT under this budget re-opens it, as for every entry here.
+# mc_cl460_label_drift, mc_cl686_vintage_residue and mc_f87_occasion_window BUDGETED 2026-11-19 (F74 / CL-855, session
+# A6): each read TIMEOUT at the 900 s default in promotion seq 14 and at d1a92fb1. Run to the end with no limit on
+# d1a92fb1's code in a fresh estate copy through gate_copy and run_gates, all three GREEN: 1891.7 s, 3819.2 s and
+# 1088.4 s. Loaded, not solo: the three ran beside each other and beside peers' sessions and gate copies, so these
+# are generous. cl686's 3.2 h budget is the largest here; its first TIMEOUT re-opens it, as for every entry.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -218,6 +223,8 @@ GATE_BUDGETS_S = {
     "scripts/mc_cl172_retire_option.py": 10996,     # measured 3665.2 s, recorded 2026-10-28
     "scripts/mc_cl242_sitting_reach.py": 3065,      # measured 1021.4 s, recorded 2026-10-28
     "scripts/mc_cl416_clock_joins.py": 3020,        # measured 1006.5 s, recorded 2026-11-04
+    "scripts/mc_cl460_label_drift.py": 5676,        # measured 1891.7 s, recorded 2026-11-19
+    "scripts/mc_cl686_vintage_residue.py": 11458,   # measured 3819.2 s, recorded 2026-11-19
     "scripts/mc_cl404_receipt_chain_anchor.py": 3032,  # measured 1010.5 s, recorded 2026-10-29
     "scripts/mc_cl409_g4_intraday.py": 9403,        # measured 3134.1 s, recorded 2026-10-29
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
@@ -234,6 +241,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
     "scripts/mc_f66b_scratch_and_sites.py": 7039,   # measured 2346.2 s, recorded 2026-11-04
+    "scripts/mc_f87_occasion_window.py": 3266,      # measured 1088.4 s, recorded 2026-11-19
     "scripts/mc_f91_session_accountability.py": 2809,  # measured 936.2 s, recorded 2026-11-18
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
     "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
