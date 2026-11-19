@@ -674,3 +674,32 @@ The figures below are derived from data: `step4b_out.json` and `step3_out.json`,
   mean a clean read says "differs", not "caused by the split".
 - **Margin.** It still needs Hussain's SESOI (step 2). At a 2.7% base, a 15-point margin would allow a
   six-fold rise in skipping. So the margin question is sharper here than anywhere, and it is his.
+
+## The recommendation, restated before run 2 is registered (2026-11-19)
+
+Run 1 overturned R-A by the pre-registered rule, in worlds that lacked two measured breaks. One of those
+(constancy) is now measured and has produced R-D. **The recommendation before run 2, stated now so the
+run cannot choose it:**
+
+1. **In every case, correct R-CL693-1 by a dated note** (R-A's correction), adding the constancy finding:
+   - the first read's `handoff_check` and `build_method` changes are mostly the skill's landing on 11-11,
+     inside the before window;
+   - its M2 values carry the exposure shift;
+   - its placebo reads a regime.
+
+   This is owed whatever is read later, because the published record is misleading as it stands.
+2. **One fresh confirmatory read at 2026-11-27, on never-read sessions only, for each measure that
+   passes run 2:**
+   - `log_fault` and `record_ruling` by P-RB (conditional on submission, against the constant pooled
+     before window);
+   - `handoff_check` and `build_method` by R-D (against the late before window, with Wilson-based
+     intervals).
+
+   The harm margin for each read goes to Hussain as a ruling. The simulation's 0.15 is a yardstick, not a
+   proposal.
+3. **For each measure that fails run 2, R-A stands:** the measure is recorded as UNANSWERED BY THIS DESIGN,
+   and the cause is routed to RP-BUILD-1's replay.
+
+Run 2 tests exactly the two breaks run 1 lacked, on the policies of point 2:
+- post-treatment selection, at the measured 82% to 56% (86% to 56% for the late baseline);
+- the late baseline's one-event uncertainty.
