@@ -108724,3 +108724,44 @@ LEFTOVERS: TSM.US stoch_rsi re-judged FAILED on bytes that moved, which is the v
 **Learn (step 23).** The first run of the measurement script wrote its outputs into two release roots, because it changed directory before resolving the output path. Both releases re-read VERIFIED. The script now prints and writes nothing. A harness that runs code from another root must resolve every path it writes BEFORE the chdir, or better, write nothing (drill step 10's own-measurement leg; the census then has nothing to refuse).
 
 *Dated note, 2026-11-19 (session amos-assistant) - F19-LOOP-MAIN-REFACTOR POOLED by Hussain in the assistant session, verbatim "yes", to the question "Pull F19 back to the pool?".* F19 is an ALONE wave in the build order: while it is handed, the dispatcher holds every other approved cluster to research only (it held A14's F82 at station 3 and offered A5 only research). It was handed to A3 at A3's F29 close submit (~16:40Z) and never started. Released to the pool; it keeps its ALONE property and runs later (overnight, or when it is the only work left). Routing only: no ruling, no row and no gate changes. Hands made after: A3 F216-RULE-PROGRAMME, A5 F24-EVIDENCE-NOT-IN-THE-TREE (the dispatcher's first pick F149 waits on the CL-616 rulings). Tests: none run, a ledger note only.
+
+## Addendum 1361 — F197 / CL-769 BUILT at 8078a5a5: a ruling ask's research is read for the four steps, in order, from its own commits; the verdict prints where a hand-off's provisionals reach amos-assistant (session A6, worktree wt-A6, 2026-11-19)
+
+**Asked for.** CL-769: *"Nothing checks that a ruling ask or self-resolved provisional went through the four-step method in order ... before it reaches Hussain."* Logged at Hussain's word (2026-11-17), *"log it as a fault that builders arent following proper discipline to solve rulings"*. Handed from batch B-7 (Hussain, "yes").
+
+**Route (R4).** Answered at step 1, our own cached data. The order is already on the record: each four-step note heads its steps `## Step k`, and each step is its own commit. Nothing reads it. `tools/capability_inventory.py --check ask_readiness` and `--check pre_registration` find no module. `--check four_step` finds `tools/r24_conformance.py`, which reads a note's LEGS and a DECLARED step marker (CL-863), not commit order.
+
+**The gap (R3).** Missing: a reader of a note's commit order. Today the assistant reads commit times by hand, and the row records that this fails. CL-758's break-test 2d7229bf landed three minutes after its results 04e61359 and was presented as ready.
+
+**Built.** `adaptive_apex/governance/ask_readiness.py` reads, for every commit that touched a note, the headings it introduced, each classed Step 1, 2, 3, pre-registration or results. It judges the newest results against the pre-registration they cite. The obligations:
+- O1: steps 1-3 land before the pre-registration.
+- O2: the newest step 3 follows the newest step 1 and step 2.
+- O3: each step is its own commit.
+- O4: nothing lands between the pre-registration and the results.
+- Q1: step 2 quotes, and every abstract-only source row is marked NOT USED.
+- Q2: step 3 recommends.
+- G1: the gate AS RUN (its newest commit by the results) is committed alone, after the pre-registration and before the results.
+- C1: the results cite the pre-registration's own commit.
+
+An unnamed step is UNREADABLE, and an unreadable note is NOT READY: it fails closed. There is no time-gap criterion, so no new number enters a decision path. `tools/ask_readiness.py` is the CLI. `tools/assignments.py report` prints the verdict on every research note the hand-off's RULINGS and PROVISIONALS cite, after REPORT RECORDED, and refuses nothing.
+
+**What it does that the check does not require.** It believes a note's "committed before any code" only if the graph agrees, it judges the gate as run rather than as first added, and it names each failing obligation with its commits.
+
+**Measured (derived from data: the tree at f8d54510).** 329 notes pre-register. 1 reads READY: `research/R-F14-lookahead-latency.md`, A11's complete four steps. All 6 send-backs the row records read NOT READY, each for its recorded reason. R-CL79-1's finding is the gate landing in its results commit 00771e76, which is the reason the assistant gave. Five reader defects were found on the history and fixed before landing. One of them was found by the healthy twin. Research, graded, with three sources arguing the other way (Yamada 2018, Rubin 2020, Urbach 2014): `research/R-CL769-ask-readiness.md`.
+
+**The disagreement, surfaced and not resolved.** The reader marks NOT READY two asks the assistant accepted:
+- the CL-743 redo: its results cite the gate pin ae028ae7, not the pre-registration bfc8ef0d, and its gate's last commit carries results;
+- CL-762: it cites its gate commit 9a147b8f, not the pre-registration 85981ce2.
+
+The cause is a stale reading, not a wrong rule. The gate-alone rule is dated 2026-11-19, and "cite the pre-registration" was read loosely by hand. Hence R-CL769-1.
+
+**Proof.** Plants: `tests/test_cl769_ask_readiness.py` went from 0 collected to 19 collected, 19 passed. On HEAD every plant is RED, because the module is absent. There is one RED per send-back shape and one GREEN twin on the same path. Focused set (`tools/suite_time.py focused`, 6 files): 247 collected, 247 passed.
+
+RULINGS: none outstanding. PROVISIONAL R-CL769-1 (self-resolved under addendum 718, routed to amos-assistant): the reader's three strict readings of the ruled method are kept. (a) A step whose heading does not name it is UNREADABLE and NOT READY. (b) Results cite the pre-registration's own commit; a gate or pin commit is not enough. (c) The gate as run sits in a commit of gate scripts alone. Recommendation: keep all three. Break-test: research/R-CL769-ask-readiness.md, section R-CL769-1; under them the accepted CL-743 and CL-762 asks would each have owed one more commit, and neither recommendation would have changed.
+
+LEFTOVERS:
+- the reader checks form and order, never substance (a staged sequence or a quote off the question passes) `LIMIT — stated in ask_readiness.py LIMITS, research Yamada and Rubin`
+- the verdict is printed, not stored, so no nightly counts unready asks presented `LIMIT — holding an ask is the assistant's act, stated in ask_readiness.py`
+- 280 older notes read UNREADABLE for want of step headings `LIMIT — notes before the method, never re-asked`
+
+FILES. `adaptive_apex/governance/ask_readiness.py`, `tools/ask_readiness.py`, `tools/assignments.py`, `tests/test_cl769_ask_readiness.py`, `research/R-CL769-ask-readiness.md`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
