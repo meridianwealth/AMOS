@@ -107927,3 +107927,38 @@ FILES. `adaptive_apex/health/governance_interval.py`, `tests/test_cl824_interval
 RULINGS: none outstanding. R-2 was ruled in c1703b0e and is carried here, not re-asked.
 
 FILES. `adaptive_apex/research/basket_lane.py`, `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (`main`, `run_cell_pipeline`), `tests/test_cl697_basket_refusal.py`, `tests/test_cl838_rejudge_reask.py`, `research/R-CL697-sample-size-and-basket.md` (dated addition 2026-11-19), all in fcdcb33d; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1345 — F43: CL-62 BUILT as RULED (a): the Korea Exchange registered at 15:30:30 Asia/Seoul, the five unbounded venues keep the withhold (session A1, worktree wt-A1, 2026-11-19)
+
+**The ruling.** Hussain, in the assistant session, verbatim *"recommendation takena and yes send the research out"*, on the
+CL-62 ask re-sent after the send-back. Recorded in amos-assistant's ledger note fe8a297e. The ask and its evidence are
+addendum 1338 and `research/R-F43-trusted-prefix-residue.md` Part 6:
+- steps 1-3: c9f1a395, 9a5b4af0, 3e617542;
+- pre-registration and gate: 5b77fd29;
+- results: b214a27e, GREEN;
+- option (c) broken on the stores: 9a580633.
+
+**Built, acc626a2.**
+- `adaptive_apex/runtime/session_calendar.py` registers `krx`: open 09:00, `close_time` 15:20, `closing_print_end`
+  15:30:30, Asia/Seoul. That is KRX's published closing auction (*"15:20~15:30 : Closing auction"*) plus its published
+  random end (*"Every periodic call auction is closed at the random time that KRX decides within 30 seconds from the
+  closing point"*).
+- `KNOWN_GAPS_KRX` names the holidays, 31 December and the CSAT day, which is RULED a known gap: our vendor's 1h bars show no
+  trading after 16:00 KST on any CSAT day 2020-2026, and our fetches land after 16:30 KST.
+- `adaptive_apex/data_vendors/bar_completeness.py` maps `.KO` to `krx`.
+- `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` keep addendum 768's UNDETERMINED withhold, as ruled.
+- **Effect:** the 17 `.KO` daily and `_ohlcv` files stop withholding their closed newest bar at their next fetch. Measured:
+  all 17 were fetched 124 min or more after 15:30:30 KST.
+
+**Tests** (collected / passed):
+- `tests/test_f43_krx_calendar.py`: new, 8 / 8. The plant is RED on HEAD (3 of 8 fail there). The twin, a fetch inside the
+  30 s window, withholds.
+- `tests/test_bar_completeness.py`: 23 / 23 before and after. Two tests' example of an unregistered venue moves from
+  `000270.KO` to `ASML.AS`, by function identity, with assertions unchanged and dated notes.
+- Focused set (`tools/suite_time.py focused`, 3 paths): 215 collected, 214 passed. The one failure,
+  `tests/test_f98_store_writes.py::test_no_standing_loop_rewrites_a_store_in_place`, fails identically on HEAD's code.
+  It is a PEER in-place write, `adaptive_apex/health/benchmark.py` `_write_births`, reported to amos-assistant.
+
+RULINGS: CL-62 RULED (a) by Hussain on 2026-11-19, verbatim "recommendation takena and yes send the research out" (ledger note fe8a297e): register the Korea Exchange (.KO) session closing at 15:30:30 Asia/Seoul, keep .SW, .AS, .PA, .CO and .XETRA on the withhold, and carry the CSAT day as a known gap. Built here.
+FILES. `MILESTONE_LEDGER.md` (this addendum). Code and tests in acc626a2.
+LEFTOVERS: tests/test_f98_store_writes.py fails on HEAD from benchmark.py _write_births writing a store in place — `LIMIT — a peer's, reported to amos-assistant`
