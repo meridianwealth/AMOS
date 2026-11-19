@@ -1,0 +1,94 @@
+{
+ "green": {
+  "a": 0,
+  "b": 0,
+  "c": 0,
+  "d": 0
+ },
+ "n_per_seed": 200,
+ "plants": {
+  "every_death_a_stop": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 66,
+    "d": 167
+   },
+   "result": "RED"
+  },
+  "explicit_at_moved": {
+   "fails": {
+    "a": 28,
+    "b": 28,
+    "c": 0,
+    "d": 0
+   },
+   "result": "RED"
+  },
+  "first_run_keeps_pin": {
+   "fails": {
+    "a": 59,
+    "b": 59,
+    "c": 0,
+    "d": 0
+   },
+   "result": "RED"
+  },
+  "machine_stop_unread": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 101,
+    "d": 162
+   },
+   "result": "RED"
+  },
+  "no_ancestry_check": {
+   "fails": {
+    "a": 24,
+    "b": 24,
+    "c": 0,
+    "d": 0
+   },
+   "result": "RED"
+  },
+  "verdict_labelled": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 69,
+    "d": 282
+   },
+   "result": "RED"
+  }
+ },
+ "r24": {
+  "green": [
+   "repin_at_start in tools/close_queue.py; MACHINE_STOP, _machine_stop, tick and fold in adaptive_apex/governance/close_queue.py, as shipped"
+  ],
+  "red": [
+   "a first run keeps its submit pin, as before CL-861 (a, b)",
+   "a run moves to a tip that does not carry its pin (a, b)",
+   "an owner's explicit --at is moved (a, b)",
+   "a machine stop is read as the close dying, so it spends the cap and is handed back (c, d)",
+   "every death is read as a machine stop, so a close that dies by itself is never handed back (c, d)",
+   "a verdict row is labelled MACHINE_STOP (d)"
+  ],
+  "same_path": "one scorer over the shipped functions; a plant replaces exactly one function for the duration of its run and nothing else",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "run_on": "2026-11-19",
+ "seeds": [
+  7,
+  11,
+  739939
+ ],
+ "verdict": "GREEN \u2014 6 of 6 plants RED; shipped fails {'a': 0, 'b': 0, 'c': 0, 'd': 0} over 600 worlds",
+ "worlds": 600
+}

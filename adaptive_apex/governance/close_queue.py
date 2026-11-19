@@ -19,7 +19,9 @@ DONE or CANCELED. Pure but for `read` and `write`; the clock and the process tab
 WHAT A KILL DOES. The verdict is read from the close's OUTPUT, never its exit code, so a runner that dies
 and a new one that finds the close still going lose nothing. A close whose process is gone with no verdict
 in its output DIED and goes back to the queue, at most `MAX_ATTEMPTS` runs in all, and then it is reported
-as DIED rather than retried for ever. Its finished gates are kept by `gate_verdicts`, so a retry on the same
+as DIED rather than retried for ever. A run whose process predates the machine's last boot was ended by a machine
+stop, not by the close: its row says `env: MACHINE_STOP` and it goes back to the queue without spending a run
+(CL-861). Its finished gates are kept by `gate_verdicts`, so a retry on the same
 pinned commit does not run them again.
 
 WHAT A FINISH REACHES (F140 / CL-599). A `noticed` row is written by `tools/close_queue.py wait`, the finish
@@ -51,7 +53,14 @@ RUNNER_LOCK_REL = "data/governance/close_queue.runner.lock"
 CLOSE_SLOTS = 2
 #: A close that dies with no verdict runs at most this many times. Chosen a priori: one restart and one
 #: more covers a machine stop during a retry; a third death says the close itself is what is dying.
+#: Since CL-861 a run a machine stop ended (`MACHINE_STOP`) is not counted here at all; the value is unchanged.
 MAX_ATTEMPTS = 3
+
+#: F140 / CL-861 (session A9, 2026-11-19; research/R-CL861-first-run-pin-and-machine-stop.md P3): the `env` a
+#: `finished` DIED row carries when the close's own process was created BEFORE the machine's last boot, so a machine
+#: stop ended it, not the close. Such a run is QUEUED again and never spends `MAX_ATTEMPTS`: one run can be ended by
+#: at most one boot, so the retries are bounded by reboots and no new cap is needed. The outcome stays DIED.
+MACHINE_STOP = "MACHINE_STOP"
 
 QUEUED, RUNNING, DONE, CANCELED = "QUEUED", "RUNNING", "DONE", "CANCELED"
 CLOSED, NOT_CLOSED, ALREADY, REFUSED, DIED = "CLOSED", "NOT_CLOSED", "ALREADY", "REFUSED", "DIED"
@@ -153,6 +162,10 @@ class Job:
     #: re-run carries its original's). None on a row written before CL-668: `dispatcher.closes_of` places those
     #: by date, and refuses the one case a date cannot settle.
     hand: Optional[str] = None
+    #: CL-861: the submit named its commit with `--at`, so the runner never moves it to the tip
+    explicit_at: bool = False
+    #: CL-861: runs ended by a machine stop (`MACHINE_STOP`), which do not count toward `MAX_ATTEMPTS`
+    env_deaths: int = 0
 
 
 def record_path(root=None) -> Path:
@@ -195,7 +208,7 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         if ev == "submitted":
             jobs[jid] = Job(id=jid, cluster=r["cluster"], session=r["session"],
                             at_head=r.get("at_head"), submitted=r.get("t", ""), rerun_of=r.get("rerun_of"),
-                            hand=r.get("hand"))
+                            hand=r.get("hand"), explicit_at=bool(r.get("explicit_at")))
             continue
         j = jobs.get(jid)
         if j is None:
@@ -208,11 +221,13 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         elif ev == "finished":
             j.outcome, j.lines, j.finished = r.get("outcome"), r.get("lines") or [], r.get("t")
             j.causes = r.get("causes") or []
-            j.state = QUEUED if j.outcome == DIED and j.attempts < MAX_ATTEMPTS else DONE
+            env = j.outcome == DIED and r.get("env") == MACHINE_STOP
+            j.env_deaths += int(env)
+            j.state = QUEUED if j.outcome == DIED and (env or j.attempts - j.env_deaths < MAX_ATTEMPTS) else DONE
         elif ev == "canceled":
             j.state, j.why = CANCELED, r.get("why", "")
         elif ev == "repinned" and r.get("at_head"):
-            j.at_head = r["at_head"]        # CL-673: a ruled re-run runs at the tip as of its start
+            j.at_head = r["at_head"]        # CL-673, CL-861: a run starts at the tip as of its start
 
         elif ev == "reported":
             j.reported = True
@@ -237,8 +252,10 @@ def preflight_failures(verdict: dict) -> List[str]:
 
 
 def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Optional[str],
-           at_head: str, t: str, preflight: Iterable[str], hand: Optional[str] = None) -> dict:
-    """Queue the owner's close, or refuse and write nothing. `hand` (CL-668) is the board hand it closes."""
+           at_head: str, t: str, preflight: Iterable[str], hand: Optional[str] = None,
+           explicit_at: bool = False) -> dict:
+    """Queue the owner's close, or refuse and write nothing. `hand` (CL-668) is the board hand it closes;
+    `explicit_at` (CL-861) records that the owner named the commit, so the runner keeps it."""
     from adaptive_apex.governance.locked_append import pair_lock
     if owner != session:
         raise QueueRefused(f"{cluster} is owned by {owner or 'nobody'}, not {session}: "
@@ -258,6 +275,8 @@ def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Opt
         row = {"event": "submitted", "id": jid, "cluster": cluster, "session": session, "at_head": at_head, "t": t}
         if hand:
             row["hand"] = hand
+        if explicit_at:
+            row["explicit_at"] = True
         return write(path, row)
 
 
@@ -292,19 +311,37 @@ def read_causes(text: str) -> List[dict]:
     return RC.parse(text)
 
 
+def _machine_stop(job: Job, boot_time: Optional[float]) -> Optional[str]:
+    """CL-861: `MACHINE_STOP` when the run's own process was created before the machine's last boot, so it cannot
+    have outlived that boot; else None. Proven from two recorded facts, never guessed from timing: a run with no
+    `create_time` on its row, or no boot time read, is not labelled."""
+    try:
+        if boot_time is not None and job.create_time is not None and float(job.create_time) < float(boot_time):
+            return MACHINE_STOP
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
 def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
          read_output: Callable[[Job], str], now: Callable[[], str], cap: int = CLOSE_SLOTS,
-         cleanup: Optional[Callable[[Job], None]] = None) -> List[Job]:
+         cleanup: Optional[Callable[[Job], None]] = None, boot_time: Optional[float] = None) -> List[Job]:
     """One pass of the runner: settle every RUNNING close whose process has gone, then start
     the oldest QUEUED ones up to `cap`. Returns the jobs still active. `cleanup` removes a settled
-    close's clean tree (F140 / CL-599), after its row is written, so a failed removal loses no verdict."""
+    close's clean tree (F140 / CL-599), after its row is written, so a failed removal loses no verdict.
+    `boot_time` (CL-861) is the machine's last boot, read by the caller: a DIED run whose process predates it
+    carries `env: MACHINE_STOP` and is queued again (`fold`). A verdict is never relabelled (R-F91-7)."""
     jobs = fold(read(path))
     for j in jobs.values():
         if j.state == RUNNING and not alive(j):
             text = read_output(j)
             outcome, lines = read_outcome(text)
-            write(path, {"event": "finished", "id": j.id, "outcome": outcome, "lines": lines,
-                         "causes": read_causes(text), "attempt": j.attempts, "t": now()})
+            row = {"event": "finished", "id": j.id, "outcome": outcome, "lines": lines,
+                   "causes": read_causes(text), "attempt": j.attempts, "t": now()}
+            env = _machine_stop(j, boot_time) if outcome == DIED else None
+            if env:
+                row["env"], row["boot_time"] = env, float(boot_time)
+            write(path, row)
             if cleanup is not None and j.tree:
                 cleanup(j)
     jobs = fold(read(path))

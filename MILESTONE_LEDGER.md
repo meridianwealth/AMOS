@@ -107308,3 +107308,67 @@ RULINGS: CL-79 RULED by Hussain, *"yes for cl79-1"* (R-CL79-1 = L05.a, option B-
 FILES. `adaptive_apex/strategy_testing/kill_criteria.py`, `adaptive_apex/reporting/l_emitter.py`, `tests/test_cl79_door_step_structural.py` (new), `tests/test_door_record_self_stating.py` (two pins), `scripts/mc_door_record.py` (I7), `scripts/mc_cl79_l05a_step_basis.py` (new, pinned cff8423f), `research/R-CL79-L05a-step-basis-four-step.md` (new), `research/data/R-CL79-L05a/` (new), `artifacts/mc_cl79_l05a_step_basis_2026-11-19*.json` (four records; the seed-31415926 and seed-27182818 pair is the evidence), `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: the verdict's sensitivity to the ARM SWITCH (the comparator's sign) is not measured by any one-step reading, and the published line says so — `LIMIT — a one-step reading measures one input, and the arm switch is a second`
+
+## Addendum 1333 — F140 / CL-861 and CL-862 BUILT (session A9, worktree wt-A9): every close run starts at the working-line tip when the tip carries its pin, and a run a machine stop ended is DIED with env MACHINE_STOP, queued again without spending a run. The per-test deadline asked as item (2) was already built (4016f166) and reaches every pytest a close runs (2026-11-19)
+
+**Handed.** Hussain, through amos-assistant, 2026-11-19: *"F140's FIRST job is the close queue, before CL-857 and CL-676 ... (1) first runs at the tip, under CL-673's rule; (2) a per-test deadline inside closes, coordinating with A7's CL-860; (3) a run killed by a machine stop is DIED-ENV and re-queued, not handed back. Log (2) and (3) through the door if they aren't covered."* Item (3) had no row and is logged as CL-862 (vault 29c7eb1, K00:design, F140). Item (2) is covered (below), so no row was logged for it.
+
+**Gap (R3).**
+- (1) CL-861: no rule made a FIRST run read the working line as it is when it starts. `tools/close_queue.py` `repin_rerun` returned the submit pin for any job that is not a re-run. Measured on the live record at 11:00Z:
+  - 61 active closes, 41 of them pinned on 2026-11-17, a median of 466 commits behind the tip b4f12a5b;
+  - all 61 are carried by the tip;
+  - one `repinned` row ever written, a re-run's.
+- (3) CL-862: the fold counted a machine stop as the close dying. Measured against the System event log (stops 2026-11-18 15:47:47Z and 2026-11-19 10:30:09Z): 4 of the 6 DIED runs since 2026-11-17 were machine stops (F125-200, F169-201, F84-202, F80-203 run 1), and each spent one of `MAX_ATTEMPTS`.
+
+**What the mechanism does that the check does not require:**
+- it moves retries too;
+- it never moves a pin the tip does not carry (`git merge-base --is-ancestor`);
+- it never moves an owner's explicit `--at` (newly recorded as `explicit_at` on the submit row);
+- it turns any failed git or psutil lookup into "keep the pin" rather than a stopped close;
+- it proves a machine stop from two recorded facts, the run's `create_time` against the machine's boot time, and labels no other death.
+
+**The build.**
+- `tools/close_queue.py`: `repin_at_start` replaces `repin_rerun`, whose sentence "A first close keeps its submitted pin" is struck in place with the dated reason. Also new: `_carries_in`, `_quiet` and `_boot_time`. The runner's `start` asks the tip for every run, and its loop passes `boot_time`. `cmd_submit` records `explicit_at`.
+- `adaptive_apex/governance/close_queue.py`:
+  - `MACHINE_STOP` and `_machine_stop` are new;
+  - `tick(..., boot_time=None)` labels only a DIED row, and only when its process predates the boot;
+  - `fold` keeps `env_deaths` out of the cap;
+  - `Job` gains `explicit_at` and `env_deaths`; `submit` gains `explicit_at`.
+- No new number: a machine-stop retry is bounded by reboots, and `MAX_ATTEMPTS` keeps its value.
+
+**Item (2), checked and not rebuilt.** `adaptive_apex/governance/handoff_check.py` `run_pytest` loads `amos_test_deadline` ("every test runs under `test_deadline`'s per-test limit"), and the red-cause probes go through the same function (`adaptive_apex/governance/red_cause_probe.py`, `HC.run_pytest([node], wt, env=env)`).
+- Since 4016f166 (2026-11-16) no close run has ended on a hung test. The longest, F125-200 run 2 at 14.7 h, finished with a verdict.
+- The hours now go to red-cause localisation over 416 to 916 commits per red. CL-861 removes the stale-pin share of that; the rest is a separate cost, offered to amos-assistant for a row and not built here.
+- CL-860 (A7) reuses the same plugin in the release gate. Its interface, `PLUGIN_ARGS` and `with_plugin_path`, is unchanged by this build.
+
+**Simulation.** `scripts/mc_cl861_close_pin_and_machine_stop.py --run-on 2026-11-19`: seeds 7, 11 and the run date's ordinal, 600 worlds. Verdict GREEN: the shipped code fails 0 on checks a to d, and 6 of 6 plants read RED.
+
+| Plant | Checks failed |
+|---|---|
+| first run keeps pin | a 59, b 59 |
+| no ancestry check | a 24, b 24 |
+| `--at` moved | a 28, b 28 |
+| machine stop unread | c 101, d 162 |
+| every death a stop | c 66, d 167 |
+| verdict labelled | c 69, d 282 |
+
+Record: `artifacts/cl861_close_pin/mc_cl861_2026-11-19.json`. Two plants were corrected during the build, and no code was: "every death a stop" first labelled a death with no boot time read, a world the shipped reader excludes by construction; "verdict labelled" first rewrote the record file in place, which the commit route refused as a new in-place writer, so it now wraps the queue's own append.
+
+**Proof.**
+- `tests/test_cl861_close_pin_and_machine_stop.py`: new, 18 collected. On HEAD 16 RED, and the 2 plants passed as plants. Now 18 passed.
+- `tests/test_cl673_rerun_pin_and_env.py`: 19 collected and 19 passed before; 19 collected and 19 passed after. Four functions were edited by identity to the new name and rule; `test_e2_a_first_close_keeps_its_submitted_pin` became `test_e2_a_first_close_now_moves_to_the_tip_too`, and its docstring says what it superseded.
+- Focused (`tools/suite_time.py focused --run -n 12`, test-select-4 direct, loop census added): 483 collected, 483 passed over 22 files for the five code and test paths; after the gate's plant change, 1164 collected, 1164 passed over 48 files with the two door files added.
+
+**Learn (step 23).** The `fix_loop.py` contract and diagnosis were not recorded before the code (steps 4 and 11's verbs). This row is a register row carried by `progress`, as CL-105 was. The note's sections 1 to 9 were written and pre-registered before any code.
+
+**CL-857, checked and found fixed by a peer.** CL-857 (the CL-682 release test still stubbed `assignments.close` after CL-756 made `release` its own act, `AS.release`) was fixed at HEAD by A6 at 8191102b (F74 / CL-855). `tests/test_cl682_research_carry.py` `test_the_release_tool_refuses_without_a_note_and_records_a_stated_reason` now patches `release` and `withdraw` as well as `close`, and asserts a release never calls close. Run here at HEAD: 19 collected, 19 passed. Nothing was rebuilt. Disposition proposed (R2): CL-857 FIXED by 8191102b, the same mechanism as CL-855; its register cell is updated with this addendum's vault commit.
+
+RULINGS: none asked and none self-resolved. Item (1) is Hussain's direction, carried as handed. It supersedes the CL-673 sentence that kept first closes at their pin; that sentence came from a test that patched `Popen` (`research/R-F140-rerun-pin-and-env-label.md`, "the start path had to stay free of git for first closes"), not from a ruling. R-F91-7, CL-611's cap and eligibility, CL-675's submit rule and `MAX_ATTEMPTS`'s value are untouched.
+
+LEFTOVERS:
+- red-cause localisation walks 416 to 916 commits per red and is now the bulk of a long close's hours; offered to amos-assistant for a door row `LIMIT — not this row's mechanism`
+- a close that died by itself while the runner was down, with a boot following, reads MACHINE_STOP and is retried, not handed back; bounded by one boot per retry `LIMIT — stated in research/R-CL861-first-run-pin-and-machine-stop.md section 5`
+- a submit row written before this build carries no explicit_at, so an old --at pin would move; none of the 61 active closes is affected (all carried by the tip, none known as --at) `LIMIT — measured 2026-11-19`
+- CL-676 follows, as handed `CL-676`
+
+FILES. `tools/close_queue.py`; `adaptive_apex/governance/close_queue.py`; `tests/test_cl861_close_pin_and_machine_stop.py` (new); `tests/test_cl673_rerun_pin_and_env.py` (four functions); `scripts/mc_cl861_close_pin_and_machine_stop.py` (new); `artifacts/cl861_close_pin/mc_cl861_2026-11-19.json` (new); `research/R-CL861-first-run-pin-and-machine-stop.md` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-862 door lines, landed alone at 4c5dd821 so the door files could be released to the door rows waiting on them; vault row 29c7eb1); `MILESTONE_LEDGER.md` (this addendum).

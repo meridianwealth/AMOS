@@ -237,24 +237,52 @@ def _same_commit(a: str | None, b: str | None) -> bool:
     return bool(a and b and (a.startswith(b) or b.startswith(a)))
 
 
-def repin_rerun(path: Path, job: CQ.Job, tip: str | None, now) -> str | None:
-    """CL-673 (`research/R-F140-rerun-pin-and-env-label.md` E2): the pin a ruled RE-RUN starts at. A re-run is
-    queued at the tip as of its causes' check and can wait hours for a slot, so it ran on a frozen commit while the
-    fixes it waited for landed after it (F133 -68 queued 21:09 at c1991be5, still running there the next day).
-    At its start the re-run moves to the working-line tip, one `repinned` row recording both commits; the re-run
-    cap, its eligibility and every verdict are untouched. A first close keeps its submitted pin. Returns the pin
-    to run at."""
-    if not job.rerun_of:
-        return job.at_head
+def _carries_in(live: Path, pin: str, tip: str) -> bool:
+    """Whether the working line's `tip` carries `pin` (git's `merge-base --is-ancestor`, asked of the live tree)."""
+    return subprocess.run(["git", "-C", str(live), "merge-base", "--is-ancestor", pin, tip],
+                          capture_output=True).returncode == 0
+
+
+def _boot_time() -> float:
+    """The machine's last boot, in seconds since the epoch (psutil's `boot_time`); a fact of the machine, read once
+    per runner pass and passed into the pure `tick` (CL-861, S8)."""
+    import psutil
+    return float(psutil.boot_time())
+
+
+def _quiet(fn, *args):
+    """`fn(*args)`, or None when it raises: a lookup the runner makes for a close never stops the close (CL-861)."""
+    try:
+        return fn(*args)
+    except Exception:                                           # noqa: BLE001 - the caller keeps what it had
+        return None
+
+
+def repin_at_start(path: Path, job: CQ.Job, tip: str | None, now, carries) -> str | None:
+    """The pin a run starts at: the working-line TIP as of its start, when the tip carries the pin (CL-861, extending
+    CL-673; `research/R-CL861-first-run-pin-and-machine-stop.md` P1, P2).
+
+    CL-673 (`research/R-F140-rerun-pin-and-env-label.md` E2) moved a ruled RE-RUN to the tip at its start, because
+    it waited hours for a slot on a frozen commit. ~~A first close keeps its submitted pin.~~ *(struck 2026-11-19,
+    CL-861, Hussain via amos-assistant: "first runs at the tip, under CL-673's rule". The first close was left out
+    only to keep git off the start path for a test that patches `Popen`, not by a ruling; on 2026-11-19 41 of 61
+    active closes were pinned to 2026-11-17, a median of 466 commits behind the tip, and F125 -200 went NOT_CLOSED
+    on reds fixed at 4deb6bfc.)* Every run now moves: a first run, a retry and a re-run alike.
+
+    A move writes one `repinned` row naming both commits; a retry starts from its last repin. Nothing moves when
+    the tip is unknown, already the pin, or does not carry the pin (`carries(pin, tip)` false or None: the tip would
+    lack the pin's own commits), or when the owner named the commit with `--at` (`job.explicit_at`). The re-run cap,
+    its eligibility and every verdict are untouched. Returns the pin to run at."""
     pin = job.at_head
     for r in CQ.read(path):                                     # a retried attempt starts from its last repin
         if r.get("event") == "repinned" and r.get("id") == job.id and r.get("at_head"):
             pin = r["at_head"]
-    if not tip or _same_commit(pin, tip):
+    if job.explicit_at or not tip or not pin or _same_commit(pin, tip) or not carries(pin, tip):
         return pin
     CQ.write(path, {"event": "repinned", "id": job.id, "from": pin, "at_head": tip, "t": now(),
-                    "by": "runner (CL-673): a re-run runs at the working-line tip as of its start"})
-    print(f"runner: {job.id} (re-run of {job.rerun_of}) repinned from {str(pin)[:10]} to the tip {tip[:10]}")
+                    "by": "runner (CL-861, CL-673): a run starts at the working-line tip as of its start"})
+    kind = f"re-run of {job.rerun_of}" if job.rerun_of else f"run {job.attempts + 1}"
+    print(f"runner: {job.id} ({kind}) repinned from {str(pin)[:10]} to the tip {tip[:10]}")
     return tip
 
 
@@ -333,7 +361,9 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
 
     def start(job: CQ.Job) -> dict:
         out = runs / f"{job.id}-run{job.attempts + 1}.txt"
-        pin = repin_rerun(path, job, working_tip(live) if job.rerun_of else None, _now)   # CL-673: a re-run starts at the tip
+        # CL-861 (extending CL-673): every run starts at the tip when it carries the pin; a failed lookup keeps the pin
+        pin = repin_at_start(path, job, _quiet(working_tip, live), _now,
+                             lambda a, b: _quiet(_carries_in, live, a, b))
         tree = None if argv_for else clean_tree(pin or "HEAD")
         if not argv_for and tree is None:
             # never fall back to the shared tree: that is the reading this replaces. The row reads DIED and retries.
@@ -389,7 +419,8 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
 
     try:
         while True:
-            active = CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree)
+            active = CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree,
+                             boot_time=_quiet(_boot_time))      # CL-861: a machine stop is not the close dying
             waiting = reruns()                                  # every pass, busy or not (CL-611)
             try:                                                # every pass (CL-619); never stops a close
                 start_blind_reads(live, blind_launched, blind_starter)
@@ -474,7 +505,8 @@ def cmd_submit(a) -> int:
         row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,
                         owner=cur.session if cur else None, state=cur.state if cur else None,
                         at_head=head, t=_now(), preflight=CQ.preflight_failures(verdict),
-                        hand=cur.key if cur else None)          # CL-668: the close names its hand
+                        hand=cur.key if cur else None,          # CL-668: the close names its hand
+                        explicit_at=bool(a.at))                 # CL-861: an owner's --at is never moved
     except CQ.QueueRefused as e:
         print(f"REFUSED: {e}")
         return 1

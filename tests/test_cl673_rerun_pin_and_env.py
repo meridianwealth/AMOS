@@ -85,9 +85,14 @@ def test_e2_plant_a_rerun_runs_at_its_queue_time_pin(tmp_path):
         _assert_runs_at_tip(job.at_head, "40717a76bbbb")     # the code before: start() read job.at_head
 
 
+def _carried(pin, tip):
+    """CL-861: the tip carries every pin these worlds use (the ancestry case is CL-861's own test)."""
+    return True
+
+
 def test_e2_twin_a_rerun_is_repinned_to_the_tip_and_the_record_says_so(tmp_path):
     tool, (path, job) = _tool(), _rerun(tmp_path)
-    pin = tool.repin_rerun(path, job, "40717a76bbbb", lambda: "2026-11-12T14:00:00Z")
+    pin = tool.repin_at_start(path, job, "40717a76bbbb", lambda: "2026-11-12T14:00:00Z", _carried)
     _assert_runs_at_tip(pin, "40717a76bbbb")
     rows = CQ.read(path)
     assert rows == [{"event": "repinned", "id": "F1-J2", "from": "c1991be5aaaa", "at_head": "40717a76bbbb",
@@ -98,26 +103,30 @@ def test_e2_twin_a_rerun_is_repinned_to_the_tip_and_the_record_says_so(tmp_path)
     CQ.write(path, rows[0])
     assert CQ.fold(CQ.read(path))["F1-J2"].at_head == "40717a76bbbb"   # status and report read the repin
     path.write_text("".join(__import__("json").dumps(r) + "\n" for r in rows), encoding="utf-8")
-    assert tool.repin_rerun(path, job, "40717a76bbbb", lambda: "t") == "40717a76bbbb"
+    assert tool.repin_at_start(path, job, "40717a76bbbb", lambda: "t", _carried) == "40717a76bbbb"
     assert len(CQ.read(path)) == 1                             # a retried attempt does not repin again
 
 
-def test_e2_a_first_close_keeps_its_submitted_pin(tmp_path):
+def test_e2_a_first_close_now_moves_to_the_tip_too(tmp_path):
+    """Was `test_e2_a_first_close_keeps_its_submitted_pin`, which pinned E2's "a first close keeps its submitted
+    pin". Superseded 2026-11-19 by CL-861 (Hussain via amos-assistant: "first runs at the tip, under CL-673's
+    rule"; research/R-CL861-first-run-pin-and-machine-stop.md P1): a first run moves exactly as a re-run does."""
     tool, (path, job) = _tool(), _rerun(tmp_path, rerun_of=None)
-    assert tool.repin_rerun(path, job, "40717a76bbbb", lambda: "t") == "c1991be5aaaa"
-    assert CQ.read(path) == []
+    assert tool.repin_at_start(path, job, "40717a76bbbb", lambda: "t", _carried) == "40717a76bbbb"
+    assert [r["from"] for r in CQ.read(path)] == ["c1991be5aaaa"]
 
 
 def test_e2_a_rerun_at_the_tip_already_writes_nothing(tmp_path):
     tool, (path, job) = _tool(), _rerun(tmp_path)
-    assert tool.repin_rerun(path, job, "c1991be5aaaabbbb", lambda: "t") == "c1991be5aaaa"
+    assert tool.repin_at_start(path, job, "c1991be5aaaabbbb", lambda: "t", _carried) == "c1991be5aaaa"
     assert CQ.read(path) == []
 
 
 def test_e2_the_runner_starts_the_close_at_the_pin_it_was_given():
     src = (REPO / "tools" / "close_queue.py").read_text(encoding="utf-8")
     start = src[src.index("    def start(job: CQ.Job) -> dict:"):src.index("    def alive(job: CQ.Job)")]
-    assert "pin = repin_rerun(path, job, working_tip(live) if job.rerun_of else None, _now)" in start
+    # CL-861: every run asks the tip (was: only `if job.rerun_of`), through the guarded lookups
+    assert "pin = repin_at_start(path, job, _quiet(working_tip, live), _now," in start
     assert "clean_tree(pin" in start and '["--gates-at", pin]' in start and "job.at_head" not in start
 
 
