@@ -76,13 +76,15 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     1046 — the name stays so a deleted test cannot hide behind a renamed one; the F59 entry carries
     R-CL203-2 of addendum 1058, which extends 1046 to the hindsight plant and names all four checks;
     dated 2026-11-18, session A8: five since F87 / CL-295, R-F87-5 of addendum 1320, mc_f183 RED on
-    "d aligned" alone)"""
+    "d aligned" alone; dated 2026-11-19, session A6: six since F74 / CL-855, R-L02-1 of addendum 1222,
+    mc_cl721 RED on G1 alone, a self-resolved PROVISIONAL under addendum 718)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
         GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
         GF59: ("R-CL203-2", 1058, ["discrimination", "plant hindsight", "plant uncorrected", "twin"]),
         GF183: ("R-F87-5", 1320, ["d aligned"]),
+        "scripts/mc_cl721_replay_gate.py": ("R-L02-1", 1222, ["G1"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -371,3 +373,26 @@ def test_plant_f183_entry_still_fails_any_other_clause_a_timeout_or_an_unreadabl
                 _f183(d={"measured_gain": 0.01}), _f183(d={"depleting_gain": 0.0}), "no print"):
         assert not AR.judge(GF183, {"verdict": "RED", "red_clauses": AR.red_clauses(GF183, out)})[0]
     assert not AR.judge(GF183, {"verdict": "TIMEOUT", "red_clauses": ["d aligned"]})[0]
+
+
+# ------------------------------------------------------------ F74 / CL-855: mc_cl721 (R-L02-1, addendum 1222)
+G721 = "scripts/mc_cl721_replay_gate.py"
+
+
+def test_cl721_reader_reads_the_counted_run_red_on_g1_alone_and_accepts_it():
+    """The counted run's last line (fd59b078; the same at d1a92fb1): RED on G1 alone, accepted under R-L02-1."""
+    out = ("SEED 7212: ...\n  FAIL: G1 refused 0.462 (se 0.062, n 65) of BELOW judge passes\n"
+           "  PLANT (replay reads the backtest's figure): G1 RED (as it must)\n"
+           "FAIL: seed 7212: G1 refused 0.462 (se 0.062, n 65) of BELOW judge passes\n")
+    assert AR.red_clauses(G721, out) == ["G1"]
+    ok, why = AR.judge(G721, {"verdict": "RED", "red_clauses": ["G1"]})
+    assert ok and "R-L02-1" in why
+
+
+def test_plant_cl721_red_on_g2_or_a_dead_plant_or_an_unreadable_line_fails():
+    two = "FAIL: seed 7211: G2 kept 0.700 (se 0.04, n 80) of ABOVE judge passes | seed 7212: plant did not read RED\n"
+    assert AR.red_clauses(G721, two) == ["G2", "plant"]
+    assert not AR.judge(G721, {"verdict": "RED", "red_clauses": ["G1", "G2"]})[0]
+    assert AR.red_clauses(G721, "FAIL: seed 7212: something new\n") == [AR.UNREADABLE]
+    assert AR.red_clauses(G721, "Traceback (most recent call last):\n") == [AR.UNREADABLE]
+    assert AR.red_clauses(G721, "  PASS\nPASS\n") == []

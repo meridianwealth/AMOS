@@ -190,7 +190,33 @@ def _f183_print(out: str) -> Set[str]:
     return red
 
 
+_CL721_FAIL = {"G1 refused": "G1", "G2 kept": "G2", "G3 null": "G3", "plant did not read RED": "plant"}
+
+
+def _cl721_print(out: str) -> Set[str]:
+    """`scripts/mc_cl721_replay_gate.py` (F74 / CL-855): its last unindented line is `PASS` or
+    `FAIL: seed N: <fail>; <fail> | seed M: ...`, each fail opening `G1 refused`, `G2 kept`, `G3 null` or
+    `plant did not read RED`. A segment of any other shape reads UNREADABLE (fail-closed)."""
+    last = re.findall(r"^(PASS|FAIL: .+)$", out, re.M)
+    if not last:
+        return {UNREADABLE}
+    if last[-1] == "PASS":
+        return set()
+    red: Set[str] = set()
+    for seg in last[-1][len("FAIL: "):].split(" | "):
+        m = re.match(r"seed -?\d+: (.+)$", seg.strip())
+        if m is None:
+            return {UNREADABLE}
+        for f in m.group(1).split("; "):
+            hit = next((v for k, v in _CL721_FAIL.items() if f.startswith(k)), None)
+            if hit is None:
+                return {UNREADABLE}
+            red.add(hit)
+    return red or {UNREADABLE}
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "cl721_print": _cl721_print,
     "f183_print": _f183_print,
     "f59_print": _f59_print,
     "seed_invariants": _seed_invariants,
@@ -226,6 +252,14 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # measured, 13089836); a shipped mismatch, a dead plant or a lost d gain still FAILS
     "scripts/mc_f183_shadow_comparator.py": AcceptedRed("R-F87-5", 1320, "2026-11-18",
                                                         frozenset({"d aligned"}), "f183_print"),
+    # R-L02-1, RATIFIED under CL-721's ruling in addendum 1222 ("record first, then decide once the owed
+    # simulations show it should"): the replay is RECORDING only. mc_cl721 is that owed simulation, and its
+    # pre-registered G1 (refuse >= 0.5 of BELOW judge passes) read 0.462 on seed 7212 at fd59b078, so it does
+    # not yet show the gate should decide: that RED is the ruled state, not a defect. G2, G3 or a dead plant
+    # still FAILS. F74 / CL-855, session A6, 2026-11-19, a self-resolved PROVISIONAL under addendum 718
+    # (amos-assistant: in force as built); the entry goes when a counted re-run reads G1 GREEN
+    "scripts/mc_cl721_replay_gate.py": AcceptedRed("R-L02-1", 1222, "2026-11-19",
+                                                   frozenset({"G1"}), "cl721_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
