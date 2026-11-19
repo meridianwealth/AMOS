@@ -273,7 +273,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       live_route_absent_reason: Optional[str] = None,
                       own_flat_round_trip_bps: Optional[float] = None,
                       own_sample_source: Optional[str] = None,
-                      measured_delay_absent_reason: Optional[str] = None
+                      measured_delay_absent_reason: Optional[str] = None,
+                      horizon_wait_reason: Optional[str] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
@@ -307,7 +308,16 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     `measured_delay_absent_reason` is the caller's lookup
     (`research/fill_convention.delay_wait_reason`); set, it REFUSES the gate,
     the reason reading WAITS ON A MEASURED DELAY. None leaves (f) met, and
-    every existing caller unchanged."""
+    every existing caller unchanged.
+
+    **(g) THE DECLARED-HORIZON RULE, at bar sizes of an hour or less.** CL-815,
+    ledger addendum 665 (ratified 2026-10-09): such a cell waits on faster
+    execution while its venue's delay is not proven under 15 minutes, and on
+    finer data where it is FAST and the cell's horizon is under the hour.
+    `horizon_wait_reason` is the caller's lookup
+    (`research/fill_convention.horizon_wait_reason`); set, it REFUSES the gate.
+    It is not (f): (f) lifts once the delay is MEASURED, (g) only once it is
+    measured fast enough. None leaves (g) met."""
     lo, hi = expected_trade_range
     ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
                            cost_dial_bps=cost_dial_bps)
@@ -344,6 +354,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     # (f) R-CL517-2: a verdict priced on the declared delay bound waits on
     # the venue's measured delay before T2.
     conditions["f_measured_delay_if_bound"] = measured_delay_absent_reason is None
+    # (g) CL-815: addendum 665's declared-horizon rule, read from the verdict.
+    conditions["g_declared_horizon_rule"] = horizon_wait_reason is None
     passed = all(conditions.values())
     failing = [k for k, v in conditions.items() if not v]
     return T2GateResult(
@@ -355,7 +367,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                 + (f"; NO LIVE ROUTE: {live_route_absent_reason}"
                    if live_route_absent_reason else "")
                 + (f"; {measured_delay_absent_reason}"
-                   if measured_delay_absent_reason else "")),
+                   if measured_delay_absent_reason else "")
+                + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")),
         containment=containment)
 
 

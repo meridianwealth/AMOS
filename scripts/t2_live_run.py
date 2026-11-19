@@ -871,13 +871,10 @@ def _f28_breakeven_bps(sid: str) -> float | None:
     return float(v) if v is not None else None
 
 
-def _delay_wait_reason(sid: str) -> "str | None":
-    """R-CL517-2 (iii), ledger addendum 1057: the strategy's creation pass
-    row, read against the venue's execution-delay record. A verdict priced
-    on the DECLARED delay bound WAITS ON A MEASURED DELAY before T2
-    (`fill_convention.delay_wait_reason`); None where it was not, or where
-    the venue's delay is now measured, or where no pass row exists."""
-    from adaptive_apex.research import fill_convention as fc
+def _pass_row_and_delay_record(sid: str):
+    """The strategy's creation pass row (or its T1 re-entrant's, F153 / CL-520)
+    and the venue execution-delay record, each None where absent: what
+    `_delay_wait_reason` and `_horizon_wait_reason` both read."""
     row = None
     for line in (_jsonl_lines_mod.lines(PASSES.read_text(encoding="utf-8").splitlines()
                  if PASSES.exists() else ())):
@@ -893,16 +890,36 @@ def _delay_wait_reason(sid: str) -> "str | None":
         # F153 / CL-520: a T1 re-entrant's judged row is its re-run's
         from adaptive_apex.testing.reentry import reentrant_row
         row = reentrant_row(REPO, sid)
-    if row is None:
-        return None
     rec = None
     p = REPO / "data" / "live" / "execution_delay.json"
-    if p.exists():
+    if row is not None and p.exists():
         try:
             rec = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             rec = None
-    return fc.delay_wait_reason(row, rec)
+    return row, rec
+
+
+def _delay_wait_reason(sid: str) -> "str | None":
+    """R-CL517-2 (iii), ledger addendum 1057: the strategy's creation pass
+    row, read against the venue's execution-delay record. A verdict priced
+    on the DECLARED delay bound WAITS ON A MEASURED DELAY before T2
+    (`fill_convention.delay_wait_reason`); None where it was not, or where
+    the venue's delay is now measured, or where no pass row exists."""
+    from adaptive_apex.research import fill_convention as fc
+    row, rec = _pass_row_and_delay_record(sid)
+    return None if row is None else fc.delay_wait_reason(row, rec)
+
+
+def _horizon_wait_reason(sid: str) -> "str | None":
+    """CL-815, ledger addendum 665: the strategy's creation pass row read
+    against the venue's declared-horizon verdict
+    (`fill_convention.horizon_wait_reason`). A cell on bars of an hour or less
+    waits on faster execution, or on finer data, as the verdict says; None for
+    a longer bar, a verdict judged at the measured delay, or no pass row."""
+    from adaptive_apex.research import fill_convention as fc
+    row, rec = _pass_row_and_delay_record(sid)
+    return None if row is None else fc.horizon_wait_reason(row, rec)
 
 
 def _parity_streak_unbroken(sid: str) -> bool:
@@ -1411,7 +1428,10 @@ def main() -> int:
                 str(s.get("instrument") or "")),
             # (f) R-CL517-2: a verdict priced on the declared delay bound
             # waits on the venue's MEASURED delay before T2
-            measured_delay_absent_reason=_delay_wait_reason(sid))
+            measured_delay_absent_reason=_delay_wait_reason(sid),
+            # (g) CL-815, addendum 665: the declared-horizon rule at bar
+            # sizes of an hour or less, read from the delay record's verdict
+            horizon_wait_reason=_horizon_wait_reason(sid))
         pool_report = {
             "pool_key": list(_keys[sid]) if sid in _keys else None,
             "cost_basis": (("ALL-IN at the deployed size, each fill restated "

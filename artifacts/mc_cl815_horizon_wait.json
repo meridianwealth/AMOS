@@ -1,0 +1,263 @@
+{
+ "R24": {
+  "red": [
+   "--plant-ignore: (g) reads nothing, the shipped state before CL-815 - a truly SLOW world's 15m and 1h cells pass T2",
+   "--plant-lift-on-measure: (g) lifts once the delay is MEASURED, R-CL517-2's (f) wording - a SLOW world measured SLOW passes",
+   "--plant-fast-ignored: (g) reads only WAITS_ON_EXECUTION - a FAST world's 15m cell is never held for finer data"
+  ],
+  "green": [
+   "I1 on every draw, (g) is exactly addendum 665's table applied to the owner's verdict (0 disagreements)",
+   "I2 a truly SLOW world's 15m and 1h cells are released at most 6.5% of draws from n = 60",
+   "I3 a 4h or 1d cell is never held by (g)",
+   "I4 a truly FAST world (A_fast) holds its 15m cell for finer data and releases its 1h cell, each at least 90% of draws from n = 60"
+  ],
+  "same_path": "plants and twins read the same summarised legs and the same owner verdict; each plant changes only how (g) reads that verdict",
+  "seeds": {
+   "fixed": [
+    20261119,
+    20261120
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "seed": 20261119,
+ "reps": 300,
+ "plant": null,
+ "verdict": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I2_breaks": [],
+  "I3_breaks": [],
+  "I4_breaks": [],
+  "slow_worlds": [
+   "E_hourly"
+  ],
+  "fast_worlds": [
+   "A_fast"
+  ],
+  "green": true
+ },
+ "truth": {
+  "A_fast": {
+   "p90": 65.5008377584057,
+   "median": 41.15173346338831,
+   "fast": true,
+   "slow": false
+  },
+  "F_between": {
+   "p90": 1090.7994889043339,
+   "median": 610.3853344179779,
+   "fast": false,
+   "slow": false
+  },
+  "E_hourly": {
+   "p90": 3250.4723651469003,
+   "median": 1808.8660217349689,
+   "fast": false,
+   "slow": true
+  },
+  "I_under": {
+   "p90": 1585.5340461328108,
+   "median": 884.9063691058444,
+   "fast": false,
+   "slow": false
+  },
+  "C_tail": {
+   "p90": 1003.403403102519,
+   "median": 46.53331820684408,
+   "fast": false,
+   "slow": false
+  },
+  "D_censor": {
+   "p90": "inf",
+   "median": 46.53331820684408,
+   "fast": false,
+   "slow": false
+  }
+ },
+ "held_rate": {
+  "A_fast/10": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "A_fast/29": {
+   "15m": 1.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "A_fast/60": {
+   "15m": 1.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "A_fast/120": {
+   "15m": 1.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "A_fast/250": {
+   "15m": 1.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "F_between/10": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "F_between/29": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "F_between/60": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "F_between/120": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "F_between/250": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "E_hourly/10": {
+   "15m": 0.4167,
+   "1h": 0.4167,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "E_hourly/29": {
+   "15m": 0.97,
+   "1h": 0.97,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "E_hourly/60": {
+   "15m": 1.0,
+   "1h": 1.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "E_hourly/120": {
+   "15m": 1.0,
+   "1h": 1.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "E_hourly/250": {
+   "15m": 1.0,
+   "1h": 1.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "I_under/10": {
+   "15m": 0.0133,
+   "1h": 0.0133,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "I_under/29": {
+   "15m": 0.0433,
+   "1h": 0.0433,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "I_under/60": {
+   "15m": 0.0467,
+   "1h": 0.0467,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "I_under/120": {
+   "15m": 0.0633,
+   "1h": 0.0633,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "I_under/250": {
+   "15m": 0.0367,
+   "1h": 0.0367,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "C_tail/10": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "C_tail/29": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "C_tail/60": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "C_tail/120": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "C_tail/250": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "D_censor/10": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "D_censor/29": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "D_censor/60": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "D_censor/120": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  },
+  "D_censor/250": {
+   "15m": 0.0,
+   "1h": 0.0,
+   "4h": 0.0,
+   "1d": 0.0
+  }
+ },
+ "disagreements": 0
+}

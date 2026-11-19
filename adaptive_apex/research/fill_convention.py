@@ -1066,6 +1066,71 @@ def delay_wait_reason(row: Mapping, delay_record: Optional[Mapping]) -> Optional
             f"({str(_plan_of(row).get('latency_basis', ''))[:120]}); {why}")
 
 
+#: CL-815 (F131): the ratified declared-horizon rule, ledger addendum 665
+#: (2026-10-09, Hussain, "okay the proposal is ratified"): *"keep 60 minutes
+#: provisionally, applied only at bar sizes of an hour or less and only once the
+#: measured bar-close-to-fill delay is under about 5 minutes; at 15 minutes or
+#: more such a cell waits on faster execution"*. Both numbers are the ruling's
+#: own; the 5- and 15-minute lines live in `runtime/execution_delay.py`.
+DECLARED_HORIZON_S = 3600.0
+HORIZON_RULE_MAX_BAR_S = 3600.0
+_INTERVAL_UNIT_S = {"m": 60.0, "h": 3600.0, "d": 86400.0}
+
+
+def interval_seconds(interval: str) -> Optional[float]:
+    """'15m' -> 900.0, '1h' -> 3600.0, '1d' -> 86400.0; None if unreadable."""
+    s = str(interval or "").strip().lower()
+    if len(s) < 2 or s[-1] not in _INTERVAL_UNIT_S or not s[:-1].isdigit():
+        return None
+    return int(s[:-1]) * _INTERVAL_UNIT_S[s[-1]]
+
+
+def horizon_wait_reason(row: Mapping, delay_record: Optional[Mapping]) -> Optional[str]:
+    """CL-815: the declared-horizon rule (addendum 665) for one judged row, read
+    from the verdict `runtime/execution_delay.horizon_rule_state` already writes
+    into the delay record. The reason a sub-hour cell may not go toward T2, or
+    None.
+
+    * A bar over an hour: the rule does not apply (None). A row with no
+      interval is daily, the estate's reading (`get("interval") or "1d"`).
+    * WAITS_ON_EXECUTION (a leg measured SLOW, or UNMEASURED): the cell WAITS
+      ON FASTER EXECUTION. Unlike R-CL517-2's wait (`delay_wait_reason`), this
+      one does NOT lift when the delay is measured; it lifts when it is FAST
+      or between the lines.
+    * HORIZON_RULE_APPLIES (both legs FAST): the 60-minute line applies. Self-
+      resolved, PROVISIONAL (R-CL815-1): a cell's declared horizon is its BAR,
+      the only horizon a judged row declares; a bar under 60 minutes is a sub-
+      hour horizon, which addendum 665 rules WAITING ON FINER DATA.
+    * JUDGED_AT_MEASURED_DELAY (R-F63-2, ratified addendum 683): None.
+    * No record, no state for the venue, or a verdict word this reader does not
+      know: it waits. An unread state is not a fast one (R-F63-3's own rule)."""
+    interval = str(row.get("interval") or "1d")
+    bar_s = interval_seconds(interval)
+    if bar_s is None:
+        return (f"WAITS ON FASTER EXECUTION (addendum 665): interval {interval!r} is "
+                f"unreadable, so the declared-horizon rule cannot be ruled out")
+    if bar_s > HORIZON_RULE_MAX_BAR_S:
+        return None
+    from adaptive_apex.runtime import execution_delay as _ed
+    venue = venue_of_symbol(str(row.get("instrument") or ""))
+    state = ((delay_record or {}).get("horizon_rule") or {}).get(venue or "?") \
+        if isinstance(delay_record, Mapping) else None
+    verdict = state.get("verdict") if isinstance(state, Mapping) else None
+    as_of = (delay_record or {}).get("as_of", "?") if isinstance(delay_record, Mapping) else "?"
+    if verdict == _ed.JUDGED_AT_MEASURED_DELAY:
+        return None
+    if verdict == _ed.HORIZON_RULE_APPLIES:
+        if bar_s < DECLARED_HORIZON_S:
+            return (f"WAITING ON FINER DATA (addendum 665): {venue} executes FAST, and a "
+                    f"{interval} cell's horizon is its bar, under the provisional "
+                    f"{DECLARED_HORIZON_S / 60:.0f}-minute line (R-CL815-1); record as of {as_of}")
+        return None
+    legs = (state or {}).get("legs") if isinstance(state, Mapping) else None
+    return (f"WAITS ON FASTER EXECUTION (addendum 665): a {interval} cell on {venue}, "
+            f"whose declared-horizon verdict reads {verdict or 'NO RECORD'}"
+            f"{f' (legs {dict(legs)})' if isinstance(legs, Mapping) else ''}; record as of {as_of}")
+
+
 def bound_rejudges_due(rows: Sequence[Mapping], delay_record: Optional[Mapping]
                        ) -> List[dict]:
     """R-CL517-2 (iv): the judged rows priced under the bound whose venue now
