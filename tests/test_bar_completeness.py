@@ -100,7 +100,7 @@ def test_a_bar_closing_exactly_at_the_moment_is_admissible():
     assert r.trusted_bars == 10
 
 
-@pytest.mark.parametrize("symbol", ["000270.KO", "ABBN.SW", "7203.TSE",
+@pytest.mark.parametrize("symbol", ["ASML.AS", "ABBN.SW", "7203.TSE",
                                     "D05.SG"])
 def test_an_unregistered_venue_withholds_the_final_bar_however_old(symbol):
     """THE CONSERVATIVE READING, quoted rather than re-decided (the R-TB-4
@@ -113,6 +113,11 @@ def test_an_unregistered_venue_withholds_the_final_bar_however_old(symbol):
     addendum 768) that the first three, with `.TO`, be REGISTERED, so they no
     longer exemplify an unregistered venue; the examples are now venues that
     remain unregistered. The assertion and its principle are unchanged.
+
+    *Dated note 2026-11-19 (F43 / CL-62, session A1):* `.KO` is now
+    REGISTERED to `krx` (Hussain ruled (a), ledger note fe8a297e), so
+    `000270.KO` is replaced by `ASML.AS`, a venue the same ruling keeps on the
+    withhold. The assertion and its principle are unchanged.
 
     The permissive alternative is to trust the whole series because the
     series is old. Time cannot cure an absence of EVIDENCE, and 151 of the
@@ -203,7 +208,10 @@ def test_venue_for_returns_none_rather_than_guessing():
     assert bc.venue_for("0700.HK") == "hkex"
     assert bc.venue_for("BHP.AU") == "asx"
     assert bc.venue_for("AEM.TO") == "tsx"
-    for unknown in ("000270.KO", "ABBN.SW", "7203.TSE", "D05.SG"):
+    # Dated note 2026-11-19 (F43 / CL-62): .KO registered to krx on Hussain's
+    # ruling (ledger note fe8a297e); ASML.AS replaces it as an unknown.
+    assert bc.venue_for("000270.KO") == "krx"
+    for unknown in ("ASML.AS", "ABBN.SW", "7203.TSE", "D05.SG"):
         assert bc.venue_for(unknown) is None, (
             f"{unknown} resolved to a venue; defaulting an unregistered "
             "venue to a registered one is the inference this module "

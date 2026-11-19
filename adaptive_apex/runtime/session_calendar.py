@@ -288,6 +288,18 @@ KNOWN_GAPS_TSX = (
     "Good Friday is not implemented (movable). TSX IS closed and this "
     "calendar will report OPEN.",
 )
+KNOWN_GAPS_KRX = (
+    "Public holidays are NOT implemented (several are lunar). This calendar "
+    "reports OPEN on them; no daily bar is dated on a closed day, so a bar's "
+    "completeness is unaffected.",
+    "31 December (no trading) and the first trading day's 10:00 open are not "
+    "implemented.",
+    "The CSAT (college entrance exam) day, when the news reports the session "
+    "shifted one hour later (C sources), is NOT implemented: RULED a known gap "
+    "(CL-62, Hussain, ledger note fe8a297e). Our vendor's 1h bars show no "
+    "trading after 16:00 KST on any CSAT day 2020-2026, and our fetches land "
+    "after 16:30 KST (research/R-F43-trusted-prefix-residue.md Part 6, 3b).",
+)
 KNOWN_GAPS_FX = (
     "Spot FX has no venue: the session here is the New York 17:00 roll "
     "convention, not an exchange's rule. Holidays are not modelled; thin "
@@ -503,6 +515,22 @@ def build_default_session_calendar() -> SessionCalendar:
                    "09:30-16:00, Market on Close 15:50-16:00, Price Movement "
                    "Extension 16:00-16:10; 24 December 'Closing at 1:00 PM'. "
                    "See KNOWN_GAPS_TSX."),
+        # F43 / CL-62, RULED (a) by Hussain 2026-11-19 (ledger note fe8a297e,
+        # "recommendation takena and yes"): KRX at its published closing-
+        # auction end plus its published random-end bound. The other suffixes
+        # with no calendar (.SW .AS .PA .CO .XETRA) keep addendum 768's
+        # UNDETERMINED withhold. Pages read 2026-11-19.
+        VenueCalendar(
+            venue="krx", timezone="Asia/Seoul",
+            open_time=_dt.time(9, 0), close_time=_dt.time(15, 20),
+            closing_print_end=_dt.time(15, 30, 30),
+            holidays=_no_days, half_days=_no_days,
+            source="KRX trading hours (global.krx.co.kr GLB0606010101T2): "
+                   "'09:00~15:20 : Trading hours', '15:20~15:30 : Closing "
+                   "auction'; GLB0602020202T6: 'Every periodic call auction "
+                   "is closed at the random time that KRX decides within 30 "
+                   "seconds from the closing point', so the closing price is "
+                   "set by 15:30:30. See KNOWN_GAPS_KRX."),
         VenueCalendar(
             venue="fx", timezone="America/New_York",
             open_time=_dt.time(17, 0), close_time=_dt.time(17, 0),

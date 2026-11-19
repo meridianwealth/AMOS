@@ -124,11 +124,17 @@ INTERVAL_SECONDS = {"15m": 900, "1h": 3600, "4h": 14400, "8h": 28800,
 EQUITY_SUFFIX_VENUE = {".US": "ibkr", ".LSE": "lse", ".L": "lse",
                        # F14 / CL-72, ruled 2026-10-16 (addendum 768): each
                        # registered with its exchange's own published hours.
-                       ".HK": "hkex", ".AU": "asx", ".TO": "tsx"}
+                       ".HK": "hkex", ".AU": "asx", ".TO": "tsx",
+                       # F43 / CL-62, RULED (a) 2026-11-19 (ledger note
+                       # fe8a297e): KRX at 15:30:30 Asia/Seoul.
+                       ".KO": "krx"}
 
 #: Spot FX's daily bar closes on the venue the calendar calls "fx" (F14 /
 #: CL-72): a vendor convention registered at its latest measured candidate,
-#: provisional R-F14-1. `.KO` and every other suffix stay UNDETERMINED.
+#: provisional R-F14-1. ~~`.KO` and~~ Every other suffix stays UNDETERMINED.
+#: *(Dated note, 2026-11-19, F43 / CL-62: `.KO` is registered to `krx`,
+#: RULED (a), ledger note fe8a297e; `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA`
+#: keep the withhold.)*
 FX_VENUE = "fx"
 
 
