@@ -503,3 +503,51 @@ so it is not parked. Plants owed:
 * GREEN twin: one whose re-check holds is unchanged.
 * Also: a buy-and-hold pass is never re-checked, and a second re-check
   without a fingerprint change is refused.
+
+## BUILD, and R-CL814-2 (provisional): the judge the legacy rows allow, measured (A2, 2026-11-19)
+
+**Built and landed as d4fa5470.** These are listed in the commit's own message: `adaptive_apex/research/convention_recheck.py`, `scripts/run_convention_recheck.py`, the T2 gate's condition (i) `first_tradable_wait_reason`, and `tests/test_cl814_convention_recheck.py` (19 collected, 19 passed). The 12 live legacy single-rule passes now wait at T2 until re-checked. S-BG-7903 has been VOID since step 1, which is why there are 12, not 13. **The counted `--run` has NOT been run.**
+
+**The finding that made seam 2 unbuildable as written (measured on the live `bg_passes.jsonl`):** all 13 legacy pass rows carry no `data` block (no F29 consumed identity), no `cost`, no `judged_object` and no `f28`. CL-520's route re-judges on exactly those, so it cannot run on these rows. The re-check is therefore the loop's own `judge_survivor` in its LEGACY configuration (PROVISIONAL R-CL814-2):
+* the candidate object at the params frozen at T0;
+* `fold_select=None` and `order_charge=None`;
+* the series and registry cost as prepared today;
+* the plan fixed before the look (`convention_recheck.worst_convention`);
+* counted as the R-CL520-1 second look (a spawn in the live KC4 pool, `BOUND_REJUDGE` kind).
+
+**THE BREAK-TEST (derived from data: an UNCOUNTED dry run on a scratch copy of `data/trials/kc4_pool.jsonl` and scratch stores, with the live tree's loop code; the harness lives only in the session scratchpad).** All 12 were run twice: at the plan as built (EXEC) and at the decision close (SAME), through the same judge on the same day.
+
+| strategy | SAME (today's judge) | EXEC (as built) | KC4 p SAME / EXEC | holdout bar Sharpe SAME / EXEC |
+|---|---|---|---|---|
+| S-BG-0238 | FAIL | FAIL (next_open) | 0.0134 / 0.0175 | 0.0569 / 0.0526 |
+| S-BG-0239 | FAIL | FAIL (next_open) | 0.0122 / 0.0517 | 0.0372 / 0.0399 |
+| S-BG-7669 | FAIL | FAIL (next_close) | 0.0607 / 0.0614 | 0.0178 / -0.0040 |
+| **S-BG-7685** | **PASS** | **FAIL** (next_close) | 0.0011 / 0.0200 | 0.0579 / 0.0548 |
+| S-BG-8878 | FAIL | FAIL (next_close) | 0.0545 / 0.0827 | 0.0352 / 0.0269 |
+| S-BG-10385 | FAIL | FAIL (next_close) | 0.0734 / 0.0936 | 0.0470 / 0.0418 |
+| **S-BG-10696** | **PASS** | **FAIL** (next_close) | 0.0001 / 0.0002 | 0.0434 / 0.0481 |
+| S-BG-10924 | FAIL | FAIL (next_open) | 0.1686 / 0.3712 | 0.0149 / 0.0442 |
+| S-BG-11265 | PASS | PASS (next_open) | 0.0008 / 0.0011 | 0.0446 / 0.0475 |
+| S-BG-12567 | FAIL | FAIL (next_close) | 0.0092 / 0.0020 | 0.0335 / 0.0311 |
+| S-BG-14325 | FAIL | FAIL (next_open) | 0.0818 / 0.1225 | 0.0606 / 0.0627 |
+| S-BG-15164 | FAIL | FAIL (next_close) | 0.0621 / 0.0703 | 0.0387 / 0.0162 |
+
+(The Sharpe columns are the judged row's `fill_convention` readings. In the SAME arm the EXEC column is the twin's next close.)
+
+**What it shows:**
+* **As built, the re-check holds 11 of 12, and 9 of those 11 fail TODAY'S judge at the decision close itself.** Every row reads effective_trials 16,720 to 16,726, against 2 to 5 on its legacy row. The failing doors include sample_sufficiency, cost_speed_limit, kc1, kc2 and kc3, all added or changed since August and September.
+* Those 9 holds are not addendum 665's case (*"passes at the decision price but fails at the first price we could really have traded"*). They wait for reasons the fill does not cause, and the only route out is a moved series. That is close to O2, which step 3 ruled out as a refusal 665 forbids.
+* **Only 2 of 12 are 665's case:** S-BG-7685 and S-BG-10696 pass at the decision close and fail at the executable fill under the same judge. One (S-BG-11265) passes both. S-BG-10696 fails on its doors, not on KC4: p is 0.0002 at the fill.
+
+**RECOMMENDATION (for the assistant, provisional R-CL814-2):** the ATTRIBUTABLE PAIR.
+* Each legacy pass is judged twice, through the same legacy-configured judge on the same day: at the decision close and at the worst executable convention. Both are counted, so 24 trials join a pool of 235,113; expected_bar_change is negligible, as step 4 computed for 13.
+* It WAITS only when the decision close PASSES and the fill FAILS.
+* A pass that fails both is the judge's drift, not the fill. R-CL814-1 leaves it to the existing gates, as O1 does.
+* On today's stores this holds 2 (S-BG-7685, S-BG-10696).
+
+Its breaks:
+* (i) Two reads of the same holdout. They are hold-only, so neither can create a pass.
+* (ii) It is not the "one look" the ruling's text says. That is why it goes to the assistant and is not self-applied.
+* (iii) A drift that fails both arms leaves 665 unchecked for that pass, until a judge that passes it at the decision close exists.
+
+The alternative is to run as built (holds 11), named above.
