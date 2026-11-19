@@ -4,7 +4,7 @@ Session A11, worktree wt-A11, 2026-11-19. Cluster F14-VENDOR-FETCH-AND-TIME (row
 CL-856, CL-858). Sent out by Hussain's word in ledger note fe8a297e: *"the lookahead-and-latency
 design research ... as a four-step investigation; no rule of it is ruled by this note."*
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Four steps, one commit each: (1) break every rule ALONE on our stores, (2) research at each break,
 full text and graded, (3) refine and recommend, (4) pre-register, then simulate. **Step 1 landed as d4a93269. Step 2 is added below it in its own commit. Neither carries a
@@ -453,3 +453,102 @@ instant** (rule 8 without re-opening addendum 1129; B8.3).
 | O-C name a stale decision bar | already counted indirectly through the delay record | 0 orders, never exercised |
 | O-D arrival from the vintage log | daily, hours resolution | sub-day resolution; training vendor only |
 | O-E live-read against vendor bar | nothing measured | no store to test on |
+
+## Step 3 — refine, and the recommendation with its reasons (BEFORE any pre-registration)
+
+Nothing below is ruled. Each recommendation is an ask that step 4 must first fail to overturn.
+
+### 3.1 What the eight rules reduce to
+
+Steps 1, 2 and 1b sort the eight into four kinds.
+
+- **Already built or already ruled; adopt nothing new.** Rule 4 (addendum 768 and CL-62 rule the
+  equity half; no venue stamp exists to prefer for 3,117 series). Rule 7 (delayed fills are built for
+  sub-day cells and wait on a measured delay; a daily decision fills at the next close).
+- **Conflicts with a settled ruling.** Rule 8 against addendum 1129. Not recommended. O-E is its
+  honest remainder and is an experiment (grade E), with no store to test it on yet.
+- **True, and moving nothing today.** Rule 2. On our stores no decision is filled before its
+  reader's bar could have arrived (1b, O-B). The risk is a future cell, not a past verdict.
+- **Missing, and cheap where it is feasible.** Rules 1, 3 and 5 are one gap seen three ways: the
+  estate does not RECORD what it was served and when, at a grain a later check can use. Rule 6's
+  open part (arrival) is the same gap at the live send.
+
+### 3.2 The recommendations
+
+**R-F14L-1 — keep what a fetch replaces, on daily and ohlcv files only (O-A).** When a fetch
+changes bars already served, the replaced year blocks are kept beside the vintage row that records
+the change; a `SAME` fetch keeps nothing. Intraday files are excluded until a per-row design is costed.
+- Reasons: the vendor changed served bars on 333 US daily series in 35 days (step 1) and today no
+  value a past decision read can be rebuilt; S1 and S2 (A) show restated data moves measured
+  effects; the cost is about 20 MB a day against 52 GB for the intraday half, which is why that
+  half is cut.
+- Known limits: forward only; S7's contrary reading (restatement often moves magnitude, not
+  conclusion) means its value to a VERDICT is unproven. It is recommended as a record, at a
+  record's price, not as a gate.
+
+**R-F14L-2 — the vintage log keeps the newest bar's full stamp, and EODHD's arrival is summarised
+from it by the existing `publication_lag` reader (O-D).** No new writer, no new store.
+- Reasons: the log is the only arrival record with volume (330,371 rows against 30 and 80), and
+  one truncation (`[:10]`) is what stops it bounding an intraday bar; B5.2 forbids a fourth writer.
+- Known limits: hours of resolution at two to six fetches a day; the training vendor only.
+
+**R-F14L-3 — an arrival invariant on the replay's cut, not a re-judging (rule 2 as O-B).** For
+each judged cell, the fill's instant must be at or after the bar's source close PLUS the arrival
+bound of the source its LIVE reader would use, the bound taken as the distribution-free upper
+bound the delay record already uses (`execution_delay.quantile_upper_bound`). A cell that fails
+is REPORTED with the reader and the shortfall; an UNMEASURED source fails as unmeasured, never as
+zero. It gates nothing until ruled to.
+- Reasons: S5 puts the observation clock with the reader, which answers B2.2; S4 gives the
+  convention (a bound beyond the tail); it binds nowhere today (O-B), so adopting it re-judges
+  nothing, and it turns "no cell fills inside its reader's arrival tail" from a fact nobody checks
+  into one that is checked on every judgement.
+- What the mechanism does that no check requires (R3): it names the READER a verdict assumes. No
+  record carries that today.
+- Known limits: a 35-day estimate, censored by our own fetch times; S5's *"sometimes too fast"*.
+
+**R-F14L-4 — no new latency gate; the live daily send names a stale decision bar (rule 6 as O-C).**
+The send records whether the bar it decided on is the newest bar whose session had closed, and the
+delay record reports "late vendor" apart from "slow venue".
+- Reasons: (f) and (g) are the gate (B6.2); CL-762 overturned a per-strategy budget (B6.4); no
+  source describes a latency budget for bar strategies (step 2, point 1); the only uncounted leg is
+  arrival, and 1b showed it is counted indirectly but cannot be told apart.
+- Known limits: 0 orders exist, so it cannot be measured on the stores, only planted.
+
+**Not recommended:** rule 8 as worded; a second latency gate; any per-strategy delay budget; any
+re-judging of past verdicts on an imputed arrival (B2.1: an imputed stamp for 9,264 of AMD's 9,288
+bars would be a number chosen a priori dressed as a measurement).
+
+**F14's own rows, where the mechanism is the same.**
+- CL-856 (aux rows carry no availability time) is rule 1's gap on the aux store. R-F14L-3's
+  invariant would cover it only if each aux family declared a reader and an arrival bound; that is
+  the same mechanism and is carried into step 4 as a world, not assumed.
+- CL-787 (nothing calls `vendor_slo`), CL-811 and CL-858 (the breadth cache has no refresh) are
+  not the same mechanism. They stay their own builds.
+
+### 3.3 What step 4 must be able to overturn
+
+Step 4 is a fresh pre-registration, committed before any gate code. Its worlds are drawn from the
+measured arrival curves of step 1 and the fetch cadence of 1b. It must be able to FALSIFY, not rank.
+
+- **R-F14L-3, the invariant.** Plants: a daily cell filled an hour after the close from a reader
+  whose bar needs 1.79 h; a same-close cell; an aux-fed cell whose value is published the next
+  morning (CL-856); a cell whose reader is unmeasured. Healthy twins: next-close daily; sub-day on a
+  broker reader. It is overturned if it misses a plant, or if it refuses healthy cells at a rate
+  the pre-registration fixes in advance, when the bound is estimated from only 35 days of fetches
+  at our cadence (the S5 failure, simulated: true arrival tails longer than the estimate).
+- **R-F14L-2, arrival from the log.** Overturned if, at two to six fetches a day, the bound it
+  yields under-covers the true tail more often than the pre-registered rate. This is the test of
+  whether the log is a usable arrival measurement at all, and it can fail.
+- **R-F14L-1, store on change.** Overturned if a replay rebuilt from kept blocks does not
+  reproduce the series as served on a planted restatement, or if the kept bytes on a world drawn
+  from the measured change rates exceed the pre-registered budget.
+- **R-F14L-4, the stale bar's name.** Overturned if the named reading cannot separate a late vendor
+  from a slow venue on planted journals.
+- Scenarios the research named that the worlds must include: late data behind the bound (S5), a
+  restated value after first use (S2), a producer's method change (S3), and the contrary case where
+  none of it moves a verdict (S7, S8), which must read as "moves nothing" and not as a pass.
+- The pre-adoption checklist, to be answered in step 4: reused holdout (none is read), hindsight
+  labels (the arrival bound is estimated on data before the cells it checks), small N per cell
+  (Australia 653 fetches), uncounted trials, cost differences (none charged), a settled ruling
+  re-opened (1129: no), an existing module duplicated (`publication_lag`, `bar_refresh`,
+  `execution_delay`, (f) and (g): each is reused, none rebuilt).
