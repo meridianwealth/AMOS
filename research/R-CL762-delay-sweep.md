@@ -208,3 +208,99 @@ docstring carries the full design. In summary:
   of 150 replications. `DIAL_RULE` in the module is set to whatever the gate chooses. Its
   value at commit time (isotonic) was the a-priori favourite, written before any run, and
   I2 fails if the gate disagrees.
+
+## Simulation results (run after 301ccc55; artifact `artifacts/mc_cl762_delay_sweep.json`)
+
+| seed | first_point worst late / early | isotonic worst late / early | lower_band worst late / early | chosen | note |
+|---|---|---|---|---|---|
+| 762 (fixed) | 0.347 / 0.560 | 0.467 / 0.460 | 0.080 / 0.867 | lower_band | NO RULE MEETS THE EARLY CAP |
+| 20261119 (fixed) | 0.380 / 0.547 | 0.493 / 0.420 | 0.100 / 0.900 | lower_band | NO RULE MEETS THE EARLY CAP |
+| 4417 (fresh) | 0.347 / 0.553 | 0.453 / 0.453 | 0.093 / 0.880 | lower_band | NO RULE MEETS THE EARLY CAP |
+
+- I1 GREEN on every seed: 0 of 1,500 dials are None where the truth crosses.
+- The plant (`--plant-legacy`, seed 762) reads I1 RED, with 1,200 of 1,500 None.
+- I3 GREEN: every repeat reproduces.
+- **I2 RED as committed.** The gate's code requires the cap to be met. The
+  pre-registered fallback chose `lower_band_crossing` on all three seeds, and
+  `DIAL_RULE` is set to it. The a-priori `isotonic` is struck in the module,
+  not deleted. Nothing in the gate was changed after the run (R3), so its
+  verdict stays RED. That RED is the finding.
+
+**THE FINDING.** At 40 to 120 round trips, which is the T1 population's range
+(22 to 352 trips), no reading of a single strategy's delay curve places the
+crossing within one bar of the truth both ways.
+
+- Point and isotonic readings are late 27% to 49% of the time.
+- The lower band is late at most 10% of the time, but early 78% to 90% of the
+  time.
+
+This is the contrary source's argument measured on our shipped path: Huang et
+al., that a per-asset effect sits inside its own noise band. So the recorded
+dial is an EARLY bound, and the basis says so in words. It errs toward a false
+latency review, which is cheap, and away from a false retire, which is costly.
+
+## Break-test before adopting (drill step 14)
+
+1. **Reused holdout.** None. The sweep reads development dates only; the
+   holdout is never touched.
+2. **Hindsight labels.** None. The positions are the judge's causal walk
+   (`_StepView`).
+3. **Small N per cell.** This IS the finding, and it is not fixed by tuning.
+   The dial is labelled an early bound, and the whole curve with its standard
+   errors is kept so that a reader can see the band.
+4. **Uncounted trials.** The K+1 re-reads select nothing and reach no verdict,
+   so they are not trials. If the dial is ever made a T2 gate, which is
+   Hussain's call, the re-reads would count (Bailey et al.). That is stated
+   for the ruling.
+5. **Cost differences.**
+   - The judge's `cost` (log, per round trip) is compared with capture in the
+     same units.
+   - A delay re-times the turns and does not add any, so the cost is the same
+     at every k.
+   - The k = 0 point is the cost dial's own statistic on the sweep's dates.
+     A test pins this.
+6. **A settled ruling it re-opens.** None:
+   - R-CL-12's five dials are filled, not changed;
+   - R-CL476-1's judge fill is unchanged (the sweep reads closes and records
+     only);
+   - no gate is added.
+7. **An existing module it duplicates.** None.
+   - `fill_convention.sensitivity` reads ONE delayed point, as a holdout
+     Sharpe shift.
+   - `fold_refit.capture_per_trip` is REUSED, not copied.
+
+**What breaks and is not fixed: the iid standard error.** Under overlapping
+holds it understates the true error (Lo 2002), so the 1-se band is narrower
+than one true standard error and the bound is less early than labelled. This
+is recorded as a limitation and is a candidate for the Ledoit-Wolf bootstrap
+if the dial is ever ruled into a gate.
+
+**Scenarios the research covered.** The simulation covers:
+- bid-ask bounce: S4 is non-monotone;
+- persistence followed by partial reversal: S4;
+- no decay: S3.
+
+It does NOT cover heavy-tailed bar noise (Ledoit-Wolf's concern), because the
+noise is Gaussian. That is recorded as a limitation and not simulated in this
+build.
+
+## Triangulation
+
+- **Code (what runs).** Before this build no re-timing existed. Now
+  `delay_sweep.record` runs inside `judge_survivor`, and its result is recorded
+  in F28 and read by `forward_intake.profiles_from_passes`. A test pins that.
+- **Vault (what was ruled).** R-CL-12's five dials, and the row's own
+  instruction that a gate is Hussain's call.
+- **Research (what is known).** A-grade sources show non-monotone, noisy
+  curves, and the contrary source shows per-asset effects inside noise. The
+  simulation reproduces the contrary on our path.
+- **Where they disagree.** The vault's dial presumes one well-placed crossing,
+  and the measurement says one strategy's crossing cannot be placed within a
+  bar both ways at our trade counts. This is reconciled as an early bound plus
+  the full curve, not a point dial.
+
+**Agreement:** code, vault and research agree the gap was real and that the
+dial is a record, not a gate. They DISAGREE on whether a single crossing delay
+is estimable: the simulation (D) sides with the contrary A source. The dial
+ships as a labelled one-standard-error early bound, and the rule choice is a
+provisional for Hussain.

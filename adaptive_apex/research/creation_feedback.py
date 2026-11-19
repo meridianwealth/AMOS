@@ -378,16 +378,30 @@ def prior_order(cells: Sequence[Mapping], targeting_rows: Sequence[Mapping]
 
 # ----------------------------------------------------------- F28 profile
 
-def f28_block(*, capture_per_trip_bps: Optional[float], g1_doors) -> dict:
+def f28_block(*, capture_per_trip_bps: Optional[float], g1_doors,
+              delay: Optional[Mapping] = None) -> dict:
     """The five-dial profile AT JUDGEMENT, persisted so the decay monitor
     can ever route (addendum 301 cut 4: no profile was ever recorded).
-    None where a dial was never measured — the router skips it BY NAME."""
+    None where a dial was never measured — the router skips it BY NAME.
+
+    `delay` (F196 / CL-762) is `delay_sweep.record`'s block: its dial is
+    the delay, in bars, at which gross capture per trip meets the round-trip
+    cost. Absent or UNMEASURED, the dial stays None with the reason."""
+    _d = delay if isinstance(delay, Mapping) else None
+    _dial = _num(_d.get("dial_bars")) if _d else None
+    if _d is None:
+        _dbasis = "never measured: no delay sweep was run for this row"
+    elif _dial is None:
+        _dbasis = ("delay sweep UNMEASURED: "
+                   + str(_d.get("reason") or "no reason given"))[:200]
+    else:
+        _dbasis = str(_d.get("basis"))
     by = {d.name: d for d in g1_doors}
     lag = by.get("regime_lag")
     dd = by.get("drawdown_envelope")
     return {
         "cost_dial_bps": capture_per_trip_bps,
-        "delay_dial_bars": None,
+        "delay_dial_bars": _dial,
         "parameter_dial_steps": None,
         "regime_lag_dial_bars": _num(getattr(lag, "threshold", None)),
         "bad_luck_dial_drawdown": _num(getattr(dd, "value", None)),
@@ -395,11 +409,12 @@ def f28_block(*, capture_per_trip_bps: Optional[float], g1_doors) -> dict:
             "cost": ("gross capture per round trip on the dev window, bps: "
                      "the cost at which net capture is zero"
                      if capture_per_trip_bps is not None else "not supplied"),
-            "delay": "never measured: no delay sweep exists (declared)",
+            "delay": _dbasis,
             "parameter": "plateau is pass/fail only; no step count (declared)",
             "regime_lag": "the lag door's threshold: median holding period",
             "bad_luck": "the drawdown door's value: resampled p95 envelope",
         },
+        "delay_sweep": _d,
     }
 
 

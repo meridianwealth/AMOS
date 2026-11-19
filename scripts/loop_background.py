@@ -2838,8 +2838,24 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # F02 / CL-02 (addendum 622): the bad-luck dial reads the RETIRED
     # drawdown record — still computed, never gating — so F28 keeps R-CL-12's
     # fifth dial. ~~`g1_doors=g1.doors`~~ alone would have dropped it.
+    # F196 / CL-762: the delay sweep, RECORDED in F28 and never read by
+    # `final` above. The cited candidate's own walk, the development dates,
+    # the cost dial's one statistic at each delay; never raises.
+    from adaptive_apex.research import delay_sweep as _dsw
+    try:
+        _delay = _dsw.record(
+            series, _dsw.walk(rs.SINGLE[family], series, candidate,
+                              rs.WARMUP, view=_StepView),
+            [d for d, _ in dated[:dev_n]], warmup=rs.WARMUP,
+            trips_per_bar=trips, cost=cost, interval=interval,
+            object_note=("the cited grid point's walk; the station averages "
+                         "the grid" if _sb is not None else ""))
+    except Exception as exc:                            # noqa: BLE001
+        _delay = {"state": "UNMEASURED", "dial_bars": None, "gates": False,
+                  "reason": f"{type(exc).__name__}: {str(exc)[:200]}"}
     f28 = cf.f28_block(capture_per_trip_bps=capture_per_trip_bps,
-                       g1_doors=tuple(g1.doors) + tuple(g1.retired_doors))
+                       g1_doors=tuple(g1.doors) + tuple(g1.retired_doors),
+                       delay=_delay)
     regime_is = cf.regime_weights(
         cf.regime_returns_from(labels, dated[:dev_n]), window_kind="in_sample")
     fade = (_fade_report() or {}).get(family)

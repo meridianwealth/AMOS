@@ -67,9 +67,15 @@ LOWER_BAND = "lower_band_crossing"
 RULES = (POINT, ISOTONIC, LOWER_BAND)
 
 #: The dial rule in force. Set from the pre-registered gate's verdict
-#: (`scripts/mc_cl762_delay_sweep.py`, pre-registration in
+#: (`scripts/mc_cl762_delay_sweep.py`, pre-registration 301ccc55 in
 #: `research/R-CL762-delay-sweep.md`); provisional until Hussain rules.
-DIAL_RULE = ISOTONIC
+#: ~~ISOTONIC~~ (the a-priori favourite, written before any run). The gate's
+#: first run (seeds 762 and 20261119) found NO rule meets the 0.25 early cap;
+#: by the pre-registered fallback the lowest worst-late rule is chosen, and
+#: that is LOWER_BAND on both seeds (worst late 0.08 / 0.10; early up to 0.90).
+#: So the dial is a ONE-STANDARD-ERROR EARLY bound: the delay by which net
+#: capture may already be gone, never a point estimate of where it is.
+DIAL_RULE = LOWER_BAND
 
 #: The band of LOWER_BAND, in standard errors. CHOSEN A PRIORI (one standard
 #: error, the materiality line `fill_convention.MATERIAL_SE` uses).
@@ -212,6 +218,9 @@ def record(series: Sequence, posmap: Mapping[int, object],
     basis = (f"delay sweep 0..{k_max} bars on the development dates: the "
              f"delay at which gross capture per trip meets the round-trip "
              f"cost, rule {d['rule']}")
+    if d["rule"] == LOWER_BAND:
+        basis += (f" (capture less {BAND_SE:g} iid se: an EARLY bound, not a "
+                  "point estimate)")
     if d["censored"]:
         basis += (f"; never met within {k_max} bars, so {k_max} is a LOWER "
                   "bound")
