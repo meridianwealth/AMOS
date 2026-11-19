@@ -315,3 +315,52 @@ from the break above). Pre-registered before any after-window value of it is see
   co-interventions. On this estate, every M2 step is named in the drill that both CLAUDE.md versions
   point to, so no M2 step is known to be unaffected by the split. No control outcome is available on
   these stores.
+
+## Step 3 — refine (2026-11-19). The options as refined; the recommendation follows the break-test of the new ones
+
+Steps 1 and 2 leave three honest shapes. Two of them carry elements no earlier option had, so by the
+method they go back to step 1 and are broken on the stores in their own commit before any recommendation
+is stated.
+
+**R-A. Close now, honest (O1 refined).** CL-693 closes. R-CL693-1 is corrected by a dated note. The
+correction says:
+- *Tokens:* ANSWERED. First-call prompt -38%, per-call cache-read -34% (uncensored, 1239 D1). The split
+  did what it was ruled for, which was cost.
+- *Behaviour:* UNANSWERED BY THIS DESIGN. It is not "no change", and it is not "no detectable change"
+  without its caveats. Each M2 value of the first read is recorded with three things:
+  - its interval and its smallest detectable change (19 to 27 points at the first read);
+  - the exposure confound: the share submitting a close fell from 82% to 56%, which moves
+    `never handoff_check` by about +18 points with no change in behaviour (step 1);
+  - the before window's own non-constancy: `handoff_check`'s rule moved on 11-06 and 11-11.
+- *M1:* unread. Its placebo has 1 session, so the shipped rule can never score it.
+- *The placebo:* reads a regime change, not noise. Measured: +34 on `handoff_check`, -67 on `build_method`.
+- *Cause:* only a concurrent control can test it (O5). That is RP-BUILD-1's replay, already before Hussain
+  as its sandbox gap. This row asks for nothing new there.
+- *Reopen triggers kept from R-CL693-1:* a fault whose route names a rule now carried only in
+  `CLAUDE_DETAIL.md` or `POINTERS.md`, or the section 6 replay commissioned.
+
+**R-B. One fresh confirmatory read** (O3 and O6 refined by Gelman and Loken's *"second ... purely
+confirmatory with its own preregistered protocol"*). Pre-registered now:
+- *Sample:* only after sessions never read. The 42 of the first read are excluded.
+- *Measure:* each M2 step's skip rate among sessions that submitted a close (O6). Reported with an
+  assumption-free bound for those who would have submitted either way, in Hazlett et al.'s form.
+- *Judged:* against a margin. **No margin with a basis other than the design exists** (step 2). So R-B
+  needs Hussain to state the smallest harm that matters (FDA's *"clinical judgment"*, Lakens's SESOI), as a
+  ruling, before the read.
+- *When:* read once, at 2026-11-27.
+
+**R-C. Hold CL-693 open until the replay (O5) can run.** The row closes on RP-BUILD-1's replay, and no
+observational read is made in the meantime.
+
+**Dropped at refine:**
+- **O2, the naive re-read:** broken on the placebo, exposure, multiplicity and drift. It is not repairable
+  without becoming R-B.
+- **O4, A4's combination:** carries O2's and O3's breaks together, and it was chosen after the run.
+- **O7:** dropped at step 1.
+
+O2 and O4 stay in the simulation as comparators, so A4's reading can be scored on worlds that hold the
+measured placebo and exposure.
+
+### Step 1 again, for the elements R-B and R-C add (measured on the stores)
+
+See the next section (its own commit).
