@@ -2258,6 +2258,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate verdict that the same code cannot reproduce: it rests on machine
     # load
     "CL-859": "K06",
+    # release gate's compared suite runs without the per-test deadline built
+    # for closes
+    "CL-860": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
