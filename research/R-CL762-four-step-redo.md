@@ -261,3 +261,81 @@ Step 4 is a fresh pre-registration whose worlds are drawn from step 1's measured
 - a non-monotone dip-then-recover curve;
 - no decay;
 - per-asset noise at our trade counts.
+
+## Step 4a — FRESH pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_cl762_redo.py`. It is written AFTER this commit and committed alone, before its first
+run.
+
+**Code under test, pinned by blob:** the gate refuses to run if either blob differs.
+- `adaptive_apex/research/delay_sweep.py` blob `a6a76e09131ccfc8a006d5d69ff11728024c2893`.
+- `adaptive_apex/research/fold_refit.py` blob `bc9ea683e790b29f47523e83c747efdbccd44c8a`.
+
+Every estimate runs through `delay_sweep.curve` and `delay_sweep.dial` with the reading named explicitly.
+`DIAL_RULE` is not read.
+
+**Seeds:**
+- fixed: `7621`, `20261120`;
+- fresh: `4418`. Declared now and run once, after the fixed seeds.
+
+**Readings compared, named in advance; none is added after:**
+- `first_point_crossing`;
+- `isotonic_crossing` (the step-3 recommendation);
+- `lower_band_crossing` (the first attempt's).
+
+**Worlds, drawn from step 1's measured store figures.** The same planted-impulse construction as the first
+attempt: a decision at bar j holds H bars, and plants a drift that decays as phi^(t-j-1). The TRUTH is the
+same code with the noise off. The worlds cross:
+
+- **Trips N** in {20, 60, 130, 260}. These are the stores' quartile-spanning trade counts (17 to 264).
+- **Signal to noise c0/se0** in {1.7, 2.5, 5.0}. These are the stores' minimum, median and maximum. The
+  noise sd is SET per world so that the expected c0/se0 hits the target.
+- **Truth shapes:**
+  - FAST, k* about 1.5;
+  - MID, k* about 5;
+  - SLOW, k* about 12;
+  - NONE: no crossing within 20;
+  - BOUNCE: a one-bar reversal, then decay, k* about 5.
+
+  The shapes are tuned on the noise-free truth only, never on a noisy draw.
+- **Cost** 0.0025 (25 bps, near the stores' median of 21-25).
+- **Holding period** H = 11, the stores' median.
+- **K** = 20 for the readings. K = 10 is also read, for R-CL762-2.
+- **Replications:** 60 per world per seed. That is 60 worlds × 60 = 3,600 sweeps per seed.
+
+**Metrics, per reading per world:**
+- **late** = P(dial ≥ k* + 1). The costly error: the fade routes to retire.
+- **early** = P(dial ≤ k* - 1).
+- **false twin crossing** = P(dial ≤ 1.0 | k* > 2). This fires on EVERY T1 telemetry row, which all read
+  1.0.
+- **censor recall** = P(censored | truth NONE).
+
+**FALSIFICATION of R-CL762-1 (isotonic).** The recommendation is OVERTURNED on the fixed seeds if ANY of
+the following holds:
+- **F-a:** in some world, isotonic's late rate exceeds the point reading's by more than **0.10**.
+- **F-b:** in some world with k* > 2, isotonic's false-twin-crossing rate exceeds **0.05**.
+- **F-c:** isotonic's worst late rate over the worlds with N ≥ 60 exceeds **0.35**. A dial wrong that often
+  in the costly direction is not one to hand `attribute`. If F-c fires, the ask becomes CURVE ONLY at the
+  failing N.
+
+Why these values (chosen a priori):
+- 0.10 is one extra false retire in ten.
+- 0.05 is lower because a false twin crossing repeats on every T1 row, every day.
+- 0.35 is a little worse than one in three. Below N = 60 the per-asset noise of step 2 is expected to defeat
+  any reading, and that is reported, not gated.
+
+**R-CL762-2 (K = 20) is overturned if** isotonic's worst late or worst early rate at K = 20 exceeds its rate
+at K = 10, on the worlds whose k* lies under 10, by more than **0.05**. That would be the many-looks cost of a
+longer sweep outweighing the reduced censoring.
+
+**R-CL762-3 (censored K) is overturned if** isotonic's censor recall at N ≥ 60 is below **0.80**. In that
+case a "survives 20 bars" record would be wrong too often to stand as a bound.
+
+**Confirmation.** The fresh seed must agree on every overturn or stand verdict. A disagreement is recorded as
+UNSTABLE for that criterion and goes to Hussain as such. Nothing is re-tuned.
+
+**Invariants:**
+- I1: the planted legacy F28 block (no sweep) reads None where the truth crosses (RED), and the shipped one
+  reads a number (GREEN).
+- I2: the blob pins match.
+- I3: a repeated seed reproduces every figure.
