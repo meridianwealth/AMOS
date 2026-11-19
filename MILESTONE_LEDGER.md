@@ -108389,3 +108389,45 @@ FILES. `adaptive_apex/governance/red_cause.py` (`HINT_PROBES`, `Cause.seconds`, 
 LEFTOVERS: a wall-time budget on a close's localisation is proposed, not built, and waits on a week of phase lines — `LIMIT — a new number gating CL-611's re-run is Hussain's to set`
 LEFTOVERS: checks T and G remain most of a long close's hours, and this build does not touch them — `LIMIT — CL-560's open ruling on which gates a close runs governs that`
 LEFTOVERS: CL-878's vault register cell (Status DONE) — `LIMIT — the assistant's, per CL-676's ruling item 5`
+
+## Addendum 1354 — F14: the lookahead-and-latency investigation, FOUR STEPS DONE. Eight candidate rules broken alone on our stores, twelve sources read, four asks put to Hussain through amos-assistant, one of them overturned by its own pre-registered simulation. Nothing is ruled and no shipped code changed (session A11, worktree wt-A11, 2026-11-19)
+
+**What was asked.** Ledger note fe8a297e sent the lookahead-and-latency design out *"as a four-step investigation; no rule of it is ruled by this note."* The hand named eight candidate rules. This addendum records the research and the asks. It records no ruling.
+
+**The note and its commits, in strict order, one step each.** `research/R-F14-lookahead-latency.md`.
+- Step 1, d4a93269: each of the eight rules broken ALONE on our stores.
+- Step 2, dccc5138: twelve sources, each downloaded whole and every quote found in the source's own text; eleven candidates listed NOT USED because no full text was obtained.
+- Step 1b, 1219f63b: the five options that refining produced, each broken on the stores before any recommendation.
+- Step 3, 453e5e90: the recommendation and what step 4 must be able to overturn.
+- Step 4a, e8fe8ef3: the pre-registration, before any gate code existed.
+- Step 4b, 1dd85e6d: the gate `scripts/mc_f14_lookahead_latency.py`, committed alone, blob aadc9abc.
+- Step 4c, c46a07b5: the results. Fixed seeds 1411 and 20261119 and fresh seed 9057 agree on every criterion. Nothing was re-tuned.
+
+**What the stores said (measured on this tree, live stores read-only, 2026-11-19).**
+- The store: `data/cache/vintages`, 330,371 fetch rows since 2026-10-16 (`research/measure_f14_latency_arrival.py`, `artifacts/f14_latency_arrival.json`).
+- No engine cuts by when a bar ARRIVED. `adaptive_apex/research/stepping_view.py` cuts by index and `adaptive_apex/replay/aligned_series_replay.py` by a computed close.
+- No decision on today's stores is filled before its reader's bar could have arrived. A US daily bar was late at 0 of 48,781 fetches made 4 h or more after its close; the live sub-day loop reads broker bars measured at 3.65 s and 14.78 s at most. So nothing here re-judges a past verdict.
+- The vendor restates what it served: already-served bars changed on 333 US daily series, 151 FX and 76 crypto in 35 days. The cache is overwritten and the vintage log keeps digests only, so no value a past decision read can be rebuilt.
+- Arrival belongs to the reader, not the bar: the training vendor's US intraday bars were still missing at 4,878 of 5,263 fetches 2 to 4 h after the close, while the broker's arrive in seconds.
+
+**The four asks, as they stand after the simulation. None is ruled.**
+- **R-F14L-1, keep the bars a fetch replaces, on daily and ohlcv files only, forward only.** Measured cost about 20 MB a day (`artifacts/f14_latency_refined.json`); the intraday half would cost about 52 GB in 35 days and is cut. Simulation: 0 of 14,000 as-of rebuilds wrong on each seed; the plant that keeps only the newest year got 4,831 wrong. Recommended.
+- **R-F14L-2, the vintage log keeps the newest bar's full time stamp.** Recommended as a record and as R-F14L-4's input. It passed its coverage criterion (worst 0.970). That criterion was too weak: the same run shows the log is not a usable arrival measurement for any threshold, and the note says so.
+- **R-F14L-3, an arrival check on each judged cell's fill. OVERTURNED as a pass or fail check; by the pre-registration it becomes REPORT ONLY.** A bound read from our own fetch sightings refused every healthy cell at two fetches a day, and where it was tight enough to pass them it missed a 3% late tail in 0.675 to 0.765 of replications. Both statistics failed on all three seeds.
+- **R-F14L-4, no new latency gate; the live daily send names a stale decision bar.** T2 conditions (f) and (g) in `adaptive_apex/testing/promotion_judge.py` already gate delay; CL-762 overturned a per-strategy budget; no source describes a latency budget for bar strategies. Simulation: reading staleness from a calendar was wrong on 2.3% to 2.6% of fresh sends and is overturned; reading it afterwards from a later fetch was wrong on at most 0.1%. Recommended on that reading only.
+
+**Not recommended.** Rule 8, one reader for live and replay, re-opens addendum 1129. Rule 4 is already ruled (addendum 768 and ledger note fe8a297e). Rule 7 is already built for sub-day cells and waits on a measured delay. Re-judging history on an imputed arrival is not proposed.
+
+**A correction made inside the research.** Step 1 said no gate counts a stale decision bar at the live send. Step 1b corrects it: `scripts/t2_live_run.py` writes the decision bar's close to the journal and `adaptive_apex/runtime/execution_delay.py` measures the fill from it, so a stale bar reads as a long delay. It is counted indirectly; what is missing is its name. The step skipped was R4 step 4, who consumes the value.
+
+**Limits.**
+- The simulation tests reference mechanisms inside the gate script. None of the four is built.
+- Fetch instants in the simulation are uniform at random; the estate's real fetches cluster after closes. The note names the reading that would measure the real log and does not score it, because it was not pre-registered.
+- No strategy's Sharpe and no verdict was measured or moved.
+- CL-787, CL-811 and CL-858 are not this mechanism and are unbuilt. CL-856 is the same gap on the aux store and is covered only by two planted rows.
+
+**Proof.** The gate, exit 0 on every run: I1 the storage plant RED as required, I2 blob pins GREEN, I3 a repeated seed reproduces. Records `artifacts/mc_f14_lookahead_latency_fixed.json`, `artifacts/mc_f14_lookahead_latency_fresh.json`, `artifacts/mc_f14_lookahead_latency_plant.json`. No suite test was run, because no shipped code changed.
+
+The four asks are before Hussain through amos-assistant, one at a time. This addendum carries no ruling line; each ruling is recorded when it is given.
+
+FILES. `research/R-F14-lookahead-latency.md`; `research/measure_f14_latency_arrival.py`; `research/measure_f14_latency_exposure.py`; `research/measure_f14_latency_refined.py`; `scripts/mc_f14_lookahead_latency.py`; `artifacts/f14_latency_arrival.json`; `artifacts/f14_latency_exposure.json`; `artifacts/f14_latency_refined.json`; `artifacts/mc_f14_lookahead_latency_fixed.json`; `artifacts/mc_f14_lookahead_latency_fresh.json`; `artifacts/mc_f14_lookahead_latency_plant.json`; `MILESTONE_LEDGER.md` (this addendum).

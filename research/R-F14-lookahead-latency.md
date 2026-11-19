@@ -261,20 +261,20 @@ searched for in that text and read in its surrounding passage. A quote that was 
 source's own text is not used. This is full text obtained and each quoted passage read in context;
 it is not a cover-to-cover reading of each paper, and the scope lines say what was not read.
 
-| # | Source | Grade | Read | Bears on |
+| Grade | # | Source | Read | Bears on |
 |---|---|---|---|---|
-| S1 | Croushore & Stark, "A Real-Time Data Set for Macroeconomists", Philadelphia Fed WP 99-4 (1999); the working paper of the 2001 J. Econometrics article | A | full text obtained; sections I, V, VI read at the quotes | B3, B2.6 |
-| S2 | Ljungqvist, Malloy & Marston, "Rewriting History", J. Finance 64(4), 2009 | A | full text obtained; abstract, introduction read at the quotes | B3.1, B3.2 |
-| S3 | Akey, Robertson & Simutin, "Noisy Factors", working paper (2023/2024) | A-pending (working paper) | full text obtained; introduction read | B3.4 |
-| S4 | Fama & French, "The Cross-Section of Expected Stock Returns", J. Finance 47(2), 1992 | A | full text obtained; section I.A read | B2.1 |
-| S5 | Akidau et al., "The Dataflow Model", PVLDB 8(12), 2015 | B (Google; sells Cloud Dataflow) | full text obtained; sections 1.3, 2.3 read | B2.2, B2.6, rule 1 |
-| S6 | Kulkarni & Michels, "Temporal features in SQL:2011", SIGMOD Record 41(3), 2012 | B (IBM; sells DB2) | full text obtained; section on system-versioned tables read | B3 |
-| S7 | Croushore, "Frontiers of Real-Time Data Analysis", Philadelphia Fed WP 08-4 (2008); a survey | A (secondary) | full text obtained; forecasting section read | CONTRARY, B3 |
-| S8 | Kurth, Eisler, Rej & Bouchaud, "Is Trend Still Your Friend?", arXiv 2607.01550 | B (preprint; two authors at Capital Fund Management, which sells trend funds) | HTML full text; section 4.1 read | CONTRARY, B2.4, B7.2 |
-| S9 | "Generative AI for Stock Selection", arXiv 2602.00196 | E (unreplicated preprint) | HTML full text; sections 3.2, 5.5 and Table 10 read | B2.4, B7.2 |
-| S10 | QuantConnect LEAN documentation, "Timeslices" and "Live Trading Reconciliation" | B (sells a backtest and live-trading platform) | both pages read at the quotes | B2, B7, B8 |
-| S11 | backtrader documentation, "Broker" | C (a tool's own specification; no measurement) | page read at the quote | B2.4 |
-| S12 | Zipline API reference, `BarData.history` | C (a tool's own specification) | passage read | B3.4 |
+| A | S1 | Croushore & Stark, "A Real-Time Data Set for Macroeconomists", Philadelphia Fed WP 99-4 (1999); the working paper of the 2001 J. Econometrics article | full text obtained; sections I, V, VI read at the quotes | B3, B2.6 |
+| A | S2 | Ljungqvist, Malloy & Marston, "Rewriting History", J. Finance 64(4), 2009 | full text obtained; abstract, introduction read at the quotes | B3.1, B3.2 |
+| A-pending | S3 | Akey, Robertson & Simutin, "Noisy Factors", working paper (2023/2024) (working paper) | full text obtained; introduction read | B3.4 |
+| A | S4 | Fama & French, "The Cross-Section of Expected Stock Returns", J. Finance 47(2), 1992 | full text obtained; section I.A read | B2.1 |
+| B | S5 | Akidau et al., "The Dataflow Model", PVLDB 8(12), 2015 (Google; sells Cloud Dataflow) | full text obtained; sections 1.3, 2.3 read | B2.2, B2.6, rule 1 |
+| B | S6 | Kulkarni & Michels, "Temporal features in SQL:2011", SIGMOD Record 41(3), 2012 (IBM; sells DB2) | full text obtained; section on system-versioned tables read | B3 |
+| A | S7 | Croushore, "Frontiers of Real-Time Data Analysis", Philadelphia Fed WP 08-4 (2008); a survey (secondary) | full text obtained; forecasting section read | CONTRARY, B3 |
+| B | S8 | Kurth, Eisler, Rej & Bouchaud, "Is Trend Still Your Friend?", arXiv 2607.01550 (preprint; two authors at Capital Fund Management, which sells trend funds) | HTML full text; section 4.1 read | CONTRARY, B2.4, B7.2 |
+| E | S9 | "Generative AI for Stock Selection", arXiv 2602.00196 (unreplicated preprint) | HTML full text; sections 3.2, 5.5 and Table 10 read | B2.4, B7.2 |
+| B | S10 | QuantConnect LEAN documentation, "Timeslices" and "Live Trading Reconciliation" (sells a backtest and live-trading platform) | both pages read at the quotes | B2, B7, B8 |
+| C | S11 | backtrader documentation, "Broker" (a tool's own specification; no measurement) | page read at the quote | B2.4 |
+| C | S12 | Zipline API reference, `BarData.history` (a tool's own specification) | passage read | B3.4 |
 
 **NOT USED, because not obtained in full text:** Perold (1988); Lo & MacKinlay (1990, already cited
 from its abstract in `contracts/origin_time.py`); Bailey, Borwein, López de Prado & Zhu (2014);
