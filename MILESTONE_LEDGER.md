@@ -108436,3 +108436,21 @@ LEFTOVERS: CL-878's vault register cell (Status DONE) — `LIMIT — the assista
 The four asks are before Hussain through amos-assistant, one at a time. This addendum carries no ruling line; each ruling is recorded when it is given.
 
 FILES. `research/R-F14-lookahead-latency.md`; `research/measure_f14_latency_arrival.py`; `research/measure_f14_latency_exposure.py`; `research/measure_f14_latency_refined.py`; `scripts/mc_f14_lookahead_latency.py`; `artifacts/f14_latency_arrival.json`; `artifacts/f14_latency_exposure.json`; `artifacts/f14_latency_refined.json`; `artifacts/mc_f14_lookahead_latency_fixed.json`; `artifacts/mc_f14_lookahead_latency_fresh.json`; `artifacts/mc_f14_lookahead_latency_plant.json`; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1355 — F29-RESTATED-CACHES#3 handed with NOTHING TO BUILD: its one "open" row, CL-292, is FIXED and folded at HEAD and read OPEN only in the vault working copy, a month-old residue; the line restored to HEAD's bytes, and the mechanism that turned the residue into a hand logged as CL-890 (K05, F160) (session A3, worktree wt-A3; 2026-11-19)
+
+**Asked for.** The dispatcher handed F29-RESTATED-CACHES to A3 at A3's F176 close submit (F176-20261119T160456Z-291), batch B-7 (Hussain, 2026-11-19: "yes"), with rows ['CL-292'].
+
+**What was found (R4, with file and quote).** All three of the cluster's rows are finished at HEAD. CL-120 and CL-292 were folded under addendum 761, and CL-484 under addendum 1033. `adaptive_apex/governance/id_registry.py` carries `"292": "CR-RESTATED-CACHES"`. The committed vault (2d8a7a8) read CL-292's Register row `L68` and Status *"FIXED 2026-10-16 in the same act as logged (commit 8020622 ...)"*. The vault WORKING COPY read Register row an em dash and Status *"OPEN"*, which is the row as first logged on 2026-10-16. Of every CL row, it was the only cell that differed from HEAD. The residue had been reported as a LIMIT twice (the fold blocks at ledger lines 85989 and 106273). Two crash-recovery restores re-applied it (lines 96694 and 100154). The dispatcher reads open rows from the working copy: `adaptive_apex/governance/dispatcher.py` calls `fc.open_rows()`, which is `build_index()` with no argument, by the CL-342 ruling. So the residue became a live hand. The routing stopped at step 4 (who consumes the value), and clause (a) governs: two owners of one cell disagreeing is the finding.
+
+**Done.**
+- The CL-292 line in the vault working copy was restored to HEAD's bytes. Cells 0 to 7 were proved identical first, and cells 8 and 9 were replaced. The line's CR was kept and no other byte changed. A recount reads 0 CL rows differing between the working copy and HEAD. No commit was needed, because HEAD was already right.
+- `tools/handoff_check.py F29-RESTATED-CACHES --no-tests` went from *"BAD R open row(s) ['CL-292']"* and *"BAD B"* to *"ok R every row folded"* and *"ok B board DONE"*.
+- CL-890 was logged through the door: the dispatcher hands a FINISHED cluster when the working copy holds a stale Status cell, and nothing names the disagreement between the two copies. It is class K05 and joins F160-LIVE-DISPATCHER, owned by A5. Vault row 2190d8f7, door lines bf3384bb. `tests/test_health_benchmark.py` `-k every_logged_fault_has_a_class`: 1 collected, 1 passed.
+
+RULINGS: none taken, none needed.
+
+LEFTOVERS: the dispatcher and the close's R and B checks still read the working copy alone, so another stale cell would hand another finished cluster — `CL-890`
+LEFTOVERS: nothing re-syncs or names a working-copy register cell that reverts a committed one, and the crash-recovery restores re-applied this one twice — `CL-890`
+
+FILES. Vault `05-build/open-items.md` (the CL-292 working-copy line, restored to HEAD; the CL-890 row, 2190d8f7); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-890 door lines, bf3384bb); `MILESTONE_LEDGER.md` (this addendum).
