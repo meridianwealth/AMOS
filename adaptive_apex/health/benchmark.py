@@ -2334,6 +2334,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-887": "K03",
     # R-24 simulation leg read from words, not from a run or artifact
     "CL-888": "K05",
+    # two owners of the global stop: the switch file and a config boolean
+    "CL-889": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
