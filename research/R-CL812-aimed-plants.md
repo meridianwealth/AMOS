@@ -170,3 +170,32 @@ extra seed run is declared in the results.
 - If the control copy already reads a family id non-GREEN (a standing false alarm), the family is
   reported FAIL on size, not re-planted until it passes.
 - If H2 has no CLOSED order in the copy, H2 is VOID (not passed), and that is the finding.
+
+## Results of the pre-registered run (2026-11-19, A8; gate code b9a8694d committed BEFORE the run; prereg ba1ecb9f)
+
+`py -3.14 scripts/run_aimed_plants.py --seeds 20261119,20261120 --live <live tree> --run-on 2026-11-19`,
+started 14:40Z, finished ~19:30Z. Control copy: 3,201.7 s, 967 receipts. Rows:
+`artifacts/aimed_plants/history.jsonl` (4 rows). No other seed was run.
+
+| Family | Seed | Planted | target / others / control | Verdict |
+|---|---|---|---|---|
+| ARCH.append_only | 20261119 | data/cache/vintages/VZ_US_daily.jsonl | 0 / 0 / 0, target NOT ASKED | FAIL |
+| ARCH.append_only | 20261120 | data/cache/vintages/9866_HK_15m.jsonl | 0 / 0 / 0, target NOT ASKED | FAIL |
+| H38a.chain | 20261119 | RED for a question of CLOSED WO-2026-09-05-0004 | 0 / 0 / 0, target NOT ASKED | FAIL |
+| H38a.chain | 20261120 | same order (the only CLOSED one with questions) | 0 / 0 / 0, target NOT ASKED | FAIL |
+
+**Both hypotheses FAIL as pre-registered. The finding (R3: a build that does not move the verdict IS the
+finding) is that the AIM was wrong, not that the checks are dead:**
+- H1: the planter drew from every `data/**/*.jsonl`, but the nightly watches only the D/E-class stores
+  (`governance/live_stores.on_disk(..., SNAPSHOT)`, 109 `ARCH.append_only` ids on the live ledger). Both
+  draws were vintage caches the check never asks about. Measured: of the 109 live ids, 1 is a vintage.
+- H2: a CLOSED order is not chained again (WO-2026-09-05-0004's last `H38a.chain` receipt is 2026-09-22),
+  so its id is never asked after the close. This is the mismatch flagged before the run: the code's AMBER
+  is a REMEDIATION_APPLIED order whose symptom returns (`closure_chain.py` ~606-620), not a closed one.
+- Size: 0 control alarms in both families, on the one control copy.
+
+**Not done in this act (R3: nothing about the check changes in the same act as reading its result):**
+the corrected aims are H1' (draw from the watched D/E set) and H2' (an order at REMEDIATION_APPLIED,
+a post-apply RED on one of its questions). They need their OWN pre-registration, committed alone, then
+the planter change, then a new run (~5 h at today's copy speed). `question_proof` reads these rows and,
+correctly, covers no family: FAIL covers nothing.
