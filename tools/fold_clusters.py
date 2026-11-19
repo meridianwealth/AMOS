@@ -856,7 +856,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142", "182", "183", "482", "62", "83", "864"),
+        rows=("142", "182", "183", "482", "62", "83", "864", "873"),
         founded_on=("142",),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,

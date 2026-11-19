@@ -2291,6 +2291,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a worktree landing is refused on any move of the working line during an
     # ~85 s plan, disjoint or not
     "CL-872": "K00:design",
+    # the trusted-prefix fold (bg_trusted_prefix.json) is written every sweep
+    # and read by no health check
+    "CL-873": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
