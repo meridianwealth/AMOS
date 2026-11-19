@@ -4,7 +4,7 @@ Session A11, worktree wt-A11, 2026-11-19. Cluster F14-VENDOR-FETCH-AND-TIME (row
 CL-856, CL-858). Sent out by Hussain's word in ledger note fe8a297e: *"the lookahead-and-latency
 design research ... as a four-step investigation; no rule of it is ruled by this note."*
 
-**Four-step: step 3 of 4**
+Four-step status: all four steps landed (1, 2, 1b, 3, 4a, 4b, 4c); see the end of this note.
 
 Four steps, one commit each: (1) break every rule ALONE on our stores, (2) research at each break,
 full text and graded, (3) refine and recommend, (4) pre-register, then simulate. **Step 1 landed as d4a93269. Step 2 is added below it in its own commit. Neither carries a
@@ -684,3 +684,117 @@ named now:
   value after first use is the CORRECTED world (S2); a producer's method change is BACK_ADJUSTED
   (S3); the contrary case, where nothing moves, is the healthy cells, which must read "not flagged"
   and are counted as such, not as passes of a verdict (S7, S8).
+
+## Step 4c — results (run after 1dd85e6d; nothing re-tuned)
+
+Gate `scripts/mc_f14_lookahead_latency.py`, blob `aadc9abc4e55c1e5628046a48c68e89426d7bdc8`,
+committed alone in 1dd85e6d after the pre-registration e8fe8ef3. Records:
+`artifacts/mc_f14_lookahead_latency_fixed.json` (seeds 1411, 20261119),
+`artifacts/mc_f14_lookahead_latency_fresh.json` (seed 9057),
+`artifacts/mc_f14_lookahead_latency_plant.json` (seed 1411, `--plant-tail-only`).
+
+**Invariants.** I2 blob pins GREEN on every run. I3 GREEN on every seed. I1: the storage plant
+reads F1-a RED, 4,831 of 14,000 rebuilds wrong, as required. The fixed seeds and the fresh seed
+AGREE on every criterion, so nothing is UNSTABLE.
+
+| Criterion | Seed 1411 | Seed 20261119 | Fresh 9057 | Decides |
+|---|---|---|---|---|
+| F1-a: any rebuild differs | no, 0 of 14,000 | no, 0 of 14,000 | no, 0 of 14,000 | R-F14L-1 stands |
+| F1-b: kept bytes above 25 KB per series-day | no, 1.06 KB | no, 1.17 KB | no, 1.10 KB | R-F14L-1 stands |
+| L2: coverage below 0.85 | no, worst 0.971 | no, worst 0.970 | no, worst 0.970 | R-F14L-2 stands by its criterion (see below) |
+| F3-a, p90 bound: a plant missed above 0.05 | FIRES, 0.765 | FIRES, 0.675 | FIRES, 0.71 | R-F14L-3 overturned |
+| F3-b, p90 bound: a healthy cell refused above 0.05 | FIRES, 1.0 | FIRES, 1.0 | FIRES, 1.0 | R-F14L-3 overturned |
+| F3-c, p90 bound: residual above 0.02 | FIRES, 0.030 | FIRES, 0.030 | FIRES, 0.031 | R-F14L-3 overturned |
+| F3-a, max sighting | FIRES, 0.18 | FIRES, 0.225 | FIRES, 0.24 | the fallback statistic fails too |
+| F3-b, max sighting | FIRES, 1.0 | FIRES, 1.0 | FIRES, 1.0 | the fallback statistic fails too |
+| F3-c, max sighting | FIRES, 0.030 | FIRES, 0.030 | FIRES, 0.029 | the fallback statistic fails too |
+| F4-a, `calendar_now` | FIRES, 0.025 false stale | FIRES, 0.026 | FIRES, 0.023 | that reading overturned |
+| F4-a, `retrospective_vintage` | no, 0.001 | no, 0.0005 | no, 0.0005 | R-F14L-4 stands on this reading |
+
+### What the results decide, by the pre-registration's own words
+
+**R-F14L-3 is OVERTURNED under both statistics, so the ask becomes REPORT ONLY**, *"with the
+residual stated and no pass or fail word"*. Why, from seed 1411's worlds:
+
+- **Our own fetch gaps swamp the arrival.** A sighting is the first fetch at or after a bar's
+  arrival. At two fetches a day the bound read from sightings refuses every healthy cell (next
+  close and next open, on a FAST reader whose true tail is 3.75 h) in 0.995 to 1.0 of
+  replications, at 35 days and at 120. At six a day and 35 days it still refuses next open on a
+  FAST reader in 0.42. The bound measures how often WE look, not how late the vendor is.
+- **Where it is tight enough to pass healthy cells it misses the tail.** Six fetches a day over 120
+  days under the p90 bound refuses no healthy FAST cell, and misses the HEAVY plant (3 bars in 100
+  arriving a day or more late) in 0.765 of replications, passing a cell whose true residual is
+  0.030. A p90 statistic cannot see a 3% tail; the pre-registration built the world to test that.
+- **Every other plant was caught in every world**: same close, close plus an hour on a slow
+  reader, the declared aux row, and both UNMEASURED plants (an undeclared aux reader, an
+  under-observed reader) each read flagged in 1.0 of replications.
+- DRIFT (reported, not gated): coverage 0.998 to 1.0, because the bound was already far too wide.
+
+**R-F14L-2 stands by the criterion it was given, and that criterion was too weak.** Coverage never
+fell below 0.970. But coverage only asks whether the bound is high enough; the F3-b result shows
+it is so high it is useless as a threshold. This is a limit of the pre-registration, recorded and
+not repaired here: the log is a sound record of WHEN WE SAW a bar and a poor estimate of when it
+ARRIVED. Its full stamp is still what `retrospective_vintage` needs (below).
+
+**R-F14L-1 stands.** 0 rebuild mismatches in 14,000 on each seed across the located change kinds
+(seed 1411: 670 corrected, 131 back-adjusted, 22 respanned, 3,304 extended, 9,873 same), at about
+1.1 KB per series per day against a 25 KB budget. The plant that keeps only the newest year fails.
+
+**R-F14L-4 stands on `retrospective_vintage` and not on `calendar_now`.** A calendar without a
+holiday table calls a fresh bar stale on 2.3% to 2.6% of fresh sends (every post-holiday morning).
+Reading staleness afterwards, from a later fetch that shows a newer bar already closed at the
+send, was wrong on at most 0.1%. That reading needs R-F14L-2's full stamp, so the two go together.
+
+### The asks, as they now stand (none ruled)
+
+1. **R-F14L-1 (keep what a fetch replaces, daily and ohlcv files):** recommended. Forward only.
+2. **R-F14L-2 (the vintage log keeps the newest bar's full stamp):** recommended as a RECORD, and
+   as the input R-F14L-4 needs. NOT recommended as the arrival measurement for any threshold.
+3. **R-F14L-3 (arrival invariant):** REPORT ONLY. Each judged cell's record names the reader its
+   verdict assumes, its fill offset and that reader's measured arrival, with UNMEASURED said where
+   it is unmeasured. No pass or fail word, no gate.
+4. **R-F14L-4 (name a stale decision bar at the live daily send):** recommended on the
+   retrospective reading only. No new latency gate.
+5. **Rule 8, a per-strategy delay budget, and re-judging history on an imputed arrival:** not
+   recommended (steps 1 and 3).
+
+**A reopener, not built and not asked.** The stores' own "proven late" reading of step 1 (a fetch
+made h hours after a close that did NOT hold the bar) bounds arrival from BELOW and is not inflated
+by fetch gaps. It was not a pre-registered reading, so it is not scored here. An arrival bound for
+a real gate would have to come from that, or from polls aimed at the close as `testing/bar_refresh`
+and `runtime/publication_lag` already do, and would need its own four steps.
+
+### The pre-adoption checklist (FIX_DRILL step 14)
+
+- Reused holdout: none is read by any of this.
+- Hindsight labels: the stale reading is retrospective by design and is used to NAME, never to decide.
+- Small N per cell: Australia's curve rests on 653 fetches; the simulation's 35-day world shows what
+  small N does (the p90 bound equals the maximum at 34 sightings).
+- Uncounted trials: two statistics and two stale readings, all named before the run; nothing added.
+- Cost differences: none charged or changed.
+- A settled ruling re-opened: none. Rule 8 would re-open addendum 1129 and is not recommended.
+- An existing module duplicated: none. `publication_lag`, `bar_refresh`, `execution_delay` and T2
+  conditions (f) and (g) are reused or left as the gate.
+
+### What this did NOT test
+
+- No strategy's Sharpe and no verdict: step 1b found the invariant binds nowhere on today's stores.
+- Fetch instants were uniform at random. The estate's real fetches cluster after closes, so the
+  real log is probably less censored than the simulated one. That is a reason to measure it with
+  the reopener above, not a reason to soften this result.
+- Intraday storage, rule 8's experiment O-E, and CL-856's aux store beyond the two planted rows.
+- CL-787, CL-811 and CL-858 are untouched; they are their own builds in this cluster.
+
+**Agreement:**
+- The stores (steps 1 and 1b), the full-text sources (step 2) and the simulation (step 4) AGREE
+  that the vendor restates served bars and that keeping what a fetch replaces is cheap and exact
+  on daily files (S1, S2, S6; 333 US series in 35 days; 0 mismatches in 14,000 rebuilds).
+- They AGREE that no decision on today's stores is filled before its reader's bar could arrive,
+  and that an arrival estimate is fragile: S5's *"sometimes too fast"* on the source side, and our
+  fetch gaps on ours.
+- They DISAGREE with step 3 on R-F14L-3. Step 3 took the shipped p90 bound over fetch sightings as
+  a usable threshold. The simulation shows it refuses healthy cells at our fetch cadence and
+  misses a 3% tail where it does not. That disagreement is settled by the pre-registered rule, not
+  by re-tuning: REPORT ONLY.
+- The sources DISAGREE with each other on whether a day of delay matters at daily frequency (S8
+  against S9), and nothing here settles it.

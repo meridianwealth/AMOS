@@ -1,0 +1,1413 @@
+{
+ "criteria": {
+  "F1-a": "any as-of rebuild differing from the series served overturns R-F14L-1",
+  "F1-b": "mean kept bytes above 25 KB per series per day overturns R-F14L-1",
+  "F3-a": "a plant missed in more than 0.05 of replications overturns the reading",
+  "F3-b": "a healthy cell flagged in more than 0.05 of replications overturns the reading",
+  "F3-c": "a passed cell whose mean residual exceeds 0.02 overturns the reading",
+  "F4-a": "a stale reading with false-stale or missed-stale above 0.01 is overturned",
+  "L2": "coverage under p90_upper_bound below 0.85 in any stationary world overturns R-F14L-2"
+ },
+ "gate": "mc_f14_lookahead_latency",
+ "pins": {
+  "adaptive_apex/runtime/execution_delay.py": "26b38f88f8220ee52500557e915f8d474d07e072",
+  "adaptive_apex/runtime/publication_lag.py": "c7f168af9e9fb622180edcfdbc7869ffe46a0c76",
+  "adaptive_apex/series/fingerprint.py": "049ba625b1fd624d7df22232cd035b63d7e89921"
+ },
+ "plant_tail_only": false,
+ "r24": {
+  "green": [
+   "healthy cells (next close, next open on FAST and SLOW readers) not flagged; every as-of rebuild byte-equal to the series served; the blob pins match (I2); a repeated seed reproduces (I3)."
+  ],
+  "red": [
+   "--plant-tail-only: the store-on-change mechanism keeps only the newest year's replaced lines; F1-a must read a rebuild mismatch (I1 RED).",
+   "the arrival plants (same close, close plus an hour on a slow reader, next open on a heavy-tailed reader, the aux rows, an under-observed reader) must be FLAGGED; a reading that misses one above the pre-registered rate is overturned."
+  ],
+  "same_path": "Plants and healthy cells are checked by the same flag(offset, bound) on bounds read from the same sightings through publication_lag.observed_lags; the storage plant runs the same fetch sequence through fingerprint.locate_text and differs only in what it keeps.",
+  "seeds": {
+   "fixed": [
+    1411,
+    20261119
+   ],
+   "fresh": "9057, declared in the pre-registration and run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "arrival": {
+    "f2|D120": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9985,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.982,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f2|D35": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.995,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9909,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.995,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9909,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f6|D120": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.3,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.55,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.795,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.005,
+        "plant": true,
+        "residual": 0.027
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.99,
+        "miss": null,
+        "plant": false,
+        "residual": 0.00025
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9945,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.765,
+        "plant": true,
+        "residual": 0.02995
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.185,
+        "miss": null,
+        "plant": false,
+        "residual": 2e-05
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9977,
+       "FAST": 1.0,
+       "HEAVY": 0.9707,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f6|D35": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.12,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.22,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.42,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.18,
+        "plant": true,
+        "residual": 0.03032
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.74,
+        "miss": null,
+        "plant": false,
+        "residual": 2e-05
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9989,
+       "FAST": 1.0,
+       "HEAVY": 0.9838,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.12,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.22,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.42,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.18,
+        "plant": true,
+        "residual": 0.03032
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.74,
+        "miss": null,
+        "plant": false,
+        "residual": 2e-05
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9989,
+       "FAST": 1.0,
+       "HEAVY": 0.9838,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    }
+   },
+   "i3_reproduces": true,
+   "seed": 1411,
+   "stale": {
+    "calendar_now": {
+     "false_stale_rate": 0.02544,
+     "fresh": 7980,
+     "missed_stale_rate": 0.0,
+     "stale": 8020
+    },
+    "retrospective_vintage": {
+     "false_stale_rate": 0.0,
+     "fresh": 7980,
+     "missed_stale_rate": 0.001,
+     "stale": 8020
+    }
+   },
+   "storage": {
+    "change_kinds_located": {
+     "BACK_ADJUSTED": 131,
+     "CORRECTED": 670,
+     "EXTENDED": 3304,
+     "RESPANNED": 22,
+     "SAME": 9873
+    },
+    "kept_bytes_per_series_day": 1064.2,
+    "mismatches": 0,
+    "rebuilds": 14000
+   },
+   "verdicts": {
+    "F1-a": {
+     "fires": false,
+     "mismatches": 0
+    },
+    "F1-b": {
+     "fires": false,
+     "kept_bytes_per_series_day": 1064.2
+    },
+    "F3-a|max_sighting": {
+     "fires": true,
+     "worst_miss": 0.18
+    },
+    "F3-a|p90_upper_bound": {
+     "fires": true,
+     "worst_miss": 0.765
+    },
+    "F3-b|max_sighting": {
+     "fires": true,
+     "worst_false_refusal": 1.0
+    },
+    "F3-b|p90_upper_bound": {
+     "fires": true,
+     "worst_false_refusal": 1.0
+    },
+    "F3-c|max_sighting": {
+     "fires": true,
+     "worst_residual": 0.03032
+    },
+    "F3-c|p90_upper_bound": {
+     "fires": true,
+     "worst_residual": 0.03032
+    },
+    "F4-a|calendar_now": {
+     "fires": true,
+     "worst_error": 0.02544
+    },
+    "F4-a|retrospective_vintage": {
+     "fires": false,
+     "worst_error": 0.001
+    },
+    "L2": {
+     "fires": false,
+     "worst_coverage": 0.9707
+    }
+   }
+  },
+  {
+   "arrival": {
+    "f2|D120": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9983,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9818,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f2|D35": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.995,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9917,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.995,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|FAST": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 1.0,
+        "miss": null,
+        "plant": false,
+        "residual": null
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9917,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f6|D120": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.31,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.63,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.83,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.99,
+        "miss": null,
+        "plant": false,
+        "residual": 0.00025
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 1.0,
+       "FAST": 1.0,
+       "HEAVY": 0.9954,
+       "SLOW": 1.0
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.0,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.675,
+        "plant": true,
+        "residual": 0.03015
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.185,
+        "miss": null,
+        "plant": false,
+        "residual": 2e-05
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9979,
+       "FAST": 1.0,
+       "HEAVY": 0.9703,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    },
+    "f6|D35": {
+     "max_sighting": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.02,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.26,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.41,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.225,
+        "plant": true,
+        "residual": 0.02957
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.76,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0001
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9995,
+       "FAST": 1.0,
+       "HEAVY": 0.9831,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     },
+     "p90_upper_bound": {
+      "cells": {
+       "aux_next_morning_declared|AUX": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "close_plus_1h|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "drift_close_plus_1h_miss": 0.0,
+       "next_close|FAST": {
+        "false_refusal": 0.02,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_close|SLOW": {
+        "false_refusal": 0.26,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|FAST": {
+        "false_refusal": 0.41,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0
+       },
+       "next_open|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.225,
+        "plant": true,
+        "residual": 0.02957
+       },
+       "next_open|SLOW": {
+        "false_refusal": 0.76,
+        "miss": null,
+        "plant": false,
+        "residual": 0.0001
+       },
+       "same_close|FAST": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|HEAVY": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       },
+       "same_close|SLOW": {
+        "false_refusal": null,
+        "miss": 0.0,
+        "plant": true,
+        "residual": null
+       }
+      },
+      "coverage": {
+       "DRIFT": 0.9995,
+       "FAST": 1.0,
+       "HEAVY": 0.9831,
+       "SLOW": 0.9999
+      },
+      "unmeasured_plants_flagged": {
+       "aux_undeclared": 1.0,
+       "under_observed": 1.0
+      }
+     }
+    }
+   },
+   "i3_reproduces": true,
+   "seed": 20261119,
+   "stale": {
+    "calendar_now": {
+     "false_stale_rate": 0.0255,
+     "fresh": 7960,
+     "missed_stale_rate": 0.0,
+     "stale": 8040
+    },
+    "retrospective_vintage": {
+     "false_stale_rate": 0.0,
+     "fresh": 7960,
+     "missed_stale_rate": 0.0005,
+     "stale": 8040
+    }
+   },
+   "storage": {
+    "change_kinds_located": {
+     "BACK_ADJUSTED": 135,
+     "CORRECTED": 593,
+     "EXTENDED": 3375,
+     "RESPANNED": 30,
+     "SAME": 9867
+    },
+    "kept_bytes_per_series_day": 1170.2,
+    "mismatches": 0,
+    "rebuilds": 14000
+   },
+   "verdicts": {
+    "F1-a": {
+     "fires": false,
+     "mismatches": 0
+    },
+    "F1-b": {
+     "fires": false,
+     "kept_bytes_per_series_day": 1170.2
+    },
+    "F3-a|max_sighting": {
+     "fires": true,
+     "worst_miss": 0.225
+    },
+    "F3-a|p90_upper_bound": {
+     "fires": true,
+     "worst_miss": 0.675
+    },
+    "F3-b|max_sighting": {
+     "fires": true,
+     "worst_false_refusal": 1.0
+    },
+    "F3-b|p90_upper_bound": {
+     "fires": true,
+     "worst_false_refusal": 1.0
+    },
+    "F3-c|max_sighting": {
+     "fires": true,
+     "worst_residual": 0.02957
+    },
+    "F3-c|p90_upper_bound": {
+     "fires": true,
+     "worst_residual": 0.03015
+    },
+    "F4-a|calendar_now": {
+     "fires": true,
+     "worst_error": 0.0255
+    },
+    "F4-a|retrospective_vintage": {
+     "fires": false,
+     "worst_error": 0.0005
+    },
+    "L2": {
+     "fires": false,
+     "worst_coverage": 0.9703
+    }
+   }
+  }
+ ],
+ "seeds": [
+  1411,
+  20261119
+ ]
+}
