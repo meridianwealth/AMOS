@@ -1368,8 +1368,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "50017e79163d974c8466545217065395cd7bc59f"~~   # its pin, struck 2026-11-19 by the F192 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-19 by the F131 / CL-815 fold below; was: 2026-11-19 by the F192 / CL-736, CL-866, CL-867 fold (A15, ledger addendum 1336; left since the pin 50017e7: CL-736, CL-866, CL-867; arrived: CL-884) MEASURED with tools/ratchet_pin.py at vault df07dad
 #: ~~UNFOLDED_CL_VAULT = "df07dadd3b43af9949049bde2f662f2faf1997e2"~~   # its pin, struck 2026-11-19 by the F131 fold below
-UNFOLDED_CL_BASELINE = 99   # 2026-11-19 by the F131 / CL-815 fold (A4, ledger addendum 1337; left since the pin df07dad: CL-815; arrived: none) MEASURED with tools/ratchet_pin.py at vault 0f18064
-UNFOLDED_CL_VAULT = "0f1806447c1d04192ec71475ea7e54986239b078"
+#: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-19 by the F232 / CL-874 fold below; was: 2026-11-19 by the F131 / CL-815 fold (A4, ledger addendum 1337; left since the pin df07dad: CL-815; arrived: none) MEASURED with tools/ratchet_pin.py at vault 0f18064
+#: ~~UNFOLDED_CL_VAULT = "0f1806447c1d04192ec71475ea7e54986239b078"~~   # its pin, struck 2026-11-19 by the F232 fold below
+UNFOLDED_CL_BASELINE = 98   # 2026-11-19 by the F232 / CL-874 fold (A12, ledger addendum 1350; left since the pin 0f18064: CL-874; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2573aaa
+UNFOLDED_CL_VAULT = "2573aaaea7ea8035d2eeb179ba4fd73e9644c74c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2665,6 +2667,7 @@ FOLDED_CL_IDS = frozenset({
     "866",    # FOLDED_DONE - raw 0x08 regex bytes rewritten to backslash-b (F192, 2314a658)
     "867",    # FOLDED_DONE - vault register control bytes rewritten (F192, vault e765288c)
     "815",    # FOLDED_DONE - the declared-horizon rule holds a cell at T2, condition (g) (F131, addendum 1337)
+    "874",    # FOLDED_DONE - the commit route takes a landing turn (F232, 953d53cf, addendum 1350)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

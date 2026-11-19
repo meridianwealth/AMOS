@@ -3025,6 +3025,9 @@ CL_DISPOSITION: dict = {
     # F131 (2026-11-19, A4): CL-815 the declared-horizon rule (addendum 665) holds a cell at T2 as condition (g)
     # (95c90732; ledger addendum 1337; vault 0f18064)
     "815": FOLDED_DONE,
+    # F232 (2026-11-19, A12): CL-874 the commit route takes a landing turn held through a shrunk check, so a
+    # landing no longer starves (953d53cf; pre-registration 1bc0c13b; ledger addendum 1350; vault 2573aaae)
+    "874": FOLDED_DONE,
 }
 
 
