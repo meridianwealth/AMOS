@@ -107372,3 +107372,49 @@ LEFTOVERS:
 - CL-676 follows, as handed `CL-676`
 
 FILES. `tools/close_queue.py`; `adaptive_apex/governance/close_queue.py`; `tests/test_cl861_close_pin_and_machine_stop.py` (new); `tests/test_cl673_rerun_pin_and_env.py` (four functions); `scripts/mc_cl861_close_pin_and_machine_stop.py` (new); `artifacts/cl861_close_pin/mc_cl861_2026-11-19.json` (new); `research/R-CL861-first-run-pin-and-machine-stop.md` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-862 door lines, landed alone at 4c5dd821 so the door files could be released to the door rows waiting on them; vault row 29c7eb1); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1334 — F43-TRUSTED-PREFIX-UNENFORCED BUILT (session A1, worktree wt-A1): R-TB-4's trusted prefix placed BY STAMP on 4h/8h (CL-864, logged by this build), the Binance companion declares its tail (CL-83); the unregistered venues (CL-62) asked, the unreadable legacy records (CL-62/CL-142) measured latent (2026-11-19)
+
+**What the store said first.** The sweep's own record `data/loop_state/bg_trusted_prefix.json` (run_on 2026-11-19)
+read **LENGTH_DISAGREES on 1,120 of 2,518 cells**, all of them 4h or 8h: R-TB-4 stood down and every bar was consumed.
+`trusted_series._declared_and_trusted` translated the 1h record by POSITION (*"`get_bars` returns `hourly[k-1::k]`"*);
+CL-518 (8f1a9e87, 2026-11-04) made the resample a cut BY THE CLOCK. Two owners of one fact disagreed (R4 clause (a)).
+Logged through the door as **CL-864** (K05, vault 1fb65450, repo 0c2c7a9d), landed before A10's CL-865 in id order.
+
+**What was built** (commit 992ed23d; research `research/R-F43-trusted-prefix-residue.md`):
+
+- **CL-864 / CL-142.** `trusted_series._resampled_reading`: a 4h/8h bar is kept iff its stamp (the closing 1h bar's
+  open stamp, `clock_bars`' contract) is earlier than the record's `origin_close`; with `origin_close` null and one
+  untrusted bar, earlier than the record's `last`. Two new named states: RECORD_PREDATES_SERIES, BOUNDARY_UNSTATED.
+  Measured on all 945 live 1h files at both factors (1,890 cases, `research/measure_f43_residue.py`,
+  `artifacts/f43_residue/run1.json` and `run2_after.json`): equals the index truth on **1,890 of 1,890**; the count
+  stood down on 1,726 and sliced the WRONG bars on 36; **84 resampled series now withhold their open bar**.
+  What it does that no check requires: it reads the resampler's contract, not its arithmetic, so the next resample
+  change cannot silently stand it down; its tests resample through the SHIPPED `_clock_cut_hours`.
+- **CL-83.** `market_data._write_companion(completeness=)`: the companion carries its close file's declaration from
+  the same fetch (`series_id` `<symbol>@<interval>:ohlcv`). 538 of 538 companions declared nothing; they fill at
+  each series' next refresh. `series/range_input.py`'s borrow stays as the fallback.
+
+**Not built, with the reason.**
+- **CL-62, the venues with no calendar** (`.KO` 17, `.SW` 17, `.CO` 4, `.XETRA` 4, `.AS` 4, `.PA` 3 files; each
+  withholds a CLOSED bar, the conservative direction). Graded sources (research note Part 3): only KRX publishes a hard
+  upper bound (15:30 + random end within 30 s, A). SIX's random window has an unstated direction; Euronext's and
+  Xetra's random ends have no published maximum ("earliest" times only); Copenhagen has a B source only. Registering
+  those needs a margin, which is a NEW NUMBER in a decision path. Addendum 768 ruled four named venues and the
+  UNDETERMINED-withhold fallback for the rest. **Asked** (RULINGS below).
+- **CL-62 / CL-142, unreadable legacy records:** 12 daily + 3 LSE 1h files (Aug-Sep 2026); `_ohlcv` now 0 (CL-183's
+  134 refetched). The sweep's record holds **0** RECORD_MALFORMED cells: no loop reads them. Latent; not built.
+
+**Proof.** Plants RED on HEAD: 10 of 11 CL-864 nodes on HEAD's `trusted_series.py`, 2 of 2 CL-83 nodes on HEAD's
+`market_data.py`. `tests/test_f43_resample_trust.py` 13 collected, 13 passed. `tests/test_f43_trusted_prefix.py`
+19 collected before and after (17 selected), 17 passed; its fixture `_write_series` gains the fetcher's `first`/`last`,
+assertions unchanged. `scripts/mc_f43_trusted_prefix.py`: RED on the new reader (6 of 18 twins, a world without
+`last`); `_world` gains `first`/`last`, arms unchanged: GREEN 18 of 18 plants, 0 of 18 twins. Focused set
+(`tools/suite_time.py focused`, 4 paths): 617 collected, 617 passed.
+
+RULINGS: one asked of Hussain via amos-assistant, CL-62: register a session calendar for KRX (`.KO`) at its published closing-auction end plus its published random-end bound (15:30:30 Asia/Seoul, A source), and keep `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` on addendum 768's UNDETERMINED-withhold fallback until each has an A-grade upper bound; recommended. None self-resolved.
+FILES. `MILESTONE_LEDGER.md` (this addendum). Code, tests, gate, research and artifacts in 992ed23d. CL-864 door lines 0c2c7a9d, vault 1fb65450; CL-873 door lines 4ed4b7ea, vault 66eb71b4.
+LEFTOVERS: `.KO`, `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` read UNDETERMINED and withhold a closed bar on 49 files — `RULING — asked via amos-assistant, KRX recommended`
+LEFTOVERS: 15 legacy records (12 daily, 3 LSE 1h) are unreadable and would be consumed whole, read by no loop today — `LIMIT — the sweep record holds 0 RECORD_MALFORMED cells on 2026-11-19`
+LEFTOVERS: the L31 gate's resample worlds are positional, so it alone would not catch a clock-cut drift — `LIMIT — tests/test_f43_resample_trust.py resamples through the shipped cut`
+LEFTOVERS: the trusted-prefix fold is written every sweep and read by no health check, so CL-864's 44% reach loss went unalarmed for 15 days — `CL-873`
