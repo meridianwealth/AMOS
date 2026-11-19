@@ -401,3 +401,103 @@ They DISAGREE on the baseline: the measurement prefers the replay rate (no false
 the dead book), the sources prefer more baseline events but warn about a long record whose
 rate has moved, and no source covers a rate carried between records. The simulation leg is
 `scripts/mc_cl761_paper_book.py`, pre-registered in the next commit and scored after it.
+
+## Step 4a — PRE-REGISTRATION of the simulation (committed before any code it scores exists)
+
+Written 2026-11-19 by A5. At this commit there is no `adaptive_apex/health/paper_book.py`
+and no `scripts/mc_cl761_paper_book.py` in the tree; the parked texts under `research/wip/`
+are not importable and are not what will be scored. The order from here is fixed: this
+commit; then the judges alone; then the gate script alone, its blob named; then the scored
+runs; then the results in their own commit, citing this commit's hash. Nothing below may be
+changed after the first scored run. A criterion that turns out badly chosen is reported as
+such and decided by the rules of 4a.5, not edited.
+
+### 4a.1 The arms
+
+- **D1**: run length in leg-days against the book's own pooled Laplace share (the parked rule).
+- **D8**: run length in leg-days against each leg's replay rate, own share as the fallback.
+- **D10**: D8, plus AMBER when the chance of this few trades in the whole record under the
+  replay rates (Poisson lower tail on the cumulative count) is under the bound.
+- **F4**: the fault reader of step 3.2.
+
+All use the estate's existing 5% bound (`loop_stages.QUIET_BOUND`).
+
+### 4a.2 The book the worlds are built from (derived from data, stores named)
+
+Twelve timing legs, each with the replay rate of a live leg, two trade-bars per closed round
+trip, from `data/tester/strategy_metrics.json` (measured 2026-10-17) as read on 2026-11-19:
+0.0041, 0.0237, 0.0238, 0.0241, 0.0345, 0.0396, 0.0400, 0.0406, 0.0406, 0.0428, 0.0747,
+0.0752. All twelve are exposed on a weekday. Two (0.0396 and 0.0428, the fx legs) are exposed
+at a weekend, as on the live book (step 1.1: 11.1 legs a weekday, 2.0 a weekend day). Each
+exposed leg-day trades independently with its TRUE rate, which is its replay rate times the
+world's factor k. A world is 120 nights (chosen a priori: about three times the live record,
+long enough for chance alarms to appear). Every arm is judged on every night from the first,
+seeing only that night's past.
+
+### 4a.3 The worlds
+
+| World | What is true in it |
+|---|---|
+| W1 | Healthy. k = 1. Independent |
+| W2 | Healthy. k = 1 on average, clustered: a two-state Markov factor, 2.5 and 0.2 scaled to mean 1, switching with chance 0.1 a night (the parked gate's shape) |
+| W3a, W3b, W3c | Healthy, but the replay rate does not transfer: k = 0.5, 0.75, 1.5 |
+| W4 | k = 1, then every leg's rate goes to zero from night 40 |
+| W4-low | As W4 with every replay rate AND true rate halved (a pooled share near 0.02) |
+| W5 | The book never trades, from its first night |
+| W7 | As W1 and as W4, with four of the twelve legs carrying no replay rate (the fallback) |
+| W8 | k = 1, then six of the twelve legs stop at night 40. Reported only |
+| WF | Fault books: 47 strategies with words drawn through `forward_exposure.classify_leg_step` and written in the real period-row shape, with (i) a healthy book, (ii) one strategy put into each of STALE, BLOCKED and STUCK after it had bars, (iii) a batch admitted with no first bar, read on each of its first six nights, (iv) one of that batch still without a bar on its seventh night |
+
+### 4a.4 The measures and the criteria (every threshold chosen a priori, basis stated)
+
+An ONSET is an AMBER night that follows a night that was not AMBER.
+
+- **C1** W1: onsets per 100 nights at most **3**. Basis: the parked gate's a priori bound,
+  kept unchanged (under one a month for one reading, inside H31's budget of three a week for
+  the estate). Step 2's derivation expects about 2.3 from a 5% run rule on this book.
+- **C2** W2: at most **6**. Basis: the parked gate's a priori bound, twice C1.
+- **C3** W3c (k = 1.5): at most **3**. W3a and W3b are REPORTED, with no bound on D8,
+  because step 3.3 already expects D8 to file too often when the forward book trades at half
+  its replay rate.
+- **C4** W4: at least **95%** of worlds filed within **21** days of the stop. W4-low: at
+  least 95% filed within the floor plus 3 nights, where the floor is the first night on which
+  the product of (1 - true rate) over the leg-days since the stop is under 5%. The 21-day
+  share is reported for W4-low too. Basis: 21 days and 95% are the parked gate's; the floor
+  restatement is step 3.2's, made before this.
+- **C5** W5: at least 95% of worlds filed within 21 days of the first night.
+- **C6** W7: C1's bound on the healthy half; the stop half is reported.
+- **CF** WF: (i) raised in 0% of worlds; (ii) the strategy named in 100%, on the first night
+  its word is a fault; (iii) raised in 0% of worlds on every one of the six nights;
+  (iv) raised in 100%.
+
+Each arm is scored on 400 worlds per world type, on the two fixed seeds **20261119** and
+**20261120**, and a criterion holds only if it holds on both. A fresh seed (`--seed`) is run
+once and reported; it decides nothing.
+
+### 4a.5 The decision rules, fixed now
+
+1. **D8 is built as the drought reading** if D8 meets C1, C2, C3, C4, C5 and C6 on both seeds.
+2. If D8 fails any of them and D1 meets C1, C2 and C4 (D1 cannot meet C5 by construction, and
+   that is reported), **D1 is built** with its three weaknesses written into the receipt.
+3. If neither qualifies, the drought question is built to MEASURE only (it reports the chance
+   and never reads AMBER), and that is the finding.
+4. **D10's cumulative leg raises** only if D10 meets C1 and C2 on both seeds AND has fewer
+   onsets per 100 nights than D8 in W3a on both seeds. Otherwise the cumulative figure is a
+   line in the receipt's detail and raises nothing.
+5. **F4 is built** if CF holds on both seeds. If any part fails, the failing part is reported
+   and the fault question is not wired until it is understood.
+6. A recommendation that would have to change after these runs is changed by these rules
+   only, and the note says which rule fired.
+
+### 4a.6 The plants the gate owes (R-24, two-way)
+
+Each plant swaps one thing in the production judges and must turn the named criterion RED on
+the same worlds and seed where the twin (no flag) is GREEN:
+- `--plant-period-keyed`: faults read from the period word. CF (ii) goes RED.
+- `--plant-no-grace`: the admission grace switched off. CF (iii) goes RED.
+- `--plant-day-unit`: the drought run counted in days, each day charged as one leg-day.
+  C4 or C5 goes RED.
+- `--plant-double-rate`: every replay rate doubled. C1 goes RED.
+
+A plant that does not turn its criterion RED is a defect of the gate and is fixed before the
+scored run, and the note says so. The scored figures are the twin's.
