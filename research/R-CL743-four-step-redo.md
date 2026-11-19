@@ -400,3 +400,44 @@ window. No M2 value is computed for any after session.
 - *Breaks on what an open row says.* An open CL-693 reads as "behaviour unmeasured, pending". R-A's
   corrected record says the same thing with its reasons, at no cost.
 - *Holds:* it is the only option that waits for a causal answer.
+
+### The recommendation, from steps 1 and 2, stated BEFORE the pre-registration (2026-11-19)
+
+**Recommended: R-A. Close CL-693 now, with R-CL693-1 corrected by a dated note.**
+
+Three reasons:
+
+1. **Every reading option fails on the stores, each for a measured reason.**
+   - O2 and O4 cannot see a harm under 34 points on `handoff_check`, because the placebo is a regime
+     change.
+   - O3 and O4 cannot show "not worse by 15", because the +18-point exposure shift exceeds the margin
+     with no change in behaviour.
+   - R-B's honest form is a bound 35 points wide.
+   - All of them need a margin that no source or record supplies (FDA §IV.G; Schumi and Wittes).
+
+   So a read made on 11-27 would cost a session, add a look, and still have to say "unanswered". R-A
+   says that now, with its reasons.
+2. **What R-A corrects is the real defect CL-743 found, and it is larger than A4 found.** R-CL693-1's
+   "no detectable change" was not only underpowered. Its M2 values are exposure-confounded and its
+   placebo measures a regime. Altman and Bland: absence of evidence, recorded as such. Step 1 shows the
+   record must also name the confounds, or a later reader will take the -13-point `handoff_check`
+   figure as a finding.
+3. **The causal question has one honest route, and it already exists.** The replay (O5) under RP-BUILD-1
+   is Bernal et al.'s concurrent control. Routing to it by reference (R-A) gets everything R-C gets,
+   without a row that its own owner can never close.
+
+**What would change this recommendation.** It is stated here and pre-registered in step 4. If the
+simulation shows a reading policy that, on worlds holding the MEASURED placebo and exposure, meets all
+of:
+- false harm at most 10% when nothing changed;
+- wrong reassurance at most 10% when a 15-point harm is real;
+- useful reassurance at least 50% when nothing changed;
+
+then that read is recommended instead, and this paragraph is what it overturns. A4's 15 points is used
+only as the simulation's yardstick of a material harm. It is not proposed as a margin.
+
+**Against R-A, carried and not hidden:**
+- whether the split changed how sessions follow the drill stays unknown until the replay;
+- M1 (closes passing first time) is never read on this design;
+- Gelman and Loken would allow one fresh confirmatory read, and R-A forgoes it because step 1 measured
+  that it could not be honest here, not on principle.
