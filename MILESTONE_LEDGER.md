@@ -108790,3 +108790,30 @@ FILES. Build commit 66ac093e. `adaptive_apex/reporting/trading_headline.py`, `ad
 
 *Dated note, 2026-11-19 (session A12):* the LEFTOVERS of addendum 1362. Vault Status cells for CL-817 and CL-892 are at b55e8997.
 LEFTOVERS: with the paper registry missing, a leg enters the headline at its first dated bar, 1 to 3 days after its admission on the live stores, so a leg admitted late in a week can read one week late — `LIMIT — the dated-bar arm is the primary evidence and never places a leg early, documented in the module docstring`
+
+## Addendum 1363 — F62 / CL-96 BUILT: the boundary owner's two stage contracts reach their callers. Every creation screen states its development span, and the creation pilot is handed its holdout reservation RECORD-ONLY. Enforcing it is asked as R-CL96-1 (session A7, worktree wt-A7; 2026-11-19)
+
+**The row (R4, with file and quote).** CL-96 (vault `05-build/open-items.md`, register row L03 `CR-BOUNDARY-OWNER`): *"`ScreenRecord` accepts `development_bars` ... `run_pilot` accepts `reservation` ... neither caller passes them"*. On the live pool, trial S-BG-29606 (VRT.US 1d, 2026-11-19) read *"holdout boundary UNVERIFIED: no reservation on record for this instrument"*, while `holdout_reservations.jsonl` held a VRT.US 1d reservation (boundary 1362 of 1817, reserved 2026-11-18). The record existed and nobody handed it over.
+
+**The gap, and the differential.** The creation loop passed neither built contract. Ruled out: "the reservations do not exist". Of 1,179 pilots resolved since 2026-11-18, 910 carry no reservation, but release r20261111-b88fad4, which lacks CL-721's write (be63db59), was current until 2026-11-19 10:01 (ADD-1325 adoption, `release_acts.jsonl`), and the run on the adopted release reserved 29 of 29 piloted cells. So it is not a defect.
+
+**What was built (b774e03f).**
+- `run_pilot` gains `reservation_mode` (`RESERVATION_MODES = ("enforce", "record")`; an unknown mode is refused by name). In `"record"` a MISMATCH is stated on the verdict, with both boundaries named and "recorded only, R-L02-1", and the pilot runs. The default, `"enforce"`, is I46's contract unchanged.
+- `run_cell_pipeline` hands the pilot `holdout_reservation.lookup(...)` in record mode. All three of its `ScreenRecord` calls carry `development_bars=dev_n`. A window the span cannot hold (I45) is marked on the cell as "screen refused"; any other `ScreenMisuse` still raises.
+- `loop_kk_queue`'s per-instrument screen and `loop_first_pass`'s screen state their span. first_pass computes its development span before the screen.
+
+What it does that the check does not require: the pilot's reason now says the TRUE reservation state, so every revisit's moved boundary accumulates on the record as evidence for R-CL96-1.
+
+**Measured** (derived from data: the live `holdout_reservations.jsonl` against the daily caches under `data/cache/`). For 125 daily reservations, the boundary of today's grown series, int(0.75 × total), differs from the reserved one for 120. Enforced, the pilot would be refused on about 96% of daily revisits, because the loop's boundary rolls with the series while the record is fixed at the first visit. The smallest development span of any spawned cell is 702 bars and the longest screen window is 504, so the screen bound is expected to bind rarely.
+
+**Research.** `research/R-CL96-boundary-owner-callers.md` (f896bbe9): Arnott, Harvey & Markowitz 2019, Sullivan, Timmermann & White 1999 and Dwork et al. 2015 (grade A); Szollosi et al. 2020 (grade A, against: a reservation proves order, not purity). **Agreement:** code, ruling and research agree that the contracts should reach their callers. They disagree on a revisit's moved boundary, and that disagreement is R-CL96-1.
+
+**Tests.** `tests/test_cl96_boundary_owner_callers.py`: 8 plants RED and 2 twins GREEN on f896bbe9; after, 10 passed. With `test_stage_contracts_i45_47` and `test_cl721_replay_wiring`: 26 collected, 26 passed. Focused: 1803 collected, 1799 passed, 1 skipped, 3 failed. All three failures are in `test_done_index` and are PEER: addendum 1354 carries no RULINGS line, and `scripts/mc_cost_block_symbol_ns.py` is held by no commit.
+
+RULINGS: none taken. The build keeps R-L02-1 (record-only, ledger 1f14895b). R-CL96-1 is ASKED of Hussain through amos-assistant: should a reservation MISMATCH refuse the creation pilot, which means fixing the boundary at the first reservation, or stay recorded? The recommendation is record-only for now, with a fixed-boundary simulation owed before any refusal.
+
+FILES. Build b774e03f: `adaptive_apex/research/pilot_test.py`, `scripts/loop_background.py`, `scripts/loop_kk_queue.py`, `scripts/loop_first_pass.py`, `tests/test_cl96_boundary_owner_callers.py` (new). Research f896bbe9: `research/R-CL96-boundary-owner-callers.md` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL96-1, whether a reservation MISMATCH refuses the creation pilot (fixed vs rolling boundary), waits on Hussain — `RULING CL-96`
+- loop_kk_queue's pair screen splits raw date bars, not label-filtered returns (in F62, not handed to A7) — `CL-185`
