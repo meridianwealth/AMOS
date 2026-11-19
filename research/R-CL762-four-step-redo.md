@@ -219,3 +219,45 @@ about 2.5, and the cost is 12 to 88 bps. A fresh pre-registration must draw its 
 5. **Choosing the reading after the curves were seen is a selection (Bailey et al.).**
    - The first attempt compared three readings, then chose one. Those three are now counted trials.
    - Step 3's recommendation is made on grounds that are stated BEFORE the fresh pre-registration. Every reading compared in step 4 is named there in advance; none is added after.
+
+## Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements considered
+
+- **Is a dial at or under 1.0 bar ever RIGHT on T1?** Yes. If a strategy's edge is truly gone by the next close, the T1 twin's next-close fill really does kill it, and "delay crossed" is then the TRUE attribution. Step 1's F1 is therefore a break only for a reading that puts the dial at or under 1.0 WRONGLY. That is the false-twin-crossing rate, P(dial ≤ 1 | k* > 2), and step 4 measures it for each reading.
+- **Use the pairing (step 2, point 2).** Neighbouring delays share their history, so the SHAPE of the curve is far better determined than its level. A reading that pools neighbours (the weighted non-increasing fit) uses this. A reading that subtracts a per-point LEVEL se (the lower band) mistakes level uncertainty for delay.
+- **The many-looks bias (step 2, point 3).** A raw first crossing over 21 points is pulled early by noise. Pooling damps that.
+- **Carry the uncertainty beside the dial, not instead of it (step 2, point 4).** The record already carries every point's se and the whole curve. No new field is proposed; the curve IS the uncertainty record.
+- **Dropped:** the upper band and the sustained crossing (step 1 O4 and O5: they never cross on our stores), and a bootstrap se (Ledoit & Wolf's method). The dial does not use the se under the recommended reading, so a better se would not move it. That holds only if the recommendation below stands; it is recorded as a reopener if it does not.
+
+### 3.2 The recommendation, each with its reason
+
+**R-CL762-1: the dial is `isotonic_crossing`, the weighted non-increasing fit's first meeting with the round-trip cost.** It replaces `lower_band_crossing`, whose basis was the first attempt's fallback.
+
+Reasons, all from steps 1-2:
+- it is the stablest reading on our stores (split halves 0.50 bar apart, against 1.56 for the point reading and 3.0 for the band);
+- it puts no dial at or under the twin's 1.0 bar on our stores, against 3 of 14 for the band;
+- it uses the pairing, and is less exposed to many looks.
+
+Its known cost: a dip-then-recover curve is read LATE. That is the costly direction, because the fade then routes to retire. Step 4 must measure that rate on store-calibrated worlds.
+
+**R-CL762-2: K = 20 bars on daily and multi-hour bars, and 24 on 1h.**
+- At K = 10, 11 of 14 strategies are censored; at K = 20, 6 are. Step 1 measured this, and the cost is about twice as many linear re-reads.
+- The 24 on 1h stays a priori (a day of bars covers the vendor's 18-19 h lag). It is NOT measured, because no T1 strategy is intraday.
+
+**R-CL762-3: an edge that outlasts the sweep records K as a censored lower bound, flagged, not None.**
+- None tells `attribute` "never measured", which is false for a measured, surviving edge.
+- At K = 20, only an observed delay of 20 or more bars reaches it, which is a stalled feed. Latency review is the right route for that.
+- The break carried with it: `attribute` reads the number, not the flag.
+
+**What is NOT recommended:**
+- the curve only (step 1 O6: it leaves the gap open);
+- the point reading (O2: the many-looks bias and the transient dip);
+- the band (O1).
+
+### 3.3 What step 4 must be able to overturn
+
+Step 4 is a fresh pre-registration whose worlds are drawn from step 1's measured figures. It must be able to FALSIFY R-CL762-1, not merely rank the readings. It must also cover the scenarios the research named:
+- a non-monotone dip-then-recover curve;
+- no decay;
+- per-asset noise at our trade counts.
