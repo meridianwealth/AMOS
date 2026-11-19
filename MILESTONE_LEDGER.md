@@ -107631,3 +107631,44 @@ the pre-registration and gate at 5b77fd29, committed before the first run; the r
 RULINGS: one asked of Hussain via amos-assistant, CL-62: register a KRX session calendar (`.KO`) at its published closing-auction end plus its published 30 s random-end bound, 15:30:30 Asia/Seoul, carrying the CSAT-day one-hour shift as a named known gap; keep `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` on addendum 768's UNDETERMINED-withhold fallback until each has an A-grade upper bound; recommended. None self-resolved.
 FILES. `MILESTONE_LEDGER.md` (this addendum). CL-873 in 9e19ffcd. CL-62 in c9f1a395, 9a5b4af0, 3e617542, 5b77fd29 and b214a27e.
 LEFTOVERS: KRX's CSAT-day one-hour session shift is announced year by year and is not in any rulebook found, so O1 would trust an open bar on a fetch in that hour — `RULING — carried in the CL-62 ask`
+
+## Addendum 1339 — F03 / CL-846 BUILT: one fold for every screening-register reader; CL-847 holds after admission, wired into T1; CL-850 BUILT as RULED (R-CL850-1, A), the ISUS screen record corrected, CL-854 its duplicate (session A2, worktree wt-A2, 2026-11-19)
+
+**The rows (R3, with file and quote, R4).**
+- **CL-846:** `compliance/instrument_screening._read` kept the FIRST ratification (*"ratified.setdefault(row["instrument"], row)"*), and `research/screening_stage.read_register` kept the LATEST while claiming to be *"`instrument_screening._read`'s rule, re-implemented"*. A third copy, `scripts/build_authority_dossiers.py`, also kept the latest. It was found by grep and not named in the row.
+- **CL-847:** sub-ruling 2's testing column (addendum 665) was applied only before `admit`.
+- **CL-850 and CL-854:** `STRUCTURAL_FAILS["ISUS"]` reads *"conventional unscreened S&P 500 UCITS fund"*, and it wrote register line 1, verdict FAIL.
+
+**Own measurement first (live stores at d1a92fb1).** The register has 187 rows: 177 screens and 10 ratifications, and no instrument carries two ratifications. The forward pool has 49 strategies. 48 read PASS, and 1 reads FAIL: **BH-ISUS-001, on the false ISUS row.**
+
+**CL-846 BUILT, 7ea41e2b.**
+- `instrument_screening.fold` is the one rule: the first screen stands, and the latest ratification supersedes.
+- `instrument_screening.standing` is the one read-only reader, through `jsonl_rows.rows`. It skips a NUL tail and RAISES on an unparsable row, because a silently dropped FAIL would fail open.
+- All three readers now call it. On the live register, 177 of 177 instruments read the same under the old and new readers.
+- **PROVISIONAL, self-resolved (engineering):** for a second ratification, the latest wins. That is what two of the three readers already did, and what CL-844's prepared lifting presupposes.
+- Tests: `tests/test_cl846_one_screening_fold.py` (new, 7). On a `git archive` of d1a92fb1, 5 RED plants fail and 2 twins pass; on the build, 7 pass. With the three existing screening test files: 78 collected, 78 passed.
+- Focused (suite_time --scanners): 878 collected, 877 passed, 1 ERROR in `tests/test_cl397_cl581_citation_reading.py`, a git-add exit 128 in its fixture. A different node errored on each run, and 14 of 14 passed on rerun. Classed as ENV.
+
+**CL-847 PARTS 1 and 2 (T1), 887931dc and ff3c4d5d.**
+- `forward_holds.screening_held(rows, root)` applies the ruled testing column to rows ALREADY admitted, basket members included. A held strategy reads WAITING ON SCREENING; a FAIL reads "never tested". It reads the register once and raises on an unreadable register.
+- **It has no caller yet.** Part 2 wires the T1 paper and T2 runners, which will refuse a held id by name as they refuse a void id. It waited on R-CL850-1, now ruled and built, after which the function holds nothing on the live pool. **Part 2, T1 WIRED (ff3c4d5d):** `scripts/t1_paper_run.py` reads `screening_held` once, before any strategy steps, and holds a strategy BY NAME in its blocked snapshot. Its test fails on 887931dc and passes on the build; with the CL-663, F132 and CL-521 runner tests, 49 collected, 49 passed. The T2 runner still waits on A4's claim on `scripts/t2_live_run.py`.
+- Tests: `tests/test_cl847_holds_after_admission.py` (new, 6): 3 RED plants, 2 twins, and 1 that goes beyond the check. All 6 fail on a git archive of 7ea41e2b, because the function is absent. With the CL-846 and F03 files: 57 collected, 57 passed.
+
+**CL-850 and CL-854: one defect. Classified COMPLIANCE at drill step 6, so parked and asked as R-CL850-1, then RULED A by Hussain ("A for 850", amos-assistant ledger note 4332386b) and BUILT, 60976f11.**
+- ISUS is ISIN IE00B296QM64, IBKR conid 59731455 (STRATEGY_HISTORY.md:943-974), the same fund as ISDU, which is CERTIFIED PASS.
+- The four steps, one commit each: step 1 bdac416a; step 2 06b2cf79 (the KIID and the MSCI methodology read in full; Derigs and Marzban from its abstract only, since it is paywalled); step 3 223fcc88 (A' rejected; A recommended with an explicit basis); step 4 pre-registration 7029105a, script pin 82f64a77 (blob 289216d9), and a re-run eac7656a that is byte-identical to the first run (b07ccf66). P1-P4 hold.
+- What A would do: ratify ISUS PASS, as a screen verdict, not a certificate and not AAOIFI-verified, with the eligibility registry still CONDITIONAL under DR02. Under A the CL-847 hold holds nothing, and 0 contradictions with the eligibility registry remain. Under B and C it holds BH-ISUS-001 and 1 contradiction remains.
+- **Built as ruled (60976f11).** ISUS moved from STRUCTURAL_FAILS to CERTIFIED, beside ISDU. The ruled ACT, on the live screening register (a store, not a commit): one ratification ISUS -> PASS was appended through `instrument_screening.ratify`, with step 3's basis text. The register went from 187 to 188 rows, and only ISUS moved (FAIL -> PASS). The 2026-08-28 row stays. On the live pool, `screening_held` now holds nothing, as step 4 predicted for A. The eligibility registry is UNCHANGED (CONDITIONAL, DR02), and the record says screened, never compliant. Tests: `tests/test_cl850_isus_screened_as_its_own_fund.py` (new, 5): on a git archive of HEAD, 3 RED plants and 2 GREEN twins; on the build, 5 passed. With the screening, F03, CL-846 and CL-847 files: 89 collected, 89 passed.
+- **CL-854 is disposed as the DUPLICATE of CL-850** (the same defect; it added only the source line), closed by the same build.
+
+**Learn (step 23).** Two of my own corrections, each naming the step it skipped:
+- The first ask went out as ONE research commit. The four-step rule for asks (the "Four steps" convention) was in my memory and not applied; amos-assistant sent it back.
+- The step-4 script was first committed together with its results, so nothing proved it was fixed before it ran. It is now pinned before the re-run.
+
+RULINGS: CL-850 and CL-854 RULED by Hussain, *"A for 850"* (R-CL850-1, option A, recorded in amos-assistant's ledger note 4332386b): the ISUS screen is corrected to PASS by an appended ratification, ISUS moves to CERTIFIED, the eligibility registry is unchanged. Separately, CL-846's latest-ratification-wins is self-resolved engineering, surfaced above.
+LEFTOVERS:
+- CL-847's T2 runner wiring waits on A4's claim on t2_live_run.py `CL-847`
+- basket_lane reads only the universe string, never the register (part of the CL-847 row), and A3 holds the file `CL-847`
+- the T2 gate's measured-spread and first-tradable-price conditions are not started `CL-814`
+- MSCI against AAOIFI on the ratio denominators is DR02's question and is not claimed by any option `LIMIT — Hussain's DR02`
+FILES. `adaptive_apex/compliance/instrument_screening.py`, `adaptive_apex/research/screening_stage.py`, `scripts/build_authority_dossiers.py`, `tests/test_cl846_one_screening_fold.py` (7ea41e2b). `adaptive_apex/testing/forward_holds.py`, `tests/test_cl847_holds_after_admission.py` (887931dc). `scripts/t1_paper_run.py` and that test again (ff3c4d5d). `tests/test_cl850_isus_screened_as_its_own_fund.py` and `instrument_screening.py` again (60976f11). `research/R-F03-screening-readers.md`, `scripts/measure_cl850_isus_options.py`, `scripts/mc_cl850_isus_options.py`, `research/data/R-CL850/` (9d332a82, bdac416a, 06b2cf79, 223fcc88, 7029105a, b07ccf66, 82f64a77, eac7656a). `MILESTONE_LEDGER.md` (this addendum).
