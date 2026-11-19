@@ -217,3 +217,36 @@ UNCHANGED from pre-registration 1 (ba1ecb9f); only the aim moves.
   is re-used against a corrected aim). No other seed is run before the result commit.
 - A FAIL with the target NOT ASKED again is recorded as a second mis-aim, and the family is reported
   UNPROVEN with both attempts named; no third aim in the same act.
+
+## Results of pre-registration 2 (2026-11-19, A8; planters 6d374dc9 committed BEFORE the run; prereg 3e07fdcc)
+
+Run 19:50Z to ~22:40Z; control 3,355.9 s, 969 receipts. Four rows appended to
+`artifacts/aimed_plants/history.jsonl`. Their `prereg` field reads "ba1ecb9f" because the runner
+hard-codes it: a defect of my runner's record, stated here; these four rows are pre-registration 2's.
+
+| Family | Seed | Planted | target / others / control | Verdict |
+|---|---|---|---|---|
+| ARCH.append_only | 20261121 | data/loop_state/bar_ticks.jsonl (watched) | 0 / 0 / 0, target ASKED | FAIL |
+| ARCH.append_only | 20261122 | data/loop_state/fetch_memory.jsonl (watched) | 0 / 0 / 0, target ASKED | FAIL |
+| H38a.chain | 20261121, 20261122 | none: the copy holds no REMEDIATION_APPLIED order | — | VOID |
+
+**H1' FAILS with the target ASKED: a rewritten history row in a watched store did not turn its id
+non-GREEN in an estate copy. Routed (R4) before any defect claim:**
+- step 2, the monitor's own docstring (`adaptive_apex/health/checkers/architecture.py`,
+  `_out_of_tree_baseline`): *"an estate COPY run under the real git dir (the smoke test, the benchmark)
+  keeps its baseline in its own tree, as before"*;
+- step 5, the store: the in-tree baseline the copy inherits, `data/health/append_only_snapshots.json`, is
+  725 bytes dated 2026-10-12 and holds **5** stores (MILESTONE_LEDGER.md, harness_ledger, fabric_ledger,
+  telemetry, kc4_pool). The live baseline moved out of the tree on that date (F58 / CL-167).
+- So in ANY estate copy, about 104 of the ~109 watched stores read "first sight — snapshot taken"
+  (SKIPPED) and a rewrite of them cannot be caught. The live check is not shown dead; the COPY HARNESS
+  is blind to it. This is why `ARCH.append_only` reads UNPROVEN (102 ids): no copy-based plant, the
+  benchmark's K-classes included, can flip it. Logged through the door as its own fault.
+
+**H2' VOID:** the live chain store holds 951 DIAGNOSED, 2 REMEDIATION_DETERMINED, 1 CLOSED orders and
+no REMEDIATION_APPLIED one, so `H38a.chain`'s AMBER condition is unreachable in today's estate; its 619
+ids are UNPROVEN because the condition has never been reachable, not because a plant missed.
+
+Per pre-registration 2, no third aim in this act. The corrections (seed the copy's baseline from the live
+out-of-tree baseline before planting; an H2'' that plants an order's apply) need their own
+pre-registration.
