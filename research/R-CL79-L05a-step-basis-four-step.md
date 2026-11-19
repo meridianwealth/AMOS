@@ -332,3 +332,58 @@ VOID condition holds twice.
 
 The gate is `scripts/mc_cl79_l05a_step_basis.py` with an `R24` literal;
 artifacts `artifacts/mc_cl79_l05a_step_basis_<date>[_seedN].json`.
+
+## Step 4 — RESULTS (2026-11-19, against the pre-registration at 7dc858f4)
+
+`scripts/mc_cl79_l05a_step_basis.py --all --write`, seed 20261119 (fixed) and
+seed 777001 (fresh); artifacts `artifacts/mc_cl79_l05a_step_basis_2026-11-19.json`
+and `..._2026-11-19_seed777001.json`. 20,000 worlds per door per run. Quotas
+met on both seeds (sign-crossed 8,091 / 7,977 and 8,016 / 7,991; within 5% of
+the comparator 4,158 / 4,014 and 4,040 / 4,062): **not VOID.**
+
+Twin (no plant), difference-arm coverage / disagreements with the oracle:
+
+| arm | KC1 fixed | KC2 fixed | KC1 fresh | KC2 fresh |
+|---|---|---|---|---|
+| A | 0% / 0 | 0% / 0 | 0% / 0 | 0% / 0 |
+| **B-s** | **100% / 0** | **100% / 0** | **100% / 0** | **100% / 0** |
+| C | 100% / 4,158 | 100% / 0 | 100% / 4,040 | 100% / 0 |
+| C′ | 100% / 4,158 | 100% / 0 | 100% / 4,040 | 100% / 0 |
+| D | 100% / 3,517 | 100% / 1,127 | 100% / 3,431 | 100% / 1,129 |
+
+Declaration guard (the oracle moves a verdict on a declared gate-free
+branch): 0 on both doors, both seeds.
+
+**B-s PASSES the bar on both seeds.** A fails on coverage (0%), C, C′ and D
+each disagree on KC1 (and D on KC2), exactly as step 1 broke them.
+
+Plants, both seeds, each RED as registered:
+  * `--plant-margin`: guard moves 4,158 / 4,040; B-s disagrees on all of them.
+    **And C disagrees on NONE**: C is exactly right for a rule in which the
+    difference arm carries a gate-tied margin — the rule addendum 130 ruled
+    does not exist. That is the cleanest statement of why C is wrong today
+    and what it would take to make it right (a ruling, not a reporting
+    choice).
+  * `--plant-fold-all`: 100 forced `return_floor` worlds; B-s disagrees on 20
+    and 18 of them. B′'s drop stands: folding that branch is wrong.
+  * `--plant-sign-blind`: B-s disagrees 4,158 / 3,354 and 4,040 / 3,292.
+
+**Two things the run shows that the registration did not ask.** (1) C and C′
+read 0 disagreements on KC2 only because KC2's sign-crossed threshold is the
+fixed 0.0, so their "step" is zero: on KC2 they coincide with B-s by accident
+of the threshold, not by reading the rule. (2) The fold-all plant disagrees on
+only ~20% of its 100 forced worlds, because most forced worlds lie far from the
+floor; a plant's power is about the worlds it lands in, which is why the
+margin plant (built on the near-comparator worlds) is the decisive one.
+
+**Agreement:** the three legs agree. Store (step 1): 217 difference-arm
+records, all replaying, none able to move on a gate step by the code. Sources
+(step 2): local sensitivity is a derivative, a structural zero is not a
+missing value; the contrary sources bound what B may claim. Simulation (step
+4): B-s agrees with an oracle that re-runs the shipped rule at the moved gate
+on every record, on two seeds, and every plant that breaks it is seen. Where
+they DISAGREE: nowhere on B-s; the contrary sources' point (the arm switch is
+not measured) is carried as a printed limit, not resolved.
+
+**R-CL79-1 stands as recommended in step 3: B-s.** Sent to amos-assistant as
+the ask; nothing is built until it is ruled.
