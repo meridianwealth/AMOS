@@ -10,6 +10,7 @@ from adaptive_apex.runtime.reconciler import (
 )
 from adaptive_apex.runtime.live_state_store import LiveStateStore
 from adaptive_apex.runtime.kill_switch import KillSwitch
+from adaptive_apex.runtime import kill_switch as kill_switch_mod
 from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.runtime import order_event_log
 from adaptive_apex.runtime import account_lock
@@ -24,6 +25,27 @@ from adaptive_apex.compliance.universe import InstrumentSpec
 #: read from a clock, so the cadence is a property of the loop and not of
 #: how fast the machine happens to run.
 RECONCILE_EVERY_CYCLES = 12
+
+
+def switch_verdict(reading: dict, scoped: dict | None = None) -> str:
+    """What the loop does with its GLOBAL `check_settled` reading and, when
+    that lets it run, the scoped `kill_switch.order_reading`
+    (`include_global=False`).
+
+    F204 / CL-796 (session A9, 2026-11-19): `RUN` when nothing stops;
+    `STOP` for any GLOBAL stop that reads not enabled (written false,
+    missing, corrupted) and `FAIL_CLOSED` for one that reads enabled but
+    fail-closed — the loop's two branches before, unchanged;
+    `HOLD_SCOPE` when only this loop's VENUE or INSTRUMENT switch stops: the
+    working orders are cancelled and no new one is made, but the process
+    keeps reading, so a person's re-arm of that scope resumes it without a
+    restart (PROVISIONAL, research/R-CL796-kill-scope-consumers.md)."""
+    if reading.get("enabled") is True and not reading.get("fail_closed"):
+        if scoped is not None and not (scoped.get("enabled") is True
+                                       and not scoped.get("fail_closed")):
+            return "HOLD_SCOPE"
+        return "RUN"
+    return "STOP" if reading.get("enabled") is not True else "FAIL_CLOSED"
 
 
 def main():
@@ -146,20 +168,36 @@ def _run(cfg, mp):
             # CORRUPTED or MISSING switch halts the loop; a written false
             # halts at once.
             ks = kill_switch.check_settled()
-            print({"kill_switch": ks})
+            # F204 / CL-796: then, only while GLOBAL lets it run, this loop's
+            # VENUE and INSTRUMENT switches beside the GLOBAL file.
+            scoped = None
+            if ks["enabled"] and not ks["fail_closed"]:
+                scoped = kill_switch_mod.order_reading(
+                    kill_switch.path, venue=instrument.venue,
+                    instrument=instrument.symbol, include_global=False)
+            print({"kill_switch": ks, "kill_switch_scoped": scoped})
+            verdict = switch_verdict(ks, scoped)
+            if verdict == "HOLD_SCOPE":
+                ks = scoped
 
-            if not ks["enabled"] or ks["fail_closed"]:
+            if verdict != "RUN":
                 # F23 (CL-64's triangle: kill switch vs an in-flight order).
                 # Stopping NEW orders leaves a WORKING order working; the
                 # halt cancels every one through the bot's honest cancel path.
                 print({"halt_cancelled": [v.order_id for v in
                                           bot.halt_and_cancel(str(ks)[:120])]})
 
-            if not ks["enabled"]:
+            if verdict == "HOLD_SCOPE":
+                print({"status": "KILL_SWITCH_SCOPE_HOLD", "scope": ks.get("scope"),
+                       "scope_id": ks.get("scope_id")})
+                time.sleep(5)
+                continue
+
+            if verdict == "STOP":
                 print({"status": "KILL_SWITCH_DISABLED"})
                 break
 
-            if ks["fail_closed"]:
+            if verdict == "FAIL_CLOSED":
                 raise RuntimeError(f"FAIL-CLOSED: kill switch engaged: {ks}")
             
             result = bot.process_symbol(instrument)

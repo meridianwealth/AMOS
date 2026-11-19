@@ -108817,3 +108817,100 @@ FILES. Build b774e03f: `adaptive_apex/research/pilot_test.py`, `scripts/loop_bac
 LEFTOVERS:
 - R-CL96-1, whether a reservation MISMATCH refuses the creation pilot (fixed vs rolling boundary), waits on Hussain — `RULING CL-96`
 - loop_kk_queue's pair screen splits raw date bars, not label-filtered returns (in F62, not handed to A7) — `CL-185`
+
+## Addendum 1364 — F204 / CL-796, CL-886, CL-887, CL-889: every order sender reads ONE per-order kill reading (GLOBAL plus the order's VENUE, INSTRUMENT and STRATEGY switches, under the sender's own root). The census of senders found three that read the wrong switch or none (session A9, worktree wt-A9; 2026-11-19)
+
+**Route (R4).** The claim of CL-796 SURVIVED at step 4, "who consumes the value":
+- no production reader passes VENUE, INSTRUMENT or STRATEGY;
+- the vault's deferral (M07 notes; open item 13, *"Inert today because Apex trades exactly one instrument on exactly one venue"*) rested on a premise the bar loop's order module (F153 / CL-521) ended;
+- clause (c) applies: that deferral explained an absent need, not the present state.
+
+The census of every order sender, taken to decide which sender reads which scope, found four more faults. All four were logged through the door the same turn:
+- **CL-885** (K03): `scripts/t2_live_run.py` `_live_order` reads no switch.
+- **CL-886** (K05): `scripts/loop_bars.py` reads GLOBAL from its cwd, not its root.
+- **CL-887** (K03): the IBKR execution probe reads no switch.
+- **CL-889** (K05): `adaptive_apex/run_live_bot.py` takes a config boolean as its switch.
+
+The rows landed at:
+- vault ebe925e7, a03455cb, 60b76b02;
+- code de3028a3, bfdbe76a, 32e7032c.
+
+Research: `research/R-CL796-kill-scope-consumers.md`, with graded sources A (RTS 6 Art. 12 and 15, SEC 15c3-5, Reg AT, NFA 9046, Subrahmanyam 1994, Chen et al. 2024), the pre-registration (895d957f, before the gate) and the measurement on the live root.
+
+**Gap (R3).** No reading combined the GLOBAL switch with the scoped switches for THE order being decided, from ONE location under the sender's root.
+- Without one, a scoped stop was obeyed by nothing.
+- A scoped file built without a path lived under the cwd.
+- Senders read GLOBAL once a pass (bar loop), from the cwd (bar loop), or not at all (T2 daily, the IBKR probe).
+
+**Built.**
+- `adaptive_apex/runtime/kill_switch.py`:
+  - `order_reading(global_path, venue=, instrument=, strategy_id=)`, read per decision (ARCH-06 §29, *"Never cacheable … kill-switch state"*), with every rule of `check_settled` kept (CL-230, CL-267, CL-268). A missing scoped file has never fired and is not re-read. The first stop names its scope.
+  - `scoped_path` and `scoped_switch`: one location beside the GLOBAL file, for writers and readers alike.
+  - `scope_id_key`: venue lower-cased; strategy id bare, as the journal records it.
+  - `instrument_keys`: the symbol as carried and its bare form, so `BTC-USD.CC` and `BTC-USD` are one instrument.
+  - `scoped_states`: every scoped file beside GLOBAL with its observed state, so a tripped scope no order has met is visible.
+- `scripts/loop_bars.py` `_kill_switch(root)` now returns a per-intent reading under `money_path.paths("live", root)`. `order_step` reads it per intent. `bar_orders.preflight` is unchanged.
+- `adaptive_apex/run_live_loop.py`:
+  - the CL-268 GLOBAL read is kept byte-identical;
+  - then, while GLOBAL runs, the loop's VENUE and INSTRUMENT read (`include_global=False`);
+  - `switch_verdict` maps them to RUN, HOLD_SCOPE, STOP or FAIL_CLOSED;
+  - every GLOBAL branch is as before.
+- `adaptive_apex/run_live_bot.py` `kill_switch_engaged`: the config boolean OR the switch file (GLOBAL, VENUE, INSTRUMENT). An unread file stops.
+- `adaptive_apex/runtime/execution_probe.py`: `kill_reading` is read in preflight, so before the BUY, and the refusal is `KILL_SWITCH: …`. `scripts/run_execution_probe.py` passes the anchored reading.
+
+**What it does that the check does not require.**
+- A re-read per DECISION, not per pass (§29).
+- One resolver, so a writer and every reader agree by construction.
+- One spelling rule shared by writer and reader.
+- A listing of tripped scopes for observers.
+- A census test that names any order sender that stops reading it.
+
+**Proof.**
+- `tests/test_cl796_kill_scope_consumers.py` is new: 20 collected, 20 passed after the fix. Its plants were RED on HEAD for the intended reasons (19 failed before the live-loop pin test was added).
+- Gate `scripts/mc_cl796_kill_scope.py`, output in `artifacts/mc_cl796_kill_scope.json`: PASS on seeds 796, 20261119 and fresh 1119796, with 3,600 intents a seed.
+  - SHIP: false pass 0, false hold 0.
+  - Plants RED: P1 (GLOBAL only) false pass 0.389; P2 (cwd) error 0.61; P3 (raw keys) false pass 0.151.
+- Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 16 files, loop census added): 240 collected, 240 passed.
+  - The first focused run was RED on `tests/test_cl267_cl268_bom_and_reread.py::test_plant_the_live_loop_reads_the_settled_switch`.
+  - The design changed to keep that read. The pin was NOT edited.
+- fix_blast: `scripts/fix_blast.py` against 895d957f, run day 2026-11-19: 0 moved beyond noise, 0 appeared, 0 vanished (`artifacts/fix_blast/cl796_2026-11-19.json`).
+- `scripts/fix_loop.py` `diagnose` and `prove` refuse: CL-796 is not a fix-loop queue row (*"only the checker opens rows"*). The note carries the route, differential, gap, classification, pre-mortem, reconciliation, measurement, simulation, break test and `**Agreement:**`.
+
+**PROVISIONALS (addendum 718), self-resolved and in force until Hussain confirms; routed via amos-assistant:**
+- **R-CL796-1:** a scoped stop holds EXITS as well as entries, as the GLOBAL switch does in bar_orders.
+  - The one source the other way: NFA 9046 lets liquidating orders through.
+  - Break test: in the gate, exits are held exactly as truth says.
+- **R-CL796-2:** a scoped stop in the single-instrument live loop cancels its working orders and keeps it reading, so a person's re-arm resumes it. A GLOBAL stop still ends it.
+  - Break test: `test_live_loop_verdict_holds_on_a_scope_and_stops_on_global`.
+- **R-CL796-3:** the probe's reading holds the BUY, never the SELL that unwinds a filled BUY (the §32 stranding hazard).
+  - Break test: `test_plant_cl887_probe_refuses_and_submits_nothing_while_a_switch_stops`.
+- **R-CL796-4:** an INSTRUMENT stop matches the symbol or its bare form. This over-holds a dotted share class carried bare, and never under-holds.
+  - Break test: the gate's P3 arm.
+
+Recommendation: confirm all four. Each holds more, never less, than the GLOBAL switch alone.
+
+**LIMITS.**
+- CL-885 (T2's `_live_order`) is NOT built here: A2 holds `scripts/t2_live_run.py` (F03). It lands as a second step under this cluster, and it joins the census then.
+- `scripts/crypto_probe_run.py` still reads GLOBAL only. Its scoped read waits on A15's claim (F200).
+- The paper loop reads PAPER only, by F105 / CL-373's ruling.
+- `KillSwitchMonitor` and `risk_switches.trip_operational` are not given `scoped_switch`: the monitor has no production caller.
+- No observer (alerts, watcher) reads `scoped_states` yet.
+- The docstring of `kill_conditions.py`, which says *"`LiveRiskManager` and every other reader consult `KillSwitch.check()`"*, is stale: `LiveRiskManager` takes a boolean. It is noted here and not rewritten.
+
+LEFTOVERS: CL-885 (T2 waits A2's F03 claim) · LIMIT crypto_probe_run scoped read waits A15's F200 claim · LIMIT no observer reads scoped_states · LIMIT KillSwitchMonitor writes no scoped_path
+
+RULINGS: R-CL796-1, R-CL796-2, R-CL796-3 and R-CL796-4, PROVISIONAL under addendum 718, routed to Hussain via amos-assistant.
+
+FILES.
+- `adaptive_apex/runtime/kill_switch.py`
+- `scripts/loop_bars.py`
+- `adaptive_apex/run_live_loop.py`
+- `adaptive_apex/run_live_bot.py`
+- `adaptive_apex/runtime/execution_probe.py`
+- `scripts/run_execution_probe.py`
+- `tests/test_cl796_kill_scope_consumers.py`
+- `scripts/mc_cl796_kill_scope.py`
+- `artifacts/mc_cl796_kill_scope.json`
+- `artifacts/fix_blast/cl796_2026-11-19.json`
+- `research/R-CL796-kill-scope-consumers.md`
+- `MILESTONE_LEDGER.md` (this addendum)

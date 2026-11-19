@@ -224,3 +224,152 @@ def _corrupted(reason: str, where: dict) -> dict:
         "reason": reason,
         **where,
     }
+
+
+# --------------------------------------------------------------------------
+# F204 / CL-796 (session A9, 2026-11-19; research/R-CL796-kill-scope-consumers.md)
+#
+# THE ORDER READING. Before this the VENUE, INSTRUMENT and STRATEGY scopes
+# could be written (`kill_conditions.KillSwitchMonitor._write_disabled`, or an
+# operator by hand) and NO order sender read them; and a scoped switch built
+# without a path lived under the process's cwd, while every live sender since
+# F105 reads the GLOBAL file absolute under the registered root, so a writer
+# and a reader could not even agree where a scoped stop is.
+#
+# `order_reading` is the one reading an order sender takes at the moment of an
+# order decision (ARCH-06 section 29: kill-switch state is "never cacheable",
+# "re-evaluated on every decision"): the GLOBAL switch at `global_path`, then
+# the VENUE, INSTRUMENT and STRATEGY switches for THAT order, each placed
+# beside the GLOBAL file by `scoped_path`. The first that stops names the
+# scope. Every reading keeps `check_settled`'s rules (CL-230, CL-267, CL-268):
+# a missing GLOBAL file stops, a missing SCOPED file is never-fired, a
+# corrupted file of any scope stops after the ruled 0.3 s re-read.
+#
+# It only ever HOLDS an order that today's GLOBAL reading would let through;
+# it can never release one the GLOBAL reading holds.
+# --------------------------------------------------------------------------
+
+#: The scopes an order is read against, in the order they are consulted.
+ORDER_SCOPES = ("VENUE", "INSTRUMENT", "STRATEGY")
+
+
+def scope_id_key(scope: str, scope_id) -> str | None:
+    """The one spelling of a scope id, shared by every writer and reader so a
+    stop is never written under a key no order carries (the pre-mortem's
+    first failure): a venue is lower-cased (`Kraken` and `kraken` are one
+    venue), a strategy id is its bare id (the part before `|`, as the order
+    journal records it, CL-538), an instrument is the order's own symbol,
+    stripped. `None` or blank means the order carries no such key."""
+    if scope_id is None:
+        return None
+    s = str(scope_id).strip()
+    if not s:
+        return None
+    if scope == "VENUE":
+        return s.lower()
+    if scope == "STRATEGY":
+        return s.split("|", 1)[0].strip() or None
+    return s
+
+
+def instrument_keys(symbol) -> list:
+    """Every spelling an INSTRUMENT stop for this order may be written under:
+    the symbol as the order carries it and, where it carries an exchange
+    suffix after its last dot (the vendor spelling the bar loop's orders
+    carry, `BTC-USD.CC`; `research/regime_proposals.vendor_symbol` is the
+    estate's convention), the bare symbol too (`BTC-USD`, the live loop's
+    spelling). A stop under EITHER holds the order. A dotted share class
+    carried bare (`BRK.B`) also reads `BRK`: that over-holds, never
+    under-holds, and is a stated limit."""
+    key = scope_id_key("INSTRUMENT", symbol)
+    if key is None:
+        return []
+    out = [key]
+    if "." in key:
+        bare = key.rsplit(".", 1)[0].strip()
+        if bare and bare != key:
+            out.append(bare)
+    return out
+
+
+def scoped_path(global_path, scope: str, scope_id) -> Path:
+    """Where the `scope`/`scope_id` switch lives: BESIDE the GLOBAL file at
+    `global_path`, named as `KillSwitch` names a scoped file
+    (`kill_switch_<SCOPE>_<id>.json`). One root, one location, for writer and
+    reader alike."""
+    key = scope_id_key(scope, scope_id)
+    name = scope if key is None else f"{scope}_{key}"
+    return Path(global_path).parent / f"kill_switch_{_sanitize_scope_key(name)}.json"
+
+
+def scoped_switch(global_path, scope: str, scope_id) -> "KillSwitch":
+    """The scoped `KillSwitch` for writers (an operator's stop, the monitor)
+    and readers alike, at `scoped_path`."""
+    return KillSwitch(str(scoped_path(global_path, scope, scope_id)),
+                      scope=scope, scope_id=scope_id_key(scope, scope_id))
+
+
+def order_reading(global_path, *, venue=None, instrument=None,
+                  strategy_id=None, sleep=None,
+                  reread_after_s: float = REREAD_AFTER_S,
+                  include_global: bool = True) -> dict:
+    """The reading an order sender takes before ONE order. Shaped like a
+    `check` result (`enabled`, `fail_closed`, `status`, `reason`, `scope`,
+    `scope_id`, `path`) so an existing gate reads it unchanged, plus
+    `readings`: one line per switch consulted.
+
+    `enabled` is True only when the GLOBAL switch and every scoped switch the
+    order carries a key for read enabled. The first switch that stops, in the
+    order GLOBAL, VENUE, INSTRUMENT, STRATEGY, is the one reported, and its
+    `reason` names the scope and the id, so a held order says which stop held
+    it. Reads no clock; `sleep` is the re-read's, injected for tests.
+
+    `include_global=False` reads the scoped switches only, for a sender that
+    has just taken its own settled GLOBAL reading (the live loop, whose
+    CL-268 read is kept exactly): the result then says OK when no scope
+    stops, and its `readings` carry no GLOBAL line."""
+    readings = []
+    first_stop = None
+    targets = ([("GLOBAL", None, KillSwitch(str(global_path)))]
+               if include_global else [])
+    for scope, sid in zip(ORDER_SCOPES, (venue, instrument, strategy_id)):
+        keys = (instrument_keys(sid) if scope == "INSTRUMENT"
+                else [k for k in [scope_id_key(scope, sid)] if k is not None])
+        for key in keys:
+            targets.append((scope, key, scoped_switch(global_path, scope, key)))
+    for scope, sid, switch in targets:
+        r = switch.check_settled(sleep=sleep, reread_after_s=reread_after_s)
+        readings.append({"scope": scope, "scope_id": sid, "status": r["status"],
+                         "enabled": r["enabled"], "path": str(switch.path)})
+        if first_stop is None and (not r["enabled"] or r["fail_closed"]):
+            first_stop = (scope, sid, r)
+    if first_stop is None:
+        return {"status": "OK", "enabled": True, "fail_closed": False,
+                "scope": "GLOBAL" if include_global else None, "scope_id": None,
+                "path": str(global_path), "readings": readings}
+    scope, sid, r = first_stop
+    if scope == "GLOBAL":
+        return {**r, "readings": readings}
+    why = r.get("reason") or ("written false: the stop was set deliberately; "
+                              "a person re-arms it by writing "
+                              '{"enabled": true} to the file')
+    return {**r, "enabled": False, "fail_closed": True,
+            "reason": f"the {scope} switch for {sid!r} stops this order: {why}",
+            "readings": readings}
+
+
+def scoped_states(global_path) -> list:
+    """Every scoped switch file beside the GLOBAL file at `global_path`, with
+    `observe`'s state — so an observer can show a scope that is TRIPPED or
+    UNREADABLE before any order has met it (the pre-mortem's orphan-key
+    failure). Sorted by file name; the GLOBAL file itself is not listed."""
+    base = Path(global_path)
+    out = []
+    for p in sorted(base.parent.glob("kill_switch_*.json")):
+        stem = p.stem[len("kill_switch_"):]
+        scope, _, sid = stem.partition("_")
+        seen = KillSwitch(str(p), scope=scope, scope_id=sid or None).observe()
+        out.append({"path": str(p), "scope": scope, "scope_id": sid or None,
+                    "state": seen["state"], "status": seen["status"],
+                    "record": seen["record"]})
+    return out

@@ -109,6 +109,9 @@ class ProbePreflight:
     quantity: int = 0
     notional_gbp: float = 0.0
     limit_gbp: float = PROBE_NOTIONAL_LIMIT_GBP
+    #: F204 / CL-887: why a kill switch stops this probe, or None. Set only
+    #: when the probe was given a `kill_reading`; the runner always gives one.
+    kill_switch_stop: Optional[str] = None
 
     @property
     def two_sided(self) -> bool:
@@ -122,10 +125,13 @@ class ProbePreflight:
     @property
     def ok(self) -> bool:
         return (self.session_live and self.venue_open and self.two_sided
-                and self.quantity >= 1 and self.within_bound)
+                and self.quantity >= 1 and self.within_bound
+                and self.kill_switch_stop is None)
 
     def refusals(self) -> list:
         out = []
+        if self.kill_switch_stop is not None:
+            out.append(f"KILL_SWITCH: {self.kill_switch_stop}")
         if not self.session_live:
             out.append("SESSION_NOT_LIVE: a lapsed session between a filled "
                        "buy and its sell would strand a real position")
@@ -192,8 +198,15 @@ class ExecutionProbe:
     def __init__(self, adapter, symbol: str, *, session_calendar=None,
                  venue: str = "ibkr", monitor=None,
                  notional_limit_gbp: Optional[float] = None,
-                 ruling: str = "2026-08-07"):
+                 ruling: str = "2026-08-07", kill_reading=None):
         self.adapter = adapter
+        # F204 / CL-887 (session A9, 2026-11-19): a no-argument callable
+        # returning `kill_switch.order_reading` for this probe's venue and
+        # instrument, read in every preflight, so before the BUY. The SELL
+        # that unwinds a filled BUY is NOT held by it: a stop between the two
+        # legs would strand a real position (the section 32 hazard) —
+        # PROVISIONAL, research/R-CL796-kill-scope-consumers.md.
+        self.kill_reading = kill_reading
         self.symbol = symbol
         self.venue = venue
         self.session_calendar = session_calendar
@@ -244,7 +257,21 @@ class ExecutionProbe:
         return ProbePreflight(
             symbol=self.symbol, session_live=self._session_live(),
             venue_open=session_open, quote=quote, quantity=quantity,
-            notional_gbp=notional, limit_gbp=self.notional_limit_gbp)
+            notional_gbp=notional, limit_gbp=self.notional_limit_gbp,
+            kill_switch_stop=self._kill_switch_stop())
+
+    def _kill_switch_stop(self) -> Optional[str]:
+        """Why the kill switch stops this probe, or None (F204 / CL-887). An
+        unreadable switch stops it."""
+        if self.kill_reading is None:
+            return None
+        try:
+            r = self.kill_reading()
+        except Exception as exc:                              # noqa: BLE001
+            return f"UNREAD: {type(exc).__name__}: {exc}"[:200]
+        if r.get("enabled") is True and not r.get("fail_closed"):
+            return None
+        return f"{r.get('scope', 'GLOBAL')} {r.get('status')}: {r.get('reason', '')}"[:200]
 
     def _session_live(self) -> bool:
         probe = getattr(self.adapter, "is_session_live", None)

@@ -80,9 +80,16 @@ def main() -> int:
 
     monitor = ExecutionQualityMonitor()
     try:
+        # F204 / CL-887: the anchored GLOBAL switch and this probe's VENUE
+        # and INSTRUMENT switches, read in the probe's preflight (so before
+        # the BUY). Before, no switch was read and a stop did not hold it.
+        from adaptive_apex.runtime import kill_switch as _ks, money_path
+        _gp = money_path.paths("live").kill_switch
         probe = ExecutionProbe(adapter, args.symbol, venue=args.venue,
                                session_calendar=build_default_session_calendar(),
-                               monitor=monitor, ruling=args.ruling)
+                               monitor=monitor, ruling=args.ruling,
+                               kill_reading=lambda: _ks.order_reading(
+                                   _gp, venue=args.venue, instrument=args.symbol))
     except ValueError as exc:
         print(f"REFUSED at construction: {exc}")
         return 1

@@ -28,6 +28,26 @@ def build_instrument() -> InstrumentSpec:
     )
 
 
+def kill_switch_engaged(risk_cfg, global_path, instrument) -> bool:
+    """Is this runner stopped? F204 / CL-889 (session A9, 2026-11-19;
+    `research/R-CL796-kill-scope-consumers.md`): True when the config's
+    `risk.kill_switch` says so (kept: it can only add a stop) OR the
+    operator's switch file says so — the anchored GLOBAL file at
+    `global_path` and the VENUE and INSTRUMENT switches beside it, read by
+    `kill_switch.order_reading` with every rule of `check_settled`. Before,
+    the config boolean alone decided, and the file every other sender reads
+    was never opened here. Any error reading the file stops (fail closed)."""
+    if bool(risk_cfg.get("kill_switch")):
+        return True
+    try:
+        from adaptive_apex.runtime import kill_switch as _ks
+        r = _ks.order_reading(global_path, venue=instrument.venue,
+                              instrument=instrument.symbol)
+    except Exception:                                   # unread -> stopped
+        return True
+    return not (r.get("enabled") is True and not r.get("fail_closed"))
+
+
 def main() -> None:
     cfg = load_config()
 
@@ -66,7 +86,10 @@ def _run(cfg, broker_name, broker_cfg) -> None:
         max_position_size=risk_cfg["max_position_size"],
         max_open_orders=risk_cfg["max_open_orders"],
         max_daily_loss_quote=risk_cfg["max_daily_loss_quote"],
-        kill_switch=risk_cfg["kill_switch"],
+        # F204 / CL-889: the switch FILE the operator sets (GLOBAL, and this
+        # runner's VENUE and INSTRUMENT scopes), not only the config boolean.
+        kill_switch=kill_switch_engaged(
+            risk_cfg, money_path.paths("live").kill_switch, build_instrument()),
     )
 
     bot = LiveBot(

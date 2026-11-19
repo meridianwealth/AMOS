@@ -260,3 +260,95 @@ re-arm (Art. 15(3)). Not in the world, stated: cancelling a WORKING order
 (the bar loop sends IOC only, nothing rests; the live loop's `HOLD_SCOPE`
 cancels through `halt_and_cancel`, pinned by unit test, not simulated), and
 exits passing (NFA 9046), which is a ruling, not this build.
+
+## Simulation (step 13), as run
+
+`scripts/mc_cl796_kill_scope.py`, output in `artifacts/mc_cl796_kill_scope.json`,
+seeds 796 and 20261119 (fixed) and 1119796 (fresh; the run day equals the second
+fixed seed, so a distinct fresh one was taken). 600 worlds and 3,600 intents a
+seed. Derived from data (the gate's own worlds):
+
+| Arm | false pass | false hold |
+|---|---|---|
+| SHIP | 0.0000 on every seed | 0.0000 on every seed |
+| P1 (GLOBAL only, root) | 0.389 / 0.384 | 0 |
+| P2 (GLOBAL only, cwd) | 0.17 / 0.15 | 0.44 / 0.47 |
+| P3 (raw keys) | 0.151 / 0.151 | 0 |
+
+H1, H2 and H3 hold on every seed: PASS. P3's misses are the instrument spelled
+bare by a writer while the order carries the suffix (on this machine's
+case-insensitive filesystem a venue's case alone cannot miss; on a
+case-sensitive one it would, and SHIP lower-cases it either way). The re-read
+wait is skipped in the gate for every arm (the re-read itself runs).
+
+## Break-test before adopting (step 14)
+
+* **Reused holdout:** none. No figure is fitted, and the worlds are generated
+  per seed.
+* **Hindsight labels:** none. Truth is the stop on disk at decision time.
+* **Small N per cell:** 3,600 intents a seed and every arm sees the same
+  intents. The rarest cell (a corrupted scoped file) is about 0.25 × 0.15 of
+  scope ids. It is present in every seed, and a unit test also pins it
+  (`test_order_reading_a_corrupted_scoped_file_stops_after_one_reread`).
+* **Uncounted trials:** one design, run once on the fixed seeds and once fresh.
+  The first focused run was RED on a CL-268 source pin. The design was changed
+  to keep the live loop's settled GLOBAL read byte-identical, adding the scoped
+  read beside it (`include_global=False`). That change is recorded here, and
+  the pin was NOT edited (R3).
+* **Cost differences:** each order makes up to 5 small file reads (GLOBAL,
+  VENUE, two INSTRUMENT spellings, STRATEGY). A missing scoped file is not
+  re-read. A corrupted one costs the ruled 0.3 s once.
+* **A settled ruling it re-opens:**
+  * CL-230: a missing GLOBAL file stops, and a missing scoped file has never
+    fired. Kept.
+  * CL-268: the 0.3 s re-read. Kept, and also applied to scoped files.
+  * F105: absolute paths under the root. Extended to scoped files.
+  * CL-521: bar_orders' preflight. Unchanged; it takes the reading as before.
+  * Paper's own scope (F105 / CL-373). Untouched: the paper loop still reads
+    PAPER only, so a live scoped stop does not halt paper.
+  * Nothing ruled is re-opened.
+* **An existing module it duplicates:**
+  * `KillSwitch` is extended, not copied.
+  * `kill_conditions.KillSwitchMonitor` still writes through `self.kill_switch.path`.
+  * `risk_switches.trip_operational` writes GLOBAL only.
+  * Neither is duplicated. Neither is yet given `scoped_switch` (LEFTOVER: the
+    monitor has no production caller, which is its own question).
+* **What broke and was fixed:**
+  * The live loop's first version raised on a corrupted GLOBAL switch, where the
+    old code `break`s on any not-enabled GLOBAL reading. It was restored to the
+    old branches, and the restoration is pinned.
+  * The comment block was duplicated in an edit. It was removed.
+
+**Provisionals, under addendum 718 (routed to Hussain via amos-assistant):**
+* **R-CL796-1:** a scoped stop holds EXITS as well as entries, as the GLOBAL
+  switch already does in bar_orders. NFA 9046 would let liquidating orders
+  through; that is a policy for a ruling.
+* **R-CL796-2:** a scoped stop in the single-instrument live loop cancels the
+  loop's working orders and holds it running, so a person's re-arm resumes it
+  without a restart. A GLOBAL stop still ends the loop.
+* **R-CL796-3:** the IBKR probe's kill reading holds the BUY. It does not hold
+  the SELL that unwinds a filled BUY (the §32 stranding hazard).
+* **R-CL796-4:** an INSTRUMENT stop holds an order whose symbol matches the
+  stop's symbol or its bare form (before the last dot). This over-holds a
+  dotted share class carried bare.
+
+## Triangulation (step 15)
+
+**Agreement:** the three legs AGREE:
+* **Research (A):** RTS 6 Art. 12 and 15(5) require venue, algorithm and
+  instrument scopes, and a person re-arms (Art. 15(3)).
+* **Vault:** M07 and open item 13 intended the scopes and deferred only the
+  consumer choice, until multi-instrument trading.
+* **Code:** after the build, every live order sender reads one per-order
+  reading. The census pins it for four senders, and T2's joins with CL-885.
+* **Simulation:** SHIP is exact on 10,800 intents, and each earlier shape is
+  RED.
+
+They DISAGREE in two places, both recorded rather than resolved:
+* **Exits.** NFA 9046 (A, an SRO rule for FCM order routing) would pass
+  risk-reducing orders. The estate's GLOBAL switch holds them, and this build
+  follows the estate (R-CL796-1).
+* **Automatic triggers.** The halt literature (Subrahmanyam 1994; Chen et al.
+  2024; A, market-wide halts) argues against automatic halts.
+  `KillSwitchMonitor`'s automatic scoped writes remain unwired, and this build
+  adds none.

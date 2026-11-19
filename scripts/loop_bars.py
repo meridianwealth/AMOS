@@ -186,8 +186,11 @@ def order_step(root: Path, decisions: Sequence[dict], state: dict, *, live_act: 
     out = []
     passed = []
     for it in bo.intents(decisions, held):
+        # F204 / CL-796: a callable is read per intent (its scopes); a mapping
+        # is one reading for every intent, as the shadow tests pass it
+        ks = kill_switch(it) if callable(kill_switch) else kill_switch
         pf = bo.preflight(it, live_act=live_act, t2_status=t2_status,
-                          kill_switch=kill_switch, live_root=live_root_verdict)
+                          kill_switch=ks, live_root=live_root_verdict)
         sid = it.strategy_id.split("|", 1)[0]
         row = {"module": "order", "strategy_id": it.strategy_id, "venue": it.venue,
                "symbol": it.symbol, "kind": it.kind, "bar_close": it.bar_close.isoformat(),
@@ -240,12 +243,28 @@ def _t2_status(root: Path) -> dict:
         return {}
 
 
-def _kill_switch(root: Path) -> Optional[dict]:
-    try:
-        from adaptive_apex.runtime.kill_switch import KillSwitch
-        return KillSwitch().check_settled()
-    except Exception as e:                       # an unread switch holds every order
-        return {"enabled": False, "status": "UNREAD", "reason": f"{type(e).__name__}: {e}"[:160]}
+def _kill_switch(root: Path):
+    """The kill-switch reading for ONE intent, as a function of the intent.
+
+    F204 / CL-796 and CL-886 (session A9, 2026-11-19;
+    `research/R-CL796-kill-scope-consumers.md`): the reading is
+    `kill_switch.order_reading` over the GLOBAL switch under THIS loop's
+    `root` (`money_path.paths("live", root).kill_switch`, never the cwd's
+    `data/`) and the intent's VENUE, INSTRUMENT and STRATEGY switches beside
+    it, taken when each intent is preflighted (ARCH-06 section 29: the
+    switch is re-read on every decision). Before, one GLOBAL reading from
+    the process's cwd was taken per pass and the scopes were never read.
+    Any error reading it holds that intent, as before."""
+    def reading(intent) -> dict:
+        try:
+            from adaptive_apex.runtime import kill_switch as _ks, money_path
+            return _ks.order_reading(money_path.paths("live", root=root).kill_switch,
+                                     venue=intent.venue, instrument=intent.symbol,
+                                     strategy_id=intent.strategy_id)
+        except Exception as e:                   # an unread switch holds every order
+            return {"enabled": False, "status": "UNREAD",
+                    "reason": f"{type(e).__name__}: {e}"[:160]}
+    return reading
 
 
 def _live_root_verdict(root: Path) -> Optional[dict]:
