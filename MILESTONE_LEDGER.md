@@ -108585,6 +108585,16 @@ RULINGS: none outstanding. Four provisionals are self-resolved under Hussain's 2
 
 FILES. `adaptive_apex/health/paper_book.py` (new), `scripts/mc_cl761_paper_book.py` (new), `tests/test_cl761_paper_book.py` (new, 31 tests), `artifacts/mc_cl761_paper_book.json` (new), `scripts/run_health_checker.py` (step 6v3), `adaptive_apex/health/detector_changes.py` (the F195 entry), `amos_health_checker_v10.yaml` (one dated line), `research/R-CL761-silent-paper-book.md`, `research/wip/CL761-step1-break1.py.txt` to `-break3.py.txt` and `research/wip/CL761-step3a-break4.py.txt`, `-break5.py.txt`, `MILESTONE_LEDGER.md` (this addendum). Tests: `tests/test_cl761_paper_book.py` 31 collected, 31 passed. Focused: 638 collected, 638 passed.
 
+**F195's LEFTOVERS** (A5, 2026-11-19, after the fold 3e8a5c01).
+
+LEFTOVERS: both paper-book questions run in shadow and raise nothing yet — `LIMIT — born in shadow under the detector gate, adopted on shadow evidence or a benchmark catch`
+LEFTOVERS: the drought reading is book-level, so one strategy whose rule broke while its siblings trade is not seen quickly — `LIMIT — six of twelve strategies stopping is filed within 21 days in about two worlds in three (ec84e989), and one strategy's own rate needs months of silence`
+LEFTOVERS: the replay rates are a store measured once on 2026-10-17, so a strategy admitted since is judged on the book's own share — `LIMIT — the fallback is built and gated (criterion C6), and a nightly refresh of the replay store is a new mechanism not built here`
+LEFTOVERS: where the forward book trades at half its replay rate the drought reading files about 2.3 times per 100 nights — `LIMIT — reported by the pre-registered gate and not bounded, and the receipt says which leg fired`
+LEFTOVERS: a slowly drifting trade rate is tested by no world of the gate — `LIMIT — the clustered world switches every ten nights and does not stand in for a slow drift`
+LEFTOVERS: a leg admitted broken is graced for the 5-day stale limit before it is raised — `LIMIT — the grace is what keeps the 2026-10-29 admission of 34 legs quiet, criterion CF`
+LEFTOVERS: the row's literal zero-fill-day reading is not built and three more design choices are provisionals in force — `LIMIT — self-resolved as R-CL761-1 to R-CL761-4 under the 2026-10-05 word on health-checker upgrades, sent to amos-assistant with the hand-off`
+
 ## Addendum 1358 — F149 / CL-690 and CL-763 RECORDED FIXED at the hand's re-take: both were built by A1 and both re-run on HEAD; CL-690 had no addendum until this one. CL-616 stays OPEN on rulings alone (2026-11-19)
 
 Session A13, worktree wt-A13. The dispatcher handed F149-AGENT-ROLE-REGISTRY#5 to A13 at A13's F233 close submit (F233-20261119T163150Z-296), batch B-7 (Hussain, 2026-11-19: "yes"), rows ['CL-616', 'CL-690', 'CL-763']. The previous hand (A1) stopped at drill step 21 on 2026-11-17 after addendum 1287.
