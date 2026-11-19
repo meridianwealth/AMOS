@@ -127,3 +127,275 @@ class TestRatification:
         with pytest.raises(ScreeningMisuse, match="basis"):
             ratify(tmp_path / "r.jsonl", "X", verdict="PASS", basis=" ",
                    ratified_on="2026-08-30")
+
+
+# ---------------------------------------------------------------------------
+# CL-760 (F194-SCREEN-KNOWN-CASES): the business screen's KNOWN CASES.
+#
+# One declared set, run against BOTH in-house exclusion paths:
+#   * the TABLE path: equity_screen.TABLE -> screening_gate.equity_screener_v1
+#     (a decision path: the prospecting gate), wrapped by discovered_aware;
+#   * the GICS path: ratio_screen.gic_exclusion over the vendor's GICS names
+#     (report-only today; the leg the docstring promises once B1 lands).
+# GICS codes below are the STANDARD's (GICS as revised March 2023, the
+# vintage the vendor serves: the fundamentals cache reads 2023 names such as
+# "Consumer Staples Distribution & Retail"), cited per case and NEVER copied
+# from GIC_EXCLUSIONS, or the set would test the map against itself.
+# Nothing here changes what the screen excludes (that is the screen owner's);
+# research/R-CL760-screen-known-cases.md carries the sources and the route.
+# ---------------------------------------------------------------------------
+
+from dataclasses import dataclass as _dc
+from typing import Optional as _Opt
+
+
+@_dc(frozen=True)
+class KnownCase:
+    symbol: str
+    category: str               #: one of equity_screen.EXCLUSION_CATEGORIES
+    table_verdict: _Opt[str]    #: the TABLE's verdict; None = not a TABLE row
+    gics: tuple                 #: (sector, industry, sub-industry), GICS 2023
+    gics_sees_it: _Opt[bool]    #: True = the GICS path must exclude it;
+    #: None = GICS cannot see this exclusion (a revenue segment, or a company
+    #: the standard files elsewhere) and the TABLE is the only authority;
+    #: the reason is in `why`.
+    why: str = ""
+
+
+_FIN = "Financials"
+KNOWN_EXCLUDED = (
+    KnownCase("JPM.US", "conventional banking", "FAIL",
+              (_FIN, "Banks", "Diversified Banks"), True),
+    KnownCase("BAC.US", "conventional banking", "FAIL",
+              (_FIN, "Banks", "Diversified Banks"), True),
+    KnownCase("HSBC.US", "conventional banking", "FAIL",
+              (_FIN, "Banks", "Diversified Banks"), True),
+    KnownCase("GS.US", "conventional finance", "FAIL",
+              (_FIN, "Capital Markets", "Investment Banking & Brokerage"),
+              True),
+    KnownCase("UNH.US", "conventional insurance", "FAIL",
+              ("Health Care", "Health Care Providers & Services",
+               "Managed Health Care"), None,
+              "GICS files a health insurer under Health Care, not Insurance; "
+              "the TABLE's own reading is the authority"),
+    KnownCase("LMT.US", "weapons/defense", "FAIL",
+              ("Industrials", "Aerospace & Defense", "Aerospace & Defense"),
+              True),
+    KnownCase("RTX.US", "weapons/defense", "FAIL",
+              ("Industrials", "Aerospace & Defense", "Aerospace & Defense"),
+              True),
+    KnownCase("BA.US", "weapons/defense", "FAIL",
+              ("Industrials", "Aerospace & Defense", "Aerospace & Defense"),
+              True),
+    KnownCase("MO.US", "tobacco", "FAIL",
+              ("Consumer Staples", "Tobacco", "Tobacco"), True),
+    KnownCase("PM.US", "tobacco", "FAIL",
+              ("Consumer Staples", "Tobacco", "Tobacco"), True),
+    KnownCase("BUD.US", "alcohol", "FAIL",
+              ("Consumer Staples", "Beverages", "Brewers"), True),
+    KnownCase("DEO.US", "alcohol", "FAIL",
+              ("Consumer Staples", "Beverages", "Distillers & Vintners"),
+              True),
+    KnownCase("LVMUY.US", "alcohol", "FAIL",
+              ("Consumer Discretionary", "Textiles, Apparel & Luxury Goods",
+               "Apparel, Accessories & Luxury Goods"), None,
+              "a revenue SEGMENT (Moet Hennessy); a GICS code names the "
+              "principal business only"),
+    KnownCase("LVS.US", "gambling", "FAIL",
+              ("Consumer Discretionary", "Hotels, Restaurants & Leisure",
+               "Casinos & Gaming"), True),
+    KnownCase("NFLX.US", "entertainment production", "FAIL",
+              ("Communication Services", "Entertainment",
+               "Movies & Entertainment"), True),
+    KnownCase("DIS.US", "entertainment production", "FAIL",
+              ("Communication Services", "Entertainment",
+               "Movies & Entertainment"), True),
+    # Not TABLE rows: GICS-path known cases by CODE alone (no company is
+    # asserted; the code is the case).
+    KnownCase("<P&C insurer>", "conventional insurance", None,
+              (_FIN, "Insurance", "Property & Casualty Insurance"), True),
+    KnownCase("<consumer lender>", "conventional finance", None,
+              (_FIN, "Consumer Finance", "Consumer Finance"), True),
+)
+
+#: GICS 2023 known cases the GICS path MISSES today: fault CL-875 (the map
+#: is keyed on pre-2023 names; S&P DJI / MSCI release 2022-03-31, effective
+#: 2023-03-17: "Thrifts & Mortgage Finance" discontinued, "Commercial &
+#: Residential Mortgage Finance" added under the group "to be renamed
+#: Financial Services"). Declared, not hidden: the pin below is EXACT, so the
+#: fix (the screen owner's) turns it red and retires this tuple in the same
+#: act, which is xfail(strict=True)'s contract kept in a green test.
+#: "Transaction & Payment Processing Services" is NOT here: V and MA are
+#: LOOK in the TABLE ("boards split"), so it has no known answer.
+KNOWN_GICS_MISSES = tuple(
+    KnownCase(f"<{sub}, GICS 2023>", "conventional finance", None,
+              (_FIN, "Financial Services", sub), True,
+              "CL-875: no key matches the 2023 name")
+    for sub in ("Commercial & Residential Mortgage Finance",
+                "Specialized Finance", "Multi-Sector Holdings"))
+
+#: Categories with NO known case on a path, each with its reason: a declared
+#: gap, never a silent one (R4 clause (b)).
+DECLARED_GAPS = {
+    ("table", "conventional insurance"): "UNH is the TABLE's one insurer; "
+        "it stands on the TABLE path (see KNOWN_EXCLUDED)",
+    ("table", "pork"): "no TABLE row names a pork business",
+    ("table", "adult content"): "no TABLE row names an adult-content business",
+    ("gics", "pork"): "GICS has no pork code (Packaged Foods & Meats mixes "
+                      "it with permissible food); GIC_EXCLUSIONS has no key",
+    ("gics", "adult content"): "GICS has no adult-content code; "
+                               "GIC_EXCLUSIONS has no key",
+}
+
+#: The clean twins: the same two paths, healthy answers.
+KNOWN_CLEAN = (
+    ("AAPL.US", ("Information Technology",
+                 "Technology Hardware, Storage & Peripherals",
+                 "Technology Hardware, Storage & Peripherals")),
+    ("KO.US", ("Consumer Staples", "Beverages",
+               "Soft Drinks & Non-alcoholic Beverages")),
+    ("COST.US", ("Consumer Staples", "Consumer Staples Distribution & Retail",
+                 "Consumer Staples Merchandise Retail")),
+)
+
+
+def _gics(case_gics):
+    s, i, sub = case_gics
+    return {"GicSector": s, "GicIndustry": i, "GicSubIndustry": sub}
+
+
+def table_path_breaches(cases, screener):
+    """Every TABLE known case must route to REJECTED_PERMANENT, and a PASS
+    note from catalogue discovery must not lift it."""
+    from adaptive_apex.prospecting.screening_gate import (
+        REJECTED_PERMANENT, discovered_aware)
+    out = []
+    for c in cases:
+        if c.table_verdict != "FAIL":
+            continue
+        v = screener(c.symbol, "ibkr", "2026-11-19")
+        if v.bucket != REJECTED_PERMANENT:
+            out.append((c.symbol, "gate", v.bucket))
+        w = discovered_aware(screener, {c.symbol: "PASS-business+index"},
+                             pass_valid_until="2026-12-31")(
+            c.symbol, "ibkr", "2026-11-19")
+        if w.bucket != REJECTED_PERMANENT:
+            out.append((c.symbol, "discovered_aware", w.bucket))
+    return out
+
+
+def gics_path_breaches(cases, gic_fn):
+    out = []
+    for c in cases:
+        if c.gics_sees_it is not True:
+            continue
+        r = gic_fn(_gics(c.gics))
+        if r["excluded"] is not True or r["category"] != c.category:
+            out.append((c.symbol, c.gics, r["excluded"], r["category"]))
+    return out
+
+
+def coverage_holes(cases, categories, gaps):
+    holes = []
+    for cat in categories:
+        if not any(c.category == cat and c.table_verdict == "FAIL"
+                   for c in cases) and ("table", cat) not in gaps:
+            holes.append(("table", cat))
+        if not any(c.category == cat and c.gics_sees_it is True
+                   for c in cases) and ("gics", cat) not in gaps:
+            holes.append(("gics", cat))
+    return holes
+
+
+class TestKnownBusinessCases:
+    """CL-760: the known-case set. Each test names the mechanism it pins."""
+
+    def test_every_table_known_case_is_rejected_permanently_on_the_gate(self):
+        from adaptive_apex.prospecting.screening_gate import equity_screener_v1
+        assert table_path_breaches(
+            KNOWN_EXCLUDED, equity_screener_v1("2026-12-31")) == []
+
+    def test_every_gics_known_case_is_excluded_under_its_own_category(self):
+        from adaptive_apex.compliance.ratio_screen import gic_exclusion
+        assert gics_path_breaches(KNOWN_EXCLUDED, gic_exclusion) == []
+
+    def test_the_gics_2023_misses_are_exactly_the_declared_cl875_set(self):
+        """CL-875, pinned EXACTLY: a new miss reds this test, and so does the
+        fix. On the fix, retire KNOWN_GICS_MISSES into KNOWN_EXCLUDED."""
+        from adaptive_apex.compliance.ratio_screen import gic_exclusion
+        got = [b[0] for b in gics_path_breaches(KNOWN_GICS_MISSES,
+                                                gic_exclusion)]
+        assert got == [c.symbol for c in KNOWN_GICS_MISSES]
+        assert gic_exclusion(_gics((_FIN, "Financial Services",
+                                    "Diversified Financial Services"))
+                             )["excluded"] is True   # the twin still caught
+
+    def test_every_named_category_has_a_known_case_per_path_or_a_declared_gap(self):
+        from adaptive_apex.compliance.equity_screen import EXCLUSION_CATEGORIES
+        assert coverage_holes(KNOWN_EXCLUDED, EXCLUSION_CATEGORIES,
+                              DECLARED_GAPS) == []
+
+    def test_every_table_fail_row_is_a_known_case(self):
+        """A FAIL row added to the TABLE must declare its category here."""
+        from adaptive_apex.compliance.equity_screen import TABLE
+        fails = {t[0] for t in TABLE if t[3] == "FAIL"}
+        known = {c.symbol for c in KNOWN_EXCLUDED if c.table_verdict == "FAIL"}
+        assert fails == known
+
+    def test_the_gics_map_names_only_declared_categories(self):
+        from adaptive_apex.compliance.equity_screen import EXCLUSION_CATEGORIES
+        from adaptive_apex.compliance.ratio_screen import GIC_EXCLUSIONS
+        assert set(GIC_EXCLUSIONS.values()) <= set(EXCLUSION_CATEGORIES)
+
+    def test_every_case_names_a_declared_category_and_a_reason_when_gics_is_blind(self):
+        from adaptive_apex.compliance.equity_screen import EXCLUSION_CATEGORIES
+        for c in KNOWN_EXCLUDED:
+            assert c.category in EXCLUSION_CATEGORIES, c
+            assert c.gics_sees_it is not None or c.why.strip(), c
+        for (path, cat) in DECLARED_GAPS:
+            assert path in ("table", "gics") and cat in EXCLUSION_CATEGORIES
+
+    # ---- the GREEN twins: the same paths, clean answers ------------------
+
+    def test_clean_twins_pass_both_paths(self):
+        from adaptive_apex.compliance.ratio_screen import gic_exclusion
+        from adaptive_apex.prospecting.screening_gate import (
+            APPROVED, equity_screener_v1)
+        scr = equity_screener_v1("2026-12-31")
+        for sym, g in KNOWN_CLEAN:
+            assert scr(sym, "ibkr", "2026-11-19").bucket == APPROVED, sym
+            assert gic_exclusion(_gics(g))["excluded"] is False, sym
+
+    # ---- the RED plants: each regression the set exists to catch ---------
+
+    def test_plant_a_table_fail_flipped_to_pass_is_caught(self, monkeypatch):
+        import adaptive_apex.prospecting.screening_gate as sg
+        planted = dict(sg._EQUITY_VERDICTS)
+        planted["LVS.US"] = ("PASS", "planted regression")
+        monkeypatch.setattr(sg, "_EQUITY_VERDICTS", planted)
+        got = table_path_breaches(KNOWN_EXCLUDED,
+                                  sg.equity_screener_v1("2026-12-31"))
+        assert ("LVS.US", "gate", sg.APPROVED) in got
+
+    def test_plant_a_table_fail_row_deleted_is_caught(self, monkeypatch):
+        import adaptive_apex.prospecting.screening_gate as sg
+        planted = {k: v for k, v in sg._EQUITY_VERDICTS.items()
+                   if k != "LMT.US"}
+        monkeypatch.setattr(sg, "_EQUITY_VERDICTS", planted)
+        got = table_path_breaches(KNOWN_EXCLUDED,
+                                  sg.equity_screener_v1("2026-12-31"))
+        assert ("LMT.US", "gate", sg.PENDING) in got
+
+    def test_plant_a_gics_key_dropped_is_caught(self, monkeypatch):
+        from adaptive_apex.compliance import ratio_screen as rs
+        planted = {k: v for k, v in rs.GIC_EXCLUSIONS.items()
+                   if k != "Casinos & Gaming"}
+        monkeypatch.setattr(rs, "GIC_EXCLUSIONS", planted)
+        assert [b[0] for b in gics_path_breaches(
+            KNOWN_EXCLUDED, rs.gic_exclusion)] == ["LVS.US"]
+
+    def test_plant_a_category_with_no_case_and_no_gap_is_caught(self):
+        holes = coverage_holes(KNOWN_EXCLUDED,
+                               ("gambling", "planted category"), DECLARED_GAPS)
+        assert holes == [("table", "planted category"),
+                         ("gics", "planted category")]

@@ -38,6 +38,19 @@ Sharpe or screen statistic entered the selection.
 
 from __future__ import annotations
 
+#: The business-activity exclusion categories this screen names: leg 1's
+#: list above, as data (CL-760). "conventional banking/insurance/finance" is
+#: split into its three words, which are the categories
+#: `ratio_screen.GIC_EXCLUSIONS` already uses. This constant changes no
+#: verdict; it is what `tests/test_instrument_screening.py`'s known-case
+#: set must cover on each in-house path, case by case or as a declared gap,
+#: so a category added or dropped without a known answer fails the suite.
+EXCLUSION_CATEGORIES = (
+    "conventional banking", "conventional insurance", "conventional finance",
+    "alcohol", "tobacco", "pork", "gambling", "adult content",
+    "weapons/defense", "entertainment production",
+)
+
 #: (ticker.exchange, region, sector, verdict, basis-note)
 #: verdicts: PASS (business-clean + certified-index member),
 #: FAIL (core business excluded), LOOK (clean business, membership
