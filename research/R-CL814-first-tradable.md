@@ -439,3 +439,67 @@ The O4 rows, fixed seeds, rate [Wilson 95%]:
 **LEARN (drill step 23):** the twin's criterion was mis-specified as two-sided,
 which is a step-13 judgement error. The lesson: a twin's criterion names the
 direction it guards.
+
+## RULED, and the build plan (for the session that builds it)
+
+**R-CL814-1 RULED (A) by Hussain, verbatim "A"** (ledger note fbdf37fe, under
+addendum 1348, 2026-11-19). It carries this note's C3 cost and the named C4
+defect. `tools/record_ruling.py` REFUSES CL-814 (*"addendum 1348's RULINGS
+line does not rule CL-814 (segments: none)"*). As with CL-850, the fold turn's
+vault Status cell cites fbdf37fe.
+
+**What must be built, as ruled:**
+* once only;
+* hold-only;
+* through the loop's own full judge, at the worst executable convention fixed
+  in code;
+* counted as the row's second look in the KC4 pool;
+* a failing pass waits at T2 with WAITS ON FINER DATA;
+* re-owed only on a change in the series fingerprint.
+
+**The seams found (2026-11-19, read in this tree, 81b88df9 and later):**
+1. **WHO is due:** the live legacy single-rule passes.
+   * Source: `bg_passes.jsonl` rows whose `fill_convention.judged_convention_of`
+     is not a recorded executable plan, joined to `forward_registry.read(...).live`.
+   * Buy-and-hold is excluded (the ruling's O1 half).
+   * The function sits beside `fill_convention.bound_rejudges_due` (the
+     R-CL517-2 (iv) shape), e.g. `legacy_rechecks_due(rows, done)`, where
+     `done` is the re-check store.
+2. **THE RE-JUDGE:** `scripts/counterfactual_cost_rejudge.py` already runs the
+   loop's own full path, sandboxed (`loop_sandbox.redirect_loop_paths`,
+   `write_fence`, scratch trial pools; `_one_cell_judged`). The re-check
+   reuses that path with the cost unchanged and the fill PLAN fixed to the
+   worst executable convention (`fill_convention.plan_fills` /
+   `judged_record(..., plan=)`).
+   * "Worst" means the lowest holdout Sharpe among the conventions the series
+     can price: the CL-476 live leg's readings, recomputed, not read from the
+     17-day-old artifact.
+   * Parameters come FROZEN from `data/tester/t0_frozen.jsonl` (`params`),
+     never re-fitted.
+3. **THE COUNTED LOOK:** exactly one KC4 pool row per re-check, written as
+   R-CL520-1 (3) writes its re-check ("counted in the KC4 pool and as the
+   row's second look"). Find that writer in the CL-520 build before writing a
+   new one (S3).
+4. **THE RECORD:** an append-only re-check store under `data/tester/`, written
+   kill-safe (F98, `durable_replace` / locked append). Each row carries
+   strategy_id, the convention, the verdict (HOLDS / WAITS), the series
+   fingerprint it stood on (`series/fingerprint.py`), the gate blob and the
+   date.
+5. **T2:** a new wait reason in the shape of `_delay_wait_reason`, read in
+   `scripts/t2_live_run.py` and passed to `t2_promotion_gate` as a new
+   condition (i), INSERTIONS only, as (h) was. A pass whose newest re-check
+   reads WAITS refuses with WAITS ON FINER DATA. One that is due but not yet
+   re-checked also waits, since a missing reading is never a pass.
+6. **THE TRIGGER:** a re-check is due again only when
+   `fingerprint.verdict_for_row` says the series moved from the fingerprint
+   the last re-check stood on. There is no calendar trigger.
+7. **THE WAY OUT:** a WAITS row lifts only when its hourly leg prices it
+   (`close_plus_latency` on the 1h cache) or a measured delay exists. That is
+   the existing `delay_wait_reason` route. Reuse it; do not build a new one.
+
+**Drill, step 6:** this is a decision-path change and it is RULED (fbdf37fe),
+so it is not parked. Plants owed:
+* RED: a legacy pass whose re-check fails still reaches the T2 gate's pass.
+* GREEN twin: one whose re-check holds is unchanged.
+* Also: a buy-and-hold pass is never re-checked, and a second re-check
+  without a fingerprint change is refused.
