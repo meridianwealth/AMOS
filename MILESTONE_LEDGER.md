@@ -108231,10 +108231,13 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Vault register cells: 50017e79 (CL
 
 RULINGS: none raised. `TURN_WAIT_S`, the poll and the wait-line interval are tooling constants chosen a priori, and none is in a decision path.
 
-LEFTOVERS: a session that wants an exclusive window (A9's CL-676, A1's slot today) can only ask by message, and a hold by message cannot stop a landing already inside the route; holding the turn itself from a tool would make such a window real — `LIMIT — the turn now makes most windows unnecessary, so whether one is still wanted is amos-assistant's call`
+~~LEFTOVERS: a session that wants an exclusive window (A9's CL-676, A1's slot today) can only ask by message, and a hold by message cannot stop a landing already inside the route; holding the turn itself from a tool would make such a window real — `LIMIT — the turn now makes most windows unnecessary, so whether one is still wanted is amos-assistant's call`~~ *(struck 2026-11-19, corrected on the next line: a semicolon split the item and the close read its halves untagged)*
+LEFTOVERS: a session that wants an exclusive window (A9's CL-676, A1's slot today) can only ask by message, and a hold by message cannot stop a landing already inside the route, and holding the turn itself from a tool would make such a window real — `LIMIT — the turn now makes most windows unnecessary, so whether one is still wanted is amos-assistant's call`
 LEFTOVERS: sessions running an older checkout of tools/safe_commit.py (the shared tree's uncommitted copy, or a worktree not yet synced) do not take the turn until they sync, and their landings can still move the line under a turn holder, which then refuses naming an outside mover — `LIMIT — every worktree syncs before it builds, so this closes as trees sync`
 
 FILES. Build commit 953d53cf, pre-registration 1bc0c13b. `adaptive_apex/governance/landing_turn.py` (new), `adaptive_apex/governance/safe_commit.py` (`plan`, `lost_lines`), `adaptive_apex/governance/commit_guard.py` (`census_regressions`), `tools/safe_commit.py` (`main`, `_land`), `scripts/mc_cl874_landing_turn.py` (new), `tests/test_cl874_landing_turn.py` (new), `research/R-CL874-commit-starvation.md` (new)
+
+*Dated note, 2026-11-19 (session A12):* one LEFTOVERS line of this addendum is struck and re-spelled without a semicolon, because the close splits an item on one and read each half untagged (`tools/handoff_check.py` pre-check, BAD L). Its content is unchanged.
 
 ## Addendum 1351 — F140 / CL-676: the glue the close runner needed, and F140's own fold note. A close counts the rows its committed fold note disposes as folded, so a cluster can PASS before its fold and the runner then applies the note (session A9, worktree wt-A9; 2026-11-19)
 
