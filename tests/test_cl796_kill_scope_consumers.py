@@ -230,3 +230,45 @@ def test_census_every_order_sender_reads_the_order_reading(path):
     names = {n.attr if isinstance(n, ast.Attribute) else n.id
              for n in ast.walk(tree) if isinstance(n, (ast.Attribute, ast.Name))}
     assert "order_reading" in names, f"{path} sends orders and never reads order_reading"
+
+
+# ------------------------------------------------------------ CL-885, T2's daily live edge
+
+def _t2_world(tmp_path, monkeypatch):
+    import scripts.t2_live_run as t2
+    from adaptive_apex.runtime import money_path
+    root = _root(tmp_path)
+    real_paths = money_path.paths
+    monkeypatch.setattr(money_path, "paths",
+                        lambda mode="live", root_=None, **k: real_paths(mode, root=root))
+    monkeypatch.setattr(money_path, "live_root_verdict", lambda *a, **k: {"ok": True})
+    calls = []
+    monkeypatch.setattr(t2, "_live_order_held",
+                        lambda *a, **k: calls.append(a) or {"state": "SENT_STUB"})
+    cls = next(iter(t2.VENUE_BY_CLASS))
+    return t2, root, calls, cls, t2.VENUE_BY_CLASS[cls]
+
+
+def test_twin_cl885_t2_sends_when_no_switch_stops(tmp_path, monkeypatch):
+    t2, root, calls, cls, venue = _t2_world(tmp_path, monkeypatch)
+    out = t2._live_order("ISUS", cls, 25.0, "S-X", "2026-11-19")
+    assert out == {"state": "SENT_STUB"} and len(calls) == 1
+
+
+@pytest.mark.parametrize("scope,sid", [("GLOBAL", None), ("VENUE", "VENUE"),
+                                       ("INSTRUMENT", "ISUS"), ("STRATEGY", "S-X")])
+def test_plant_cl885_t2_refuses_before_the_send_while_a_switch_stops(tmp_path, monkeypatch, scope, sid):
+    t2, root, calls, cls, venue = _t2_world(tmp_path, monkeypatch)
+    if scope == "GLOBAL":
+        (root / "data" / "kill_switch.json").write_text(json.dumps({"enabled": False}))
+    else:
+        _stop(root, scope, venue if sid == "VENUE" else sid)
+    out = t2._live_order("ISUS", cls, 25.0, "S-X", "2026-11-19")
+    assert out["state"] == "REFUSED" and "kill switch" in out["why"].lower(), out
+    assert scope in out["why"] or scope == "GLOBAL"
+    assert calls == []
+
+
+def test_census_t2_live_edge_reads_the_order_reading():
+    test_census_every_order_sender_reads_the_order_reading("scripts/t2_live_run.py")
+    test_census_every_order_sender_reads_the_order_reading("scripts/crypto_probe_run.py")

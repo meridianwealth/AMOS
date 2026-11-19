@@ -103,6 +103,12 @@ def _probe(args) -> int:
     # switch's own reader (F73: nothing parses it by hand) — a missing,
     # corrupted or non-boolean switch halts, as in the live loop.
     ks = KillSwitch(str(money_path.paths("live").kill_switch)).check_settled()
+    # F204 / CL-796: then, while GLOBAL runs, the probe's VENUE and INSTRUMENT
+    # switches beside it (`kill_switch.order_reading`, scopes only).
+    if ks["enabled"] is True and not ks["fail_closed"]:
+        from adaptive_apex.runtime import kill_switch as _ks
+        ks = _ks.order_reading(money_path.paths("live").kill_switch, venue="kraken",
+                               instrument=SYMBOL, include_global=False)
     assert ks["enabled"] is True and not ks["fail_closed"],         f"kill switch not enabled ({ks['status']}) — halt"
     signoff = json.loads((REPO / "data" / "compliance" /
                           "authority_signoff.json").read_text(encoding="utf-8"))

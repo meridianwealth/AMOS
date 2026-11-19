@@ -352,3 +352,13 @@ They DISAGREE in two places, both recorded rather than resolved:
   2024; A, market-wide halts) argues against automatic halts.
   `KillSwitchMonitor`'s automatic scoped writes remain unwired, and this build
   adds none.
+
+## CL-885 and the Kraken probe (second landing, 2026-11-19)
+
+A2 released `scripts/t2_live_run.py` (F03). `_live_order` now reads `kill_switch.order_reading` (GLOBAL, venue, instrument, strategy) after the F105 root verdict and before the account lock, the journal or the adapter. An unreadable switch refuses. Plants, RED on HEAD and green after: `test_plant_cl885_t2_refuses_before_the_send_while_a_switch_stops`, one per scope. The twin, green on both: `test_twin_cl885_t2_sends_when_no_switch_stops`.
+
+`scripts/crypto_probe_run.py` keeps its F105-pinned `KillSwitch(...).check_settled()` GLOBAL read. It then reads the scoped switches with `include_global=False`, the same shape as the live loop.
+
+`tests/test_f132_t2_reads_and_journal.py::test_the_order_path_hands_the_body_the_live_journal` stubbed `money_path.paths` with no `kill_switch`, so the new fail-closed read refused it. Its stub now carries an armed switch file. Its criterion, that the journal is handed to the body, is unchanged. Collected: 45 before, 45 after.
+
+**Agreement:** unchanged from step 15. All six live senders now read the order reading, and the census pins them.

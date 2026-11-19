@@ -247,6 +247,10 @@ def test_the_order_path_hands_the_body_the_live_journal(tmp_path, monkeypatch):
     class P:
         lock_dir = tmp_path / "locks"
         journal = jp
+        # F204 / CL-885 (2026-11-19): the order path now reads the kill switch
+        # the real money path carries; an armed one, so the journal is reached
+        kill_switch = tmp_path / "kill_switch.json"
+    P.kill_switch.write_text('{"enabled": true}', encoding="utf-8")
     monkeypatch.setattr(money_path, "live_root_verdict", lambda: {"ok": True, "reason": ""})
     monkeypatch.setattr(money_path, "paths", lambda mode="live", root=None: P)
     seen = {}

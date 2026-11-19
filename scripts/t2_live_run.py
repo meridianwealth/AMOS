@@ -451,6 +451,22 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
     gate = money_path.live_root_verdict()
     if not gate["ok"]:
         return {"state": "REFUSED", "why": f"F105: {gate['reason']}"}
+    # F204 / CL-885 (session A9, 2026-11-19; research/R-CL796-kill-scope-consumers.md):
+    # the kill switch, read for THIS order before anything is opened or sent:
+    # the anchored GLOBAL switch and the order's VENUE, INSTRUMENT and STRATEGY
+    # switches beside it. Before, T2's daily edge read no switch at all, so a
+    # stop did not hold a `--live` T2 order. An unreadable switch refuses.
+    from adaptive_apex.runtime import kill_switch as _ks
+    try:
+        ks = _ks.order_reading(money_path.paths("live").kill_switch, venue=venue,
+                               instrument=instrument, strategy_id=strategy_id)
+    except Exception as exc:                                # noqa: BLE001
+        ks = {"enabled": False, "status": "UNREAD", "scope": "GLOBAL",
+              "reason": f"{type(exc).__name__}: {exc}"[:160]}
+    if not (ks.get("enabled") is True and not ks.get("fail_closed")):
+        return {"state": "REFUSED",
+                "why": f"kill switch ({ks.get('scope', 'GLOBAL')}, {ks.get('status')}): "
+                       f"{str(ks.get('reason', ''))[:160]}"}
     lock = account_lock.AccountLock(
         venue, lock_dir=str(money_path.paths("live").lock_dir))
     try:

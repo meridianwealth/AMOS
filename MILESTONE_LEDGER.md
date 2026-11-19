@@ -108934,3 +108934,29 @@ FILES. Build 466b4f7b: `scripts/loop_kk_queue.py`, `tests/test_cl185_pair_bounda
 LEFTOVERS:
 - R-CL96-1 record-only is a provisional awaiting Hussain's confirm, and the fixed-split question waits on the four steps — `RULING CL-96`
 - addendum 1363's CL-185 leftover is superseded: CL-185 is FIXED (466b4f7b) and folded here — `FIXED CL-185`
+
+## Addendum 1366 — F204 / CL-885: T2's daily live order edge reads the kill switch before it sends, and the Kraken probe reads the scopes. Every live order sender now reads addendum 1364's per-order reading (session A9, worktree wt-A9; 2026-11-19)
+
+**Gap (R3).** `scripts/t2_live_run.py` `_live_order` sent a daily strategy's `--live` order without reading any switch (CL-885, K03). A GLOBAL stop, missing or corrupted switch held the live loop and the bar loop but not T2, though its own docstring said the opposite.
+
+**Built.**
+- `_live_order` reads `kill_switch.order_reading` for the order's venue, instrument and strategy. It does this after the F105 root verdict and before the account lock, the journal and the adapter. A stop, or an unreadable switch, returns REFUSED, naming the stopping scope.
+- `scripts/crypto_probe_run.py` keeps its F105-pinned GLOBAL `KillSwitch(...).check_settled()`. It then reads its VENUE and INSTRUMENT switches with `include_global=False`, the same shape as the live loop.
+- The census test now covers both files.
+- A2 released `scripts/t2_live_run.py`; amos-assistant brokered it.
+
+**Proof.**
+- `tests/test_cl796_kill_scope_consumers.py`: 20 collected before; 26 collected and 26 passed after.
+  - The CL-885 plants (GLOBAL, VENUE, INSTRUMENT, STRATEGY) and the census were RED on HEAD.
+  - The twin was green on both.
+- `tests/test_f132_t2_reads_and_journal.py`: 45 collected before; 45 collected and 45 passed after.
+  - One fixture, `test_the_order_path_hands_the_body_the_live_journal`, stubbed `money_path.paths` with no `kill_switch`, so the new fail-closed read refused it.
+  - Its stub now carries an armed switch file. Its criterion, that the journal reaches the body, is unchanged.
+- Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 33 files): 573 collected, 573 passed.
+  - The first focused run was RED on that fixture and on an F105 pin (`KillSwitch(` in the probe).
+  - The probe was changed to keep the pin; the pin itself was not edited.
+- A research section is appended to `research/R-CL796-kill-scope-consumers.md`.
+
+RULINGS: none new. R-CL796-1 to R-CL796-4 (addendum 1364) stay PROVISIONAL with Hussain, and R-CL796-1 is flagged as a policy choice.
+
+FILES. `scripts/t2_live_run.py`, `scripts/crypto_probe_run.py`, `tests/test_cl796_kill_scope_consumers.py`, `tests/test_f132_t2_reads_and_journal.py`, `research/R-CL796-kill-scope-consumers.md`, `MILESTONE_LEDGER.md` (this addendum).
