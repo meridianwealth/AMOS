@@ -2348,6 +2348,8 @@ FAULT_CLASS: Dict[str, str] = {
     # design: an import-time side effect (stdout rebind) breaks other modules
     # sharing one interpreter, so a gate refuses correct work
     "CL-893": "K00:design",
+    # pilot callers outside the live loop size in flips (F198 leftover)
+    "CL-895": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

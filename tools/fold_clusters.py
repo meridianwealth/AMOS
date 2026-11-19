@@ -2157,7 +2157,7 @@ CLUSTERS = (
     Cluster(
         key="F198-PILOT-TRADE-UNIT-WIRING",
         mechanism="`scripts/loop_background.py` cell pipeline: the pilot window is sized in FLIPS (`trips_bar = flips / len(posmap)`) and `run_pilot` is called without `in_sample_positions`, so `pilot_test` counts trades off net-return runs; the position-based unit L01 built in `research/pilot_test.py` reaches no caller, and the two local `/ 2` corrections and the hand-set `TURNOVER` stand",
-        rows=("37", "38", "786"),
+        rows=("37", "38", "786", "895"),
         founded_on=("37",),
         files=("scripts/loop_background.py", "adaptive_apex/research/pilot_test.py", "adaptive_apex/research/fold_refit.py"),
         tier=2,
