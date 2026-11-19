@@ -1725,7 +1725,7 @@ CLUSTERS = (
     Cluster(
         key="F140-CLOSE-COST",
         mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
-        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689", "706", "720", "731", "754", "756", "837", "857", "861", "862", "878"),
+        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689", "706", "720", "731", "754", "756", "857", "861", "862"),
         founded_on=("572",),
         files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=2,
@@ -2360,6 +2360,24 @@ CLUSTERS = (
         files=("adaptive_apex/governance/safe_commit.py", "tools/safe_commit.py"),
         tier=1,
         note="moved out of F21-GOVERNANCE-TOOLING by amos-assistant 2026-11-19 at Hussain's word (\"you hand 874 to a session to fix\"): F21's hand (A5) has its close queued, and CL-874 is its own mechanism. Measured today: A3 ~25 lost races since 12:15Z, A9 18, A8 15, A10 4, A11 three addendum numbers; three exclusive windows breached by in-flight retry loops",
+    ),
+    Cluster(
+        key="F233-CLOSE-LOCALISATION-COST",
+        mechanism="a close spends most of its hours localising each red test by bisection over hundreds of commits, every probe a pytest in a fresh worktree, and records no per-phase time, so the close queue cannot keep pace with submissions",
+        rows=("878",),
+        founded_on=("878",),
+        files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/close_queue.py"),
+        tier=1,
+        note="moved out of F140-CLOSE-COST by amos-assistant 2026-11-19 (Hussain \"yes\": hand CL-878 to a second session in parallel); logged by A9; pooled",
+    ),
+    Cluster(
+        key="F234-LIVE-LANE-UNCHECKED",
+        mechanism="no check before landing runs a live-lane test whose code a change touches: a worktree defaults to the hermetic lane, so focused and select --run deselect every live-state test by name and a moved live-lane pin lands red",
+        rows=("837",),
+        founded_on=("837",),
+        files=("adaptive_apex/governance/test_select.py", "tools/suite_time.py"),
+        tier=2,
+        note="moved out of F140-CLOSE-COST by amos-assistant 2026-11-19 so F140 can close and the CL-676 fold runner gets its first live use; logged by A4; pooled",
     ),
 )
 
