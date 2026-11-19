@@ -1364,8 +1364,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "1ad60d5a501715f8210704b81efed3c0b6a2ea7f"~~   # its pin, struck 2026-11-19 by the F06 / CL-766 fold below
 #: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-19 by the F173 / CL-743 fold below; was: 2026-11-19 by the F06 / CL-766 fold (A13, ledger addendum 1330; left since the pin 1ad60d5: CL-766; arrived: CL-883) MEASURED with tools/ratchet_pin.py at vault a7a31f3
 #: ~~UNFOLDED_CL_VAULT = "a7a31f3d3fff286b0d56e8b05c34ab4bfd37f13e"~~   # its pin, struck 2026-11-19 by the F173 / CL-743 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-19 by the F173 / CL-743 fold (A14, ledger addendum 1329; left since the pin a7a31f3: CL-743; arrived: none) MEASURED with tools/ratchet_pin.py at vault 50017e7
-UNFOLDED_CL_VAULT = "50017e79163d974c8466545217065395cd7bc59f"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-19 by the F192 / CL-736, CL-866, CL-867 fold below; was: 2026-11-19 by the F173 / CL-743 fold (A14, ledger addendum 1329; left since the pin a7a31f3: CL-743; arrived: none) MEASURED with tools/ratchet_pin.py at vault 50017e7
+#: ~~UNFOLDED_CL_VAULT = "50017e79163d974c8466545217065395cd7bc59f"~~   # its pin, struck 2026-11-19 by the F192 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-19 by the F192 / CL-736, CL-866, CL-867 fold (A15, ledger addendum 1336; left since the pin 50017e7: CL-736, CL-866, CL-867; arrived: CL-884) MEASURED with tools/ratchet_pin.py at vault df07dad
+UNFOLDED_CL_VAULT = "df07dadd3b43af9949049bde2f662f2faf1997e2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2657,6 +2659,9 @@ FOLDED_CL_IDS = frozenset({
     "762",    # FOLDED_DONE - the delay sweep measured at judgement, recorded as a curve (F196, 5e4da2a3, 3cb57456)
     "766",    # FOLDED_DONE - the D1 gate reads its reader's own size (F06, ce8f4586)
     "743",    # FOLDED_DONE - CL-693 closed on its first read, R-CL693-1 corrected (F173, addendum 1329)
+    "736",    # FOLDED_DONE - the commit route refuses a raw control byte; the ledger's NUL rewritten as ruled (F192, addendum 1336)
+    "866",    # FOLDED_DONE - raw 0x08 regex bytes rewritten to backslash-b (F192, 2314a658)
+    "867",    # FOLDED_DONE - vault register control bytes rewritten (F192, vault e765288c)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

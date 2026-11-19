@@ -3012,6 +3012,16 @@ CL_DISPOSITION: dict = {
     # F173 (2026-11-19, A14): CL-743 R-CL693-1 put through the four steps; RULED (A) by Hussain, CL-693 stays closed
     # with R-CL693-1 corrected in R-F171 (ledger addendum 1329, ruling note 952e6ade; vault df3b2c0)
     "743": FOLDED_DONE,
+    # F192 (2026-11-19, A15): CL-736 the commit route refuses a raw control byte a commit adds to a text path, the
+    # classifier keeps the ruled escape-only rewrite, the ledger's NUL rewritten as ruled (2314a658, f1cd2242;
+    # ledger addendum 1336; vault e765288c, d2b4e3b9)
+    "736": FOLDED_DONE,
+    # F192 (2026-11-19, A15): CL-866 26 raw 0x08 bytes in three raw-string regexes rewritten to backslash-b; the
+    # strategy-library test can fail again (2314a658; ledger addendum 1336)
+    "866": FOLDED_DONE,
+    # F192 (2026-11-19, A15): CL-867 raw control bytes in two vault registers rewritten to the characters meant
+    # (vault e765288c; ledger addendum 1336)
+    "867": FOLDED_DONE,
 }
 
 
