@@ -503,6 +503,39 @@ SCENARIO_CHANGES: tuple = (
             "PREDICTION PROVENANCE: the artefact landed in 5ae97db, a strict "
             "ancestor of this change. The oracle is not touched."),
     ),
+    # ══════════ 2026-11-19 — E2-4 reads the execution record (F72 / CL-798)
+    #
+    # NOT A §46.3 REPAIR: the oracle already reached its check. The builder's
+    # INPUT moves from a literal to the record the system keeps, so that the
+    # scenario filed as accruing with more fills can accrue. Filed as itself.
+    ScenarioChange(
+        change_id="2026-11-19-e2-4-reads-the-record",
+        symbols=("apex_harness:e2_4",),
+        sha_before=(
+            ("apex_harness:e2_4",
+             "e843667b76e91ffd68bda5edd0e0588ea2e7fcbbe5e5b11196b71c58a7d4584f"),
+        ),
+        prediction="artifacts/cl798_e2_4_prediction_2026-11-19.md",
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+        scenario_id="E2-4",
+        why=(
+            "E2-4 built its two executions from a literal (LEGS, §32's ISUS "
+            "round trip) and read no store, so no new fill could move it "
+            "(CL-798, R4 finding of addendum 1290's fold). The probe the "
+            "2026-08-07 ruling authorised for E2-4 printed its measurement and "
+            "persisted nothing. The builder now reads "
+            "runtime/execution_record.py: HISTORICAL (the same two legs, "
+            "byte-for-byte the literal's values) first, then every execution "
+            "a probe recorded with its quote in "
+            "data/forward/execution_quotes.jsonl. "
+            "VERDICT: with no recorded execution (today: the store does not "
+            "exist in any tree) E2-4 is (False, 3) 'divergence too small', "
+            "per-leg -13.02/+15.62, mean 1.30, before and after; pinned by "
+            "tests/test_cl798_execution_record.py's green twin. It moves only "
+            "when a probe, a venue order Hussain authorises, records a fill. "
+            "Events keep tick ONSET+3 for the two-leg record. The oracle is "
+            "not touched."),
+    ),
 )
 
 

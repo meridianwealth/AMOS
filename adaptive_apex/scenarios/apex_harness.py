@@ -1248,47 +1248,62 @@ def e2_4() -> RunRecord:
     So the failure now reads *"divergence too small"* rather than *"no
     effective spread recorded on any fill"* — a statement about the DATA, where
     the old one was a statement about a missing capability. See open item #56.
-    """
-    from adaptive_apex.runtime.execution_quality import (
-        EVENT_EFFECTIVE_SPREAD_DIVERGENCE, Execution, ExecutionQualityMonitor,
-        Quote)
 
-    QUOTE = Quote(bid=7674.0, ask=7686.0, ts="2026-08-05T14:29:00Z")
-    LEGS = (("BUY", 7681.0, True), ("SELL", 7668.0, False))
+    **It reads the RECORD, not a literal (F72 / CL-798, 2026-11-19).** The two
+    legs were a literal here, so the scenario filed as accruing with more fills
+    could not move with any. They now come from
+    `runtime/execution_record.py`: §32's two legs first (its `HISTORICAL`,
+    identical to the literal), then every execution a probe recorded with its
+    quote. With no record the run is exactly the one above. An execution with
+    no quote is carried as unmeasurable and never scored.
+    """
+    from adaptive_apex.runtime import execution_record
+    from adaptive_apex.runtime.execution_quality import (
+        EVENT_EFFECTIVE_SPREAD_DIVERGENCE, ExecutionQualityMonitor)
+
+    pairs = execution_record.read_executions()
 
     monitor = ExecutionQualityMonitor()
     r = _rec("E2-4", "E2", "the effective spread realised on fills against the "
                            "spread quoted at decision time")
 
-    for i, (side, price, contemporaneous) in enumerate(LEGS):
-        execution = Execution(
-            order_id=f"ISUS-{side}", symbol="ISUS", venue="ibkr", side=side,
-            price=price, quantity=1.0, ts="2026-08-05T14:30:00Z", quote=QUOTE,
-            contemporaneous=contemporaneous)
+    for i, (execution, _source) in enumerate(pairs):
         monitor.observe(execution)
-        _ev(r, ONSET + 1 + i, instrument="ISUS",
+        _ev(r, ONSET + 1 + i, instrument=execution.symbol,
             decision=Decision.NO_ACTION, order_size_gbp=0.0,
             effective_spread_bps=execution.effective_spread_bps,
             quoted_spread_bps=execution.quoted_spread_bps)
 
-    verdict = monitor.check("ISUS")
-    if verdict.event:
-        _evt(r, ONSET + 3, EVENT_EFFECTIVE_SPREAD_DIVERGENCE, "ISUS",
-             summary=verdict.summary())
+    verdicts = {s: monitor.check(s) for s in execution_record.symbols(pairs)}
+    for s, verdict in verdicts.items():
+        if verdict.event:
+            _evt(r, ONSET + 1 + len(pairs), EVENT_EFFECTIVE_SPREAD_DIVERGENCE,
+                 s, summary=verdict.summary())
 
+    measured = [e for e, _ in pairs if e.measurable]
+    divs = [e.divergence_bps for e in measured]
+    first = pairs[0][0]
     r.stressor_params = {
-        "source": "STRATEGY_HISTORY.md §32 — ISUS 2026-08-05, both legs",
-        "quoted_bps": round(QUOTE.spread_bps, 2),
-        "per_leg_divergence_bps": [round(
-            Execution(order_id="x", symbol="ISUS", venue="ibkr", side=s,
-                      price=p, quantity=1.0, quote=QUOTE).divergence_bps, 2)
-            for s, p, _ in LEGS],
-        "mean_divergence_bps": round(verdict.mean_divergence_bps, 2),
-        "consistent": verdict.consistent,
-        "all_contemporaneous": verdict.all_contemporaneous,
+        "source": execution_record.HISTORICAL_SOURCE,
+        "record": "runtime/execution_record.py — HISTORICAL, then "
+                  "data/forward/execution_quotes.jsonl (CL-798)",
+        "executions": len(pairs),
+        "measurable": len(measured),
+        "sources": [src for _, src in pairs],
+        "quoted_bps": round(first.quoted_spread_bps, 2),
+        "per_leg_divergence_bps": [round(d, 2) for d in divs],
+        "mean_divergence_bps": (round(sum(divs) / len(divs), 2)
+                                if divs else None),
+        "verdicts": {s: v.summary() for s, v in verdicts.items()},
+        "consistent": any(v.consistent for v in verdicts.values()),
+        "all_contemporaneous": all(v.all_contemporaneous
+                                   for v in verdicts.values()),
         "why_it_fails": ("two executions diverging in opposite directions net "
                          "to 1.30bp; one round trip cannot show a consistent "
-                         "pattern. Open item #56."),
+                         "pattern. Open item #56."
+                         if len(pairs) == len(execution_record.HISTORICAL)
+                         else "read the verdicts: the record holds more than "
+                              "§32's round trip"),
     }
     return r
 

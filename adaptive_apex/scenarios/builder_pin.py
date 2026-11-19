@@ -41,7 +41,10 @@ BUILDER_PIN = {
     "apex_harness:e2_1":                         "c520fc0bc1e931313c919db1caf9ec9b45d36fa0f920c98ee42b0bd10ae7cb53",
     "apex_harness:e2_2":                         "0cc40d94faf066418008fb92f4818aa5729a97cf3451529d0172f842af8f91f8",
     "apex_harness:e2_3":                         "f554c87a2aad87b32be7b7af18f8b98df94f5bdfd9d5fe4aeac4cce592f4d193",
-    "apex_harness:e2_4":                         "e843667b76e91ffd68bda5edd0e0588ea2e7fcbbe5e5b11196b71c58a7d4584f",
+    # RE-PINNED 2026-11-19, declared as `2026-11-19-e2-4-reads-the-record`
+    # (F72 / CL-798, outside repair). Was
+    # `e843667b76e91ffd68bda5edd0e0588ea2e7fcbbe5e5b11196b71c58a7d4584f`.
+    "apex_harness:e2_4":                         "2f2d35b7631461f74a81be54261b201497235d782d78db517df296cd62905b39",
     "apex_harness:e3_1":                         "b13d0e1ff66b970a701340414b7fb5da44c329c83c62607ed92a040895ed6b1c",
     "apex_harness:e3_2":                         "723fe93b691eb55183b4305a5e0d69d0980f4c62bc88dbebcea5e04a20c89b95",
     "apex_harness:e3_3":                         "ac6cc3a438d081f90d1cffe6c55d579b76a65bac8031b745828dcb26013ffeff",

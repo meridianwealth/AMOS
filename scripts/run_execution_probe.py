@@ -36,6 +36,17 @@ from adaptive_apex.runtime.session_calendar import (  # noqa: E402
 )
 
 
+def record_executions(result, *, recorded_on: str, path=None) -> int:
+    """Append every execution the probe measured to the execution record
+    (`runtime/execution_record.py`, F72 / CL-798), whatever the status — a
+    STRANDED probe still filled its buy. Returns how many were new. Until
+    CL-798 the measurement was printed and lost, so E2-4 could never see it."""
+    from adaptive_apex.runtime import execution_record
+    return execution_record.append_executions(
+        execution_record.default_path() if path is None else path,
+        result.executions, source="probe", recorded_on=recorded_on)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--symbol", default="ISUS")
@@ -95,6 +106,16 @@ def main() -> int:
 
     result = probe.run(now, confirm=True)
     print(f"result       : {result.summary()}")
+    if result.executions:
+        try:
+            n = record_executions(result,
+                                  recorded_on=now.strftime("%Y-%m-%d"))
+            print(f"recorded     : {n} execution(s) to the execution record")
+        except Exception as exc:                           # pragma: no cover
+            # The order has already happened; a failed write must not hide
+            # the stranded check below. Said loudly, never swallowed.
+            print(f"*** NOT RECORDED: {type(exc).__name__}: {exc} — E2-4 "
+                  "will not see this probe. Record it by hand. ***")
     if result.executions:
         print(f"measured     : {monitor.check(args.symbol).summary()}")
 
