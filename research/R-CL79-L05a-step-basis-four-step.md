@@ -192,3 +192,72 @@ a structural zero is not a missing value) agree that A misreports a known
 zero and that C and D have no basis; they DISAGREE on nothing measured, but
 the contrary sources narrow what B may claim. The simulation leg is owed by
 step 4.
+
+## Step 3 — refine, and the recommendation (2026-11-19)
+
+### The forms left standing, broken against each other
+
+**B-f (fold the difference-arm records into pass_looser / pass_tighter at
+their state).** Broken by step 2's contrary sources: folding 217 records that
+CANNOT move into the stepped counts makes the door look more robust to the
+gate than the records that can move are, and nothing on the line says which
+is which. It also moves every published KC looser/tighter figure by ~8%
+without any record changing. **Dropped.**
+
+**B-s (keep them out of the stepped counts; print them as a declared
+structural count).** The published looser/tighter figures for ratio-arm rows
+do not move; only the withheld rows' TEXT changes, from *"no ±1 step is taken
+on them"* (an absence) to *"N rows on the difference arm do not read the gate:
+a step of it moves none of them (addendum 130); their verdict turns on the
+comparator's sign, which this line does not measure"*. That carries both
+step-2 obligations (gate-only scope; no claim about the arm switch). SAS's
+MISSING=STRUCTURAL is the same form in practice (B, step 2). **Holds.**
+
+**B′ (step `BRANCH_RETURN_FLOOR` by the rule's algebra, threshold ±
+0.05·threshold/KC2_FLOOR).** Broken on the record: the record does not carry
+the floor it was written under, so dividing by TODAY's `KC2_FLOOR` mis-steps
+every record written before a re-ruled floor. Not replayable from the record
+alone. Zero such records exist (step 1). **Dropped: those rows stay ABSENT
+with the reason, which is the honest state when the record cannot support the
+step.**
+
+### What makes B-s a mechanism and not a relabel (R3)
+
+B-s's claim — *"the gate does not enter this arm"* — is true today only
+because of how `kc1_comparison` and `kc2_comparison` are written. If a later
+ruling gives the difference arm a margin tied to the gate, the claim silently
+becomes false and the line would publish "a step moves none of them" over
+records a step WOULD move. So the declaration must be OWNED by the rule and
+PROVEN against it:
+
+1. `kill_criteria` declares, beside the expressions, which branches of each
+   KC door do not read that door's ruled gate (KC1 and KC2 `sign_crossed`).
+   One owner, as L05 made `kc*_comparison` the one owner of the arms.
+2. A test re-runs the SHIPPED `kc1_comparison` / `kc2_comparison` with
+   `KC1_GATE` / `KC2_FLOOR` moved one step each way on worlds that land in
+   each declared branch, and asserts no verdict moves; a plant that makes the
+   arm read the gate must turn it RED. That is what the mechanism does that
+   the check does not require: it notices when a RULING invalidates the
+   declaration, not only when the code that prints it changes.
+3. `l_emitter.door_replay` counts a record as structural only where its
+   declared `branch` is in the owner's set; every other foreign-scale record
+   stays `step_absent` exactly as today.
+
+No threshold, gate, step or verdict moves. The 0.05 step itself stays the
+C8b a priori figure it is; this ruling does not touch it.
+
+### Recommendation
+
+**R-CL79-1: adopt B-s.** The KC1 and KC2 difference-arm records (107 and 110
+today) are reported as a DECLARED STRUCTURAL count — *"the gate does not
+enter this arm; a step of it moves none of them"* — with the limit printed
+(their verdict turns on the comparator's sign, which the line does not
+measure), the declaration owned by `kill_criteria` and proven against the
+shipped expressions with the gate moved; `BRANCH_RETURN_FLOOR` and every
+no-comparison record stay ABSENT with the reason. No new number.
+
+Recommended for the reason step 1 found and step 2 bounded: A reports a
+known zero as unknown; C, C′ and D publish a sensitivity to a margin addendum
+130 ruled does not exist; B-f overstates robustness. The step-4 simulation
+must still be passed before this goes to Hussain, and a recommendation that
+fails its pre-registered bar is withdrawn, not re-worded.
