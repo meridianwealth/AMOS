@@ -154,3 +154,92 @@ outputs are compared by call key.
   Windows `timeout /t` or `command -v`.
 - A FALSE above the tolerance means the unwrapping is narrowed (that wrapper drops out of `_ARG_WRAPPERS`,
   and the limit is stated) and the replay is run again. Every run is reported here (uncounted trials).
+
+## 9. Results (against the pre-registration at 1e3a7b9f)
+
+One after-fix run (no re-runs, no narrowing), 2026-11-19, with the fix uncommitted in wt-A5. The scratchpad
+files are replay768_before.json, replay768_after.json and diff768.py.
+
+- After: 73,345 calls (1,062 newer than the before-run), 2,116 wrapped. The comparison is over the 2,101
+  calls in both runs. The 15 new-only calls (sessions' calls made between the two runs) match nothing.
+- **G1 PASS:** 0 calls lost a match.
+- **G2 PASS, and it is VACUOUS:** 0 calls gained a match, so there is nothing to label and no FALSE.
+  Stated as a finding, not a strength: **no wrapped call in this estate's transcripts hid a ruled form.**
+  The exposure the row names is the HABIT. A wrapper leads 2.9 % of calls, and `env -u GIT_DIR` already
+  wraps git. Behind such a wrapper every rule was off. No bypass on record is shown.
+- **G3 PASS:** 0 added matches on Windows `timeout /t` or `command -v`.
+- **The replay is sensitive, not blind.** It was checked by resolving every segment of the wrapped calls
+  under the old and the new `_program` (scratchpad engage768.py, the old module from
+  `git show d1a92fb1:...`). 1,146 of 7,776 segments now resolve to the program that actually runs. The
+  largest groups:
+  - timeout -> py: 900
+  - timeout -> $PY or python: 103
+  - xargs -> grep: 33
+  - Start-Process -> cmd: 14
+  - `-u` -> git: 10 (the `env -u ... git` calls)
+
+  None of the 1,146 is a ruled form, which agrees with G2's zero.
+
+## 10. Break-test before adopting (the seven items)
+
+- *Reused holdout:* the plants are new and taken from the manuals and the replay's typed forms. The replay
+  corpus did NOT tune the table: the table was written from the manuals before the after-run, and it was
+  run once.
+- *Hindsight labels:* there were none to apply (G2 is vacuous). The plants' expected rules are R-LAW-2's own.
+- *Small N per cell:* `sudo`, `nice`, `stdbuf`, `ionice` and `exec` have N = 0 in this estate. They are
+  covered by the manual and the plants only. That is said here, not hidden.
+- *Uncounted trials:* one parser version and one after-run. The one test moved during the build (an xargs
+  plant that held on HEAD by accident, because `{` is a separator) is pinned as a twin, with its reason.
+- *Cost differences:* no cost path is touched.
+- *A settled ruling it re-opens:* none. R-LAW-2's forms and clause are unchanged. The refusal reach grows
+  to forms the ruling already names (P1, section 6, surfaced).
+- *An existing module it duplicates:* CL-763's `_past_timeout` WAS a second, timeout-only unwrapping. It
+  is now a thin call into `unwrap`, kept for `research/R-CL763-replay.py`, so there is one unwrapping, not
+  two. `agent_roles.shell_command_writes` scans tokens anywhere in the text, so it is wrapper-blind by
+  construction and needs no change.
+
+## 11. Reconciliation (code, vault, research)
+
+- **Code:** `_program` skipped wrapper names. CL-763 added a timeout-only skip for one reader.
+- **Vault:** the row names `timeout` and states the four judgements.
+- **Research:** the manuals define a common shape that a parser can follow. The B practitioner (Claude
+  Code) strips the same family before matching a deny rule.
+- **Where they disagreed, and why:** the vault row is NARROWER than the code's defect. The row was measured
+  on the wrapper live-review types, so it is scoped to what was seen, not a stale document. The code's two
+  readers disagreed with each other, which was an unbuilt intent: CL-763 drafted `judge`'s blind spot to
+  the door instead of fixing it outside its row. The research's "no text reader is complete" is not
+  overturned. It is R-LAW-2's own carried limit.
+
+**Agreement:** all three legs agree that the wrapped form should be judged as the command it runs. They
+DISAGREE on reach. The row says `timeout`. The manuals say every option-taking wrapper. The practitioner
+says five wrappers plus bare `xargs`. The build takes the manuals' reach, because the estate types
+`env -u` and Start-Process, which the row and the practitioner both miss.
+
+## 12. Simulation leg
+
+No figure, threshold or policy constant moves. The forms, the clause and ENFORCE_FROM are unchanged, so
+no `scripts/mc_` gate is owed under step 13. The behavioural evidence is:
+
+- the replay (sections 4 and 9), the drill's step-13 analogue for a parser: before against after on the
+  estate's own 72,283 calls;
+- the existing gate `scripts/mc_f121_agent_law.py`, re-run with the fix: GREEN, 9 of 9 invariants;
+- `tests/test_cl768_wrapped_forms.py`.
+
+The scenarios the research covered and the plants check:
+
+- every option-taking wrapper;
+- `--` as the end of options;
+- attached values;
+- Windows timeout;
+- `command -v`;
+- `ionice -p`;
+- `env -S`;
+- `env -C` and `-WorkingDirectory`;
+- Start-Process positional, named, aliased and abbreviated.
+
+Not covered, and stated as limits:
+
+- splatted Start-Process arguments;
+- cmd `start "title" cmd`, where the quoted title is lost to the tokenizer;
+- `watch`, `setsid`, `flock`, `chrt` and `taskset`, which this estate never types;
+- any program that runs git itself (R-LAW-2's own limit).

@@ -122,11 +122,78 @@ def mode_for(j: "Judgement", on: str) -> str:
 _SEP = re.compile(r"(\|\||&&|;|\||\n|\r|\(|\)|\{|\}|`)")
 _ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 _SHELLS = {"bash", "sh", "zsh", "powershell", "pwsh", "cmd"}
-_WRAPPERS = {"sudo", "time", "command", "exec", "nohup", "env", "&", "call", "start",
+_WRAPPERS = {"&", "call",
              # shell keywords that lead a command (`for ...; do cd $w && ...`): measured
              # on the replay, `do` hid a `cd` into a worktree and a checkout there read
              # as the live tree's
              "do", "then", "else", "elif", "if", "while", "until", "!"}
+
+
+@dataclass(frozen=True)
+class _Wrap:
+    """A program that runs ANOTHER command named among its arguments, read from its own manual
+    (research/R-CL768-wrapped-forms.md section 3, each row's source quoted there).
+
+    `values`: options that take a value (a short one may carry it attached, `-n5`; a long one by `=`).
+    `quiet`: options under which it runs NO command (`command -v`, `ionice -p`), so it is the program itself.
+    `chdir`: options whose value is the folder the command runs in. `split`: options whose value is itself a
+    command line (`env -S`). `operand`: a pattern the one operand before the command must match (timeout's
+    DURATION); a wrapper whose operand does not match runs no command (Windows `timeout /t 5`)."""
+    values: frozenset = frozenset()
+    quiet: frozenset = frozenset()
+    chdir: frozenset = frozenset()
+    split: frozenset = frozenset()
+    operand: Optional[re.Pattern] = None
+    prefix: str = "-"
+
+
+_DURATION = re.compile(r"^\d+(\.\d+)?[smhd]?$")
+_F = frozenset
+#: F121 / CL-768. Before it, these were skipped by NAME only (or not at all), so an option or a duration was read
+#: as the program and every rule was blind behind `timeout 60`, `env -u X`, `nice -n 5`, `time -p` and the rest:
+#: measured, 2,101 of 72,283 shell calls in this estate's transcripts lead a segment with one of them (section 4).
+_ARG_WRAPPERS = {
+    "timeout": _Wrap(values=_F({"-k", "--kill-after", "-s", "--signal"}), operand=_DURATION),
+    "env": _Wrap(values=_F({"-u", "--unset", "-C", "--chdir", "-S", "--split-string", "-a", "--argv0",
+                            "--env0-from"}),
+                 chdir=_F({"-C", "--chdir"}), split=_F({"-S", "--split-string"})),
+    "nice": _Wrap(values=_F({"-n", "--adjustment"})),
+    "nohup": _Wrap(),
+    "time": _Wrap(values=_F({"-f", "--format", "-o", "--output"})),
+    "command": _Wrap(quiet=_F({"-v", "-V"})),
+    "builtin": _Wrap(),
+    "exec": _Wrap(values=_F({"-a"})),
+    "stdbuf": _Wrap(values=_F({"-i", "--input", "-o", "--output", "-e", "--error"})),
+    "ionice": _Wrap(values=_F({"-c", "--class", "-n", "--classdata", "-p", "--pid", "-P", "--pgid", "-u",
+                               "--uid"}),
+                    quiet=_F({"-p", "--pid", "-P", "--pgid", "-u", "--uid"})),
+    "xargs": _Wrap(values=_F({"-a", "--arg-file", "-d", "--delimiter", "-E", "-I", "-L", "-n", "--max-args",
+                              "-P", "--max-procs", "-s", "--max-chars", "--process-slot-var"})),
+    "sudo": _Wrap(values=_F({"-a", "-C", "--close-from", "-c", "-D", "--chdir", "-g", "--group", "-h", "--host",
+                             "-p", "--prompt", "-R", "--chroot", "-r", "--role", "-t", "--type", "-T",
+                             "--command-timeout", "-U", "--other-user", "-u", "--user"}),
+                  quiet=_F({"-l", "--list", "-v", "--validate", "-K", "--remove-timestamp", "-V", "--version",
+                            "-e", "--edit"}),
+                  chdir=_F({"-D", "--chdir"})),
+    # cmd.exe's `start [title] [/d path] [/b /min ...] command`; in PowerShell `start` is Start-Process, told
+    # apart by a `-` option (below)
+    "start": _Wrap(values=_F({"/d"}), chdir=_F({"/d"}), prefix="/"),
+}
+#: Start-Process's parameters (Microsoft's reference, section 3): the ones that take a value; FilePath is
+#: position 0 and ArgumentList position 1. PowerShell matches a parameter by any unique prefix.
+_SAPS = ("start-process", "saps")
+_SAPS_VALUES = ("filepath", "argumentlist", "workingdirectory", "windowstyle", "verb", "credential",
+                "redirectstandardoutput", "redirectstandarderror", "redirectstandardinput", "environment")
+_SAPS_ALIASES = {"path": "filepath", "pspath": "filepath", "args": "argumentlist"}
+
+
+@dataclass(frozen=True)
+class Unwrapped:
+    """What a simple command RUNS: the program past every wrapper, its arguments, the folders a wrapper moved
+    to (in order, each relative to the last), and any command line a wrapper hands on whole."""
+    prog: Optional[str]
+    args: List[str]
+    chdirs: Tuple[str, ...] = ()
 _STOP = {"stop-process", "spps", "kill"}
 _GETPROC = {"get-process", "gps", "ps"}
 
@@ -244,13 +311,98 @@ def _base(tok: str) -> str:
 
 
 def _program(toks: List[str]) -> Tuple[Optional[str], List[str]]:
-    """The program and its arguments, past env assignments and wrappers."""
-    i = 0
-    while i < len(toks) and (_ENV_ASSIGN.match(toks[i]) or _base(toks[i]) in _WRAPPERS):
-        i += 1
+    """The program and its arguments, past env assignments and wrappers (`unwrap`)."""
+    u = unwrap(toks)
+    return u.prog, u.args
+
+
+def _split_line(text: str) -> List[str]:
+    try:
+        return shlex.split(text.replace(chr(92), "/"), posix=True)
+    except ValueError:
+        return text.split()
+
+
+def _start_process(toks: List[str], chdirs: List[str]) -> "Unwrapped":
+    """Start-Process's FilePath and ArgumentList, as the command they run. A string array arrives from the
+    tokenizer joined by commas (`'a','b'` -> `a,b`); each piece is split as a command line, since the cmdlet
+    "joins the array into a single string" (Microsoft's reference). Splatted arguments are not visible."""
+    named, pos, k = {}, [], 0
+    while k < len(toks):
+        t = toks[k]
+        if t.startswith("-") and len(t) > 1:
+            name = t[1:].split(":", 1)[0].lower()
+            name = _SAPS_ALIASES.get(name, name)
+            hits = [p for p in _SAPS_VALUES if p.startswith(name)] if name else []
+            if len(hits) == 1:
+                named[hits[0]] = toks[k + 1] if k + 1 < len(toks) else ""
+                k += 2
+                continue
+            k += 1                               # a switch (-Wait, -NoNewWindow, -PassThru)
+            continue
+        pos.append(t)
+        k += 1
+    path = named.get("filepath") or (pos[0] if pos else None)
+    if "filepath" not in named:
+        pos = pos[1:]
+    arglist = named.get("argumentlist") or (pos[0] if pos else "")
+    if not path:
+        return Unwrapped(None, [], tuple(chdirs))
+    if named.get("workingdirectory"):
+        chdirs = chdirs + [named["workingdirectory"]]
+    args = [a for piece in str(arglist).split(",") for a in _split_line(piece)]
+    return unwrap([path] + args, chdirs)
+
+
+def unwrap(toks: List[str], chdirs: Optional[List[str]] = None) -> "Unwrapped":
+    """The command `toks` RUNS, past env assignments, argument-less wrappers and keywords (`_WRAPPERS`),
+    and every wrapper that takes options or an operand (`_ARG_WRAPPERS`, Start-Process). F121 / CL-768: ONE
+    unwrapping for `judge` and `write_forms`, so the refusal and the role lane read the same program."""
+    toks, chdirs, i = list(toks), list(chdirs or []), 0
+    while i < len(toks):
+        t = toks[i]
+        b = _base(t)
+        if _ENV_ASSIGN.match(t) or b in _WRAPPERS or t == "":
+            i += 1                               # `start "" cmd` leaves an empty title token
+            continue
+        nxt = toks[i + 1] if i + 1 < len(toks) else ""
+        if b in _SAPS or (b == "start" and nxt.startswith("-")):
+            return _start_process(toks[i + 1:], chdirs)
+        w = _ARG_WRAPPERS.get(b)
+        if w is None:
+            break
+        j = i + 1
+        while j < len(toks) and toks[j].startswith(w.prefix) and toks[j] != w.prefix:
+            o = toks[j]
+            if o == "--":
+                j += 1
+                break
+            longopt = o.startswith("--")
+            key = o.split("=", 1)[0] if longopt else o[:2]
+            if key.lower() in w.quiet or key in w.quiet:
+                return Unwrapped(b, toks[i + 1:], tuple(chdirs))
+            if key in w.values or key.lower() in w.values:
+                if longopt and "=" in o:
+                    val, j = o.split("=", 1)[1], j + 1
+                elif not longopt and len(o) > 2:
+                    val, j = o[2:], j + 1        # attached, `-n5`, `-oL`, `-I{}`
+                else:
+                    val, j = (toks[j + 1] if j + 1 < len(toks) else ""), j + 2
+                if key in w.chdir or key.lower() in w.chdir:
+                    chdirs.append(val)
+                if key in w.split:
+                    toks[j:j] = _split_line(val)
+            else:
+                j += 1                           # a flag (`-p`, `-i`, `-0`, `--foreground`, nice's `-10`)
+        if w.operand is not None:
+            if j < len(toks) and w.operand.match(toks[j]):
+                j += 1
+            else:
+                return Unwrapped(b, toks[i + 1:], tuple(chdirs))   # Windows `timeout /t 5`: runs nothing
+        i = j
     if i >= len(toks):
-        return None, []
-    return _base(toks[i]), toks[i + 1:]
+        return Unwrapped(None, [], tuple(chdirs))
+    return Unwrapped(_base(toks[i]), toks[i + 1:], tuple(chdirs))
 
 
 def _inner_scripts(prog: str, args: List[str]) -> List[str]:
@@ -479,7 +631,8 @@ def judge(command: str, cwd: str, *, live: Optional[str], depth: int = 0) -> Jud
         if toks is None:
             out.unread.append(seg[:SEGMENT_CHARS])
             toks = seg.split()
-        prog, args = _program(toks)
+        u = unwrap(toks)
+        prog, args = u.prog, u.args
         if prog is None:
             continue
         if sep != "|":
@@ -488,9 +641,12 @@ def judge(command: str, cwd: str, *, live: Optional[str], depth: int = 0) -> Jud
             here = os.path.join(here, os.path.expanduser(args[-1]))
             prev_prog, prev_args = prog, args
             continue
+        runs_in = here                       # a wrapper's own folder (`env -C`, `-WorkingDirectory`) is this
+        for d in u.chdirs:                   # segment's only, never the next one's (CL-768)
+            runs_in = os.path.join(runs_in, os.path.expanduser(d))
         rule, target = None, None
         if prog == "git":
-            where, sub, rest = _git_parts(args, here)
+            where, sub, rest = _git_parts(args, runs_in)
             if sub:
                 rule, target = _git_rule(sub, rest, where, live), where
         elif prog == "taskkill":
@@ -512,7 +668,7 @@ def judge(command: str, cwd: str, *, live: Optional[str], depth: int = 0) -> Jud
             out.matches.append(Match(rule, seg[:SEGMENT_CHARS], target))
         if depth < 3:
             for inner in _inner_scripts(prog, args):
-                sub_j = judge(inner, here, live=live, depth=depth + 1)
+                sub_j = judge(inner, runs_in, live=live, depth=depth + 1)
                 out.matches.extend(sub_j.matches)
                 out.unread.extend(sub_j.unread)
         prev_prog, prev_args = prog, args
@@ -561,20 +717,13 @@ class WriteForm:
     segment: str
 
 
-_DURATION = re.compile(r"^\d+(\.\d+)?[smhd]?$")
-
-
 def _past_timeout(prog: Optional[str], args: List[str]) -> Tuple[Optional[str], List[str]]:
     """`timeout [-k D] [-s SIG] DURATION cmd ...` runs `cmd`: measured, live-review wrapped 35 of its 732
-    timed shell calls this way, all four of its door writes among them (CL-763 replay). `_program`'s wrappers do not take an argument, so this one is
-    unwrapped here (CL-763; `judge` has the same blind spot, drafted to the door as its own row)."""
-    while prog == "timeout":
-        k = 0
-        while k < len(args) and args[k].startswith("-"):
-            k += 2 if args[k] in ("-k", "-s", "--kill-after", "--signal") else 1
-        if k < len(args) and _DURATION.match(args[k]):
-            k += 1
-        prog, args = _program(args[k:])
+    timed shell calls this way, all four of its door writes among them (CL-763 replay). CL-763 unwrapped it here
+    for the role lane alone; since F121 / CL-768 `unwrap` does it for every reader, so this is kept only for the
+    callers that still name it (research/R-CL763-replay.py) and changes nothing `_program` has not."""
+    if prog in _ARG_WRAPPERS or prog in _SAPS:
+        return _program([prog] + list(args))
     return prog, args
 
 
@@ -714,18 +863,22 @@ def write_forms(command: str, cwd: str, *, live: Optional[str], vault: Optional[
         toks = _tokens(seg)
         if toks is None:
             toks = seg.split()
-        prog, args = _past_timeout(*_program(toks))
+        u = unwrap(toks)                     # CL-768: the same unwrapping as `judge`
+        prog, args = u.prog, u.args
         if prog is None:
             continue
         if prog in ("cd", "set-location", "sl", "pushd", "chdir") and args:
             here = os.path.join(here, os.path.expanduser(args[-1]))
             continue
+        runs_in = here
+        for d in u.chdirs:
+            runs_in = os.path.join(runs_in, os.path.expanduser(d))
         cut = seg[:SEGMENT_CHARS]
         for target in _redirect_targets(seg):
             if _in_trees(target, here, live, vault):
                 out.append(WriteForm("file", target, cut))
         if prog == "git":
-            where, sub, rest = _git_parts(args, here)
+            where, sub, rest = _git_parts(args, runs_in)
             if sub and _git_writes(sub, rest) and _known(where) and \
                     (_same_repo(where, live) or _inside(_toplevel(where) or "", vault)):
                 out.append(WriteForm("git", sub, cut))
@@ -735,11 +888,11 @@ def write_forms(command: str, cwd: str, *, live: Optional[str], vault: Optional[
                 out.append(WriteForm("route", script, cut))
         else:
             for target in _file_targets(prog, args):
-                if _in_trees(target, here, live, vault):
+                if _in_trees(target, runs_in, live, vault):     # the program's own folder; a redirect is the shell's
                     out.append(WriteForm("file", target, cut))
         if depth < 3:
             for inner in _inner_scripts(prog, args):
-                out.extend(write_forms(inner, here, live=live, vault=vault, depth=depth + 1))
+                out.extend(write_forms(inner, runs_in, live=live, vault=vault, depth=depth + 1))
     return out
 
 
