@@ -2264,6 +2264,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the re-run tip rule (CL-673) is not applied to a first run that waited
     # past fixes
     "CL-861": "K03",
+    # a death-cause distinction the close queue was never designed to make
+    "CL-862": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
