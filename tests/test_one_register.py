@@ -1384,8 +1384,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F03 / CL-847 fold below
 #: ~~UNFOLDED_CL_BASELINE = 85~~   # struck 2026-11-19 by the F207 / CL-806 fold below; was: 2026-11-19 by the F03 / CL-847 fold (A2, ledger addendum 1339; left since the pin 2cf0838: CL-847; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5a49a5a
 #: ~~UNFOLDED_CL_VAULT = "5a49a5a823cf6b3e2a90c17aa0955e57c16467cf"~~   # its pin, struck 2026-11-19 by the F207 fold below
-UNFOLDED_CL_BASELINE = 84   # 2026-11-19 by the F207 / CL-806 fold (A12, ledger addendum 1352; left since the pin 5a49a5a: CL-806; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2d8a7a8
-UNFOLDED_CL_VAULT = "2d8a7a8a3f86872ae0dfc2fd5b1ad2f36963e187"
+#: ~~UNFOLDED_CL_BASELINE = 84~~   # struck 2026-11-19 by the F195 / CL-761 fold below; was: 2026-11-19 by the F207 / CL-806 fold (A12, ledger addendum 1352; left since the pin 5a49a5a: CL-806; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2d8a7a8
+#: ~~UNFOLDED_CL_VAULT = "2d8a7a8a3f86872ae0dfc2fd5b1ad2f36963e187"~~   # its pin, struck 2026-11-19 by the F195 / CL-761 fold below
+UNFOLDED_CL_BASELINE = 85   # 2026-11-19 by the F195 / CL-761 fold (A5, ledger addendum 1357; left since the pin 2d8a7a8: CL-761; arrived: CL-890, CL-891) MEASURED with tools/ratchet_pin.py at vault f3865dd
+UNFOLDED_CL_VAULT = "f3865ddff0041f94498148286d2ed7978938e992"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2686,6 +2688,7 @@ FOLDED_CL_IDS = frozenset({
     "854",    # FOLDED_DONE - the duplicate of CL-850 (F03, 60976f11)
     "847",    # FOLDED_DONE - screening held after admission, at T1 and T2 (F03, ff3c4d5d, 81b88df9)
     "762",    # FOLDED_DONE - the delay sweep measured at judgement, recorded as a curve (F196, 5e4da2a3, 3cb57456)
+    "761",    # FOLDED_DONE - the paper book's fault words and trade rate read by the nightly (F195, f8da6017)
     "766",    # FOLDED_DONE - the D1 gate reads its reader's own size (F06, ce8f4586)
     "743",    # FOLDED_DONE - CL-693 closed on its first read, R-CL693-1 corrected (F173, addendum 1329)
     "736",    # FOLDED_DONE - the commit route refuses a raw control byte; the ledger's NUL rewritten as ruled (F192, addendum 1336)
