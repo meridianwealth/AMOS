@@ -101,3 +101,26 @@ def test_an_unreadable_register_refuses_rather_than_admitting(tmp_path):
         f.write('{"instrument": "DE.US", "verdict": \n')
     with pytest.raises(ValueError):
         fh.screening_held([{"strategy_id": "X", "instrument": "DE.US"}], root=root)
+
+
+# ---- the runner wiring (part 2) -------------------------------------------
+
+def _source(path):
+    import pathlib
+    return (pathlib.Path(__file__).resolve().parents[1] / path).read_text(
+        encoding="utf-8")
+
+
+def test_the_t1_paper_runner_holds_a_screening_held_strategy_by_name():
+    """RED on part 1 (no caller); GREEN once T1 reads the hold before it steps
+    and records the hold in its blocked snapshot."""
+    import ast
+    src = _source("scripts/t1_paper_run.py")
+    calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", getattr(n.func, "attr", None))
+             in ("screening_held", "_screening_held")]
+    assert calls, "T1 never asks the screening hold"
+    i_hold = src.index("_screening_held(strategies")
+    i_step = src.index("forward_params(s)")
+    assert i_hold < i_step, "the hold must be read before a strategy steps"
+    assert "if sid in _scr_held:" in src

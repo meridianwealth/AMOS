@@ -212,9 +212,19 @@ def main() -> None:
     # CL-663: the T0 pins, read once; a leg is held on a drift from its pin.
     from adaptive_apex.testing.t0_parity import frozen_index as _frozen_index
     _frozen = _frozen_index(REPO / "data" / "tester" / "t0_frozen.jsonl")
+    # F03 / CL-847: sub-ruling 2's testing column (addendum 665) reaches a
+    # strategy ALREADY admitted. One whose instrument (or basket member) reads
+    # a screening status that does not allow testing is held BY NAME, every
+    # cycle, and steps again the cycle the register reads PASS. Read once.
+    from adaptive_apex.testing.forward_holds import screening_held as _screening_held
+    _scr_held = _screening_held(strategies, root=str(REPO))
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
+        if sid in _scr_held:
+            blocked[f"{sid}|*|{interval}"] = _scr_held[sid][:300]
+            print(f"{sid:<14} BLOCKED: {_scr_held[sid][:100]}")
+            continue
         legs = legs_of(s)
         # F102 (CL-348): a station pass trades its judged object — the
         # averaged position, by `t1_paper.step_paper_averaged` — and every
