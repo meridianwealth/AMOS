@@ -204,3 +204,59 @@ Measured on this tree and on the live root, 2026-11-19:
 
 (Steps 11 to 15 — contract, plants, simulation, break-test, triangulation — are
 appended below as they are done.)
+
+## Contract (step 11)
+
+What WILL go quiet: CL-796, CL-886, CL-887 and CL-889 (and CL-885 when T2's
+`_live_order` reads the order reading). What must NOT move: every existing
+kill-switch test (`tests/test_kill_switch_scopes.py`, the CL-230, CL-251 and
+CL-267/268 gates), the bar loop's shadow tests (`tests/test_f153_bar_loop.py`)
+and the probe's tests (`tests/test_execution_probe*.py`); the live loop's
+GLOBAL behaviour (any GLOBAL stop that reads not enabled ends the loop, as
+before). By: the close of F204.
+
+## Pre-registration (step 13), written before `scripts/mc_cl796_kill_scope.py`
+
+**The question.** Does the shipped per-order reading hold exactly the orders a
+stop names, on the shipped path (`scripts/loop_bars.py` `_kill_switch` into
+`order_step` into `bar_orders.preflight`), and would each of the three earlier
+shapes have failed?
+
+**A world.** A fresh root with a GLOBAL switch (enabled with probability 0.85;
+otherwise written false, missing, or corrupted, a third each), a universe of 4
+strategies, 3 venues and 5 instruments (symbols with and without an exchange
+suffix), and for each scope id a switch file with probability 0.25, its state
+stopped, re-armed (`{"enabled": true}` written by a person) or corrupted
+(0.6 / 0.25 / 0.15), written under a random WRITER spelling: a venue in any
+case, an instrument bare or suffixed, a strategy bare. Then 6 order intents
+(entries and exits), each a random (strategy, venue, instrument). All figures
+are **chosen a priori** to put every combination in every seed; none is a
+threshold in a decision path.
+
+**Truth.** An intent must be HELD iff the GLOBAL switch stops, or a switch
+whose identity matches the intent (venue case-insensitively; instrument by
+symbol or its bare form; strategy by bare id) is stopped or corrupted. A
+re-armed scope does not hold. Exits are held like entries (the global
+switch's existing rule; PROVISIONAL).
+
+**Arms**, on the same world: SHIP (the shipped path); P1 the HEAD shape (GLOBAL
+only, from the root); P2 CL-886's shape (GLOBAL only, from the cwd, whose
+switch differs from the root's); P3 the reading without key spelling (venue,
+instrument and strategy keys used exactly as the order carries them).
+
+**Hypotheses.**
+* H1: SHIP sends no order the truth holds: false-pass = 0 in every world.
+* H2: SHIP holds no order the truth passes: false-hold = 0 in every world.
+* H3: each plant is RED: P1's and P3's false-pass rates are each > 0.02 over
+  the run, and P2's error rate (false-pass + false-hold) is > 0.02.
+* Worlds: 600 per seed, chosen a priori (a rate of 0.02 over 3,600 intents has
+  a standard error near 0.002). Seeds: fixed 796 and 20261119, and the run day
+  as a fresh seed.
+
+**What would overturn the build:** H1 or H2 failing on any seed.
+**Scenarios the research covered** that the world includes: venue and
+algorithm scopes (RTS 6 Art. 12), instrument scope (Art. 15(5)), a person's
+re-arm (Art. 15(3)). Not in the world, stated: cancelling a WORKING order
+(the bar loop sends IOC only, nothing rests; the live loop's `HOLD_SCOPE`
+cancels through `halt_and_cancel`, pinned by unit test, not simulated), and
+exits passing (NFA 9046), which is a ruling, not this build.
