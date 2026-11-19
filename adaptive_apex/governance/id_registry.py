@@ -3049,6 +3049,9 @@ CL_DISPOSITION: dict = {
     # F232 (2026-11-19, A12): CL-874 the commit route takes a landing turn held through a shrunk check, so a
     # landing no longer starves (953d53cf; pre-registration 1bc0c13b; ledger addendum 1350; vault 2573aaae)
     "874": FOLDED_DONE,
+    # F207 (2026-11-19, A12): CL-806 the traded universe, the order edges and the eligibility records reconciled by a
+    # two-way check (1b943972; ledger addendum 1352; vault 2d8a7a8)
+    "806": FOLDED_DONE,
     # F176 (2026-11-19, A3): CL-697 the multi-instrument lane: per-fold refit, weekly BHY batch control,
     # QUARANTINE of late rows, the ruled baskets refused at KC and recorded (fcdcb33d; ledger addendum 1344; vault b349f178)
     "697": FOLDED_DONE,

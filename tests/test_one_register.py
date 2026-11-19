@@ -1382,8 +1382,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F118 fold below
 #: ~~UNFOLDED_CL_BASELINE = 86~~   # struck 2026-11-19 by the F03 / CL-847 fold below; was: 2026-11-19 by the F118 / CL-631, CL-860, CL-877 fold (A7, ledger addenda 1300, 1340, 1346; left since the pin 2cf0838: CL-631, CL-860, CL-877; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2cf0838
 #: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F03 / CL-847 fold below
-UNFOLDED_CL_BASELINE = 85   # 2026-11-19 by the F03 / CL-847 fold (A2, ledger addendum 1339; left since the pin 2cf0838: CL-847; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5a49a5a
-UNFOLDED_CL_VAULT = "5a49a5a823cf6b3e2a90c17aa0955e57c16467cf"
+#: ~~UNFOLDED_CL_BASELINE = 85~~   # struck 2026-11-19 by the F207 / CL-806 fold below; was: 2026-11-19 by the F03 / CL-847 fold (A2, ledger addendum 1339; left since the pin 2cf0838: CL-847; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5a49a5a
+#: ~~UNFOLDED_CL_VAULT = "5a49a5a823cf6b3e2a90c17aa0955e57c16467cf"~~   # its pin, struck 2026-11-19 by the F207 fold below
+UNFOLDED_CL_BASELINE = 84   # 2026-11-19 by the F207 / CL-806 fold (A12, ledger addendum 1352; left since the pin 5a49a5a: CL-806; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2d8a7a8
+UNFOLDED_CL_VAULT = "2d8a7a8a3f86872ae0dfc2fd5b1ad2f36963e187"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2691,6 +2693,7 @@ FOLDED_CL_IDS = frozenset({
     "867",    # FOLDED_DONE - vault register control bytes rewritten (F192, vault e765288c)
     "815",    # FOLDED_DONE - the declared-horizon rule holds a cell at T2, condition (g) (F131, addendum 1337)
     "874",    # FOLDED_DONE - the commit route takes a landing turn (F232, 953d53cf, addendum 1350)
+    "806",    # FOLDED_DONE - traded universe reconciled with the order edges by a two-way check (F207, 1b943972, addendum 1352)
     "697",    # FOLDED_DONE - the multi-instrument lane, baskets refused at KC and recorded (F176, fcdcb33d, addendum 1344)
     "759",    # FOLDED_DONE - a late failed row resolved as REFUSED_LATE, counted once (F176, 4a1fceec, addendum 1289)
     "765",    # FOLDED_DONE - basket members priced at N/B on the common window (F176, 3a63595e, addendum 1286)
