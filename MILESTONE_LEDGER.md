@@ -107060,7 +107060,7 @@ addendum).
 
 **F121's LEFTOVERS** (A5, 2026-11-19, after the fold 6766a7fe).
 
-LEFTOVERS: whether a ruled form behind a wrapper refuses from landing or gets a report-only week — `RULING CL-768` (R-CL768-1, provisional, with amos-assistant)
+LEFTOVERS: whether a ruled form behind a wrapper refuses from landing or gets a report-only week — ~~RULING CL-768 (R-CL768-1, provisional, with amos-assistant)~~ (struck 2026-11-19, same session: CL-768 is fixed and waits on nothing, the provisional is in force as built) `LIMIT — R-CL768-1 is in force as built and with amos-assistant for Hussain's confirm`
 LEFTOVERS: splatted Start-Process arguments and cmd start with a quoted title are not seen by the unwrapping — `LIMIT — the tokenizer drops the quoting, and the replay shows no such call`
 LEFTOVERS: watch, setsid, flock, chrt and taskset are not in the wrapper table — `LIMIT — never typed in 72,283 transcript calls, so not built`
 LEFTOVERS: a program that runs git itself is unseen by any text reader — `LIMIT — R-LAW-2's own carried limit (addendum 941)`
