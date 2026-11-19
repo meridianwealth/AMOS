@@ -110,20 +110,66 @@ def between_of(repo) -> Callable[[str, str], List[Event]]:
     return between
 
 
+def prior_causes(path=None) -> List[dict]:
+    """F233 / CL-878: every located test cause (a node and the commit that turned it) on the close queue's record,
+    oldest first: each FINISHED run's own RED CAUSE lines as the runner recorded them (`close_queue`). Read-only;
+    an absent or torn record gives fewer hints, never an error. A hint is only ever a guess to re-prove."""
+    try:
+        from adaptive_apex.governance import close_queue as CQ
+        rows = CQ.read(path if path is not None else CQ.record_path())
+    except Exception:                                       # noqa: BLE001 - no hints is today's behaviour
+        return []
+    return [c for r in rows if r.get("event") == "finished" for c in (r.get("causes") or [])
+            if isinstance(c, dict) and c.get("kind") == "test" and c.get("commit") and c.get("red")]
+
+
+_read_prior_causes = prior_causes          # close_causes' keyword of the same name shadows it
+
+
+def with_hint(selected: Sequence[Event], code_ev: Sequence[Event], vault_ev: Sequence[Event],
+              hint_sha: Optional[str]) -> Tuple[List[Event], Optional[str]]:
+    """CL-878: the selected code commits, with an earlier close's turn for this node added when it lies in THIS
+    window: the hint commit itself and, for a code hint, the first-parent commit before it, so the pair the hint
+    is re-proved on is exactly (parent, commit). (selected plus those, oldest first; the hint, or None when it is
+    not in the window.)"""
+    if not hint_sha:
+        return list(selected), None
+    if any(e.sha == hint_sha for e in vault_ev):
+        return list(selected), hint_sha
+    pos = next((i for i, e in enumerate(code_ev) if e.sha == hint_sha), None)
+    if pos is None:
+        return list(selected), None
+    have = {e.sha for e in selected}
+    extra = [code_ev[i] for i in (pos - 1, pos) if i >= 0 and code_ev[i].sha not in have]
+    return sorted(list(selected) + extra, key=lambda e: (e.t, e.sha)), hint_sha
+
+
 def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, state=None, vault_head: Optional[str] = None,
                  probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
                  layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
                  select_tests: Optional[Callable[[Sequence[str]], Iterable[str]]] = None,
-                 log: Callable[[str], None] = print) -> List[Cause]:
+                 log: Callable[[str], None] = print, prior_causes: Optional[Iterable[dict]] = None,
+                 clock: Optional[Callable[[], float]] = None) -> List[Cause]:
     """The causes of a NOT CLOSED close's reds, from its own verdict `v` (`handoff_check.verify`). Test reds are the
     unexcused node ids of `v["reds"]`, at most `MAX_REDS`; gate reds come from `v["gates"]`. Never raises past a
-    red: a red whose location failed reads UNKNOWN with the reason."""
+    red: a red whose location failed reads UNKNOWN with the reason.
+
+    F233 / CL-878: `prior_causes` (default: the close queue's record, `prior_causes()`) supplies each node's newest
+    earlier turn as a hint, re-proved here; the selector runs once per commit; `clock` (threaded from the edge, S8;
+    None leaves the close untimed) times each red and the whole, printed and carried on `Cause.seconds`."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import vault_path as VP
     state = state if state is not None else AS.load()
     cluster_of = cluster_of_from(state)
     out: List[Cause] = []
     reds = [n for n in (v.get("reds") or {}) if n not in (v.get("excused") or {})]
+
+    def now() -> Optional[float]:
+        return clock() if clock is not None else None
+
+    def took(t: Optional[float]) -> Optional[float]:
+        e = now()
+        return round(e - t, 1) if e is not None and t is not None else None
     if reds:
         head = v.get("head") or _git(repo, "rev-parse", "HEAD").strip()
         vroot = vault if vault is not None else VP.vault_root()
@@ -137,20 +183,40 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
         paths_of = {e.sha: _git(repo, "show", "--name-only", "--format=", e.sha).split() for e in code_ev}
         run = probe or default_probe(repo, vroot)
         unlinked = layout_probe or (default_probe(repo, vroot, link=False) if probe is None else None)
+        selected: dict = {}                 # CL-878: one selection per commit per close, shared by every red
+
+        def selects(sha: str) -> set:
+            if sha not in selected:
+                selected[sha] = set(select_tests(paths_of.get(sha) or []))
+            return selected[sha]
+        hints: dict = {}                    # node -> its newest earlier turn (the record is oldest first)
+        for c in (prior_causes if prior_causes is not None else _read_prior_causes()):
+            hints[str(c.get("red"))] = str(c.get("commit"))
+        t_all, n_probes = now(), 0
         for node in reds[:MAX_REDS]:
+            t_red = now()
             f = node.split("::")[0]
-            mine = ending_at_head([e for e in code_ev if f in set(select_tests(paths_of.get(e.sha) or []))],
-                                  code_ev)      # CL-674: the last state probed is the pinned head
+            picked, hint = with_hint([e for e in code_ev if f in selects(e.sha)], code_ev, vault_ev, hints.get(node))
+            mine = ending_at_head(picked, code_ev)      # CL-674: the last state probed is the pinned head
             events = merge_timeline(mine, vault_ev)
             if cb is None or vb is None:
                 out.append(Cause(node, "test", UNKNOWN, "no commit before the hand-out day to start the window at"))
                 continue
             log(f"  red cause: locating {node} over {len(events)} commit(s) ({len(mine)} code, "
-                f"{len(vault_ev)} vault)")
-            out.append(locate_test_red(node, closer=closer, before=(cb, vb), events=events, probe=run,
-                                       cluster_of=cluster_of, layout_probe=unlinked, between=between_of(repo)))
+                f"{len(vault_ev)} vault)" + (f", trying an earlier close's turn {hint[:10]} first" if hint else ""))
+            c = locate_test_red(node, closer=closer, before=(cb, vb), events=events, probe=run,
+                                cluster_of=cluster_of, layout_probe=unlinked, between=between_of(repo), hint_sha=hint)
+            c.seconds = took(t_red)
+            n_probes += len(c.probes)
+            log(f"  red cause: {node} finished in "
+                + (f"{c.seconds:.0f} s" if c.seconds is not None else "(untimed)")
+                + f", {len(c.probes)} probe(s): {c.label}")
+            out.append(c)
         for node in reds[MAX_REDS:]:
             out.append(Cause(node, "test", UNKNOWN, f"not located: over the {MAX_REDS}-red budget"))
+        total = took(t_all)
+        log(f"  red cause: localisation total " + (f"{total:.0f} s" if total is not None else "(untimed)")
+            + f" over {min(len(reds), MAX_REDS)} red(s), {n_probes} probe(s), {len(selected)} commit selection(s)")
     g = v.get("gates") or {}
     if g.get("blocks") or g.get("named") or g.get("peer"):
         rng = g.get("range") or {}

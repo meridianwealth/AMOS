@@ -156,3 +156,37 @@ reds after a set time and read the rest "not located: over the time budget"). It
 CL-611 eligibility. The timing lines this build adds are the evidence for setting one.
 
 **Agreement:** see the section of that name, appended after the build.
+
+## Results after the build (2026-11-19, appended; nothing above is changed)
+
+**Plants on HEAD a2711644, before the build:** 15 of the 17 nodes in `tests/test_cl878_close_localisation_cost.py`
+FAILED (every RED plant and its satellites: `hint` and `prior_causes` did not exist), and both GREEN twins
+PASSED (`test_twin_bisection_without_a_hint_is_unchanged`, `test_twin_close_causes_names_the_peer_turn`). **After:**
+17 collected, 17 passed.
+
+**MC gate, every run counted:** run 1, seeds 878 and 20261119: PASS, no H1 to H4 failure in any of 18 cells. Run 2,
+`--plant`, seed 878: H5 RED as required; the plant named the wrong commit in 100% of wrong-hint worlds in every cell,
+against bisection's 0 to 5.65%. Run 3, fresh seed 2026111916 (the run day 20261119 is already a fixed seed, so the
+hour was appended): PASS. Readings (seed 878):
+- With a correct hint, a red costs 6.0 probes at flake 0, against bisection's 9.7 / 11.7 / 13.3 at n = 50 / 200 / 600.
+- A wrong or near-miss hint costs at most 4 more probes than bisection's maximum (H3), and names no wrong commit at
+  flake 0 (H4).
+- At flake 0.10 the correct-hint arm names the wrong turn LESS often than bisection (1.1 to 1.95% against 3.5 to
+  5.65%), since it never walks the long chain a flake can derail.
+
+**Replay on the record (no new probes):** the 13 repeated turns cost 224 probes. Re-proved as hints they would
+cost 13 x 6 = 78, so about 146 probes (25% of the record's 592) are saved. At about 2.5 min a probe for these
+nodes (f98 census, cl351), that is about 6 probe-hours over 2026-11-10..19. Selection falls from (reds x commits)
+calls to (commits). On F142-139's 4 reds over about 300 commits, that is about 1,200 calls down to about 300,
+roughly 24 minutes at 1.6 s a call.
+Every one of the 13 repeats lay inside the later close's window, since that close located it there. **Not
+replayed:** a real probe at a real pair. The probe makes a git worktree, and in this estate a session makes one
+only through `tools/worktree.py`; the MC and the git-fixture tests drive the shipped functions instead.
+
+**Agreement:** the three legs agree on the mechanism and disagree on one figure. The code re-did work (selection
+per red, bisection per close). The record measured it: 38% of probes, and the time per red invisible. The research
+(Henderson; Najafi) says test the likely culprit first, and Haben says never reuse a label, and the build does both.
+**The disagreement:** the fault row reads localisation as "the bulk" of a long close. The record supports 25 to 45%
+on the long runs and almost nothing at the median (2.12 h against 1.99 h). The rest of a long close is checks T and
+G, which this build does not touch. The phase lines this build adds are what will settle the split; until a
+week of them exists, the 25 to 45% is an estimate (grade D), not a measurement.

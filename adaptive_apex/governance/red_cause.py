@@ -43,6 +43,14 @@ the confirming re-run cannot see that. A repo commit is in the timeline only if 
 from its paths, so a red caused by data the selector cannot see reads UNKNOWN at worst, never a wrong PEER. A
 commit with no `Commit-Session` trailer reads UNKNOWN. The probe budget (`MAX_PROBES`) bounds the cost, not the
 window.
+
+*(Dated correction, 2026-11-19, F233 / CL-878, session A13:)* `MAX_PROBES` bounds the probe COUNT, not the cost. A
+probe is about 35 s of checkout and vault copy plus the node itself, 2 s to 285 s measured, so a red runs from
+minutes to hours (`research/R-CL878-close-localisation-cost.md`). What CL-878 adds: each red's time and probes are
+printed and carried on its cause (`Cause.seconds`); a turn an EARLIER close located for the same node is tried
+first as a `hint` and re-proved here, never taken (38% of the record's probes were spent re-locating such turns);
+and the selector runs once per commit per close (`red_cause_probe.close_causes`). No time budget decides a label.
+That would be a new number gating CL-611's re-run, so it is Hussain's to set.
 """
 from __future__ import annotations
 
@@ -66,6 +74,10 @@ MAX_PROBES = 14
 #: MAX_PROBES. A priori: log2(64) + 2 confirming runs; the CL-599 gate's first P6 run (2026-11-10) showed that
 #: sharing MAX_PROBES left too few, and the label fell back to an unproven commit (wrong-PEER 12.5% at flake 0).
 REFINE_PROBES = 8
+#: F233 / CL-878: the most probes a HINT (a turn an earlier close already located for the same node) may add before
+#: bisection: its pair (states hint-1 and hint) and the pair's one confirming re-run, the same flake guard the
+#: bisection's located pair gets. Structural, not tuned: a hint that fails costs at most this much more than today.
+HINT_PROBES = 4
 
 
 @dataclass(frozen=True)
@@ -89,6 +101,7 @@ class Cause:
     cluster: Optional[str] = None
     candidates: List[str] = field(default_factory=list)
     probes: List[str] = field(default_factory=list)
+    seconds: Optional[float] = None     # CL-878: how long this red's localisation took (None when untimed)
 
 
 # ------------------------------------------------------------------ the timeline and the search (pure)
@@ -114,10 +127,16 @@ def probes_needed(n: int) -> int:
 
 
 def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int = MAX_PROBES,
-              layout: Optional[Callable[[int], Optional[bool]]] = None) -> dict:
+              layout: Optional[Callable[[int], Optional[bool]]] = None, hint: Optional[int] = None) -> dict:
     """Locate the first state that reads red among states 0..n, where state 0 is the window's start and state n
     the head. `red_at(i)` is True (red), False (green) or None (the probe could not run). Returns {"turn": k,
-    "probes": [...]} with k in 1..n, or {"label": ENV|UNKNOWN, "why": ..., "probes": [...]}."""
+    "probes": [...]} with k in 1..n, or {"label": ENV|UNKNOWN, "why": ..., "probes": [...]}.
+
+    F233 / CL-878: `hint` is a state an EARLIER close located as this node's turn. After the head and start probes
+    its pair (hint-1 green, hint red) is probed and re-run once; only a pair that reproduces both times is the
+    turn. Anything else falls through to the unchanged bisection, at most `HINT_PROBES` probes later. A hint is
+    tried even when the window is over the bisection budget, where a failed hint reads UNKNOWN, never the hint.
+    It is a prior to test (Henderson et al. 2023; Najafi et al. 2019), never a label to reuse (Haben et al. 2023)."""
     probes: List[str] = []
 
     def probe(i: int) -> Optional[bool]:
@@ -144,15 +163,23 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
                                          "stores) causes it, not a commit", "probes": probes}
     if n < 1:
         return {"label": UNKNOWN, "why": "no commit in the window to locate a turn in", "probes": probes}
-    if probes_needed(n) > max_probes:
-        return {"label": UNKNOWN, "why": f"{n} commits in the window need {probes_needed(n)} probes, over the "
-                                         f"budget of {max_probes}", "probes": probes}
+    hinted = hint is not None and 1 <= hint <= n
+    over = probes_needed(n) > max_probes
+    over_why = f"{n} commits in the window need {probes_needed(n)} probes, over the budget of {max_probes}"
+    if over and not hinted:
+        return {"label": UNKNOWN, "why": over_why, "probes": probes}
     start = probe(0)
     if start is None:
         return {"label": UNKNOWN, "why": "the probe at the window's start could not run", "probes": probes}
     if start:
         return {"label": UNKNOWN, "why": "already red at the window's start (the hand-out day): the turn is older "
                                          "than this close reads", "probes": probes}
+    if hinted:
+        if probe(hint - 1) is False and probe(hint) is True and probe(hint - 1) is False and probe(hint) is True:
+            return {"turn": hint, "probes": probes, "hinted": True}
+        if over:
+            return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} did not reproduce here, and "
+                                             + over_why, "probes": probes}
     lo, hi = 0, n
     while hi - lo > 1:
         mid = (lo + hi) // 2
@@ -218,20 +245,25 @@ def locate_test_red(node: str, *, closer: str, before: Tuple[str, str], events: 
                     probe: Callable[[str, str, str], Optional[bool]],
                     cluster_of: Callable[[str, int], Optional[str]], max_probes: int = MAX_PROBES,
                     layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
-                    between: Optional[Callable[[str, str], Sequence[Event]]] = None) -> Cause:
+                    between: Optional[Callable[[str, str], Sequence[Event]]] = None,
+                    hint_sha: Optional[str] = None) -> Cause:
     """One failing test node's cause. `probe(node, code_sha, vault_sha)` runs the node at that state in the close's
     linked layout; `layout_probe` runs it in an unlinked clean tree (CL-610); `between(a, b)` lists the unfiltered
-    first-parent code commits after a up to b, oldest first (CL-609)."""
+    first-parent code commits after a up to b, oldest first (CL-609). `hint_sha` (CL-878) is the commit an earlier
+    close located as this node's turn; it is a hint only when it is one of `events`."""
     states = [state_at(before, events, i) for i in range(len(events) + 1)]
+    hint = next((i + 1 for i, e in enumerate(events) if hint_sha and e.sha == hint_sha), None)
     r = find_turn(len(events), lambda i: probe(node, *states[i]), max_probes,
-                  layout=(lambda i: layout_probe(node, *states[i])) if layout_probe else None)
+                  layout=(lambda i: layout_probe(node, *states[i])) if layout_probe else None, hint=hint)
     if "turn" not in r:
         return Cause(node, "test", r["label"], r["why"], probes=r["probes"])
     k = r["turn"]
-    e, probes, note = events[k - 1], list(r["probes"]), ""
+    e, probes, note = events[k - 1], list(r["probes"]), ("; an earlier close's turn, re-proved here"
+                                                         if r.get("hinted") else "")
     if e.repo == "code" and between is not None:
-        found, more, note, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,
-                                                    probe=probe)
+        found, more, rnote, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,
+                                                     probe=probe)
+        note = rnote if found is None else note + rnote
         probes += more
         if found is None:
             # hold, never guess: one session across every candidate names the session, not a commit

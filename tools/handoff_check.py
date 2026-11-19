@@ -38,13 +38,23 @@ from adaptive_apex.governance import handoff_check as HC      # noqa: E402
 def print_causes(v: dict, cur) -> None:
     """F140 / CL-599: one RED CAUSE line per red (OWN, PEER, ENV or UNKNOWN), BEFORE the verdict line, so the
     queue's record carries it. It never changes the verdict, and a failure to locate is printed, never raised."""
+    import time
+    phase("red cause started")
     try:
         from adaptive_apex.governance import red_cause as RC
         from adaptive_apex.governance import red_cause_probe as RP
-        for c in RP.close_causes(v, closer=cur.session, handed_on=cur.handed_on, repo=HC.REPO):
+        # F233 / CL-878: the clock is read here, at the edge, and threaded in (S8); it only times, never decides
+        for c in RP.close_causes(v, closer=cur.session, handed_on=cur.handed_on, repo=HC.REPO, clock=time.monotonic):
             print(RC.line(c))
     except Exception as exc:                                    # noqa: BLE001 - attribution never decides a close
         print(f"  red cause: not located ({type(exc).__name__}: {exc})")
+    phase("red cause finished")
+
+
+def phase(word: str) -> None:
+    """F233 / CL-878: one UTC stamp per phase of a close (verify, red cause), so the record shows where its hours
+    went. A plain indented line; the queue's readers (`close_queue.read_outcome`) ignore it."""
+    print(f"  phase: {word} {_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}", flush=True)
 
 
 def main(argv=None) -> int:
@@ -83,8 +93,12 @@ def main(argv=None) -> int:
     if not a.cluster:
         ap.error("name a cluster, or --closed")
     # CL-421 (addendum 937): the fold's gates are rerun at --close only
+    if a.close and not a.json:
+        phase("verify started")
     v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests,
                   run_gates=bool(a.close) and not a.no_tests, gates_at=a.gates_at)
+    if a.close and not a.json:
+        phase("verify finished")
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
     if a.close:
         cur = AS.current(a.cluster, state=state)
