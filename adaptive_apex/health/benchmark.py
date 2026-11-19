@@ -2288,6 +2288,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-867": "K10",
     # execution-delay record refreshed by no loop; readers trust it unaged
     "CL-869": "K09",
+    # a worktree landing is refused on any move of the working line during an
+    # ~85 s plan, disjoint or not
+    "CL-872": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
