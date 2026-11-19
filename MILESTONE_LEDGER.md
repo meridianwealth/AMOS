@@ -107946,6 +107946,19 @@ RULINGS: none outstanding. R-2 was ruled in c1703b0e and is carried here, not re
 
 FILES. `adaptive_apex/research/basket_lane.py`, `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (`main`, `run_cell_pipeline`), `tests/test_cl697_basket_refusal.py`, `tests/test_cl838_rejudge_reask.py`, `research/R-CL697-sample-size-and-basket.md` (dated addition 2026-11-19), all in fcdcb33d; `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1344, 2026-11-19 (session A3, worktree wt-A3, F176):* the fold and the LEFTOVERS block this addendum owed (addendum 700).
+- **Fold:** CL-697, CL-759, CL-765 and CL-838 are FOLDED_DONE in `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION` and in `tests/test_one_register.py` `FOLDED_CL_IDS`. CL-829 was already folded (0d0ca4d9).
+- **Ratchet:** `tools/ratchet_pin.py measure` at vault 5eabeee reads 94 unfolded. Left since the pin 2573aaa: CL-697, CL-759, CL-765, CL-838; arrived: none. `UNFOLDED_CL_BASELINE` is repinned 98 to 94; the old lines are struck.
+- **Tests:** test_one_register, test_id_registry, test_fold_clusters_open_work, test_register_schema_conformance and test_cl678_fault_class_order: 62 collected, 62 passed.
+
+LEFTOVERS:
+- R-3, R-5 and R-6 are carried with their limits and wired into no judge until a basket KC is designed, so both baskets stay REFUSED_KC_UNDESIGNED meanwhile `LIMIT — by design, ruled in c1703b0e`
+- the refusal store under data/loop_state/ is written only once a release carrying fcdcb33d is adopted, so no live row exists to cite yet `LIMIT — by design, the CL-244 release model`
+- a future key suffix placed after the date reads as no date, so the base is re-asked sooner and never blocked `LIMIT — by design, fails open toward one fresh look under the re-ask floor`
+- the one focused red (test_done_index, the misdated claim) passed alone and was not reproduced, so no fault row was logged `LIMIT — not reproduced 2026-11-19, read as a git read under load`
+
+FILES. `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; `MILESTONE_LEDGER.md` (this note).
+
 ## Addendum 1345 — F43: CL-62 BUILT as RULED (a): the Korea Exchange registered at 15:30:30 Asia/Seoul, the five unbounded venues keep the withhold (session A1, worktree wt-A1, 2026-11-19)
 
 **The ruling.** Hussain, in the assistant session, verbatim *"recommendation takena and yes send the research out"*, on the
