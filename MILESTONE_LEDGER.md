@@ -107859,3 +107859,45 @@ FILES.
 RULINGS: none asked of Hussain. One self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL824-1, the HALT-class leg REPORTS and does not grade until a measured false-alarm rate exists (CL-812). Break test: the hand-read (4 to 7 false of 9) and the graded rows above. Self-resolved under Hussain's 2026-10-05 word that health-checker upgrades need no ruling.
 
 FILES. `adaptive_apex/health/governance_interval.py`, `tests/test_cl824_interval_halt_leg.py` (new), `research/R-CL824-halt-leg.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1344 — F176 / CL-697 part 2b BUILT as RULED (c1703b0e): both baskets REFUSED at KC, recorded once per trial and never judged; CL-838 (K14) FIXED: the re-ask gate reads a done key's date through one reader (session A3, worktree wt-A3, 2026-11-19)
+
+**1. CL-697 part 2b: the refusal record (fcdcb33d).** Hussain RULED R-2 on 2026-11-18 ("yes", ledger note c1703b0e): both ruled baskets are REFUSED at KC, recorded and never judged.
+- **Gap:** `adaptive_apex/research/basket_lane.py` defined the baskets, but nothing called it. The ruling's "recorded" had nothing behind it, so a later basket-KC route would start from an uncounted number of looks.
+- **Build:**
+  - `basket_lane.refusals_due` forms the US basket (R-a) and the fx basket on the run date.
+  - It prices each member at N/B (condition (b)) and returns one row per trial key not already recorded. Each row has state `REFUSED_KC_UNDESIGNED`, `judged: false` and the ruling cite.
+  - `main()` appends each row to the store `basket_lane.REFUSALS_BASENAME` names under `data/loop_state/`, one record per open (F98), before any cell is judged. The block is fail-safe: a failure is logged, and no basket is judged either way.
+  - That store does not exist yet: the standing loops run fcdcb33d only after a release is adopted, so there is no live row to cite.
+  - R-a reads `config/instrument_universe.yaml` only, as its step 1 says, never the loop's merged universe.
+- **What it does that the check does not require:**
+  - Each new member set is written once (a new trial, c4fe9d04), so the trial count is on record.
+  - A member the registry cannot price is recorded NOT priced, with its reason; it is never given a default.
+  - A US basket R-a cannot form is recorded once per distinct reason.
+  - `basket_cross_rule_pool()` returns `PoolUnavailable`, never an empty `RulePool` (the R-5 seam; an empty pool is `not_consulted`, af438bfe).
+- **Measured on this tree** (live universe and registry, 2026-11-19): US AMD.US, LIN.US, COST.US and fx EURUSD.FOREX, CHFZAR.FOREX, both `REFUSED_KC_UNDESIGNED`.
+- **Tests:** `tests/test_cl697_basket_refusal.py`, 8 new: 5 plants, 2 twins and one wiring pin. All 8 were RED on HEAD d1a92fb1, and 8 passed after.
+- **LIMITS carried from the ruling:**
+  - R-3's plant was not seen, and its step-3 break was withdrawn.
+  - R-5 rests on White (2000) and on Sullivan, Timmermann & White (1999); its gate showed no power.
+  - R-3, R-5 and R-6 are unreachable until a basket KC exists, so none is wired into a judge.
+
+**2. CL-838 (K14) FIXED (fcdcb33d).**
+- **Route:** the defect claim is addendum 1302's. It sits in `scripts/loop_background.py`, `run_cell_pipeline`: `dated = sorted(d.rsplit("|", 1)[1] for d in prior`. "rejudge-<id>" sorts above every "2026-..." date, so `needs_reask` read the data as never having advanced.
+- **Differential:** (a) change the key form, or (b) change the reader. (b) was chosen because it fixes the reader for every suffix and moves no key that `open_rejudges` or `admitted_row` already reads.
+- **Build:** `batch_control.asked_date` is the one reader of a done key's asked date, used at both gate sites in `run_cell_pipeline`. The relook site had its own `isdigit` filter; the re-ask site had none.
+  - It strips a `|rejudge-<id>` suffix and counts the admission on its own cell's data date: 389323d5 makes it "an ordinary on-time judgement".
+  - A token that is not date-shaped is never read as a date.
+- **Measured** (`data/loop_state/bg_progress.jsonl`, 2026-11-19 ~11:30Z, held at evidence@e820f472c28b): 487,845 rows, 0 keys whose last token is not a date. The fault was latent, and no live verdict changes.
+- **Tests:** `tests/test_cl838_rejudge_reask.py`, 5 new. All 5 were RED on HEAD, and 5 passed after.
+- **LIMIT:** a future suffix placed after the date reads as no date, so the base is re-asked sooner, never blocked. It fails open toward one fresh look, and the re-ask floor still governs that look.
+
+**3. Suite.** `tools/suite_time.py focused --run` over the 5 changed paths, loop census added: focused 1,744 collected, 1,742 passed, 1 skipped, 1 failed.
+- The failure is `tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named`. Its message reads "`scripts/mc_cost_block_symbol_ns.py` is held by NO commit", but that file is tracked (948fce99).
+- It passes alone, 1 collected and 1 passed, and no changed path reaches `done_index`. It is read as a git read under load during a 23-minute contended run, not this change. Not logged as a fault: it was not reproduced.
+
+**4. Closes resubmitted at tip d1a92fb1:** F142 (-274), F125 (-276) and F96 (-277). Every red in the F125 and F96 closes (test_protocol_lens k17, test_f49_windowed_rho, test_f132_station_timing, test_cl557) passes at HEAD c1703b0e: 39 collected, 39 passed.
+
+RULINGS: none outstanding. R-2 was ruled in c1703b0e and is carried here, not re-asked.
+
+FILES. `adaptive_apex/research/basket_lane.py`, `adaptive_apex/research/batch_control.py`, `scripts/loop_background.py` (`main`, `run_cell_pipeline`), `tests/test_cl697_basket_refusal.py`, `tests/test_cl838_rejudge_reask.py`, `research/R-CL697-sample-size-and-basket.md` (dated addition 2026-11-19), all in fcdcb33d; `MILESTONE_LEDGER.md` (this addendum).
