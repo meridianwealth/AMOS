@@ -183,6 +183,49 @@ py -3.14 tools/release.py rollback --by "<authority or reason>" --why "<what fai
 - The case was sent to amos-assistant at 17:20Z, with gate, verify and inventory
   marked PENDING.
 
+## 6b. The gate, as it read (2026-11-19 ~02:00Z; `releases/r20261118-9af1181/RELEASE.json`)
+
+**The build is recorded.** Release-acts row 8, stamp digest 8ee3d14f29d1, gate
+FAIL. The environment after the gate reads SAME. Replay: 49 unchanged, 0
+changed. **`verify`: VERIFIED** (02:15Z): the release environment is OK, with
+6,343 files hashed as built.
+
+**The 2.7 h hang was in the BASE run.** That is b88fad4's code, in its comparison
+copy (`comparison.base_root` ...`amos-release-base-*`), not the candidate. Killing
+the worker cost the base its in-flight items. The comparison notes *"regressions
+possible but invisible: 142 item(s) not GREEN at base"*. The release gate's suite
+argv (`tools/release.py` `SUITE_ARGV`) carries no per-test deadline, while the
+promotion uses `-p amos_test_deadline`. That gap is a fault to log.
+
+**Suite in the release:** 14,871 collected, 14,699 passed, 97 failed, 68
+skipped, 7 errors, 931 s. **NEW against b88fad4: 29 nodes.** Each was re-run
+after the build: in the release with the gate's own net and store guard plugins
+against the live tree, and at head ba2b41da in wt-A4.
+
+| Nodes | In the release, re-run | At head ba2b41da | Attribution |
+|---|---|---|---|
+| test_f132_station_timing x6 | not re-run (it is the stub defect) | 7 passed | **CODE, PEER**: CL-831 (F214, A5), fixed at 4deb6bfc after the candidate |
+| test_git_env_census x1 | **FAILED**: 6 SCRATCH_UNSCRUBBED sites (scripts/mc_cl737.py:103, tests/test_cl750_sitting_root.py:86,103, test_cl754_submit_cost.py:23, test_cl755_eol_guards.py:85,128) | 9 passed | **CODE, PEER**: the CL-848 class (F22), fixed at head; test hygiene, no loop behaviour |
+| test_scorecard_ranking x8, test_scorecard_traceability x1, test_counterparty_column_excluded x5, test_dissent_shadow_excluded x5 | passed or skipped | skipped | **ENV**: red only against the gate's estate copy |
+| test_order_tagging x1, test_j1_anti_vacuity_probe x1 | passed | passed | **ENV** (estate copy) |
+| test_health_loop_stages::test_live_... x1 | not re-run | deselected (a live-state lane test) | **ENV**: a live-state test |
+
+So the candidate carries **7 code-red nodes, both causes test-side and both
+fixed at head**. No NEW failure is in a loop's decision path.
+
+**MC gates:** 436 selected for 299 changed modules. **48 failing: 40 RED and 8
+TIMEOUT.**
+- Against b88fad4's stamp: 8 are red in both, 40 are new to this stamp, and 8 of
+  b88's reds now pass (cl136, cl368, cl394, cl404, f06, f100, f49, f93).
+- **44 of the 48 were already red in promotion seq 14** (300370030b, 11-18).
+  Batch 4 section A2 attributes them to owners.
+- **4 are not in seq 14, so their owners are UNATTRIBUTED here:**
+  - mc_cl472_store_name_resolution;
+  - mc_f04_shape_map: I4 FAIL, 7 of 8;
+  - mc_f28_live_path: L1_refused false, 8 of 9;
+  - mc_f69_ghost_identity: I4 "live" FAIL on the live process list, likely ENV.
+- The 41 no-signal, 8 needs-args and 54 ungated entries were not read further.
+
 ## 7. 24-hour smoke plan, after adoption
 
 | When | Check | Where | Rollback if |
