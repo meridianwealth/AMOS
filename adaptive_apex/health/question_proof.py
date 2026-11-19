@@ -51,7 +51,18 @@ UNPROVEN question's own condition, with that question's false-alarm rate on a
 healthy copy beside it: power at a controlled size. That is pre-registered
 (grade E) and is the next work, not this act.
 
-DETERMINISM: pure reads of two append-only records; no clock, no randomness.
+*Dated note, 2026-11-19 (CL-812, F20, session A8; research/R-CL812-aimed-plants.md, pre-registered
+ba1ecb9f):* the "NOT DONE HERE" paragraph above is now BUILT in `adaptive_apex/health/aimed_plants.py`
+and `scripts/run_aimed_plants.py`, with one correction of its unit: 721 of the 897 UNPROVEN ids measured
+2026-11-19 are INSTANCES of two code paths (`H38a.chain.{oid}`, `ARCH.append_only.{store}`), so the proof
+is per FAMILY (`aimed_plants.family_of`). This receipt now reads the aimed record
+(`artifacts/aimed_plants/history.jsonl`): an UNPROVEN id whose family's NEWEST aimed run is PROVEN is
+reported as covered by its family and is not listed, so a new instance of a proven condition is proven on
+arrival (provisional R-CL812-1). Each family's control-copy false-alarm count is printed beside it,
+never graded. And the benchmark's MISSED classes are printed as a standing HUNT LIST
+(`aimed_plants.hunt_list`): open until a later run grades the class CAUGHT or NOTICED.
+
+DETERMINISM: pure reads of three append-only records; no clock, no randomness.
 """
 
 from __future__ import annotations
@@ -68,6 +79,8 @@ from .ledger import CheckReceipt
 QUESTION = "HC.discrimination.questions"
 COMPONENT = (50, "Harness itself")
 LEDGER = os.path.join("data", "health", "harness_ledger.jsonl")
+#: CL-812: one row per (run, family, seed) written by scripts/run_aimed_plants.py
+AIMED_HISTORY = os.path.join("artifacts", "aimed_plants", "history.jsonl")
 HISTORY = os.path.join("artifacts", "health_benchmark", "history.jsonl")
 
 #: benchmark grades whose evidence counts as a planted flip (benchmark.py's own
@@ -163,12 +176,45 @@ def _jsonl(path: str) -> List[dict]:
     return rows
 
 
+def aimed_families(aimed_rows: Iterable[Mapping]) -> Dict[str, dict]:
+    """CL-812: each family's NEWEST aimed row (file order), keyed by family."""
+    out: Dict[str, dict] = {}
+    for r in aimed_rows:
+        if r.get("family"):
+            out[str(r["family"])] = dict(r)
+    return out
+
+
+def _family_text(readings: List[Reading], aimed: Mapping[str, dict], hunt: Optional[List[dict]]) -> str:
+    from .aimed_plants import family_of
+    fam_unproven: Counter = Counter(family_of(r.question) for r in readings if r.state == UNPROVEN)
+    parts = [f"by FAMILY (CL-812): {len(fam_unproven)} families hold an UNPROVEN id"]
+    if aimed:
+        parts.append("aimed: " + "; ".join(
+            f"{f} {a.get('verdict')} (target {a.get('target_flipped')}, others {a.get('others_flipped')}, "
+            f"control false alarms {a.get('control_alarms')}, seed {a.get('seed')}, {a.get('run_on')})"
+            for f, a in sorted(aimed.items())))
+    else:
+        parts.append(f"aimed: none on record ({AIMED_HISTORY})")
+    if hunt is not None:
+        parts.append("hunt list, MISSED and never found since: " + ("; ".join(
+            f"{e['klass']} ({e['plants_missed']} plants missed, {e['first_missed']}..{e['last_missed']})"
+            for e in hunt) if hunt else "empty"))
+    return " || ".join(parts)
+
+
 def receipt_from(run_on: str, readings: List[Reading], shadow: bool = False,
-                 note: str = "") -> CheckReceipt:
+                 note: str = "", aimed: Optional[Mapping[str, dict]] = None,
+                 hunt: Optional[List[dict]] = None) -> CheckReceipt:
+    from .aimed_plants import family_of
     note = note or f"{LEDGER}; {HISTORY}"
+    aimed = aimed or {}
     by = Counter(r.state for r in readings)
     counts = ", ".join(f"{k} {by.get(k, 0)}" for k in (PLANTED, FIRED_LIVE, UNPROVEN, NO_VERDICT))
-    unproven = sorted((r for r in readings if r.state == UNPROVEN), key=lambda r: (-r.nights, r.question))
+    covered = {f for f, a in aimed.items() if a.get("verdict") == "PROVEN"}
+    unproven = sorted((r for r in readings if r.state == UNPROVEN and family_of(r.question) not in covered),
+                      key=lambda r: (-r.nights, r.question))
+    n_cov = sum(1 for r in readings if r.state == UNPROVEN and family_of(r.question) in covered)
     if not readings:
         return CheckReceipt(run_on=run_on, checker="CORRECT", component_no=COMPONENT[0],
                             component_label=COMPONENT[1], question_id=QUESTION, outcome="SKIPPED",
@@ -183,7 +229,8 @@ def receipt_from(run_on: str, readings: List[Reading], shadow: bool = False,
     else:
         outcome = "GREEN"
         head = "every question on the ledger has come out the other way, live or under a plant"
-    detail = f"{head} || {counts}; a plant aimed at each UNPROVEN question is the proof owed (not built)"
+    detail = (f"{head} || {counts}; {n_cov} UNPROVEN id(s) covered by an aimed-PROVEN family || "
+              + _family_text(readings, aimed, hunt))
     if shadow and outcome == "AMBER":
         outcome, detail = ("SKIPPED", "SHADOW — not adopted by the detector gate, so not raised; "
                            "it would read AMBER: " + detail)
@@ -196,6 +243,11 @@ def question_proof_receipt(run_on: str, repo: str = ".",
                            shadow: bool = False) -> Tuple[CheckReceipt, List[Reading]]:
     led = os.path.join(repo, LEDGER)
     hist = os.path.join(repo, HISTORY)
-    readings = read_questions(_jsonl(led), _jsonl(hist))
+    hist_rows = _jsonl(hist)
+    readings = read_questions(_jsonl(led), hist_rows)
     note = f"{LEDGER} (receipts before tonight's); {HISTORY} (planted rows graded {sorted(PLANT_GRADES)})"
-    return receipt_from(run_on, readings, shadow, note), readings
+    from .aimed_plants import hunt_list
+    note += f"; {AIMED_HISTORY} (CL-812 aimed plants)"
+    return receipt_from(run_on, readings, shadow, note,
+                        aimed=aimed_families(_jsonl(os.path.join(repo, AIMED_HISTORY))),
+                        hunt=hunt_list(hist_rows)), readings
