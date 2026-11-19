@@ -107057,3 +107057,98 @@ RULINGS: none outstanding. One PROVISIONAL, surfaced to amos-assistant for Hussa
 FILES. `adaptive_apex/governance/shell_law.py`; `tests/test_cl768_wrapped_forms.py` (new);
 `research/R-CL768-wrapped-forms.md` (new); `research/R-CL768-replay.py` (new); `MILESTONE_LEDGER.md` (this
 addendum).
+
+## Addendum 1329 — F173 / CL-743: R-CL693-1 (close CL-693 on its first read) put through the four steps again, in strict order, one commit each. The first read's behavioural figures are confounded three ways (measured), no second read can be honest on these stores (two pre-registered runs), and R-CL743-1, close with R-CL693-1 corrected, goes to Hussain (session A14, worktree wt-A14, 2026-11-19)
+
+**What this is.** CL-743 (cluster F173-CUTOVER-MEASUREMENT, dispatched to A14 from batch B-7, Hussain
+2026-11-19, *"yes"*) says R-CL693-1 was break-tested on the read, not on the closure. A4's first attempt,
+`research/R-CL743-cutover-close-or-second-read.md` (9708597c, b7d821a6), was held NOT four-step ready:
+- its steps were in one commit;
+- its refined and recommended options were never broken;
+- its sources were not read;
+- no recommendation was stated before the pre-registration;
+- its artefact did not cite the pre-registration.
+
+This redo is `research/R-CL743-four-step-redo.md`. Every step is its own commit (efc881b4, 06436b68,
+1700d14c, 62dadcde, 09afe640, b1dec7ef, cead95e3, 96c35bca, 7f08fab6, b0f81f9e, a8454818, 9debc26f,
+bfc8ef0d, c87a2d73). No after-window outcome was computed: only counts and shape. Addendum 1239 had already
+published the first read.
+
+**Measured on the stores (step 1).** Builder transcripts, the live close queue and the shell-law record,
+read with `scripts/measure_cutover.py`'s own functions; `research/data/R-CL743/`.
+- **The placebo reads a regime, not noise.** `handoff_check` +34 points (1 of 46 placebo sessions submitted
+  a close; the queue's submit landed 11-06) and `build_method` -67. The shipped rule therefore cannot see a
+  harm under 34 points on `handoff_check`.
+- **Exposure.** Sessions submitting a close fell from 82% to 56%. `never handoff_check` is 24% among
+  submitters and 92% among non-submitters, so the per-session rate moves about +18 points with no change
+  in behaviour.
+- **The before window is two regimes.** The build-method skill landed at 2026-11-11T11:19Z (625a62d3).
+  Among submitters, `handoff_check` was skipped by 12 of 17 before it and 1 of 37 after. `build_method`
+  was skipped by 21 of 23 sessions before it and 1 of 43 after. **The first read's -13 points
+  (`handoff_check`) and 33% to 5% (`build_method`) are mostly that landing, not the split.**
+- **The replay** (R-F171 section 6) needs RP-BUILD-1's sandbox. Its gate reads FAILS (R-CL616 section 6),
+  and no ruling has been given on it.
+
+**Research (step 2).** Eleven sources, graded, quoted from full text. Three quotes were re-fetched by this
+session and matched. Sources not read are named and not used. In brief:
+- a margin taken from what the design can reach is a fallback or a known abuse, and one fixed after the
+  results is *"not sufficient"* (FDA 2016 §IV.G; Schumi and Wittes 2011; Lakens 2017);
+- a later read must be a fresh confirmatory study (Gelman and Loken);
+- conditioning on submission is clean only if the change did not alter who submits (Hazlett et al. 2026);
+- co-interventions and changes in recording are named threats (Bernal et al. 2017);
+- arguing the other way: de Heide and Grünwald (Bayesian optional stopping). It does not reach a
+  frequentist read.
+
+**Simulated (step 4, `scripts/mc_cl743_final_read.py`).**
+- **Run 1** (pre-registered b1dec7ef, plant semantics cead95e3; record
+  `artifacts/mc_cl743_final_read/run_2026-11-19.json`, which cites its pre-registration):
+  - reproduces A4's figures within 0.10;
+  - A4's recommended read reassures 1 to 2% of the time on `handoff_check` in the measured world;
+  - it found conditional reads honest. That overturned the first recommendation by the committed rule,
+    recorded as such, in worlds that assumed away selection and constancy.
+- **Run 2** (pre-registered bfc8ef0d after run 1 and labelled so; record
+  `artifacts/mc_cl743_final_read/run2_2026-11-19.json`) adds both. **GREEN on seeds 743 and 20261119:
+  every measure R-A.** At a moderate tilt of selection, a conditional `handoff_check` read hides a
+  15-point harm 99% of the time. The other way, `log_fault` and `record_ruling` read false harm 25 to
+  48% of the time.
+- **All four plants behaved as required:** `--plant-a4-world` and `--plant-no-reproduction` read RED;
+  `--plant-pooled-baseline` and `--plant-no-selection` HELD.
+
+**Recorded now, whatever is ruled.** `research/R-F171-before-after-prereg.md` gains a dated note:
+- section 11.3's "no behavioural measure moved detectably" is to be read as UNANSWERED BY THIS DESIGN,
+  with the three confounds named;
+- the token findings are unaffected.
+
+**Agreement.**
+- **The legs agree:** A4's combined read and a naive re-read are not honest here; the first read's
+  behavioural figures are confounded three ways; no design-derived margin is evidence of no harm; and only
+  a concurrent control attributes cause.
+- **They disagree on one thing:** whether a fresh confirmatory read could be honest. Gelman and Loken allow
+  one. The stores, through run 2, show it cannot be here once unknowable selection is allowed.
+
+**Break test (drill step 14).**
+- *Reused holdout:* none. The reads simulated use only never-read sessions.
+- *Hindsight labels:* the late baseline was chosen knowing the published first read. That is stated, and
+  it was then rejected anyway.
+- *Small N per cell:* the late baseline's 1 event in 37 is a measured break, carried into run 2 as Beta
+  draws.
+- *Uncounted trials:* two runs, five policies, four plants, all recorded.
+- *Cost differences:* not applicable.
+- *A settled ruling it re-opens:* R-CL693-1 is PROVISIONAL, and Hussain sent it back himself.
+- *An existing module it duplicates:* none. The reader is reused; the replay is routed to RP-BUILD-1
+  rather than duplicated.
+
+**Tests.** None run. A research note, two gate runs and their records; no test file and no package module
+touched.
+
+RULINGS: one outstanding, Hussain's, sent to amos-assistant — R-CL743-1 for CL-743: (A, recommended) CL-693 stays closed and R-CL693-1 is corrected as recorded in R-F171's dated note of 2026-11-19 (tokens answered; behaviour unanswered by this design; cause waits on RP-BUILD-1's replay); (B) one fresh confirmatory read at 2026-11-27 on never-read sessions, not recommended because run 2 shows no measure reads honestly under the selection the stores cannot exclude, and it would need a harm margin from him for each measure. No new number is proposed.
+
+FILES. `research/R-CL743-four-step-redo.md` (new); `research/data/R-CL743/` (new: `step1_breaktest.py`,
+`step1_out.json`, `step1b_shape.py`, `step1b_out.json`, `step3_breaktest.py`, `step3_out.json`,
+`step4b_constancy.py`, `step4b_out.json`); `scripts/mc_cl743_final_read.py` (new);
+`artifacts/mc_cl743_final_read/run_2026-11-19.json` and `run2_2026-11-19.json` (new);
+`research/R-F171-before-after-prereg.md` (dated note); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: whether CL-693 stays closed with R-CL693-1 corrected (A) or takes one fresh confirmatory read (B) is Hussain's, asked through amos-assistant — `RULING CL-743`
+
+LEFTOVERS: whether the split changed how sessions follow the drill is unanswerable on observational data here and waits on RP-BUILD-1's replay sandbox, whose gap is already before Hussain — `LIMIT — routed to RP-BUILD-1, not asked again here`

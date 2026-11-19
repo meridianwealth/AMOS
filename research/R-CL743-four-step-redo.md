@@ -852,3 +852,8 @@ yardstick or policy of run 1. It added R-D's policy, which was itself broken on 
 - **What was tested against R-A:** five reading policies on measured worlds (two runs, two seeds each, four
   plants). None reads honestly once selection that the stores cannot exclude is allowed.
 - **No new number is proposed.** The 0.15 was only a yardstick.
+
+**Agreement:** the stores, the sources and both runs agree that no reading of CL-693's behaviour can be
+honest on these stores (exposure, a two-regime before window and a regime placebo, measured; selection
+unknowable) and that only a concurrent control attributes cause. They disagree only in that Gelman and
+Loken would allow a fresh confirmatory read, which run 2 shows cannot be honest here.

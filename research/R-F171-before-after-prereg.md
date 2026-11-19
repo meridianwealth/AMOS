@@ -351,3 +351,26 @@ confounds of section 4 all stand, and only section 6's same-build replay can say
   younger (D1). For M2's build-method step, the placebo leg reads the skill's arrival rather than
   noise (D2), so the rule's materiality test cannot score that measure. Both are named, and neither
   was repaired in the same act.
+
+*Dated note, 2026-11-19 (session A14, worktree wt-A14; CL-743, F173; sections 1 to 11 unchanged).* **What
+the first read's behavioural figures can and cannot carry, measured after it.** The evidence is in
+`research/R-CL743-four-step-redo.md` (steps 1 to 4, commits efc881b4 to c87a2d73).
+
+The read ran exactly as pre-registered, and its verdicts stand as computed. Three things its design could
+not see were measured afterwards on the same stores, using before-window values and after-window shape
+counts only:
+1. **Exposure.** The share of builder sessions that submit a close fell from 82% (before) to 56% (after).
+   `never handoff_check` is 24% among submitters and 92% among non-submitters (before window). So the
+   per-session rate moves about +18 points with no change in behaviour.
+2. **The before window is two regimes.** The build-method skill and its pre-check text landed at
+   2026-11-11T11:19Z (625a62d3). Before it, 12 of 17 submitting sessions skipped `handoff_check` and 21
+   of 23 sessions skipped the skill. After it, the figures were 1 of 37 and 1 of 43. Section 11.1's
+   `handoff_check` -13 points and `build_method` 33% to 5% are mostly that landing, not the split. 11.2's
+   D2 said this for `build_method`, and it holds for `handoff_check` too.
+3. **The placebo reads a regime, not noise.** It is +34 points on `handoff_check` (1 of 46 placebo sessions
+   submitted a close; `close_queue.py submit` landed on 11-06) and -67 on `build_method`.
+
+**So section 11.3's "no behavioural measure moved detectably" must be read as: the behavioural question is
+UNANSWERED BY THIS DESIGN.** The M2 figures are not evidence of no change, nor of a change. Section 11.1's
+token findings are unaffected. Whether CL-693 stays closed on that footing is R-CL743-1, Hussain's, put to
+him through amos-assistant.
