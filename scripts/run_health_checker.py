@@ -573,6 +573,21 @@ def main() -> int:
     receipts.append(trusted_prefix_reach_receipt(
         run_on, ".", shadow="HC.data.trusted_prefix_reach" in in_shadow)[0])
 
+    # 6v3. F195 / CL-761 (2026-11-19): has the PAPER BOOK gone silent? Two
+    # questions over data/tester/telemetry.jsonl. faults: each strategy's
+    # LATEST word by cycle, STALE/BLOCKED/STUCK named with the engine's reason
+    # (an admission with no first bar is graced for the stale limit). drought:
+    # the timing book's no-trade run against each strategy's replay rate, and
+    # the whole record's trades against those rates. AMBER only. Born in
+    # shadow (H68).
+    from adaptive_apex.health.paper_book import paper_book_receipts
+    _pb_shadow = []
+    if "HC.paper_book.faults" in in_shadow:
+        _pb_shadow.append("HC.paper_book.faults")
+    if "HC.paper_book.drought" in in_shadow:
+        _pb_shadow.append("HC.paper_book.drought")
+    receipts.extend(paper_book_receipts(run_on, ".", shadow=tuple(_pb_shadow)))
+
     # 6u. CL-20, the general form (2026-10-07, F20 / L14): has each of the
     # checker's OWN questions ever come out the other way — live, or under a
     # benchmark plant? UNPROVEN is named, never called broken; a GREEN streak

@@ -310,3 +310,113 @@ def judge_drought(expo: Sequence[Tuple[str, str, bool]],
             "newest": days[-1] if days else None,
             "since": quiet_days[0] if quiet_days else None,
             "run_days": len(quiet_days)}
+
+
+# ----------------------------------------------------------------- receipts
+#
+# What the pre-registered simulation decided (research note, step 4c; gate
+# `scripts/mc_cl761_paper_book.py`, record artifacts/mc_cl761_paper_book.json):
+# rule 1, the drought is judged on the REPLAY arm; rule 4, the cumulative leg
+# raises; rule 5, the fault reader is built. Both questions are AMBER only and
+# born in shadow (H68). Whether either pages anyone is the alert rules', and
+# nothing here reaches them.
+
+QUESTION_FAULTS = "HC.paper_book.faults"
+QUESTION_DROUGHT = "HC.paper_book.drought"
+QUESTIONS = (QUESTION_FAULTS, QUESTION_DROUGHT)
+DROUGHT_ARM = REPLAY
+DROUGHT_CUMULATIVE = True
+
+
+def faults_detail(f: Mapping) -> Tuple[str, str]:
+    if f["state"] == "UNMEASURED":
+        return "SKIPPED", "UNMEASURED - " + f["why"]
+    words = ", ".join(f"{k} {v}" for k, v in sorted(f["words"].items()))
+    tail = f". Latest words on the cycle of {f['newest']}: {words}"
+    if f["admitting"]:
+        tail += (f"; {len(f['admitting'])} admitting (STALE with no bar yet, within "
+                 f"{GRACE_DAYS} days of the first row), not raised")
+    if f["not_stepped"]:
+        tail += (f"; {f['not_stepped']} with no row on that cycle, not judged here "
+                 "(Q32.A1 reads lanes that fall behind)")
+    if f["raised"]:
+        shown = "; ".join(
+            f"{x['strategy_id']} {x['word']}"
+            + (f" ({x['reasons'][0]})" if x["reasons"] else "")
+            for x in f["raised"][:NAMED_MAX])
+        more = (f" (+{len(f['raised']) - NAMED_MAX} more)"
+                if len(f["raised"]) > NAMED_MAX else "")
+        return "AMBER", (f"{len(f['raised'])} strateg(ies) whose latest word is an "
+                         f"engine fault: {shown}{more}" + tail)
+    return "GREEN", "no strategy's latest word is an engine fault" + tail
+
+
+def drought_detail(g: Mapping) -> Tuple[str, str]:
+    if g["state"] == "UNMEASURED":
+        return "SKIPPED", ("UNMEASURED - the timing book has no exposed period on "
+                           "record")
+    base = (f"timing book: {g['active']} trade-days in {g['exposed']} exposed "
+            f"leg-days over {g['days']} period days; against the replay rates "
+            f"{g['seen_rated']} seen where {g['expected']:.1f} were expected "
+            f"(chance of so few {g['cum_chance']:.3f})")
+    if g["fallback"]:
+        base += (f"; {g['fallback']} leg-day(s) of the run judged on the book's own "
+                 f"share {g['own_share']:.3f}, their strategy having no replay rate")
+    if g["run"] == 0:
+        run, quiet = f"it traded on its newest exposed day, {g['newest']}", False
+    else:
+        run = (f"no trade in the last {g['run']} exposed leg-days ({g['run_days']} "
+               f"period days since {g['since']}); chance of that {g['chance']:.3f}, "
+               f"bound {QUIET_BOUND:.0%}")
+        quiet = g["chance"] < QUIET_BOUND
+    if g["state"] != "AMBER":
+        return "GREEN", run + (": within chance. " if g["run"] else ". ") + base
+    why = []
+    if quiet:
+        why.append("quiet beyond chance - the rules may have stopped trading")
+    if DROUGHT_CUMULATIVE and g["cum_chance"] < QUIET_BOUND:
+        why.append("the whole record holds fewer trades than its replay rates allow "
+                   "- the book trades below its replay, or the replay rates are stale")
+    return "AMBER", run + ": " + "; ".join(why) + ". " + base
+
+
+def _receipt(run_on, qid, outcome, detail, note, shadow):
+    from .ledger import CheckReceipt
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", (
+            "SHADOW - not adopted by the detector gate, so not raised; it "
+            "would read AMBER: " + detail)
+    return CheckReceipt(
+        run_on=run_on, checker="ALIVE", component_no=50,
+        component_label="Harness itself", question_id=qid, outcome=outcome,
+        seed=None, inputs_note=note + ("; shadow" if shadow else ""),
+        detail=detail)
+
+
+def paper_book_receipts(run_on: str, root: str = ".",
+                        shadow: Sequence[str] = (),
+                        rows: Optional[List[Mapping]] = None,
+                        rates: Optional[Mapping[str, float]] = None) -> list:
+    """The two receipts. `rows` and `rates` let a test hand its own; otherwise
+    the live telemetry and the replay metrics are read. `shadow` names the
+    questions the detector gate has not adopted. `run_on` only dates the
+    receipt: the judges read the records' own dates."""
+    note = f"{TELEMETRY_REL} period rows".replace(os.sep, "/")
+    if rows is None:
+        rows = read_rows(root)
+    if rows is None:
+        why = f"UNMEASURED - {TELEMETRY_REL} is absent".replace(os.sep, "/")
+        return [_receipt(run_on, q, "SKIPPED", why, note, q in shadow)
+                for q in QUESTIONS]
+    if rates is None:
+        rates = replay_rates(root)
+    o, d = faults_detail(judge_faults(rows))
+    out = [_receipt(run_on, QUESTION_FAULTS, o, d, note, QUESTION_FAULTS in shadow)]
+    o, d = drought_detail(judge_drought(exposures(rows), rates, arm=DROUGHT_ARM,
+                                        cumulative=DROUGHT_CUMULATIVE))
+    out.append(_receipt(
+        run_on, QUESTION_DROUGHT, o, d,
+        note + f"; {METRICS_REL} replay rates for {len(rates)} strategies; holds "
+               "excluded".replace(os.sep, "/"),
+        QUESTION_DROUGHT in shadow))
+    return out

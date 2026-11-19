@@ -1237,6 +1237,33 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(False, "no unseen instance yet - shadow until the "
                                     "benchmark catches one"),
         can_shadow=True),
+    Registered(
+        _c("F195", "the paper book's fault words and its trade rate",
+           "CL-761: 34 legs read STALE on 2026-10-29 and every tester reading "
+           "was green; nothing judged the book's trading against any rate, so a "
+           "book whose rules had stopped read QUIET, the word of its normal day",
+           "HC.paper_book.faults (each strategy's latest word by cycle; STALE, "
+           "BLOCKED, STUCK named; an admission graced for the stale limit) and "
+           "HC.paper_book.drought (the no-trade run in leg-days against each "
+           "strategy's replay rate, and the whole record against those rates)"),
+        ("HC.paper_book.faults", "HC.paper_book.drought"), (), 25,
+        (True, "tests/test_cl761_paper_book.py: a leg whose bars stop is named "
+               "on its first STALE night, through the engine's own classifier; "
+               "a book that never trades is filed on the replay arm"),
+        (True, "replayed on the live record of 2026-10-06 to 2026-11-19: no "
+               "AMBER night on either question, and the 51 admission leg-nights "
+               "of 2026-10-29 and 10-30 graced (research/R-CL761-silent-paper-"
+               "book.md, steps 1 and 3a)"),
+        (True, "two receipts a night from one read of the telemetry; simulated "
+               "1.5 drought onsets per 100 healthy nights against a bound of 3 "
+               "(scripts/mc_cl761_paper_book.py, pre-registered)"),
+        adjacent_by_hand=(True, "scripts/mc_cl761_paper_book.py: BLOCKED and "
+                                "STUCK named beside STALE; a stop, a low-rate "
+                                "stop and a book that never trades each filed "
+                                "in 100% of 400 worlds on both fixed seeds"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until the "
+                                    "benchmark or the live book produces one"),
+        can_shadow=True),
 )
 
 
