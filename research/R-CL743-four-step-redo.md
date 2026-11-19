@@ -441,3 +441,88 @@ only as the simulation's yardstick of a material harm. It is not proposed as a m
 - M1 (closes passing first time) is never read on this design;
 - Gelman and Loken would allow one fresh confirmatory read, and R-A forgoes it because step 1 measured
   that it could not be honest here, not on principle.
+
+## Step 4 — the simulation, PRE-REGISTERED (this section is committed before its script is written or run)
+
+**Script (not yet written):** `scripts/mc_cl743_final_read.py`. **Record:**
+`artifacts/mc_cl743_final_read/run_2026-11-19.json`, which carries this pre-registration's commit hash
+in its `prereg` field, as the send-back of A4's run asked.
+
+**What it asks.** Does any reading policy give honest verdicts on worlds that hold what step 1
+MEASURED? If one does, the step-3 recommendation is overturned for that measure.
+
+### Worlds (every figure derived from data in step 1 unless marked)
+
+- **Before window:** 66 sessions. Each submits a close with probability **0.818**. Per measure, it skips
+  the step with a probability that depends on submission:
+
+  | measure | P(skip \| submitted) | P(skip \| not submitted) |
+  |---|---|---|
+  | `handoff_check` | 0.241 | 0.917 |
+  | `log_fault` | 0.296 | 0.333 |
+  | `record_ruling` | 0.852 | 0.750 |
+  | `build_method` | 0.333 | 0.333 |
+
+  `build_method` was not split by submission. Its no-dependence is **chosen a priori**, and stated.
+- **Placebo early window:** 46 sessions, each measure drawn at its measured placebo rate: 0.022, 0.174,
+  0.739 and 1.000.
+- **After window:** sessions drawn with the same conditional skip rates plus a behavioural change
+  **Delta**. Delta is added to both conditional rates and clipped to [0, 1].
+- **The submission share in the after window:**
+  - **W-M (measured):** 0.558.
+  - **W-A4 (A4's world, the reproduction check):** 0.818, so there is no exposure shift. W-A4 also draws
+    the placebo window at the before window's own unconditional rate, as A4's worlds did.
+- **Sizes:** first read n = 42, final read n = 430 (step 1's projection). Never-read n = 388.
+- **Delta:** in {0, +0.15, +0.25}. Positive is worse (more skipping). 0.15 is A4's figure, used only as
+  the yardstick of a material harm. It is not a margin proposed for use.
+- **Run size:** 400 worlds per cell. Seeds **743** (fixed) and **20261119** (fresh).
+- **Intervals:** the shipped reader uses a percentile bootstrap with 2,000 resamples. **Departure,
+  stated:** 500 resamples, for run time.
+
+### Policies, each per measure
+
+- **P-O2** (the naive second read). The shipped rule (`measure_cutover.compare`: the bootstrap 95%
+  interval excludes zero AND |diff| > |placebo|) is applied at n = 42 and at n = 430.
+  - *harm:* MOVED in the worse direction at either look;
+  - *reassurance:* never. Its "no detectable change" is scored as reassurance, as R-CL693-1's wording
+    would be read.
+- **P-O3** (non-inferiority at 15, unconditional, n = 430).
+  - *not worse:* the one-sided 95% upper bound of after minus before is below 0.15;
+  - *harm:* the 99% interval excludes zero on the worse side.
+- **P-O4** (A4's recommendation): harm by P-O2's arm, reassurance by P-O3's arm.
+- **P-RB** (the conditional, never-read read). Submitting sessions only: before's submitters against the
+  never-read after submitters.
+  - *not worse:* the one-sided 95% upper bound is below 0.15;
+  - *harm:* the 95% interval excludes zero on the worse side.
+  - There is no placebo leg, because a conditional placebo cannot exist (step 1).
+- **P-RA** (close now): no read. Its verdict is always "unanswered".
+
+### Scored per policy, measure and world
+
+- **(a) false harm** at Delta = 0;
+- **(b) harm found** at Delta = 0.15 and at 0.25;
+- **(c) wrong reassurance** at Delta = 0.15 (the policy says "not worse" or "no change");
+- **(d) useful reassurance** at Delta = 0.
+
+### The decision rule, fixed now
+
+1. **The overturn test (stated in step 3).** For any measure where a policy meets all three of
+   (a) <= 0.10, (c) <= 0.10 and (d) >= 0.50 **in W-M on both seeds**, R-A is overturned for that measure:
+   that read is recommended for it. Its margin still goes to Hussain as a ruling, because it is a new
+   number with no basis beyond the design (step 2).
+
+   Where no policy meets the test for a measure, R-A stands for it.
+2. **The reproduction check.** In W-A4 on `handoff_check`, P-O3 must reproduce A4's figures within
+   +/- 0.10: useful reassurance about 0.72, wrong reassurance about 0.03 (A4's section 5, seed 743).
+   - If it does not, the machinery differs from A4's, and the record reads RED (not a finding).
+3. **Wording.** Every figure is reported, the overturning ones and the failing ones alike.
+
+### R24 (the gate's plants)
+
+- **GREEN** means the run completed, the reproduction check (rule 2) held, and each measure's verdict
+  under rule 1 is recorded. GREEN does not mean "R-A wins".
+- **Plant `--plant-a4-world`:** runs W-M's scoring on W-A4's draws. P-O3 on `handoff_check` must then
+  MEET the overturn test, which shows the gate can see an honest read when one exists. If it does not,
+  the run is RED.
+- **Plant `--plant-no-reproduction`:** the before window is drawn at the wrong rate (0.5), so rule 2
+  must fail and the run reads RED.
