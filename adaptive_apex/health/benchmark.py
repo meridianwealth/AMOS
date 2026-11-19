@@ -2266,6 +2266,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-861": "K03",
     # a death-cause distinction the close queue was never designed to make
     "CL-862": "K00:design",
+    # trusted_series restates get_bars' resample (// k) and drifted from the
+    # clock cut (CL-518)
+    "CL-864": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
