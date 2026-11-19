@@ -2286,6 +2286,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-866": "K01",
     # raw control bytes in vault register text where an escape was meant
     "CL-867": "K10",
+    # execution-delay record refreshed by no loop; readers trust it unaged
+    "CL-869": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
