@@ -108584,3 +108584,32 @@ LEFTOVERS: a refusal recorded on the same day a freeze begins is read against th
 RULINGS: none outstanding. Four provisionals are self-resolved under Hussain's 2026-10-05 word on health-checker upgrades and addendum 718, each with its break-test in the research note, and go to amos-assistant with the hand-off. R-CL761-1: the row's literal zero-fill-day reading is not built (step 1.1, 30 of 45 nights). R-CL761-2: the drought is judged against replay rates at two trade-bars per round trip (steps 3a and 4c). R-CL761-3: the cumulative leg raises (pre-registered rule 4). R-CL761-4: the admission grace is the stale limit with no persistence rule (steps 1.2 and 3a, and criterion CF).
 
 FILES. `adaptive_apex/health/paper_book.py` (new), `scripts/mc_cl761_paper_book.py` (new), `tests/test_cl761_paper_book.py` (new, 31 tests), `artifacts/mc_cl761_paper_book.json` (new), `scripts/run_health_checker.py` (step 6v3), `adaptive_apex/health/detector_changes.py` (the F195 entry), `amos_health_checker_v10.yaml` (one dated line), `research/R-CL761-silent-paper-book.md`, `research/wip/CL761-step1-break1.py.txt` to `-break3.py.txt` and `research/wip/CL761-step3a-break4.py.txt`, `-break5.py.txt`, `MILESTONE_LEDGER.md` (this addendum). Tests: `tests/test_cl761_paper_book.py` 31 collected, 31 passed. Focused: 638 collected, 638 passed.
+
+## Addendum 1358 — F149 / CL-690 and CL-763 RECORDED FIXED at the hand's re-take: both were built by A1 and both re-run on HEAD; CL-690 had no addendum until this one. CL-616 stays OPEN on rulings alone (2026-11-19)
+
+Session A13, worktree wt-A13. The dispatcher handed F149-AGENT-ROLE-REGISTRY#5 to A13 at A13's F233 close submit (F233-20261119T163150Z-296), batch B-7 (Hussain, 2026-11-19: "yes"), rows ['CL-616', 'CL-690', 'CL-763']. The previous hand (A1) stopped at drill step 21 on 2026-11-17 after addendum 1287.
+
+**What was found.** Two of the three rows were already built, and their vault Status cells still read OPEN:
+- **CL-690** was built by A1 at 7a0e2473 (2026-11-13). `scripts/mc_cl616_role_registry.py` grades only the (role, replay) pairs in its own GRADED table. A record whose replay is not in the commit's registry is newer than that commit's code, so it reads UNGRADED: printed, never failed. A replay the commit registers but cannot grade still FAILS ("no grader"). The commit message carried the evidence, but no addendum recorded it until this one. Its stated limit stands: a record with a mistyped replay id also reads UNGRADED at every commit, while R1 still holds every qualification row equal to its record. The row's wider mechanism, an old commit's gates run over live artifacts, belongs to the close and is not changed.
+- **CL-763** was built by A1 at be6cfd10 (2026-11-17, addendum 1284). The shell hook records a `role_write` row when a role runs a write form it may not run. It is report-only, as role 3's ruled definition says (e7e94174).
+
+**Re-run on HEAD b2e0ec81, 2026-11-19 (worktree synced first):**
+- `py -3.14 scripts/mc_cl616_role_registry.py`: 0 clauses fail. Every R2 record on disk HOLDS, the six 2026-11-12 reviewer records included.
+- `tests/test_cl616_role_registry.py`, `tests/test_cl763_role_write_record.py`, `tests/test_cl616_role7_entry.py`: **96 collected, 96 passed.**
+
+**Recorded.** Vault 77f38525 sets both Status cells to FIXED, built from vault HEAD bytes; the working copy carries the same two lines. The fold note `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json` declares CL-690 and CL-763 DONE for the close runner. CL-616 is not in it.
+
+**CL-616 now, read from the record:** roles 2, 3 and 7 are ruled whole and entered (addenda 1267, 1270, 1287). What remains is rulings only:
+- **Role 4 (research leg):** defined and entered. Still open: decision 2 ((d''), the coordinator runs the re-fetch checker at presentation, which amends ruled role 2 by one act), decision 3 (runner in_session through the placed research-leg.md, tier review) and decision 4 (RP-RES-1 with a 3-case pilot). Source: `research/R-CL616-role-4-research-leg.md` sections 10.5 and 10.7.
+- **Role 5 (ask bot):** decision 1 (keep the phone's own answerer, or retire it) carries no recommendation; the deciding fact is Hussain's. Decisions 2 and 3 apply only if he keeps it. Source: `research/R-CL616-role-5-ask-bot.md` section 9.
+- **Role 6 (verifier):** decision 1 (V3'), decision 3 (tier review, separate_session) and decision 4 (RP-VER-1 with a 5-case pilot). Decision 2 is answered by role 4's (d''). Source: `research/R-CL616-role-6-verifier.md` section 10.5.
+- **The builder (role 1):** its definition is ruled but not entered; it waits on RP-BUILD-1's sealed sandbox (addendum 1287's closing line).
+
+No new ruling entered the record after addendum 1287. Checked by reading every CL-616 line of the ledger after it, and `tools/rulings_tickets.py`, which reads "no open tickets". The asks above go to amos-assistant again, one at a time, in this hand-off.
+
+RULINGS: none taken. CL-616's open decisions are listed above and routed to amos-assistant; nothing is self-resolved.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json` (new: CL-690 and CL-763 DONE). Vault `05-build/open-items.md` at 77f38525.
+
+LEFTOVERS: CL-616's role 4 decisions 2 to 4, role 5 decisions 1 to 3 and role 6 decisions 1, 3 and 4 wait on Hussain — `RULING CL-616`
+LEFTOVERS: the builder role's entry waits on RP-BUILD-1's sealed sandbox — `LIMIT — RP-BUILD-1's sandbox is not built`
