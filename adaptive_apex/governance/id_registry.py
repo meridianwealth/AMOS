@@ -2990,6 +2990,11 @@ CL_DISPOSITION: dict = {
     # F121 (2026-11-19, A5): CL-768 the shell law judges a forbidden form behind any option-taking wrapper or
     # Start-Process, one unwrapping for judge and write_forms (6b543175; ledger addendum 1328; vault 56ae5e3)
     "768": FOLDED_DONE,
+    # F193 (2026-11-19, A11): CL-748 H45's gate measurement called nightly on the sealed plants; CL-781 the break-test
+    # lens's rates read nightly as HC.governance.lens_record (shadow), section 25 refused at write and at read
+    # (006f0e88; the F193 ledger addendum, A11, landed after this commit)
+    "748": FOLDED_DONE,
+    "781": FOLDED_DONE,
 }
 
 

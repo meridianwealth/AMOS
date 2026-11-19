@@ -1352,8 +1352,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ed0a902f44c2a14615cd3abbb8d064e33ca18f21"~~   # its pin, struck 2026-11-19 by the F13 / CL-799 fold below
 #: ~~UNFOLDED_CL_BASELINE = 92~~   # struck 2026-11-19 by the F121 / CL-768 fold below; was: 2026-11-19 by the F13 / CL-799 fold (A10, ledger addendum 1327; left since the pin ed0a902: CL-799; arrived: CL-861, CL-862, CL-863) MEASURED with tools/ratchet_pin.py at vault e765288
 #: ~~UNFOLDED_CL_VAULT = "e765288c2b5ef1baeab4b45909dd66317a15ce8c"~~   # its pin, struck 2026-11-19 by the F121 / CL-768 fold below
-UNFOLDED_CL_BASELINE = 93   # 2026-11-19 by the F121 / CL-768 fold (A5, ledger addendum 1328; left since the pin e765288: CL-768; arrived: CL-864, CL-865) MEASURED with tools/ratchet_pin.py at vault 2688613
-UNFOLDED_CL_VAULT = "2688613ed17228e468b912d505e3618627e78582"
+#: ~~UNFOLDED_CL_BASELINE = 93~~   # struck 2026-11-19 by the F193 / CL-748, CL-781 fold below; was: 2026-11-19 by the F121 / CL-768 fold (A5, ledger addendum 1328; left since the pin e765288: CL-768; arrived: CL-864, CL-865) MEASURED with tools/ratchet_pin.py at vault 2688613
+#: ~~UNFOLDED_CL_VAULT = "2688613ed17228e468b912d505e3618627e78582"~~   # its pin, struck 2026-11-19 by the F193 / CL-748, CL-781 fold below
+UNFOLDED_CL_BASELINE = 101   # 2026-11-19 by the F193 / CL-748, CL-781 fold (A11, the F193 ledger addendum; left since the pin 2688613: CL-748, CL-781; arrived: CL-866, CL-867, CL-868, CL-869, CL-870, CL-871, CL-872, CL-873, CL-874, CL-875) MEASURED with tools/ratchet_pin.py at vault 4e7b4c3
+UNFOLDED_CL_VAULT = "4e7b4c35ab1d5ec864a31721d18f8e705a5aa7ef"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2636,6 +2638,8 @@ FOLDED_CL_IDS = frozenset({
     "844",    # FOLDED_DONE - interim release r20261118-9af1181 adopted (F215, addendum 1326)
     "799",    # FOLDED_DONE - M0's years-to-evidence restated at the measured breadth (F13, addendum 1327)
     "768",    # FOLDED_DONE - the shell law reads past every option-taking wrapper (F121, 6b543175)
+    "748",    # FOLDED_DONE - H45's gate measurement called nightly on the sealed plants (F193, 006f0e88)
+    "781",    # FOLDED_DONE - the lens's rates read nightly, section 25 refused at write and read (F193, 006f0e88)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
