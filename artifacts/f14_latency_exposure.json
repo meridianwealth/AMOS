@@ -1,0 +1,172 @@
+{
+ "sidecars": {
+  "15m|UTC_GRID|observed_at": 677,
+  "15m|VENDOR_CLOSE_TIME|observed_at": 269,
+  "1h|UNDECLARED|no observed_at": 3,
+  "1h|UTC_GRID|observed_at": 676,
+  "1h|VENDOR_CLOSE_TIME|observed_at": 269,
+  "daily|SESSION_CALENDAR|observed_at": 941,
+  "daily|UNDECLARED|no observed_at": 12,
+  "daily|UNDETERMINED|observed_at": 32,
+  "daily|UTC_GRID|observed_at": 354,
+  "ohlcv|SESSION_CALENDAR|observed_at": 352,
+  "ohlcv|UNDETERMINED|observed_at": 17,
+  "ohlcv|UTC_GRID|observed_at": 53
+ },
+ "judged_cells": {
+  "bg_passes.jsonl": {
+   "asx|1d": 2,
+   "fx|1d": 7,
+   "hkex|1d": 1,
+   "ibkr|1d": 28,
+   "ibkr|None": 6,
+   "kraken|1d": 1,
+   "krx|1d": 2,
+   "lse|1d": 2,
+   "none|1d": 4,
+   "tsx|1d": 4
+  },
+  "bg_failures.jsonl": {
+   "asx|1d": 61,
+   "asx|1h": 1,
+   "asx|4h": 2,
+   "fx|15m": 23,
+   "fx|1d": 649,
+   "fx|1h": 54,
+   "fx|4h": 141,
+   "fx|8h": 108,
+   "fx|None": 84,
+   "hkex|1d": 55,
+   "hkex|1h": 2,
+   "hkex|4h": 2,
+   "hkex|8h": 8,
+   "ibkr|15m": 180,
+   "ibkr|1d": 2161,
+   "ibkr|1h": 168,
+   "ibkr|4h": 134,
+   "ibkr|8h": 52,
+   "ibkr|None": 292,
+   "kraken|15m": 114,
+   "kraken|1d": 199,
+   "kraken|1h": 561,
+   "kraken|4h": 690,
+   "kraken|8h": 545,
+   "kraken|None": 70,
+   "krx|1d": 66,
+   "krx|1h": 3,
+   "krx|4h": 1,
+   "krx|8h": 4,
+   "lse|15m": 12,
+   "lse|1d": 28,
+   "lse|1h": 19,
+   "lse|4h": 12,
+   "lse|8h": 5,
+   "none|1d": 145,
+   "none|1h": 4,
+   "none|4h": 17,
+   "none|8h": 14,
+   "tsx|15m": 1,
+   "tsx|1d": 132,
+   "tsx|1h": 4,
+   "tsx|4h": 3
+  }
+ },
+ "fill_plans": {
+  "targets": {
+   "session|next_open": 672,
+   "session|close_plus_bound": 151,
+   "continuous|close_plus_bound": 67,
+   "continuous|close_plus_latency": 26
+  },
+  "bars": {
+   "executable": 6481444,
+   "fallback": 280962
+  }
+ },
+ "paper_twin_consumed_lag_days": {
+  "asx|1d": {
+   "0": 12,
+   "1": 4,
+   "2": 2,
+   "3+": 12
+  },
+  "fx|1d": {
+   "1": 18,
+   "2": 2,
+   "3+": 103
+  },
+  "hkex|1d": {
+   "0": 6,
+   "1": 2,
+   "2": 1,
+   "3+": 6
+  },
+  "ibkr|1d": {
+   "0": 132,
+   "1": 71,
+   "2": 29,
+   "3+": 397
+  },
+  "kraken|1d": {
+   "1": 9,
+   "2": 1,
+   "3+": 10
+  },
+  "krx|1d": {
+   "1": 12,
+   "2": 2,
+   "3+": 39
+  },
+  "lse|1d": {
+   "0": 5,
+   "1": 2,
+   "2": 1,
+   "3+": 34
+  },
+  "none|1d": {
+   "1": 15,
+   "2": 3,
+   "3+": 55
+  },
+  "tsx|1d": {
+   "0": 14,
+   "1": 14,
+   "2": 4,
+   "3+": 24
+  }
+ },
+ "delay_stores": {
+  "execution_delay": {
+   "as_of": "2026-11-03",
+   "n_legs": 0,
+   "journal_rows": 0,
+   "verdicts": {
+    "ibkr": "WAITS_ON_EXECUTION",
+    "kraken": "WAITS_ON_EXECUTION"
+   }
+  },
+  "bar_refresh": {
+   "rows": 30,
+   "outcomes": {
+    "NOT_YET": 25,
+    "GOT": 5
+   },
+   "first": "2026-11-19T02:08:48.914183+00:00",
+   "last": "2026-11-19T14:38:48.408115+00:00"
+  },
+  "bar_ticks_rows": 7,
+  "proxy_fidelity_rows": 58,
+  "artifacts/f131_publication_lag/kraken_ohlc_2026-11-11.json": {
+   "polls": 1000,
+   "n": 35,
+   "min_s": 0.374144,
+   "max_s": 3.647551
+  },
+  "artifacts/f153_publication_lag/ibkr_history_eurusd_2026-11-11_strict.json": {
+   "polls": 373,
+   "n": 45,
+   "min_s": 7.328923,
+   "max_s": 14.784647
+  }
+ }
+}

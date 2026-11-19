@@ -1,0 +1,3201 @@
+{
+ "store": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\vintages",
+ "files": 3656,
+ "as_of": "2026-11-19T15:40:00+00:00",
+ "rows_by_interval_and_change": {
+  "15m|BACK_ADJUSTED": 17631,
+  "15m|CORRECTED": 2786,
+  "15m|EXTENDED": 9802,
+  "15m|FIRST": 946,
+  "15m|RESPANNED": 90,
+  "15m|SAME": 22861,
+  "1h|BACK_ADJUSTED": 33281,
+  "1h|CORRECTED": 3809,
+  "1h|EXTENDED": 10989,
+  "1h|FIRST": 945,
+  "1h|RESPANNED": 92,
+  "1h|SAME": 102065,
+  "daily|BACK_ADJUSTED": 1829,
+  "daily|CORRECTED": 9164,
+  "daily|EXTENDED": 31272,
+  "daily|FIRST": 1335,
+  "daily|RESPANNED": 318,
+  "daily|SAME": 71128,
+  "ohlcv|BACK_ADJUSTED": 79,
+  "ohlcv|CORRECTED": 2045,
+  "ohlcv|EXTENDED": 1605,
+  "ohlcv|FIRST": 422,
+  "ohlcv|RESPANNED": 2,
+  "ohlcv|SAME": 1845
+ },
+ "future_stamped_rows": {
+  "CHFZAR_FOREX_daily.jsonl": 249,
+  "X_FOREX_daily.jsonl": 249
+ },
+ "skipped": {
+  "row without observed_at": 35915,
+  "venue UNDETERMINED (no calendar)": 6185,
+  "interval 1m": 3,
+  "interval splits": 5,
+  "no cache csv beside the vintage log": 0
+ },
+ "arrival": {
+  "asx|15m|eodhd-intraday": {
+   "fetches": 447,
+   "available": 322,
+   "late": 125,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 8.46,
+    "p90": 18.9,
+    "max": 23.91
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 15,
+     "late": 13,
+     "premature": 0,
+     "late_share": 0.8667
+    },
+    "2-4h": {
+     "fetches": 31,
+     "late": 15,
+     "premature": 0,
+     "late_share": 0.4839
+    },
+    "4-8h": {
+     "fetches": 56,
+     "late": 20,
+     "premature": 0,
+     "late_share": 0.3571
+    },
+    "8-12h": {
+     "fetches": 75,
+     "late": 20,
+     "premature": 0,
+     "late_share": 0.2667
+    },
+    "12-16h": {
+     "fetches": 62,
+     "late": 17,
+     "premature": 0,
+     "late_share": 0.2742
+    },
+    "16-20h": {
+     "fetches": 54,
+     "late": 19,
+     "premature": 0,
+     "late_share": 0.3519
+    },
+    "20-24h": {
+     "fetches": 42,
+     "late": 9,
+     "premature": 0,
+     "late_share": 0.2143
+    },
+    "24-36h": {
+     "fetches": 47,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 41,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 9,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "asx|1h|eodhd-intraday": {
+   "fetches": 1044,
+   "available": 671,
+   "late": 373,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 9.47,
+    "p90": 19.34,
+    "max": 23.91
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 14,
+     "late": 14,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 31,
+     "late": 31,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 49,
+     "late": 46,
+     "premature": 0,
+     "late_share": 0.9388
+    },
+    "2-4h": {
+     "fetches": 57,
+     "late": 24,
+     "premature": 0,
+     "late_share": 0.4211
+    },
+    "4-8h": {
+     "fetches": 107,
+     "late": 42,
+     "premature": 0,
+     "late_share": 0.3925
+    },
+    "8-12h": {
+     "fetches": 122,
+     "late": 60,
+     "premature": 0,
+     "late_share": 0.4918
+    },
+    "12-16h": {
+     "fetches": 110,
+     "late": 58,
+     "premature": 0,
+     "late_share": 0.5273
+    },
+    "16-20h": {
+     "fetches": 151,
+     "late": 63,
+     "premature": 0,
+     "late_share": 0.4172
+    },
+    "20-24h": {
+     "fetches": 147,
+     "late": 29,
+     "premature": 0,
+     "late_share": 0.1973
+    },
+    "24-36h": {
+     "fetches": 129,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 121,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "asx|daily|EODHD": {
+   "fetches": 653,
+   "available": 591,
+   "late": 62,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.42,
+    "p90": 5.92,
+    "max": 7.5
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 5,
+     "late": 5,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 1,
+     "late": 1,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 11,
+     "late": 11,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 25,
+     "late": 18,
+     "premature": 0,
+     "late_share": 0.72
+    },
+    "2-4h": {
+     "fetches": 35,
+     "late": 14,
+     "premature": 0,
+     "late_share": 0.4
+    },
+    "4-8h": {
+     "fetches": 75,
+     "late": 13,
+     "premature": 0,
+     "late_share": 0.1733
+    },
+    "8-12h": {
+     "fetches": 62,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 50,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 65,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 53,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 73,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 71,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 127,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "asx|ohlcv|EODHD": {
+   "fetches": 34,
+   "available": 33,
+   "late": 1,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.57,
+    "p90": 0.57,
+    "max": 0.57
+   },
+   "buckets": {
+    "0.5-1h": {
+     "fetches": 1,
+     "late": 1,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 7,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 4,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 12,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "fx|15m|eodhd-intraday": {
+   "fetches": 6950,
+   "available": 6924,
+   "late": 26,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.44,
+    "p90": 1.65,
+    "max": 1.92
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 36,
+     "late": 5,
+     "premature": 0,
+     "late_share": 0.1389
+    },
+    "0.25-0.5h": {
+     "fetches": 66,
+     "late": 11,
+     "premature": 0,
+     "late_share": 0.1667
+    },
+    "0.5-1h": {
+     "fetches": 145,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.0069
+    },
+    "1-2h": {
+     "fetches": 206,
+     "late": 9,
+     "premature": 0,
+     "late_share": 0.0437
+    },
+    "2-4h": {
+     "fetches": 393,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 744,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 728,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 856,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 704,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 596,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 558,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 1032,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 728,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 158,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "fx|1h|eodhd-intraday": {
+   "fetches": 19362,
+   "available": 19287,
+   "late": 75,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.43,
+    "p90": 1.63,
+    "max": 1.91
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 142,
+     "late": 12,
+     "premature": 0,
+     "late_share": 0.0845
+    },
+    "0.25-0.5h": {
+     "fetches": 225,
+     "late": 33,
+     "premature": 0,
+     "late_share": 0.1467
+    },
+    "0.5-1h": {
+     "fetches": 455,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.0066
+    },
+    "1-2h": {
+     "fetches": 622,
+     "late": 27,
+     "premature": 0,
+     "late_share": 0.0434
+    },
+    "2-4h": {
+     "fetches": 913,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 1626,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 1593,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 2435,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 2299,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 2717,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 1656,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 3061,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 1456,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 162,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "fx|daily|EODHD": {
+   "fetches": 9384,
+   "available": 5149,
+   "late": 75,
+   "premature": 4160,
+   "late_proven_hours": {
+    "p50": 0.6,
+    "p90": 1.35,
+    "max": 1.79
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 164,
+     "late": 16,
+     "premature": 0,
+     "late_share": 0.0976
+    },
+    "0.25-0.5h": {
+     "fetches": 202,
+     "late": 18,
+     "premature": 2,
+     "late_share": 0.0891
+    },
+    "0.5-1h": {
+     "fetches": 240,
+     "late": 19,
+     "premature": 12,
+     "late_share": 0.0792
+    },
+    "1-2h": {
+     "fetches": 397,
+     "late": 22,
+     "premature": 105,
+     "late_share": 0.0554
+    },
+    "2-4h": {
+     "fetches": 551,
+     "late": 0,
+     "premature": 195,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 1340,
+     "late": 0,
+     "premature": 727,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 1288,
+     "late": 0,
+     "premature": 805,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 1481,
+     "late": 0,
+     "premature": 895,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 1218,
+     "late": 0,
+     "premature": 647,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 1107,
+     "late": 0,
+     "premature": 467,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 465,
+     "late": 0,
+     "premature": 2,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 859,
+     "late": 0,
+     "premature": 255,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 72,
+     "late": 0,
+     "premature": 48,
+     "late_share": 0.0
+    }
+   }
+  },
+  "fx|daily|eodhd-intraday-1m": {
+   "fetches": 508,
+   "available": 2,
+   "late": 506,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 12.0,
+    "p90": 12.0,
+    "max": 12.3
+   },
+   "buckets": {
+    "12-16h": {
+     "fetches": 506,
+     "late": 506,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "48-72h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "fx|ohlcv|EODHD": {
+   "fetches": 65,
+   "available": 27,
+   "late": 4,
+   "premature": 34,
+   "late_proven_hours": {
+    "p50": 0.87,
+    "p90": 1.34,
+    "max": 1.34
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 2,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.5
+    },
+    "0.5-1h": {
+     "fetches": 6,
+     "late": 2,
+     "premature": 4,
+     "late_share": 0.3333
+    },
+    "1-2h": {
+     "fetches": 6,
+     "late": 1,
+     "premature": 3,
+     "late_share": 0.1667
+    },
+    "2-4h": {
+     "fetches": 12,
+     "late": 0,
+     "premature": 5,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 4,
+     "late": 0,
+     "premature": 2,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 15,
+     "late": 0,
+     "premature": 14,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 9,
+     "late": 0,
+     "premature": 3,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 5,
+     "late": 0,
+     "premature": 1,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 4,
+     "late": 0,
+     "premature": 1,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 1,
+     "late_share": 0.0
+    }
+   }
+  },
+  "hkex|15m|eodhd-intraday": {
+   "fetches": 1165,
+   "available": 1123,
+   "late": 42,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.72,
+    "p90": 44.13,
+    "max": 69.06
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 4,
+     "late": 4,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 17,
+     "late": 17,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 10,
+     "late": 10,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "4-8h": {
+     "fetches": 147,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 139,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 42,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 89,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 168,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 123,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 105,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.0095
+    },
+    "48-72h": {
+     "fetches": 252,
+     "late": 4,
+     "premature": 0,
+     "late_share": 0.0159
+    },
+    ">=72h": {
+     "fetches": 63,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "hkex|1h|eodhd-intraday": {
+   "fetches": 3409,
+   "available": 3178,
+   "late": 231,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.13,
+    "p90": 44.13,
+    "max": 69.06
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 18,
+     "late": 18,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 15,
+     "late": 15,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 76,
+     "late": 76,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 30,
+     "late": 30,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 78,
+     "late": 27,
+     "premature": 0,
+     "late_share": 0.3462
+    },
+    "4-8h": {
+     "fetches": 167,
+     "late": 5,
+     "premature": 0,
+     "late_share": 0.0299
+    },
+    "8-12h": {
+     "fetches": 151,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.0199
+    },
+    "12-16h": {
+     "fetches": 70,
+     "late": 12,
+     "premature": 0,
+     "late_share": 0.1714
+    },
+    "16-20h": {
+     "fetches": 355,
+     "late": 4,
+     "premature": 0,
+     "late_share": 0.0113
+    },
+    "20-24h": {
+     "fetches": 627,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.0048
+    },
+    "24-36h": {
+     "fetches": 520,
+     "late": 12,
+     "premature": 0,
+     "late_share": 0.0231
+    },
+    "36-48h": {
+     "fetches": 357,
+     "late": 8,
+     "premature": 0,
+     "late_share": 0.0224
+    },
+    "48-72h": {
+     "fetches": 756,
+     "late": 18,
+     "premature": 0,
+     "late_share": 0.0238
+    },
+    ">=72h": {
+     "fetches": 189,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "hkex|daily|EODHD": {
+   "fetches": 1588,
+   "available": 1507,
+   "late": 81,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.8,
+    "p90": 2.55,
+    "max": 2.56
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 7,
+     "late": 7,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 5,
+     "late": 5,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 36,
+     "late": 36,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 11,
+     "late": 11,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 99,
+     "late": 22,
+     "premature": 0,
+     "late_share": 0.2222
+    },
+    "4-8h": {
+     "fetches": 175,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 160,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 42,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 136,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 268,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 187,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 147,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 252,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 63,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "hkex|ohlcv|EODHD": {
+   "fetches": 27,
+   "available": 21,
+   "late": 6,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 2.17,
+    "p90": 2.17,
+    "max": 2.17
+   },
+   "buckets": {
+    "1-2h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "8-12h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 6,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 9,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "ibkr|15m|eodhd-intraday": {
+   "fetches": 24720,
+   "available": 19963,
+   "late": 4757,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 2.5,
+    "p90": 7.3,
+    "max": 140.48
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 214,
+     "late": 214,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 235,
+     "late": 235,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 521,
+     "late": 521,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 983,
+     "late": 983,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 1705,
+     "late": 1505,
+     "premature": 0,
+     "late_share": 0.8827
+    },
+    "4-8h": {
+     "fetches": 1961,
+     "late": 914,
+     "premature": 0,
+     "late_share": 0.4661
+    },
+    "8-12h": {
+     "fetches": 1814,
+     "late": 63,
+     "premature": 0,
+     "late_share": 0.0347
+    },
+    "12-16h": {
+     "fetches": 2281,
+     "late": 51,
+     "premature": 0,
+     "late_share": 0.0224
+    },
+    "16-20h": {
+     "fetches": 2818,
+     "late": 109,
+     "premature": 0,
+     "late_share": 0.0387
+    },
+    "20-24h": {
+     "fetches": 3360,
+     "late": 51,
+     "premature": 0,
+     "late_share": 0.0152
+    },
+    "24-36h": {
+     "fetches": 1889,
+     "late": 16,
+     "premature": 0,
+     "late_share": 0.0085
+    },
+    "36-48h": {
+     "fetches": 2433,
+     "late": 12,
+     "premature": 0,
+     "late_share": 0.0049
+    },
+    "48-72h": {
+     "fetches": 4065,
+     "late": 76,
+     "premature": 0,
+     "late_share": 0.0187
+    },
+    ">=72h": {
+     "fetches": 441,
+     "late": 7,
+     "premature": 0,
+     "late_share": 0.0159
+    }
+   }
+  },
+  "ibkr|1h|eodhd-intraday": {
+   "fetches": 83399,
+   "available": 67857,
+   "late": 15542,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 2.32,
+    "p90": 6.05,
+    "max": 12.55
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 628,
+     "late": 628,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 721,
+     "late": 721,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 1769,
+     "late": 1769,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 3749,
+     "late": 3749,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 5263,
+     "late": 4878,
+     "premature": 0,
+     "late_share": 0.9268
+    },
+    "4-8h": {
+     "fetches": 7396,
+     "late": 3529,
+     "premature": 0,
+     "late_share": 0.4771
+    },
+    "8-12h": {
+     "fetches": 6749,
+     "late": 264,
+     "premature": 0,
+     "late_share": 0.0391
+    },
+    "12-16h": {
+     "fetches": 9356,
+     "late": 4,
+     "premature": 0,
+     "late_share": 0.0004
+    },
+    "16-20h": {
+     "fetches": 10168,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 11851,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 5429,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 7245,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 11809,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 1266,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "ibkr|daily|EODHD": {
+   "fetches": 55696,
+   "available": 55096,
+   "late": 600,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.26,
+    "p90": 0.88,
+    "max": 3.75
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 277,
+     "late": 270,
+     "premature": 0,
+     "late_share": 0.9747
+    },
+    "0.25-0.5h": {
+     "fetches": 752,
+     "late": 124,
+     "premature": 0,
+     "late_share": 0.1649
+    },
+    "0.5-1h": {
+     "fetches": 881,
+     "late": 176,
+     "premature": 0,
+     "late_share": 0.1998
+    },
+    "1-2h": {
+     "fetches": 2065,
+     "late": 26,
+     "premature": 0,
+     "late_share": 0.0126
+    },
+    "2-4h": {
+     "fetches": 2940,
+     "late": 4,
+     "premature": 0,
+     "late_share": 0.0014
+    },
+    "4-8h": {
+     "fetches": 3090,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 3182,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 5378,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 16614,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 7522,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 2827,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 3083,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 5922,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 1163,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "ibkr|ohlcv|EODHD": {
+   "fetches": 4199,
+   "available": 4190,
+   "late": 9,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.23,
+    "p90": 0.62,
+    "max": 0.62
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 5,
+     "late": 5,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 3,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.3333
+    },
+    "0.5-1h": {
+     "fetches": 11,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.2727
+    },
+    "1-2h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "2-4h": {
+     "fetches": 138,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 837,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 535,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 977,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 17,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 53,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 225,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 724,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 671,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "kraken|15m|binance-public-klines": {
+   "fetches": 8747,
+   "available": 8747,
+   "late": 0,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 74,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "0.25-0.5h": {
+     "fetches": 58,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "0.5-1h": {
+     "fetches": 142,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "1-2h": {
+     "fetches": 314,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "2-4h": {
+     "fetches": 746,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 1769,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 1667,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 892,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 193,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 204,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 2686,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "kraken|1h|binance-public-klines": {
+   "fetches": 16793,
+   "available": 16793,
+   "late": 0,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 133,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "0.25-0.5h": {
+     "fetches": 114,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "0.5-1h": {
+     "fetches": 270,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "1-2h": {
+     "fetches": 464,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "2-4h": {
+     "fetches": 984,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 1915,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 1925,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 1496,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 619,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 489,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 8378,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "kraken|daily|EODHD": {
+   "fetches": 30748,
+   "available": 27337,
+   "late": 690,
+   "premature": 2721,
+   "late_proven_hours": {
+    "p50": 0.72,
+    "p90": 1.27,
+    "max": 1.56
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 193,
+     "late": 129,
+     "premature": 0,
+     "late_share": 0.6684
+    },
+    "0.25-0.5h": {
+     "fetches": 216,
+     "late": 139,
+     "premature": 0,
+     "late_share": 0.6435
+    },
+    "0.5-1h": {
+     "fetches": 341,
+     "late": 226,
+     "premature": 0,
+     "late_share": 0.6628
+    },
+    "1-2h": {
+     "fetches": 546,
+     "late": 196,
+     "premature": 45,
+     "late_share": 0.359
+    },
+    "2-4h": {
+     "fetches": 1262,
+     "late": 0,
+     "premature": 246,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 3443,
+     "late": 0,
+     "premature": 797,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 2971,
+     "late": 0,
+     "premature": 630,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 3856,
+     "late": 0,
+     "premature": 584,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 4368,
+     "late": 0,
+     "premature": 243,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 4422,
+     "late": 0,
+     "premature": 176,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 5,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 9120,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "kraken|ohlcv|EODHD": {
+   "fetches": 1403,
+   "available": 1138,
+   "late": 225,
+   "premature": 40,
+   "late_proven_hours": {
+    "p50": 0.84,
+    "p90": 1.32,
+    "max": 1.35
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 49,
+     "late": 45,
+     "premature": 0,
+     "late_share": 0.9184
+    },
+    "0.5-1h": {
+     "fetches": 98,
+     "late": 90,
+     "premature": 0,
+     "late_share": 0.9184
+    },
+    "1-2h": {
+     "fetches": 188,
+     "late": 90,
+     "premature": 8,
+     "late_share": 0.4787
+    },
+    "2-4h": {
+     "fetches": 209,
+     "late": 0,
+     "premature": 11,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 171,
+     "late": 0,
+     "premature": 9,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 233,
+     "late": 0,
+     "premature": 8,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 229,
+     "late": 0,
+     "premature": 4,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 45,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 181,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "krx|15m|eodhd-intraday": {
+   "fetches": 596,
+   "available": 560,
+   "late": 36,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.08,
+    "p90": 2.13,
+    "max": 2.45
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 2,
+     "late": 2,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 1,
+     "late": 1,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 13,
+     "late": 13,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 13,
+     "late": 13,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 9,
+     "late": 7,
+     "premature": 0,
+     "late_share": 0.7778
+    },
+    "4-8h": {
+     "fetches": 76,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 60,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 41,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 12,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 108,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 55,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 66,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 140,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "krx|1h|eodhd-intraday": {
+   "fetches": 1882,
+   "available": 1751,
+   "late": 131,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.38,
+    "p90": 2.15,
+    "max": 2.44
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 43,
+     "late": 43,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 36,
+     "late": 36,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 46,
+     "late": 43,
+     "premature": 0,
+     "late_share": 0.9348
+    },
+    "4-8h": {
+     "fetches": 150,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 115,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 106,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 63,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 431,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 218,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 242,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 423,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "krx|daily|EODHD": {
+   "fetches": 784,
+   "available": 749,
+   "late": 35,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.6,
+    "p90": 1.38,
+    "max": 1.58
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 2,
+     "late": 2,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 2,
+     "late": 2,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 23,
+     "late": 23,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 12,
+     "late": 8,
+     "premature": 0,
+     "late_share": 0.6667
+    },
+    "2-4h": {
+     "fetches": 21,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 120,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 55,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 44,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 26,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 159,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 80,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 99,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 141,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "krx|ohlcv|EODHD": {
+   "fetches": 42,
+   "available": 42,
+   "late": 0,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "buckets": {
+    "2-4h": {
+     "fetches": 12,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 6,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 6,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 18,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "lse|15m|eodhd-intraday": {
+   "fetches": 376,
+   "available": 340,
+   "late": 36,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.53,
+    "p90": 2.04,
+    "max": 16.25
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 3,
+     "late": 3,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 2,
+     "late": 2,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 20,
+     "late": 20,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 24,
+     "late": 4,
+     "premature": 0,
+     "late_share": 0.1667
+    },
+    "4-8h": {
+     "fetches": 50,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 38,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 31,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 29,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.0345
+    },
+    "20-24h": {
+     "fetches": 44,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 36,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 27,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 65,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "lse|1h|eodhd-intraday": {
+   "fetches": 1476,
+   "available": 1060,
+   "late": 416,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 10.82,
+    "p90": 65.89,
+    "max": 71.27
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 23,
+     "late": 23,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 18,
+     "late": 18,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 35,
+     "late": 35,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 77,
+     "late": 77,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "2-4h": {
+     "fetches": 69,
+     "late": 40,
+     "premature": 0,
+     "late_share": 0.5797
+    },
+    "4-8h": {
+     "fetches": 79,
+     "late": 10,
+     "premature": 0,
+     "late_share": 0.1266
+    },
+    "8-12h": {
+     "fetches": 144,
+     "late": 10,
+     "premature": 0,
+     "late_share": 0.0694
+    },
+    "12-16h": {
+     "fetches": 122,
+     "late": 7,
+     "premature": 0,
+     "late_share": 0.0574
+    },
+    "16-20h": {
+     "fetches": 192,
+     "late": 50,
+     "premature": 0,
+     "late_share": 0.2604
+    },
+    "20-24h": {
+     "fetches": 276,
+     "late": 94,
+     "premature": 0,
+     "late_share": 0.3406
+    },
+    "24-36h": {
+     "fetches": 121,
+     "late": 5,
+     "premature": 0,
+     "late_share": 0.0413
+    },
+    "36-48h": {
+     "fetches": 83,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.012
+    },
+    "48-72h": {
+     "fetches": 234,
+     "late": 46,
+     "premature": 0,
+     "late_share": 0.1966
+    },
+    ">=72h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "lse|daily|EODHD": {
+   "fetches": 570,
+   "available": 540,
+   "late": 30,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.6,
+    "p90": 1.17,
+    "max": 2.88
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 13,
+     "late": 13,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 28,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.1071
+    },
+    "2-4h": {
+     "fetches": 41,
+     "late": 2,
+     "premature": 0,
+     "late_share": 0.0488
+    },
+    "4-8h": {
+     "fetches": 58,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 51,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 52,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 65,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 94,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 55,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 32,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 68,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "lse|ohlcv|EODHD": {
+   "fetches": 73,
+   "available": 72,
+   "late": 1,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.74,
+    "p90": 0.74,
+    "max": 0.74
+   },
+   "buckets": {
+    "0.5-1h": {
+     "fetches": 1,
+     "late": 1,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 14,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 15,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 3,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 6,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 8,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 8,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 14,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "tsx|15m|eodhd-intraday": {
+   "fetches": 1262,
+   "available": 1150,
+   "late": 112,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.95,
+    "p90": 1.7,
+    "max": 4.2
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 18,
+     "late": 18,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 6,
+     "late": 6,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 38,
+     "late": 38,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 51,
+     "late": 49,
+     "premature": 0,
+     "late_share": 0.9608
+    },
+    "2-4h": {
+     "fetches": 90,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 92,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.0109
+    },
+    "8-12h": {
+     "fetches": 108,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 113,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 131,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 180,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 96,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 124,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 213,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "tsx|1h|eodhd-intraday": {
+   "fetches": 3963,
+   "available": 3595,
+   "late": 368,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 1.0,
+    "p90": 1.72,
+    "max": 4.19
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 51,
+     "late": 51,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 18,
+     "late": 18,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 117,
+     "late": 117,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 184,
+     "late": 178,
+     "premature": 0,
+     "late_share": 0.9674
+    },
+    "2-4h": {
+     "fetches": 148,
+     "late": 1,
+     "premature": 0,
+     "late_share": 0.0068
+    },
+    "4-8h": {
+     "fetches": 316,
+     "late": 3,
+     "premature": 0,
+     "late_share": 0.0095
+    },
+    "8-12h": {
+     "fetches": 395,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 431,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 432,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 580,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 287,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 370,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 628,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 6,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "tsx|daily|EODHD": {
+   "fetches": 2286,
+   "available": 2193,
+   "late": 93,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": 0.74,
+    "p90": 0.97,
+    "max": 1.01
+   },
+   "buckets": {
+    "0-0.25h": {
+     "fetches": 17,
+     "late": 17,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.25-0.5h": {
+     "fetches": 7,
+     "late": 7,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "0.5-1h": {
+     "fetches": 67,
+     "late": 67,
+     "premature": 0,
+     "late_share": 1.0
+    },
+    "1-2h": {
+     "fetches": 116,
+     "late": 2,
+     "premature": 0,
+     "late_share": 0.0172
+    },
+    "2-4h": {
+     "fetches": 176,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 135,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 193,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 260,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "16-20h": {
+     "fetches": 324,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 417,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "24-36h": {
+     "fetches": 164,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 169,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 239,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    ">=72h": {
+     "fetches": 2,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  },
+  "tsx|ohlcv|EODHD": {
+   "fetches": 92,
+   "available": 92,
+   "late": 0,
+   "premature": 0,
+   "late_proven_hours": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "buckets": {
+    "2-4h": {
+     "fetches": 1,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "4-8h": {
+     "fetches": 16,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "8-12h": {
+     "fetches": 13,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "12-16h": {
+     "fetches": 27,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "20-24h": {
+     "fetches": 5,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "36-48h": {
+     "fetches": 20,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    },
+    "48-72h": {
+     "fetches": 10,
+     "late": 0,
+     "premature": 0,
+     "late_share": 0.0
+    }
+   }
+  }
+ },
+ "restatement": {
+  "asx|15m": {
+   "FIRST": 10,
+   "SAME": 246,
+   "EXTENDED": 56,
+   "CORRECTED": 131,
+   "BACK_ADJUSTED": 4,
+   "fetches": 447,
+   "series_corrected": 10,
+   "series_back_adjusted": 4
+  },
+  "asx|1h": {
+   "FIRST": 10,
+   "SAME": 821,
+   "EXTENDED": 43,
+   "CORRECTED": 170,
+   "fetches": 1044,
+   "series_corrected": 10,
+   "series_back_adjusted": 0
+  },
+  "asx|daily": {
+   "FIRST": 10,
+   "SAME": 414,
+   "EXTENDED": 233,
+   "BACK_ADJUSTED": 1,
+   "fetches": 658,
+   "series_corrected": 0,
+   "series_back_adjusted": 1
+  },
+  "asx|ohlcv": {
+   "FIRST": 7,
+   "EXTENDED": 8,
+   "SAME": 12,
+   "CORRECTED": 7,
+   "fetches": 34,
+   "series_corrected": 4,
+   "series_back_adjusted": 0
+  },
+  "fx|15m": {
+   "FIRST": 153,
+   "CORRECTED": 2634,
+   "SAME": 2981,
+   "EXTENDED": 1025,
+   "BACK_ADJUSTED": 155,
+   "RESPANNED": 2,
+   "fetches": 6950,
+   "series_corrected": 148,
+   "series_back_adjusted": 106
+  },
+  "fx|1h": {
+   "FIRST": 152,
+   "SAME": 14839,
+   "CORRECTED": 3619,
+   "EXTENDED": 676,
+   "BACK_ADJUSTED": 76,
+   "fetches": 19362,
+   "series_corrected": 148,
+   "series_back_adjusted": 3
+  },
+  "fx|daily": {
+   "FIRST": 158,
+   "EXTENDED": 2183,
+   "SAME": 3389,
+   "CORRECTED": 4049,
+   "RESPANNED": 171,
+   "BACK_ADJUSTED": 452,
+   "fetches": 10402,
+   "series_corrected": 151,
+   "series_back_adjusted": 1
+  },
+  "fx|ohlcv": {
+   "FIRST": 4,
+   "CORRECTED": 38,
+   "EXTENDED": 17,
+   "SAME": 6,
+   "fetches": 65,
+   "series_corrected": 4,
+   "series_back_adjusted": 0
+  },
+  "hkex|15m": {
+   "FIRST": 21,
+   "SAME": 787,
+   "EXTENDED": 336,
+   "BACK_ADJUSTED": 21,
+   "fetches": 1165,
+   "series_corrected": 0,
+   "series_back_adjusted": 21
+  },
+  "hkex|1h": {
+   "FIRST": 21,
+   "SAME": 2965,
+   "EXTENDED": 423,
+   "fetches": 3409,
+   "series_corrected": 0,
+   "series_back_adjusted": 0
+  },
+  "hkex|daily": {
+   "FIRST": 21,
+   "SAME": 1103,
+   "EXTENDED": 462,
+   "BACK_ADJUSTED": 2,
+   "fetches": 1588,
+   "series_corrected": 0,
+   "series_back_adjusted": 2
+  },
+  "hkex|ohlcv": {
+   "FIRST": 3,
+   "CORRECTED": 9,
+   "SAME": 9,
+   "EXTENDED": 6,
+   "fetches": 27,
+   "series_corrected": 2,
+   "series_back_adjusted": 0
+  },
+  "ibkr|15m": {
+   "FIRST": 431,
+   "SAME": 16630,
+   "EXTENDED": 7349,
+   "BACK_ADJUSTED": 218,
+   "RESPANNED": 88,
+   "CORRECTED": 4,
+   "fetches": 24720,
+   "series_corrected": 4,
+   "series_back_adjusted": 216
+  },
+  "ibkr|1h": {
+   "FIRST": 431,
+   "SAME": 74312,
+   "EXTENDED": 8636,
+   "CORRECTED": 19,
+   "BACK_ADJUSTED": 1,
+   "fetches": 83399,
+   "series_corrected": 19,
+   "series_back_adjusted": 1
+  },
+  "ibkr|daily": {
+   "FIRST": 728,
+   "SAME": 40653,
+   "EXTENDED": 14145,
+   "CORRECTED": 2573,
+   "BACK_ADJUSTED": 552,
+   "RESPANNED": 137,
+   "fetches": 58788,
+   "series_corrected": 333,
+   "series_back_adjusted": 338
+  },
+  "ibkr|ohlcv": {
+   "FIRST": 323,
+   "EXTENDED": 587,
+   "CORRECTED": 1846,
+   "SAME": 1364,
+   "BACK_ADJUSTED": 77,
+   "RESPANNED": 2,
+   "fetches": 4199,
+   "series_corrected": 301,
+   "series_back_adjusted": 58
+  },
+  "kraken|15m": {
+   "FIRST": 269,
+   "BACK_ADJUSTED": 17197,
+   "CORRECTED": 3,
+   "SAME": 11,
+   "fetches": 17480,
+   "series_corrected": 3,
+   "series_back_adjusted": 269
+  },
+  "kraken|1h": {
+   "FIRST": 269,
+   "BACK_ADJUSTED": 33204,
+   "SAME": 55,
+   "CORRECTED": 1,
+   "fetches": 33529,
+   "series_corrected": 1,
+   "series_back_adjusted": 269
+  },
+  "kraken|daily": {
+   "FIRST": 354,
+   "CORRECTED": 2516,
+   "SAME": 21260,
+   "EXTENDED": 6455,
+   "BACK_ADJUSTED": 164,
+   "fetches": 30749,
+   "series_corrected": 76,
+   "series_back_adjusted": 5
+  },
+  "kraken|ohlcv": {
+   "FIRST": 53,
+   "EXTENDED": 945,
+   "SAME": 357,
+   "CORRECTED": 48,
+   "fetches": 1403,
+   "series_corrected": 4,
+   "series_back_adjusted": 0
+  },
+  "krx|15m": {
+   "FIRST": 11,
+   "SAME": 387,
+   "EXTENDED": 176,
+   "BACK_ADJUSTED": 11,
+   "CORRECTED": 11,
+   "fetches": 596,
+   "series_corrected": 11,
+   "series_back_adjusted": 11
+  },
+  "krx|1h": {
+   "FIRST": 11,
+   "SAME": 1626,
+   "EXTENDED": 245,
+   "fetches": 1882,
+   "series_corrected": 0,
+   "series_back_adjusted": 0
+  },
+  "krx|daily": {
+   "FIRST": 11,
+   "SAME": 514,
+   "EXTENDED": 241,
+   "BACK_ADJUSTED": 16,
+   "CORRECTED": 2,
+   "fetches": 784,
+   "series_corrected": 1,
+   "series_back_adjusted": 9
+  },
+  "krx|ohlcv": {
+   "FIRST": 6,
+   "CORRECTED": 18,
+   "SAME": 18,
+   "fetches": 42,
+   "series_corrected": 6,
+   "series_back_adjusted": 0
+  },
+  "lse|15m": {
+   "FIRST": 6,
+   "EXTENDED": 110,
+   "SAME": 255,
+   "BACK_ADJUSTED": 5,
+   "fetches": 376,
+   "series_corrected": 0,
+   "series_back_adjusted": 5
+  },
+  "lse|1h": {
+   "FIRST": 6,
+   "SAME": 1268,
+   "EXTENDED": 110,
+   "RESPANNED": 92,
+   "fetches": 1476,
+   "series_corrected": 0,
+   "series_back_adjusted": 0
+  },
+  "lse|daily": {
+   "FIRST": 6,
+   "SAME": 429,
+   "EXTENDED": 134,
+   "RESPANNED": 1,
+   "CORRECTED": 1,
+   "BACK_ADJUSTED": 2,
+   "fetches": 573,
+   "series_corrected": 1,
+   "series_back_adjusted": 1
+  },
+  "lse|ohlcv": {
+   "FIRST": 3,
+   "SAME": 31,
+   "CORRECTED": 22,
+   "EXTENDED": 15,
+   "BACK_ADJUSTED": 2,
+   "fetches": 73,
+   "series_corrected": 3,
+   "series_back_adjusted": 2
+  },
+  "none|15m": {
+   "FIRST": 21,
+   "EXTENDED": 346,
+   "SAME": 742,
+   "BACK_ADJUSTED": 9,
+   "CORRECTED": 2,
+   "fetches": 1120,
+   "series_corrected": 2,
+   "series_back_adjusted": 9
+  },
+  "none|1h": {
+   "FIRST": 21,
+   "SAME": 2698,
+   "EXTENDED": 398,
+   "fetches": 3117,
+   "series_corrected": 0,
+   "series_back_adjusted": 0
+  },
+  "none|daily": {
+   "FIRST": 23,
+   "EXTENDED": 6880,
+   "SAME": 1662,
+   "BACK_ADJUSTED": 624,
+   "CORRECTED": 12,
+   "RESPANNED": 4,
+   "fetches": 9205,
+   "series_corrected": 5,
+   "series_back_adjusted": 8
+  },
+  "none|ohlcv": {
+   "FIRST": 11,
+   "CORRECTED": 12,
+   "SAME": 18,
+   "EXTENDED": 22,
+   "fetches": 63,
+   "series_corrected": 4,
+   "series_back_adjusted": 0
+  },
+  "tsx|15m": {
+   "FIRST": 24,
+   "SAME": 822,
+   "EXTENDED": 404,
+   "BACK_ADJUSTED": 11,
+   "CORRECTED": 1,
+   "fetches": 1262,
+   "series_corrected": 1,
+   "series_back_adjusted": 11
+  },
+  "tsx|1h": {
+   "FIRST": 24,
+   "SAME": 3481,
+   "EXTENDED": 458,
+   "fetches": 3963,
+   "series_corrected": 0,
+   "series_back_adjusted": 0
+  },
+  "tsx|daily": {
+   "FIRST": 24,
+   "SAME": 1704,
+   "EXTENDED": 539,
+   "BACK_ADJUSTED": 16,
+   "CORRECTED": 11,
+   "RESPANNED": 5,
+   "fetches": 2299,
+   "series_corrected": 5,
+   "series_back_adjusted": 13
+  },
+  "tsx|ohlcv": {
+   "FIRST": 12,
+   "CORRECTED": 45,
+   "SAME": 30,
+   "EXTENDED": 5,
+   "fetches": 92,
+   "series_corrected": 10,
+   "series_back_adjusted": 0
+  }
+ }
+}
