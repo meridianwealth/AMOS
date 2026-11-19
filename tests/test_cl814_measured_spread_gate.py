@@ -83,3 +83,32 @@ def test_the_newest_measurement_is_the_one_read(tmp_path):
         {"symbol": "CHFZAR", "run_on": "2026-10-01", "counted": 12,
          "median_spread_bps": 1.226}])
     assert q.measured_spreads(root)["CHFZAR"] == ("ibkr", "2026-10-01", 1.226)
+
+
+# ---- the T2 runner wiring (part 2) ----------------------------------------
+
+def _t2_source():
+    import pathlib
+    return (pathlib.Path(__file__).resolve().parents[1]
+            / "scripts" / "t2_live_run.py").read_text(encoding="utf-8")
+
+
+def test_the_t2_runner_gives_the_gate_its_measured_spread_reason():
+    """RED at f9ea175a (the gate takes (h), the runner never passes it);
+    GREEN once scripts/t2_live_run.py reads the measured spreads ONCE, before
+    any strategy is gated, and passes every strategy's (h) reason."""
+    import ast
+    src = _t2_source()
+    tree = ast.parse(src)
+    gate_calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                  and getattr(n.func, "id", None) == "t2_promotion_gate"]
+    assert gate_calls, "the T2 runner never calls the gate"
+    for c in gate_calls:
+        kws = {k.arg for k in c.keywords}
+        assert "measured_spread_absent_reason" in kws, (
+            "the T2 runner never passes (h) to the gate")
+    reads = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", getattr(n.func, "attr", None))
+             in ("measured_spreads", "_measured_spreads")]
+    assert len(reads) == 1, "the measured spreads are read once per cycle"
+    assert src.index("measured_spreads(") < src.index("for s in priceable:")

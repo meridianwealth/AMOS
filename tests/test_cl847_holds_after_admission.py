@@ -124,3 +124,21 @@ def test_the_t1_paper_runner_holds_a_screening_held_strategy_by_name():
     i_step = src.index("forward_params(s)")
     assert i_hold < i_step, "the hold must be read before a strategy steps"
     assert "if sid in _scr_held:" in src
+
+
+def test_the_t2_runner_holds_a_screening_held_strategy_at_t1_by_name():
+    """RED at ff3c4d5d (only T1 reads the hold); GREEN once T2 reads it once,
+    before any strategy is gated, and a held strategy reads HOLDING_AT_T1 with
+    its screening reason: sub-ruling 2's testing column covers T2 too."""
+    import ast
+    src = _source("scripts/t2_live_run.py")
+    calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", getattr(n.func, "attr", None))
+             in ("screening_held", "_screening_held")]
+    assert len(calls) == 1, "T2 never asks the screening hold (or asks twice)"
+    i_hold = src.index("_screening_held(strategies")
+    i_gate = src.index("gate = t2_promotion_gate(")
+    assert i_hold < i_gate, "the hold must be read before a strategy is gated"
+    i_test = src.index("if sid in _scr_held:")
+    assert i_test < i_gate
+    assert '"HOLDING_AT_T1"' in src[i_test:i_gate]

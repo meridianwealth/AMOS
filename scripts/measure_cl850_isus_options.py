@@ -58,8 +58,11 @@ def _members(row: dict) -> list:
 def measure(root: str) -> dict:
     reg_path = os.path.join(root, ss.REGISTER)
     rows = jsonl_rows.rows(reg_path)
-    pool = jsonl_rows.rows(os.path.join(root, "data", "tester",
-                                        "registry.jsonl"))
+    # CL-395: the pool through its one reader; void rows are counted too,
+    # since this measures the whole pool, void included.
+    from adaptive_apex.testing.forward_registry import read as _read_pool
+    _view = _read_pool(root)
+    pool = _view.live + _view.void
     uni = fh._universe(root)
     from adaptive_apex.compliance.eligibility_registry import (
         build_default_registry)

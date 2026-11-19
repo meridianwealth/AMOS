@@ -236,7 +236,7 @@ def measured_spreads(root: str = ".") -> Dict[str, Tuple[str, str, float]]:
 
 def spread_wait_reason(instruments: Iterable[str], *,
                        measured: Mapping) -> Optional[str]:
-    """The T2 gate's (g): None when EVERY instrument a strategy trades carries
+    """The T2 gate's (h): None when EVERY instrument a strategy trades carries
     a dated measured spread; otherwise the reason, naming each one that does
     not. `measured` is `measured_spreads(root)`, read once by the caller."""
     missing = [str(i) for i in instruments if spread_key(i) not in measured]

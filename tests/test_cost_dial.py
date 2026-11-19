@@ -214,6 +214,8 @@ def test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
                       encoding="utf-8")
     out = tmp_path / "t2_status.json"
     monkeypatch.setattr(mod, "REG", reg)
+    from tests.t2_screened_world import screened_world  # F03: CL-847, CL-814 (h)
+    screened_world(monkeypatch, mod, tmp_path, reg)
     monkeypatch.setattr(mod, "TELEMETRY", tele)
     monkeypatch.setattr(mod, "PARITY", parity)
     monkeypatch.setattr(mod, "ENVELOPE", env)

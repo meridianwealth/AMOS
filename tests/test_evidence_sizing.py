@@ -249,6 +249,8 @@ def test_planted_runner_pass_every_priced_row_carries_its_evidence(
         "\n".join(json.dumps(r) for r in state) + "\n", encoding="utf-8")
     out = tmp_path / "t2_status.json"
     monkeypatch.setattr(mod, "REG", reg)
+    from tests.t2_screened_world import screened_world  # F03: CL-847, CL-814 (h)
+    screened_world(monkeypatch, mod, tmp_path, reg)
     monkeypatch.setattr(mod, "TELEMETRY", tmp_path / "telemetry.jsonl")
     monkeypatch.setattr(mod, "PARITY", tmp_path / "parity.jsonl")
     monkeypatch.setattr(mod, "ENVELOPE", tmp_path / "envelope.json")

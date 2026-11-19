@@ -68,6 +68,11 @@ REG = REPO / "data" / "tester" / "registry.jsonl"
 #: CL-395: the root whose `config/void_evidence.yaml` T2 honours (a plant
 #: points it at its own root; live, the repository).
 VOID_ROOT = REPO
+#: F03 (CL-847, CL-814): the roots whose screening register and measured
+#: spread stores T2 reads (a plant points each at its own root; live, the
+#: repository), as `VOID_ROOT` is pointed.
+SCREENING_ROOT = REPO
+SPREAD_ROOT = REPO
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
 
 #: Execution venue per asset class — the registry's own rule: Kraken is
@@ -1315,12 +1320,34 @@ def main() -> int:
         {k: v for k, v in restated_by_sid.items() if v is not None},
         class_of=class_of, venue_by_class=VENUE_BY_CLASS)
     _rule = econ_rule()
+    # F03 / CL-847: sub-ruling 2's testing column (addendum 665) covers T2,
+    # not the intake alone. A strategy whose instrument (or basket member)
+    # reads a screening status that does not allow testing HOLDS AT T1 by
+    # name below, and is gated again the cycle the register reads PASS. Its
+    # fills stay in its pool: a screening hold says nothing about what the
+    # venue charged. Read once; an unreadable register raises.
+    from adaptive_apex.testing.forward_holds import (
+        screening_held as _screening_held, _members as _members_of)
+    _scr_held = _screening_held(strategies, root=str(SCREENING_ROOT))
+    # F03 / CL-814 part 1, (h): addendum 665's ratified proposal 1, a
+    # measured spread before promotion. The newest dated MEASURED spread per
+    # instrument, read once; a delayed quote is never one, a missing one is
+    # never a zero (`quote_coverage.measured_spreads`).
+    from adaptive_apex.execution.quote_coverage import (
+        measured_spreads as _measured_spreads,
+        spread_wait_reason as _spread_wait_reason)
+    _spreads = _measured_spreads(str(SPREAD_ROOT))
     #: hypotheses tested together at T2 — every priceable strategy, a
     #: priori: each is its own forward test (Bonferroni, sesoi.power_at).
     _k = len(priceable)
     sesoi_by_sid = {}
     for s in priceable:
         sid = s["strategy_id"]
+        if sid in _scr_held:
+            status[sid] = {"state": "HOLDING_AT_T1",
+                           "why": _scr_held[sid][:300],
+                           "n_fills": len(fills_by_sid.get(sid) or [])}
+            continue
         cls = class_of[sid] or "unknown"
         dial_rec = dials[sid]
         dial = dial_rec.dial_bps
@@ -1431,7 +1458,11 @@ def main() -> int:
             measured_delay_absent_reason=_delay_wait_reason(sid),
             # (g) CL-815, addendum 665: the declared-horizon rule at bar
             # sizes of an hour or less, read from the delay record's verdict
-            horizon_wait_reason=_horizon_wait_reason(sid))
+            horizon_wait_reason=_horizon_wait_reason(sid),
+            # (h) CL-814, addendum 665 proposal 1: every instrument the
+            # strategy trades carries a dated measured spread, or it waits
+            measured_spread_absent_reason=_spread_wait_reason(
+                _members_of(s), measured=_spreads))
         pool_report = {
             "pool_key": list(_keys[sid]) if sid in _keys else None,
             "cost_basis": (("ALL-IN at the deployed size, each fill restated "
