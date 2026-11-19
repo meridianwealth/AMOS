@@ -233,3 +233,58 @@ pass survives, and step 2's sources 1 and 2 say why it cannot.
 **Today's stores do not settle O4's outcome.** Whether any of the six near-bar
 passes FAILS the full judgement at its executable fill is unknown until the
 re-check runs. That reading is step 4's, pre-registered.
+
+**Four-step: step 3 of 4**
+
+## STEP 3 — refine, and the recommendation (stated BEFORE the pre-registration)
+
+**RECOMMENDATION: O4 for the 13 legacy single-rule passes, and O1 for the 35
+buy-and-hold passes.** In detail:
+* Each of the 13 live legacy single-rule passes is re-checked once under the
+  loop's own full judgement path, at the worst executable convention its
+  series can price, fixed in code beforehand.
+* The re-check can only HOLD, never create a pass. It is counted in the KC4
+  pool as the row's second look.
+* A pass that fails the re-check waits at T2, with WAITS ON FINER DATA, until
+  its hourly leg or a measured delay prices it.
+* The re-check is re-owed only when its series fingerprint changes.
+* Buy-and-hold proceeds on R-CL476-1 as it stands.
+
+**Why, from steps 1, 2 and 3a:**
+1. **O3 is ruled out on the store.** Its SE word is not addendum 665's
+   criterion (*"passes at the decision price but fails at the first price we
+   could really have traded"*). Six of its 13 ROBUST passes sit at KC4 p
+   between 0.032 and 0.047 against a 0.05 bar (step 3a), so a move under 1 SE
+   can flip them. Source 2 (Bajgrowicz & Scaillet, A) says small frictions
+   erase daily-rule edges.
+2. **O2 is ruled out.** It has no route out, and a hold that cannot lift is
+   the refusal addendum 665 forbids. Source 1 (Lou, Polk & Skouras, A) says
+   fill timing is family-specific, so holding the 35 buy-and-hold passes with
+   the 13 rules is not grounded. Source 4 (Dwork et al., A) says a blanket
+   re-judge that SELECTS reuses the holdout.
+3. **O1 is ruled out for the rules.** It leaves addendum 665 unapplied to 13
+   passes, six of them near the bar, on a measurement 17 days old with no
+   re-read. For buy-and-hold, O1 is right: the convention touches one entry,
+   and no source or store says it moves a buy-and-hold verdict.
+4. **O4 is the shape Hussain already ruled** for the delay bound (R-CL520-1):
+   retire-only, a figure fixed beforehand, the second look counted. Source 3
+   (SR 26-2, an analogy) supports change-driven revalidation over a calendar
+   one.
+
+**What the recommendation costs, stated now so step 4 can measure it:**
+* A hold-only look can wrongly HOLD a true pass: a false hold, which delays
+  it; it never refuses one.
+* Each re-check is one more trial in the KC4 pool.
+* A convention re-check route has to be BUILT (step 3a (a)).
+
+**What remains Hussain's (drill step 6: a decision path, and a ruling's
+scope):** whether R-CL476-1's "new judgements only" gains this one
+retire-only exception.
+
+**The question for step 4 (to be pre-registered):** in worlds planted like
+our 13, with true passes, false passes and near-bar passes at our measured p
+values, how often does O4 hold a false pass that O1 lets through, and how
+often does it wrongly hold a true one? Each is compared with O1 and O3 on
+fixed seeds and on fresh seeds. The scenarios the research covered (a
+family-specific timing effect, a friction-fragile daily rule, a reused
+holdout) must each be a world.
