@@ -108914,3 +108914,23 @@ FILES.
 - `artifacts/fix_blast/cl796_2026-11-19.json`
 - `research/R-CL796-kill-scope-consumers.md`
 - `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 1365 — F62 / CL-185 BUILT and the cluster FOLDED: loop_kk_queue's pair walk splits on the boundary owner's sequence, and CL-96, CL-184 and CL-185 are folded on L03 (session A7, worktree wt-A7; 2026-11-19)
+
+**CL-185 (R4, with file and quote).** `scripts/loop_kk_queue.py` `_screen_carry` read *"dev_bar_n = boundary_for_dated(bars).index"* over the raw common dates of the ISUS and BTC-USD proxies. A few lines below, in the same function, the pair's pilot splits the label-filtered sequence from WARMUP, as every other caller does. Measured 2026-11-19 on the proxies: the walk ended at 2024-02-27 (bar 1641 of 2188), the pilot's development window at 2024-05-28 (bar 1704), so the two were 63 bars apart. The row said 68 bars when it was logged on 2026-10-09.
+
+**What was built (466b4f7b).** `_pair_dev_end(bars, labels)` returns the boundary DATE from `holdout.boundary_for_dated` over the same label-filtered sequence the pilot splits, and the walk stops there. After the build, both end at 2024-05-28. What it does that the check does not require: the screen's measured turnover, which sizes the pilot window, is now measured on the pilot's own development window. This is a one-shot script; no standing loop reads it.
+
+**The fold (82a67077).** FOLDED_CL_IDS gains "96", "184" and "185". Their CL_DISPOSITION stays L03 `CR-BOUNDARY-OWNER`, unchanged, as F43 and F200 left rows that already held a register-row disposition. The ratchet does not move: `tools/ratchet_pin.py measure` reads 84 against the literal 83 only because of CL-895, logged since the pin and not this fold's. Vault Status cells: CL-96 at be797cf, CL-184 and CL-185 at 1f59be6, each naming its proving test. CL-184's gap, that no screen was passed `development_bars` and `reserve_dated` had no caller, is closed by b774e03f and CL-721's be63db59. It is proven by `tests/test_cl96_boundary_owner_callers.py::test_plant_every_creation_screen_states_its_development_span` and `tests/test_cl721_replay_wiring.py::test_plant_the_cell_reserves_its_holdout_at_its_first_visit`.
+
+**Tests.** `tests/test_cl185_pair_boundary.py`: 3 RED on HEAD code, 3 passed after. Focused for CL-185: 13 collected, 13 passed. Fold: `test_one_register` and `test_id_registry`, 37 collected and 37 passed before and after.
+
+**R-CL96-1, corrected.** Addendum 1363 said R-CL96-1 was ASKED of Hussain. amos-assistant did not send it as a ruling ask. It carries record-only as an addendum-718 PROVISIONAL for his confirm: in force, MISMATCH written, nothing refused. The real ask, a fixed split against refusing on any moved split, goes to him only after the four steps run in order, one commit each, with the simulation's gate committed before it runs.
+
+RULINGS: none taken. R-CL96-1, record-only, is a PROVISIONAL carried by amos-assistant under addendum 718.
+
+FILES. Build 466b4f7b: `scripts/loop_kk_queue.py`, `tests/test_cl185_pair_boundary.py` (new). Fold 82a67077: `tests/test_one_register.py`. Vault 1f59be6: `05-build/open-items.md`. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL96-1 record-only is a provisional awaiting Hussain's confirm, and the fixed-split question waits on the four steps — `RULING CL-96`
+- addendum 1363's CL-185 leftover is superseded: CL-185 is FIXED (466b4f7b) and folded here — `FIXED CL-185`
