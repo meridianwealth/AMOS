@@ -1356,8 +1356,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2688613ed17228e468b912d505e3618627e78582"~~   # its pin, struck 2026-11-19 by the F193 / CL-748, CL-781 fold below
 #: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-19 by the F72 / CL-798 fold below; was: 2026-11-19 by the F193 / CL-748, CL-781 fold (A11, the F193 ledger addendum; left since the pin 2688613: CL-748, CL-781; arrived: CL-866, CL-867, CL-868, CL-869, CL-870, CL-871, CL-872, CL-873, CL-874, CL-875) MEASURED with tools/ratchet_pin.py at vault 4e7b4c3
 #: ~~UNFOLDED_CL_VAULT = "4e7b4c35ab1d5ec864a31721d18f8e705a5aa7ef"~~   # its pin, struck 2026-11-19 by the F72 / CL-798 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-19 by the F72 / CL-798 fold (A12, ledger addendum 1331; left since the pin 4e7b4c3: CL-798; arrived: CL-876, CL-877) MEASURED with tools/ratchet_pin.py at vault aa97345
-UNFOLDED_CL_VAULT = "aa973458f99c5f80114044520ee1b549df4cf1b3"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-19 by the F03 / CL-846, CL-850, CL-854 fold below; was: 2026-11-19 by the F72 / CL-798 fold (A12, ledger addendum 1331; left since the pin 4e7b4c3: CL-798; arrived: CL-876, CL-877) MEASURED with tools/ratchet_pin.py at vault aa97345
+#: ~~UNFOLDED_CL_VAULT = "aa973458f99c5f80114044520ee1b549df4cf1b3"~~   # its pin, struck 2026-11-19 by the F03 / CL-846, CL-850, CL-854 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-19 by the F03 / CL-846, CL-850, CL-854 fold (A2, ledger addendum 1339; left since the pin aa97345: CL-846, CL-850, CL-854; arrived: CL-878) MEASURED with tools/ratchet_pin.py at vault 03552ff
+UNFOLDED_CL_VAULT = "03552ffeb2c538b8186cfd424d3d4aaf327ced6f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2643,6 +2645,9 @@ FOLDED_CL_IDS = frozenset({
     "748",    # FOLDED_DONE - H45's gate measurement called nightly on the sealed plants (F193, 006f0e88)
     "781",    # FOLDED_DONE - the lens's rates read nightly, section 25 refused at write and read (F193, 006f0e88)
     "798",    # FOLDED_DONE - E2-4 reads the execution record (F72, 7d58d6fc, addendum 1331)
+    "846",    # FOLDED_DONE - one fold for every screening-register reader (F03, 7ea41e2b)
+    "850",    # FOLDED_DONE - ISUS screened as the fund it is, RULED A (F03, 60976f11, addendum 1339)
+    "854",    # FOLDED_DONE - the duplicate of CL-850 (F03, 60976f11)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

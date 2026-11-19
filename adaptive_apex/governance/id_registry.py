@@ -2998,6 +2998,11 @@ CL_DISPOSITION: dict = {
     # F72 (2026-11-19, A12): CL-798 E2-4 reads the execution record, and the probe records every execution it
     # measured with its quote (7d58d6fc; ledger addendum 1331; vault 639cdb27)
     "798": FOLDED_DONE,
+    # F03 (2026-11-19, A2): CL-846 one fold for every screening-register reader (7ea41e2b); CL-850 the ISUS screen
+    # corrected as RULED, "A for 850" (60976f11, ruling note 4332386b), CL-854 its duplicate; ledger addendum 1339
+    "846": FOLDED_DONE,
+    "850": FOLDED_DONE,
+    "854": FOLDED_DONE,
 }
 
 
