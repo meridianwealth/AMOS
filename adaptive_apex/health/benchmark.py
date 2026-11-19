@@ -2353,6 +2353,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-894": "K03",
     # pilot callers outside the live loop size in flips (F198 leftover)
     "CL-895": "K05",
+    # estate copies carry a 5-store append-only baseline; ARCH.append_only
+    # cannot fail in a copy
+    "CL-896": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
