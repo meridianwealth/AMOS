@@ -270,3 +270,14 @@ r20261118-9af1181, the reds accepted BY NAME.**
 - The quarantine's (b): the strategy already on paper.
 - The orphan abce320 export: its owner is unknown. If A4 built it before the
   clear, it is this cluster's.
+
+## 8. Graded sources and agreement (dated addition, 2026-11-19, A4)
+
+*Added for R-24 (c) as read by `tools/r24_conformance.py` since CL-863 (21097e96). These sources were read AFTER the go/no-go and the adoption, and they shaped neither. They are recorded so the three legs can be compared, not as the basis of the decision.*
+
+| Grade | Source | Bearing on this release |
+|---|---|---|
+| A | Luo, Hariri, Eloussi & Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014 (replicated in later empirical studies) | tests that fail without a code change are common, and their leading causes are asynchronous waits, concurrency and test-order dependence. This supports attributing a red by re-running it at head against the changed module (§6b's CODE / ENV split) rather than reading a gate count as a code verdict |
+| B | Forsgren, Humble & Kim, *Accelerate*, 2018 (the authors sell DORA assessments and consulting) | small, frequent releases with fast rollback lower change-failure cost. This supports an interim release with a named rollback (§5) over waiting for a clean gate |
+
+**Agreement:** the three legs agree that the release was fit to adopt as an INTERIM with its reds named. The measurement (§6b: 29 NEW, 7 code all fixed at head, 22 ENV; inventory CONDITION HOLDS) and the A source agree that most gate reds were environment-borne and not code verdicts. The release's own gate is the simulation-like leg, the MC gates: 48 failing, 44 in one sequence, 4 unattributed. That leg DISAGREES: it read FAIL. The disagreement is why the adoption was --interim, with every red named, and never a promotion.

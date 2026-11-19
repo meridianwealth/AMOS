@@ -134,3 +134,12 @@ sources and the MC agree that the verdict's error rate is the owner's sized boun
 counter-source (Frazzini et al.) holds the delay's duration immaterial, and that stays open as R-F63 left it.
 Stated limits: the record is not refreshed by any loop (pre-mortem 1); fewer than 29 orders cannot prove a venue
 slow (pre-mortem 2); R-CL815-1 is provisional.
+
+*Dated addition, 2026-11-19 (A4; R-24 (c) as read by `tools/r24_conformance.py` since CL-863, 21097e96):* the graded table above puts the grade in its second column, which the leg reader does not see. Below are the same sources with the grade first. No grade or finding is changed.
+
+| Grade | Source | Finding used |
+|---|---|---|
+| A | Wilks 1941, order-statistic tolerance bounds | the FAST/SLOW claims are distribution-free bounds; (g) inherits their sized error rate |
+| A | Lo, MacKinlay & Zhang 2002 | unfilled orders are evidence, so an unmeasured leg is not fast |
+| A | Baron, Brogaard, Hagströmer & Kirilenko 2019, JFQA | relative latency explains performance on short-lived information |
+| B | Frazzini, Israel & Moskowitz (AQR, sells implementation), arguing the other way | the delay's price averages to zero; kept open |
