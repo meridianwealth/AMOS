@@ -107211,3 +107211,48 @@ FILES. `scripts/mc_f06_trial_slots.py` (`reader_size`, `reader_size_plant`, `d1_
 LEFTOVERS: whether D1's FWER twin is judged pooled over seeds by an exact binomial is a provisional that owes the four steps before it is asked — `LIMIT — A13 recommends pooling, not built, R3 keeps a check change out of a build`
 LEFTOVERS: the READER leg's deepest level is 0.001, and D1 claims near 2e-4 where one seed has little power — `LIMIT — stated in research/R-CL766-reader-size.md section 5`
 LEFTOVERS: worktree landings starve while the working line moves faster than the route's plan — `CL-872`
+
+---
+
+## Addendum 1331 — F72 / CL-798 BUILT: E2-4 reads the execution record, so a measured fill can move it. The probe now records every execution it measured, with its quote, and the scenario reads §32's two legs and then that record (session A12, worktree wt-A12; 2026-11-19)
+
+**The row (R3, with file and quote).** CL-798 (open-items.md:1392): *"E2-4 is filed as accruing with more fills, but the scenario hardcodes its two ISUS fills and never reads the fill store, so no new fill can move it."* `adaptive_apex/scenarios/apex_harness.py` `e2_4`, at b4f12a5b: `LEGS = (("BUY", 7681.0, True), ("SELL", 7668.0, False))`. Handed as F72-FILL-CAPTURE-UNSCHEDULED#4 from batch B-7 (Hussain, 2026-11-19: "yes").
+
+**The gap is wider than the row.** Routed through R4 in `research/R-CL798-e2-4-reads-the-record.md` §1; step 5 answered.
+- Measured on the live tree, 2026-11-19: `data/forward/fills_unattributed.jsonl` holds 11 fills, all Kraken, and **none carries a quote** (evidence@6fb4aa857c31:data/forward/fills_unattributed.jsonl, taken after the reading; the Ticker samples below are in the same snapshot, evidence@6fb4aa857c31:data/health/venue_fee_measurements.jsonl).
+- No store anywhere under `data/` holds an execution beside its quote. `data/live/` has no order-event journal.
+- The probe that addendum 36 (2026-08-07) named as E2-4's route prints its measurement and **writes nothing**.
+- So reading the fill store alone (the row as filed) would have changed nothing.
+- A join of captured fills to the health Ticker samples was measured and rejected: every fill sits 447 to 2,727 hours from its nearest sample, several on pairs never sampled. Holden & Jacobsen (JF 2014, A) show mistimed quotes bias the spread being measured.
+
+**What was built.**
+- `adaptive_apex/runtime/execution_record.py` (new): an append-only store, `execution_quotes.jsonl` under the code's own `data/forward/` (absent in every tree on 2026-11-19, so there is nothing to snapshot). One row per execution with its quote, its timing flag, who measured it, and the day it was recorded (threaded in).
+  - `HISTORICAL` carries §32's two legs, identical to the literal. `read_executions` returns them first, then the store.
+  - Duplicates by (venue, order_id, side) are held once.
+  - `as_of` replays the record as it stood on a day.
+  - An unreadable line raises. A row without a source is refused, and nothing is written.
+  - An unquoted execution is held and read as unmeasurable.
+- `scripts/run_execution_probe.py`: `record_executions` appends every execution a confirmed probe measured, a STRANDED probe's filled buy included. A failed write prints `*** NOT RECORDED` and never hides the stranded check.
+- `apex_harness.e2_4` reads the record: per-instrument verdicts, sources listed, `why_it_fails` kept for the two-leg record.
+- The builder re-pinned (`builder_pin.py`) with `ScenarioChange` `2026-11-19-e2-4-reads-the-record`, `HARNESS_CHANGE_OUTSIDE_REPAIR`. Its prediction `artifacts/cl798_e2_4_prediction_2026-11-19.md` landed first, alone, in c3ac074e: verdict (False, 3) "divergence too small" before and predicted after. **The oracle is not touched.**
+
+**What it does that the check does not require.** It keeps every probe execution as evidence independent of the scenario, carries the quote's timing on every row, replays the record as of a day, and holds an unquoted execution as unmeasurable instead of dropping it.
+
+**Proof.**
+- `tests/test_cl798_execution_record.py`, 9 tests.
+- RED plant `test_red_plant_a_recorded_probe_moves_e2_4`: on d1a92fb1 E2-4 read 2 evaluations, not 5, and the test FAILED. After the build: 5 evaluations, the event fires, the oracle passes.
+- GREEN twin `test_green_twin_no_record_reads_section_32_exactly`: green before and after; per-leg -13.02 / +15.62, mean 1.30, FAIL class 3.
+- No Monte Carlo: no figure, threshold or policy moves.
+- Break-test (note §10): it re-opens no ruling (R-COV-10 stays unruled, addendum 36's Option B is untouched), duplicates no module (`connectors/fill_capture.py` holds no quotes; `execution_quality` only compares), and touches no cost figure.
+
+**Suite.** Focused (`tools/suite_time.py focused --run`, test-select-4, 28 files for 6 changed paths), on c3ac074e plus this diff: **583 collected, 582 passed, 1 skipped**. The first focused run, before the prediction landed, had 1 failure, this build's own: `tests/test_scenario_changes.py::test_every_declared_change_has_its_prediction_before_the_change` refuses an entry outside repair with no prediction, although `change_ordering` calls that NOT_APPLICABLE. That was fixed by committing the prediction first; the test was not touched. The 9 new tests are the only change to the collected count.
+
+**Learn (step 23).** The row named the reader and not the producer. R4 step 5 (the store of what happened) found that no store held what the reader needed. Reading the consumer alone would have built a reader of an empty route.
+
+RULINGS: none raised. One observation for the sitting, not a ruling asked: E2-4's oracle passes on a DETECTED divergence in either direction (`family_e.py`:281, "a divergence from quoted is detected"), so real price-improved fills could pass a scenario whose stressor is "consistently worse". Not a defect by the oracle's own text, and not taken in the same act as a build (R3).
+
+LEFTOVERS: once a probe records a row, tests/test_prediction_scoring.py and tests/test_scenario_results_apex.py pin E2-4's two-leg shape and become live-state in the live tree; declare them in tests/live_state_tests.json then — `LIMIT — the store exists in no tree today and a probe is Hussain's venue order`
+LEFTOVERS: scenario_changes.py's docstring and change_ordering say an entry outside repair needs no prediction, while test_every_declared_change_has_its_prediction_before_the_change requires one — `LIMIT — a contradiction between two owners (R4 a), not logged yet`
+LEFTOVERS: the live bot holds each order's quote in memory only (LiveOrder.quote_bid), and its order-event journal does not carry it, so a live fill would not reach the record — `LIMIT — no live order is placed at Stage 0; the probe is the only producer`
+
+FILES. Build commit 7d58d6fc. `adaptive_apex/runtime/execution_record.py` (new), `adaptive_apex/scenarios/apex_harness.py` (`e2_4`), `adaptive_apex/scenarios/builder_pin.py`, `adaptive_apex/scenarios/scenario_changes.py`, `scripts/run_execution_probe.py`, `tests/test_cl798_execution_record.py` (new), `research/R-CL798-e2-4-reads-the-record.md` (new), `artifacts/cl798_e2_4_prediction_2026-11-19.md` (c3ac074e), `MILESTONE_LEDGER.md` (this addendum).
