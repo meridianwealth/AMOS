@@ -1380,8 +1380,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F74 fold below
 #: ~~UNFOLDED_CL_BASELINE = 89~~   # struck 2026-11-19 by the F118 / CL-631, CL-860, CL-877 fold below; was: 2026-11-19 by the F74 / CL-511, CL-855, CL-863, CL-868, CL-870, CL-871, CL-884 fold (A6, ledger addendum 1349; left since the pin 2cf0838: those seven; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2cf0838
 #: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F118 fold below
-UNFOLDED_CL_BASELINE = 86   # 2026-11-19 by the F118 / CL-631, CL-860, CL-877 fold (A7, ledger addenda 1300, 1340, 1346; left since the pin 2cf0838: CL-631, CL-860, CL-877; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2cf0838
-UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"
+#: ~~UNFOLDED_CL_BASELINE = 86~~   # struck 2026-11-19 by the F03 / CL-847 fold below; was: 2026-11-19 by the F118 / CL-631, CL-860, CL-877 fold (A7, ledger addenda 1300, 1340, 1346; left since the pin 2cf0838: CL-631, CL-860, CL-877; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2cf0838
+#: ~~UNFOLDED_CL_VAULT = "2cf08385742d243f8ecaaa3f428014cc456d50b1"~~   # its pin, struck 2026-11-19 by the F03 / CL-847 fold below
+UNFOLDED_CL_BASELINE = 85   # 2026-11-19 by the F03 / CL-847 fold (A2, ledger addendum 1339; left since the pin 2cf0838: CL-847; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5a49a5a
+UNFOLDED_CL_VAULT = "5a49a5a823cf6b3e2a90c17aa0955e57c16467cf"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2680,6 +2682,7 @@ FOLDED_CL_IDS = frozenset({
     "846",    # FOLDED_DONE - one fold for every screening-register reader (F03, 7ea41e2b)
     "850",    # FOLDED_DONE - ISUS screened as the fund it is, RULED A (F03, 60976f11, addendum 1339)
     "854",    # FOLDED_DONE - the duplicate of CL-850 (F03, 60976f11)
+    "847",    # FOLDED_DONE - screening held after admission, at T1 and T2 (F03, ff3c4d5d, 81b88df9)
     "762",    # FOLDED_DONE - the delay sweep measured at judgement, recorded as a curve (F196, 5e4da2a3, 3cb57456)
     "766",    # FOLDED_DONE - the D1 gate reads its reader's own size (F06, ce8f4586)
     "743",    # FOLDED_DONE - CL-693 closed on its first read, R-CL693-1 corrected (F173, addendum 1329)

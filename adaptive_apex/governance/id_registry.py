@@ -3021,6 +3021,9 @@ CL_DISPOSITION: dict = {
     "846": FOLDED_DONE,
     "850": FOLDED_DONE,
     "854": FOLDED_DONE,
+    # F03 (2026-11-19, A2): CL-847 screening held after admission, at T1 paper (887931dc, ff3c4d5d; ledger
+    # addendum 1339) and at T2 (81b88df9); vault 5a49a5a
+    "847": FOLDED_DONE,
     # F196 (2026-11-19, A5): CL-762 the delay sweep MEASURED at judgement and recorded in F28 as a curve
     # (5e4da2a3); the dial curve-only after the four-step redo (3cb57456; ledger addendum 1335; vault c4dc7d4b)
     "762": FOLDED_DONE,
