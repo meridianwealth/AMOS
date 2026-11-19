@@ -107672,3 +107672,27 @@ LEFTOVERS:
 - the T2 gate's measured-spread and first-tradable-price conditions are not started `CL-814`
 - MSCI against AAOIFI on the ratio denominators is DR02's question and is not claimed by any option `LIMIT — Hussain's DR02`
 FILES. `adaptive_apex/compliance/instrument_screening.py`, `adaptive_apex/research/screening_stage.py`, `scripts/build_authority_dossiers.py`, `tests/test_cl846_one_screening_fold.py` (7ea41e2b). `adaptive_apex/testing/forward_holds.py`, `tests/test_cl847_holds_after_admission.py` (887931dc). `scripts/t1_paper_run.py` and that test again (ff3c4d5d). `tests/test_cl850_isus_screened_as_its_own_fund.py` and `instrument_screening.py` again (60976f11). `research/R-F03-screening-readers.md`, `scripts/measure_cl850_isus_options.py`, `scripts/mc_cl850_isus_options.py`, `research/data/R-CL850/` (9d332a82, bdac416a, 06b2cf79, 223fcc88, 7029105a, b07ccf66, 82f64a77, eac7656a). `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 1340 — F118 / CL-860 FIXED: the release gate's compared suite runs every test of both sides under F140's per-test deadline, and names a test it cut (session A7, worktree wt-A7, 2026-11-19)
+
+**The gap (R3), named before the build.** The release gate had no bound on one test's time. `suite_compare.run_compared` loaded only the network and store guards, and `tools/release.py` `run_suite` loaded nothing, so one looping test held `release.py build` indefinitely. A4 measured it on r20261118-9af1181's BASE run: one worker at 9,709 CPU-seconds (about 2.7 h) against a 1,390 s suite, killed by pid, and the test was never named. F140's `test_deadline` existed, but only the close loaded it.
+
+**Built (784e31aa):**
+- `adaptive_apex/governance/suite_compare.py`: `run_compared(..., deadline=True)` supplies the plugin to BOTH sides the way it supplies the guards: `test_deadline.with_plugin_path` and `-p amos_test_deadline`. The base side is an older commit that may not carry the plugin. `run_side` keeps faulthandler's dump (`deadline_dump`), and `runs[side]` carries it.
+- `tools/release.py` `run_suite`: the pool and the serial tail both load the plugin.
+- `adaptive_apex/governance/pytest_plugins/amos_test_deadline.py`: the dump goes to a duplicate of fd 2 taken when `-p` imports the module, which is before pytest's fd capture starts. Measured: with the gate wired and the old plugin, a serial run cut at 5.7 s printed no stack, because fd capture held fd 2 and the `_exit` discarded it. The close path had the same loss. Its xdist plant still passed because xdist names a crashed test.
+
+**What the mechanism does that the check does not require:** it bounds the base side, whose code predates the plugin. It keeps the stack of the cut test in the record. It repairs the dump on the close path as well.
+
+**Basis (R1):** DEADLINE_S is F140's 3,600 s, reused, with its stated basis: 4.5x the slowest test measured, 795.6 s (`test_deadline.py`). There is no new number in a decision path.
+
+**Proof:** plants in `tests/test_cl860_release_suite_deadline.py` were RED on HEAD 7dc858f4 (base side ran into a 150 s bound uncut; `deadline` parameter absent). After: 4 of 4. In the xdist plant, the looping base test reads in `blind_spot`. The twin is two healthy trees with no `adaptive_apex` that load the plugin and read PASS. S2: the new file has 4 nodes, and `tests/test_close_test_deadline.py` 4 collected, 4 passed before and after. Focused (cl860, suite_compare, close_test_deadline, release_*, cl537, cl756, f118_release_stdout): 169 collected, 169 passed. A first run under `-n 8` read 3 `PermissionError` errors on a release env rename in a shared basetemp; it was clean on a fresh basetemp, so ENV.
+
+**Research:** `research/R-CL860-release-suite-deadline.md`. Graded A: the Python docs (faulthandler), the pytest docs (fd capture) and the pytest-xdist docs (worker crash). Graded B, against: pytest-timeout, not taken (a dependency; F140 chose the standard library). **Agreement:** code, vault and research agree on the gap; the plugin's docstring and the research disagreed on whether the dump reaches stderr, and the research was right.
+
+**Learn (step 23):** a human found this (A4, by watching a build). CL-860 is the second hang of this shape after F140, so the class is "a long-running estate pytest without the deadline". The other estate callers of pytest under subprocess were read on 2026-11-19. `sealed_suite.py` (the promotion's stage 1) is bounded by a whole-lane `timeout=3600`, which ends the lane but names no test. That is a weaker form, and it is sent to amos-assistant as a candidate, not logged as a fault. `tools/suite_time.py`, `tools/known_failures.py`, `scripts/fix_loop.py` and the rest run at a terminal or under one of those bounds.
+
+RULINGS: none. This is an engineering fix to release tooling, inside the delegation interval, and it reuses a ruled mechanism and its figure.
+
+FILES. `adaptive_apex/governance/suite_compare.py`, `tools/release.py`, `adaptive_apex/governance/pytest_plugins/amos_test_deadline.py`, `tests/test_cl860_release_suite_deadline.py` (784e31aa), `research/R-CL860-release-suite-deadline.md`, `MILESTONE_LEDGER.md` (this addendum).
