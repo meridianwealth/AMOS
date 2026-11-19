@@ -63,3 +63,15 @@ cluster's row, so it is reported to amos-assistant and not touched here.
 
 **Agreement (replaces the line above):** code, tests, git's record and the committed vault agree that
 CL-289 is fixed and folded. Only the vault working copy disagreed, as stale residue.
+
+## Dated addition, 2026-11-19 (A5, at amos-assistant's relay of CL-863's R-24 (c) census): the source leg and the Agreement line in the checker's form
+
+The note above had no graded source row. Its corrected agreement was spelled "Agreement (replaces the line above):", which the R-24 (c) reader does not take as an agreement line. Nothing above is changed.
+
+| Grade | Source | Finding | Scope |
+|---|---|---|---|
+| B | CPython 3.14 `Lib/importlib/_bootstrap_external.py`, `_write_atomic`. Primary code, read 2026-11-19 on this machine's interpreter. Self-published by the Python Software Foundation, which sells nothing; graded B because it is code, not a peer-reviewed or replicated study. | `path_tmp = f'{path}.{id(path)}'` is opened `O_EXCL`, written, then `_os.replace(path_tmp, path)`. A bytecode write therefore first creates `<name>.pyc.<id>`, the exact shape the fence's exemption admits, and the strict-mode plant of cf3a9a79 exercises it. | CPython's source loader on this interpreter; another implementation's cache write is not covered |
+
+The simulation leg is not applicable: no figure moves in a recording act.
+
+**Agreement:** the code (`write_fence._bytecode_write`), the tests (33 collected, 33 passed, measured 2026-11-18), git's record (cf3a9a79, and the vault's e5f5803 FOLDED) and the primary source (CPython's `_write_atomic` writes `<name>.pyc.<id>`) agree that CL-289 is fixed and folded. Only the shared vault working copy disagreed, and it was stale residue.
