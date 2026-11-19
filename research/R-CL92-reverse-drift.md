@@ -79,3 +79,30 @@ uncited direction open) and the measurement agree that uncited contradiction is 
 DISAGREE on the cure: the traceability literature splits between declared links (Gotel 1994) and
 recovered links (Antoniol 2002), and the measurement (3 named, 1 colliding) favours declared links for
 the ~7 real figures. Not settled until the sources are read in full.
+
+## Research, second pass (2026-11-19, research leg; SUPERSEDES the first pass's grades)
+
+*Dated correction, 2026-11-19 (A8):* the first-pass table above graded three papers A from prior
+knowledge. The research leg could NOT reach their full text (PDFs unrenderable on this machine; the
+TSE abstract is null on Semantic Scholar), so none is graded A: the three A grades in the first-pass table
+above are WITHDRAWN (left as written, superseded by this table). No quote from them is verbatim.
+
+| Grade | Source | Depth | Finding | Bearing |
+|---|---|---|---|---|
+| E | Gotel & Finkelstein (1994), ICRE, doi 10.1109/ICRE.1994.292398 | abstract (paraphrase) | 100+ practitioners: most trace problems are PRE-specification (where a requirement came from) | a ruling's figure-to-code link is that kind; not leaned on until read |
+| C | Cleland-Huang et al. (2014), FOSE, doi 10.1145/2593882.2593891 | abstract | an invited roadmap: tracing is ad hoc and after the fact; IR is the main recovery route | context only |
+| — | Antoniol et al. (2002), TSE 28(10) | NOT REACHED | precision and recall UNSOURCED | not used |
+| B (light review; sells nothing) — **argues against recovery** | Zhao et al., in "Grand Challenges of Traceability: The Next Ten Years" (2017), arXiv:1710.03129 | full text (first 100k of 153k chars) | verbatim: "acceptable recall levels above 90% can often only be achieved at extremely low levels of precision" | recovery by name/text at small N yields false links, as series_clock.ALPHA did |
+| B (same volume) | Rahimi & Cleland-Huang, same volume | full text | verbatim: "the quality of existing trace links ... can dramatically degrade over time as the system evolves" | a declared table must be re-verified nightly in both directions |
+| B (single study, venue unconfirmed) | Florez, Moreno, Zhang, Wei & Marcus, arXiv:2107.04720, data-constraint implementations in Java | full text (first 100k of 119k chars) | 187 constraints in 8 systems; 71 of 159 (44%) enforced in more than one statement | one ruled figure may live at several sites: a binding is one-to-MANY |
+| B (single study) | Mills, Escobar-Avila & Haiduc, arXiv:1807.06684 | full text | link-repair classifier: precision 74.70%, recall 76.00% over 32,616 candidates | a repaired link is wrong ~1 time in 4: at ~7 figures, not a grader |
+| C, worth pre-registering (E) | Schlathölter, "ReqToCode", arXiv:2603.13999 (2026) | abstract | requirement ids embedded in code, checked at build time | the declared-table design; E: test whether a declared table catches a contradiction name-matching misses |
+
+No source measures number-to-number agreement between a ruling and code, or a register of this size
+(searched; the leg's query list is in its report). At ~7 figures one false link is ~14% of the set.
+
+**Agreement:** the measurement (3 named, 1 colliding) and the only full-text sources (Zhao 2017 on
+precision at high recall; Rahimi & Cleland-Huang on decay; Florez 2021 on one-to-many) agree on a
+DECLARED, one-to-many binding of ruled figure to code sites, verified both ways nightly, over
+recovered links. They disagree with nothing measured; the A-grade literature that would decide it was
+not reachable, so the design rests on B and our own measurement, and says so.
