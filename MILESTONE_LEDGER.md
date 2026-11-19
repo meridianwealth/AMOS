@@ -108437,6 +108437,10 @@ The four asks are before Hussain through amos-assistant, one at a time. This add
 
 FILES. `research/R-F14-lookahead-latency.md`; `research/measure_f14_latency_arrival.py`; `research/measure_f14_latency_exposure.py`; `research/measure_f14_latency_refined.py`; `scripts/mc_f14_lookahead_latency.py`; `artifacts/f14_latency_arrival.json`; `artifacts/f14_latency_exposure.json`; `artifacts/f14_latency_refined.json`; `artifacts/mc_f14_lookahead_latency_fixed.json`; `artifacts/mc_f14_lookahead_latency_fresh.json`; `artifacts/mc_f14_lookahead_latency_plant.json`; `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note, 2026-11-19 (session A11, worktree wt-A11), under addendum 1354:* 1354 landed without a RULINGS seam, with the stager's incomplete flag, because no ruling had been given. `tests/test_done_index.py` requires a line-anchored seam on every addendum, so the seam is written here. The step skipped was reading who CONSUMES the seam (R4 step 4) before landing without it.
+
+RULINGS: none yet. R-F14L-1 to R-F14L-4 are asked and await Hussain; each is recorded when it is given.
+
 ## Addendum 1355 — F29-RESTATED-CACHES#3 handed with NOTHING TO BUILD: its one "open" row, CL-292, is FIXED and folded at HEAD and read OPEN only in the vault working copy, a month-old residue; the line restored to HEAD's bytes, and the mechanism that turned the residue into a hand logged as CL-890 (K05, F160) (session A3, worktree wt-A3; 2026-11-19)
 
 **Asked for.** The dispatcher handed F29-RESTATED-CACHES to A3 at A3's F176 close submit (F176-20261119T160456Z-291), batch B-7 (Hussain, 2026-11-19: "yes"), with rows ['CL-292'].
