@@ -107762,3 +107762,5 @@ LEFTOVERS:
 - CL-676 follows, as handed `CL-676`
 
 FILES. `tools/close_queue.py`; `adaptive_apex/governance/close_queue.py`; `tests/test_cl861_close_pin_and_machine_stop.py` (new); `tests/test_cl673_rerun_pin_and_env.py` (four functions); `scripts/mc_cl861_close_pin_and_machine_stop.py` (new); `artifacts/cl861_close_pin/mc_cl861_2026-11-19.json` (new); `research/R-CL861-first-run-pin-and-machine-stop.md` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-862 door lines, landed alone at 4c5dd821 so the door files could be released to the door rows waiting on them; vault row 29c7eb1); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1341, 2026-11-19 (session A9, F140):* the build landed at c23ed1dd. The vault register Status cells landed at 91dc87b: CL-861 and CL-862 FIXED by c23ed1dd, and CL-857 FIXED by 8191102b (A6's F74 / CL-855), checked here at HEAD. Ledger only; no tests run for this note.
