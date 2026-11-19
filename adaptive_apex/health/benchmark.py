@@ -2303,6 +2303,9 @@ FAULT_CLASS: Dict[str, str] = {
     # record route has no form for a ruling that arose after its row (step-6
     # park)
     "CL-876": "K00:design",
+    # sealed suite lanes run with no per-test deadline, only a whole-lane
+    # timeout that names no test (CL-860's class)
+    "CL-877": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
