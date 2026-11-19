@@ -2443,8 +2443,11 @@ def _write_births(live: str, dest: str) -> None:
                 out[rel] = _birth_day(os.stat(os.path.join(live, rel)))
             except OSError:
                 continue           # gone from the live tree since it was copied: no birth to carry
-    with open(os.path.join(dest, ESTATE_BIRTHS), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(out, fh, sort_keys=True, indent=0)
+    # CL-871 follow-up (F98's rule, tests/test_f98_store_writes.py): written whole and kill-safe through the
+    # one durable writer, never opened "w" in place (911bec74 did, an S1 red on the loop store census)
+    from adaptive_apex.runtime import durable_replace as DR
+    DR.write_bytes(os.path.join(dest, ESTATE_BIRTHS),
+                   (json.dumps(out, sort_keys=True, indent=0) + "\n").encode("utf-8"))
 
 
 def estate_births(root: str) -> Dict[str, str]:
