@@ -107536,6 +107536,14 @@ FILES. `adaptive_apex/research/delay_sweep.py` (new); `adaptive_apex/research/cr
 
 RULINGS: R-CL762-1 (curve only), R-CL762-2 (K stays 10, 24 on 1h unmeasured) and R-CL762-3 (moot) are with amos-assistant for Hussain, re-sent after the redo.
 
+**F196's LEFTOVERS** (A5, 2026-11-19, after the fold 9e9a0603).
+
+LEFTOVERS: the decay monitor still has no delay dial to compare a fade against, because the dial records None under curve only — `LIMIT — no reading of one strategy's curve is reliable at 17 to 264 trips (c827779e), and a pooled family dial is a new mechanism with its own four steps, not built`
+LEFTOVERS: curve only, K 10 and no censored bound are provisionals in force — `LIMIT — in force at amos-assistant's GO as the pre-registered consequence, re-sent to Hussain as R-CL762-1, R-CL762-2 and R-CL762-3`
+LEFTOVERS: the 1h sweep length of 24 bars is unmeasured — `LIMIT — no T1 strategy is intraday, so no store could break it`
+LEFTOVERS: both CL-762 gates read red by design — `LIMIT — mc_cl762_redo pins the judged blob a6a76e09 and mc_cl762_delay_sweep records the superseded reading, neither edited`
+LEFTOVERS: on a station the sweep walks the cited grid point, not the averaged position — `LIMIT — named on the row as object_note`
+
 ## Addendum 1336 — F192-LEDGER-NUL-BYTE BUILT: the commit route refuses a raw control byte a commit ADDS to a text record, the append-only classifier keeps the one ruled byte-only rewrite, and the ledger's NUL of addendum 1241 is rewritten to its escape; CL-736, CL-866, CL-867 (session A15, worktree wt-A15, 2026-11-19)
 
 **Asked for.** CL-736 RULED by Hussain, *"yes"* (the dated note "CL-736 RULED" under addendum 1255): rewrite the one raw 0x00 byte of addendum 1241 (3077a2e2, line 102760) to its four-character escape, every other byte kept; the build owes (1) a commit-route guard, (2) one narrow stager allowance, (3) the rewrite applied through it, (4) the same two bytes in the vault's CL-736 row. Cluster handed from batch B-7 (Hussain, "yes"). The note is `research/R-F192-ledger-nul-byte.md`.
