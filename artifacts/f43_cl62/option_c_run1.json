@@ -1,0 +1,676 @@
+{
+ "run_on": "2026-11-19",
+ "leg1_today_fetches": {
+  "files": 17,
+  "fetched_today_kst": 11,
+  "o1_and_c_differ": 0,
+  "rows": [
+   {
+    "file": "000270_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:34:29.070447+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "000270_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:15.521596+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "000660_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:35:05.724184+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "000660_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:16.865152+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "005930_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:35:45.168485+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "009150_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:36:18.525435+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "009540_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:37:17.954100+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "009540_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:18.507911+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "012330_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:37:53.956277+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "012330_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:19.879677+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "028260_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:39:02.607318+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "068270_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:39:39.758059+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "068270_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:21.210828+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "207940_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:44:05.369625+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "267260_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:47:09.264839+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "267260_KO_ohlcv.provenance.json",
+    "last": "2026-11-18",
+    "observed_kst": "2026-11-18T19:20:23.697167+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   },
+   {
+    "file": "373220_KO_daily.provenance.json",
+    "last": "2026-11-19",
+    "observed_kst": "2026-11-19T17:49:15.745713+09:00",
+    "basis": "UNDETERMINED",
+    "o1_and_c_differ": false
+   }
+  ]
+ },
+ "leg2_vendor_bars_on_csat": {
+  "rows": 74,
+  "shift_minutes_min": -60,
+  "shift_minutes_max": 0,
+  "csat_dates_seen": [
+   "2020-12-03",
+   "2021-11-18",
+   "2022-11-17",
+   "2023-11-16",
+   "2024-11-14",
+   "2025-11-13",
+   "2026-11-19"
+  ],
+  "detail": [
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000270_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "000660_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "005930_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "009150_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "009540_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "012330_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "028260_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "068270_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "207940_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2020-12-03",
+    "last_bar_kst": "14:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": -60.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2021-11-18",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "267260_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "373220_KO_1h.csv",
+    "csat": "2022-11-17",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "373220_KO_1h.csv",
+    "csat": "2023-11-16",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "373220_KO_1h.csv",
+    "csat": "2024-11-14",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "373220_KO_1h.csv",
+    "csat": "2025-11-13",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   },
+   {
+    "file": "373220_KO_1h.csv",
+    "csat": "2026-11-19",
+    "last_bar_kst": "15:00",
+    "ordinary_median_kst": "15:00",
+    "minutes_later_than_ordinary": 0.0
+   }
+  ]
+ },
+ "leg3_burden": {
+  "csat_dates_known": [
+   "2020-12-03",
+   "2021-11-18",
+   "2022-11-17",
+   "2023-11-16",
+   "2024-11-14",
+   "2025-11-13",
+   "2026-11-19"
+  ],
+  "per_year": 1,
+  "source": "Korean news, announced weeks ahead (C); no KRX rulebook clause found"
+ }
+}

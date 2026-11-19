@@ -407,3 +407,24 @@ Figures for seed 7; seeds 11 and 20261119 agree in every verdict.
   regains every closed `.KO` bar.
 - They DISAGREE on one named day, the CSAT. The simulation finds the risk there that the stores could
   not show, because no store fetch fell in that hour.
+
+### Step 3b — option (c) broken on our stores in its own commit (sent back by Hussain, 2026-11-19)
+
+(c) is "O1 plus a dated CSAT exception each year". It first appeared as a limit at step 3, so it is measured here.
+Script: `research/measure_f43_cl62_csat.py`. Artifact: `artifacts/f43_cl62/option_c_run1.json`.
+
+1. **What (c) changes on our 17 `.KO` files: nothing.**
+   - Today, 2026-11-19, is a CSAT day. 11 of the 17 files were fetched today, at 17:34–17:49 KST.
+   - **0 of 17** fell in the only window where O1 and (c) differ: after 15:30:30 KST and before 16:30:30 KST, on a CSAT date, with the fetch day's bar last.
+   - On our fetch times, (c) and O1 give identical answers.
+2. **The vendor's own bars do not show the shift the news reports.** Over every `.KO` 1h file and every CSAT date in the history (2020–2026, 74 file-days), the last bar of a CSAT day is the 15:00 KST bar, the same as an ordinary day's median. Three file-days on 2024-11-14 and all of 2020-12-03 end at 14:00. **None has a 16:00 bar.** That holds even today, fetched an hour after the reported 16:30 close.
+   - The C sources say the session ran to 16:30; our vendor's data never shows trading after 16:00 on those days.
+   - **R4 clause (a): two owners disagree, and the disagreement is the finding.** Either EODHD's `.KO` intraday does not carry the shifted hour, or the shift does not reach the bars we read. Either way, (c)'s yearly input (a news date, C) is contradicted by the one store we hold. It cannot be validated before use.
+3. **Maintenance:**
+   - One dated entry a year, sourced from news (C).
+   - No KRX rulebook clause was found.
+   - A missed year fails silently, and only for a fetch in that one hour.
+
+**Step 3 revisited: the recommendation does NOT move.** O1 stands. (c) adds a yearly C-graded input that our own vendor data contradicts, and on our stores it changes 0 of 17 answers. The CSAT limit carried with O1 is restated: the simulated risk (0.99 for a fetch in that hour) assumes the shift is real. Our vendor's bars do not show it, and our fetches land after 16:30 KST anyway.
+
+**Agreement:** stores and simulation agree (c) changes nothing on our fetches. The news (C) and the vendor's bars (D, ours) DISAGREE about the CSAT session. Recorded, not resolved: resolving it needs KRX's own notice, which was not found.
