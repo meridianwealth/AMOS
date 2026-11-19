@@ -882,3 +882,29 @@ the ask**. The pinned re-run below replaces them; its results come in a separate
 **The reading holds only if** the run-2 verdict on the registered seeds and on the new seeds is GREEN with
 every measure R-A, and every plant behaves as pre-registered. Otherwise the ask is re-written from the
 pinned results, whatever they say.
+
+## Pinned re-run, results (appended 2026-11-19 after the run, in its own commit; the pin is ae028ae7)
+
+Every invocation checked first that `git hash-object scripts/mc_cl743_final_read.py` equalled the pinned
+blob `f1ba27ab2b89990fe12644c17555e0aa1d9ff19d`. The log, with the blob stamped on each run:
+`artifacts/mc_cl743_final_read/pinned_runs_2026-11-19.log`.
+
+**Run 2** (record `pinned_run2_2026-11-19.json`, registered seeds 743 and 20261119 and new seeds 31415926
+and 27182818): **GREEN. Every measure reads R-A on all four seeds.**
+- **The registered seeds reproduce c87a2d73's record cell for cell.** The script is seeded and
+  deterministic, so this shows that record came from these bytes.
+- **On the new seeds, the decisive cells agree:**
+  - `handoff_check` at s = +0.5 hides a 15-point harm 0.973 and 0.975 of the time;
+  - `log_fault` at s = -0.5 reads false harm 0.22 and 0.24 of the time.
+- **Plants:** `--plant-pooled-baseline` HELD; `--plant-no-selection` HELD (all four READ (strict), which
+  reproduces run 1).
+
+**Run 1** (record `pinned_run1_2026-11-19.json`, seeds 743 and 20261119): **RED by rule 1**, the same eight
+overturns as 96c35bca. The reproduction check holds (0.775/0.075, 0.810/0.095).
+- **Plants:** `--plant-a4-world` RED, `--plant-no-reproduction` RED (rule 2 fails), as required.
+
+**The reading holds.** The recommendation R-CL743-1 (A) stands on the pinned results. They replace
+96c35bca and c87a2d73 as the evidence for the ask.
+
+**Agreement:** unchanged from the final Agreement above. The pinned re-run, on two seeds never used
+before, agrees with it on every verdict.
