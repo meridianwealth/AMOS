@@ -2300,6 +2300,17 @@ FAULT_CLASS: Dict[str, str] = {
     # the GICS exclusion map is keyed on a superseded taxonomy vintage
     # (pre-2023) and is still read against 2023 codes
     "CL-875": "K04",
+    # plant power line counts reversion families on TREND (owed only to trend
+    # families)
+    "CL-879": "K01",
+    # no matured forward outcome for rejected creation cells: H45 live false
+    # rejections unmeasurable
+    "CL-880": "K00:design",
+    # lens record unwritten: the drill never registers break tests, X24's
+    # rates never measurable
+    "CL-881": "K00:design",
+    # design — two owners of one rule disagree (outside-repair prediction)
+    "CL-882": "K00:design",
     # record route has no form for a ruling that arose after its row (step-6
     # park)
     "CL-876": "K00:design",

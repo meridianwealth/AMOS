@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -495,7 +495,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865", "874"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865"),
         founded_on=("12", "93", "94", "101", "103", "111"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
@@ -2324,6 +2324,42 @@ CLUSTERS = (
         files=("adaptive_apex/compliance/ratio_screen.py", "tests/test_instrument_screening.py"),
         tier=2,
         note="moved out of F194 at Hussain's yes (2026-11-19, relayed to amos-assistant by A10); logged by A10 through the door during CL-760; left unheld (pooled) under Hussain's standing pool-release yes",
+    ),
+    Cluster(
+        key="F230-REJECTED-CELL-OUTCOMES",
+        mechanism="no rejected creation cell is followed forward to a matured outcome, so no gate's false rejection on live cells can be measured",
+        rows=("880",),
+        founded_on=("880",),
+        files=("adaptive_apex/research/pit_replay.py",),
+        tier=2,
+        note="logged by A11 under F193 / CL-748: the planted half of H45 is wired there; this is the live half DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is overfitting validators unwired and the fixed 75/25 split; this is the absence of any forward outcome for a REJECTED cell, which no validator supplies; F184-FORWARD-EXPECTATION-BASIS: its mechanism is which backtest figure sets a PASS's forward expectation; this concerns cells that were refused and never go forward at all; F193-GATE-MEASUREMENT-UNCALLED: its mechanism is a built measurement with no caller, closed by wiring it to the plants; this needs a new outcome source that does not exist, a different mechanism and a design act.",
+    ),
+    Cluster(
+        key="F231-BREAKTEST-LENS-UNWRITTEN",
+        mechanism="the ratified break-test lens (X24) is measured from a record nothing writes: FIX_DRILL step 14 asks for a break test but not that its prescription, performance and catches be registered through breaktest_record.record, so the lens rates stay UNMEASURED",
+        rows=("881",),
+        founded_on=("881",),
+        files=("FIX_DRILL.md", "adaptive_apex/research/breaktest_record.py"),
+        tier=2,
+        note="logged by amos-assistant 2026-11-19 from A11's F193 / CL-748 draft f3 (DRILL-14); needs Hussain's ruling (a) require registration at step 14, (b) withdraw the lens to the fixed list, (c) leave it UNMEASURED; released to the pool under the standing release DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 is the release gate's compared suite; it shares only FIX_DRILL.md, and this is the break-test record nothing writes; F139-SUITE-TIME-ONE-RUNNER: F139 is which tests a build owes and how they run; this is the break-test lens record, not the suite; F140-CLOSE-COST: F140 is the close queue's cost; this is a drill step's missing registration of break tests.",
+    ),
+    Cluster(
+        key="F219-OUTSIDE-REPAIR-PREDICTION",
+        mechanism="the scenario-change record states its rule for changes outside repair two ways",
+        rows=("882",),
+        founded_on=("882",),
+        files=("adaptive_apex/scenarios/change_ordering.py", "adaptive_apex/scenarios/scenario_changes.py", "tests/test_scenario_changes.py"),
+        tier=3,
+        note="found by F72 / CL-798, addendum 1331; logged by amos-assistant for A12 and released to the pool under Hussain's standing release",
+    ),
+    Cluster(
+        key="F232-COMMIT-STARVATION",
+        mechanism="the commit route refuses any landing whose working line moved during its own ~70-85 s check cycle, so under concurrent landings a long commit (a ledger addendum) is overtaken every try and starves; no turn, queue or lock orders landings, and a hold sent by message cannot stop a retry loop already in flight",
+        rows=("874",),
+        founded_on=("874",),
+        files=("adaptive_apex/governance/safe_commit.py", "tools/safe_commit.py"),
+        tier=1,
+        note="moved out of F21-GOVERNANCE-TOOLING by amos-assistant 2026-11-19 at Hussain's word (\"you hand 874 to a session to fix\"): F21's hand (A5) has its close queued, and CL-874 is its own mechanism. Measured today: A3 ~25 lost races since 12:15Z, A9 18, A8 15, A10 4, A11 three addendum numbers; three exclusive windows breached by in-flight retry loops",
     ),
 )
 
