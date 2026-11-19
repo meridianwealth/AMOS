@@ -125,6 +125,25 @@ def live_open_rows() -> set:
     return _tools_module("fold_clusters").open_rows()
 
 
+def noted_rows(cluster: str, live: set, repo=None) -> set:
+    """F140 / CL-676 (RULED 1493bd2b: "the close runner folds a PASSED cluster"): the open rows of `live` that the
+    cluster's committed fold note disposes, with no refusal, and whose register Status cell no longer reads OPEN.
+    The close counts them as folded, so a cluster can PASS before its fold; the close runner then applies the note
+    (`fold_runner`). Without this, checks R and B refused every close whose rows were not yet hand-folded, and the
+    runner's fold could never fire. A row whose Status still reads OPEN is never counted: a note records a fold, the
+    cell says whether the row is finished (CL-770)."""
+    from adaptive_apex.governance import fold_note as FN
+    try:
+        note, why = FN.check(cluster, root=repo or REPO)
+        if note is None or why:
+            return set()
+        fc = _tools_module("fold_clusters")
+        open_cell = {i.local for i in fc._index(None).issuances if i.prefix == "CL" and fc.status_reads_open(i)}
+    except Exception:                                           # noqa: BLE001 - no note read: nothing is counted
+        return set()
+    return {r for r in live if r in note.dispositions and r not in open_cell}
+
+
 def git(*args, repo: Path = REPO) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
                           text=True, encoding="utf-8", errors="replace")
@@ -2030,6 +2049,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         out["missing"] = [f"no cluster {cluster!r} on the board"]
         return out
     live = open_rows if open_rows is not None else live_open_rows()
+    if open_rows is None:                                       # CL-676: a committed fold note's rows count folded
+        live = set(live) - noted_rows(cluster, set(live), repo)
     if done is None:
         done = {k for k, cc in clusters.items() if cc.rows and all(r not in live for r in cc.rows)}
     legs: dict = {}

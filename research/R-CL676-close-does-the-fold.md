@@ -349,3 +349,23 @@ Anything else under that name is REFUSED with the clause named. No other refusal
   runner and its children admitted; a path outside the two files; the route's dispatch; the live reading refusing
   this test process.
 - All of them are RED on HEAD: the modules and names are absent.
+
+## The glue the runner needed: a close counts its note's rows (session A9, 2026-11-19, after 625d7684)
+
+**Found by running it.** A pre-check of F140's own close (`tools/handoff_check.py F140-CLOSE-COST --no-tests`) read
+"BAD R open row(s) ..." and "BAD B the board does not read the cluster DONE". Checks R and B count every row without
+a disposition as open (`fold_clusters.open_rows`). The runner folds only AFTER a close is written CLOSED. So, as
+built at 625d7684, no close could pass before a hand fold, and the runner's fold could never fire. That is a gap in
+step 3, not in the checks. The checks are unchanged (R3: nothing about the check moves to accommodate the build).
+
+**Built:** `handoff_check.noted_rows`. It returns the open rows the cluster's committed fold note disposes, with no
+refusal from `fold_note.check`, and whose register Status cell no longer reads OPEN. `verify` subtracts them from the
+live open rows, only when it reads the live rows itself. A row whose cell still reads OPEN is never counted (CL-770:
+the note records a fold, the cell says the row is finished). A refused or absent note counts nothing. This is the
+ruling's own word: "the close runner folds a PASSED cluster".
+
+**Proof:** `tests/test_cl676_close_counts_the_note.py`, 6 tests.
+
+**First use:** F140's own fold note (`adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json`). It disposes the
+eight finished rows (CL-676, 689, 706, 720, 731, 857, 861, 862) as DONE. CL-837 is unbuilt and CL-878 is moving
+out, so neither is in it.

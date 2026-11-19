@@ -108235,3 +108235,51 @@ LEFTOVERS: a session that wants an exclusive window (A9's CL-676, A1's slot toda
 LEFTOVERS: sessions running an older checkout of tools/safe_commit.py (the shared tree's uncommitted copy, or a worktree not yet synced) do not take the turn until they sync, and their landings can still move the line under a turn holder, which then refuses naming an outside mover — `LIMIT — every worktree syncs before it builds, so this closes as trees sync`
 
 FILES. Build commit 953d53cf, pre-registration 1bc0c13b. `adaptive_apex/governance/landing_turn.py` (new), `adaptive_apex/governance/safe_commit.py` (`plan`, `lost_lines`), `adaptive_apex/governance/commit_guard.py` (`census_regressions`), `tools/safe_commit.py` (`main`, `_land`), `scripts/mc_cl874_landing_turn.py` (new), `tests/test_cl874_landing_turn.py` (new), `research/R-CL874-commit-starvation.md` (new)
+
+## Addendum 1351 — F140 / CL-676: the glue the close runner needed, and F140's own fold note. A close counts the rows its committed fold note disposes as folded, so a cluster can PASS before its fold and the runner then applies the note (session A9, worktree wt-A9; 2026-11-19)
+
+**Found by running it (step 23).**
+- Pre-checking F140's own close after 625d7684 (addendum 1348) read "BAD R open row(s) ..." and "BAD B the board does not read the cluster DONE".
+- Checks R and B count every row without a disposition as open, and the runner folds only after CLOSED. So, as landed at 625d7684, no close could pass before a hand fold, and the runner's fold could never fire.
+- The skipped step is 13's last clause: the simulation did not check the scenario the ruling names (a PASSED cluster reaching the runner) end to end through the close.
+
+**Gap (R3).** No reading of the record let a cluster with a committed fold note pass its close. Without one, every close needed the hand fold CL-676 removes.
+
+**Built.** `adaptive_apex/governance/handoff_check.py` `noted_rows`: the open rows the cluster's committed fold note disposes (no refusal from `fold_note.check`) whose register Status cell no longer reads OPEN. `verify` subtracts them from the live open rows, only when it reads those itself.
+- A row whose cell reads OPEN is never counted (CL-770).
+- A refused, absent or unreadable note counts nothing.
+- Checks R and B are unchanged; only their input now carries the note.
+- **What it does that no check requires:** it makes the ruling's own sequence possible (PASS, then fold) without weakening R. A note cannot pass a row whose register cell is unfinished.
+
+**F140's fold note, the mechanism's first use.** `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json` disposes eight rows as DONE:
+- CL-676 (steps 1 to 4: addenda 1283, 1348 and this one);
+- CL-689 (1222, 1227);
+- CL-706 (1248);
+- CL-720 (1222);
+- CL-731 (1233, 1236);
+- CL-857 (FIXED by A6's 8191102b);
+- CL-861 and CL-862 (1341).
+
+`fold_note.check` reads no refusal. CL-837 and CL-878 are moved to their own clusters by amos-assistant, so neither is in the note.
+
+**Proof.** `tests/test_cl676_close_counts_the_note.py`: new, 7 collected, 7 passed. It covers the noted rows, an OPEN cell never counted, a refused or absent note, a failing reader, the wiring, and the never-applied note named by `fold_runner.unapplied`.
+
+**Focused** (`tools/suite_time.py focused --run -n 12`, test-select-4 direct, 31 files): 610 collected, 610 passed.
+
+**PROVISIONAL (addendum 718), self-resolved and in force until Hussain confirms it.** amos-assistant routed it this way because the glue changes what checks R and B ACCEPT: a row counts as folded on a committed, unrefused fold note plus a register cell that no longer reads OPEN. R3 forbids changing a check to accommodate a build.
+- **The gap:** under 1493bd2b's own sequence (PASS, then the runner folds), no close could pass, so the ruled mechanism could never fire.
+- **What it does beyond the check:** R and B keep their criterion, every listed row folded. The input now also counts a fold that is committed and pending application. It never counts a row whose cell reads OPEN, or a note `fold_note.check` refuses.
+- **The failures it could hide, each broken:**
+  - (a) A refused or unreadable note: it counts nothing (`test_a_refused_or_absent_note_counts_nothing`, `test_a_reader_that_fails_counts_nothing`).
+  - (b) A note that passes a close and is never applied after CLOSED: its rows stay out of `CL_DISPOSITION`, and `fold_runner.unapplied` names the cluster until they land (`test_a_note_that_passed_a_close_and_was_never_applied_is_named_until_it_lands`). LIMIT: the runner does not print it yet. The health line that reads it is addendum 1348's LEFTOVER, so a never-applied fold is visible on demand, not yet by alarm.
+  - (c) A cell set FIXED by mistake: not caught here. It is the SAME exposure check R already has today, since CL-770 reads the cell, and the note adds no new way to reach it.
+
+**Break test:** `tests/test_cl676_close_counts_the_note.py`, 7 of 7 passed, with the plants for (a) and (b) above. Recommendation: confirm. Without it, 1493bd2b's runner cannot fold any cluster.
+
+RULINGS: the PROVISIONAL above, routed by amos-assistant to Hussain. CL-837 and CL-878 are moved out of F140 by amos-assistant, so F140 closes on its eight rows.
+
+LEFTOVERS:
+- the runner does not print fold_runner.unapplied yet, so a never-applied fold is visible on demand, not by alarm `CL-676`
+- the vault Status cells of CL-676, 689, 706, 720 and 731 read OPEN until this addendum's vault commit `LIMIT — written right after this landing`
+
+FILES. `adaptive_apex/governance/handoff_check.py`; `tests/test_cl676_close_counts_the_note.py` (new); `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json` (new); `research/R-CL676-close-does-the-fold.md` (the glue section); `MILESTONE_LEDGER.md` (this addendum).
