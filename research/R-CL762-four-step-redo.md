@@ -185,3 +185,37 @@ not here.
 **The first attempt's simulation worlds were not calibrated to these stores.** Its σ = 0.01 per bar at
 c0 ≈ 97 bps per trip gave c0/se0 near 2. Here c0/se0 runs from 1.7 (AMD ma_cross) to 5.1 (MXNZAR stretch), median
 about 2.5, and the cost is 12 to 88 bps. A fresh pre-registration must draw its worlds from these figures.
+
+## Step 2 — the sources, read in full and graded
+
+**What was read.** Read IN FULL from text extractions of the PDFs (pypdf, 2026-11-19), every page, by a research leg. Extraction defects are stated per paper below. Heston, Korajczyk & Sadka (arXiv 1005.3535) was read in full in the first attempt and is carried as it stands.
+
+**Grading caveat.** "A" means peer-reviewed as attested in each file. Replication was not checked in this run.
+
+| Grade | Source, depth, scope | Verbatim (page of the file / printed) | Bears on |
+|---|---|---|---|
+| A | Lo (2002), "The Statistics of Sharpe Ratios", FAJ 58(4). FULL text; the equations are garbled in extraction and the prose and Tables 1-4 are readable. Monthly mutual funds and hedge funds, 1963-2000. Lo was CSO of AlphaSimplex, which funded the work. | "can yield Sharpe ratios that are considerably smaller (in the case of positive serial correlation) or larger (in the case of negative serial correlation)" (p.2 / FAJ 37); "unless there is significant serial correlation in return series Rt, the robust Sharpe ratio estimator should not be used" (p.7 / FAJ 42) | which way the iid se errs |
+| A | Huang, Li, Wang & Zhou (2020), "Time series momentum: Is it there?", JFE 135(3) (the published version). FULL text; the figures' axes are unreadable. 55 futures and forwards, monthly, 1985-2015. | "asset-by-asset time series regressions reveal little evidence of TSM ... While the t-statistic in a pooled regression appears large, it is not statistically reliable" (p.1 / 774); "there is no guarantee that pooling the data will help" (p.13 / 786) | per-asset noise; the contrary source |
+| A | Ledoit & Wolf, "Robust performance hypothesis testing with the Sharpe ratio" (IEW WP 320, 2008; JEF 15(5), the publication not checked in the file). FULL text; the matrices are partly garbled. Simulation at T = 120; the only autocorrelated processes are AR(1) with phi = +0.2. Ledoit's affiliation is listed as Credit Suisse proprietary trading. | "such HAC inference is often liberal when samples sizes are small to moderate ... confidence intervals tend to undercover" (p.6 / 5); "We therefore recommend to always use the bootstrap method for time series data" (p.8 / 7) | paired differences; small-sample HAC |
+| A | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting" (2015). FULL text; the figures are images and were not extracted. The authors promote their own PBO statistic. | "a 5% false positive probability only holds when we apply the test exactly once. However, we are applying the test on the same data multiple times" (pp.3-4); "Hiding trials will lead to an underestimation of the overfit" (p.24) | re-reading one history; a reading chosen after looking |
+| NOT USED | Moskowitz, Ooi & Pedersen (2012); Lehmann (1990); Kaul & Nimalendran (1990); Ang & Bekaert (2007; cited inside HLWZ); Concretum (B); CXO / Scholtus & van Dijk (B); HackerNoon (C) | read at abstract depth or second-hand only, so nothing below rests on them | — |
+
+### What the full texts change against step 1 and the first attempt
+
+1. **The first attempt's limitation, "the iid se understates under overlapping holds (Lo 2002)", is withdrawn as stated.** It was written from Lo's abstract.
+   - **For it:** Lo's full text gives the DIRECTION. iid understates under POSITIVE serial correlation and overstates under negative. Our step-1 ratio (median 0.91) is what weak or negative dependence produces, where iid is, if anything, conservative.
+   - **Against it:** Ledoit & Wolf warn that HAC is liberal at small T. A Newey-West variance from few round trips is biased LOW, which would also pull the ratio under 1.
+   - **Reconciled reading:** on our stores the iid se is NOT SHOWN to be understated, and NOT SHOWN to be adequate either. The question stays open: *"not established either way"*, measured, with the bias of the measuring tool named.
+2. **The curve's points are PAIRED, not independent (Ledoit & Wolf: the variance of a difference carries the cross-covariance).** Delay k and delay 0 re-time the same trades over the same history.
+   - Read this way, a per-point se says how uncertain the LEVEL is. It says much less about the DROP from k = 0 to k, which is what "delay" means.
+   - **This is the deepest break of O1 (the lower band):** it subtracts a LEVEL uncertainty and reads the result as a DELAY. That is why ATEYY's band crossing (0.36) sits so far from its point crossing (8.4).
+   - It also explains O3's stability in step 1. Pooling adjacent points uses the pairing, because neighbours move together.
+3. **A first crossing over K + 1 points is a minimum over many looks.**
+   - The research leg infers this; none of the four papers tests it.
+   - It is consistent with Bailey et al. on re-reading one history. A raw first crossing (O2) is biased EARLY by noise as K grows. A pooled reading (O3) is less exposed.
+4. **Per-asset evidence is noisy (Huang et al., the contrary source, read in full).**
+   - A per-strategy scalar may sit inside its noise.
+   - **For the consumer this argues for carrying the uncertainty beside the dial**, not for dropping the dial. `attribute` needs a number; the record can say how sure it is.
+5. **Choosing the reading after the curves were seen is a selection (Bailey et al.).**
+   - The first attempt compared three readings, then chose one. Those three are now counted trials.
+   - Step 3's recommendation is made on grounds that are stated BEFORE the fresh pre-registration. Every reading compared in step 4 is named there in advance; none is added after.
