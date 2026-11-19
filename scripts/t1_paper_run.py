@@ -46,6 +46,11 @@ from adaptive_apex.testing.forward_series import (            # noqa: E402
     consumable, record_consumed as _fsx_record_consumed)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
+#: F03 / CL-847: the root the screening hold reads (register and universe), as
+#: `scripts/t2_live_run.SCREENING_ROOT` (a plant points it at its own world;
+#: live, the repository). Before it the hold read `REPO`, so a test that moved
+#: `REPO` to a bare world raised on the missing hand universe file.
+SCREENING_ROOT = REPO
 STATE = REPO / "data" / "tester" / "t1_state.jsonl"
 TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
 #: ~~BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"~~ — the workbook is retired
@@ -217,7 +222,7 @@ def main() -> None:
     # a screening status that does not allow testing is held BY NAME, every
     # cycle, and steps again the cycle the register reads PASS. Read once.
     from adaptive_apex.testing.forward_holds import screening_held as _screening_held
-    _scr_held = _screening_held(strategies, root=str(REPO))
+    _scr_held = _screening_held(strategies, root=str(SCREENING_ROOT))
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
