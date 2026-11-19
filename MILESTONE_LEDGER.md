@@ -108331,13 +108331,16 @@ FILES. `adaptive_apex/governance/handoff_check.py`; `tests/test_cl676_close_coun
 
 RULINGS: two self-resolved, for Hussain's confirm, none blocking. R-CL806-1 (CL-806): XRP-USD is declared in `traded_universe` and no order edge can send it; default kept, declared ahead of routing, because G1 asking about more instruments is the conservative direction; routing it is a venue-order act and dropping it a universe act, both his. R-CL806-2 (CL-806): `LiveIBKRAdapter.submit_order` takes an order's conid before the symbol map, so the IBKR edge is bounded by no list; no caller passes one today; default kept, carried and named by the check, since bounding it changes the venue-order path.
 
-LEFTOVERS: `config/allowlist.yaml` names BTC, ETH, AAPL, MSFT, EURUSD, GBPUSD, XAUUSD and WTI as an allowlist and is read by no code, a stale fourth list — `LIMIT — a dead document, not the gap; retiring it is a config edit for whoever next owns config`
+~~LEFTOVERS: config/allowlist.yaml names BTC, ETH, AAPL, MSFT, EURUSD, GBPUSD, XAUUSD and WTI as an allowlist and is read by no code, a stale fourth list — LIMIT — a dead document, not the gap; retiring it is a config edit for whoever next owns config~~ *(struck 2026-11-19, corrected on the next line: a semicolon split the item and the close read its halves untagged)*
+LEFTOVERS: `config/allowlist.yaml` names BTC, ETH, AAPL, MSFT, EURUSD, GBPUSD, XAUUSD and WTI as an allowlist and is read by no code, a stale fourth list — `LIMIT — a dead document and not the gap, so retiring it is a config edit for whoever next owns config`
 LEFTOVERS: the IBKR order edge accepts a raw conid outside any list — `RULING CL-806`
 LEFTOVERS: XRP-USD declared traded with no route — `RULING CL-806`
 LEFTOVERS: `tests/test_universe_applicability.py` keeps the stale name test_the_traded_universe_still_has_exactly_one_member while the universe has two members — `LIMIT — renaming a test is S2's territory and not this gap`
 LEFTOVERS: the focused selector picks only the new test file when `config/system.yaml` alone changes, so a drift there is caught by the nightly full suite, not at the commit — `LIMIT — the nightly promotion is the full-suite proof by addendum 1079`
 
 FILES. Build commit 1b943972. `adaptive_apex/compliance/traded_universe_check.py` (new), `tests/test_traded_universe_check.py` (new), `scripts/mc_cl806_universe_reconcile.py` (new), `research/R-CL806-traded-universe-one-source.md` (new)
+
+*Dated note, 2026-11-19 (session A12):* one LEFTOVERS line of this addendum is struck and re-spelled without a semicolon, because the close splits an item on one and read each half untagged (the hand-off pre-check, BAD L). Its content is unchanged. The fold landed at 529a13d3 (CL-806 FOLDED_DONE, ratchet 85 to 84 at vault 2d8a7a8).
 
 ## Addendum 1353 — F233 / CL-878 BUILT: a close's red-cause localisation is timed, selects each commit once, and tries a turn an earlier close already proved before bisecting (2026-11-19)
 
