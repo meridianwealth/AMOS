@@ -274,6 +274,26 @@ def _intraday_oracle():
     return inside
 
 
+def _admitted_oracle():
+    """CL-884 (F74, 2026-11-19, session A6): the rule programme's ADMITTED cells, read
+    INDEPENDENTLY of `family_scope.decide` from the ruled record `config/rule_programme.yaml`
+    (a family's `state: ADMITTED` entry with its `markets` and `intervals`). CL-777 wave 3
+    admitted abnormal_fall_fx on fx 1d AND 8h (pre-registration d1ade388); I4 held every
+    non-intraday family to 1d, so the ruled 8h cells read as a leak on every run since.
+    Returns {family: (intervals, markets)}; a family with no ADMITTED entry is absent and
+    keeps the 1d bound."""
+    import yaml
+    with open(os.path.join(REPO, "config", "rule_programme.yaml"), encoding="utf-8") as fh:
+        doc = yaml.safe_load(fh) or {}
+    out = {}
+    for c in doc["candidates"]:
+        if c.get("state") == "ADMITTED":          # two ADMITTED entries of one family: the union
+            ivs, mkts = out.get(c["family"], ((), ()))
+            out[c["family"]] = (tuple(dict.fromkeys(ivs + tuple(str(i) for i in c["intervals"]))),
+                                tuple(dict.fromkeys(mkts + tuple(str(m) for m in c["markets"]))))
+    return out
+
+
 def i4_scope(plant):
     u, ctx = _scope_ctx()
     if plant == "universe_wide":
@@ -281,6 +301,7 @@ def i4_scope(plant):
     syms = sorted({s["symbol"] for v in u.values() for s in v})
     ivs = ("15m", "1h", "4h", "8h", "1d")
     in_intraday = _intraday_oracle()
+    admitted = _admitted_oracle()
     runs, parks, bad = {}, {}, []
     for fam in fs.F04_FAMILIES:
         for sym in syms:
@@ -293,7 +314,9 @@ def i4_scope(plant):
                         if iv not in fs.INTRADAY_INTERVALS or not in_intraday(up):
                             bad.append(f"{fam}:{sym}@{iv}")
                         continue
-                    wrong = (iv != "1d"
+                    adm_ivs, adm_mkts = admitted.get(fam, (("1d",), ()))   # CL-884: the ruled admission's intervals
+                    wrong = (iv not in adm_ivs
+                             or ("fx" in adm_mkts and not up.endswith(".FOREX"))
                              or (fam == "aux_trend" and not up.startswith("BTC-USD"))
                              or (fam == "lead_lag" and (not up.endswith(".CC") or up.startswith("BTC-USD")))
                              or (fam == "aux_extreme" and not up.endswith(".US"))

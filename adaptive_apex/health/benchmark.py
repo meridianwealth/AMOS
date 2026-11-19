@@ -2322,6 +2322,9 @@ FAULT_CLASS: Dict[str, str] = {
     # hook collision line omits CL-767's parked-viewer exemption that
     # session_identity.reading applies
     "CL-883": "K00:design",
+    # a gate's scope oracle hard-codes 1d and lags a ruled sub-day admission
+    # (CL-777 wave 3)
+    "CL-884": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
