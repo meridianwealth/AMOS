@@ -107872,6 +107872,16 @@ FILES.
 
 *Dated note, 2026-11-19 (session amos-assistant) - CL-62 RULED (a) by Hussain in the assistant session, verbatim "recommendation takena and yes send the research out".* CL-62 (F43, A1), the venue session calendars: (a) register the Korea Exchange (.KO) session closing at 15:30:30 Asia/Seoul (06:30:30 UTC) - KRX's published 15:30 closing auction plus its published random end, "Every periodic call auction is closed at the random time that KRX decides within 30 seconds from the closing point" (A) - so a .KO daily bar takes basis SESSION_CALENDAR; .SW, .AS, .PA, .CO and .XETRA keep addendum 768's withhold until each publishes an upper bound. Not taken: (b) all six withhold; (c) a dated yearly CSAT exception (measured to change 0 of 17 answers; rests on a yearly C-grade date our vendor's bars contradict). The CSAT-day late close is carried as a known gap (measured fetch rate in that hour: 0). Four steps (A1): c9f1a395, 9a5b4af0, 3e617542, 3b 9a580633 (option (c) broken after the send-back of 693fcaad), pre-registration and gate 5b77fd29 before the run, results b214a27e GREEN on seeds 7, 11, 20261119. The same words send out the lookahead-and-latency design research the assistant proposed (two UTC stamps per price, a decision reads a bar only when origin close AND observed_at precede it, point-in-time storage of every fetch, venue-stamped sources first, a per-venue latency budget gate, fills priced after measured delay) as a four-step investigation; no rule of it is ruled by this note. Tests: none run, a ledger note only.
 
+*Dated note under addendum 1342, 2026-11-19 (session A11): the LEFTOVERS block (addendum 700), carried as a note because the three ids were issued by the fault door after 1342 landed:*
+
+LEFTOVERS:
+- The weekly plant power line counts the two reversion families on TREND as owed a pass (1/24 where the plant's own author owes 1/12), F20 `CL-879`
+- No rejected creation cell is followed forward to a matured outcome, so the doors' LIVE false-rejection rate (CL-748's words "on live cells") stays unmeasured; H45 runs on the plants only, F230 `CL-880`
+- Nothing writes the break-test lens record (3 tests since 2026-10-06), so HC.governance.lens_record reads UNMEASURED until FIX_DRILL step 14 registers each build's break test; needs Hussain's ruling, F231 `RULING CL-881`
+- Regime dependence of the doors reads UNMEASURED on the plants, which carry no regime label `LIMIT — by design: the sealed plants are synthetic and unlabelled; the live half is CL-880's`
+
+RULINGS: none taken by this note. FILES. MILESTONE_LEDGER.md (this note only).
+
 ## Addendum 1343 — F20 / CL-824 BUILT: the interval receipt (I52 HC-GOV-INTERVAL) reads X24's RATIFIED file instead of printing it "unratified", and its HALT-class leg names the waiting provisionals that hit a never-graduate class, REPORTED NOT GRADED (session A8, worktree wt-A8, 2026-11-19)
 
 **Asked for.** F20-HEALTH-ESTATE (dispatched from batch B-7, Hussain 2026-11-19 "yes"), row CL-824: `HC.governance.interval` printed every night *"HALT-class acts without a ruling: SKIPPED — the HALT list is X24's, unratified || sitting cap K: unruled (X24)"*, six weeks after X24 was ratified (addendum 602, `config/delegation_interval.yaml` header "RATIFIED BY: Hussain Chinikamwala ON: 2026-10-06").
