@@ -38,6 +38,18 @@ and the leg it cannot grade yet: a HALT-class act taken without a ruling
 needs the HALT list, which is X24's and unratified, so that leg is SKIPPED
 and named.
 
+*Dated note, 2026-11-19 (CL-824, F20, session A8; research/R-CL824-halt-leg.md):* the two sentences
+about X24 in this docstring ("unratified", and "filed, not built" below) were true at CL-93's build and
+went stale: X24 was RATIFIED 2026-10-06 (addendum 602), and the routing half was ruled in addendum 718
+(CL-105) and built in the rulings queue. The receipt now reads `config/delegation_interval.yaml`
+(`interval_facts`): the sitting cap K through `alerts.rulings.capacity_k`, the estate's one reader, and
+the HALT list, refused unless its ids are exactly the keyword reader's 1-8. An unreadable file prints
+UNREADABLE with the reason, never a stale word and never a fallback number. The HALT-class leg NAMES
+every waiting provisional whose FULL RULINGS paragraph hits a never-graduate class (1, 2, 3, 6) by
+`earned_authority.halt_classes_of`, and counts the rest; it does NOT grade. Hand-read 2026-11-19, the
+keyword reader was wrong on 4 to 7 of the 9 never-graduate hits among 39 waiting provisionals, so it is
+not a grader (provisional R-CL824-1; a measured false-alarm rate is CL-812's).
+
 **WHAT IT DOES NOT DO.** It does not add anything to the sitting's queue:
 the sitting sends to the owner's phone, and an external send is on the
 proposed HALT list (X24), so routing the invisible ones is filed, not built.
@@ -52,6 +64,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from adaptive_apex.governance.earned_authority import DELEGATION_PATH, HALT_KEYWORDS, RULED_NEVER, halt_classes_of
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
 
 from .ledger import CheckReceipt
@@ -127,6 +140,7 @@ class Provisional:
     made_on: Optional[str]
     text: str
     standing: str = "UNTESTED"   # CL-105: IN_FORCE when its own block names a break test (`standing`)
+    ruling_text: str = ""        # CL-824: the WHOLE RULINGS paragraph; `text` is cut at 300 for display
 
 
 def _ids_in(text: str) -> Set[str]:
@@ -191,7 +205,7 @@ def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List
             continue
         if _ids_in(line) & known:
             continue
-        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body)))
+        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body), line))
     return out
 
 
@@ -310,7 +324,8 @@ def assess(run_on: str, *, build_order_text: str, ledger_text: str,
         on_list = (p.id in presented) if presented is not None else p.standing == IN_FORCE
         rows.append({"id": p.id, "source": p.source, "made_on": p.made_on,
                      "age_days": _age(p.made_on, run_on), "ticket": state, "standing": p.standing, "text": p.text,
-                     "settled": settled, "visible": settled or on_list or _visible(queue_items, p.id)})
+                     "settled": settled, "visible": settled or on_list or _visible(queue_items, p.id),
+                     "halt_classes": sorted(halt_classes_of(p.ruling_text or p.text))})
     waiting = [r for r in rows if not r["settled"]]
     invisible = [r for r in waiting if not r["visible"]]
     untested = [r for r in waiting if r["standing"] != IN_FORCE]
@@ -320,12 +335,86 @@ def assess(run_on: str, *, build_order_text: str, ledger_text: str,
             "answered": len(answered), "overturned": len(overturned)}
 
 
+class HaltListUnavailable(RuntimeError):
+    """X24's HALT list could not be read as ratified: the leg says so and grades nothing."""
+
+
+def halt_list(path: Optional[str] = None) -> Tuple[int, ...]:
+    """CL-824: the ids of `halt_classes` in X24's ratified file. Refused unless they are exactly the keyword
+    reader's ids (1-8): a re-ratified list with a class the reader cannot see would be read silently short."""
+    p = path or DELEGATION_PATH
+    try:
+        import yaml
+        with open(p, encoding="utf-8") as fh:
+            doc = yaml.safe_load(fh)
+    except OSError as e:
+        raise HaltListUnavailable(f"{p} unreadable ({type(e).__name__})") from e
+    except Exception as e:                                   # a YAML error of any kind
+        raise HaltListUnavailable(f"{p} does not parse ({type(e).__name__})") from e
+    hc = (doc or {}).get("halt_classes") if isinstance(doc, dict) else None
+    ids = tuple(sorted(c.get("id") for c in hc if isinstance(c, dict))) if isinstance(hc, list) else ()
+    if ids != tuple(sorted(HALT_KEYWORDS)):
+        raise HaltListUnavailable(f"{p}: halt_classes ids {list(ids)} are not the keyword reader's 1-8")
+    return ids
+
+
+def interval_facts(path: Optional[str] = None) -> dict:
+    """CL-824: what the receipt reads from X24's ratified file. Never raises: a failed read is carried as its
+    reason, so the receipt says UNREADABLE instead of crashing the nightly or printing a fallback."""
+    from adaptive_apex.alerts import rulings as _r
+    out = {"path": path or DELEGATION_PATH, "halt": None, "halt_error": "", "k": None, "k_error": "",
+           "cadence": None}
+    try:
+        out["halt"] = halt_list(path)
+    except HaltListUnavailable as e:
+        out["halt_error"] = str(e)
+    try:
+        out["k"] = _r.capacity_k(path)
+    except _r.CapacityUnavailable as e:
+        out["k_error"] = str(e)
+    if out["k"] is not None:
+        try:
+            import yaml
+            with open(out["path"], encoding="utf-8") as fh:
+                c = ((yaml.safe_load(fh) or {}).get("sitting") or {}).get("cadence_days")
+            out["cadence"] = c if isinstance(c, int) and not isinstance(c, bool) and c >= 1 else None
+        except Exception:                                    # the cadence is reported, never a decision input
+            out["cadence"] = None
+    return out
+
+
+def _interval_text(a: dict, facts: Optional[dict]) -> str:
+    """CL-824: the HALT-class leg and the sitting cap, as read. Reported, never graded (R-CL824-1)."""
+    if facts is None:
+        return "HALT list and sitting cap: not read by this call (interval_facts not passed)"
+    w = a["waiting"]
+    if facts["halt"] is None:
+        halt = f"HALT list: UNREADABLE — {facts['halt_error']}"
+    else:
+        named = [r for r in w if set(r.get("halt_classes", ())) & RULED_NEVER]
+        other = [r for r in w if r.get("halt_classes") and r not in named]
+        halt = (f"HALT list: {len(facts['halt'])} classes (X24, ratified 2026-10-06, addendum 602) || HALT-class "
+                f"leg, REPORTED NOT GRADED (keyword reader, grade D; hand-read 2026-11-19 wrong on 4-7 of 9; "
+                f"R-CL824-1): {len(named)} of {len(w)} waiting provisionals hit a never-graduate class "
+                f"{sorted(RULED_NEVER)}"
+                + (": " + ", ".join(f"{r['id']} {r['halt_classes']}" for r in named[:30]) if named else "")
+                + f"; {len(other)} hit only classes 4, 5, 7 or 8")
+    if facts["k"] is None:
+        cap = f"sitting cap K: UNREADABLE — {facts['k_error']}"
+    else:
+        n, k = len(w), facts["k"]
+        cad = f" at a cadence of {facts['cadence']} day(s)" if facts["cadence"] else ""
+        cap = (f"sitting cap K = {k} (X24, ratified): {n} waiting need {-(-n // k)} sittings{cad} "
+               f"if nothing new arrives")
+    return f"{halt} || {cap}"
+
+
 def _fmt(r: dict) -> str:
     age = f"{r['age_days']}d" if r["age_days"] is not None else "undated"
     return f"{r['id']} {age}"
 
 
-def receipt_from(run_on: str, a: dict, shadow: bool = False) -> CheckReceipt:
+def receipt_from(run_on: str, a: dict, shadow: bool = False, interval: Optional[dict] = None) -> CheckReceipt:
     w, inv = a["waiting"], a["invisible"]
     ages = [r["age_days"] for r in w if r["age_days"] is not None]
     oldest = f"oldest {max(ages)} days" if ages else "no dated provisional"
@@ -343,13 +432,13 @@ def receipt_from(run_on: str, a: dict, shadow: bool = False) -> CheckReceipt:
     un = a.get("untested", [])
     head += (f" || {len(shown)} IN FORCE on the presentation list (addendum 718); {len(un)} UNTESTED, asked, "
              f"their sessions owe the break test" + (": " + ", ".join(_fmt(r) for r in un[:30]) if un else ""))
-    detail = (f"{head} || {rate} || HALT-class acts without a ruling: SKIPPED — the HALT list is "
-              f"X24's, unratified || sitting cap K: unruled (X24)")
+    detail = f"{head} || {rate} || {_interval_text(a, interval)}"     # CL-824: read, not "unratified"
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; it "
                                       "would read AMBER: " + detail)
     note =(f"vault {BUILD_ORDER_REL}; MILESTONE_LEDGER.md from addendum {LEDGER_FROM}; "
-            f"the sitting's queue and tickets (adaptive_apex/alerts/rulings.py)")
+            f"the sitting's queue and tickets (adaptive_apex/alerts/rulings.py); "
+            f"{interval['path'] if interval else 'config/delegation_interval.yaml (not read by this call)'}")
     return _receipt(run_on, outcome, note, detail)
 
 
@@ -368,4 +457,4 @@ def interval_receipt(run_on: str, repo: str = ".", vault: Optional[str] = None,
                queue_items=_r.queue(repo, vault, exclude_ticketed=False),
                tickets=_r.tickets(repo),
                presented={p["id"] for p in _r.presentation_list(repo, vault, run_on=run_on)})
-    return receipt_from(run_on, a, shadow=shadow)
+    return receipt_from(run_on, a, shadow=shadow, interval=interval_facts())
