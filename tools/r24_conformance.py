@@ -141,6 +141,7 @@ def survey(repo: str = REPO) -> Dict[str, object]:
         "tally": {
             "notes": len(notes),
             "notes_conforming": sum(1 for v in notes.values() if v["conforms"]),
+            "notes_four_step_in_progress": sum(1 for v in notes.values() if v.get("four_step")),
             "health_gates": len(health),
             "health_conforming": sum(1 for v in health.values() if v["conforms"]),
             "other_gates": len(other),
@@ -178,6 +179,40 @@ def note_conforms(legs: Dict[str, bool]) -> List[str]:
              "simulation": "no simulation leg (an mc_ script or worlds)",
              "agreement_line": "no Agreement: line saying where the legs agree or disagree"}
     return [names[k] for k, v in legs.items() if not v]
+
+
+#: F74 / CL-863 (session A6, 2026-11-19; a self-resolved PROVISIONAL under addendum 718): the ruled four-step
+#: method lands one commit per step, so its step-1..3 note lacks legs by design until step 4. Such a note
+#: DECLARES itself with this line and is admitted at landing, LISTED BY NAME (never hidden) wherever the
+#: ratchet or the landing report reads it; it must conform by step 4, as the method already requires.
+FOUR_STEP_LINE = "**Four-step: step k of 4**"
+_FOUR_STEP = re.compile(r"^\*\*Four-step: step ([123]) of 4\*\*", re.M)
+
+
+def four_step_step(text: str) -> Optional[int]:
+    """The step (1-3) a note declares itself at, or None."""
+    m = _FOUR_STEP.search(text or "")
+    return int(m.group(1)) if m else None
+
+
+def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[str]]) -> List[str]:
+    """F74 / CL-863: the refusal at landing. A commit that ADDS a `research/R-*.md` lacking an R-24 (c) leg is
+    refused, with the missing legs and the rule. A note HEAD already carries is never refused here (the ratchet
+    reads it), and a note declaring a four-step step 1-3 is admitted (and listed by the ratchet)."""
+    out = []
+    for path, text in sorted(texts.items()):
+        name = path.replace("\\", "/")
+        if not (name.startswith("research/R-") and name.endswith(".md") and name.count("/") == 1):
+            continue
+        if text is None or heads.get(path) is not None:
+            continue
+        why = note_conforms(note_legs(text))
+        if why and four_step_step(text) is None:
+            out.append(f"{path}: a NEW research note that R-24 (c) does not admit ({'; '.join(why)}). Add the "
+                       f"missing leg(s), or, if this is a four-step note before its step 4, declare it with a "
+                       f"line reading exactly {FOUR_STEP_LINE} (k = 1, 2 or 3): it is then admitted and LISTED by "
+                       f"name until it conforms, which the four-step method requires by step 4 (CL-863)")
+    return out
 
 
 _CITED_NOTE = re.compile(r"research/(R-[A-Za-z0-9_.\-]+\.md)")
@@ -218,7 +253,8 @@ def survey_notes(repo: str = REPO) -> Dict[str, dict]:
             text = open(os.path.join(rdir, name), encoding="utf-8", errors="replace").read()
             legs = note_legs(text)
             why = note_conforms(legs)
-            out[name] = {"legs": legs, "conforms": not why, "why_not": why}
+            out[name] = {"legs": legs, "conforms": not why, "why_not": why,
+                         "four_step": four_step_step(text) if why else None}
     return out
 
 

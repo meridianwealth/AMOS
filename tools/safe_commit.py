@@ -242,6 +242,12 @@ def main(argv=None, repo: str = None) -> int:
                          f"({f['why']}) — take the env from git_env.scratch_env or "
                          f"git_env.scrubbed, or declare a planted setter in "
                          f"{GE.PLANTED_REL} in this same commit")
+    # F74 / CL-863: a NEW research note R-24 (c) does not admit is refused at landing; the refusal itself
+    # carries the four-step marker and its rule, so no session has to learn them from a message
+    if estate:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import r24_conformance as R24C
+        p.reasons.extend(R24C.landing_reasons(heads, texts))
     if estate and not p.reasons:
         # F21 / CL-533: the route proved the BYTES; this asks whether the tree
         # they land in still IMPORTS the modules the commit touches. Skipped
