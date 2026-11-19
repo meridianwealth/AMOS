@@ -108177,3 +108177,61 @@ LEFTOVERS:
 - the three gate budgets are loaded figures, not solo; the first TIMEOUT under a budget re-opens them `LIMIT — measured beside peers`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Vault register cells: 50017e79 (CL-511, CL-855, CL-863, CL-868, CL-870 and CL-871) and ed278a63 (CL-884). The builds are in the commits named above. Research: `research/R-CL511-first-keys.md`.
+
+## Addendum 1350 — F232 / CL-874 BUILT: the commit route takes a LANDING TURN, so a landing no longer loses to every peer that lands during its check, and the check is shrunk so the turn is held for seconds (session A12, worktree wt-A12; 2026-11-19)
+
+**The row (R3, with file and quote).** CL-874 (vault `05-build/open-items.md`): *"The commit route starves under load: safe_commit plans against HEAD, spends about 60-70 s on its sync and import checks, then refuses with HEAD MOVED if any peer landed meanwhile, and starts over"*. The code is `adaptive_apex/governance/safe_commit.py` `land`: *"{branch} MOVED since {expected} — nothing landed ...; re-run on the new HEAD"*. The route had no ordering among landers. Handed as F232-COMMIT-STARVATION#1 by amos-assistant, who measured lost races today: A3 ~25, A9 18, A8 15, A10 4, its own 4.
+
+**Route and measurement** (`research/R-CL874-commit-starvation.md`, pre-registered alone in 1bc0c13b).
+- Landing rate, derived from the working line's log: 45 landings in the 12:00Z hour, median gap 79 s.
+- Check window, measured with the route's own functions on blob-only plans:
+  - a `.py` commit took ~55 s, the census 43 s of it, because it reads the whole tree twice;
+  - a ledger addendum's `plan` took 59 s, because its `+a -r` count ran difflib UNTRIMMED over 104k lines, although CL-755's `align` trims for exactly this.
+- `lost_lines`, also untrimmed, runs only when the base moved, so a RETRY was slower than the first try.
+- F21's research read Kung & Robinson's *"starvation, which can be solved by using locking"* and scoped it as "the claims ledger is the lock". The claims ledger locks files. Disjoint commits still race on the one ref.
+
+**Simulated** (`scripts/mc_cl874_landing_turn.py`, seeds 874 and 20261119, FIFO and unfair, one arrival stream per seed).
+
+| route | at 1× | at 3× |
+|---|---|---|
+| today | ledger lands first try 29%, up to 13 runs, p99 897 s | diverges (141,922 refusals for 1,218 commits) |
+| a turn with today's check | — | convoys and diverges (Blasgen et al. 1979) |
+| **the turn held through the shrunk check** | every commit lands in one run, p99 27 s | 46-69 s |
+
+**Built (953d53cf).**
+- `adaptive_apex/governance/landing_turn.py` (new) is an exclusive OS lock, by the estate's primitive (`locked_append._lock`), on `<git-common-dir>/amos-landing-turn/slot-0.lock`.
+  - It is one lock for the main tree and every worktree. The vault, through `--repo`, has its own.
+  - The holder record is `gate_slots`'. The OS frees it when the holder dies.
+  - A waiter says who holds it every 30 s.
+  - The wait is bounded at `TURN_WAIT_S` = 900 s, chosen a priori (more than 10× the simulated 3× p99). Past it, the landing is refused, naming the holder.
+- `tools/safe_commit.py`: `main` takes the turn before the plan, and `_land` holds it through every check and the CAS. A dry run takes no turn. A CAS refused inside the turn names a mover OUTSIDE the route.
+- The shrink:
+  - `commit_guard.census_regressions` reads only the commit's own files when `gate_report` is not in the commit. Every census finding is per file, so `after - before` can differ only there. Measured: 43 s to 0.2 s.
+  - `safe_commit.plan`'s count goes through `align`. Measured: a ledger addendum's plan, 59 s to 2.4 s.
+  - `lost_lines` trims the common head and tail.
+
+**What it does that the check does not require.** It names the holder to every waiter, refuses past a bound instead of hanging, frees a crashed holder, covers every repository the route lands in, names an outside mover, and shrinks every landing's check, turn or not.
+
+**Proof.**
+- `tests/test_cl874_landing_turn.py`, 12 tests, 12 passed:
+  - RED plant `test_plant_two_landers_without_the_turn_one_is_refused_moved` is the fault on `plan` and `land`;
+  - its GREEN twin `test_twin_two_landers_inside_the_turn_both_land` lands both;
+  - on a HEAD export carrying only the new module and the test, three route tests FAIL.
+- Pre-registered criteria:
+  - I1, I2 and I3 PASS;
+  - I4: the per-file and whole-tree census agree on 40 of 40 replayed commits. **Limit:** none of the 40 carried a finding, so the NEW-finding case rests on the planted test;
+  - I5: the trimmed `lost_lines` agrees on 40 of 40;
+  - I6, re-measured: `.py` ~10.3 s and ledger ~5.6 s, against budgets of 16 s and 10 s.
+- Break-test (note): §28.F(ii)'s refusals are unchanged, and the CAS stays as a backstop. CL-275's inherited-finding rule is preserved by construction and by I4. The lock primitive is reused, not duplicated.
+- The build landed on its first try through its own turn. The pre-registration, through the old route, was first refused MOVED.
+
+**Suite.** Focused (`tools/suite_time.py focused --run` over the six changed paths): **602 collected, 602 passed**. No other outcome was reported, so collected equals passed.
+
+**Learn (step 23).** F21's research had the remedy (Kung & Robinson, §7) and scoped it to the wrong object: files, not the ref. That is R4 step 3, a provenance whose SCOPE was not read. The design sentence "landings stay serialised by the route's moved-HEAD refusal" (R-GIT-MULTI-AGENT line 298) mistook a refusal for an order.
+
+RULINGS: none raised. `TURN_WAIT_S`, the poll and the wait-line interval are tooling constants chosen a priori, and none is in a decision path.
+
+LEFTOVERS: a session that wants an exclusive window (A9's CL-676, A1's slot today) can only ask by message, and a hold by message cannot stop a landing already inside the route; holding the turn itself from a tool would make such a window real — `LIMIT — the turn now makes most windows unnecessary, so whether one is still wanted is amos-assistant's call`
+LEFTOVERS: sessions running an older checkout of tools/safe_commit.py (the shared tree's uncommitted copy, or a worktree not yet synced) do not take the turn until they sync, and their landings can still move the line under a turn holder, which then refuses naming an outside mover — `LIMIT — every worktree syncs before it builds, so this closes as trees sync`
+
+FILES. Build commit 953d53cf, pre-registration 1bc0c13b. `adaptive_apex/governance/landing_turn.py` (new), `adaptive_apex/governance/safe_commit.py` (`plan`, `lost_lines`), `adaptive_apex/governance/commit_guard.py` (`census_regressions`), `tools/safe_commit.py` (`main`, `_land`), `scripts/mc_cl874_landing_turn.py` (new), `tests/test_cl874_landing_turn.py` (new), `research/R-CL874-commit-starvation.md` (new)
