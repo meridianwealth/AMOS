@@ -501,3 +501,61 @@ the same worlds and seed where the twin (no flag) is GREEN:
 
 A plant that does not turn its criterion RED is a defect of the gate and is fixed before the
 scored run, and the note says so. The scored figures are the twin's.
+
+## Step 4c — the scored runs, and which rules fired (2026-11-19)
+
+Pre-registration: commit a033a8e7 (step 4a). Judges: commit 09ecc3a5, blob
+`404391e166454be3227b4534e2eecac97f59f130`. Gate: commit 059b7a5d, blob
+`88461103d014ff5e1e9df364e981a5591b0ee88b`. Both were committed before the first fixed-seed
+run, and neither was changed after it. Before scoring, as 4a.6 requires, the four plants
+were run on a throwaway seed (7, 60 worlds): each turned its named criterion RED and the
+twin read GREEN. The record of the scored run is `artifacts/mc_cl761_paper_book.json`.
+400 worlds per world type; an onset is an AMBER night after a night that was not.
+
+| Measure | Bound | D1 (20261119 / 20261120) | D8 | D10 |
+|---|---|---|---|---|
+| W1 healthy, onsets per 100 nights | at most 3 (C1) | 0.89 / 0.95 | 1.30 / 1.35 | 1.49 / 1.50 |
+| W2 clustered | at most 6 (C2) | 2.02 / 2.12 | 2.73 / 2.63 | 2.67 / 2.63 |
+| W3a forward at half the replay rate | reported | 0.52 / 0.48 | 3.52 / 3.49 | 2.25 / 2.30 |
+| W3b at three quarters | reported | 0.73 / 0.78 | 2.28 / 2.37 | 2.90 / 2.79 |
+| W3c at one and a half | at most 3 (C3) | 1.23 / 1.15 | 0.35 / 0.39 | 0.35 / 0.40 |
+| W4 stop, filed within 21 days | at least 95% (C4) | 99.2 / 99.8 | 100 / 100 | 100 / 100 |
+| W4-low stop, filed within the floor (17 nights) plus 3 | at least 95% (C4) | 60.5 / 65.0 | 100 / 100 | 100 / 100 |
+| W4-low, filed within 21 days | reported | 60.5 / 65.0 | 100 / 100 | 100 / 100 |
+| W5 never trades, filed within 21 days | at least 95% (C5) | 0 / 0 | 100 / 100 | 100 / 100 |
+| W7 four legs with no rate, healthy onsets | at most 3 (C6) | 0.96 / 0.89 | 1.33 / 1.33 | 1.55 / 1.55 |
+| W7 the same, stop filed within 21 days | reported | 99.2 / 98.2 | 100 / 100 | 100 / 100 |
+| W8 six of twelve legs stop, filed within 21 / 42 days | reported | 46 and 67 / 50 and 69 | 65 and 91 / 68 and 89 | 67 and 92 / 69 and 90 |
+
+F4 on both seeds: a healthy book raised in 0% of worlds; a fault named on its first fault
+night in 100% and never before it; an admission raised on none of its first six nights; a
+leg still without a bar on its seventh night raised in 100%. CF holds.
+
+The fresh seed (90411, decides nothing) read the same: D8 1.29 / 2.65 / 0.32 on C1, C2, C3,
+100% on every stop world, CF whole.
+
+**The rules that fired (4a.5).**
+- Rule 1: D8 meets C1 to C6 on both seeds. **D8 is built.** D1 fails C4 on the low-rate book
+  (60 to 65% against 95%) and C5 by construction.
+- Rule 4: D10 meets C1 and C2 on both seeds and has fewer onsets than D8 where the forward
+  book trades at half its replay rate (2.25 and 2.30 against 3.52 and 3.49). **The cumulative
+  leg raises.**
+- Rule 5: CF holds. **F4 is built.**
+- The recommendation of step 3.2 stands. No rule changed it.
+
+**What the runs say that the criteria do not.**
+- D8 files about 1.3 times a 100 healthy nights, about one chance AMBER every eleven weeks.
+  D1 files less often (0.9), and pays for it: it misses a third of the stops on a low-rate
+  book and every dead book.
+- Where the replay rate does not transfer, D8 files more often, as step 3.3 expected: 3.5 a
+  100 nights at one half, above the healthy bound. The cumulative leg cuts that to 2.3. At
+  three quarters the cumulative leg costs a little (2.9 against 2.3): there it adds onsets
+  of its own. Both figures stay inside C2's bound and neither was gated.
+- D8's 100% on W4 and W5 is partly by construction: when the rate transfers the judge is
+  using the true rates. The information is in W3, W7 and W4-low.
+- Half the book stopping (W8) is filed within three weeks in about two worlds in three and
+  within six weeks in nine in ten. That is the stated limit of a book-level reading.
+- The simulation covers every scenario the sources raised except one: Szarka's seasonal
+  result (a rate that drifts slowly). The clustered world switches every ten nights and does
+  not stand in for a slow drift. A slow drift is what the cumulative leg and a refreshed
+  replay store are for, and it is a stated limit, not a tested one.
