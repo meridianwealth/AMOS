@@ -62,12 +62,17 @@ from adaptive_apex.governance import suite_store_guard as sg
 
 PASSED, FAILED, ERROR, SKIPPED = "passed", "failed", "error", "skipped"
 #: The suite exactly as the release gate runs it, less the paths, which each lane adds.
-BASE_ARGV = ("-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfEs",
+#: F118 / CL-877: every test runs under F140's per-test deadline (`test_deadline`), loaded from the
+#: plugin's own folder (`environment` appends it to PYTHONPATH), so a test that never returns is cut
+#: and named instead of holding the lane to its whole-lane `timeout` and reading INCOMPLETE unnamed.
+BASE_ARGV = ("-m", "pytest", "-p", "amos_test_deadline", "-q", "-p", "no:cacheprovider", "-rfEs",
              "-o", "junit_family=xunit1")
 #: Environment names carried from the caller; everything else is dropped.
 KEEP_ENV = ("PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "NUMBER_OF_PROCESSORS",
             "PROCESSOR_ARCHITECTURE", "PROCESSOR_IDENTIFIER", "OS", "SYSTEMDRIVE",
-            "PROGRAMDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "COMMONPROGRAMFILES")
+            "PROGRAMDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "COMMONPROGRAMFILES",
+            # F118 / CL-877: the operator's one-run override of the per-test deadline
+            "AMOS_TEST_DEADLINE_S")
 LANE_REPORT_ENV = "AMOS_SUITE_LANE_REPORT"
 GUARD_DIR = "guard"
 FENCE_DIR = "fence"
@@ -214,7 +219,8 @@ def environment(work: Path, seal_root: Path, vault: Optional[Path], lane: str,
     if vault is not None:                         # the vault resolver's own gate environment
         from adaptive_apex.governance import vault_path as VP
         env = VP.gate_env(vault, env)
-    return git_env.scrubbed(env)
+    from adaptive_apex.governance import test_deadline as TDL     # F118 / CL-877, appended after the guard
+    return git_env.scrubbed(TDL.with_plugin_path(env))
 
 
 # ------------------------------------------------------------ history
@@ -263,9 +269,11 @@ def _pytest(root: Path, python: str, argv: Sequence[str], env: Mapping[str, str]
         p = subprocess.run([python, *argv], cwd=str(root), env=dict(env), capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=timeout)
         rc, tail = p.returncode, (p.stdout or "")[-4000:] + (p.stderr or "")[-2000:]
+        from adaptive_apex.governance.suite_compare import deadline_dump
+        dump = deadline_dump(p.stderr)            # F118 / CL-877: the stack of a test the deadline cut
     except subprocess.TimeoutExpired as e:
-        rc, tail = None, f"timed out after {timeout} s: {str(e)[:200]}"
-    return {"exit": rc, "seconds": round(time.monotonic() - t0, 1), "tail": tail}
+        rc, tail, dump = None, f"timed out after {timeout} s: {str(e)[:200]}", None
+    return {"exit": rc, "seconds": round(time.monotonic() - t0, 1), "tail": tail, "deadline_dump": dump}
 
 
 def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = ()) -> List[str]:
