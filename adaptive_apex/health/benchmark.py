@@ -2348,6 +2348,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: an import-time side effect (stdout rebind) breaks other modules
     # sharing one interpreter, so a gate refuses correct work
     "CL-893": "K00:design",
+    # harness: the loop-stage no-op gate leaks to live cache locks again
+    # (CL-551 regression)
+    "CL-894": "K03",
     # pilot callers outside the live loop size in flips (F198 leftover)
     "CL-895": "K05",
 }

@@ -2157,7 +2157,7 @@ CLUSTERS = (
     Cluster(
         key="F198-PILOT-TRADE-UNIT-WIRING",
         mechanism="`scripts/loop_background.py` cell pipeline: the pilot window is sized in FLIPS (`trips_bar = flips / len(posmap)`) and `run_pilot` is called without `in_sample_positions`, so `pilot_test` counts trades off net-return runs; the position-based unit L01 built in `research/pilot_test.py` reaches no caller, and the two local `/ 2` corrections and the hand-set `TURNOVER` stand",
-        rows=("37", "38", "786", "895"),
+        rows=("37", "38", "786"),
         founded_on=("37",),
         files=("scripts/loop_background.py", "adaptive_apex/research/pilot_test.py", "adaptive_apex/research/fold_refit.py"),
         tier=2,
@@ -2414,6 +2414,24 @@ CLUSTERS = (
         files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/handoff_check.py"),
         tier=2,
         note="moved out of F160-LIVE-DISPATCHER by amos-assistant 2026-11-19: F160's hand (A5) has its close queued and an added open row would fail it; logged by A3 from the F29 phantom hand; pooled",
+    ),
+    Cluster(
+        key="F239-LOOP-NOOP-GATE-LEAK",
+        mechanism="the loop-stage no-op gate's worlds open the live cache's pair_lock through a path the gate does not re-point, so its I5 hermetic check refuses and the gate cannot prove a loop extraction is a no-op",
+        rows=("894",),
+        founded_on=("894",),
+        files=("scripts/mc_loop_stage_noop.py", "scripts/loop_background.py"),
+        tier=1,
+        note="found by A3 2026-11-19 in F19 research; a regression of CL-551 (F118, fixed cc1d7a1f); new cluster because F118's close is queued; blocks F19; logged by amos-assistant; pooled DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; it shares only loop_background.py, not this gate's hermeticity; F118-RELEASE-GATE-CLEARING: same mechanism as CL-551, but F118's hand (A7) has its close queued and every row is folded; an added open row would fail that close; F22-HARNESS-HYGIENE: F22 is test-harness hygiene in general; this is one gate's world re-pointing of the live cache lock, blocking F19.",
+    ),
+    Cluster(
+        key="F240-PILOT-UNIT-OTHER-CALLERS",
+        mechanism="outside the live loop's run_cell_pipeline, the pilot's callers and the re-judges still read the flips-unit TURNOVER tables (loop_background.TURNOVER, loop_kk_queue.TURNOVER) or flips/len(posmap) as completed round trips per bar; this sizes window_bars_for at half the trades the pilot then demands, and hands judge_survivor flips as its trips, doubling the charged cost_sr; none of these callers passes run_pilot its positions; pilot_test.trade_unit (F198, 2b75c3e7) is the one unit to wire in",
+        rows=("895",),
+        founded_on=("895",),
+        files=("scripts/loop_kk_queue.py", "scripts/loop_first_pass.py", "scripts/loop_extended_pilots.py", "scripts/loop_open_universe.py", "scripts/loop_ku_pass.py", "scripts/loop_ku_continue.py", "scripts/counterfactual_cost_rejudge.py", "scripts/run_bound_rejudge.py", "scripts/run_convention_recheck.py", "scripts/run_presample_rejudge.py", "scripts/loop_background.py"),
+        tier=3,
+        note="moved out of F198 on 2026-11-19 under the standing split rule, at A1's F198 hand-off (addendum 1367): F198 closes on the live wiring and a fresh session builds this; none of these callers is a standing loop today; start from research/R-F198-pilot-trade-unit-wiring.md; the three run_*_rejudge scripts move judge verdicts and need their own measurement before any change; adaptive_apex/health/drill_real.py mirrors TURNOVER_FLOOR = 0.0176 and moves with the data-gate prior; split by amos-assistant, pooled",
     ),
 )
 
