@@ -57,7 +57,12 @@ def test_fx_and_crypto_days_are_the_estates_ruled_ones():
     assert c == _t("2026-11-03 22:00")                    # 17:00 New York, winter
     cc = isn.SessionClock("BTC-USD.CC")
     assert cc.bounds(dt.date(2026, 11, 3)) == (_t("2026-11-03 00:00"), _t("2026-11-04 00:00"))
-    assert isn.SessionClock("005930.KO").kind is None
+    # ~~assert isn.SessionClock("005930.KO").kind is None~~ (struck 2026-11-19, session A1:
+    # the pin encoded "Korea has no calendar", which Hussain's CL-62 ruling (a), ledger note
+    # fe8a297e, changed on purpose: KRX is a session calendar since acc626a2.) The intent kept:
+    # a ruled venue has the session kind, and a suffix with no ruled calendar still has none.
+    assert isn.SessionClock("005930.KO").kind == "session"
+    assert isn.SessionClock("NESN.SW").kind is None
 
 
 def _clock_series(day: dt.date, n_days: int, px=100.0, up=True):
