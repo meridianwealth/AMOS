@@ -51,6 +51,20 @@ needs_pin = pytest.mark.skipif(not _has_commit(G.REAL_LEDGER_AT),
 #: the ids ratified after the hand-reading, and where (the F118 prediction file, 2026-11-04)
 RATIFIED_LATER = ("R-CL378-1", "R-CL378-2", "R-CL378-3", "R-CL378-4", "R-F108-1")
 
+#: F74 / CL-855, 2026-11-19 (session A6): the live adopt history's FIRST act, copied verbatim from
+#: LR.release_state(LR.live_root(REPO))["history"][0] on the live root that day. The pin and moved-since
+#: tests below read the live history only to pass arm_real's early return; in a sealed export no adopt is
+#: recorded and they read UNMEASURED (KeyError 'moved_since'; seq 14 and the A6 sealed run of 43ed874f).
+#: They plant this one act, so they test the pinned reading wherever they run. The live history ITSELF is
+#: still read, through the one resolver, by test_twin_the_live_root_is_read_through_the_one_resolver.
+LIVE_FIRST_ACT = {"act": "adopt", "by": "Hussain", "commit": "556c49d72b5084446814bcba7b092ae9798f8400",
+                  "on": "2026-10-19", "previous": None, "release_id": "r20261017-556c49d",
+                  "why": "R-CL244-10 go now, 2026-10-18"}
+
+
+def _plant_one_adopt(monkeypatch):
+    monkeypatch.setattr(G.LR, "release_state", lambda root: {"history": [dict(LIVE_FIRST_ACT)]})
+
 
 # ----------------------------------------------------------------- plants
 def test_plant_a_pin_the_repository_cannot_show_reads_unmeasured_not_a_crash():
@@ -68,7 +82,8 @@ def test_plant_an_unmeasured_real_arm_is_never_green_and_exits_two():
 
 
 @needs_pin
-def test_plant_the_ratified_negatives_are_listed_as_moved():
+def test_plant_the_ratified_negatives_are_listed_as_moved(monkeypatch):
+    _plant_one_adopt(monkeypatch)
     real = G.arm_real()
     moved = real["moved_since"]
     for rid in RATIFIED_LATER:
@@ -78,8 +93,10 @@ def test_plant_the_ratified_negatives_are_listed_as_moved():
 
 # ----------------------------------------------------------------- twins
 @needs_pin
-def test_twin_the_pinned_text_still_reads_every_negative_unresolved():
+def test_twin_the_pinned_text_still_reads_every_negative_unresolved(monkeypatch):
+    _plant_one_adopt(monkeypatch)
     real = G.arm_real()
+    assert real["live_first_act"] == "AUTHORISED"      # the planted act is the live one: R-CL244-10 binds it
     assert "unmeasured" not in real
     assert real["ledger_at"] == G.REAL_LEDGER_AT
     assert set(real["negatives"]) == set(G.NEGATIVES)
@@ -120,6 +137,7 @@ def test_twin_a_false_invariant_reads_red_and_exits_one():
 @needs_pin
 def test_an_unreadable_head_ledger_is_said_and_scores_nothing(monkeypatch):
     monkeypatch.setattr(G.AA, "committed_ledger", lambda root: None)
+    _plant_one_adopt(monkeypatch)
     real = G.arm_real()
     assert real["moved_since"] == {} and real["head_ledger"] == "unreadable"
     assert real["negatives"] == {k: "UNRESOLVED" for k in G.NEGATIVES}     # the pin decides; HEAD is only listed

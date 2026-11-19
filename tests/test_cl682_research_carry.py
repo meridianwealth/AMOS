@@ -158,13 +158,19 @@ def test_the_release_tool_refuses_without_a_note_and_records_a_stated_reason(tmp
     board = [_handed(session="A6")]
     seen = {}
     monkeypatch.setattr(tool, "_carry_reading", lambda cluster: ([], board))
+    # F74 / CL-855, 2026-11-19 (session A6): CL-756 (3da5a55c) made `release` its own act, AS.release,
+    # not AS.close. Patching only `close` let the tool reach the REAL AS.release, which reads and would
+    # append to the LIVE assignments board; it was refused only because the planted cluster is not on it.
+    # Both are patched, and a release must never call close (CL-756: a release is not a close).
     monkeypatch.setattr(tool.AS, "close", lambda cluster, **kw: seen.setdefault("close", kw))
+    monkeypatch.setattr(tool.AS, "release", lambda cluster, **kw: seen.setdefault("release", kw))
     monkeypatch.setattr(tool.AS, "withdraw", lambda cluster, **kw: seen.setdefault("withdraw", kw) or {"rows": []})
     assert tool.main(["release", C, "--by", "amos-assistant", "--why", "re-hand"]) == 1
-    assert "close" not in seen
+    assert "release" not in seen and "close" not in seen
     assert tool.main(["release", C, "--by", "amos-assistant", "--why", "re-hand",
                       "--no-note", "the session never started research"]) == 0
-    assert "no research note (CL-682): the session never started research" in seen["close"]["why"]
+    assert "no research note (CL-682): the session never started research" in seen["release"]["why"]
+    assert "close" not in seen
     assert tool.main(["withdraw", C, "--to", "F902-X", "--by", "amos-assistant", "--why", "key"]) == 1
     assert "withdraw" not in seen
 
