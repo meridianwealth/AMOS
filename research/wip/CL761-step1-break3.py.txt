@@ -1,0 +1,115 @@
+"""F195 / CL-761 step 1, third pass: option D6 (the expected trade rate from the long
+replay in data/tester/strategy_metrics.json) and option C1/C2 (coverage by cycle date),
+each alone, replayed by CYCLE date on the live stores. Read-only."""
+import json, sys, collections, datetime as dt, math, types, os
+
+WT = r"C:\dev\AdaptiveApex\wt-A5"
+LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod"
+sys.path.insert(0, WT)
+src = open(WT + r"\research\wip\CL761-paper_book.py.txt", encoding="utf-8").read()
+src = src.replace("from .ledger import", "from adaptive_apex.health.ledger import").replace(
+    "from .loop_stages import", "from adaptive_apex.health.loop_stages import")
+pb = types.ModuleType("pb_wip"); sys.modules["pb_wip"] = pb
+exec(compile(src, "pb_wip", "exec"), pb.__dict__)
+from adaptive_apex.testing import forward_exposure as fe
+from adaptive_apex.testing.forward_holds import voided
+BOUND = 0.05
+
+met = json.load(open(os.path.join(LIVE, r"data\tester\strategy_metrics.json"), encoding="utf-8"))["metrics"]
+rate = {s: v["trades"] / v["n_bars"] for s, v in met.items() if v.get("n_bars")}
+rows = pb.read_rows(LIVE)
+# exposed periods as known on each cycle date: (sid, period_end) -> (first cycle date it read ACTIVE, first cycle it read exposed)
+seen = {}
+for r in rows:
+    e = r.get("exposure")
+    if not isinstance(e, dict) or not e.get("as_of"):
+        continue
+    w = e.get("status"); sid = str(r["strategy_id"])
+    if pb.is_hold(sid) or w not in fe.EXPOSED:
+        continue
+    k = (sid, str(r["period_end"])[:10]); a = str(e["as_of"])[:10]
+    cur = seen.setdefault(k, [None, a])
+    cur[1] = min(cur[1], a)
+    if w == fe.ACTIVE and (cur[0] is None or a < cur[0]):
+        cur[0] = a
+nights = sorted({str(r["exposure"]["as_of"])[:10] for r in rows if isinstance(r.get("exposure"), dict) and r["exposure"].get("as_of")})
+
+def known(night):
+    """[(period_end, sid, active)] for periods known exposed by `night`, period order."""
+    out = []
+    for (sid, pe), (act, exp) in seen.items():
+        if exp <= night:
+            out.append((pe, sid, act is not None and act <= night))
+    return sorted(out)
+
+# calibration: expected ACTIVE periods under m in (1, 2) trade-bars per closed round trip, vs observed
+k = known(nights[-1])
+obs = sum(1 for _, _, a in k if a)
+for m in (1, 2):
+    exp_ = sum(min(1.0, m * rate.get(s, 0.0)) for _, s, _ in k)
+    lo = sum(1 for _, s, _ in k if s not in rate)
+    print(f"D6 calibration, {m} trade-bar(s) per closed round trip: expected ACTIVE periods {exp_:.1f}, observed {obs}, "
+          f"Poisson P(X<=obs)={sum(math.exp(-exp_)*exp_**i/math.factorial(i) for i in range(obs+1)):.3f}, "
+          f"P(X>=obs)={1-sum(math.exp(-exp_)*exp_**i/math.factorial(i) for i in range(obs)):.3f}; legs without a rate: {lo}")
+per = collections.defaultdict(lambda: [0, 0])
+for _, s, a in k:
+    per[s][0] += 1; per[s][1] += a
+print("   per strategy (exposed, active, expected at 2/round trip):",
+      {s[5:]: (e, a, round(2 * rate.get(s, 0) * e, 2)) for s, (e, a) in sorted(per.items())})
+
+# D6 replay: chance of the trailing no-trade run under the replay rates
+for m in (1, 2):
+    flags = []; trace = []
+    for n in nights:
+        k = known(n)
+        run = []
+        for pe, s, a in reversed(k):
+            if a:
+                last_active_pe = pe
+                break
+            run.append((pe, s))
+        else:
+            last_active_pe = None
+        # the run is every exposed period strictly after the newest ACTIVE period day
+        if last_active_pe is not None:
+            run = [(pe, s) for pe, s, a in k if pe > last_active_pe]
+        logp = sum(math.log(1 - min(0.99, m * rate.get(s, 0.0))) for _, s in run)
+        ch = math.exp(logp)
+        flags.append((n, bool(run) and ch < BOUND))
+        trace.append((n[5:], len(run), round(ch, 3)))
+    on = [d for i, (d, f) in enumerate(flags) if f and (i == 0 or not flags[i - 1][1])]
+    print(f"D6 expected-rate run, m={m}: AMBER nights {sum(f for _, f in flags)}/{len(flags)}; onsets {on}")
+    if m == 2:
+        print("   trace (night, run leg-days, chance):", trace)
+    mean_rate = sum(min(0.99, m * rate[s]) for s in per) / len(per)
+    print(f"   mean per-leg-day rate {mean_rate:.4f}: needs {math.log(BOUND)/math.log(1-mean_rate):.0f} quiet leg-days")
+
+# coverage by cycle date: registry minus voided, each strategy's last cycle date vs the book's newest
+reg = [json.loads(l) for l in open(os.path.join(LIVE, r"data\tester\registry.jsonl"), encoding="utf-8") if l.strip()]
+void = voided(LIVE)
+print("voided:", sorted(void))
+cyc = collections.defaultdict(set)
+first = {}
+for r in rows:
+    e = r.get("exposure")
+    if isinstance(e, dict) and e.get("as_of"):
+        a = str(e["as_of"])[:10]; cyc[a].add(str(r["strategy_id"])); first.setdefault(str(r["strategy_id"]), a)
+last = {}
+c1 = []; c2 = []
+for n in nights:
+    for s in cyc[n]:
+        last[s] = n
+    un = sorted(s for s, d in last.items() if d < n)
+    un_live = [s for s in un if s not in void]
+    c1.append((n, bool(un))); c2.append((n, bool(un_live)))
+    if un_live:
+        print("   C2", n, "stepped", len(cyc[n]), "NOT stepped (not voided):", len(un_live), [s[5:] for s in un_live][:14])
+print("C1 any strategy with an older last cycle than the book's (no void list): AMBER nights",
+      sum(f for _, f in c1), "/", len(c1))
+print("C2 the same, voided strategies left out: AMBER nights", sum(f for _, f in c2), "/", len(c2),
+      "onsets", [d for i, (d, f) in enumerate(c2) if f and (i == 0 or not c2[i - 1][1])])
+# is the void known on the night the strategy stopped? (hindsight check for C2)
+print("   void file names:", {s: (v if not isinstance(v, dict) else {k: str(x)[:60] for k, x in v.items()}) for s, v in (void.items() if isinstance(void, dict) else {s: None for s in void}.items())})
+# registry members that never had a period row
+never = [r["strategy_id"] for r in reg if r["strategy_id"] not in first and r["strategy_id"] not in void]
+print("   registry members (not voided) with no period row at all:", never)

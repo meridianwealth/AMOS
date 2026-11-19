@@ -1,0 +1,223 @@
+"""F195 / CL-761 step 1: each option, ALONE, replayed night by night on the live
+telemetry (read-only). Prints one table per option family."""
+import json, sys, collections, datetime as dt, math, types
+
+WT = r"C:\dev\AdaptiveApex\wt-A5"
+LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod"
+sys.path.insert(0, WT)
+src = open(WT + r"\research\wip\CL761-paper_book.py.txt", encoding="utf-8").read()
+src = src.replace("from .ledger import", "from adaptive_apex.health.ledger import").replace(
+    "from .loop_stages import", "from adaptive_apex.health.loop_stages import")
+pb = types.ModuleType("pb_wip"); sys.modules["pb_wip"] = pb
+exec(compile(src, "pb_wip", "exec"), pb.__dict__)
+BOUND = 0.05
+
+rows = pb.read_rows(LIVE)
+ps_all = pb.periods(rows)
+FIRST_WORD_DAY = min(d for (s, d), p in ps_all.items() if p.word)
+days_all = sorted({d for _, d in ps_all if d >= FIRST_WORD_DAY})
+cal = []
+d0, d1 = dt.date.fromisoformat(days_all[0]), dt.date.fromisoformat(days_all[-1])
+while d0 <= d1:
+    cal.append(d0.isoformat()); d0 += dt.timedelta(days=1)
+print("first day with a word:", FIRST_WORD_DAY, "calendar nights:", len(cal),
+      "period days:", len(days_all))
+missing_days = [d for d in cal if d not in days_all]
+print("calendar days with NO period row at all:", missing_days)
+
+
+def upto(d):
+    return {k: v for k, v in ps_all.items() if FIRST_WORD_DAY <= k[1] <= d}
+
+
+def onsets(flags):
+    out, prev = [], False
+    for d, f in flags:
+        if f and not prev:
+            out.append(d)
+        prev = f
+    return out
+
+
+def summarize(name, flags, extra=""):
+    on = onsets(flags)
+    n = sum(1 for _, f in flags if f)
+    print(f"{name}: AMBER nights {n}/{len(flags)}; onsets {len(on)}: {on} {extra}")
+
+
+# ---------------------------------------------------------------- drought
+def timing(sub):
+    return pb.timing_days(sub)          # [(day, exposed, active)]
+
+
+# D0 literal: no ACTIVE timing leg on the newest period day (judged nightly on the calendar)
+f = []
+for d in cal:
+    sub = upto(d)
+    t = dict((x[0], x) for x in timing(sub))
+    f.append((d, (d not in t) or t[d][2] == 0))
+summarize("D0 literal zero-trade day (calendar)", f)
+f = []
+for d in days_all:
+    t = dict((x[0], x) for x in timing(upto(d)))
+    f.append((d, (d in t) and t[d][2] == 0))
+summarize("D0b literal zero-trade day (only days the timing book was exposed)", f)
+
+# D1 parked: pooled leg-day run length
+f = []; detail = []
+for d in cal:
+    g = pb.judge_drought(upto(d))
+    f.append((d, g["state"] == "AMBER"))
+    detail.append((d, g["state"], g["run"], round(g["chance"], 3), round(g["share"], 3)))
+summarize("D1 pooled leg-day run length (parked)", f)
+print("   D1 trace (day,state,run,chance,share), every night:")
+for x in detail:
+    print("    ", x)
+
+# D2 day unit: did the timing book trade on the day; run of exposed days with no trade
+f = []
+for d in cal:
+    t = timing(upto(d))
+    n = len(t); k = sum(1 for x in t if x[2])
+    run = 0
+    for x in reversed(t):
+        if x[2]:
+            break
+        run += 1
+    p = (k + 1) / (n + 2) if n else 0
+    ch = (1 - p) ** run if run else 1.0
+    f.append((d, n >= 2 and run > 0 and ch < BOUND))
+    last = (n, k, run, round(p, 3), round(ch, 4))
+summarize("D2 day-unit run length", f, f"last (days,traded,run,p,chance)={last}")
+# how long a run D2 needs at the store's share, and what D1 needs
+t = timing(upto(cal[-1]))
+n = len(t); k = sum(1 for x in t if x[2]); p2 = (k + 1) / (n + 2)
+e = sum(x[1] for x in t); a = sum(x[2] for x in t); p1 = (a + 1) / (e + 2)
+print(f"   need: D2 {math.ceil(math.log(BOUND)/math.log(1-p2))} exposed DAYS at day share {p2:.3f}; "
+      f"D1 {math.ceil(math.log(BOUND)/math.log(1-p1))} exposed LEG-DAYS at leg-day share {p1:.3f} "
+      f"(~{math.ceil(math.log(BOUND)/math.log(1-p1))/ (e/len(t)):.1f} period days at {e/len(t):.1f} leg-days a day)")
+wk = [x for x in t if dt.date.fromisoformat(x[0]).weekday() < 5]
+we = [x for x in t if dt.date.fromisoformat(x[0]).weekday() >= 5]
+print(f"   weekday days {len(wk)} traded {sum(1 for x in wk if x[2])} mean legs {sum(x[1] for x in wk)/max(1,len(wk)):.1f}; "
+      f"weekend days {len(we)} traded {sum(1 for x in we if x[2])} mean legs {sum(x[1] for x in we)/max(1,len(we)):.1f}")
+
+# D3 lower Bernoulli CUSUM toward p1 = p0/R (R in 2,4), h = ln(1/BOUND), leg-day unit, p0 re-estimated nightly
+for R in (2, 4):
+    f = []
+    for d in cal:
+        t = timing(upto(d))
+        e = sum(x[1] for x in t); a = sum(x[2] for x in t)
+        if e == 0:
+            f.append((d, False)); continue
+        p0 = (a + 1) / (e + 2); p1_ = p0 / R
+        up = math.log((1 - p1_) / (1 - p0)); dn = math.log(p1_ / p0)
+        S = 0.0
+        for _, ee, aa in t:
+            S = max(0.0, S + (ee - aa) * up + aa * dn)
+        f.append((d, S > math.log(1 / BOUND)))
+    summarize(f"D3 lower Bernoulli CUSUM, p1=p0/{R}, h=ln(1/{BOUND})", f,
+              f"(one trade sets back {abs(dn)/up:.0f} quiet leg-days; needs {math.log(1/BOUND)/up:.0f} net quiet leg-days)")
+
+# D4 per-strategy run length
+f = []; named = collections.Counter()
+for d in cal:
+    sub = upto(d)
+    by = collections.defaultdict(list)
+    for (sid, dd), p in sorted(sub.items(), key=lambda kv: kv[0][1]):
+        if pb.is_hold(sid) or p.word not in pb.EXPOSED:
+            continue
+        by[sid].append(p.word == pb.ACTIVE)
+    hit = []
+    for sid, h in by.items():
+        run = 0
+        for x in reversed(h):
+            if x:
+                break
+            run += 1
+        if len(h) >= 2 and run and sum(h) and (1 - (sum(h) + 1) / (len(h) + 2)) ** run < BOUND:
+            hit.append(sid)
+    for s in hit:
+        named[s] += 1
+    f.append((d, bool(hit)))
+summarize("D4 per-strategy run length", f, f"named: {dict(named)}")
+t_by = collections.defaultdict(list)
+for (sid, dd), p in sorted(ps_all.items(), key=lambda kv: kv[0][1]):
+    if not pb.is_hold(sid) and p.word in pb.EXPOSED:
+        t_by[sid].append(p.word == pb.ACTIVE)
+need = {s: (math.ceil(math.log(BOUND) / math.log(1 - (sum(h) + 1) / (len(h) + 2))), len(h), sum(h)) for s, h in t_by.items()}
+print("   D4 quiet days each strategy needs before it could file (need, exposed, trades):")
+print("    ", sorted(need.values()))
+
+# D5 gap quantile: current gap (exposed days since last trade day) > max historical gap between trade days
+f = []
+for d in cal:
+    t = timing(upto(d))
+    idx = [i for i, x in enumerate(t) if x[2]]
+    if len(idx) < 3:
+        f.append((d, False)); continue
+    gaps = [b - a2 for a2, b in zip(idx, idx[1:])]
+    cur = len(t) - 1 - idx[-1]
+    f.append((d, cur > max(gaps)))
+    lastg = (sorted(gaps), cur)
+summarize("D5 gap beyond the longest gap on record (day unit)", f, f"gaps,current={lastg}")
+
+# ---------------------------------------------------------------- faults
+# F0 any fault word on the newest period; F1 parked grace; F2 fault word on 2 consecutive periods of the strategy
+f0 = []; f1 = []; f2 = []
+for d in cal:
+    sub = upto(d)
+    newest = max(x for _, x in sub)
+    f0.append((d, any(p.word in pb.FAULTS for (s, dd), p in sub.items() if dd == newest)))
+    f1.append((d, bool(pb.judge_faults(sub, d)["faults"])))
+    hit = False
+    for (s, dd), p in sub.items():
+        if dd != newest or p.word not in pb.FAULTS:
+            continue
+        prior = sorted(x for (s2, x) in sub if s2 == s and x < newest)
+        if prior and sub[(s, prior[-1])].word in pb.FAULTS:
+            hit = True
+    f2.append((d, hit))
+summarize("F0 any engine-fault word on the newest period", f0)
+summarize("F1 fault word, admission grace (parked)", f1)
+summarize("F2 fault word on two consecutive periods of one strategy", f2)
+# what F1's grace does to a real never-priced leg: how long until raised
+print("   F1: a leg admitted and never priced is raised after", pb.BOOK_STALE_DAYS, "days from its first period (the grace)")
+firsts = {}
+for (s, dd), p in ps_all.items():
+    if dd >= FIRST_WORD_DAY:
+        firsts[s] = min(firsts.get(s, dd), dd)
+stale = collections.defaultdict(list)
+for (s, dd), p in ps_all.items():
+    if p.word == pb.STALE:
+        stale[s].append(dd)
+lag = collections.Counter()
+for s, ds in stale.items():
+    firstq = min((dd for (s2, dd), p in ps_all.items() if s2 == s and p.word in pb.EXPOSED), default=None)
+    lag[(firsts[s], max(ds), firstq)] += 1
+print("   STALE strategies by (first period, last STALE, first exposed):", dict(lag))
+
+# ---------------------------------------------------------------- coverage
+# C0 parked: newest period more than 5 days before the run.  C1: strategies with a period row today
+# vs strategies with a period row on the previous same-kind day (weekday / weekend).
+f = []
+for d in cal:
+    sub = upto(d)
+    newest = max(x for _, x in sub)
+    f.append((d, (dt.date.fromisoformat(d) - dt.date.fromisoformat(newest)).days > pb.BOOK_STALE_DAYS))
+summarize("C0 book newest period > 5 days behind the run (parked)", f)
+print("   per-day rows: timing legs with a row, hold legs with a row (Mon-Fri only), and the shortfall vs the prior weekday")
+prev = None
+for d in cal:
+    wd = dt.date.fromisoformat(d).weekday()
+    if wd >= 5:
+        continue
+    tl = {s for (s, dd) in ps_all if dd == d and not pb.is_hold(s)}
+    hl = {s for (s, dd) in ps_all if dd == d and pb.is_hold(s)}
+    note = ""
+    if prev is not None:
+        lost_t = prev[0] - tl; lost_h = prev[1] - hl
+        if lost_t or lost_h:
+            note = f"  MISSING vs prior weekday: timing {len(lost_t)}, hold {len(lost_h)}"
+    print(f"    {d} timing {len(tl):2d} hold {len(hl):2d}{note}")
+    if tl or hl:
+        prev = (tl, hl)

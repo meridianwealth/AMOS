@@ -145,3 +145,95 @@ The next holder decides that with evidence, not by moving the threshold (R3).
 4. Add a `Registered` entry in `health/detector_changes.py` with `can_shadow=True`, and name
    the questions in `amos_health_checker_v10.yaml`.
 5. Write tests: plant and twin per invariant. Then work through the new-HC-question checklist.
+
+---
+
+# The four steps, redone in order (session A5, worktree wt-A5, from 2026-11-19)
+
+F195 was handed to A5 on 2026-11-19. Everything above this line is A12's parked research and
+stays as written. The parked design was built before its options were broken one by one, so
+the four steps are run here in order, each in its own commit: (1) every option broken alone
+on our stores, (2) sources read in full text and quoted, (3) the refined set with the
+recommendation, (4) a pre-registered simulation. Where a section below contradicts the parked
+text, the section below is the later reading and says what it measured.
+
+## Step 1 — every option, alone, on the live stores (2026-11-19)
+
+All figures are derived from data: `data/tester/telemetry.jsonl` (31,244 period rows),
+`data/tester/registry.jsonl`, `data/tester/strategy_metrics.json`,
+`data/tester/loop_progress.jsonl` and `data/health/harness_ledger.jsonl` of the live tree,
+read-only, on 2026-11-19 at about 15:30Z. Three scratch scripts made them (`break1.py`,
+`break2.py`, `break3.py`, kept as `research/wip/CL761-step1-break*.py.txt`). Each option was
+replayed night by night over the 44 to 45 nights since the first exposure word (2026-10-06).
+
+### 1.0 Two facts about the store that every option stands on
+
+**(a) A period row is filed under the leg's LAST BAR date, not the cycle's date.**
+`scripts/t1_paper_run.py`: `period_end = r["last_date"] or args.fetched_on`. The cycle's date
+is the row's `exposure.as_of`. So "what did the engine say on night N" must be read by
+`as_of`, and a replay keyed on `period_end` sees rows that were written later (hindsight).
+A12's replay was keyed on `period_end`. The replays below are keyed on `as_of` wherever the
+option reads faults or coverage.
+
+**(b) The partial days are a recorded incident, and a reading already covers it.** Keyed by
+cycle date, the tester stepped 1 of 13 live strategies on each of 2026-10-15, 10-16, 10-17
+and 10-18 (12 strategies last stepped on 10-14). `tester.loop.A1` read GREEN "age 0.0" on all
+four nights. `data/tester/loop_progress.jsonl` records `t1_rc: 1` on those cycles. This is
+F97 / CL-334 (commit 83185644: the T1 station died every cycle on the torn workbook). F97
+built `adaptive_apex/health/forward_lane.py`, question `Q32.A1`, which compares each admitted
+strategy's last paper bar with its own series, and a P1 page for a failing tester station.
+`Q32.A1` has read GREEN "all 47 measured lanes within one bar" since. So **a strategy that
+stops being stepped is not the open gap**: it was, until 2026-10-19.
+
+### 1.1 Readings for "the rules have stopped trading" (the drought)
+
+The timing book since 2026-10-06: 18 ACTIVE periods in 370 exposed leg-days over 40 period
+days, 14 strategies (2 voided on 2026-10-12, 12 now). Weekdays: 32 days, 13 with a trade,
+11.1 legs a day. Weekends: 8 days, 2 with a trade, 2.0 legs a day. The dispersion of trades
+per day against a binomial with the pooled share is 0.97, so this record shows no clustering.
+
+| Option | Nights AMBER (of 44-45) | Where it breaks, measured |
+|---|---|---|
+| D0 literal: no trade today | 30 (12 onsets) | Fires two nights in three. The row's literal ask. Refuted, as A12 found. |
+| D1 run length in leg-days against the book's OWN pooled share, Laplace-smoothed (the parked design) | 1 (2026-10-27, run 64, chance 0.035) | (i) UNMEASURED until the first trade, so a book that never trades is never judged. (ii) The run lowers the share it is judged against: 0.080 on 10-20, 0.051 on 10-27. (iii) Its in-control share rests on 18 events. Needs 58 quiet leg-days today, about 6.3 period days. |
+| D2 run length in DAYS (did the book trade today) | 2 (10-26, 10-27) | A weekend day of 2 legs weighs as much as a weekday of 12. A day on which one leg was stepped (10-15) counts as a whole quiet day, so a partial book reads as a drought. Needs 7 exposed days. |
+| D3 lower-sided Bernoulli CUSUM toward p1 = p0/R, h = ln(1/0.05) | 0 | R = 2 needs 113 net quiet leg-days and R = 4 needs 76, against D1's 58, and one trade sets it back 26 to 35 leg-days. R is a new number. For a stop to zero it is slower than D1 on this record. |
+| D4 run length per strategy | 0 | Each strategy needs 11 to 92 quiet days of its own before it could file, and 9 of the 12 live ones need 30 or more. Three have never traded forward and can never file. |
+| D5 current gap longer than the longest gap on record | 4 (10-24 to 10-27) | No error bound. With 14 gaps on record, a new longest gap has a chance of about 1 in 15 by exchangeability alone, and after one long gap (8 days now) the rule goes deaf. |
+| D6 run length in leg-days against each strategy's rate in the LONG REPLAY (`strategy_metrics.json`: 19 to 345 closed round trips over 6,289 to 9,594 daily bars per strategy, measured 2026-10-17) | 0 (closest 0.055 on 2026-10-28, run 73) | The replay counts closed round trips, the forward word counts bars with a trade. At one trade-bar per round trip the replay expects 7.1 ACTIVE periods against 18 seen (chance of 18 or more: 0.000), so that unit is wrong. At two (an entry bar and an exit bar) it expects 14.2 against 18 (chance 0.19), which the record does not reject. Needs 80 quiet leg-days. The store is a one-off measurement: a strategy admitted after 2026-10-17 has no rate unless the store is refreshed (all 14 have one today). Strengths: judged from the first night, no self-dilution, sees a book that never trades. |
+
+What the store cannot say: whether the 2026-10-21 to 10-27 quiet stretch (the only night D1
+files) had a cause. F102 (commit 32aa74d4, 2026-10-22) changed what the forward stage trades
+in the middle of it. Not established either way.
+
+### 1.2 Readings for "a leg is in an engine fault"
+
+| Option | Nights AMBER | Where it breaks, measured |
+|---|---|---|
+| F0 any fault word on the newest PERIOD day | 2 (10-29, 10-31) | Both were the admission of 34 hold legs with no first bar yet. False alarms. |
+| F1 the same with an admission grace (the parked design) | 0 | **It cannot see an ordinary STALE leg.** Planted through the engine's own `classify_leg_step`: a leg whose last bar is 2026-11-02 reads WAITING for five cycles and STALE from 11-08, and every one of those rows is filed under period 11-02, where `period_word` ranks the QUIET of the bar above the STALE. The parked `judge_faults` reads GREEN on 11-10 while `latest_exposure` reads STALE. So the period-keyed reader sees only legs that never had a bar, and those are the ones it graces. The live store holds no ordinary STALE yet (all 51 fault leg-nights were admissions), so the store cannot show this and the plant does. The grace also keys on the reason's text. |
+| F2 fault word on two consecutive periods | 0 | Same keying break as F1, and it delays a real fault by a period. |
+| F3 each strategy's LATEST word by cycle date (`exposure.as_of`), no grace | 2 (10-29: 34 legs, 10-30: 17 legs) | Sees the ordinary STALE of the plant. Fires on the admission, two nights running, so a two-night persistence rule would also have fired. All 51 fault leg-nights were within 5 days of the strategy's first row and on strategies with no exposed period on record yet. |
+
+### 1.3 Readings for "the book is not being stepped" (coverage)
+
+| Option | Nights AMBER | Where it breaks, measured |
+|---|---|---|
+| C0 the book's newest period is more than 5 days old (the parked design) | 0 | Blind to 10-15 to 10-18: one strategy kept stepping, so the newest period stayed fresh. |
+| C1 any strategy last stepped before the book's newest cycle | 38 | The two voided MXNZAR legs read as unstepped for ever. |
+| C2 the same, voided strategies left out | 4 (10-15 to 10-18, 12 of 13 named) | Right on the store, and it DUPLICATES `Q32.A1` (1.0 b), which is stricter: it compares each lane with its own series. Dropped under the pre-adoption checklist (an existing module it duplicates). |
+
+### 1.4 What step 1 changes in the parked reading of the gap
+
+- The gap is two things, not three. **(G1)** The engine's fault words are read by nothing that
+  raises: `Q32.C1` checks only that the newest row CARRIES an exposure field, and read GREEN
+  on 2026-10-29 with 34 legs STALE. **(G2)** Nothing judges the book's trading against a rate.
+  Coverage is `Q32.A1`'s since 2026-10-19 and is not rebuilt.
+- The parked fault reader is keyed wrongly (F1) and must be rebuilt on the latest word by
+  cycle date (F3) with a grace that does not read text.
+- The parked drought reader (D1) has three measured weaknesses, and D6 answers each of them
+  with a weakness of its own (the unit, and the one-off store). Neither is chosen here: that
+  is step 3's, after the sources.
+- The parked I3 failure (80% of stops filed within 21 days) is reread in step 3. At a share
+  of 0.02 no run-length rule at a 5% bound can file before ln(0.05)/ln(0.98) = 148 quiet
+  leg-days, which is about 16 calendar days at this book's size before any estimation error.
