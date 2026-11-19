@@ -115,3 +115,36 @@ def test_twin_without_an_aimed_record_every_unproven_question_is_still_listed():
     rs = [qp.Reading("H38a.chain.WO-1", qp.UNPROVEN, 9, (("GREEN", 9),), 0, 0)]
     r = qp.receipt_from("2026-11-19", rs)
     assert r.outcome == "AMBER" and "H38a.chain.WO-1" in r.detail
+
+
+# ---------------------------------------------------------------- pre-registration 2 (3e07fdcc): the corrected aims
+
+def test_plant_h1_prime_never_draws_a_store_the_nightly_does_not_watch(tmp_path):
+    """Results 10e865c1: the first aim drew vintage caches the nightly never asks about (target NOT ASKED)."""
+    from adaptive_apex.governance import live_stores as LS
+    from adaptive_apex.health.aimed_plants import aim
+    d = tmp_path / "data"
+    (d / "cache" / "vintages").mkdir(parents=True)
+    (d / "cache" / "vintages" / "VZ_US_daily.jsonl").write_text(
+        "".join(json.dumps({"i": i}) + "\n" for i in range(5)), encoding="utf-8")
+    (d / "alerts").mkdir()
+    (d / "alerts" / "asks.jsonl").write_text("".join(json.dumps({"i": i}) + "\n" for i in range(5)),
+                                             encoding="utf-8")
+    watched = {p for p in LS.on_disk(str(tmp_path), LS.SNAPSHOT)}
+    assert "data/alerts/asks.jsonl" in watched and "data/cache/vintages/VZ_US_daily.jsonl" not in watched
+    for seed in range(20):
+        assert aim("ARCH.append_only", str(tmp_path), seed, "2026-11-19").files == ("data/alerts/asks.jsonl",)
+
+
+def test_plant_h2_prime_targets_a_remediation_applied_order(tmp_path):
+    from adaptive_apex.health.aimed_plants import aim
+    h = tmp_path / "data" / "health"
+    h.mkdir(parents=True)
+    rows = [{"order_id": "WO-C", "state": "CLOSED", "question_ids": ["Q.c"]},
+            {"order_id": "WO-A", "state": "REMEDIATION_APPLIED", "question_ids": ["Q.a"]}]
+    (h / "closure_chain.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (h / "harness_ledger.jsonl").write_text("", encoding="utf-8")
+    p = aim("H38a.chain", str(tmp_path), 1, "2026-11-19")
+    assert p.target == "H38a.chain.WO-A"
+    last = json.loads((h / "harness_ledger.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert last["question_id"] == "Q.a" and last["outcome"] == "RED" and last["run_on"] == "2026-11-19"

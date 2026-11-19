@@ -28,6 +28,7 @@ DETERMINISM: no clock; a planter draws its target from `random.Random(f"{family}
 from __future__ import annotations
 
 import json
+import os
 import random
 from collections import OrderedDict
 from pathlib import Path
@@ -66,9 +67,13 @@ def _jsonl_rows(p: Path) -> List[bytes]:
 def plant_append_only(root: Path, rng: random.Random, run_on: str) -> bm.Plant:
     """H1: rewrite ONE existing row, not the last, of one watched `.jsonl` store under `data/`. The row is
     re-serialised with one field changed, so the file is no longer a prefix-extension of its baseline."""
+    # H1' (pre-registration 2, 3e07fdcc): ONLY the stores the nightly watches. The first aim drew from every
+    # data/**/*.jsonl and hit vintage caches the check never asks about (results 10e865c1: target NOT ASKED)
+    from adaptive_apex.governance import live_stores as _LS
     data = root / "data"
-    cands = sorted(p for p in data.rglob("*.jsonl")
-                   if p.is_file() and len(_jsonl_rows(p)) >= 3) if data.is_dir() else []
+    watched = [Path(root, *p.replace("\\", "/").split("/")) if not os.path.isabs(p) else Path(p)
+               for p in _LS.on_disk(str(root), _LS.SNAPSHOT) if p.endswith(".jsonl")] if data.is_dir() else []
+    cands = sorted(p for p in watched if p.is_file() and len(_jsonl_rows(p)) >= 3)
     if not cands:
         raise AimUnavailable("no watched .jsonl store with 3 rows in the copy")
     p = rng.choice(cands)
@@ -93,7 +98,8 @@ def plant_append_only(root: Path, rng: random.Random, run_on: str) -> bm.Plant:
 
 
 def plant_chain_closed_return(root: Path, rng: random.Random, run_on: str) -> bm.Plant:
-    """H2, AS PRE-REGISTERED (ba1ecb9f): a non-GREEN receipt for an original question of one CLOSED work
+    """H2' (pre-registration 2, 3e07fdcc; it SUPERSEDES ba1ecb9f's H2, which aimed at a CLOSED order and was never
+    asked, results 10e865c1). Was: a non-GREEN receipt for an original question of one CLOSED work
     order, dated after its close. The chain store's newest row per order gives its state and questions."""
     chain = root / "data" / "health" / "closure_chain.jsonl"
     ledger = root / "data" / "health" / "harness_ledger.jsonl"
@@ -108,9 +114,12 @@ def plant_chain_closed_return(root: Path, rng: random.Random, run_on: str) -> bm
         oid = r.get("order_id") or r.get("id")
         if oid:
             newest[str(oid)] = r
-    closed = sorted(o for o, r in newest.items() if r.get("state") == "CLOSED" and r.get("question_ids"))
+    # H2' (pre-registration 2, 3e07fdcc): the AMBER condition is a REMEDIATION_APPLIED order whose symptom
+    # returns (closure_chain `resolution` RETURNED). A CLOSED order is never chained again (results 10e865c1)
+    closed = sorted(o for o, r in newest.items()
+                    if r.get("state") == "REMEDIATION_APPLIED" and r.get("question_ids"))
     if not closed:
-        raise AimUnavailable("no CLOSED work order with questions in the copy (H2 VOID)")
+        raise AimUnavailable("no REMEDIATION_APPLIED work order with questions in the copy (H2' VOID)")
     oid = rng.choice(closed)
     qid = sorted(newest[oid]["question_ids"])[0]
     rec = {"run_on": run_on, "checker": "CAPABILITY", "component_no": 50, "component_label": "Harness itself",
