@@ -1388,8 +1388,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2d8a7a8a3f86872ae0dfc2fd5b1ad2f36963e187"~~   # its pin, struck 2026-11-19 by the F195 / CL-761 fold below
 #: ~~UNFOLDED_CL_BASELINE = 85~~   # struck 2026-11-19 by the F200 / CL-893 fold below; was: 2026-11-19 by the F195 / CL-761 fold (A5, ledger addendum 1357; left since the pin 2d8a7a8: CL-761; arrived: CL-890, CL-891) MEASURED with tools/ratchet_pin.py at vault f3865dd
 #: ~~UNFOLDED_CL_VAULT = "f3865ddff0041f94498148286d2ed7978938e992"~~   # its pin, struck 2026-11-19 by the F200 fold below
-UNFOLDED_CL_BASELINE = 86   # 2026-11-19 by the F200 / CL-893 fold (A15, ledger addendum 1359; left since the pin f3865dd: none by the measure, CL-893 logged and folded inside the window; arrived: CL-892) MEASURED with tools/ratchet_pin.py at vault 4038a38
-UNFOLDED_CL_VAULT = "4038a38264094872f62171872dfdfacc16a9b775"
+#: ~~UNFOLDED_CL_BASELINE = 86~~   # struck 2026-11-19 by the F197 / CL-769 fold below; was: 2026-11-19 by the F200 / CL-893 fold (A15, ledger addendum 1359; left since the pin f3865dd: none by the measure, CL-893 logged and folded inside the window; arrived: CL-892) MEASURED with tools/ratchet_pin.py at vault 4038a38
+#: ~~UNFOLDED_CL_VAULT = "4038a38264094872f62171872dfdfacc16a9b775"~~   # its pin, struck 2026-11-19 by the F197 fold below
+UNFOLDED_CL_BASELINE = 86   # 2026-11-19 by the F197 / CL-769 fold (A6, ledger addendum 1361; left since the pin 4038a38: CL-769; arrived: CL-894) MEASURED with tools/ratchet_pin.py at vault d8d98f9
+UNFOLDED_CL_VAULT = "d8d98f94da52ad3d45e9f4d6e1d52f42308e1d53"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2658,6 +2660,7 @@ FOLDED_CL_IDS = frozenset({
     "870",    # FOLDED_DONE - forward_expectation VERDICT_STORE is one path (F74, b8d67af8)
     "871",    # FOLDED_DONE - the estate copy carries live births and repo git facts (F74, 911bec74, 195e81e3)
     "884",    # FOLDED_DONE - mc_f04 I4 reads the rule programme's admitted intervals (F74, 75242a1d)
+    "769",    # FOLDED_DONE - a ruling ask's four steps read in order from its own commits (F197, 8078a5a5)
     "631",    # FOLDED_DONE - J8 reads one per-stem snapshot via market_data.read_pair, carry retired (F118, 957691b1)
     "860",    # FOLDED_DONE - the release compared suite runs under the per-test deadline (F118, 784e31aa)
     "877",    # FOLDED_DONE - the sealed suite lanes run under the per-test deadline (F118, d61b24c4)

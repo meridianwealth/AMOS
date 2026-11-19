@@ -2945,6 +2945,9 @@ CL_DISPOSITION: dict = {
     "870": FOLDED_DONE,
     "871": FOLDED_DONE,
     "884": FOLDED_DONE,
+    # F197 (2026-11-19, A6, ledger addendum 1361; vault d8d98f94): CL-769 a ruling ask's research is read for the four
+    # steps in order from its own commits (adaptive_apex/governance/ask_readiness.py, 8078a5a5); R-CL769-1 provisional
+    "769": FOLDED_DONE,
     # F118 (2026-11-19, A7, ledger addenda 1300, 1340, 1346; vault 7803d6a1, 5d906fc, 7e6549c): CL-631 J8 reads one
     # per-stem snapshot via market_data.read_pair (957691b1), carry retired; CL-860 the release compared suite runs
     # under the per-test deadline (784e31aa); CL-877 the sealed suite lanes run under it too (d61b24c4)
