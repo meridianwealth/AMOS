@@ -1386,8 +1386,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5a49a5a823cf6b3e2a90c17aa0955e57c16467cf"~~   # its pin, struck 2026-11-19 by the F207 fold below
 #: ~~UNFOLDED_CL_BASELINE = 84~~   # struck 2026-11-19 by the F195 / CL-761 fold below; was: 2026-11-19 by the F207 / CL-806 fold (A12, ledger addendum 1352; left since the pin 5a49a5a: CL-806; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2d8a7a8
 #: ~~UNFOLDED_CL_VAULT = "2d8a7a8a3f86872ae0dfc2fd5b1ad2f36963e187"~~   # its pin, struck 2026-11-19 by the F195 / CL-761 fold below
-UNFOLDED_CL_BASELINE = 85   # 2026-11-19 by the F195 / CL-761 fold (A5, ledger addendum 1357; left since the pin 2d8a7a8: CL-761; arrived: CL-890, CL-891) MEASURED with tools/ratchet_pin.py at vault f3865dd
-UNFOLDED_CL_VAULT = "f3865ddff0041f94498148286d2ed7978938e992"
+#: ~~UNFOLDED_CL_BASELINE = 85~~   # struck 2026-11-19 by the F200 / CL-893 fold below; was: 2026-11-19 by the F195 / CL-761 fold (A5, ledger addendum 1357; left since the pin 2d8a7a8: CL-761; arrived: CL-890, CL-891) MEASURED with tools/ratchet_pin.py at vault f3865dd
+#: ~~UNFOLDED_CL_VAULT = "f3865ddff0041f94498148286d2ed7978938e992"~~   # its pin, struck 2026-11-19 by the F200 fold below
+UNFOLDED_CL_BASELINE = 86   # 2026-11-19 by the F200 / CL-893 fold (A15, ledger addendum 1359; left since the pin f3865dd: none by the measure, CL-893 logged and folded inside the window; arrived: CL-892) MEASURED with tools/ratchet_pin.py at vault 4038a38
+UNFOLDED_CL_VAULT = "4038a38264094872f62171872dfdfacc16a9b775"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2704,6 +2706,7 @@ FOLDED_CL_IDS = frozenset({
     "760",    # FOLDED_DONE - the Sharia business screen's known-case set over both in-house paths (F194, 37e8215f, addendum 1347)
     "864",    # L31 CR-TRUSTED-PREFIX - the door files of the trusted prefix (F43, 0c2c7a9d, addendum 1334)
     "873",    # L31 CR-TRUSTED-PREFIX - the trusted prefix's health reach (F43, 9e19ffcd, addendum 1338)
+    "893",    # FOLDED_DONE - six stdout rebinds reconfigure in place, the landed-imports sweep CLEAN (F200, afb6ac14, addendum 1359)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

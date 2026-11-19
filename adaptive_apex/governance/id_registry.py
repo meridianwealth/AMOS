@@ -3072,6 +3072,10 @@ CL_DISPOSITION: dict = {
     # already hold their CR dispositions above (addenda 588 and 648), unchanged
     "864": "CR-TRUSTED-PREFIX",
     "873": "CR-TRUSTED-PREFIX",
+    # F200 (2026-11-19, A15): CL-893 six module-level stdout rebinds that closed the landed-imports sweep's stdout
+    # now reconfigure in place (afb6ac14; ledger addendum 1359; vault 246be1a, 4038a38). CL-100 keeps its
+    # disposition above (HC-APPEND-ATOMIC, addendum 582); F200 finished its open half the same day, unchanged here
+    "893": FOLDED_DONE,
 }
 
 
