@@ -41,6 +41,27 @@ WHAT THIS DOES.
 
 New rule: none. The scope table is `freeze_policy.scope`'s, the authority
 is H12's, the staleness window is the estate's persistence figure reused.
+
+THE READER, ADDED 2026-11-19 (F201 / CL-114; research/R-CL114-freeze-board-unread.md).
+The board was written and honoured and observed by nothing: its line went
+to the nightly's stdout, the line before the report was built, and no
+question asked whether a loop was frozen or whether a refusal was recorded.
+Three readers now, each over the records above and nothing new:
+
+  THE REPORT  `report_block` — the board's line, every freeze in force by
+              loop and act, and the refusals the loops recorded since the
+              previous board, for the top of the full-assurance page and a
+              `freeze` block in its JSON.
+  THE QUESTION `freeze_receipt`, HC.freeze — GREEN only when tonight's
+              board is on disk, agrees with tonight's authority pass, and
+              no loop recorded a refusal the board did not order. AMBER
+              when a loop IS frozen (named), when the board was not
+              written tonight, when it disagrees with the pass it was built
+              from, or when a refusal stands on no freeze. A frozen loop
+              is AMBER and never GREEN: on the ledger it is otherwise
+              indistinguishable from a quiet one.
+  THE PAGE    `adaptive_apex/alerts/rules.py` `frozen_loops` — one P1 per
+              freeze in force on a fresh board, read from the board itself.
 """
 
 from __future__ import annotations
@@ -168,3 +189,105 @@ def board_line(board: Optional[dict]) -> str:
             + ", ".join(f"{a} ×{c}" for a, c in sorted(acts.items()))
             + (f"; unscoped effective RED {len(board.get('unscoped_effective_red', []))}"
                if board.get("unscoped_effective_red") else ""))
+
+
+#: The question this module asks on the ledger (F201 / CL-114).
+QUESTION_ID = "HC.freeze"
+
+
+def read_refusals(health_root: str = HEALTH_DATA_DIR) -> List[dict]:
+    """Every refusal the loops recorded; an unreadable line is skipped."""
+    from adaptive_apex.governance import jsonl_rows as _jr   # CL-544: crash residue named
+    return _jr.rows(os.path.join(health_root, REFUSALS_BASENAME), strict=False)
+
+
+def _previous_board(run_on: str, health_root: str) -> Optional[dict]:
+    """The newest board in the history from a run day BEFORE run_on: the
+    board the loops were reading since the last nightly."""
+    from adaptive_apex.governance import jsonl_rows as _jr   # CL-544: crash residue named
+    prev = None
+    for b in _jr.rows(os.path.join(health_root, HISTORY_BASENAME), strict=False):
+        if str(b.get("run_on", ""))[:10] < run_on[:10]:
+            prev = b
+    return prev
+
+
+def refusals_since(run_on: str, health_root: str = HEALTH_DATA_DIR
+                   ) -> Tuple[List[dict], List[dict]]:
+    """(refusals recorded since the previous board's run day, those of them
+    whose act had NO freeze on that board). A refusal with no freeze behind
+    it is a loop stopping itself in the board's name."""
+    prev = _previous_board(run_on, health_root)
+    since = str(prev.get("run_on", ""))[:10] if prev else ""
+    ordered = {f.get("act") for f in (prev or {}).get("freezes", [])}
+    rows = [r for r in read_refusals(health_root) if str(r.get("on", ""))[:10] >= since]
+    unordered = [r for r in rows if r.get("act") not in ordered]
+    return rows, unordered
+
+
+def report_block(board: Optional[dict], run_on: str,
+                 health_root: str = HEALTH_DATA_DIR) -> dict:
+    """What the report carries: the line, each freeze by loop and act, and
+    the refusals recorded since the previous board."""
+    refusals, unordered = refusals_since(run_on, health_root)
+    freezes = list((board or {}).get("freezes", []))
+    lines = [board_line(board)]
+    for f in freezes:
+        lines.append(f"  FROZEN: {f.get('loop')} {f.get('act')} — by {f.get('question_id')}"
+                     f" since {f.get('since')}: {str(f.get('reason', ''))[:160]}")
+    if refusals:
+        by: Dict[str, int] = {}
+        for r in refusals:
+            k = f"{r.get('loop')} {r.get('act')}"
+            by[k] = by.get(k, 0) + 1
+        lines.append("  refusals recorded since the previous board: "
+                     + ", ".join(f"{k} ×{c}" for k, c in sorted(by.items())))
+    if unordered:
+        lines.append(f"  {len(unordered)} refusal(s) stand on NO freeze of the previous board")
+    return {"line": lines[0], "lines": lines, "run_on": (board or {}).get("run_on"),
+            "frozen": [{"loop": f.get("loop"), "act": f.get("act"),
+                        "question_id": f.get("question_id"), "since": f.get("since")}
+                       for f in freezes],
+            "unscoped_effective_red": list((board or {}).get("unscoped_effective_red", [])),
+            "refusals_since_previous_board": len(refusals),
+            "refusals_on_no_freeze": len(unordered)}
+
+
+def freeze_receipt(run_on: str, effective: Dict[str, dict],
+                   health_root: str = HEALTH_DATA_DIR):
+    """HC.freeze: is a loop frozen, and is the freeze path whole tonight.
+    Reads the board ON DISK (what the loops read), never the one in memory."""
+    from .ledger import CheckReceipt
+    board = read_board(health_root)
+    problems: List[str] = []
+    if board is None:
+        problems.append("no readable freeze board on disk: every loop gate is open by fail-open")
+    elif str(board.get("run_on", ""))[:10] != run_on[:10]:
+        problems.append(f"the board on disk is of {board.get('run_on')}, not tonight's {run_on}")
+    else:
+        want = build_board(run_on, effective)
+
+        def key(b: dict) -> list:
+            return sorted((f.get("act"), f.get("question_id")) for f in b.get("freezes", []))
+        if key(want) != key(board) or sorted(want["unscoped_effective_red"]) != sorted(
+                board.get("unscoped_effective_red", [])):
+            problems.append("the board on disk disagrees with tonight's authority pass")
+    _, unordered = refusals_since(run_on, health_root)
+    if unordered:
+        acts = sorted({f"{r.get('loop')} {r.get('act')}" for r in unordered})
+        problems.append(f"{len(unordered)} refusal(s) recorded with no freeze ordering them: "
+                        + ", ".join(acts))
+    frozen_now = list((board or {}).get("freezes", []))
+    if frozen_now:
+        problems.insert(0, "FROZEN: " + "; ".join(
+            f"{f.get('loop')} {f.get('act')} by {f.get('question_id')}" for f in frozen_now))
+    detail = ("; ".join(problems) if problems else
+              f"{board_line(board)}; no refusal recorded without a freeze")
+    return CheckReceipt(
+        run_on=run_on, checker="CORRECT", component_no=50,
+        component_label="Harness itself", question_id=QUESTION_ID,
+        outcome="AMBER" if problems else "GREEN", seed=None,
+        inputs_note=(f"{os.path.join(health_root, BOARD_BASENAME)}; "
+                     f"{os.path.join(health_root, REFUSALS_BASENAME)}; "
+                     f"{len(effective)} effective outcome(s)"),
+        detail=detail)

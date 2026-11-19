@@ -88,3 +88,60 @@ def run_self_test(ladder: AuthorityLadder, tmp_root: str, *,
         out[suite] = recall
     ladder.persist()
     return out
+
+
+# ---------------------------------------------------------------------------
+# I59 P1 (F201 / CL-114, 2026-11-19): drills for the two checkers that file
+# RED with no suite. BUILT SWITCHED OFF: `run_self_test` does not run them and
+# `false_alarms.SUITE_OF_CHECKER` does not map them until R-CL114-1 is ruled,
+# because a DOUBLE_LOOP suite opens a path for its RED to freeze the creation
+# loop's spawn_and_judge (research/R-CL114-freeze-board-unread.md). Each drill
+# runs the SHIPPED check and counts a plant caught only while its healthy twin
+# on the same path reads GREEN: a check that reds on everything scores zero.
+
+def drill_architecture() -> Tuple[int, int]:
+    """(caught, planted): lost history in an append-only text store must read
+    RED; a pure append and a sanctioned strike with a dated note must not."""
+    from .checkers.architecture import classify_text_change
+    old = "a one\nb two\nc three\n"
+    twins = [old + "d four\n",
+             "a one\n~~b two~~ *(struck 2026-11-19: wrong)*\nc three\n"]
+    plants = ["a one\nb TWO\nc three\n",       # a line rewritten
+              "a one\nc three\n",               # a line deleted
+              "a one\n"]                         # truncated
+    if any(classify_text_change(old, t)[0] != "GREEN" for t in twins):
+        return 0, len(plants)
+    return sum(1 for p in plants if classify_text_change(old, p)[0] == "RED"), len(plants)
+
+
+def drill_double_loop(tmp_root: str) -> Tuple[int, int]:
+    """(caught, planted): the same whole question re-asked a day later, under
+    the re-ask floor, must read H32.creation.forgets_correctly RED; the twin
+    asks NEW questions on the same days and must read GREEN."""
+    import json as _json
+    import os as _os
+    from .learning_health import analyze_creation_learning
+
+    def world(name: str, reask: bool) -> str:
+        root = _os.path.join(tmp_root, name)
+        _os.makedirs(_os.path.join(root, "data", "trials"), exist_ok=True)
+        rows = []
+        for i in range(10):
+            base = {"event": "REGISTERED", "family": "DRILL", "trial_type": "drill",
+                    "instrument_bar_size": "DRILL-USD_1d"}
+            rows.append(dict(base, date="2026-11-18", basis=f"q{i}"))
+            rows.append(dict(base, date="2026-11-19",
+                             basis=(f"q{i}" if reask else f"new{i}")))
+        with open(_os.path.join(root, "data", "trials", "kc4_pool.jsonl"), "w",
+                  encoding="utf-8") as fh:
+            fh.write("\n".join(_json.dumps(r) for r in rows) + "\n")
+        return root
+
+    def word(root: str) -> str:
+        rs, _ = analyze_creation_learning("2026-11-19", root=root)
+        got = [r.outcome for r in rs if r.question_id == "H32.creation.forgets_correctly"]
+        return got[0] if got else "ABSENT"
+
+    if word(world("dl_twin", reask=False)) != "GREEN":
+        return 0, 1
+    return (1 if word(world("dl_plant", reask=True)) == "RED" else 0), 1

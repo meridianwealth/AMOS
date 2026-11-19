@@ -37,6 +37,23 @@ from .receipt_findings import AMBER_PERSISTENCE_DAYS
 REPORT_BASENAME = "full_assurance_report.json"
 REPORT_PAGE_BASENAME = "full_assurance_report.txt"
 
+#: I59 P3 (F201 / CL-114, 2026-11-19): the conditions whose RAW RED is told to
+#: the owner at once (P0) whatever the authority ladder makes of the freeze.
+#: Each is a breach of an invariant that has no tolerated rate, named where
+#: its own section defines it: a Class-1 adaptive apply by the gate (item 3),
+#: a run that touched the counted-trials pool (item 10), a SIZED record over
+#: the 2x-Kelly bound (item 11), and lost history in an append-only store
+#: (ARCH.append_only.*, the I58 classifier, which reads a sanctioned strike
+#: plus a dated note GREEN). Chosen from the record, not a new threshold.
+ZERO_TOLERANCE_QUESTIONS = ("item3.shadow_proposals", "item10.cost_sensitivity",
+                            "item11.size_by_evidence")
+ZERO_TOLERANCE_PREFIXES = ("ARCH.append_only.",)
+
+
+def is_zero_tolerance(question_id: str) -> bool:
+    return (question_id in ZERO_TOLERANCE_QUESTIONS
+            or question_id.startswith(ZERO_TOLERANCE_PREFIXES))
+
 #: The s56 mapping marker every case carries until the document lands.
 S56_UNCONFIRMED = ("s56 mapping unconfirmed — v2.1 document not held "
                    "(I-class ask on record, addendum 219)")
@@ -183,6 +200,7 @@ def run_full_assurance(run_on: str, root: str = ".",
                        acceptance_runner=None,
                        night_receipts: Optional[Sequence[CheckReceipt]] = None,
                        effective: Optional[Dict[str, dict]] = None,
+                       freeze_board: Optional[dict] = None,
                        ) -> Dict[str, object]:
     """The one-touch run: every checker's light surface that can run from
     the estate's stores tonight, plus the CAPABILITY inventory
@@ -585,11 +603,16 @@ def run_full_assurance(run_on: str, root: str = ".",
         v9_lines["shadow_proposals"] = line
         outcome = ("RED" if t["applied_by_gate"] else
                    "AMBER" if late else "GREEN")
-        return [capability_receipt(
-            run_on=run_on, question_id="item3.shadow_proposals",
-            outcome=outcome, detail=line,
+        # I59 P2 (F201, 2026-11-19): R-4 finished at this site. A section that
+        # can go RED reports under CORRECT, as the item-10 section has since
+        # 2026-10-03; through capability_receipt a Class-1 apply RAISED
+        # (H34) and read "could not run" instead of RED.
+        return [CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=50,
+            component_label="Harness itself",
+            question_id="item3.shadow_proposals", outcome=outcome, seed=None,
             inputs_note=f"{rec}; {t['considered']} considered rows; "
-                        f"late: {late}")]
+                        f"late: {late}", detail=line)]
     guarded("shadow proposals, raised from the loop's own measurements (item 3)",
             _shadow_proposals)
 
@@ -691,10 +714,13 @@ def run_full_assurance(run_on: str, root: str = ".",
         v9_lines["size_by_evidence"] = line
         outcome = ("RED" if broken else "AMBER" if (age is None or age > 2)
                    else "GREEN")
-        return [capability_receipt(
-            run_on=run_on, question_id="item11.size_by_evidence",
-            outcome=outcome, detail=line,
-            inputs_note=f"{path}; as_of age {age} day(s); {len(recs)} row(s)")]
+        # I59 P2 (F201, 2026-11-19): R-4 finished here too, as item 3 above.
+        return [CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=50,
+            component_label="Harness itself",
+            question_id="item11.size_by_evidence", outcome=outcome, seed=None,
+            inputs_note=f"{path}; as_of age {age} day(s); {len(recs)} row(s)",
+            detail=line)]
     guarded("size by evidence, the T2 budget evidence (item 11)",
             _size_by_evidence)
 
@@ -988,9 +1014,28 @@ def run_full_assurance(run_on: str, root: str = ".",
         ledger.append(r)
 
     body = words_and_percentages(night + receipts)
+    # F201 / CL-114 (2026-11-19): the freeze board on the report. The nightly
+    # passes the board it just wrote; a standalone run reads the one on disk.
+    # An unreadable board is a line on the page, never silence.
+    from .freeze_board import read_board as _read_board, report_block as _freeze_block
+    try:
+        freeze = _freeze_block(freeze_board if freeze_board is not None
+                               else _read_board(health_root), run_on, health_root)
+    except Exception as exc:                # the report must still be written
+        freeze = {"line": f"FREEZE BOARD: could not be read ({type(exc).__name__}: {exc})",
+                  "lines": [], "frozen": [], "refusals_on_no_freeze": 0}
+        freeze["lines"] = [freeze["line"]]
+    # I59 P3 (F201, 2026-11-19): a ZERO-TOLERANCE breach is named on the
+    # report by its RAW word, so the alerts can page it the night it happens
+    # whatever the authority ladder does with the freeze. Telling the owner
+    # and freezing a loop are two decisions; this is only the first.
+    zero = sorted({r.question_id for r in list(night) + receipts
+                   if r.outcome == "RED" and is_zero_tolerance(r.question_id)})
     report: Dict[str, object] = {
         "run_on": run_on,
         **body,
+        "freeze": freeze,
+        "zero_tolerance_red": zero,
         "assurance_limitations": limitations or ["none"],
         "receipts": len(receipts),
         "receipts_graded": len(night) + len(receipts),
@@ -1011,6 +1056,10 @@ def run_full_assurance(run_on: str, root: str = ".",
     lines = [f"AMOS FULL ASSURANCE — {run_on}", ""]
     for c, w in body["checker_words"].items():
         lines.append(f"  {c:<14} {w}")
+    lines.append("")
+    lines.extend(freeze["lines"])           # F201 / CL-114: on top, every night
+    if zero:
+        lines.append("ZERO-TOLERANCE BREACH (raw RED, paged at P0): " + ", ".join(zero))
     lines.append("")
     if night:
         lines.append(f"GRADED FROM: {words_basis} + {len(receipts)} "

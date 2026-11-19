@@ -190,3 +190,21 @@ undisposed) and the research (Bainbridge A: "fail obviously") agree on G1 and on
 on gating automated stops behind a long record. That disagreement is why P1 is built switched off
 and asked as R-CL114-1. P3 rests on B (SRE) and on the estate's own replay, not on A. It is
 therefore provisional (R-CL114-2).
+
+## Simulation RESULTS (recorded after the pin commit a177b611; gate blob 64ddd290, unchanged since)
+
+Run 2026-11-19 by A14, `--root` the live tree (read-only), seeds 114, 20261119 and 770114.
+**Declared fresh seed:** the run day, 20261119, **coincides with a fixed seed today**, so an extra
+seed, 770114 (chosen at run time, never run before), was added. This is stated, not hidden.
+
+- **Leg A: PASS on all three seeds.** 20 worlds each, and A1, A2 and A3 held in every world.
+- **Leg B:** 75 nights, 2026-09-04 to 2026-11-19. Before the I58 fix, 3 pages in 32 days. **After
+  it, 4 pages in 45 days = 0.622 a week, so B1 (at most 1.0) holds.** The paged nights: 2026-10-06
+  `item10.cost_sensitivity` (CL-88's self-inflicted digest, since fixed), 2026-11-07
+  `ARCH.append_only.bg_progress.jsonl` and `ARCH.append_only.fetch_memory.jsonl`, and 2026-11-10
+  `ARCH.append_only.MILESTONE_LEDGER.md` (11 lines of addendum 1094 lost, a real loss).
+- **Verdict: PASS.**
+
+P1's drills, measured on the shipped checks (`tests/test_cl114_freeze_board_read.py`):
+`drill_architecture` 3/3, `drill_double_loop` 1/1, and a check that reds its own twin scores 0/3.
+**Switched off** until R-CL114-1.

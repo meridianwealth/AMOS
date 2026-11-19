@@ -15,8 +15,11 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              manager's own pid files); Tier-3 circuit breaker — NO persisted record
              exists for it today (risk_switches.evaluate_circuit_breaker returns a
              state and writes nothing), so it is listed in DIAGNOSTICS as
-             unobservable, not silently absent.
-  P1 ATTEND  an OPEN money-path work order; a fix-class-I task (input from
+             unobservable, not silently absent. A ZERO-TOLERANCE raw RED on the
+             nightly report (F201 / I59 P3, added 2026-11-19 — R-CL114-2
+             provisional): telling, never freezing.
+  P1 ATTEND  a LOOP FROZEN by the freeze board (F201 / CL-114, 2026-11-19);
+             an OPEN money-path work order; a fix-class-I task (input from
              Hussain); a T2 verdict (any state other than holding at T1); a cost
              DRIFT or ABSENT line; a stale series in the traded universe; a ruling
              raised by the newest addendum; a run-room EXECUTOR FAULT from the
@@ -215,6 +218,69 @@ def live_halted(root: str) -> Tuple[List[Candidate], List[str]]:
                               "(reset_refusal_halt)"),
                              "data/live_state.json", 37))
     return out, []
+
+
+#: F201 / CL-114 (2026-11-19). How old the nightly's report may be before its
+#: zero-tolerance list is no longer read as tonight's: two run days, the
+#: freeze board's own FRESH window reused (`freeze_board.FRESH_DAYS`).
+def zero_tolerance(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """I59 P3 (F201, R-CL114-2 provisional): a ZERO-TOLERANCE raw RED named on
+    the nightly report (`full_assurance.is_zero_tolerance`) pages at P0 the
+    night it happens, whatever the authority ladder does with the freeze.
+    Telling the owner and freezing a loop are two decisions; this is only the
+    first, and carries no freeze power. One key per question, so a standing
+    breach is one page, not one a night (Beyer et al. 2016, B: "Every page
+    should be actionable")."""
+    from adaptive_apex.health.freeze_board import FRESH_DAYS
+    import datetime as _dt
+    p = os.path.join(root, "data", "health", "full_assurance_report.json")
+    rep = _read_json(p)
+    if rep is None:
+        return [], [f"full-assurance report absent or unreadable: {p}"]
+    try:
+        age = (_dt.date.fromisoformat(day[:10])
+               - _dt.date.fromisoformat(str(rep.get("run_on"))[:10])).days
+    except ValueError:
+        return [], [f"full-assurance report carries no readable run_on: {p}"]
+    if age > FRESH_DAYS:
+        return [], [f"full-assurance report is {age} days old: zero-tolerance list not read"]
+    return [Candidate(P0, f"zero_tolerance:{q}", q, "ZERO-TOLERANCE BREACH",
+                      (f"{q} read RED on the nightly of {rep.get('run_on')}",
+                       "an invariant with no tolerated rate: told at once; whether it "
+                       "FREEZES a loop is still the authority ladder's (H12)"),
+                      "data/health/full_assurance_report.json", 50)
+            for q in rep.get("zero_tolerance_red") or []], []
+
+
+def frozen_loops(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """F201 / CL-114: one P1 per freeze in force on a FRESH board, read from
+    the board the loops themselves read. A stale board freezes nothing
+    (fail-open), so it pages nothing either; the health question HC.freeze
+    names a board not written. Hussain, 2026-10-06: "if a certain part of the
+    estate gets frozen i want the health checker to cleanly highlight it"."""
+    from adaptive_apex.health.freeze_board import FRESH_DAYS
+    import datetime as _dt
+    p = os.path.join(root, "data", "health", "freeze_board.json")
+    if not os.path.exists(p):
+        return [], [f"freeze board absent: {p}"]
+    b = _read_json(p)
+    if b is None:
+        return [], [f"freeze board unreadable: {p}"]
+    try:
+        age = (_dt.date.fromisoformat(day[:10])
+               - _dt.date.fromisoformat(str(b.get("run_on"))[:10])).days
+    except ValueError:
+        return [], [f"freeze board carries no readable run_on: {p}"]
+    if age > FRESH_DAYS:
+        return [], []
+    return [Candidate(P1, f"freeze:{f.get('act')}:{f.get('question_id')}",
+                      str(f.get("question_id")), "LOOP FROZEN",
+                      (f"{f.get('loop')}: {f.get('act')} frozen since {f.get('since')}",
+                       f"by {f.get('question_id')}: {str(f.get('reason', ''))[:200]}",
+                       "the loop skips that act until the RED clears; what it skipped "
+                       "is in data/health/freeze_refusals.jsonl"),
+                      "data/health/freeze_board.json", int(f.get("component_no") or 50))
+            for f in b.get("freezes") or []], []
 
 
 def _digest(text: str) -> str:
@@ -1023,6 +1089,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
     for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive),
+                 zero_tolerance(root, day=day), frozen_loops(root, day=day),
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),

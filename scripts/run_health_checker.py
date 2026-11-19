@@ -811,12 +811,18 @@ def main() -> int:
     # per EFFECTIVE RED, scoped by the component's loop per
     # freeze_policy.scope; empty while no suite holds RED_TRIGGER, which
     # freezes nothing. The loops read it at their gates, fail-open.
-    from adaptive_apex.health.freeze_board import board_line, build_board, write_board
+    from adaptive_apex.health.freeze_board import (board_line, build_board, freeze_receipt,
+                                                   write_board)
     _board = build_board(run_on, _eff)
     write_board(_board)
     print(board_line(_board))
+    # F201 / CL-114 (2026-11-19): the line above reached stdout only. The
+    # board is now ASKED (HC.freeze, read back from disk, as the loops read
+    # it) and CARRIED on the report's page and JSON, which the alerts read.
+    receipts.append(freeze_receipt(run_on, _eff))
     from adaptive_apex.health.full_assurance import run_full_assurance
-    cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff)
+    cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff,
+                                    freeze_board=_board)
     print(f"capability light pass: {cap_report['receipts']} receipts; "
           f"words graded from {cap_report['receipts_graded']}; "
           f"mechanical findings {cap_report['v9_surfaces'].get('mechanical_findings')}; "

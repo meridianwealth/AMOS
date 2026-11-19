@@ -375,6 +375,30 @@ CHANGES: Tuple[Registered, ...] = (
                                    "the planted downgrade and the planted "
                                    "escalation are the two cases")),
     Registered(
+        _c("F201", "the freeze board read", "CL-114: the board was written "
+           "and honoured and observed by nothing — its line reached the "
+           "nightly's stdout only, before the report was built, and no "
+           "question asked whether a loop was frozen", "HC.freeze: AMBER when "
+           "a loop is frozen (named), when tonight's board is absent, stale or "
+           "disagrees with tonight's authority pass, or when a loop recorded a "
+           "refusal no freeze ordered; GREEN otherwise"),
+        ("HC.freeze",), (), 0,
+        (True, "a planted effective RED in a creation component reads AMBER "
+               "naming CREATION LOOP spawn_and_judge (tests/test_cl114_"
+               "freeze_board_read.py); on HEAD the question did not exist"),
+        (True, "an empty board written tonight, and a refusal the previous "
+               "board ordered, both read GREEN"),
+        (True, "one receipt a night; the live estate's 43 boards since "
+               "2026-10-04 are all empty, so it reads GREEN until a suite "
+               "earns RED under H12"),
+        adjacent_by_hand=(True, "the live stores on 2026-11-19 read GREEN: the "
+                                "board of 2026-11-19 is empty and agrees with "
+                                "the pass, and no refusals ledger exists"),
+        prospective_by_hand=(True, "no freeze has ever been in force, so the "
+                                   "planted freeze, the planted absent board, "
+                                   "the planted disagreement and the planted "
+                                   "unordered refusal are the cases")),
+    Registered(
         _c("I09", "capped read attested", "eight monitors judged the fabric "
            "ledger's whole population over its OLDEST 20,000 of 52,663 rows "
            "and printed the cap as the ledger", "whole-population checks "

@@ -231,7 +231,24 @@ def _nightly(c):
             ASK_SESSION)
 
 
+def _zero_tolerance(c):
+    """F201 / I59 P3 (R-CL114-2 provisional)."""
+    return (f"A rule that must never break did break last night: {c.source_id}.",
+            "It is one of the few checks with no tolerated rate (a gate applying a change by itself, "
+            "the counted-trials pool touched, a bet sized past the 2x-Kelly bound, or history lost "
+            "from a record that is only ever added to). Nothing is frozen by this message.",
+            ASK_SESSION)
+
+
+def _frozen(c):
+    """F201 / CL-114."""
+    return ("Part of the system has been frozen by the health checker: " + _line(c, 0) + ".",
+            "That loop skips this one act until the finding behind it clears; the rest keeps running.",
+            ASK_SESSION)
+
+
 WORDED: Dict[str, Callable] = {
+    "zero_tolerance:": _zero_tolerance, "freeze:": _frozen,
     "clear_submit:": _clear_submit, "clear_refused:": _clear_refused, "clear_switch:": _clear_switch,
     "clear_recorded:": _clear_recorded,
     "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,

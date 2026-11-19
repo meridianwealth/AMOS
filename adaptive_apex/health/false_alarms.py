@@ -71,6 +71,17 @@ SUITE_OF_CHECKER = {
     "PRODUCTIVE": "productive.charts",
 }
 
+#: I59 P1 (F201 / CL-114, 2026-11-19): the suites the two RED-filing checkers
+#: without one WOULD be graded under (drills `self_test.drill_architecture`
+#: and `drill_double_loop`). NOT CONSULTED by anything until R-CL114-1 is
+#: ruled: mapping DOUBLE_LOOP opens a path for its RED to freeze the creation
+#: loop after MIN_RUNS_FOR_RED clean runs. Today their false alarms are charged
+#: to suite null (3 and 2 on the record, 2026-11-19).
+SUITES_PENDING_RULING = {
+    "ARCHITECTURE": "architecture.append_only",
+    "DOUBLE_LOOP": "double_loop.reask",
+}
+
 STORM_WINDOW_DAYS = 7
 
 
