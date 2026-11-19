@@ -107764,3 +107764,74 @@ LEFTOVERS:
 FILES. `tools/close_queue.py`; `adaptive_apex/governance/close_queue.py`; `tests/test_cl861_close_pin_and_machine_stop.py` (new); `tests/test_cl673_rerun_pin_and_env.py` (four functions); `scripts/mc_cl861_close_pin_and_machine_stop.py` (new); `artifacts/cl861_close_pin/mc_cl861_2026-11-19.json` (new); `research/R-CL861-first-run-pin-and-machine-stop.md` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the CL-862 door lines, landed alone at 4c5dd821 so the door files could be released to the door rows waiting on them; vault row 29c7eb1); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note under addendum 1341, 2026-11-19 (session A9, F140):* the build landed at c23ed1dd. The vault register Status cells landed at 91dc87b: CL-861 and CL-862 FIXED by c23ed1dd, and CL-857 FIXED by 8191102b (A6's F74 / CL-855), checked here at HEAD. Ledger only; no tests run for this note.
+
+## Addendum 1342 — F193-GATE-MEASUREMENT-UNCALLED FOLDED: H45's ratified gate measurement is CALLED every night on the sealed plants (CL-748), and the break-test lens's two rates are READ every night beside X24's thresholds, with section 25 refused at write and never counted at read (CL-781, register row I57) (2026-11-19)
+
+Session A11, worktree wt-A11. The cluster was dispatched from batch B-7 (Hussain, 2026-11-19: "yes"). The build commit is 006f0e88; the registry half (id_registry, the one-register ratchet) landed alone just before this addendum, so CL_DISPOSITION was freed for the queue. The research is research/R-F193-gate-measurement-and-lens.md: the route, the differential, the gap, the classification, the pre-mortem, the graded sources with one contrary grade-A source, the reconciliation, our own measurement, the simulation, the break test and the Agreement line.
+
+**THE GAPS (R3).**
+
+- **CL-748.** H45's measurement (adaptive_apex/health/gate_measurement.py, ratified in addendum 222) had no caller. full_assurance listed it for coverage only and the harness ledger held no H45 receipt.
+- **CL-781.** The lens record (adaptive_apex/research/breaktest_record.py) was read only by two MC gates. Its own write path, append, never called the section 25 order check, and its rates read the store with no ordering at all.
+
+**WHAT WAS BUILT.**
+
+- **The H45 caller.** One H45.<gate> receipt a night, at step 6zl of scripts/run_health_checker.py, for each of the seven G1 doors, G1, KC4 and the final verdict.
+  - The truth is the sealed plants'. TREND is owed a pass by the trend families only, from scripts/plant_strategies.py: "the edge the trend families are FOR; reversal families should not own it". NULL is owed a fail. DRIFT and DECAY are left out (plant_weekly.NOT_POWER).
+  - The window is the newest sound seeds, as few as reach the ruled floor of 20.
+  - Every receipt is GREEN or SKIPPED, never an alarm (H45). Every receipt says its truth is the plants' and not the doors' live rate.
+  - plant_weekly gains complete_seeds, sealed_truth and verdict_rows, factored out of its own readers, so H45 and I23 read the plants one way.
+- **The lens question.** HC.governance.lens_record, at step 6zm, is born in SHADOW and registered in detector_changes. It prints both rates with their denominators beside the thresholds read from config/delegation_interval.yaml. It reads UNMEASURED below the floor of 30, and the misclassification rate is declared a LOWER BOUND.
+  - It reads AMBER on a measured skim below 0.06, on a measured misclassification above 0.20, or on any inadmissible row.
+  - breaktest_record gains STORE_REL, record() (the order check under the store's lock) and admissible() (seq order, every refused row named, never counted).
+
+**MEASURED on the live stores (derived from data, read-only, 2026-11-19).**
+
+- **H45**, over plant seeds 20261108 and 20261101 (24 owed TREND cells, 48 NULL cells):
+  - final FN 0.96 / FP 0.04;
+  - G1 FN 0.92 / FP 0.06;
+  - KC4 FN 0.54 / FP 0.27;
+  - sample_sufficiency FN 0.71;
+  - regime_lag FP 1.00 (it passes every null).
+  - At the plants' sizing, about 0.43 FN is owed by the first door's arithmetic ceiling of 0.57; the rest is the other doors.
+- **The lens:** SKIPPED, UNMEASURED: 19 of 30 prescribed items and 13 of 30 found faults, over 3 tests, with no row inadmissible. The store is unwritten since 2026-10-06.
+
+**SIMULATION.** scripts/mc_cl748_gate_measurement.py (R24) is GREEN on seeds 7 and 11 and on the fresh seed 20261119. On seed 7 (400 worlds), FN was quoted in all 302 multi-seed worlds, always over exactly two seeds, and never in the 98 one-seed worlds; the mean signed error was -0.0076. The record is artifacts/mc_cl748_gate_measurement_2026-11-19.json. Each plant is RED on its own invariant:
+
+- --plant-all-families: mean error +0.128;
+- --plant-one-seed-window: FN never quoted;
+- --plant-count-all: an out-of-order PERFORMED counted.
+
+**BREAK TEST (the seven items).** Research note section 12. One item fired and was fixed. The first reading of section 25 at read time used file order and broke the pinned invariant test_rates_is_pure_and_order_independent_given_seq. The code now orders on seq, and the pin is unchanged.
+
+**WHAT CL-748 DOES NOT CLOSE, stated so it cannot read as closed.** The row's words are "on live cells". No rejected creation cell is followed forward to a matured outcome: there are 0 ALLOC- batches, 0 of 6,864 judged rows carry paper_replay, and data/trials/pit_replays.jsonl does not exist. So the doors' LIVE false-rejection rate stays unmeasured. That is logged as its own fault, below. CL-748's mechanism is folded: the ratified measurement now runs. Its live half is the new row's.
+
+**TWO FAULTS FOUND, sent to amos-assistant for the door.** The door refuses OWNER_BUSY for every owner this session may name, and the owner waits on Hussain's word. The drafts are in research note section 11.
+
+1. **F20-HEALTH-ESTATE, K01:** the weekly plant power line counts reversion families on TREND, reading 1/24 where the true figure is 1/12.
+2. **New cluster F230-REJECTED-CELL-OUTCOMES, K00:design:** no matured outcome for rejected live cells.
+
+**TESTS.**
+
+- Focused (test-select-4 direct, 41 files for 11 paths): 659 collected, 658 passed, 1 failed ENV. The failure was tests/test_f91_session_accountability.py::test_q6_the_head_worktree_reaches_the_live_store_and_leaves_it_intact: git "Permission denied" on .git/objects under the sandbox. Rerun outside the sandbox, it passed.
+- The cluster's own tests, 45 of 45 (tests/test_cl748_gate_measurement_wired.py, tests/test_cl781_lens_record.py, tests/test_breaktest_record.py).
+- No existing test was edited. tests/test_breaktest_record.py collects the same before and after.
+
+RULINGS: none taken. Two provisionals are in force, awaiting presentation, and go to amos-assistant with their break tests:
+
+- **R-F193-1:** H45's plant truth label counts TREND as owed by the trend families only.
+- **R-F193-2:** H45's window is the fewest newest sound seeds reaching the floor.
+
+One question goes to Hussain and is not built: whether FIX_DRILL step 14 should write each build's break test into the lens record. Nothing has written it since 2026-10-06, so HC.governance.lens_record will read UNMEASURED until something does.
+
+FILES.
+
+- adaptive_apex/health/gate_measurement.py, adaptive_apex/health/plant_weekly.py, adaptive_apex/health/lens_record.py (new), adaptive_apex/research/breaktest_record.py
+- adaptive_apex/health/detector_changes.py (the F193 entry only), adaptive_apex/governance/gate_report.py (the NON_RECORD_SITES entry for the gate's scratch writes only)
+- scripts/run_health_checker.py (steps 6zl and 6zm), amos_health_checker_v10.yaml (one dated entry)
+- scripts/mc_cl748_gate_measurement.py (new), artifacts/mc_cl748_gate_measurement_2026-11-19.json (new)
+- tests/test_cl748_gate_measurement_wired.py (new), tests/test_cl781_lens_record.py (new)
+- research/R-F193-gate-measurement-and-lens.md (new), all in 006f0e88
+- adaptive_apex/governance/id_registry.py (the "748" and "781" keys only), tests/test_one_register.py (the "748" and "781" lines and the ratchet, 93 to 101, MEASURED with tools/ratchet_pin.py at vault 4e7b4c3: left CL-748 and CL-781; arrived CL-866 to CL-875)
+- vault 05-build/open-items.md (the Status cells of CL-748, CL-781 and I57: vault 0291547; corrected by 4e7b4c3 and by a vault commit after this addendum: the cells cited 1334 and then 1338, each taken by a peer while this landing was refused; the final correction strikes them to this addendum's number)
+- MILESTONE_LEDGER.md (this addendum)
