@@ -144,6 +144,53 @@ def requests(root: str = ".") -> list:
     return out
 
 
+def _members(row: dict) -> list:
+    """Every instrument a strategy trades: its `instruments` members, else
+    its one `instrument` (a basket is screened member by member)."""
+    got = [str(m) for m in (row.get("instruments") or []) if m]
+    one = str(row.get("instrument") or "")
+    return got or ([one] if one else [])
+
+
+def screening_held(rows, *, root: str = ".") -> Dict[str, str]:
+    """F03 / CL-847: the ruled testing column applied to strategies ALREADY
+    admitted. {strategy_id: why} for every row one of whose instruments reads
+    a status that does not allow testing.
+
+    Sub-ruling 2 (addendum 665) rules the TESTING column for "T1 paper, T2,
+    live", not for the intake alone: *"NEEDS_LOOKTHROUGH | yes | held until
+    screened"*, *"FAIL | no | never"*. `hold_reason` applies it before
+    `admit`; until this function nothing applied it after, so a register
+    downgrade (a ratification, e.g. CL-844's prepared quarantine) held NEW
+    passes only. A forward runner leaves a held id out BY NAME, as it leaves
+    a void id (`forward_registry`), and resumes it the sweep the register
+    reads PASS: nothing is settled, retired or written here.
+
+    The register is read ONCE per call (`instrument_screening.standing`, the
+    one fold, CL-846); an unreadable register RAISES, so a runner never
+    proceeds on a screening record it could not read."""
+    from adaptive_apex.research import screening_stage as ss
+    register = ss.read_register(os.path.join(root, ss.REGISTER))
+    uni = _universe(root)
+    out: Dict[str, str] = {}
+    for row in rows:
+        sid = str(row.get("strategy_id") or "")
+        for m in _members(row):
+            spec = uni.get(m, {})
+            scr = ss.resolve(m, spec, register=register,
+                             research_only=spec.get("_class") == "research_only")
+            if scr.testing_allowed:
+                continue
+            word = (f"{WAITING_ON_SCREENING_WORD} ({scr.status}, {scr.source})"
+                    if scr.testing_held else f"screened {scr.status} — never tested")
+            out[sid] = f"{sid}: {m} {word}; held after admission (CL-847)"
+            break
+    return out
+
+
+WAITING_ON_SCREENING_WORD = "WAITING ON SCREENING"
+
+
 def hold_reason(row: dict, *, root: str = ".", void: Optional[Set[str]] = None) -> Optional[str]:
     """Why a creation pass may not be admitted to the forward stage now."""
     sid = str(row.get("strategy_id") or "")
