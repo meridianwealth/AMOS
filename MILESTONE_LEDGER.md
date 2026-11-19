@@ -108082,12 +108082,16 @@ In the vault: `05-build/open-items.md`, the CL-760 Status cell.
 
 LEFTOVERS: CL-875, the GICS map keyed on a pre-2023 vintage, sits in F218-GICS-MAP-VINTAGE and needs the screen owner's ruling — `CL-875`
 LEFTOVERS: pork and adult content have no known case on either path and no GICS key, declared in DECLARED_GAPS — `LIMIT — no GICS code exists for either`
+
 ~~LEFTOVERS: the question of whether the screen should exclude hotels and music as MSCI does goes to Hussain via amos-assistant — `RULING`~~
 LEFTOVERS: the question of whether the screen should exclude hotels and music as MSCI does goes to Hussain via amos-assistant, no fault filed — `LIMIT — a question carried to Hussain, no CL row`
+
 ~~LEFTOVERS: RATIO_GAP and the equity_screen.py docstring say EODHD fundamentals returned 403 (2026-08-30), while ratio_screen_report.json holds 60 fundamentals reports from 2026-09-18; not verified as a defect (the fetch route may differ) — `LIMIT — unverified, the screen owner's text`~~
 LEFTOVERS: RATIO_GAP and the equity_screen.py docstring say EODHD fundamentals returned 403 (2026-08-30), while ratio_screen_report.json holds 60 fundamentals reports from 2026-09-18, not verified as a defect because the fetch route may differ — `LIMIT — unverified, the screen owner's text`
 
 *Dated note, 2026-11-19 (session A10): the two LEFTOVERS lines above are struck whole and restated, because the close read them as untagged (a bare RULING tag names no CL row, and a semicolon splits the line). Content unchanged.*
+
+*Dated note, 2026-11-19, same day (session A10): a blank line now precedes each struck LEFTOVERS line, because the close read a struck line as a continuation of the live item above it (A12's form, 3f6c72f0). Whitespace and this note only.*
 
 **Learn (step 23).** The fault door's cluster join made my own cluster ruling-blocked, and the claim extension was then refused. A defect found mid-build whose fix needs a ruling should open its OWN cluster, handed through the coordinator, not join the cluster being built.
 
