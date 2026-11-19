@@ -116,6 +116,29 @@ def _carry_gate(cluster: str, no_note: str):
     return fl.carry_refusal(agent, board, cluster), ""
 
 
+def _ask_readiness(body: dict) -> int:
+    """F197 / CL-769: the four-step readiness of every research note the report's RULINGS or
+    PROVISIONALS cite, read from this tree's history and printed beside the receipt. It refuses
+    nothing (holding an unready ask is the assistant's act); it returns how many are NOT READY."""
+    from adaptive_apex.governance import ask_readiness as AR
+    notes = AR.cited_notes(str(body.get("rulings") or ""), str(body.get("provisionals") or ""))
+    if not notes:
+        return 0
+    bad = 0
+    print(f"ASK READINESS (F197 / CL-769) of the {len(notes)} note(s) the rulings and provisionals cite:")
+    for n in notes:
+        try:
+            v = AR.check(REPO, n)
+        except (RuntimeError, ValueError) as e:
+            v = AR.Verdict(note=n, ready=False, findings=[f"UNREADABLE: {e}"])
+        bad += not v.ready
+        print("\n".join("  " + ln for ln in v.lines()))
+    if bad:
+        print(f"  {bad} NOT READY: an ask resting on these notes has not run the four steps in order "
+              f"(read each finding before presenting it)")
+    return bad
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -215,6 +238,7 @@ def main(argv=None) -> int:
                               tests=body.get("tests") or [], for_hand=a.for_hand)
             print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})"
                   + (f" for its hand of {a.for_hand}" if a.for_hand else ""))
+            _ask_readiness(body)
         elif a.cmd == "release":
             refused, suffix = _carry_gate(a.cluster, a.no_note)
             if refused:
