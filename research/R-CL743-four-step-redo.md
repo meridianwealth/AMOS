@@ -361,6 +361,42 @@ observational read is made in the meantime.
 O2 and O4 stay in the simulation as comparators, so A4's reading can be scored on worlds that hold the
 measured placebo and exposure.
 
-### Step 1 again, for the elements R-B and R-C add (measured on the stores)
+### Step 1 again, for the elements R-B and R-C add (measured on the stores, 2026-11-19)
 
-See the next section (its own commit).
+*(The line "See the next section (its own commit)" that stood here in the step-3 commit 1700d14c is replaced
+by the section it pointed to, in its own commit as it said.)*
+
+`research/data/R-CL743/step3_breaktest.py` writes `step3_out.json`. These are shape counts for the after
+window. No M2 value is computed for any after session.
+
+**R-B (one fresh confirmatory read, conditional on submission).**
+- *Breaks on power, MEASURED.* Never-read after sessions number **105** now; they begin at
+  2026-11-16T15:34Z. **51** of them submitted a close. Projected to 11-27: 388 unread and about 216
+  submitting (derived from data at the measured 56% share).
+  - Against the before window's 54 submitters at a 24% `handoff_check` skip rate, the smallest detectable
+    change is **23 points now** and **18 points at 11-27**. The floor is **16**.
+  - The one-sided 95% half-width at 11-27 is **10.7 points**.
+  - So R-B could show "not worse by more than delta" only for a delta well above 11 points, and only when
+    the observed change is near zero.
+- *Breaks on the bound, MEASURED.* With submission falling from 82% to 56%, a trimming bound (Lee-type,
+  **monotonicity assumed**) on the before skip rate in the stratum that would submit under both regimes
+  is **[0%, 35%]**. That is 35 points wide before any after-window value is read. **The honest form of
+  R-B, the bound, cannot exclude a harm of any size that matters.** The point form rests on the
+  assumption step 2 says cannot be made.
+- *Breaks on the margin.* It needs a SESOI that no source or record supplies (step 2). That would be a
+  new number, ruled by Hussain, for a read the bound already shows cannot use it.
+- *Holds:* it is not a re-read, so the multiplicity break of O2 does not apply.
+- **No fix makes it honest.** Widening the before window is O7, which is dropped. Dropping the
+  conditioning brings back the +18-point exposure shift.
+
+**R-C (hold CL-693 open until the replay).**
+- *Breaks on time, MEASURED from the ledger.* RP-BUILD-1's sandbox gate still reads FAILS (R-CL616 section
+  6). No ruling of its options (a)/(b)/(c) is on the ledger (searched 2026-11-19 for "RP-BUILD-1"). Other
+  work already waits on the same act: RP-REL-1's pilot (*"waits on the sealed sandbox RP-BUILD-1 needs"*,
+  the dated note of 2026-11-17 under CL-616), and the builder role's entry. No date exists.
+- *Breaks on duplication.* The replay is RP-BUILD-1's to run and R-F171 section 6's to design. Holding
+  CL-693 open duplicates a dependency the register already records. It adds a row that can never be done
+  by its own owner.
+- *Breaks on what an open row says.* An open CL-693 reads as "behaviour unmeasured, pending". R-A's
+  corrected record says the same thing with its reasons, at no cost.
+- *Holds:* it is the only option that waits for a causal answer.

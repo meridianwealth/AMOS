@@ -1,0 +1,21 @@
+{
+ "after_n": 147,
+ "before_submitters": 54,
+ "bound_before_rate_always_submit": [
+  0.0,
+  0.3531042128603105
+ ],
+ "first_unread_start": "2026-11-16T15:34:37.999Z",
+ "floor_conditional": 0.16290371787521127,
+ "mde_conditional_27": 0.18213189347821002,
+ "mde_conditional_now": 0.23374404621732833,
+ "one_sided_halfwidth_27": 0.1070024874184484,
+ "p_handoff_skip_before_submitters": 0.24074074074074073,
+ "projected_unread_27": 388,
+ "projected_unread_submitters_27": 216,
+ "share_submit_after": 0.5578231292517006,
+ "share_submit_before": 0.8181818181818182,
+ "trim_share": 0.3182161753590326,
+ "unread_now": 105,
+ "unread_submitted_now": 51
+}
