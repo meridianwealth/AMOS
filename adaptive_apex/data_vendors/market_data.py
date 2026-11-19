@@ -416,18 +416,30 @@ def companion_path(symbol: str, interval: str):
 
 
 def _write_companion(symbol: str, interval: str, rows, *,
-                     fetched_on: str) -> None:
+                     fetched_on: str, completeness=None) -> None:
     """Publish the companion THROUGH `_publish`, so it is a CSV and its own
     sidecar written as one unit under the pair lock like every cache file
     (the one-write-pair rule, `tests/test_cache_pair_write.py`). A failure is
-    swallowed and leaves the close file, the series of record, as it was."""
+    swallowed and leaves the close file, the series of record, as it was.
+
+    F43 / CL-83 (2026-11-19, session A1): `completeness` is the close file's
+    own declaration (`_completeness_sidecar`), computed once from the same
+    klines and the vendor's own close times. Before this the companion's
+    sidecar declared nothing (538 of 538 on 2026-11-19), so a reader could
+    only borrow the close file's count when the two sidecars agreed
+    (`series/range_input.py` `_trusted_count`) or drop the newest row blind.
+    Its `series_id` names the companion, not the close series."""
     if not rows:
         return
     try:
         path = companion_path(symbol, interval)
         path.parent.mkdir(parents=True, exist_ok=True)
         body = "\n".join(",".join(str(x) for x in r) for r in rows)
+        declared = dict(completeness or {})
+        if "series_id" in declared:
+            declared["series_id"] = f"{symbol}@{interval}:ohlcv"
         _publish(path, "date,open,high,low,close,volume\n" + body, {
+            **declared,
             "symbol": symbol, "vendor": "binance-public-klines",
             "interval": interval, "fetched_on": fetched_on, "bars": len(rows),
             "first": rows[0][0], "last": rows[-1][0],
@@ -1339,10 +1351,14 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
                 "RESEARCH data only — execution venue and costs stay "
                 "on the registry's Kraken schedule",
     }
-    sidecar.update(_completeness_sidecar(
+    completeness = _completeness_sidecar(
         series, symbol=symbol, interval=interval, observed_at=observed_at,
-        source="binance-public-klines", vendor_close_times=closes))
-    _write_companion(symbol, interval, ohlcv, fetched_on=fetched_on)
+        source="binance-public-klines", vendor_close_times=closes)
+    sidecar.update(completeness)
+    # F43 / CL-83: the companion holds the SAME klines from the SAME fetch,
+    # so it carries the same declaration rather than none.
+    _write_companion(symbol, interval, ohlcv, fetched_on=fetched_on,
+                     completeness=completeness)
     _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
              sidecar)
     return series

@@ -44,6 +44,12 @@ The narrowest thing that would turn a check green is a call to
    have NO cache file: `get_bars` returns `hourly[k-1::k]` from the 1h
    series. `trusted_prefix` applied with the 1h count would drop about `k`
    times too many bars and nothing downstream would say so.
+   *Dated note, 2026-11-19 (F43 / CL-864, session A1):* `get_bars` no longer
+   returns `hourly[k-1::k]`; since CL-518 it cuts by the clock, and the `// k`
+   translation stood the rule down on 1,120 of 2,518 cells. The translation
+   is now by STAMP against the record's `origin_close`
+   (`_resampled_reading`), which reads the resampler's contract (a bar
+   carries its closing finer bar's stamp) rather than its arithmetic.
 3. **It reports the BASIS**, so a reader can tell a vendor-stated open bar
    (450 files) from one whose completeness nobody could establish (244, all
    at venue `unregistered`).
@@ -100,6 +106,10 @@ READING_STATES = (
     "LENGTH_DISAGREES",
     "DECLARATION_EXCEEDS_DATA",
     "INTERVAL_UNKNOWN",
+    # F43 / CL-864 (2026-11-19): the resampled path places the prefix by
+    # stamp; these are its two ways of not being able to.
+    "RECORD_PREDATES_SERIES",
+    "BOUNDARY_UNSTATED",
 )
 
 #: The states in which nothing is excluded and the whole series is consumed,
@@ -353,6 +363,10 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
                           str(exc)[:300], read, how)
     raw = _raw(side_text)
 
+    if read.is_resampled:
+        return _resampled_reading(series, symbol, interval, read, prov, raw,
+                                  how)
+
     declared, trusted = _declared_and_trusted(read.path, prov, read.factor,
                                               raw=raw)
 
@@ -395,9 +409,136 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
         factor=read.factor, record_read=how)
 
 
+def _stamp_seconds(value) -> Optional[float]:
+    """A cache row's stamp, or a sidecar's ISO time, as epoch seconds.
+
+    The cache spells an intraday stamp ``YYYY-MM-DD HH:MM`` in UTC
+    (`market_data`'s sidecar notes say *"UTC stamps"*); a sidecar's
+    `origin_close` is ISO-8601 with its offset; a test fixture may use epoch
+    numbers. None where the value is none of these, never a guess.
+    """
+    import datetime as _dt
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
+    try:
+        return float(text)
+    except ValueError:
+        pass
+    try:
+        t = _dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=_dt.timezone.utc)      # the cache's UTC spelling
+    return t.timestamp()
+
+
+def _resampled_reading(series, symbol, interval, read, prov, raw, how
+                       ) -> TrustedReading:
+    """R-TB-4 on a 4h or 8h series, by STAMP (F43 / CL-864).
+
+    **Why not a count.** Until 2026-11-19 the 1h record's counts were divided
+    by `k`, a restatement of `get_bars`' old positional resample
+    (`hourly[k-1::k]`). CL-518 (8f1a9e87, 2026-11-04) made the resample a cut
+    BY THE CLOCK (`series/clock_bars.py`), the counts stopped agreeing, and the
+    rule stood down as LENGTH_DISAGREES on 1,120 of the sweep's 2,518 cells
+    (`data/loop_state/bg_trusted_prefix.json`, run_on 2026-11-19).
+
+    **The rule now reads the resampler's own contract, not its arithmetic.**
+    `clock_bars.cut` keeps a slot's LAST finer bar *"carrying that bar's own
+    stamp"* (the positional resample did the same), so a resampled bar is
+    complete exactly when the 1h bar carrying its stamp is inside the
+    record's trusted prefix. The record states where that prefix ends:
+    `origin_close`, the newest trusted bar's close. A resampled bar is kept
+    iff its stamp (an OPEN stamp) is earlier than that close. Where the
+    record carries no `origin_close` (UNDETERMINED writes null) and exactly
+    one source bar is untrusted, that bar's open stamp is the record's
+    `last`, and a resampled bar is kept iff its stamp is earlier.
+
+    Measured before adoption over all 945 1h cache files at both factors
+    (`research/measure_f43_residue.py`, `artifacts/f43_residue/run1.json`):
+    this rule equals the truth read by INDEX on 1,890 of 1,890; the count
+    translation stood down on 1,726 and sliced the wrong bars on 36.
+
+    **What it does that no count could:** it is indifferent to how the
+    resampler groups bars, so the next change of resample cannot silently
+    stand it down again. What it still refuses: a series in hand with a bar
+    stamped after the record's own `last` was not cut from this record's file
+    (RECORD_PREDATES_SERIES), and a record that states no boundary it can use
+    (BOUNDARY_UNSTATED). Both consume everything and say so by name, as every
+    unreached state does.
+    """
+    bars = _bars_from(raw) if raw is not None else None
+    trusted = prov.trusted_bars
+    if bars is None:
+        return _unreached(
+            symbol, interval, series, "RECORD_MALFORMED",
+            f"{read.path.name}'s sidecar declares no bar count, so its "
+            "trusted prefix cannot be located", read, how)
+    if trusted > bars:
+        return _unreached(
+            symbol, interval, series, "DECLARATION_EXCEEDS_DATA",
+            f"{read.path.name} declares {trusted} trusted bar(s) against "
+            f"{bars} present. Which bars are complete is then unknowable "
+            "rather than fewer, so nothing is excluded and the torn record "
+            "is reported", read, how)
+
+    stamps = [_stamp_seconds(row[0]) for row in series]
+    if any(s is None for s in stamps):
+        return _unreached(
+            symbol, interval, series, "BOUNDARY_UNSTATED",
+            f"a {interval} bar's stamp could not be read as a time, so it "
+            "cannot be placed against the record's trusted prefix", read, how)
+    last = _stamp_seconds((raw or {}).get("last"))
+    if last is not None and stamps and stamps[-1] > last:
+        return _unreached(
+            symbol, interval, series, "RECORD_PREDATES_SERIES",
+            f"the series in hand ends at {series[-1][0]}, after "
+            f"{read.path.name}'s record's last bar {(raw or {}).get('last')}; "
+            "it was not cut from the file this record describes, so the "
+            "record's prefix says nothing about it", read, how)
+
+    origin_close = _stamp_seconds((raw or {}).get("origin_close"))
+    if origin_close is not None:
+        limit, how_limit = origin_close, "origin_close"
+    elif trusted == bars:
+        limit, how_limit = None, "all trusted"
+    elif bars - trusted == 1 and last is not None:
+        limit, how_limit = last, "the record's last bar"
+    else:
+        return _unreached(
+            symbol, interval, series, "BOUNDARY_UNSTATED",
+            f"{read.path.name}'s record trusts {trusted} of {bars} bar(s) and "
+            "states neither the newest trusted close nor a single untrusted "
+            "bar, so where its prefix ends in time is not stated", read, how)
+
+    kept_n = (len(series) if limit is None
+              else sum(1 for s in stamps if s < limit))
+    basis = _basis_from(raw)
+    kept, exclusion = pv.trusted_prefix(
+        list(series), _as_provenance(prov, kept_n),
+        reason=(f"incomplete tail declared by {read.path.name}'s own sidecar "
+                f"(basis {basis}), placed by stamp against {how_limit} "
+                f"through the 1h-to-{interval} cut"))
+    return TrustedReading(
+        symbol=symbol, interval=interval, state="OK", kept=kept,
+        exclusion=exclusion, bars_in=len(series), trusted=kept_n,
+        basis=basis, reason=None, data_file=read.path.name,
+        factor=read.factor, record_read=how)
+
+
 def _declared_and_trusted(path, prov, factor, raw=None
                           ) -> Tuple[Optional[int], Optional[int]]:
     """(bars the record describes, bars it trusts), AT THE ASKED INTERVAL.
+
+    *Dated note, 2026-11-19 (F43 / CL-864, session A1):* NO LONGER CALLED for
+    a resampled interval; `_resampled_reading` places the prefix by stamp.
+    The `factor > 1` branch below and the paragraph after this note describe
+    the positional resample CL-518 retired, and are kept as the record of
+    what this read until then.
 
     **THE RESAMPLE TRANSLATION, and it is the part a naive build gets
     wrong.** `get_bars` returns `hourly[k-1::k]` for 4h and 8h, so the j-th

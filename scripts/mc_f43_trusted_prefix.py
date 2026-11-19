@@ -110,6 +110,12 @@ def _world(root, stem, bars, trusted, *, interval_seconds=86400, step=86400,
     body = ({"symbol": symbol_of(stem), "bars": bars} if break_sidecar
             else _sidecar(bars, trusted, interval_seconds=interval_seconds,
                           declared_bars=declared_bars, basis=basis))
+    # F43 / CL-864 (2026-11-19): the fetcher writes `first` and `last` on
+    # every sidecar, and the resampled path places the prefix by stamp
+    # against them. A world without them was not the fetcher's spelling.
+    if not break_sidecar and bars:
+        body["first"] = str(1_700_000_000)
+        body["last"] = str(1_700_000_000 + (bars - 1) * step)
     path.with_suffix(pv.SIDECAR_SUFFIX).write_text(
         json.dumps(body), encoding="utf-8")
     return path

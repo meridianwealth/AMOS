@@ -1,0 +1,142 @@
+{
+ "run_on": "2026-11-19",
+ "cache": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+ "files": 4188,
+ "state": {
+  "15m": {
+   "DECLARED": 946
+  },
+  "1h": {
+   "DECLARED": 945,
+   "RECORD_MALFORMED": 3
+  },
+  "daily": {
+   "DECLARED": 1327,
+   "RECORD_MALFORMED": 12
+  },
+  "ohlcv": {
+   "DECLARED": 417
+  },
+  "companion": {
+   "RECORD_MALFORMED": 538
+  }
+ },
+ "basis": {
+  "15m": {
+   "UTC_GRID": 677,
+   "VENDOR_CLOSE_TIME": 269
+  },
+  "1h": {
+   "UTC_GRID": 676,
+   "VENDOR_CLOSE_TIME": 269
+  },
+  "daily": {
+   "UNDETERMINED": 32,
+   "UTC_GRID": 354,
+   "SESSION_CALENDAR": 941
+  },
+  "ohlcv": {
+   "UNDETERMINED": 17,
+   "SESSION_CALENDAR": 347,
+   "UTC_GRID": 53
+  }
+ },
+ "undetermined_by_suffix": {
+  "daily": {
+   ".SW": 12,
+   ".KO": 11,
+   ".AS": 3,
+   ".PA": 2,
+   ".CO": 2,
+   ".XETRA": 2
+  },
+  "ohlcv": {
+   ".KO": 6,
+   ".SW": 5,
+   ".CO": 2,
+   ".XETRA": 2,
+   ".AS": 1,
+   ".PA": 1
+  }
+ },
+ "withheld_one_or_more": {
+  "daily": 254,
+  "ohlcv": 25,
+  "15m": 227,
+  "1h": 224
+ },
+ "malformed_fetched_month": {
+  "daily": {
+   "2026-08": 2,
+   "2026-09": 10
+  },
+  "companion": {
+   "2026-11": 538
+  },
+  "1h": {
+   "2026-09": 3
+  }
+ },
+ "malformed_reason": {
+  "daily": {
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ATVI_US_daily.provenance.json o": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\BABA_US_daily.provenance.json o": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\DBA_US_daily.provenance.json om": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\FRC_US_daily.provenance.json om": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_daily.provenance.json ": 1
+  },
+  "companion": {
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\binance_ohlcv\\VELODROME-USD_CC_": 2,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\binance_ohlcv\\0G-USD_CC_15m.pro": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\binance_ohlcv\\0G-USD_CC_1h.prov": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\binance_ohlcv\\1INCH-USD_CC_15m.": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\binance_ohlcv\\1INCH-USD_CC_1h.p": 1
+  },
+  "1h": {
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_1h.provenance.json omi": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ISUS_LSE_1h.provenance.json omi": 1,
+   "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SGLN_LSE_1h.provenance.json omi": 1
+  }
+ },
+ "malformed_examples": {
+  "daily": [
+   "ATVI_US_daily.csv",
+   "BABA_US_daily.csv",
+   "DBA_US_daily.csv"
+  ],
+  "companion": [
+   "0G-USD_CC_15m.csv",
+   "0G-USD_CC_1h.csv",
+   "1INCH-USD_CC_15m.csv"
+  ],
+  "1h": [
+   "HSBA_LSE_1h.csv",
+   "ISUS_LSE_1h.csv",
+   "SGLN_LSE_1h.csv"
+  ]
+ },
+ "resample": {
+  "counts": {
+   "4h_new_equals_truth": 945,
+   "4h_old_LENGTH_DISAGREES": 859,
+   "4h_old_applied_WRONG": 22,
+   "4h_old_applied_right": 64,
+   "4h_shipped_OK": 945,
+   "4h_shipped_equals_truth": 945,
+   "4h_truth_excludes_0": 878,
+   "4h_truth_excludes_1": 67,
+   "8h_new_equals_truth": 945,
+   "8h_old_LENGTH_DISAGREES": 867,
+   "8h_old_applied_WRONG": 14,
+   "8h_old_applied_right": 64,
+   "8h_shipped_OK": 944,
+   "8h_shipped_RECORD_ABSENT": 1,
+   "8h_shipped_equals_truth": 945,
+   "8h_truth_excludes_0": 928,
+   "8h_truth_excludes_1": 17,
+   "record_unanswerable": 3
+  },
+  "new_mismatches": [],
+  "shipped_translation": "TS._declared_and_trusted divides by factor: True"
+ }
+}

@@ -70,6 +70,12 @@ def _write_series(tmp_path, stem: str, bars: int, trusted: int,
     path.write_text("\n".join(lines), encoding="utf-8")
     sc = _sidecar(bars if declared_bars is None else declared_bars, trusted,
                   interval_seconds=interval_seconds, basis=basis)
+    # F43 / CL-864 (2026-11-19): the fetcher writes `first` and `last` on
+    # every sidecar; the resampled path places the prefix by stamp and reads
+    # `last` where `origin_close` is absent, so the fixture carries them too.
+    if bars:
+        sc["first"] = str(1_700_000_000)
+        sc["last"] = str(1_700_000_000 + (bars - 1) * step)
     path.with_suffix(pv.SIDECAR_SUFFIX).write_text(
         json.dumps(sc), encoding="utf-8")
     return path
