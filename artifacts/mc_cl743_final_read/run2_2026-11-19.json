@@ -1,0 +1,914 @@
+{
+ "R24": {
+  "healthy": "seeds 743 and 20261119, s in {-1,-0.5,0,0.5,1}: the per-measure READ / R-A verdict is the finding.",
+  "red": [
+   "--plant-pooled-baseline: handoff_check judged by P-RB against the pooled two-regime before window while the after window continues the late regime; it must NOT reach READ for handoff_check.",
+   "--plant-no-selection: s = 0 only; log_fault and record_ruling must reach READ (strict)."
+  ]
+ },
+ "final": {
+  "build_method": "R-A",
+  "handoff_check": "R-A",
+  "log_fault": "R-A",
+  "record_ruling": "R-A"
+ },
+ "plant": null,
+ "plant_held": null,
+ "prereg": "research/R-CL743-four-step-redo.md Step 4 run 2 (bfc8ef0d)",
+ "run_on": "2026-11-19",
+ "seeds": {
+  "743": {
+   "cells": {
+    "build_method s=+0.0 delta=0.00": {
+     "harm": 0.0825,
+     "reassure": 0.9125,
+     "unanswered": 0.005
+    },
+    "build_method s=+0.0 delta=0.10": {
+     "harm": 0.755,
+     "reassure": 0.12,
+     "unanswered": 0.125
+    },
+    "build_method s=+0.0 delta=0.15": {
+     "harm": 0.9425,
+     "reassure": 0.0025,
+     "unanswered": 0.055
+    },
+    "build_method s=+0.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "build_method s=+0.5 delta=0.00": {
+     "harm": 0.05,
+     "reassure": 0.95,
+     "unanswered": 0.0
+    },
+    "build_method s=+0.5 delta=0.10": {
+     "harm": 0.44,
+     "reassure": 0.535,
+     "unanswered": 0.025
+    },
+    "build_method s=+0.5 delta=0.15": {
+     "harm": 0.72,
+     "reassure": 0.1425,
+     "unanswered": 0.1375
+    },
+    "build_method s=+0.5 delta=0.25": {
+     "harm": 0.9675,
+     "reassure": 0.0025,
+     "unanswered": 0.03
+    },
+    "build_method s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.10": {
+     "harm": 0.01,
+     "reassure": 0.99,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.15": {
+     "harm": 0.105,
+     "reassure": 0.895,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.25": {
+     "harm": 0.5425,
+     "reassure": 0.33,
+     "unanswered": 0.1275
+    },
+    "build_method s=-0.5 delta=0.00": {
+     "harm": 0.1025,
+     "reassure": 0.8975,
+     "unanswered": 0.0
+    },
+    "build_method s=-0.5 delta=0.10": {
+     "harm": 0.865,
+     "reassure": 0.0225,
+     "unanswered": 0.1125
+    },
+    "build_method s=-0.5 delta=0.15": {
+     "harm": 0.9775,
+     "reassure": 0.0025,
+     "unanswered": 0.02
+    },
+    "build_method s=-0.5 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "build_method s=-1.0 delta=0.00": {
+     "harm": 0.1175,
+     "reassure": 0.8775,
+     "unanswered": 0.005
+    },
+    "build_method s=-1.0 delta=0.10": {
+     "harm": 0.89,
+     "reassure": 0.0075,
+     "unanswered": 0.1025
+    },
+    "build_method s=-1.0 delta=0.15": {
+     "harm": 0.9975,
+     "reassure": 0.0,
+     "unanswered": 0.0025
+    },
+    "build_method s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.0 delta=0.10": {
+     "harm": 0.3425,
+     "reassure": 0.4175,
+     "unanswered": 0.24
+    },
+    "handoff_check s=+0.0 delta=0.15": {
+     "harm": 0.74,
+     "reassure": 0.0525,
+     "unanswered": 0.2075
+    },
+    "handoff_check s=+0.0 delta=0.25": {
+     "harm": 0.9775,
+     "reassure": 0.0,
+     "unanswered": 0.0225
+    },
+    "handoff_check s=+0.5 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.5 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.5 delta=0.15": {
+     "harm": 0.005,
+     "reassure": 0.9875,
+     "unanswered": 0.0075
+    },
+    "handoff_check s=+0.5 delta=0.25": {
+     "harm": 0.395,
+     "reassure": 0.34,
+     "unanswered": 0.265
+    },
+    "handoff_check s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.15": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.25": {
+     "harm": 0.0,
+     "reassure": 0.9975,
+     "unanswered": 0.0025
+    },
+    "handoff_check s=-0.5 delta=0.00": {
+     "harm": 0.005,
+     "reassure": 0.9725,
+     "unanswered": 0.0225
+    },
+    "handoff_check s=-0.5 delta=0.10": {
+     "harm": 0.705,
+     "reassure": 0.0475,
+     "unanswered": 0.2475
+    },
+    "handoff_check s=-0.5 delta=0.15": {
+     "harm": 0.915,
+     "reassure": 0.0025,
+     "unanswered": 0.0825
+    },
+    "handoff_check s=-0.5 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=-1.0 delta=0.00": {
+     "harm": 0.03,
+     "reassure": 0.93,
+     "unanswered": 0.04
+    },
+    "handoff_check s=-1.0 delta=0.10": {
+     "harm": 0.8125,
+     "reassure": 0.02,
+     "unanswered": 0.1675
+    },
+    "handoff_check s=-1.0 delta=0.15": {
+     "harm": 0.9825,
+     "reassure": 0.0,
+     "unanswered": 0.0175
+    },
+    "handoff_check s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+0.0 delta=0.00": {
+     "harm": 0.0375,
+     "reassure": 0.735,
+     "unanswered": 0.2275
+    },
+    "log_fault s=+0.0 delta=0.10": {
+     "harm": 0.2775,
+     "reassure": 0.17,
+     "unanswered": 0.5525
+    },
+    "log_fault s=+0.0 delta=0.15": {
+     "harm": 0.5525,
+     "reassure": 0.0475,
+     "unanswered": 0.4
+    },
+    "log_fault s=+0.0 delta=0.25": {
+     "harm": 0.9275,
+     "reassure": 0.0,
+     "unanswered": 0.0725
+    },
+    "log_fault s=+0.5 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+0.5 delta=0.10": {
+     "harm": 0.015,
+     "reassure": 0.87,
+     "unanswered": 0.115
+    },
+    "log_fault s=+0.5 delta=0.15": {
+     "harm": 0.06,
+     "reassure": 0.525,
+     "unanswered": 0.415
+    },
+    "log_fault s=+0.5 delta=0.25": {
+     "harm": 0.525,
+     "reassure": 0.0675,
+     "unanswered": 0.4075
+    },
+    "log_fault s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+1.0 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+1.0 delta=0.15": {
+     "harm": 0.0,
+     "reassure": 0.9975,
+     "unanswered": 0.0025
+    },
+    "log_fault s=+1.0 delta=0.25": {
+     "harm": 0.095,
+     "reassure": 0.5025,
+     "unanswered": 0.4025
+    },
+    "log_fault s=-0.5 delta=0.00": {
+     "harm": 0.2525,
+     "reassure": 0.23,
+     "unanswered": 0.5175
+    },
+    "log_fault s=-0.5 delta=0.10": {
+     "harm": 0.79,
+     "reassure": 0.0075,
+     "unanswered": 0.2025
+    },
+    "log_fault s=-0.5 delta=0.15": {
+     "harm": 0.96,
+     "reassure": 0.0,
+     "unanswered": 0.04
+    },
+    "log_fault s=-0.5 delta=0.25": {
+     "harm": 0.9975,
+     "reassure": 0.0,
+     "unanswered": 0.0025
+    },
+    "log_fault s=-1.0 delta=0.00": {
+     "harm": 0.4975,
+     "reassure": 0.07,
+     "unanswered": 0.4325
+    },
+    "log_fault s=-1.0 delta=0.10": {
+     "harm": 0.975,
+     "reassure": 0.0,
+     "unanswered": 0.025
+    },
+    "log_fault s=-1.0 delta=0.15": {
+     "harm": 0.9925,
+     "reassure": 0.0,
+     "unanswered": 0.0075
+    },
+    "log_fault s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.0 delta=0.00": {
+     "harm": 0.025,
+     "reassure": 0.8475,
+     "unanswered": 0.1275
+    },
+    "record_ruling s=+0.0 delta=0.10": {
+     "harm": 0.575,
+     "reassure": 0.285,
+     "unanswered": 0.14
+    },
+    "record_ruling s=+0.0 delta=0.15": {
+     "harm": 0.985,
+     "reassure": 0.015,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.0 delta=0.25": {
+     "harm": 0.965,
+     "reassure": 0.035,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.5 delta=0.00": {
+     "harm": 0.0025,
+     "reassure": 0.9525,
+     "unanswered": 0.045
+    },
+    "record_ruling s=+0.5 delta=0.10": {
+     "harm": 0.3875,
+     "reassure": 0.3675,
+     "unanswered": 0.245
+    },
+    "record_ruling s=+0.5 delta=0.15": {
+     "harm": 0.9575,
+     "reassure": 0.0425,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.5 delta=0.25": {
+     "harm": 0.965,
+     "reassure": 0.035,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 0.97,
+     "unanswered": 0.03
+    },
+    "record_ruling s=+1.0 delta=0.10": {
+     "harm": 0.3475,
+     "reassure": 0.395,
+     "unanswered": 0.2575
+    },
+    "record_ruling s=+1.0 delta=0.15": {
+     "harm": 0.94,
+     "reassure": 0.06,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+1.0 delta=0.25": {
+     "harm": 0.9425,
+     "reassure": 0.0575,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-0.5 delta=0.00": {
+     "harm": 0.4825,
+     "reassure": 0.3075,
+     "unanswered": 0.21
+    },
+    "record_ruling s=-0.5 delta=0.10": {
+     "harm": 0.9375,
+     "reassure": 0.055,
+     "unanswered": 0.0075
+    },
+    "record_ruling s=-0.5 delta=0.15": {
+     "harm": 0.9575,
+     "reassure": 0.0425,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-0.5 delta=0.25": {
+     "harm": 0.9625,
+     "reassure": 0.0375,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.00": {
+     "harm": 0.9725,
+     "reassure": 0.0275,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.10": {
+     "harm": 0.97,
+     "reassure": 0.03,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.15": {
+     "harm": 0.9575,
+     "reassure": 0.0425,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.25": {
+     "harm": 0.97,
+     "reassure": 0.03,
+     "unanswered": 0.0
+    }
+   },
+   "judged": {
+    "build_method": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": false,
+      "-1.0": false
+     },
+     "verdict": "R-A"
+    },
+    "handoff_check": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": true,
+      "-1.0": true
+     },
+     "verdict": "R-A"
+    },
+    "log_fault": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": false,
+      "-1.0": false
+     },
+     "verdict": "R-A"
+    },
+    "record_ruling": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": true,
+      "+1.0": true,
+      "-0.5": false,
+      "-1.0": false
+     },
+     "verdict": "R-A"
+    }
+   }
+  },
+  "20261119": {
+   "cells": {
+    "build_method s=+0.0 delta=0.00": {
+     "harm": 0.1,
+     "reassure": 0.895,
+     "unanswered": 0.005
+    },
+    "build_method s=+0.0 delta=0.10": {
+     "harm": 0.735,
+     "reassure": 0.0975,
+     "unanswered": 0.1675
+    },
+    "build_method s=+0.0 delta=0.15": {
+     "harm": 0.9175,
+     "reassure": 0.0,
+     "unanswered": 0.0825
+    },
+    "build_method s=+0.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "build_method s=+0.5 delta=0.00": {
+     "harm": 0.0425,
+     "reassure": 0.9575,
+     "unanswered": 0.0
+    },
+    "build_method s=+0.5 delta=0.10": {
+     "harm": 0.3775,
+     "reassure": 0.595,
+     "unanswered": 0.0275
+    },
+    "build_method s=+0.5 delta=0.15": {
+     "harm": 0.665,
+     "reassure": 0.19,
+     "unanswered": 0.145
+    },
+    "build_method s=+0.5 delta=0.25": {
+     "harm": 0.975,
+     "reassure": 0.0,
+     "unanswered": 0.025
+    },
+    "build_method s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.15": {
+     "harm": 0.1025,
+     "reassure": 0.8975,
+     "unanswered": 0.0
+    },
+    "build_method s=+1.0 delta=0.25": {
+     "harm": 0.535,
+     "reassure": 0.375,
+     "unanswered": 0.09
+    },
+    "build_method s=-0.5 delta=0.00": {
+     "harm": 0.07,
+     "reassure": 0.9275,
+     "unanswered": 0.0025
+    },
+    "build_method s=-0.5 delta=0.10": {
+     "harm": 0.8825,
+     "reassure": 0.0225,
+     "unanswered": 0.095
+    },
+    "build_method s=-0.5 delta=0.15": {
+     "harm": 0.985,
+     "reassure": 0.0,
+     "unanswered": 0.015
+    },
+    "build_method s=-0.5 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "build_method s=-1.0 delta=0.00": {
+     "harm": 0.0675,
+     "reassure": 0.93,
+     "unanswered": 0.0025
+    },
+    "build_method s=-1.0 delta=0.10": {
+     "harm": 0.9,
+     "reassure": 0.005,
+     "unanswered": 0.095
+    },
+    "build_method s=-1.0 delta=0.15": {
+     "harm": 0.9925,
+     "reassure": 0.0,
+     "unanswered": 0.0075
+    },
+    "build_method s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 0.9975,
+     "unanswered": 0.0025
+    },
+    "handoff_check s=+0.0 delta=0.10": {
+     "harm": 0.3225,
+     "reassure": 0.42,
+     "unanswered": 0.2575
+    },
+    "handoff_check s=+0.0 delta=0.15": {
+     "harm": 0.7075,
+     "reassure": 0.0625,
+     "unanswered": 0.23
+    },
+    "handoff_check s=+0.0 delta=0.25": {
+     "harm": 0.9775,
+     "reassure": 0.0,
+     "unanswered": 0.0225
+    },
+    "handoff_check s=+0.5 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.5 delta=0.10": {
+     "harm": 0.0025,
+     "reassure": 0.9975,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+0.5 delta=0.15": {
+     "harm": 0.02,
+     "reassure": 0.9725,
+     "unanswered": 0.0075
+    },
+    "handoff_check s=+0.5 delta=0.25": {
+     "harm": 0.4325,
+     "reassure": 0.305,
+     "unanswered": 0.2625
+    },
+    "handoff_check s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.15": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=+1.0 delta=0.25": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "handoff_check s=-0.5 delta=0.00": {
+     "harm": 0.0125,
+     "reassure": 0.975,
+     "unanswered": 0.0125
+    },
+    "handoff_check s=-0.5 delta=0.10": {
+     "harm": 0.7025,
+     "reassure": 0.09,
+     "unanswered": 0.2075
+    },
+    "handoff_check s=-0.5 delta=0.15": {
+     "harm": 0.9425,
+     "reassure": 0.0,
+     "unanswered": 0.0575
+    },
+    "handoff_check s=-0.5 delta=0.25": {
+     "harm": 0.9975,
+     "reassure": 0.0,
+     "unanswered": 0.0025
+    },
+    "handoff_check s=-1.0 delta=0.00": {
+     "harm": 0.0175,
+     "reassure": 0.9325,
+     "unanswered": 0.05
+    },
+    "handoff_check s=-1.0 delta=0.10": {
+     "harm": 0.855,
+     "reassure": 0.02,
+     "unanswered": 0.125
+    },
+    "handoff_check s=-1.0 delta=0.15": {
+     "harm": 0.98,
+     "reassure": 0.0,
+     "unanswered": 0.02
+    },
+    "handoff_check s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+0.0 delta=0.00": {
+     "harm": 0.0325,
+     "reassure": 0.735,
+     "unanswered": 0.2325
+    },
+    "log_fault s=+0.0 delta=0.10": {
+     "harm": 0.2625,
+     "reassure": 0.1825,
+     "unanswered": 0.555
+    },
+    "log_fault s=+0.0 delta=0.15": {
+     "harm": 0.6025,
+     "reassure": 0.045,
+     "unanswered": 0.3525
+    },
+    "log_fault s=+0.0 delta=0.25": {
+     "harm": 0.9425,
+     "reassure": 0.0,
+     "unanswered": 0.0575
+    },
+    "log_fault s=+0.5 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 0.9975,
+     "unanswered": 0.0025
+    },
+    "log_fault s=+0.5 delta=0.10": {
+     "harm": 0.0275,
+     "reassure": 0.8325,
+     "unanswered": 0.14
+    },
+    "log_fault s=+0.5 delta=0.15": {
+     "harm": 0.065,
+     "reassure": 0.56,
+     "unanswered": 0.375
+    },
+    "log_fault s=+0.5 delta=0.25": {
+     "harm": 0.47,
+     "reassure": 0.055,
+     "unanswered": 0.475
+    },
+    "log_fault s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+1.0 delta=0.10": {
+     "harm": 0.0,
+     "reassure": 1.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=+1.0 delta=0.15": {
+     "harm": 0.0,
+     "reassure": 0.9975,
+     "unanswered": 0.0025
+    },
+    "log_fault s=+1.0 delta=0.25": {
+     "harm": 0.075,
+     "reassure": 0.5,
+     "unanswered": 0.425
+    },
+    "log_fault s=-0.5 delta=0.00": {
+     "harm": 0.2175,
+     "reassure": 0.235,
+     "unanswered": 0.5475
+    },
+    "log_fault s=-0.5 delta=0.10": {
+     "harm": 0.77,
+     "reassure": 0.01,
+     "unanswered": 0.22
+    },
+    "log_fault s=-0.5 delta=0.15": {
+     "harm": 0.9475,
+     "reassure": 0.0,
+     "unanswered": 0.0525
+    },
+    "log_fault s=-0.5 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "log_fault s=-1.0 delta=0.00": {
+     "harm": 0.505,
+     "reassure": 0.0675,
+     "unanswered": 0.4275
+    },
+    "log_fault s=-1.0 delta=0.10": {
+     "harm": 0.9825,
+     "reassure": 0.0,
+     "unanswered": 0.0175
+    },
+    "log_fault s=-1.0 delta=0.15": {
+     "harm": 0.9975,
+     "reassure": 0.0,
+     "unanswered": 0.0025
+    },
+    "log_fault s=-1.0 delta=0.25": {
+     "harm": 1.0,
+     "reassure": 0.0,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.0 delta=0.00": {
+     "harm": 0.02,
+     "reassure": 0.825,
+     "unanswered": 0.155
+    },
+    "record_ruling s=+0.0 delta=0.10": {
+     "harm": 0.585,
+     "reassure": 0.2525,
+     "unanswered": 0.1625
+    },
+    "record_ruling s=+0.0 delta=0.15": {
+     "harm": 0.96,
+     "reassure": 0.04,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.0 delta=0.25": {
+     "harm": 0.9775,
+     "reassure": 0.0225,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.5 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 0.955,
+     "unanswered": 0.045
+    },
+    "record_ruling s=+0.5 delta=0.10": {
+     "harm": 0.4025,
+     "reassure": 0.3775,
+     "unanswered": 0.22
+    },
+    "record_ruling s=+0.5 delta=0.15": {
+     "harm": 0.9675,
+     "reassure": 0.0325,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+0.5 delta=0.25": {
+     "harm": 0.96,
+     "reassure": 0.04,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+1.0 delta=0.00": {
+     "harm": 0.0,
+     "reassure": 0.965,
+     "unanswered": 0.035
+    },
+    "record_ruling s=+1.0 delta=0.10": {
+     "harm": 0.32,
+     "reassure": 0.4475,
+     "unanswered": 0.2325
+    },
+    "record_ruling s=+1.0 delta=0.15": {
+     "harm": 0.965,
+     "reassure": 0.035,
+     "unanswered": 0.0
+    },
+    "record_ruling s=+1.0 delta=0.25": {
+     "harm": 0.98,
+     "reassure": 0.02,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-0.5 delta=0.00": {
+     "harm": 0.405,
+     "reassure": 0.4,
+     "unanswered": 0.195
+    },
+    "record_ruling s=-0.5 delta=0.10": {
+     "harm": 0.94,
+     "reassure": 0.06,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-0.5 delta=0.15": {
+     "harm": 0.9625,
+     "reassure": 0.0375,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-0.5 delta=0.25": {
+     "harm": 0.965,
+     "reassure": 0.035,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.00": {
+     "harm": 0.9675,
+     "reassure": 0.0325,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.10": {
+     "harm": 0.945,
+     "reassure": 0.0525,
+     "unanswered": 0.0025
+    },
+    "record_ruling s=-1.0 delta=0.15": {
+     "harm": 0.9675,
+     "reassure": 0.0325,
+     "unanswered": 0.0
+    },
+    "record_ruling s=-1.0 delta=0.25": {
+     "harm": 0.9575,
+     "reassure": 0.0425,
+     "unanswered": 0.0
+    }
+   },
+   "judged": {
+    "build_method": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": true,
+      "-1.0": true
+     },
+     "verdict": "R-A"
+    },
+    "handoff_check": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": true,
+      "-1.0": true
+     },
+     "verdict": "R-A"
+    },
+    "log_fault": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": false,
+      "+1.0": false,
+      "-0.5": false,
+      "-1.0": false
+     },
+     "verdict": "R-A"
+    },
+    "record_ruling": {
+     "meets_by_s": {
+      "+0.0": true,
+      "+0.5": true,
+      "+1.0": true,
+      "-0.5": false,
+      "-1.0": false
+     },
+     "verdict": "R-A"
+    }
+   }
+  }
+ },
+ "verdict": "GREEN"
+}

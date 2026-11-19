@@ -764,3 +764,91 @@ Thresholds as in rule 1: false harm <= 0.10, wrong reassurance at 0.15 <= 0.10, 
   reach READ for `handoff_check` (the constancy break is seen). A plant that reaches READ there failed.
 - **Plant `--plant-no-selection`:** s = 0 everywhere. `log_fault` and `record_ruling` must reach READ
   (strict), which reproduces run 1's overturn for them. A plant that does not failed.
+
+## Step 4 result, run 2 (appended 2026-11-19 after the run; the sections above are unchanged)
+
+**Runs** (`scripts/mc_cl743_final_read.py --run2`; record `artifacts/mc_cl743_final_read/run2_2026-11-19.json`,
+whose `prereg` field cites bfc8ef0d):
+- **Healthy, seeds 743 and 20261119: GREEN. Every measure reads R-A on both seeds.**
+- **`--plant-pooled-baseline`:** PLANT HELD (`handoff_check` does not reach READ against the two-regime
+  before window).
+- **`--plant-no-selection`:** PLANT HELD (all four measures reach READ (strict) at s = 0). This reproduces
+  run 1's overturn, so run 2's machinery agrees with run 1's where their worlds coincide.
+
+**Why no measure reaches READ** (seed 743; the fresh seed agrees on every verdict). Columns: a = false
+harm at Delta 0, c15 = wrong reassurance at a 15-point harm, d0 = useful reassurance at Delta 0.
+
+| measure (policy) | s = -0.5 (compliers stop submitting) | s = 0 | s = +0.5 (skippers stop submitting) |
+|---|---|---|---|
+| `log_fault` (P-RB) | **a 0.25**, d0 0.23 | a 0.04, c15 0.05, d0 0.74 | **c15 0.53** |
+| `record_ruling` (P-RB) | **a 0.48**, d0 0.31 | a 0.03, c15 0.02, d0 0.85 | a 0.00, c15 0.04, d0 0.95 |
+| `handoff_check` (P-RD, late baseline) | a 0.01, c15 0.00, d0 0.97 | a 0.00, c15 0.05, d0 1.00 | **c15 0.99** |
+| `build_method` (P-RD, late baseline) | **a 0.10**, c15 0.00, d0 0.90 | a 0.08, c15 0.00, d0 0.91 | **c15 0.14** |
+
+Every conditional read is honest only near s = 0. Which way selection runs decides whether the read
+fakes harm or hides it:
+- **for `handoff_check`, the measure the question most concerns, a moderate tilt towards skippers leaving
+  the submitting stratum hides a 15-point harm 99% of the time;**
+- **towards compliers leaving, `record_ruling` and `log_fault` read false harm 25 to 48% of the time.**
+
+Nothing on the stores measures s (step 1's bound, step 2's Hazlett et al.). **By the rule committed at
+bfc8ef0d, R-A stands for all four measures.**
+
+**Labelled.** Run 2 was registered after run 1 was seen (bfc8ef0d says so in its title). It adds the two
+scenarios run 1 lacked, both named in run 1's result before run 2 was written. It changed no threshold,
+yardstick or policy of run 1. It added R-D's policy, which was itself broken on the stores first
+(a8454818).
+
+## Agreement (final)
+
+- **Where the legs agree.** The stores, the sources and both runs agree on four things:
+  - A4's combined read (P-O4) and the naive re-read are not honest on these stores;
+  - the first read's M2 values are confounded:
+    - by exposure (82% to 56% submitting);
+    - by the before window's two regimes (`handoff_check` 71% to 3% and `build_method` 91% to 2% among
+      the relevant sessions, at the skill's landing);
+    - by a placebo that reads a regime;
+  - no design-derived margin is evidence of no harm (FDA §IV.G; Schumi and Wittes; Lakens's fallback);
+  - only a concurrent control attributes cause (Bernal et al.; R-F171 section 6).
+- **Where they disagree.** Run 1, in worlds without selection, found honest conditional reads. Run 2,
+  with the selection the stores cannot exclude, found none. The disagreement is resolved by the
+  scenario, not by preference: run 1's worlds assumed what step 1 measured to be unknowable.
+  - **Gelman and Loken would allow one fresh confirmatory read.** The stores say it cannot be honest
+    here. That is the residual disagreement, and it is carried to Hussain.
+  - **de Heide and Grünwald (arguing the other way)** do not reach a frequentist read.
+
+## Reconciliation (code, record, research)
+
+- **Code (what runs).** `scripts/measure_cutover.py` scores per-session "never ran X". It records
+  `smallest_detectable` beside each verdict, and its placebo leg was ruled (addendum 1210). It neither
+  conditions on exposure nor checks the before window's constancy. Both were unseen when it was
+  pre-registered (834b3f07). It runs as ruled, and it is not changed here (R3: nothing about the check
+  changes in the act of reading it).
+- **Record (what was ruled).** R-CL693-1 closes CL-693 on "no detectable change", PROVISIONAL (1239). A4's
+  R-CL743 recommended one final read (b7d821a6) that was never presented.
+- **Research (what is known).** Altman and Bland on absence; FDA, Schumi and Wittes, and Lakens on
+  margins; Ciolino et al. and Gelman and Loken on further looks; Bernal et al. on co-interventions and
+  recording changes; Hazlett et al. on post-treatment conditioning.
+- **Why they disagree, by the method's three causes:**
+  - **a stale document:** R-CL693-1's "no detectable change", read as a finding;
+  - **an unbuilt intent:** the reader's design could not see exposure or constancy, so the read is
+    honest to its pre-registration and still misleading;
+  - **an assumption the literature has overturned:** A4's margin from design reach, and A4's worlds
+    without the measured placebo or exposure.
+
+  The reconciled picture is R-A: close, with the record corrected to say what the first read can and
+  cannot carry, and the causal question routed to the replay.
+
+## The recommendation, final (R-CL743-1, for Hussain)
+
+**R-A. CL-693 closes. R-CL693-1 is corrected by a dated note, and no second read is made.**
+- **Tokens:** ANSWERED. Each call carries about a third fewer tokens: first-call prompt -38%, per-call
+  cache-read -34%, uncensored.
+- **Behaviour:** UNANSWERED BY THIS DESIGN, not "no change". The first read's M2 figures are confounded by
+  exposure, by two regimes inside the before window, and by a placebo that reads a regime.
+- **M1:** unread. Its placebo can never exist.
+- **Cause:** waits on RP-BUILD-1's replay (its sandbox gap is already before Hussain). Nothing new is
+  asked for it here.
+- **What was tested against R-A:** five reading policies on measured worlds (two runs, two seeds each, four
+  plants). None reads honestly once selection that the stores cannot exclude is allowed.
+- **No new number is proposed.** The 0.15 was only a yardstick.

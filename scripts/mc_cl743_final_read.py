@@ -152,13 +152,167 @@ def overturns(sc):
                   and s["d_useful_reassure_0"] >= 0.50)
 
 
+# ------------------------------------------------------------------ run 2
+# PRE-REGISTERED in research/R-CL743-four-step-redo.md "Step 4, run 2" (bfc8ef0d), before this code.
+PREREG2 = "research/R-CL743-four-step-redo.md Step 4 run 2 (bfc8ef0d)"
+R24_RUN2 = {
+    "red": [
+        "--plant-pooled-baseline: handoff_check judged by P-RB against the pooled two-regime before window "
+        "while the after window continues the late regime; it must NOT reach READ for handoff_check.",
+        "--plant-no-selection: s = 0 only; log_fault and record_ruling must reach READ (strict).",
+    ],
+    "healthy": "seeds 743 and 20261119, s in {-1,-0.5,0,0.5,1}: the per-measure READ / R-A verdict is the finding.",
+}
+SHARE_AFTER = 0.558
+N_UNREAD = 388
+S_LEVELS = (-1.0, -0.5, 0.0, 0.5, 1.0)
+DELTAS2 = (0.0, 0.10, 0.15, 0.25)
+# measure: (before n, share submitting, P(skip|sub) or None for a Beta draw, Beta (k, n), P(skip|not sub), policy)
+RUN2 = {
+    "log_fault": (66, 0.818, 0.296, None, 0.333, "P-RB"),
+    "record_ruling": (66, 0.818, 0.852, None, 0.750, "P-RB"),
+    "handoff_check": (43, 0.860, None, (1, 37), 0.833, "P-RD-cond"),
+    "build_method": (43, 0.860, None, (0, 37), 0.167, "P-RD-all"),
+}
+POOLED_HANDOFF = (66, 0.818, 0.241, 0.917)
+
+
+def wilson(k, n, z):
+    if n == 0:
+        return 0.0, 1.0
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def newcombe(k1, n1, k2, n2, z):
+    """Newcombe (1998) method 10: the hybrid score interval for p2 - p1."""
+    p1, p2 = k1 / n1, k2 / n2
+    l1, u1 = wilson(k1, n1, z)
+    l2, u2 = wilson(k2, n2, z)
+    d = p2 - p1
+    return d - np.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + np.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2)
+
+
+def world2(rng, m, delta, s, plant_pooled):
+    nb, shb, cs, beta, cn, pol = RUN2[m]
+    true_cs = cs if beta is None else rng.beta(1 + beta[0], 1 + beta[1] - beta[0])
+    # before window
+    if plant_pooled and m == "handoff_check":
+        nb, shb, bcs, bcn = POOLED_HANDOFF
+        pol = "P-RB"
+    else:
+        bcs, bcn = true_cs, cn
+    bsub = rng.random(nb) < shb
+    bskip = rng.random(nb) < np.where(bsub, bcs, bcn)
+    # after window (the late regime continues; the plant changes only the baseline)
+    qa = min(1.0, true_cs + delta)
+    would = rng.random(N_UNREAD) < shb
+    latent = rng.random(N_UNREAD) < qa
+    trim = max(0.0, 1 - SHARE_AFTER / shb)
+    mean_w = (1 + s) * qa + (1 - s) * (1 - qa)
+    pt = np.minimum(1.0, trim * np.where(latent, 1 + s, 1 - s) / max(mean_w, 1e-9))
+    turned = would & (rng.random(N_UNREAD) < pt)
+    asub = would & ~turned
+    askip = np.where(asub, latent, rng.random(N_UNREAD) < min(1.0, cn + delta))
+    if pol == "P-RB":
+        x, y = bskip[bsub].astype(float), askip[asub].astype(float)
+        if len(x) < 2 or len(y) < 2:
+            return "unanswered"
+        d = boot(rng, x, y)
+        return "harm" if q(d, 0.025) > 0 else ("reassure" if q(d, 0.95) < MARGIN else "unanswered")
+    if pol == "P-RD-cond":
+        k1, n1, k2, n2 = int(bskip[bsub].sum()), int(bsub.sum()), int(askip[asub].sum()), int(asub.sum())
+    else:
+        k1, n1, k2, n2 = int(bskip.sum()), nb, int(askip.sum()), N_UNREAD
+    if n1 == 0 or n2 == 0:
+        return "unanswered"
+    lo95, _ = newcombe(k1, n1, k2, n2, 1.959964)
+    _, hi90 = newcombe(k1, n1, k2, n2, 1.644854)
+    return "harm" if lo95 > 0 else ("reassure" if hi90 < MARGIN else "unanswered")
+
+
+def run2(seed, s_levels, plant_pooled):
+    rng = np.random.default_rng(seed)
+    res = {}
+    for m in RUN2:
+        for s in s_levels:
+            for delta in DELTAS2:
+                c = {"harm": 0, "reassure": 0, "unanswered": 0}
+                for _ in range(WORLDS):
+                    c[world2(rng, m, delta, s, plant_pooled)] += 1
+                res[f"{m} s={s:+.1f} delta={delta:.2f}"] = {k: v / WORLDS for k, v in c.items()}
+    return res
+
+
+def judge2(res, s_levels):
+    out = {}
+    for m in RUN2:
+        per_s = {}
+        for s in s_levels:
+            z, h15 = res[f"{m} s={s:+.1f} delta=0.00"], res[f"{m} s={s:+.1f} delta=0.15"]
+            per_s[s] = (z["harm"] <= 0.10 and h15["reassure"] <= 0.10 and z["reassure"] >= 0.50)
+        strict = all(per_s.values())
+        named = all(v for s, v in per_s.items() if abs(s) <= 0.5)
+        out[m] = {"meets_by_s": {f"{s:+.1f}": v for s, v in per_s.items()},
+                  "verdict": "READ (strict)" if strict else ("READ (assumption named)" if named else "R-A")}
+    return out
+
+
+def main2(a):
+    seeds = a.seed or [743, 20261119]
+    s_levels = (0.0,) if a.plant_no_selection else S_LEVELS
+    record = {"prereg": PREREG2, "run_on": RUN_ON, "R24": R24_RUN2,
+              "plant": "pooled-baseline" if a.plant_pooled_baseline else ("no-selection" if a.plant_no_selection else None),
+              "seeds": {}}
+    verdicts = []
+    for seed in seeds:
+        res = run2(seed, s_levels, a.plant_pooled_baseline)
+        j = judge2(res, s_levels)
+        record["seeds"][seed] = {"cells": res, "judged": j}
+        verdicts.append(j)
+        for k, r in res.items():
+            print(f"seed {seed} {k:38s} harm {r['harm']:.3f}  reassure {r['reassure']:.3f}")
+        for m, v in j.items():
+            print(f"seed {seed} {m}: {v['verdict']}  {v['meets_by_s']}")
+    final = {}
+    for m in RUN2:
+        vs = [v[m]["verdict"] for v in verdicts]
+        final[m] = ("READ (strict)" if all(x == "READ (strict)" for x in vs) else
+                    "READ (assumption named)" if all(x.startswith("READ") for x in vs) else "R-A")
+    record["final"] = final
+    reads = [m for m, v in final.items() if v != "R-A"]
+    record["verdict"] = ("RED: READ for " + ", ".join(f"{m} [{final[m]}]" for m in reads)) if reads else "GREEN"
+    plant_ok = None
+    if a.plant_pooled_baseline:
+        plant_ok = final["handoff_check"] == "R-A"
+    if a.plant_no_selection:
+        plant_ok = final["log_fault"] == "READ (strict)" and final["record_ruling"] == "READ (strict)"
+    record["plant_held"] = plant_ok
+    if a.out:
+        from adaptive_apex.governance import gate_report
+        print(gate_report.write_record(json.dumps(record, indent=1, sort_keys=True), a.out))
+    print("final:", final)
+    if plant_ok is not None:
+        print("PLANT HELD" if plant_ok else "PLANT FAILED")
+    print(record["verdict"])
+    return 1 if reads else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, action="append")
     ap.add_argument("--plant-a4-world", action="store_true")
     ap.add_argument("--plant-no-reproduction", action="store_true")
+    ap.add_argument("--run2", action="store_true")
+    ap.add_argument("--plant-pooled-baseline", action="store_true")
+    ap.add_argument("--plant-no-selection", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    if a.run2:
+        return main2(a)
     seeds = a.seed or R24["seeds"]["fixed"]
     plant_rate = 0.5 if a.plant_no_reproduction else None
     record, reds = {"prereg": PREREG, "run_on": RUN_ON, "R24": R24,
