@@ -3079,6 +3079,9 @@ CL_DISPOSITION: dict = {
     # now reconfigure in place (afb6ac14; ledger addendum 1359; vault 246be1a, 4038a38). CL-100 keeps its
     # disposition above (HC-APPEND-ATOMIC, addendum 582); F200 finished its open half the same day, unchanged here
     "893": FOLDED_DONE,
+    # F09 (2026-11-19, A10): CL-827 a judged verdict replayable from its own row: the inputs manifest, the
+    # per-run code join and scripts/replay_judged_row.py (77b5772d; ledger addendum 1360 at be66171d; vault c81c3389)
+    "827": FOLDED_DONE,
 }
 
 
