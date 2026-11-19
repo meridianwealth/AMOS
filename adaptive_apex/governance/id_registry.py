@@ -3082,6 +3082,10 @@ CL_DISPOSITION: dict = {
     # F09 (2026-11-19, A10): CL-827 a judged verdict replayable from its own row: the inputs manifest, the
     # per-run code join and scripts/replay_judged_row.py (77b5772d; ledger addendum 1360 at be66171d; vault c81c3389)
     "827": FOLDED_DONE,
+    # F168 (2026-11-19, A12): CL-817 and CL-892 the weekly trading headline places each leg in time, from
+    # paper admission until its void's ruling (66ac093e; ledger addendum 1362; vault b55e899)
+    "817": FOLDED_DONE,
+    "892": FOLDED_DONE,
 }
 
 

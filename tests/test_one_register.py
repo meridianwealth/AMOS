@@ -1392,8 +1392,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4038a38264094872f62171872dfdfacc16a9b775"~~   # its pin, struck 2026-11-19 by the F197 fold below
 #: ~~UNFOLDED_CL_BASELINE = 86~~   # struck 2026-11-19 by the F09 / CL-827 fold below; was: 2026-11-19 by the F197 / CL-769 fold (A6, ledger addendum 1361; left since the pin 4038a38: CL-769; arrived: CL-894) MEASURED with tools/ratchet_pin.py at vault d8d98f9
 #: ~~UNFOLDED_CL_VAULT = "d8d98f94da52ad3d45e9f4d6e1d52f42308e1d53"~~   # its pin, struck 2026-11-19 by the F09 fold below
-UNFOLDED_CL_BASELINE = 85   # 2026-11-19 by the F09 / CL-827 fold (A10, ledger addendum 1360; left since the pin d8d98f9: CL-827; arrived: none) MEASURED with tools/ratchet_pin.py at vault b55e899
-UNFOLDED_CL_VAULT = "b55e899781dbc66394b8b2cf4c9fdc7c616ac823"
+#: ~~UNFOLDED_CL_BASELINE = 85~~   # struck 2026-11-19 by the F168 / CL-817, CL-892 fold below; was: 2026-11-19 by the F09 / CL-827 fold (A10, ledger addendum 1360; left since the pin d8d98f9: CL-827; arrived: none) MEASURED with tools/ratchet_pin.py at vault b55e899
+#: ~~UNFOLDED_CL_VAULT = "b55e899781dbc66394b8b2cf4c9fdc7c616ac823"~~   # its pin, struck 2026-11-19 by the F168 fold below
+UNFOLDED_CL_BASELINE = 83   # 2026-11-19 by the F168 / CL-817, CL-892 fold (A12, ledger addendum 1362; left since the pin b55e899: CL-817, CL-892; arrived: none) MEASURED with tools/ratchet_pin.py at vault be797cf
+UNFOLDED_CL_VAULT = "be797cfda598ae4a556751c172f02931a2dacaf5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2713,6 +2715,8 @@ FOLDED_CL_IDS = frozenset({
     "873",    # L31 CR-TRUSTED-PREFIX - the trusted prefix's health reach (F43, 9e19ffcd, addendum 1338)
     "893",    # FOLDED_DONE - six stdout rebinds reconfigure in place, the landed-imports sweep CLEAN (F200, afb6ac14, addendum 1359)
     "827",    # FOLDED_DONE - a judged verdict replayable from its own row, attributed to data, code or input (F09, 77b5772d, addendum 1360)
+    "817",    # FOLDED_DONE - the trading headline admits a leg from its paper admission, never from an undated row (F168, 66ac093e, addendum 1362)
+    "892",    # FOLDED_DONE - the trading headline leaves a voided leg out from its ruling day (F168, 66ac093e, addendum 1362)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
