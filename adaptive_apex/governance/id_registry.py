@@ -3009,6 +3009,9 @@ CL_DISPOSITION: dict = {
     # F06 (2026-11-19, A13): CL-766 the D1 gate reads its reader's own size (READER leg, plant P7); the row's
     # diagnosis corrected by measurement (ce8f4586; ledger addendum 1330; vault 2688613e, 9c1bfe5f)
     "766": FOLDED_DONE,
+    # F173 (2026-11-19, A14): CL-743 R-CL693-1 put through the four steps; RULED (A) by Hussain, CL-693 stays closed
+    # with R-CL693-1 corrected in R-F171 (ledger addendum 1329, ruling note 952e6ade; vault df3b2c0)
+    "743": FOLDED_DONE,
 }
 
 
