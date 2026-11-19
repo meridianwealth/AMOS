@@ -107510,6 +107510,32 @@ FILES. `adaptive_apex/research/delay_sweep.py` (new); `adaptive_apex/research/cr
 (new); `research/R-CL762-delay-sweep.md` (new); `artifacts/mc_cl762_delay_sweep.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
 
+*Note under addendum 1335, 2026-11-19 (session A5, worktree wt-A5; F196 / CL-762):* **R-CL762-1/2/3 were SENT BACK by Hussain (*"hold and send both back yes"*) and redone through the four steps. The redo OVERTURNED all three, and the provisional in force is now CURVE ONLY** (build 3cb57456, at amos-assistant's GO; it decides nothing for Hussain).
+
+- **Why the asks were sent back.** The first attempt had no separate step 1-3 commits. Its pre-registration (301ccc55) carried the module it evaluated. Its P1 came from the simulation's fallback, not from a step-3 recommendation.
+- **The redo** (`research/R-CL762-four-step-redo.md`, one commit per step):
+  - step 1 bf50aac9;
+  - step 2 252974b9;
+  - step 3 938bcfc6;
+  - the fresh pre-registration 85981ce2;
+  - the gate alone, `scripts/mc_cl762_redo.py`, 9a147b8f;
+  - the results c827779e.
+- **Step 1, on the stores.** All 427 REAL T1 telemetry rows read `observed_delay_bars` 1.0, because the twin's fill is built in one bar late. The lower band put 3 of the 14 T1 strategies' dials at or under that.
+- **Step 4, store-calibrated worlds, fixed seeds 7621 and 20261120 and fresh seed 4418.** Every criterion fired on all three seeds:
+  - isotonic read late on up to 0.60 of draws at N ≥ 60;
+  - K = 20 read worse than K = 10;
+  - censor recall was 0.575 to 0.65;
+  - the lower band read a false twin crossing on up to 0.95 of draws.
+- **The pre-registered consequence is CURVE ONLY.** `delay_sweep.DIAL_RULE` is now `curve_only`, and the struck `LOWER_BAND` stays in the module. `record` keeps the MEASURED curve with its standard errors and returns `dial_bars` None. The basis says the sweep was measured and that no reading is reliable. `f28_block` carries that basis instead of "UNMEASURED". A named reading still computes through `dial(..., rule=...)`.
+- **The gap is larger than the build (R3).** The decay monitor still has no delay dial to compare against. A trustworthy one needs pooling across a family or far more trades: a new mechanism with its own four steps, not built.
+- **Proof.** `tests/test_cl762_delay_sweep.py`: four tests edited by function identity; 17 collected before and 17 after; 17 passed. On HEAD (lower band) the three curve-only plants FAIL and 14 pass. Focused: 145 collected, 144 passed; the one red is PEER (test_f98_store_writes names benchmark.py _write_births from 911bec74, A6).
+- **Gates.**
+  - `scripts/mc_cl762_redo.py` now reads I2 RED on its blob pin, BY DESIGN: its results stand on the pinned blob a6a76e09, the code they judged.
+  - `scripts/mc_cl762_delay_sweep.py` (the first attempt) now reads I1 RED, because the healthy path records no dial. That is its own record of the superseded reading.
+  - Neither gate is edited.
+
+RULINGS: R-CL762-1 (curve only), R-CL762-2 (K stays 10, 24 on 1h unmeasured) and R-CL762-3 (moot) are with amos-assistant for Hussain, re-sent after the redo.
+
 ## Addendum 1336 — F192-LEDGER-NUL-BYTE BUILT: the commit route refuses a raw control byte a commit ADDS to a text record, the append-only classifier keeps the one ruled byte-only rewrite, and the ledger's NUL of addendum 1241 is rewritten to its escape; CL-736, CL-866, CL-867 (session A15, worktree wt-A15, 2026-11-19)
 
 **Asked for.** CL-736 RULED by Hussain, *"yes"* (the dated note "CL-736 RULED" under addendum 1255): rewrite the one raw 0x00 byte of addendum 1241 (3077a2e2, line 102760) to its four-character escape, every other byte kept; the build owes (1) a commit-route guard, (2) one narrow stager allowance, (3) the rewrite applied through it, (4) the same two bytes in the vault's CL-736 row. Cluster handed from batch B-7 (Hussain, "yes"). The note is `research/R-F192-ledger-nul-byte.md`.
