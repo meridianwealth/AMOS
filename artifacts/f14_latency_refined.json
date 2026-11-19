@@ -1,0 +1,89 @@
+{
+ "window_days": 35,
+ "store_bytes": {
+  "daily": {
+   "copy_per_fetch": 11198969870,
+   "on_change": 447986235
+  },
+  "ohlcv": {
+   "copy_per_fetch": 2181097502,
+   "on_change": 261235792
+  },
+  "1h": {
+   "copy_per_fetch": 62451642189,
+   "on_change": 16280599717
+  },
+  "15m": {
+   "copy_per_fetch": 82865963738,
+   "on_change": 36012263161
+  }
+ },
+ "fetches_per_series_day": {
+  "daily": {
+   "median": 2,
+   "p90": 5,
+   "series_days": 42918
+  },
+  "ohlcv": {
+   "median": 1,
+   "p90": 2,
+   "series_days": 4952
+  },
+  "1h": {
+   "median": 6,
+   "p90": 9,
+   "series_days": 28016
+  },
+  "15m": {
+   "median": 2,
+   "p90": 3,
+   "series_days": 26101
+  }
+ },
+ "daily_arrival_against_next_close": {
+  "asx|daily|EODHD": {
+   "latest_proven_late_h": 7.5,
+   "fetches": 653,
+   "close_to_next_close_h": 24.0
+  },
+  "fx|daily|EODHD": {
+   "latest_proven_late_h": 1.79,
+   "fetches": 9384,
+   "close_to_next_close_h": 24.0
+  },
+  "fx|daily|eodhd-intraday-1m": {
+   "latest_proven_late_h": 12.3,
+   "fetches": 508,
+   "close_to_next_close_h": 24.0
+  },
+  "hkex|daily|EODHD": {
+   "latest_proven_late_h": 2.56,
+   "fetches": 1588,
+   "close_to_next_close_h": 24.0
+  },
+  "ibkr|daily|EODHD": {
+   "latest_proven_late_h": 3.75,
+   "fetches": 55696,
+   "close_to_next_close_h": 24.0
+  },
+  "kraken|daily|EODHD": {
+   "latest_proven_late_h": 1.56,
+   "fetches": 30748
+  },
+  "krx|daily|EODHD": {
+   "latest_proven_late_h": 1.58,
+   "fetches": 784,
+   "close_to_next_close_h": 24.0
+  },
+  "lse|daily|EODHD": {
+   "latest_proven_late_h": 2.88,
+   "fetches": 570,
+   "close_to_next_close_h": 24.0
+  },
+  "tsx|daily|EODHD": {
+   "latest_proven_late_h": 1.01,
+   "fetches": 2286,
+   "close_to_next_close_h": 24.0
+  }
+ }
+}

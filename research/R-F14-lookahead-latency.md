@@ -365,3 +365,91 @@ Not carried from any earlier note.
 5. **The 498 future-stamped vintage rows of 1.9 are routed** (R4 step 2, the code's own comment):
    `market_data.py:560-561` names *"the frozen, committed list of the rows the old shared-folder key
    (CL-483) wrote"*, ruled under CL-686 (ledger 0266d802). Known residue, not a new fault.
+
+## Step 1b — the refined options, broken on our stores (before any recommendation)
+
+Reading steps 1 and 2 together produces options the eight rules did not name. The method requires
+each to be broken on the stores in its own commit before step 3 may recommend it. Script:
+`research/measure_f14_latency_refined.py`; output `artifacts/f14_latency_refined.json`. One code
+reading is added (O-C).
+
+**O-A — keep the replaced bars only when a fetch CHANGES them** (rule 3, forward only; S6's
+*"preserve the old state of the row"*). Charged at the year-block grain the fingerprint already
+has, over the vintage log's 35 days:
+
+| Files | A copy per fetch | Changed year blocks only |
+|---|---|---|
+| daily | 11.2 GB | 0.45 GB |
+| ohlcv | 2.18 GB | 0.26 GB |
+| 1h | 62.45 GB | 16.28 GB |
+| 15m | 82.87 GB | 36.01 GB |
+
+The whole cache today is 6.6 GB.
+- Holds on daily and ohlcv: 0.71 GB in 35 days, about 20 MB a day.
+- **Breaks on intraday**: 52 GB in 35 days. The crypto intraday files read `BACK_ADJUSTED` on nearly
+  every fetch (33,204 of 33,529 on 1h) because their window slides, so a year block is rewritten each
+  time. Intraday would need a per-row delta, a different design, not costed here.
+- It still cannot reach back (B3.1): it starts the day it is switched on.
+
+**O-B — an arrival bound per (the LIVE reader's source, interval) on the replay's cut** (rule 2,
+with B2.2 answered by S5: processing time belongs to the reader). The bound is taken beyond the
+measured tail, as S4 does.
+
+| Venue, daily, EODHD | Latest hour the bar was proven missing | Hours to the next close |
+|---|---|---|
+| US | 3.75 | 24 |
+| Australia | 7.5 | 24 |
+| London | 2.88 | 24 |
+| Hong Kong | 2.56 | 24 |
+| FX | 1.79 | 24 |
+| Korea | 1.58 | 24 |
+| Crypto | 1.56 | 24 (UTC grid) |
+| Canada | 1.01 | 24 |
+
+- **It binds nowhere on today's stores.** Every daily decision is filled at the next close
+  (`fill_convention.py:1022`) or the next open, hours beyond every measured tail. Every sub-day live
+  decision reads broker bars, measured at 3.65 s and 14.78 s at most against declared bounds of
+  3,600 s and 3,660 s.
+- So as a correction to past verdicts it moves nothing. What it would be is an INVARIANT: a check
+  that fails the day a cell's fill is brought closer to its close than its reader's arrival tail
+  (a same-close reading, or a daily bar filled an hour after the close from a vendor that needs 1.79).
+- Its break: the bound is an estimate from 35 days and from our own fetch schedule. S5: such a
+  bound is *"sometimes too fast"*. Australia's 7.5 h rests on 653 fetches.
+- Where the live reader's source has no measurement at all, the bound is UNMEASURED, and by R4
+  clause (c) that is not zero.
+
+**O-C — count a stale decision bar at the live daily send** (rule 6's open part, B6.3).
+- Code read: `scripts/t2_live_run.py` `_decision_bar` returns *"the newest cached daily bar on or
+  before `on` that had CLOSED by `at_epoch` (the send time)"*. It does not ask whether a newer
+  session had closed that the cache does not hold.
+- **Correction to B6.3.** B6.3 said no gate counts the staleness. That is too strong: the journal
+  row carries `bar_close` from that same bar, and `runtime/execution_delay` measures the fill from
+  it. A stale bar therefore reads as a delay of a day or more, the venue reads SLOW, and condition
+  (g) holds the cell. The staleness is counted, indirectly, once orders exist. What is missing is
+  only its NAME: the record cannot tell a slow venue from a late vendor.
+- On the stores: 0 orders, so neither the indirect count nor a named one has ever fired.
+
+**O-D — read arrival from the vintage log, with the newest bar's FULL stamp** (rule 5 without a
+fourth writer; B5.2, B5.3). Fetches per series per day: daily median 2 (p90 5), ohlcv 1 (2), 1h 6
+(9), 15m 2 (3).
+- At two to six fetches a day the log places an arrival within hours, not minutes. That is enough
+  to bound a daily bar against a next-close fill and not enough to bound a 15-minute bar.
+- It measures the TRAINING vendor only. The live sub-day reader's arrival already has its own
+  writer (`publication_lag`, from broker polls every 2 to 5 s).
+- The stamp is one field (`fingerprint.py:225-226` keeps `[:10]`); nothing that reads `last` today
+  reads a time from it (`holder_restatement` places a vintage by `fetched_on`).
+
+**O-E — record the bar the live loop READ beside the bar the vendor later serves for the same
+instant** (rule 8 without re-opening addendum 1129; B8.3).
+- No store holds a live-read bar's value today: `data/loop_state/bar_ticks.jsonl` has 7 rows and
+  carries times, not prices. Nothing to break it on. It is an experiment, not a measured option.
+
+### Step-1b summary
+
+| Option | Holds | Breaks |
+|---|---|---|
+| O-A store on change | daily and ohlcv, about 20 MB a day | intraday, 52 GB in 35 days; cannot reach back |
+| O-B reader's arrival bound on the cut | as an invariant | moves no verdict today; the bound is a 35-day estimate |
+| O-C name a stale decision bar | already counted indirectly through the delay record | 0 orders, never exercised |
+| O-D arrival from the vintage log | daily, hours resolution | sub-day resolution; training vendor only |
+| O-E live-read against vendor bar | nothing measured | no store to test on |
