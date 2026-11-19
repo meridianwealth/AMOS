@@ -2300,6 +2300,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the GICS exclusion map is keyed on a superseded taxonomy vintage
     # (pre-2023) and is still read against 2023 codes
     "CL-875": "K04",
+    # record route has no form for a ruling that arose after its row (step-6
+    # park)
+    "CL-876": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
