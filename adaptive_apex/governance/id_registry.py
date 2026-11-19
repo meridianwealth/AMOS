@@ -2945,6 +2945,12 @@ CL_DISPOSITION: dict = {
     "870": FOLDED_DONE,
     "871": FOLDED_DONE,
     "884": FOLDED_DONE,
+    # F118 (2026-11-19, A7, ledger addenda 1300, 1340, 1346; vault 7803d6a1, 5d906fc, 7e6549c): CL-631 J8 reads one
+    # per-stem snapshot via market_data.read_pair (957691b1), carry retired; CL-860 the release compared suite runs
+    # under the per-test deadline (784e31aa); CL-877 the sealed suite lanes run under it too (d61b24c4)
+    "631": FOLDED_DONE,
+    "860": FOLDED_DONE,
+    "877": FOLDED_DONE,
     # F128 (2026-11-18, A4): CL-823 test_cost_coverage's registered-count pin 18 -> 50 after CL-694, measured on the
     # live targeting table (c4767934; vault ea1a796); the wider live-lane gap is CL-837 (F140)
     "823": FOLDED_DONE,
