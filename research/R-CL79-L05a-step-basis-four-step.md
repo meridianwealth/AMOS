@@ -261,3 +261,74 @@ known zero as unknown; C, C′ and D publish a sensitivity to a margin addendum
 130 ruled does not exist; B-f overstates robustness. The step-4 simulation
 must still be passed before this goes to Hussain, and a recommendation that
 fails its pre-registered bar is withdrawn, not re-worded.
+
+## Step 4 — PRE-REGISTRATION (2026-11-19, committed before any simulation code)
+
+**Hypothesis.** On records produced by the SHIPPED `kc1_comparison` and
+`kc2_comparison`, the ±1-step prediction of option B-s agrees with an ORACLE
+on every record it covers, and covers every difference-arm record; options
+A, C, C′ and D each fail at least one of: coverage, agreement, direction.
+
+**The oracle (no option's arithmetic in it).** For each world (strategy leg
+s, comparator leg b) the oracle re-runs the shipped comparison with the
+module's ruled gate moved: `KC1_GATE` 1.0 → 0.95 and 1.05, `KC2_FLOOR` 0.50 →
+0.45 and 0.55 (DOOR_STEP's 0.05, "looser" = the lower bar for these `>`/`>=`
+doors), set at the module attribute and restored in a finally block. The
+oracle's verdicts at gate−step and gate+step are the truth for "looser" and
+"tighter".
+
+**The worlds.** Seed 20261119 (fixed) and one fresh seed passed by `--seed`.
+N = 20,000 worlds per door. Legs drawn so that, per door, at least 25% land
+on `sign_crossed` and at least 1,000 sign-crossed worlds lie within 5% of
+the comparator (|s − b| ≤ 0.05·|b|), so a translated step CAN flip them; the
+rest on the ratio arm, including worlds within one step of the gate. Both
+legs negative are included (KC1's positive-ratio sign-crossed case, the
+14-of-354 trap of addendum 589).
+
+**The arms scored (the record each predicts from is the shipped
+`as_record()` output: value, threshold, comparison, scale, branch).**
+  * A: no prediction on any record whose scale is not the door's step scale.
+  * B-s: on a record whose branch is in the declared gate-free set, looser =
+    tighter = its stored verdict; ratio-arm records stepped as today
+    (`door_replay`'s arithmetic); others no prediction.
+  * C: difference-arm threshold ± 0.05·|threshold|.
+  * C′: difference-arm bar (gate ± 0.05)·threshold, sign-blind.
+  * D: difference-arm threshold ± 0.05.
+
+**Metrics, per arm per door.** coverage = difference-arm records with a
+prediction / difference-arm records; disagreements = covered records whose
+predicted looser or tighter verdict differs from the oracle's.
+
+**The bar (a priori, stated before running; reasoning: the claim is
+structural, so the bar is exactness, not a rate).**
+  * PASS for B-s: disagreements = 0 on both doors, both seeds, all records
+    (ratio arm included); difference-arm coverage = 100%.
+  * A: expected coverage 0% (recorded; A fails only on coverage).
+  * C, C′, D: each expected disagreements ≥ 1 on at least one door on the
+    fixed seed; if any of them shows 0 disagreements on both doors and both
+    seeds, that is RECORDED as a finding against step 1's break and the
+    recommendation is re-opened, not defended.
+  * VOID if the world generator fails its own quotas (≥25% sign-crossed,
+    ≥1,000 near-comparator sign-crossed per door) — the run is reported
+    VOID and not scored.
+
+**Plants (each must turn the gate RED).**
+  1. `--plant-margin`: the KC1 sign-crossed arm is made to read the gate
+     (bar b + (KC1_GATE − 1)·|b|) at the module attribute: the declaration
+     guard (oracle moves a verdict on a declared gate-free branch) must read
+     RED, and B-s must show disagreements ≥ 1.
+  2. `--plant-fold-all`: B-s's gate-free set widened to every non-ratio
+     record including `return_floor` worlds forced by a flag: RED only if
+     such worlds exist, so the plant also forces 100 `return_floor` worlds
+     through a monkeypatched comparison; expect disagreements ≥ 1.
+  3. `--plant-sign-blind`: B-s's ratio-arm stepping replaced by C′'s
+     arithmetic on every record: disagreements ≥ 1.
+
+**Green twin:** the same worlds, the same seed, no flag: B-s passes the bar.
+
+**What would make me withdraw R-CL79-1:** B-s fails the bar on either seed;
+a plant stays GREEN (the gate cannot see the failure it claims to); or the
+VOID condition holds twice.
+
+The gate is `scripts/mc_cl79_l05a_step_basis.py` with an `R24` literal;
+artifacts `artifacts/mc_cl79_l05a_step_basis_<date>[_seedN].json`.
