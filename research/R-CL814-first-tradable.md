@@ -371,3 +371,71 @@ C1 or C2 fails, that is the finding: the recommendation is withdrawn and the
 note says why. If only C3 fails, O4 goes to Hussain with its false-hold cost
 stated as measured. No criterion, threshold or world is changed after the
 first run.
+
+**Four-step: step 4 of 4 — RESULTS (the gate as committed in 05a32934, blob 27645477b83552bb1e6ad8b68862cf06dbd636ab, unchanged)**
+
+## STEP 4 — results
+
+The gate was run 2026-11-19 on the fixed seeds (814, 1019, 20261119; 20,000
+candidates per cell per seed) and on one fresh seed (77031). **Both give the
+same verdict: C1 PASS, C2 PASS, C3 FAIL, C4 FAIL. The RED plant is planted**
+(GAP at w = 0.6: O1's BAD-PROMOTED is 1.0000).
+
+The O4 rows, fixed seeds, rate [Wilson 95%]:
+
+| family, w | O4 BAD-PROMOTED | O4 FALSE-HOLD | O1 BAD-PROMOTED | O3 BAD-PROMOTED |
+|---|---|---|---|---|
+| GAP, 0.3 / 0.6 / 0.9 | 0.042 / 0.070 / 0.096 | 0.820 / 0.806 / 0.797 | 1.000 | 0.100 at w=0.6 |
+| FRAGILE, 0.3 / 0.6 / 0.9 | 0.058 / 0.084 / 0.122 | 0.835 / 0.821 / 0.815 | 1.000 | 0.118 at w=0.6 |
+| TREND, 0.3 / 0.6 / 0.9 | 0.246 / 0.451 / 0.737 | 0.209 / 0.176 / 0.138 | 1.000 | 0.787 at w=0.6 |
+| NONE, 0.3 / 0.6 / 0.9 | 0.292 / 0.472 / 0.747 | 0.122 / 0.088 / 0.039 | 1.000 | 0.798 at w=0.6 |
+
+* **C1 PASS.** In GAP and FRAGILE, at every w, O4 promotes far fewer BAD
+  passes than O1: O4 - O1 = -0.93 [-0.934, -0.926] in GAP at w = 0.6, and
+  every CI excludes 0.
+* **C2 PASS.** O4's BAD-PROMOTED is at or below O3's in every GAP and FRAGILE
+  cell, e.g. O4 - O3 = -0.030 [-0.036, -0.023] in GAP at w = 0.6. The SE word
+  lets through more bad passes than the re-check does.
+* **C3 FAIL.** O4's FALSE-HOLD is about 0.80 in GAP and in FRAGILE at every w,
+  against a bar of at most 0.25. In TREND (0.176 and 0.138) and NONE (0.088
+  and 0.039) at w >= 0.6 it is within the bar.
+  * **What the FAIL measures:** the pre-registered truth is GOOD when the
+    executable edge is above 0. In GAP, most GOOD rows are edges cut by 60-99%
+    by the fill: positive, but far below the bar.
+  * O4 holds them. They are exactly addendum 665's case, *"passes at the
+    decision price but fails at the first price we could really have traded"*,
+    which 665 says WAITS.
+  * The pre-registered truth is therefore stricter than the ruled criterion,
+    and C3 counts some of 665's own waits as false holds. **This is recorded
+    as a reading. C3 is not re-scored and its truth is not changed** (R3:
+    nothing about the check is changed to accommodate the result).
+* **C4 FAIL, in the benign direction.** In NONE, O4's BAD-PROMOTED is BELOW
+  O1's, not equal to it: -0.53 [-0.553, -0.504] at w = 0.6. The re-check
+  holds null passes that the legacy look let through (a second look at
+  partly fresh noise).
+  * My criterion was written two-sided ("agree within CI"), where the claim it
+    guards is one-sided ("O4 adds nothing bad"). That is a pre-registration
+    defect of mine, named here, and the criterion is not re-written.
+  * Read one-sided, O4 is no worse than O1 in NONE.
+* **THE TRIAL COUNT:** expected_bar_change(235113, 235126) = 1.0000022. It is
+  negligible.
+
+**BY THE DECISION RULE.**
+* C1 and C2 hold, so step 3's recommendation is NOT withdrawn.
+* C3 fails, so O4 goes to Hussain with its false-hold cost stated as measured:
+  in a reversal-type world, about 4 in 5 of the passes whose edge survives
+  only in part are held. Each is held until its hourly leg or a measured delay
+  prices it, never refused.
+* C4's fail is not a case the rule names, so it goes to Hussain as measured,
+  with my criterion defect named.
+
+**What the result means for our 13:**
+* O4 holds those whose re-check fails, plausibly some of the six near-bar
+  passes (step 3a).
+* It promotes the rest, and holds none of the 35 buy-and-hold passes.
+* Where a reversal-type rule's edge mostly lives in the gap, O4 holds it, and
+  that hold is 665's wait.
+
+**LEARN (drill step 23):** the twin's criterion was mis-specified as two-sided,
+which is a step-13 judgement error. The lesson: a twin's criterion names the
+direction it guards.
