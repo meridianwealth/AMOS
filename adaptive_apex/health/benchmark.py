@@ -2342,6 +2342,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a close phase (tests vs gates) is untimed, so its cost cannot be
     # attributed
     "CL-891": "K00:design",
+    # CL-892: the void ruling (addendum 665) is not applied by the trading
+    # headline's leg set
+    "CL-892": "K09",
     # design: an import-time side effect (stdout rebind) breaks other modules
     # sharing one interpreter, so a gate refuses correct work
     "CL-893": "K00:design",
