@@ -324,3 +324,23 @@ A research leg fetched these on 2026-11-19. The full table is in Part 3.
 Only KRX states a maximum. The other four A sources state an earliest time or a window with no
 stated bound.
 
+### Step 3 — refine and recommend
+
+**Recommendation: O1.** KRX's bound is a published hard limit, so O1 introduces no number. It is the
+venue's own close, applied exactly as addendum 768 applied HKEX, ASX and TSX.
+
+- **O2 is refused:** its margin M would be chosen, not sourced, which is a new number in a decision
+  path.
+- **O4 is refused:** it drops the published 30 s.
+- **The other five stay on O3** until each has an A-grade upper bound.
+
+**Break-test.**
+- *A settled ruling it re-opens:* none. 768's fallback stands for the five.
+- *An existing module it duplicates:* none. It adds a `VenueCalendar` beside `hkex`, `asx` and `tsx`.
+- *Hindsight:* the 124-minute minimum is one snapshot per file. The simulation below is what tests the
+  fetch-time risk.
+- *Known gaps carried, as `KNOWN_GAPS_HKEX` did:*
+  - KRX public holidays: no bar is dated on a closed day, so they matter only for session counting.
+  - The CSAT-day one-hour shift (16:30 close; news sources, C): a fetch between 15:30:30 and 16:30 KST
+    on that one day would trust an open bar. Named, and bounded by the simulation.
+
