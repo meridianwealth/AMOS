@@ -70,7 +70,11 @@ def g(repo, *a, text=True):
 def births(live):
     """{path: first day} — the first add in git history, else the file's
     creation time (Windows ctime) for a never-tracked file."""
-    out = g(live, "log", "--all", "--diff-filter=A", "--format=@%cs", "--name-only",
+    # F74 / CL-871 (session A6, 2026-11-19): git facts are read from the repository this gate runs from (REPO),
+    # not from the live root. An estate copy carries no `.git` (benchmark.NEVER_COPIED), so `git log` on it
+    # read nothing: no first adds, no .gitignore versions, no spans, and both designs read 0 days (K2c RED in
+    # every close). The release clone carries the same history (717 data adds in each, measured 2026-11-19).
+    out = g(str(REPO), "log", "--all", "--diff-filter=A", "--format=@%cs", "--name-only",
             "--", "data").stdout
     first, day = {}, None
     for ln in out.splitlines():
@@ -79,10 +83,17 @@ def births(live):
         elif ln.startswith("data/") and (ln not in first or day < first[ln]):
             first[ln] = day
     others = g(live, "ls-files", "--others", "-z", "--", "data").stdout
+    # F74 / CL-871 (session A6, 2026-11-19): in an estate copy every file is born on the copy's day, so the
+    # copy's own births sidecar (the LIVE file's birth, benchmark.ESTATE_BIRTHS) is read first; the file's
+    # creation time is read only where the root carries none (the live tree itself).
+    from adaptive_apex.health.benchmark import estate_births
+    carried = estate_births(live)
     for p in sorted(set(LS.on_disk(live, ALLC)) | {x for x in others.split("\0") if x}):
         if p not in first and not p.endswith((".tmp", ".lock", ".rwlock")):
             fp = os.path.join(live, p)
-            if os.path.exists(fp):
+            if p in carried:
+                first[p] = carried[p]
+            elif os.path.exists(fp):
                 first[p] = datetime.date.fromtimestamp(os.path.getctime(fp)).isoformat()
     return first
 
@@ -127,7 +138,7 @@ def replay(live, on):
     # ANY version ever ignored it, so a May version that ignored all of
     # `data/` read every birth since the act as protected (HEAD 0 days).
     d_on = datetime.date.fromisoformat(on)
-    versions = gitignore_versions(live)
+    versions = gitignore_versions(str(REPO))      # CL-871: the repository's history, which a copy carries
     spans = []                                   # (start, end exclusive, ignored set)
     for i, (day, text) in enumerate(versions):
         start = datetime.date.fromisoformat(day)

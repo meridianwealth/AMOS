@@ -2410,6 +2410,44 @@ def make_estate_copy(live: str, dest: str) -> None:
     # cannot send an order anyway, because its root is not the registered one.
     from adaptive_apex.runtime.money_path import scrub_copy
     scrub_copy(dest)
+    _write_births(live, dest)
+
+
+#: F74 / CL-871 (session A6, 2026-11-19): a copy's files are all BORN on the copy's day (copytree creates them;
+#: Windows ctime is creation time), so a gate dating an untracked store by its creation time read every store
+#: as born today in every close and promotion (mc_cl636 K2c: 0 days against 0). The copy carries each copied
+#: `data/` file's birth date, read from the LIVE file, in this sidecar at the copy's root; nothing else changes.
+ESTATE_BIRTHS = ".estate_births.json"
+
+
+def _birth_day(st) -> str:
+    t = getattr(st, "st_birthtime", None)
+    if t is None:
+        t = st.st_ctime            # Windows' ctime is the creation time; elsewhere it is the best the OS offers
+    return _dt.date.fromtimestamp(t).isoformat()
+
+
+def _write_births(live: str, dest: str) -> None:
+    out = {}
+    root = os.path.join(dest, "data")
+    for d, _dirs, files in os.walk(root):
+        for n in files:
+            rel = os.path.relpath(os.path.join(d, n), dest).replace(os.sep, "/")
+            try:
+                out[rel] = _birth_day(os.stat(os.path.join(live, rel)))
+            except OSError:
+                continue           # gone from the live tree since it was copied: no birth to carry
+    with open(os.path.join(dest, ESTATE_BIRTHS), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, sort_keys=True, indent=0)
+
+
+def estate_births(root: str) -> Dict[str, str]:
+    """The birth dates a copy carries, {} when ``root`` is not a copy (or carries none)."""
+    try:
+        with open(os.path.join(root, ESTATE_BIRTHS), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
 
 
 def clone(base: str, work: str) -> None:
