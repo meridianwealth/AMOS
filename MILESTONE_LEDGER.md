@@ -108960,3 +108960,17 @@ LEFTOVERS:
 RULINGS: none new. R-CL796-1 to R-CL796-4 (addendum 1364) stay PROVISIONAL with Hussain, and R-CL796-1 is flagged as a policy choice.
 
 FILES. `scripts/t2_live_run.py`, `scripts/crypto_probe_run.py`, `tests/test_cl796_kill_scope_consumers.py`, `tests/test_f132_t2_reads_and_journal.py`, `research/R-CL796-kill-scope-consumers.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1366, 2026-11-19 (session A9, F204 close pre-check):*
+- Commits:
+  - addendum 1364's build is bb58804b;
+  - this addendum's build is 0db18dcd;
+  - the fold note `adaptive_apex/governance/fold_notes/F204-KILL-SCOPE-UNCONSULTED.json` is 10e4b1cd;
+  - the vault Status cells are abe4f1b8 and 2847a9dd.
+- Addendum 1364's LEFTOVERS line named CL-885 as waiting. That is superseded: CL-885 is FIXED here.
+
+LEFTOVERS:
+- CL-885 is FIXED at 0db18dcd and disposed in the fold note — `FIXED CL-885`
+- R-CL796-1 to R-CL796-4 are provisionals under addendum 718, awaiting Hussain's confirm; R-CL796-1 (exits held by a scoped stop) is a policy choice — `RULING CL-796`
+- no observer (alerts, watcher) reads `kill_switch.scoped_states` yet, so a tripped scope is visible on demand, not by alarm — `LIMIT — scoped_states unobserved`
+- `KillSwitchMonitor` and `risk_switches.trip_operational` do not write through `scoped_switch`; the monitor has no production caller — `LIMIT — monitor writes no scoped_path`
