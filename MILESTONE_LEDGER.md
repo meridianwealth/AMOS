@@ -108787,3 +108787,6 @@ RULINGS: none. Reporting only, read-only on every store, within the delegation i
 The CL-892 door lines (FAULT_CLASS K09, F168 rows gain 892) landed at 7b134e83.
 
 FILES. Build commit 66ac093e. `adaptive_apex/reporting/trading_headline.py`, `adaptive_apex/testing/forward_holds.py`, `tests/test_cl817_headline_point_in_time.py` (new), `research/R-CL892-headline-leg-set-in-time.md` (new)
+
+*Dated note, 2026-11-19 (session A12):* the LEFTOVERS of addendum 1362. Vault Status cells for CL-817 and CL-892 are at b55e8997.
+LEFTOVERS: with the paper registry missing, a leg enters the headline at its first dated bar, 1 to 3 days after its admission on the live stores, so a leg admitted late in a week can read one week late — `LIMIT — the dated-bar arm is the primary evidence and never places a leg early, documented in the module docstring`
