@@ -639,3 +639,38 @@ regimes for `handoff_check` (71% then 3%) and `build_method` (91% then 2%).
 
 `log_fault` and `record_ruling` are untouched by R-D: their before window is constant, and run 1 already
 scored them.
+
+## Step 1 for R-D, measured on the stores (2026-11-19)
+
+The figures below are derived from data: `step4b_out.json` and `step3_out.json`, using the reader's own
+`MDE_Z = 2.80`.
+- **Holds on the regime.** The two acts aimed at these steps both landed before the split:
+  - the skill and its `--no-tests` pre-check text, 625a62d3, 11-11T11:19Z;
+  - the session-start hook's "BUILD METHOD" line, d89358cd, 11-11T13:04Z (`git log -S`).
+
+  So the late before window and the after window share that regime, except for the late window's first
+  1.75 hours. No act aimed at either step was found inside the after window. Searched: the hook text,
+  the skill and FIX_DRILL.md (step 1's drift table).
+- **Holds on the bound, under an assumption.** For `handoff_check` among submitters the late share
+  submitting is 37/43 = 86%, against 56% after. The trim is 35%. The trimming bound on the before rate in
+  the always-submit stratum is **[0%, 4.2%]**. That is narrow because the base rate is low, and it
+  assumes monotonicity (the split made no session submit that otherwise would not).
+- **Holds on power, if the base rate is what it looks like.** At p = 2.7% against 216 never-read
+  submitters by 11-27, the smallest detectable change is **8.1 points** (9.8 at today's 51).
+- **Breaks on small N per cell, MEASURED.** The base rate rests on **1 event in 37**. Its Wilson 95%
+  interval is 0.5% to 13.8%. At the interval's top the detectable change is 17.3 points. A percentile
+  bootstrap on one event degenerates, so R-D needs an exact or Wilson-based comparison, and its power is
+  only as good as one session's worth of evidence.
+  - `build_method`'s late baseline is 1 in 43 (Wilson 0.4% to 12.1%). Same break.
+- **Breaks on the window's length and novelty.** The baseline covers 1.5 days, starting at the moment the
+  skill arrived. A rate measured just after a new instruction may sit lower than it will later (novelty),
+  so a later rise could be decay, not the split. There are too few events in the window (1) to measure a
+  trend inside it: **unmeasurable on these stores, stated.**
+- **Breaks on forking paths, partly.** The baseline was chosen after the first read was published
+  (1239), and that read shows the after window's unconditional `handoff_check` value. R-D's sample
+  excludes those 42 sessions, and no conditional after value has been seen. But the choice was made in
+  knowledge of the published read, and that is said.
+- **Breaks on attribution (as every option does).** Co-interventions inside the after window (step 1)
+  mean a clean read says "differs", not "caused by the split".
+- **Margin.** It still needs Hussain's SESOI (step 2). At a 2.7% base, a 15-point margin would allow a
+  six-fold rise in skipping. So the margin question is sharper here than anywhere, and it is his.
