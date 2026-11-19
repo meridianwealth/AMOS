@@ -78,11 +78,17 @@ _CITE = re.compile(r"(?<![\w§-])(R-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d+[a-z]?|H\d{1,2}[
 _OTHER_DOC = re.compile(r"(AMOS|ACS-|SAS-|research/|\.md|\bnote\b|v2\.1|\bsection of)", re.I)
 _CLAIM = re.compile(r"\b(ruled|named|reused|re-derived|nothing new|the ruled)\b|"
                     r"\b(?:H\d+[a-z]?|§\s?[\d.]+|R-[A-Z0-9-]+\d)'s\b", re.I)
+#: F74 / CL-868 (session A6, 2026-11-19): a § after an author-year citation ("Cochran 1977, Sampling
+#: Techniques §2.15") is that book's section, not ARCH-06's. A dated ruling ("Hussain, 2026-08-09") is
+#: not an author-year: its year is followed by a dash.
+_AUTHOR_YEAR = re.compile(r"\b[A-Z][a-z]+(?: et al\.?)?,? \(?(?:1[89]|20)\d\d\)?(?![-\d])")
 #: a sentence that declares its OWN basis is not claiming the owner states the
 #: value ("MEASURED", "derived from data", "Prior:", "above R-EST-5's floor of
 #: 250") — each form found on the live tree as a false UNBACKED
 _BASIS = re.compile(r"\b(measured|derived from data|a priori|prior\b|floor of|ceiling of|cap of|"
-                    r"above|below|at least|at most)\b", re.I)
+                    r"above|below|at least|at most|production is)\b", re.I)
+#: ("production is": F74 / CL-868, 2026-11-19. "stated: production is R-KILL-4's 10,000" names the owner's
+#: figure as a DIFFERENT one from the constant's: it attributes that figure, not this value.)
 #: how near the claim must stand to the constant's own value in a comment block
 #: (an inline comment is about its constant by construction). Chosen a priori:
 #: a clause; "H2's 0.80" ninety words before a 3,300 is about another figure.
@@ -223,7 +229,7 @@ class Owners:
             return self.register.get(cite)
         if cite.startswith("H"):
             return _master_block(self.master, cite)
-        if _OTHER_DOC.search(before[-40:]):
+        if _OTHER_DOC.search(before[-40:]) or _AUTHOR_YEAR.search(before[-40:]):
             return None
         return _arch_text(self.vault, cite.replace("§", "").strip())
 
@@ -256,6 +262,11 @@ def _classify(path: str, line: int, name: str, value: float, claim: str, inline:
     are judged by the same rule, never by two. ``forms_name`` keys the value
     forms (a YAML key upper-cased); ``name`` is what is reported."""
     key = forms_name or name
+    if key.upper().endswith("_VERSION"):
+        # F74 / CL-868 (session A6, 2026-11-19): a version counter numbers a criterion set. It is an
+        # identifier, never a ruled quantity ("version 3 = the three ruled §42 criteria" cites §42 for
+        # the criteria, not for the 3).
+        return []
     found: List[Tuple[str, Optional[str]]] = []
     for m in _CITE.finditer(claim):
         cite = m.group(1).replace(" ", "")
@@ -385,7 +396,9 @@ def misnamed_in(path: str, src: str, register: Dict[str, str]) -> List[Misnamed]
     for i, ln in enumerate(src.splitlines(), 1):
         for m in _TITLE.finditer(ln):
             rid, title = m.group(1), m.group(2).strip()
-            if rid not in register:
+            if rid not in register or not title[:1].isupper():
+                # F74 / CL-868: a title is capitalised ("R-EST-9 — THE CALIBRATION HAIRCUT"); a lower-case
+                # clause after the dash is prose ("R-CL-16 — needs no profile."), read as a title before
                 continue
             words = {w for w in re.findall(r"[a-z]{4,}", title.lower()) if w not in _STOP}
             if len(words) >= 2 and not any(w[:6] in register[rid] for w in words):
