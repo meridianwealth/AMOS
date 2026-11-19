@@ -2336,6 +2336,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-888": "K05",
     # two owners of the global stop: the switch file and a config boolean
     "CL-889": "K05",
+    # CL-890: the dispatcher's open rows read the vault working copy alone; a
+    # stale OPEN cell against a committed FIXED one hands a finished cluster
+    "CL-890": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
