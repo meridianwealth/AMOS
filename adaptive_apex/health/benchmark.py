@@ -2266,6 +2266,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-861": "K03",
     # a death-cause distinction the close queue was never designed to make
     "CL-862": "K00:design",
+    # CL-322 recurrence: R-24 (c) note ratchet red from an open landing inflow
+    "CL-863": "K12",
     # trusted_series restates get_bars' resample (// k) and drifted from the
     # clock cut (CL-518)
     "CL-864": "K05",
