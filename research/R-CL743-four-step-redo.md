@@ -857,3 +857,28 @@ yardstick or policy of run 1. It added R-D's policy, which was itself broken on 
 honest on these stores (exposure, a two-regime before window and a regime placebo, measured; selection
 unknowable) and that only a concurrent control attributes cause. They disagree only in that Gelman and
 Loken would allow a fresh confirmatory read, which run 2 shows cannot be honest here.
+
+## Sent back 2026-11-19 (amos-assistant): the gate PINNED before a fresh run
+
+**The send-back.** The gate `scripts/mc_cl743_final_read.py` was added in run 1's results commit
+(96c35bca) and modified in run 2's results commit (c87a2d73). So neither run is proved to come from a
+script fixed before it ran.
+
+**Pinned, in this commit alone.**
+- **The gate is frozen as it stands at c87a2d73: git blob `f1ba27ab2b89990fe12644c17555e0aa1d9ff19d`.**
+- The run-2 rule, policies, worlds and plants are unchanged from their pre-registration (bfc8ef0d).
+- Two unused seeds are declared before running: **31415926** and **27182818**.
+
+**What happens to the earlier runs.** Their results (96c35bca, c87a2d73) are **no longer the evidence for
+the ask**. The pinned re-run below replaces them; its results come in a separate, later commit.
+
+**What the re-run is.**
+- Run 2, healthy, on the registered seeds (743, 20261119) and on the two new ones.
+- Run 2's two plants.
+- Run 1 on its registered seeds and its two plants, re-run from the same blob so that run 1's recorded
+  overturn also rests on the pinned script.
+- Before every run, the file executed is checked with `git hash-object` to equal the blob above.
+
+**The reading holds only if** the run-2 verdict on the registered seeds and on the new seeds is GREEN with
+every measure R-A, and every plant behaves as pre-registered. Otherwise the ask is re-written from the
+pinned results, whatever they say.
