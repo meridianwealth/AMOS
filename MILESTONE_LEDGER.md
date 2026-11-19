@@ -107418,3 +107418,92 @@ LEFTOVERS: `.KO`, `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` read UNDETERMINED and 
 LEFTOVERS: 15 legacy records (12 daily, 3 LSE 1h) are unreadable and would be consumed whole, read by no loop today — `LIMIT — the sweep record holds 0 RECORD_MALFORMED cells on 2026-11-19`
 LEFTOVERS: the L31 gate's resample worlds are positional, so it alone would not catch a clock-cut drift — `LIMIT — tests/test_f43_resample_trust.py resamples through the shipped cut`
 LEFTOVERS: the trusted-prefix fold is written every sweep and read by no health check, so CL-864's 44% reach loss went unalarmed for 15 days — `CL-873`
+
+## Addendum 1335 — F196 / CL-762 BUILT: the F28 delay dial is MEASURED by a delay sweep at judgement. The pre-registered gate finds no reading of one strategy's curve places the crossing within a bar both ways, so the dial ships as a labelled one-standard-error EARLY bound (session A5, worktree wt-A5, 2026-11-19)
+
+**The gap (R3), named before the build** (`research/R-CL762-delay-sweep.md`; pre-registration 301ccc55).
+- `adaptive_apex/research/creation_feedback.py` `f28_block` wrote `"delay_dial_bars": None` with the basis
+  *"never measured: no delay sweep exists (declared)"* on every judged row.
+- `forward_feedback.attribute` therefore skipped the delay dial on every strategy. A fade caused by latency
+  (a stalled feed, intraday vendor bars 18-19 h late) could never be attributed to delay. With no other dial
+  crossed, it routes to *"genuine edge decay — retire"*.
+
+**What is built** (5e4da2a3).
+- `adaptive_apex/research/delay_sweep.py` (new). It re-reads the cost dial's own statistic,
+  `fold_refit.capture_per_trip`, with every decision executed k = 0..K bars late.
+  - Window: the development dates only, the SAME dates at every k.
+  - K: 10 bars, 24 on 1h bars.
+  - The curve: capture per trip, its iid standard error and the share retained at each k.
+  - The dial: the delay, interpolated between whole bars, at which capture meets the round-trip cost. This is
+    the cost dial's break-even turned onto the delay axis.
+  - An edge that outlasts the sweep is recorded as K with `censored: true`, a LOWER bound.
+  - It never raises and gates nothing.
+- `judge_survivor` records it in the row's F28 block (`delay_dial_bars`, `basis.delay`, `delay_sweep`). It
+  sits AFTER `final` and is read by nothing that forms the verdict. On a station, `object_note` names that the
+  sweep walks the cited grid point.
+- `f28_block(delay=...)`. With no sweep, or an UNMEASURED one, the dial stays None and says why.
+
+**What the mechanism does that the check does not require.** The row asks only for a reading. The build also:
+- records the WHOLE curve with standard errors;
+- reads the dial by a rule chosen by a pre-registered simulation, weighted toward the costly error (a late
+  dial sends a delay-caused fade to retire);
+- marks a censored lower bound;
+- labels the dial in words as the bound it is.
+
+**Measured** (derived from data; the 14 frozen T1 timing strategies in `data/tester/t0_frozen.jsonl`, cached
+dailies, the judge's own rule walk).
+- Gross capture per trip falls with delay:
+  - CHFZAR stretch_reversion: 121 to 33 bps over 10 bars;
+  - MCK stoch_rsi: 127 to 13 bps by 7 bars;
+  - MXNZAR stretch_reversion: 831 to 355 bps at ONE bar.
+- No strategy's gross capture reaches zero within 10 bars, so the crossing hinges on the cost.
+- The curves are NOT monotone: AMD breakout goes 392, then 213 at k = 5, then 354 at k = 10.
+
+**The gate** (`scripts/mc_cl762_delay_sweep.py`; artefact `artifacts/mc_cl762_delay_sweep.json`; R24 dict).
+- Five planted worlds at N = 40 and 120 trips, truth from the same code with the noise off:
+  - fast decay, k* 1.35;
+  - slow decay, k* 5.46;
+  - no decay, censored;
+  - non-monotone bounce, k* 4.31;
+  - thin edge, k* 1.19.
+- Results:
+  - I1 GREEN (0 of 1,500 dials None where the truth crosses).
+  - The plant `--plant-legacy` reads I1 RED (1,200 of 1,500).
+  - I3 GREEN (repeats reproduce).
+  - **I2 RED as committed: NO RULE MEETS THE 0.25 EARLY CAP.** Point and isotonic readings are late 27-49%
+    of the time even at 120 trips.
+- By the pre-registered fallback, the lowest worst-late rule is `lower_band_crossing` (capture less one iid se)
+  on fixed seeds 762 and 20261119 and on fresh seed 4417: worst late 0.080, 0.100 and 0.093; early up to
+  0.900.
+- `DIAL_RULE` is set to it. The a-priori `isotonic` is struck in the module. The gate is unchanged after its
+  run (R3), so its RED stands and IS the finding: the contrary A source (Huang et al. 2020, per-asset effects
+  inside their noise) measured on our shipped path.
+
+**Proof.** `tests/test_cl762_delay_sweep.py` (new, 17 tests).
+- On bc8708cd: 16 failed (the plants, and the module absent); the twin (no sweep keeps None with its reason)
+  passed.
+- With the build: 17 passed.
+- Focused set (`tools/suite_time.py focused`, 94 files, loop census added): 1,737 collected, 1,736 passed,
+  1 skipped.
+
+**Limits, stated.**
+- The iid standard error understates the error under overlapping holds (Lo 2002), so the band is narrower than
+  one true se.
+- Gaussian bar noise only; heavy tails are not simulated.
+- The sweep re-times at closes. The judge's venue-executable fill lies between k = 0 and k = 1.
+- On a station, the sweep walks the cited point, not the averaged position.
+
+RULINGS: none outstanding. Three PROVISIONALS, surfaced to amos-assistant for Hussain:
+- **P1 (R-CL762-1):** the dial is `lower_band_crossing`, a one-se EARLY bound, chosen by the pre-registered
+  fallback because no reading meets the early cap. Break-test: early 0.78-0.90 means false latency reviews.
+  The alternative, recording the curve only and keeping the dial None, leaves every delay-caused fade routed
+  to retire.
+- **P2 (R-CL762-2):** sweep length K = 10 bars, 24 on 1h. Chosen a priori: one calendar day of bars covers
+  the intraday vendor's 18-19 h lag.
+- **P3 (R-CL762-3):** an edge outlasting the sweep records K as a censored lower bound rather than None, so an
+  observed delay of K bars or more routes to latency review, not retire.
+
+FILES. `adaptive_apex/research/delay_sweep.py` (new); `adaptive_apex/research/creation_feedback.py`;
+`scripts/loop_background.py`; `scripts/mc_cl762_delay_sweep.py` (new); `tests/test_cl762_delay_sweep.py`
+(new); `research/R-CL762-delay-sweep.md` (new); `artifacts/mc_cl762_delay_sweep.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
