@@ -125,13 +125,6 @@ CLASSES: Dict[str, Tuple[str, str]] = {
     "K18": ("STAGES-IN-ONE-FUNCTION",
             "a function longer than any ordinary function here, its stages "
             "sharing one frame of locals"),
-    # a detector reading non-claims as claims: source text, no store
-    "CL-868": "K00:design",
-    # a store path written in a form the store-name parser cannot read: source
-    # text
-    "CL-870": "K00:design",
-    # a gate leg that reads a file-system time the estate copy does not carry
-    "CL-871": "K00:design",
 }
 
 #: The class that is NOT plantable, and why a row sits in it.
@@ -2294,6 +2287,13 @@ FAULT_CLASS: Dict[str, str] = {
     # the trusted-prefix fold (bg_trusted_prefix.json) is written every sweep
     # and read by no health check
     "CL-873": "K07",
+    # a detector reading non-claims as claims: source text, no store
+    "CL-868": "K00:design",
+    # a store path written in a form the store-name parser cannot read: source
+    # text
+    "CL-870": "K00:design",
+    # a gate leg that reads a file-system time the estate copy does not carry
+    "CL-871": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
