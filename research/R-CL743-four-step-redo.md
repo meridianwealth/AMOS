@@ -622,3 +622,20 @@ regimes for `handoff_check` (71% then 3%) and `build_method` (91% then 2%).
 - **R-A's correction must say this as well.**
 - **For `log_fault` and `record_ruling` the window is roughly constant** (24% to 32%, 82% to 86% among
   submitters), and run 1's worlds stand for them.
+
+## Step 3 again: R-D, refined from the constancy break (2026-11-19)
+
+**R-D. One fresh confirmatory read against the LATE before window, for the two non-constant measures.**
+- *Baseline:* the before window's post-skill half (11-11T11:19Z to 11-12, 43 sessions, 37 submitting).
+  It is the regime the split landed into.
+- *Sample:* never-read after sessions only.
+- *`handoff_check`:* the skip rate among submitters, conditional, with the trimming bound reported beside
+  it. At a 2.7% base rate the bound is narrow, which R-B's was not.
+- *`build_method`:* unconditional. Its late rate barely depends on submission (0 of 37 submitters and 1
+  of 6 non-submitters skip).
+- *Interval:* exact or Wilson, because 1 event in 37 makes the percentile bootstrap degenerate.
+- *Margin:* still Hussain's to state (step 2). It goes to him as a ruling only if R-D survives step 1.
+- *Read:* once, at 2026-11-27.
+
+`log_fault` and `record_ruling` are untouched by R-D: their before window is constant, and run 1 already
+scored them.
