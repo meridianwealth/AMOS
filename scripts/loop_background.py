@@ -2242,6 +2242,14 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     row says so rather than implying a first read.
     """
     batch_id = f"BG-{sid}"
+    # F09 / CL-827: the inputs manifest's module, and the labeller this
+    # process's `filtered_labels` is (the version a label set was made by).
+    from adaptive_apex.research import judged_replay as _jr
+    try:
+        from adaptive_apex.runtime.regime_estimator import (
+            LABELLER_VERSION as _jr_lab)
+    except ImportError:                                 # pragma: no cover
+        _jr_lab = None
     # F29 (CL-120): the IDENTITY of the bytes this batch is scored on, taken
     # from `series` exactly as handed in (after the trusted-prefix cut and
     # the on-read split adjustment) BEFORE any holdout statistic exists, so
@@ -3044,6 +3052,21 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                       {"mechanism": None, "version": None,
                        "note": "no verdict was formed (CANNOT_EVALUATE before "
                                "the judge), so no mechanism was read"}),
+        # F09 / CL-827: WHAT ELSE this verdict stood on — every judge input
+        # that can move a door, by identity, and an input NOT supplied named
+        # as not supplied. With `data` above and the run's code (the journal's
+        # run_start, joined by `record.run_id`) a verdict can be replayed and
+        # a disagreement attributed (`research/judged_replay.py`). Recorded;
+        # `gates` is False and nothing above reads it.
+        "inputs": _jr.inputs_block(
+            labels=labels, cost=cost, trips=trips, candidate=candidate,
+            interval=interval, bars_per_year=bars_per_year,
+            capture_per_trip_bps=capture_per_trip_bps, cost_basis=cost_basis,
+            prior_judgements=prior_judgements, discipline=discipline,
+            cross_rule=cross_rule, prior_rows=prior_rows,
+            judged_object=judged_object, fill_plan=fill_plan,
+            fold_select=fold_select, order_charge=order_charge,
+            labeller=_jr_lab),
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "

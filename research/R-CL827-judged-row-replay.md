@@ -204,3 +204,40 @@ They DISAGREE in two places:
 - the A/B grade of Sandve and PROV across the estate's notes, carried and not resolved;
 - whether a one-factor ladder is sound when inputs interact. No source settles this (E), so the tool
   reports INTERACTION rather than guessing.
+
+## 10. Build (drill step 17) and the re-score (written after the build, 2026-11-19)
+
+**What was built:**
+- `adaptive_apex/research/judged_replay.py`: the manifest, the code join and the ladder.
+- The `inputs` block on every judged row, in `scripts/loop_background.py` `judge_survivor`.
+- `scripts/replay_judged_row.py`: the three fenced arms, read-only, printing their result.
+- `tests/test_cl827_judged_replay.py`: 16 tests. The plant and its twin are
+  `test_plant_row_without_manifest_is_unattributable_not_nondeterministic` and
+  `test_twin_row_with_manifest_blames_the_judge`. Both fail on HEAD: the module does not exist there.
+
+**What the mechanism does that the check does not require (R3).** The check was AZN's disagreement. The
+mechanism covers every future judged row:
+- each of its 16 door-moving inputs is recorded by identity;
+- an absent input is recorded as absent;
+- a signature walk refuses a new judge argument that is not in the manifest;
+- the code is joined per run;
+- the replay is a command on any strategy id, not a harness per case.
+
+**The re-score.** `py -3.14 scripts/replay_judged_row.py S-BG-22042` (today-root `releases/current`,
+r20261118-9af1181):
+- the code join reads ATTRIBUTED to r20261028-c10a975;
+- arm R PASSED with MinTRL 750.0578861040899, identical to the row;
+- arm N PASSED (711.65);
+- arm F FAILED (2,367.7).
+
+Attribution: **INPUT, `fill_plan`**, with every input named RECONSTRUCTED, because the row predates the
+manifest. The tool reaches by command what §2 reached by hand. The verdict moved: A8's §12 "not
+identified" is now attributed.
+
+*Dated correction, 2026-11-19, same session, before any commit of the build. Sections 8 and 9 said the
+ladder "reports INTERACTION when no single swap does". Building it showed that with two-state verdicts
+the ladder always ends at REPRODUCES, CODE or INPUT: if N differs from the recorded verdict and F differs
+from N, F equals the record. A verdict-level interaction therefore cannot arise. The unsourced case (E)
+is today's inputs moving in MORE than one field at once. That case is now reported as INPUT with `joint:
+True` and the fields named, and is never split. Sections 8 and 9's sentence stands above as written,
+corrected here.*

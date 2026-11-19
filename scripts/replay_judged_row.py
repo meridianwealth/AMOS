@@ -1,0 +1,224 @@
+"""CL-827 (F09): replay ONE judged row on the code that judged it, then on
+today's code, and attribute any disagreement to DATA, CODE, INPUT or
+INTERACTION (`adaptive_apex/research/judged_replay.py`, the ladder).
+
+    py -3.14 scripts/replay_judged_row.py S-BG-22042 [--today-root PATH]
+
+THE ARMS, each one fenced process (the re-judge's sandbox and write fence,
+`counterfactual_cost_rejudge._init_worker`; scratch pools only, the live pool
+unreachable; a run the fence refused anything reads NOT HERMETIC and its
+doors are withheld):
+
+  R  the RECORDED code (the release the journal's run_start names, under
+     `releases/`), on the RECORDED inputs
+  N  TODAY's code (`releases/current` unless --today-root), on the RECORDED
+     inputs
+  F  TODAY's code on TODAY's inputs, built as the loop builds them now (the
+     fill plan, the per-order charge)
+
+RECORDED INPUTS are read from the row's `inputs` manifest. A row written
+before the manifest has none, so its inputs are RECONSTRUCTED: no fill plan
+where the row's `fill_convention` is null, trips from the candidate's flip
+count, the family's cited grid point. The output names every reconstructed
+input, and a reproduction on reconstructed inputs is evidence, not proof.
+Measured first on S-BG-22042 (research/R-CL827-judged-row-replay.md §2).
+
+READ-ONLY: reads the live judged-row stores and the journal, writes no file,
+and prints its answer. The live root is `governance/live_root.live_root`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parents[1]
+SENTINEL = "REPLAY-RESULT "
+STORES = ("data/loop_state/bg_failures.jsonl", "data/loop_state/bg_passes.jsonl")
+EVENTS = "data/loop_state/bg_events.jsonl"
+
+
+# ------------------------------------------------------------------ child
+
+def child(root: str, arm: str, spec: dict) -> dict:
+    """One arm, run INSIDE `root`'s code. Never imports this tree's modules."""
+    sys.path.insert(0, root)
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    os.chdir(root)
+    scratch = tempfile.mkdtemp(prefix="cl827_replay_")
+    import counterfactual_cost_rejudge as cf
+    cf._init_worker(scratch, spec["cost_bps"], "CL827", spec["run_on"])
+    W = cf._W
+    if not W.get("proven"):
+        return {"arm": arm, "error": "isolation not proven"}
+    lb, rs = W["lb"], W["rs"]
+    sym, iv, family, run_on = (spec["instrument"], spec["interval"],
+                               spec["family"], spec["run_on"])
+    uni = W["universe"].get(sym)
+    if uni is None:
+        return {"arm": arm, "error": f"{sym} not in this code's universe"}
+    series = W["get_bars"](uni, interval=iv, fetched_on=run_on, refresh=False)
+    series = [b for b in series if b[0] <= spec["data_last"]]
+    from adaptive_apex.series import fingerprint as fp
+    digest = fp.judged_data_block(series, source=None,
+                                  prior_rows=None)["consumed"]["digest"]
+    labels = W["labels"]([{"ts": d, "close": p} for d, p in series])
+    candidate = spec.get("candidate") or rs.GRIDS[family][1]
+    trips = spec.get("trips")
+    if trips is None:
+        fn = rs.SINGLE[family]
+        pos = flips = n = 0
+        for i in range(rs.WARMUP, len(series)):
+            nxt = fn(series, i, candidate, pos)
+            flips += nxt != pos
+            pos, n = nxt, n + 1
+        trips = (flips / n if n else 0.0) or lb.TURNOVER.get(family, 0.02)
+    cost = spec["cost_bps"] / 1e4
+    kw = dict(interval=iv, bars_per_year=lb.BARS_PER_YEAR[iv],
+              judged_object=spec.get("judged_object")
+              or getattr(lb, "JUDGED_OBJECT", "candidate"))
+    if spec.get("fill_plan"):
+        kw["fill_plan"] = lb._judge_fill_plan(sym, series, iv, run_on,
+                                              continuous=True)
+    if spec.get("order_charge"):
+        from adaptive_apex.research import cell_cost as ccs
+        kw["order_charge"] = ccs.order_charge(
+            sym, as_of=run_on, round_trip=cost,
+            share_price_usd=series[-1][1] if series else None)
+    eff = [e for e, f in dict(lb.EFFECTS).items() if f == family][0]
+    shape = (lb.KU_HYPS[eff][0] if eff in getattr(lb, "KU_HYPS", {})
+             else lb.known_knowns.by_name(eff).shape)
+    from adaptive_apex.research import write_fence
+    write_fence.arm(cf._fence_roots(scratch), coordination=True)
+    sid = f"S-CL827-{arm}-{spec['strategy_id']}"
+    try:
+        lb.spawn(lb.POOL, strategy_id=sid, spawned_on=run_on, shape=shape,
+                 convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
+                 origin="mechanism-cited",
+                 origin_reference=f"CL-827 replay arm {arm} of "
+                                  f"{spec['strategy_id']} (scratch, never counted)",
+                 mechanism_stated=True, route="harness",
+                 e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+        W["pool_ids"].add(sid)
+        final, row = lb.judge_survivor(sid, family, sym, series, labels, cost,
+                                       trips, candidate, run_on, W["pool_ids"],
+                                       "CL-827 replay", **kw)
+    finally:
+        fence = write_fence.disarm()
+    out = {"arm": arm, "root": root, "digest": digest, "bars": len(series),
+           "hermetic": bool(fence["hermetic"]), "g1_state": row.get("g1_state"),
+           "inputs": row.get("inputs")}
+    if fence["hermetic"]:
+        out["doors"] = {k: [v.get("state"), v.get("value"), v.get("threshold")]
+                        for k, v in (row.get("g1_door_values") or {}).items()
+                        if isinstance(v, dict)}
+    return out
+
+
+# ----------------------------------------------------------------- parent
+
+def _rows(path: pathlib.Path, needle: str):
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return [json.loads(l) for l in fh if needle in l]
+
+
+def recorded_spec(row: dict) -> tuple:
+    """The recorded inputs, and the names of those RECONSTRUCTED."""
+    m = row.get("inputs") if isinstance(row.get("inputs"), dict) else None
+    data = (row.get("data") or {}).get("consumed") or {}
+    spec = {"strategy_id": row["strategy_id"], "instrument": row["instrument"],
+            "interval": row.get("interval", "1d"), "family": row["family"],
+            "run_on": row["run_on"], "data_last": data.get("last") or row["run_on"],
+            "cost_bps": float((row.get("cost") or {}).get("round_trip_bps")
+                              or ((m or {}).get("cost") or 0) * 1e4)}
+    made = []
+    if m:
+        spec["trips"] = m.get("trips")
+        spec["candidate"] = m.get("candidate")
+        spec["judged_object"] = m.get("judged_object")
+        spec["fill_plan"] = bool((m.get("fill_plan") or {}).get("supplied"))
+        spec["order_charge"] = bool((m.get("order_charge") or {}).get("supplied"))
+    else:
+        spec["fill_plan"] = row.get("fill_convention") is not None and \
+            (row.get("fill_convention") or {}).get("plan") not in (None, "close")
+        spec["order_charge"] = False
+        made = ["trips (flip count)", "candidate (GRIDS[family][1])",
+                "fill_plan (" + ("rebuilt" if spec["fill_plan"] else
+                                 "none: the row's fill_convention is null") + ")",
+                "order_charge (none)", "labels (rebuilt, labeller unrecorded)"]
+    return spec, made
+
+
+def run_arm(root: str, arm: str, spec: dict) -> dict:
+    p = subprocess.run([sys.executable, "-I", str(pathlib.Path(__file__)),
+                        "--child", root, arm, json.dumps(spec)],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
+    for line in reversed(p.stdout.splitlines()):
+        if line.startswith(SENTINEL):
+            return json.loads(line[len(SENTINEL):])
+    return {"arm": arm, "error": f"exit {p.returncode}: "
+                                 + (p.stderr or p.stdout)[-600:]}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("strategy_id", nargs="?")
+    ap.add_argument("--today-root")
+    ap.add_argument("--child", nargs=3, metavar=("ROOT", "ARM", "SPEC"))
+    a = ap.parse_args(argv)
+    if a.child:
+        root, arm, spec = a.child
+        print(SENTINEL + json.dumps(child(root, arm, json.loads(spec)),
+                                    default=str))
+        return 0
+    sys.path.insert(0, str(HERE))
+    from adaptive_apex.governance.live_root import live_root
+    from adaptive_apex.research import judged_replay as jr
+    from adaptive_apex.research.loop_record import read_events
+    live = pathlib.Path(live_root(HERE))
+    needle = f'"{a.strategy_id}"'
+    rows = [r for s in STORES for r in _rows(live / s, needle)
+            if r.get("strategy_id") == a.strategy_id]
+    if not rows:
+        print(f"REFUSED: no judged row for {a.strategy_id} in {STORES}")
+        return 2
+    row = rows[-1]
+    code = jr.code_of(row, read_events(live / EVENTS))
+    releases = live.parent / "releases"
+    rec_root = (releases / code["release_id"]) if code.get("release_id") else None
+    today = pathlib.Path(a.today_root) if a.today_root else (releases / "current")
+    spec, made = recorded_spec(row)
+    arms = {}
+    if rec_root is not None and rec_root.is_dir():
+        arms["R"] = run_arm(str(rec_root), "R", spec)
+    arms["N"] = run_arm(str(today), "N", spec)
+    fspec = {**spec, "fill_plan": True,
+             "order_charge": (row.get("cost") or {}).get("source") == "registry"}
+    arms["F"] = run_arm(str(today), "F", fspec)
+    def doors(x):
+        return None if x is None or "doors" not in x else x["doors"]
+    verdict = jr.attribute(
+        row, data_digest=(arms.get("R") or arms["N"]).get("digest"),
+        recorded_code=doors(arms.get("R")),
+        today_recorded_inputs=doors(arms["N"]),
+        today_today_inputs=doors(arms["F"]),
+        today_manifest=(arms["F"] or {}).get("inputs"),
+        swapped=[k for k in ("fill_plan", "order_charge")
+                 if bool(fspec.get(k)) != bool(spec.get(k))])
+    print(json.dumps({"strategy_id": a.strategy_id, "code": code,
+                      "recorded_root": str(rec_root) if rec_root else None,
+                      "today_root": str(today), "reconstructed": made,
+                      "arms": arms, "attribution": verdict},
+                     indent=1, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
