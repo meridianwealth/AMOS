@@ -67,7 +67,7 @@ from adaptive_apex.research.deflated_sharpe import (          # noqa: E402
     minimum_track_record_length)
 from adaptive_apex.research.drawdown_limit import calculate   # noqa: E402
 from adaptive_apex.research.edge_screen import (              # noqa: E402
-    ScreenRecord, open_screen, screen_trial_id)
+    ScreenMisuse, ScreenRecord, open_screen, screen_trial_id)
 from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
     g4_correlation_to_book, g4_persisted_fields, judge)
@@ -4365,32 +4365,46 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
 
         # screen (registered, then computed; idempotent)
         use_run_on = cell_run_on if args.continuous else run_on
-        if eff_name == "faber_sma":
-            srec = ScreenRecord(
-                instrument=f"{sym} {hunt_iv}",
-                position="close > SMA(200)",
-                window_bars=200, direction="positive",
-                shape="ma_cross", tier="known_unknown",
-                hypothesis=FABER_HYP, rule=eff_name)
-        elif eff_name in KU_HYPS:
-            ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
-            srec = ScreenRecord(
-                instrument=f"{sym} {hunt_iv}",
-                position=E_FIELDS[family]["E9_entry"],
-                window_bars=ku_window, direction="positive",
-                shape=ku_shape, tier="known_unknown",
-                hypothesis=ku_hyp, rule=eff_name)
-        else:
-            effect = known_knowns.by_name(eff_name)
-            srec = ScreenRecord(
-                instrument=f"{sym} {hunt_iv}",
-                position=E_FIELDS[family]["E9_entry"],
-                window_bars=int(candidate.get("N")
-                                or candidate.get("n")
-                                or candidate.get("d")
-                                or candidate.get("look") or 1),
-                direction="positive", shape=effect.shape,
-                tier="known_known", effect=effect.name, rule=eff_name)
+        # F62 / CL-96: each screen states the development span it reads
+        # (`dated[:dev_n]`, the boundary owner's), so I45's bound applies: a
+        # window the span cannot hold is refused at the screen and MARKED on
+        # the cell, never computed on a slice it does not fit.
+        try:
+            if eff_name == "faber_sma":
+                srec = ScreenRecord(
+                    instrument=f"{sym} {hunt_iv}",
+                    position="close > SMA(200)",
+                    window_bars=200, direction="positive",
+                    shape="ma_cross", tier="known_unknown",
+                    hypothesis=FABER_HYP, rule=eff_name,
+                    development_bars=dev_n)
+            elif eff_name in KU_HYPS:
+                ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
+                srec = ScreenRecord(
+                    instrument=f"{sym} {hunt_iv}",
+                    position=E_FIELDS[family]["E9_entry"],
+                    window_bars=ku_window, direction="positive",
+                    shape=ku_shape, tier="known_unknown",
+                    hypothesis=ku_hyp, rule=eff_name,
+                    development_bars=dev_n)
+            else:
+                effect = known_knowns.by_name(eff_name)
+                srec = ScreenRecord(
+                    instrument=f"{sym} {hunt_iv}",
+                    position=E_FIELDS[family]["E9_entry"],
+                    window_bars=int(candidate.get("N")
+                                    or candidate.get("n")
+                                    or candidate.get("d")
+                                    or candidate.get("look") or 1),
+                    direction="positive", shape=effect.shape,
+                    tier="known_known", effect=effect.name, rule=eff_name,
+                    development_bars=dev_n)
+        except ScreenMisuse as exc:
+            if "development span" not in str(exc):
+                raise         # a malformed record is a code fault, not a cell outcome
+            mark(cell, f"screen refused: {exc}"[:300], tier=tier,
+                 family=family)
+            continue
         # CL-113 (2026-10-07): the id carries the RULE, spelled once by
         # `screen_trial_id` for the opener and this probe alike. A hit is
         # now this same rule's own earlier screen (same positions, same
@@ -4517,6 +4531,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         plabels = {d: labels[d] for d, _ in in_sample}
         trips = trips_bar          # measured on THIS cell
         outcome = None
+        # F62 / CL-96: the reservation this cell's first visit wrote, handed to
+        # the pilot RECORD-ONLY (R-L02-1): a moved boundary is stated on the
+        # verdict, never refused here (that is R-CL96-1, Hussain's).
+        try:
+            _reservation = _res_lookup(str(RESERVATIONS), sym, hunt_iv)
+        except Exception:                         # noqa: BLE001 - a record only
+            _reservation = None
         for attempt in ("apriori", "measured"):
             try:
                 pilot = run_pilot(
@@ -4526,7 +4547,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     minimum_trades=min_trades,
                     minimum_trades_provenance=min_trades_basis,
                     trips_per_bar=trips, regime_labels=plabels,
-                    run_on=use_run_on)
+                    run_on=use_run_on,
+                    reservation=_reservation, reservation_mode="record")
             except PilotRefused as exc:
                 resolve(POOL, strategy.strategy_id,
                         result_summary=f"pilot REFUSED: {exc}"[:400],

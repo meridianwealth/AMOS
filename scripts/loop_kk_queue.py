@@ -200,7 +200,8 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
         window_bars=int(params.get("N") or params.get("n")
                         or params.get("d") or params.get("look") or 1),
         direction="positive", shape=effect.shape, tier="known_known",
-        effect=effect.name)
+        effect=effect.name,
+        development_bars=dev_n)    # F62 / CL-96: the span the screen reads
     probe = (f"SCREEN-{screen_rec.instrument}-{screen_rec.shape}-"
              f"{run_on}-01").upper()
     if probe in pool_ids:

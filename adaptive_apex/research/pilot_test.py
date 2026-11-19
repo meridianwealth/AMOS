@@ -109,6 +109,11 @@ from adaptive_apex.research.trial_registry import (
     Trial, TrialType, join_regime_label, register, resolve)
 
 
+#: F62 / CL-96: what a reservation MISMATCH does. "enforce" refuses (I46);
+#: "record" states it on the verdict (R-L02-1's record-only use).
+RESERVATION_MODES = ("enforce", "record")
+
+
 class PilotRefused(Exception):
     """The pilot was asked to run in a way its own rule forbids."""
 
@@ -219,7 +224,8 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
               regime_labels: Mapping,
               run_on: str,
               reservation=None,
-              in_sample_positions: Optional[Sequence] = None) -> PilotVerdict:
+              in_sample_positions: Optional[Sequence] = None,
+              reservation_mode: str = "enforce") -> PilotVerdict:
     """Size the window, place it, verify it, and return continue-or-kill.
 
     `in_sample_returns` is the strategy's dated-order return sequence up to
@@ -238,6 +244,14 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
     reserve is not halted by the check that asks it to. The record proves
     order and boundary, not that nothing peeked (Szollosi et al. 2020).
 
+    **F62 / CL-96 (2026-11-19).** `reservation_mode="record"` states a
+    MISMATCH on the verdict instead of refusing it: R-L02-1 (ledger 1f14895b)
+    ruled the creation loop's reservation RECORDING only, and the loop's
+    boundary rolls with the series while the record is fixed at the first
+    visit, so enforcing would refuse about 96% of daily revisits (measured,
+    research/R-CL96-boundary-owner-callers.md). The default, "enforce", is
+    I46's contract unchanged.
+
     **CL-37 / CL-38 (2026-10-05).** `in_sample_positions`, aligned bar for
     bar with `in_sample_returns` (the position AT each bar; its return is the
     one earned by the position held at the bar before), is the ONE definition
@@ -255,10 +269,20 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
             f"{len(in_sample_positions)} positions against {len(in_sample_returns)} "
             "returns: the position sequence must cover the in-sample series bar "
             "for bar, or the trade count is taken over the wrong window")
+    if reservation_mode not in RESERVATION_MODES:
+        raise PilotRefused(
+            f"reservation_mode {reservation_mode!r} is not one of {RESERVATION_MODES}: "
+            "a mode nobody defined would decide what a moved boundary does by accident")
     res_state, res_reason = _check_reservation(
         reservation, holdout_start_index=holdout_start_index,
         n_in_sample=len(in_sample_returns))
-    if res_state == "MISMATCH":
+    if res_state == "MISMATCH" and reservation_mode == "record":
+        # F62 / CL-96: R-L02-1 ruled the reservation RECORDING only, so the
+        # creation loop states a moved boundary and is not halted by it.
+        # Whether a MISMATCH should refuse is R-CL96-1, Hussain's.
+        res_reason = (f"{res_reason} (recorded only, R-L02-1: the pilot ran on the "
+                      "caller's boundary; refusing it is R-CL96-1's ruling)")
+    elif res_state == "MISMATCH":
         raise PilotRefused(
             f"the holdout boundary the caller states is not the reserved one — {res_reason}. "
             "A pilot placed against an unreserved boundary may sit inside the holdout (CL-59).")

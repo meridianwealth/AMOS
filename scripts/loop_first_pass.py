@@ -201,6 +201,14 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
         return None
 
     # ---- station 4: the edge screen — registered, then computed ----------
+    # development window only, label-covered bars only (F62 / CL-96: computed
+    # BEFORE the screen, so the screen states the span it reads)
+    idx = {d: i for i, (d, _) in enumerate(series)}
+    strat_rets = rs.single_returns({name: series}, FAMILY, CANDIDATE, 0.0)
+    dated = [(series[i][0], strat_rets[i - rs.WARMUP])
+             for i in range(rs.WARMUP, len(series))]
+    dated = [(d, r) for d, r in dated if d in labels]
+    dev_n = boundary_for_dated(dated).index
     n_lb = CANDIDATE["N"]
     screen_rec = ScreenRecord(
         instrument=f"{name} {cfg['bar_size']}"
@@ -208,7 +216,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
         position="long while the trailing 252-bar return is positive, "
                  "flat otherwise (E15a ts_momentum convention)",
         window_bars=n_lb, direction="positive", shape=effect.shape,
-        tier="known_known", effect=effect.name)
+        tier="known_known", effect=effect.name, development_bars=dev_n)
     probe_id = (f"SCREEN-{screen_rec.instrument}-{screen_rec.shape}-"
                 f"{run_on}-01").upper()
     if probe_id in pool_ids:
@@ -223,13 +231,6 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
     screen_trial = open_screen(POOL, screen_rec, date=run_on)
     print(f"   screen {screen_trial.trial_id} registered PROSPECTIVELY")
 
-    # development window only, label-covered bars only
-    idx = {d: i for i, (d, _) in enumerate(series)}
-    strat_rets = rs.single_returns({name: series}, FAMILY, CANDIDATE, 0.0)
-    dated = [(series[i][0], strat_rets[i - rs.WARMUP])
-             for i in range(rs.WARMUP, len(series))]
-    dated = [(d, r) for d, r in dated if d in labels]
-    dev_n = boundary_for_dated(dated).index
     dev_dates = [d for d, _ in dated[:dev_n]]
 
     on_r, off_r = [], []
