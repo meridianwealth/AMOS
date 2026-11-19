@@ -275,7 +275,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       own_sample_source: Optional[str] = None,
                       measured_delay_absent_reason: Optional[str] = None,
                       measured_spread_absent_reason: Optional[str] = None,
-                      horizon_wait_reason: Optional[str] = None
+                      horizon_wait_reason: Optional[str] = None,
+                      first_tradable_wait_reason: Optional[str] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
@@ -328,7 +329,16 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     `horizon_wait_reason` is the caller's lookup
     (`research/fill_convention.horizon_wait_reason`); set, it REFUSES the gate.
     It is not (f): (f) lifts once the delay is MEASURED, (g) only once it is
-    measured fast enough. None leaves (g) met."""
+    measured fast enough. None leaves (g) met.
+
+    **(i) A LEGACY PASS RE-CHECKED AT ITS FIRST TRADABLE PRICE.** F03 /
+    CL-814, R-CL814-1 RULED (A) (ledger note fbdf37fe): a single-rule pass
+    judged at the decision close before R-CL476-1 is re-checked once, hold-
+    only, at the worst executable convention, and WAITS ON FINER DATA while
+    that re-check is owed or computed a fail (addendum 665: never passed on
+    bars, never refused for it). `first_tradable_wait_reason` is the caller's
+    lookup (`research/convention_recheck.wait_reason`); set, it REFUSES the
+    gate. None leaves (i) met and every existing caller unchanged."""
     lo, hi = expected_trade_range
     ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
                            cost_dial_bps=cost_dial_bps)
@@ -369,6 +379,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     conditions["h_measured_spread"] = measured_spread_absent_reason is None
     # (g) CL-815: addendum 665's declared-horizon rule, read from the verdict.
     conditions["g_declared_horizon_rule"] = horizon_wait_reason is None
+    # (i) CL-814, R-CL814-1: a legacy pass re-checked at its first tradable price.
+    conditions["i_first_tradable_recheck"] = first_tradable_wait_reason is None
     passed = all(conditions.values())
     failing = [k for k, v in conditions.items() if not v]
     return T2GateResult(
@@ -383,7 +395,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                    if measured_delay_absent_reason else "")
                 + (f"; {measured_spread_absent_reason}"
                    if measured_spread_absent_reason else "")
-                + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")),
+                + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")
+                + (f"; {first_tradable_wait_reason}"
+                   if first_tradable_wait_reason else "")),
         containment=containment)
 
 

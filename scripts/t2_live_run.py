@@ -73,6 +73,8 @@ VOID_ROOT = REPO
 #: repository), as `VOID_ROOT` is pointed.
 SCREENING_ROOT = REPO
 SPREAD_ROOT = REPO
+#: F03 / CL-814 (R-CL814-1): where the convention re-check store is read.
+RECHECK_ROOT = REPO
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
 
 #: Execution venue per asset class — the registry's own rule: Kraken is
@@ -1337,6 +1339,19 @@ def main() -> int:
         measured_spreads as _measured_spreads,
         spread_wait_reason as _spread_wait_reason)
     _spreads = _measured_spreads(str(SPREAD_ROOT))
+    # F03 / CL-814 (i), R-CL814-1 RULED (A), ledger note fbdf37fe: a legacy
+    # single-rule pass (judged at the decision close before R-CL476-1) waits
+    # ON FINER DATA until its one counted re-check at the worst executable
+    # convention holds. Read once: the passes ledger, the re-check store and
+    # what is owed now (a missing reading is never a pass).
+    from adaptive_apex.research import convention_recheck as _cr
+    _cr_passes = _cr.first_rows(_cr._jsonl(pathlib.Path(RECHECK_ROOT) / "data"
+                                           / "loop_state" / "bg_passes.jsonl"))
+    _cr_rows = _cr.rechecks_at(RECHECK_ROOT)
+    _cr_owed = {o["strategy_id"]: o for o in _cr.owed_at(
+        RECHECK_ROOT, passes=list(_cr_passes.values()),
+        live_ids=[str(s.get("strategy_id")) for s in strategies],
+        rechecks=_cr_rows)}
     #: hypotheses tested together at T2 — every priceable strategy, a
     #: priori: each is its own forward test (Bonferroni, sesoi.power_at).
     _k = len(priceable)
@@ -1462,7 +1477,11 @@ def main() -> int:
             # (h) CL-814, addendum 665 proposal 1: every instrument the
             # strategy trades carries a dated measured spread, or it waits
             measured_spread_absent_reason=_spread_wait_reason(
-                _members_of(s), measured=_spreads))
+                _members_of(s), measured=_spreads),
+            # (i) CL-814, R-CL814-1: a legacy pass re-checked at its first
+            # tradable price, or it waits on finer data
+            first_tradable_wait_reason=_cr.wait_reason(
+                _cr_passes.get(sid), _cr_rows, owed=_cr_owed.get(sid)))
         pool_report = {
             "pool_key": list(_keys[sid]) if sid in _keys else None,
             "cost_basis": (("ALL-IN at the deployed size, each fill restated "
