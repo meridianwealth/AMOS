@@ -237,3 +237,79 @@ in the middle of it. Not established either way.
 - The parked I3 failure (80% of stops filed within 21 days) is reread in step 3. At a share
   of 0.02 no run-length rule at a 5% bound can file before ln(0.05)/ln(0.98) = 148 quiet
   leg-days, which is about 16 calendar days at this book's size before any estimation error.
+
+## Step 2 — the sources, read in full text and quoted (2026-11-19)
+
+Two research legs fetched these on 2026-11-19. A row is here only if its text was read; the
+depth column says how. The eight rows of A12's table above were, by that note's own words,
+"mostly from abstracts and secondary summaries; none was read in full". They are **NOT USED**
+from here on, except where a row below re-reads the same source. Three of them could not be
+reached in full text today either (Lucas 1985, Reynolds & Stoumbos 1999, Lee et al. 2013,
+Jensen et al. 2006, Weiss & Testik 2011, the 2021 zero-inflated CUSUM paper): NOT USED.
+Two corrections to A12's table, found by the leg: the Szarka & Woodall review is QREI 27(6),
+2011, not 2012, and the "Bayes estimate when Phase I has zeros" advice is Zhang et al. 2013
+as reported by Kim & Lee 2015, not Lee et al. 2013.
+
+### 2.1 Detecting that a rare 0/1 rate has dropped or stopped
+
+| Grade | Claim | Source, and where it was read | Scope | Quote (verbatim) | Depth |
+|---|---|---|---|---|---|
+| A | For a DECREASE, a rule that updates on every trial beats one that waits for the next event | Szarka 2011, *Surveillance of Negative Binomial and Bernoulli Processes*, PhD, Virginia Tech, ch. 4 (the author's text of Szarka & Woodall 2011, QREI 27(6):735-752) and ch. 5. vtechworks.lib.vt.edu | Known p0, independent trials, step shift. No run-length table for a decrease | §4.10: "For detecting decreases in the proportion, however, the Bernoulli CUSUM is preferable to a geometric CUSUM chart. The geometric CUSUM can only signal after a nonconforming item is observed unless curtailed sampling is used". §5.4: "a signal can be raised after a sufficiently long sequence of conforming items is found." | full text |
+| A | "No event in k trials" is an established one-sided signal for a decrease, with the limit ln(alpha)/ln(1 - p0) | Same, §4.4.1, §4.4.2 | Known p0, independence | Eq. 4.3: "UCL = ln(α/2)/ln(1 − p0)". "large values of Y indicate a smaller value of p." "The problems with non–maximal and biased ARL results for the two–sided CCC chart are not present for the one–sided case" | full text |
+| A | OTHER WAY: run rules are judged harder to design and less efficient than a CUSUM | Same, §4.10 | A reviewers' judgement over many papers, mostly for increases. Not measured for a stop to zero | "Generally, however, the runs rules approaches are harder to design and less efficient than CUSUM methods." | full text |
+| A | OTHER WAY: with p0 estimated from few events, the chart's true false-alarm rate varies widely from one baseline to the next, and the spread is set by the NUMBER OF EVENTS | Jones & Steiner 2012, Int. J. Quality in Health Care 24(2):176-181. uwaterloo.ca author copy | Upper-sided binary CUSUM. Rates 3.5% to 12.2% (ours is inside). Baselines of 50 to 250 events (ours is 18) | "If we assume that Phase I data include 50 adverse events, a specified ARL0 of 1000 and a typical risk-adjustment model then the true ARL0 could be as low as 564 or as high as 1420". "as the number of events doubles, the variance of the true ARL0 halves." "it is the uncertainty in the overall adverse event rate that is the main component of estimation error." | full text |
+| A | A longer baseline helps only if what is added is in control | Same, discussion | Advice, not a measurement | "care is needed to ensure that model parameters are updated using only in-control observations" | full text |
+| A | OTHER WAY: a geometric chart with plug-in limits has more false alarms than nominal on average, and its realised rate depends on how many events the baseline happened to hold | Kim & Lee 2015, Communications for Statistical Applications and Methods 22(5):519-530. koreascience.kr | Two-sided geometric chart, p0 of 0.0001 to 0.005 (far rarer than ours) | "we can see that the AARL0 for given values of m is always smaller than the desired value." "The parameter estimation can be still unstable (especially when both the sample size and the in-control fraction nonconforming are very small) despite the adjustment." | full text |
+| A | OTHER WAY: at very low rates neither counts nor gaps carry enough to set up a chart, and a gap chart is slowest for an improvement | Steiner & MacKay 2004, in *Frontiers in Statistical Quality Control 7*. uwaterloo.ca author copy | Parts-per-million processes, about a thousand times rarer than ours | "Looking for increases in quality is even worse because the average time between defectives increases." "with PPM processes there is not enough information in the occasional defective item either to set up a control chart or to use it effectively." | full text |
+| A | OTHER WAY: a longer baseline is not always better; where the rate moves with season it lowered detection and bunched the false alarms | Szarka 2011, ch. 2-3 | Daily counts of 40 to 50, upper-sided, moving baselines of 7 to 28 days | "the use of longer baselines often gave worse outbreak detection performance." "The false alarm rate can be as large as 25 percent for both adaptive threshold approaches." | full text |
+| A | OTHER WAY: serial dependence in the 0/1 stream shortens the in-control run of a Bernoulli CUSUM | Szarka 2011 §4.6.3, reporting Mousavi & Reynolds 2009 | SECOND-HAND: the primary paper was not read. Upper-sided | "the standard Bernoulli CUSUM methods become unreliable, even for smaller values of ρ" | second-hand, inside a full-text read |
+
+Not used as findings, because only an extraction model's fragments were seen and not the
+text: Gandy & Kvaløy (arXiv 1111.4180) on bootstrap-adjusted limits, and Johari, Pekelis &
+Walsh (arXiv 1512.04922) on repeated looks.
+
+**What no source gives (grade E, ours to measure).** No source read gives run lengths for a
+LOWER-sided rule at a share near 0.05 with the share estimated from about 18 events. No
+source at all addresses taking the in-control rate from a DIFFERENT record (a long replay)
+and applying it to a live stream. Both go to the simulation.
+
+**Derived, not sourced.** For a stop to exactly zero, the run rule `(1 - p)^k < bound` is the
+one-sided limit of Eq. 4.3 with alpha equal to the bound. At a 5% bound it gives about one
+chance signal per 20 gaps between trades. On this book (a trade about every 20 leg-days, 9.2
+leg-days a period day) that is on the order of one chance AMBER every 40 to 45 days. The live
+replay showed one in 45 nights. So the bound, not only the estimate, sets how often a healthy
+book reads AMBER.
+
+### 2.2 Reading a component's own fault states, the grace, and the cost of noise
+
+| Grade | Claim | Source, and where it was read | Scope | Quote (verbatim) | Depth |
+|---|---|---|---|---|---|
+| A | A system's own fault messages existed before the loss, were not built as alerts, and were not read. The regulator says wiring them into monitoring could have prevented it | SEC, Release No. 34-70694, File No. 3-15570, *In the Matter of Knight Capital Americas LLC*, 16 Oct 2013, paragraphs 19 and 41. Read from the PDF saved by the fetch, text extracted locally | One broker-dealer, one incident, live orders | ¶19: "Knight did not design these types of messages to be system alerts, and Knight personnel generally did not review them when they were received." ¶41: "Having a procedure that integrated the BNET Reject messages into Knight's monitoring of its systems likewise could have prevented the events of August 1." | full text (paragraphs 19, 25, 41 to 44) |
+| A | Rule text: real-time monitoring of algorithmic trading must raise alerts, and surveillance must be reviewed for false positives and false negatives | Commission Delegated Regulation (EU) 2017/589 (RTS 6), Art. 16(5) and 13(6). legislation.gov.uk copy | Live order flow of investment firms. Says nothing of absence, grace or persistence | "The systems for real-time monitoring shall have real-time alerts to assist staff in identifying unanticipated trading activities undertaken by means of an algorithm." "ability to minimise the generation of false positive and false negative surveillance alerts." | full text of the two articles |
+| A | Measured: most alarms in an intensive care unit were false | Drew et al. 2014, PLoS ONE 9(10):e110274 | 77 beds, 461 patients, 31 days. A different field. It measures volume and accuracy, not missed responses | "88.8% of the 12,671 annotated arrhythmia alarms were false positives." | full text |
+| B | An absence check cannot infer the expected set. Each expected item must be named, and an aggregate goes silent when its input stops | Brazil, "Absent Alerting for Jobs", Robust Perception blog (the firm sells Prometheus consulting) | Prometheus jobs. Pattern, no data | "Prometheus can't know which sets of labels are meant to exist, so you'd need one such alert for each of your jobs." "when there's no input, aggregators produce no output" | full text |
+| B | A start-up grace is a first-class mechanism, and it ends on an OBSERVED first success, bounded by a limit | Kubernetes documentation, "Liveness, Readiness, and Startup Probes" (open-source project, nothing sold) | Container start-up | "Kubernetes does not execute liveness or readiness probes until the startup probe succeeds, allowing the application time to finish its initialization." | first 100k characters |
+| B | A grace by the clock exists too, as a product default | Datadog documentation, "Configure Monitors" (Datadog sells monitoring software) | Metric monitors by group. The 60 seconds is a product default, not a measured optimum | "The delay is applied to every new group (which has not been seen in the last 24 hours) and defaults to `60` seconds." | full text |
+| B | OTHER WAY: a persistence requirement can hide a fault that comes and goes | Beyer et al. (eds), *The Site Reliability Workbook*, ch. 5 (Google sells cloud services) | Error-rate objectives on continuous traffic. Worked arithmetic, not field data | "An SLI that fluctuates between missing SLO and passing SLO may never alert." "we do not recommend using durations as part of your SLO-based alerting criteria." | full text |
+| B | OTHER WAY: pages that come too often are skimmed or ignored | Beyer et al. (eds), *Site Reliability Engineering*, ch. 6 (Google) | Human paging. No measured rate | "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts". "Every page should be actionable." | full text |
+| B | OTHER WAY: per-item alerts are too noisy where the items are interchangeable | Same book, ch. 10 | Many identical replicas. It says nothing of items that are each distinct | "being alerted for single-machine failures is unacceptable because such data is too noisy to be actionable" | full text |
+| C | OTHER WAY: alert on what the user sees, not on internal causes | Ewaschuk, "My Philosophy on Alerting" (a practitioner essay, nothing sold, no measurement) | Request-serving systems with a user-visible symptom | "Include cause-based information in symptom-based pages or on dashboards, but avoid alerting directly on causes." | full text |
+
+**Where the sources disagree, and what that means here.**
+- Causes or symptoms. The essay and the SRE book say page on symptoms. The SEC order records
+  a case where the internal message was the earliest signal and nobody had made it a reading.
+  A paper book has no user who sees a symptom: its only symptom is a missing trade, weeks
+  later. So the fault word is the earliest signal, and the reading is a nightly AMBER receipt,
+  not a page.
+- Persistence. The workbook argues it hides intermittent faults. Step 1 found a two-night
+  persistence rule would also have fired on the admission (two nights running). So
+  persistence neither removes the false alarm nor keeps the true one. It is dropped.
+- The grace. Two forms exist: ended by an observed first success with a bound (Kubernetes),
+  or by the clock alone (Datadog). No source measures how often either hides a real fault.
+  That is ours to plant.
+- Per item or aggregate. The case against per-item readings assumes interchangeable replicas.
+  Paper strategies are each distinct, so a faulted leg is named, one line in one receipt.
+- The baseline. Jones & Steiner say the number of baseline EVENTS governs the error, which
+  argues for the long replay (about 1,900 round trips) over the forward record (18 events).
+  Szarka's seasonal result and Jones & Steiner's in-control caveat argue against trusting a
+  long record blindly. No source tests a rate moved from one record to another.
