@@ -327,3 +327,77 @@ derived from data.
 | D8 | D6 with a fallback: run length in leg-days against each strategy's replay rate (two trade-bars per closed round trip), and the book's own pooled Laplace share for a strategy with no replay rate. Judged from the first night | 0 (closest 0.055 on 10-28). With the store's rates used only from the night the store existed: 0. With NO replay rates, every leg on the fallback: 2 (10-27, 10-28) | With every trade removed from the record (a book that never trades) it files 12 days after the first word and stays AMBER 32 nights: it sees the dead book that D1 cannot. Today's 12 legs cross the bound after 6.3 weekdays of silence. If only the six slowest legs were exposed it would take 19.7 days. The unit (two bars per round trip) and the move from replay to forward are assumptions no source tests |
 | D9 | D8 with every replay rate scaled down by the forward book's own calibration, c = min(1, (trades + 1) / (expected + 1)), so a book that trades less than its replay is judged against a lower rate | 0 | **Cannot see a dead book.** With every trade removed its smallest chance over 44 nights is 0.392: the longer the silence, the lower the rate it is judged against, and the chance tends to 1/e. The same self-dilution as D1, made fatal. Dropped |
 | D10 | D8 plus a second leg: the chance of seeing this few trades in the WHOLE forward record under the replay rates (a Poisson lower tail on the cumulative count), which is the leg that would see a book trading at a fraction of its replay rate | Second leg alone: 0 (smallest 0.563; tonight 18 trades against 14.2 expected, chance 0.870) | On the dead book it files the same night as D8 (2026-10-19). It is looked at every night at a fixed 5%, and step 2 names repeated looks as a source of false alarms. The store has no healthy stretch long enough to measure that. It goes to the simulation |
+
+## Step 3 — the refined set, and the recommendation before any simulation (2026-11-19)
+
+### 3.1 What is no longer on the table, and why
+
+- D0, D2, D5: refuted on the stores (step 1.1).
+- D3: slower than a run rule for a stop to zero on this record, and its R is a new number.
+  Step 2's best argument for a CUSUM is that it updates every trial, and a run rule in
+  leg-days does that too.
+- D4: three of twelve strategies can never file and nine need 30 quiet days or more.
+- D9: cannot see a dead book (step 3a).
+- F0, F1, F2: the period-keyed reader hides an ordinary STALE (step 1.2), and persistence
+  neither removes the admission alarm nor keeps an intermittent fault (steps 1.2, 2.2).
+- C0, C1, C2: coverage is `Q32.A1`'s (step 1.0 b).
+
+### 3.2 The recommendation, stated now
+
+**Faults: F4.** One question, `HC.paper_book.faults`. It reads each strategy's latest word by
+cycle date and names every strategy in STALE, BLOCKED or STUCK with the engine's reason. The
+grace ends on the first observed bar and is bounded by the vocabulary's own stale limit.
+Reasons, from steps 1 and 2: the fault word is the earliest signal a paper book has and
+nothing reads it (the Knight order's paragraph 41 is the same failure); the latest word by
+cycle date is the only keying that sees an ordinary STALE; a grace that ends on an observed
+first success is the documented form and needs no text match; persistence is dropped.
+No new number: the limit is `forward_exposure.STALE_AFTER_DAYS["default"]`, reused.
+
+**Drought: D8, with D10's second leg decided by the simulation.** One question,
+`HC.paper_book.drought`. Reasons: step 2's one measured source on a short baseline says the
+number of baseline EVENTS governs the error, and the replay holds about 1,900 round trips
+against the forward record's 18; D8 has no self-dilution; it is judged from the first night;
+it is the only surviving option that sees a book that never trades; on the stores it filed on
+no healthy night where D1 filed on one. What it costs: it stands on the replay rate moving to
+the forward book, and on two trade-bars per round trip. The forward record does not reject
+either (14.2 expected, 18 seen), and no source tests either, so the simulation must.
+
+D1 stays in the simulation as the comparator, because it is the parked design and the only
+option that needs no second store.
+
+**The parked I3, reread.** "95% of stops filed within 21 days" was set before the floor was
+worked out. A rule with a 5% bound cannot file on a stop before ln(0.05)/ln(1 - p) quiet
+leg-days whatever its design: 29 at a share of 0.10, 58 at 0.05, 148 at 0.02. At this book's
+size the last is about 16 calendar days before any estimation error. So the criterion is
+restated against the floor in the pre-registration, and the 21-day figure is still reported
+for every share so the restatement can be checked against it. This is said here, before the
+pre-registration, so that it cannot follow a result.
+
+### 3.3 What the simulation has to decide (the pre-registration fixes the numbers)
+
+1. D8 against D1 on healthy books whose replay rate DOES transfer: false onsets per 100
+   nights, independent and clustered.
+2. D8 where the replay rate does NOT transfer (the forward book trades at half, at three
+   quarters, at one and a half times its replay rate). This is the attack on D8's own
+   assumption, and D8 is expected to file too often at one half. What matters is whether the
+   receipt then says so, and whether D10's second leg turns repeated drought onsets into one
+   standing finding.
+3. D10's second leg on healthy books: does a nightly look at a 5% cumulative tail stay
+   inside the alarm budget. If it does not, it is not built as a raising leg.
+4. A full stop, a book that never trades from admission, a book ten days old, a strategy
+   with no replay rate, and half the strategies stopping (reported, not gated: no option here
+   claims to see it quickly).
+5. F4: every fault word named, the admission never raised inside the grace, a leg admitted
+   broken raised when the grace ends, an ordinary STALE raised on its first night, through
+   the engine's own classifier and the real row shape.
+
+What would overturn the recommendation: D8 loses to D1 on false onsets where the rate
+transfers, or misses stops D1 files, by the margins the pre-registration states. Then D1 is
+built with its three weaknesses written into the receipt, and that is said.
+
+**Agreement:** the three legs agree that the row's literal per-day reading is wrong, that the
+fault words must be read by cycle date, and that a run length in leg-days is the right unit.
+They DISAGREE on the baseline: the measurement prefers the replay rate (no false night, sees
+the dead book), the sources prefer more baseline events but warn about a long record whose
+rate has moved, and no source covers a rate carried between records. The simulation leg is
+`scripts/mc_cl761_paper_book.py`, pre-registered in the next commit and scored after it.
