@@ -1360,8 +1360,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "aa973458f99c5f80114044520ee1b549df4cf1b3"~~   # its pin, struck 2026-11-19 by the F03 / CL-846, CL-850, CL-854 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-19 by the F196 / CL-762 fold below; was: 2026-11-19 by the F03 / CL-846, CL-850, CL-854 fold (A2, ledger addendum 1339; left since the pin aa97345: CL-846, CL-850, CL-854; arrived: CL-878) MEASURED with tools/ratchet_pin.py at vault 03552ff
 #: ~~UNFOLDED_CL_VAULT = "03552ffeb2c538b8186cfd424d3d4aaf327ced6f"~~   # its pin, struck 2026-11-19 by the F196 / CL-762 fold below
-UNFOLDED_CL_BASELINE = 103   # 2026-11-19 by the F196 / CL-762 fold (A5, ledger addendum 1335; left since the pin 03552ff: CL-762; arrived: CL-879, CL-880, CL-881, CL-882) MEASURED with tools/ratchet_pin.py at vault 1ad60d5
-UNFOLDED_CL_VAULT = "1ad60d5a501715f8210704b81efed3c0b6a2ea7f"
+#: ~~UNFOLDED_CL_BASELINE = 103~~   # struck 2026-11-19 by the F06 / CL-766 fold below; was: 2026-11-19 by the F196 / CL-762 fold (A5, ledger addendum 1335; left since the pin 03552ff: CL-762; arrived: CL-879, CL-880, CL-881, CL-882) MEASURED with tools/ratchet_pin.py at vault 1ad60d5
+#: ~~UNFOLDED_CL_VAULT = "1ad60d5a501715f8210704b81efed3c0b6a2ea7f"~~   # its pin, struck 2026-11-19 by the F06 / CL-766 fold below
+UNFOLDED_CL_BASELINE = 103   # 2026-11-19 by the F06 / CL-766 fold (A13, ledger addendum 1330; left since the pin 1ad60d5: CL-766; arrived: CL-883) MEASURED with tools/ratchet_pin.py at vault a7a31f3
+UNFOLDED_CL_VAULT = "a7a31f3d3fff286b0d56e8b05c34ab4bfd37f13e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2651,6 +2653,7 @@ FOLDED_CL_IDS = frozenset({
     "850",    # FOLDED_DONE - ISUS screened as the fund it is, RULED A (F03, 60976f11, addendum 1339)
     "854",    # FOLDED_DONE - the duplicate of CL-850 (F03, 60976f11)
     "762",    # FOLDED_DONE - the delay sweep measured at judgement, recorded as a curve (F196, 5e4da2a3, 3cb57456)
+    "766",    # FOLDED_DONE - the D1 gate reads its reader's own size (F06, ce8f4586)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
