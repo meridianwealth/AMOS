@@ -1372,8 +1372,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "0f1806447c1d04192ec71475ea7e54986239b078"~~   # its pin, struck 2026-11-19 by the F232 fold below
 #: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-19 by the F176 / CL-697, CL-759, CL-765, CL-838 fold below; was: 2026-11-19 by the F232 / CL-874 fold (A12, ledger addendum 1350; left since the pin 0f18064: CL-874; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2573aaa
 #: ~~UNFOLDED_CL_VAULT = "2573aaaea7ea8035d2eeb179ba4fd73e9644c74c"~~   # its pin, struck 2026-11-19 by the F176 fold below
-UNFOLDED_CL_BASELINE = 94   # 2026-11-19 by the F176 / CL-697, CL-759, CL-765, CL-838 fold (A3, ledger addendum 1344; left since the pin 2573aaa: CL-697, CL-759, CL-765, CL-838; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5eabeee
-UNFOLDED_CL_VAULT = "5eabeeec49855e38d0aa80a9785501933ac3cedf"
+#: ~~UNFOLDED_CL_BASELINE = 94~~   # struck 2026-11-19 by the F194 / CL-760 fold below; was: 2026-11-19 by the F176 / CL-697, CL-759, CL-765, CL-838 fold (A3, ledger addendum 1344; left since the pin 2573aaa: CL-697, CL-759, CL-765, CL-838; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5eabeee
+#: ~~UNFOLDED_CL_VAULT = "5eabeeec49855e38d0aa80a9785501933ac3cedf"~~   # its pin, struck 2026-11-19 by the F194 fold below
+UNFOLDED_CL_BASELINE = 95   # 2026-11-19 by the F194 / CL-760 fold (A10, ledger addendum 1347; left since the pin 5eabeee: CL-760; arrived: CL-885, CL-886) MEASURED with tools/ratchet_pin.py at vault ebe925e
+UNFOLDED_CL_VAULT = "ebe925e72072bef8f360fb2a82b9933bea17cedf"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2674,6 +2676,7 @@ FOLDED_CL_IDS = frozenset({
     "759",    # FOLDED_DONE - a late failed row resolved as REFUSED_LATE, counted once (F176, 4a1fceec, addendum 1289)
     "765",    # FOLDED_DONE - basket members priced at N/B on the common window (F176, 3a63595e, addendum 1286)
     "838",    # FOLDED_DONE - one reader of a done key's asked date (F176, fcdcb33d, addendum 1344)
+    "760",    # FOLDED_DONE - the Sharia business screen's known-case set over both in-house paths (F194, 37e8215f, addendum 1347)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

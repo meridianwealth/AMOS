@@ -3037,6 +3037,9 @@ CL_DISPOSITION: dict = {
     "765": FOLDED_DONE,
     # F176 (2026-11-19, A3): CL-838 the re-ask gate reads a done key's date through one reader (fcdcb33d; ledger addendum 1344)
     "838": FOLDED_DONE,
+    # F194 (2026-11-19, A10): CL-760 the Sharia business screen's known-case set over both in-house paths
+    # (37e8215f; ledger addendum 1347 at bf496538; vault c11dcc88)
+    "760": FOLDED_DONE,
 }
 
 
