@@ -108974,3 +108974,75 @@ LEFTOVERS:
 - R-CL796-1 to R-CL796-4 are provisionals under addendum 718, awaiting Hussain's confirm; R-CL796-1 (exits held by a scoped stop) is a policy choice — `RULING CL-796`
 - no observer (alerts, watcher) reads `kill_switch.scoped_states` yet, so a tripped scope is visible on demand, not by alarm — `LIMIT — scoped_states unobserved`
 - `KillSwitchMonitor` and `risk_switches.trip_operational` do not write through `scoped_switch`; the monitor has no production caller — `LIMIT — monitor writes no scoped_path`
+
+## Addendum 1367 — F198 / CL-37, CL-38, CL-786 BUILT: the live loop's cell pipeline carries ONE trade unit, completed round trips on the development span, from the pilot's sizing to its count, the toll gate and the record; 81 of 97 count-kills on 280 real cells were the unit, not the strategy (session A1, worktree wt-A1, 2026-11-19)
+
+**The rows (R4, with file and quote).**
+- **CL-37:** `scripts/loop_background.py` `run_cell_pipeline` at 58937951 sized the pilot window from *"trips_bar = (flips / len(posmap)) if posmap else 0.0"*. These are position FLIPS over the WHOLE series, holdout included, with *"trips_bar = trips_bar or TURNOVER.get(family, 0.02)"* (a table in flips) for a zero. `pilot_test.window_bars_for`'s own docstring says the argument is *"in COMPLETED ROUND TRIPS per bar"*.
+- **CL-38:** the one `run_pilot` call passed no `in_sample_positions`, so the pilot counted net-return runs.
+- **CL-786:** the last row of the creation loop's failures store (read 2026-11-19, 6,826 rows) carries no flips and no round-trip field (I30 (2), addendum 545 §2 item 2).
+
+L01 (addendum 580) built the mechanism in `pilot_test.py` and named this wiring.
+
+**The gap.** The cell pipeline had no single trade unit.
+- The window was sized in flips.
+- The pilot counted runs.
+- The toll gate, the trips-per-year cap and `fold_refit.capture_per_trip` each converted flips locally with `/ 2`.
+- Each walk-forward fold reused the whole series' flips.
+- `delay_sweep.curve` halved the judge's `trips`, which is already a round-trip rate.
+- No row stored both units.
+
+**What was built** (commit 2b75c3e7):
+- **`pilot_test.trade_unit`:** a position sequence's flips, round trips opened and round trips completed, in one copy.
+- **The sizing:** `run_cell_pipeline` sizes the pilot window from the DEVELOPMENT span's completed round trips, with the bar before the span as the prior position. A cell with no completed round trip there is marked ex ante, *"no completed round trip in the development span: no pilot window can count one (F198)"*, instead of falling back to `TURNOVER`.
+- **The `/ 2` sites:** removed at the cap, in `capture_per_trip` and in `delay_sweep.curve`.
+- **The pilot:** receives `in_sample_positions`, added to A7's CL-96 call (b774e03f).
+- **The folds:** `_fold_select` reads its own training span's unit.
+- **The judged row** carries `trade_unit`: the development span and the pilot window, each in flips, opened and completed.
+- **The pilot row:** the verdict carries `window_flips` and `window_opened`, and its reason names *"(N completed, M opened, F flips)"*.
+
+**What it does that the check does not require.**
+- Turnover is read on development bars only: holdout turnover no longer reaches a development-time gate (R4 (a): `_fold_select`'s own comment said *"TRAINING dates only"* while it read whole-series flips).
+- A scaled or over-counted position stream becomes VISIBLE as flips != opened + completed, which is the relation K08 reads, rather than being converted away.
+
+**Measured on the live cache** (`research/measure_f198_wiring.py`, `artifacts/f198_wiring/run1.json`; 280 cells, 10 instruments × 28 families; derived from data, the loop's own functions):
+- Flips per completed round trip: median 2.00 (p95 2.04).
+- Development-span over whole-series completed rate: median 0.997, p05 0.59.
+- Cell outcomes, today to wired:
+
+| Outcome | Cells |
+|---|---|
+| pilot kill → continue | **81** |
+| pilot kill → infeasible ex ante | 16 |
+| pilot continue → infeasible ex ante | 4 |
+| pilot continue → kill | 1 |
+| toll → zero-refused | 42 |
+| infeasible → zero-refused | 1 |
+
+- Toll verdicts moved by dropping `/ 2`: **1**.
+- The 43 zero-refused cells all stopped before the spawn today, so no registered trial is lost.
+- The 20 newly infeasible cells are the honest consequence of a window in the right unit: the development span cannot hold 30 completed trades (Moskowitz, Ooi & Pedersen 2012, grade A, in the note).
+
+**Simulation.** `scripts/mc_f198_pilot_wiring.py` passes on seeds 198, 3738 and fresh 20261119: I1 and I2 window/30 medians 1.000; I3 capture exact in 800 of 800 worlds; I4 relation exact. Each plant fails its own invariant:
+- `flips`: 0.500;
+- `whole-span`: 0.800 on shift worlds;
+- `halve`: 800 of 800 off.
+
+**Two pins of the old unit, edited by function identity.**
+- `tests/test_cl697_fold_refit.py::test_the_moved_statistics_are_the_old_arithmetic`: the equality now hands `tb / 2` round trips against the old `tb` flips. It is bit-exact; the struck line is kept.
+- `tests/test_cl802_cost_relook.py` `_Drive`: its `ts_momentum` cell opened once and never closed (0 completed round trips), which the flips unit read as turnover. The harness now stubs a rule that completes trips, as it already stubs the window and the capture. No assertion changed.
+
+**Tests.**
+- Plants (`tests/test_f198_pilot_trade_unit_wiring.py`): on HEAD, 11 RED and 2 twins GREEN; after the build, 13 passed.
+- Focused (`tools/suite_time.py focused`, 101 files): 1,803 collected, 1,802 passed, 1 skipped before; 1,816 collected, 1,815 passed, 1 skipped after.
+- An earlier after-run read one `test_done_index` failure. It passed before and in the re-run: ENV, not this change (A7 reported it PEER at b774e03f).
+
+**Found on the way and logged through the door: CL-895** (K05, joined to F198 under CL-166; vault 32b87e78, repo 558c8de0). The pilot callers outside the live loop still size in flips: `loop_kk_queue`, `loop_first_pass`, `loop_extended_pilots`, `loop_open_universe`, `loop_ku_*` and `counterfactual_cost_rejudge`, plus the data gate's prior in `prepare_instrument`. `run_bound_rejudge`, `run_convention_recheck` and `run_presample_rejudge` also hand `TURNOVER` (flips) to `judge_survivor` as the judge's `trips`, where `cost_sr = trips × bars_per_year × cost` doubles the charged cost. None of these is a standing loop today. CL-895 is OPEN in F198; amos-assistant routes it.
+
+RULINGS: none. A unit correction within the delegation interval. No threshold moves: `MIN_TRADES` and its provenance, the toll multiple (1.0) and the cap (null) stand. The `TURNOVER` fallback is removed from the cell path, not replaced by a number. L01 recorded "Rulings: none" for this correction, and that is not re-asked (R2).
+
+LEFTOVERS:
+- the pilot callers outside the live loop and the data gate's turnover prior still read the flips-unit TURNOVER tables `CL-895`
+- the loop still counts whole-series `flips` in its position pass, now unread by any gate `LIMIT — kept for the position pass's own shape, no consumer`
+
+FILES. Build commit 2b75c3e7: `adaptive_apex/research/pilot_test.py`, `adaptive_apex/research/fold_refit.py`, `adaptive_apex/research/delay_sweep.py`, `scripts/loop_background.py`, `tests/test_cl697_fold_refit.py`, `tests/test_cl802_cost_relook.py`, `tests/test_f198_pilot_trade_unit_wiring.py` (new), `scripts/mc_f198_pilot_wiring.py` (new), `research/R-F198-pilot-trade-unit-wiring.md` (new), `research/measure_f198_wiring.py` (new), `artifacts/f198_wiring/run1.json` (new). CL-895 door: vault 32b87e78, repo 558c8de0. `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
