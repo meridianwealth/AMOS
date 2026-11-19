@@ -530,3 +530,13 @@ it goes to amos-assistant as a request. If `parkedJobId` clears, O1 is confirmed
 stays, step 3 refines O1, and the candidate there is a viewer test that also needs the
 terminal's `updatedAt` to be frozen since parking (§5: 25584's stopped 20 s after its start).
 That candidate is itself to be broken alone first.
+
+
+## R-24 (c) graded leg, restated (dated addition, 2026-11-19, session A10)
+
+*Added at amos-assistant's word after CL-863 (21097e96): `tools/r24_conformance.py` reads a graded row only when the GRADE is the row's first cell. The sources below are already in this note above, with their grades; they are restated here in that form, nothing is re-graded upward, and where an earlier grade sits above the A/B/C/E scale (addendum 411) it is corrected here and said.*
+
+| Grade | Source | Quoted | Where above |
+|---|---|---|---|
+| A | Saltzer & Schroeder, The Protection of Information in Computer Systems, Proc. IEEE 63(9), 1975 | "Fail-safe defaults: Base access decisions on permission rather than exclusion." | section 14.4 |
+| B | code.claude.com/docs/en/agent-view.md, changelog row v2.1.260 (the vendor's own documentation; the vendor sells the product). **Graded A in the table above; corrected to B here**, because addendum 411's A is peer-reviewed and replicated, and B names the seller | "that terminal could stay listed as a second interactive session under the conversation's name" | source table, row 1 |

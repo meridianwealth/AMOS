@@ -121,3 +121,12 @@ worktrees:
 
 **Agreement:** the code, the vault and the research agree on the purpose (every peer change seen
 before a build). They disagree only on where the range ends, which this build settles.
+
+
+## R-24 (c) graded leg, restated (dated addition, 2026-11-19, session A10)
+
+*Added at amos-assistant's word after CL-863 (21097e96): `tools/r24_conformance.py` reads a graded row only when the GRADE is the row's first cell. The sources below are already in this note above, with their grades; they are restated here in that form, nothing is re-graded upward, and where an earlier grade sits above the A/B/C/E scale (addendum 411) it is corrected here and said.*
+
+| Grade | Source | Quoted | Where above |
+|---|---|---|---|
+| B | git-worktree(1), installed copy /mingw64/share/doc/git-doc/git-worktree.html (the tool's official documentation; the git project sells nothing, but a manual is not peer-reviewed, so B, not the "A" written above) | "A git repository can support multiple working trees, allowing you to check out more than one branch at a time." | the external fact, above the build |

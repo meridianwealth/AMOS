@@ -238,3 +238,12 @@ co-active lower bound sits beside it.
 - **R-CL799-3** `EFFECTIVE_BREADTH_TODAY` is left at 1.00 (correct per candidate;
   changing it is a HALT class); its docstring's stale reason is recorded here, not
   edited.
+
+
+## R-24 (c) graded leg, restated (dated addition, 2026-11-19, session A10)
+
+*Added at amos-assistant's word after CL-863 (21097e96): `tools/r24_conformance.py` reads a graded row only when the GRADE is the row's first cell. The sources below are already in this note above, with their grades; they are restated here in that form, nothing is re-graded upward, and where an earlier grade sits above the A/B/C/E scale (addendum 411) it is corrected here and said.*
+
+| Grade | Source | Quoted | Where above |
+|---|---|---|---|
+| A | Polakow & Gebbie, "How many independent bets are there?", J. Asset Management 9 (2008), arXiv:physics/0601166; A as a venue, ABSTRACT depth only | "The breadth of a market provides a measure of the number of independent bets available to the investor." | section 7 source table |

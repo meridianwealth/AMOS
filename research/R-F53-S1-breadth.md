@@ -554,3 +554,17 @@ by window 12 (3 years), with ranges over the 4 seeds:
 - **The model is i.i.d. normal excess.** Real excess is fat-tailed and autocorrelated. The
   per-window sd plug-in is the same for every option, so the ranking is likely robust, but the
   levels are not claims about the book.
+
+
+## R-24 (c) graded leg, restated (dated addition, 2026-11-19, session A10)
+
+*Added at amos-assistant's word after CL-863 (21097e96): `tools/r24_conformance.py` reads a graded row only when the GRADE is the row's first cell. The sources below are already in this note above, with their grades; they are restated here in that form, nothing is re-graded upward, and where an earlier grade sits above the A/B/C/E scale (addendum 411) it is corrected here and said.*
+
+| Grade | Source | Quoted | Where above |
+|---|---|---|---|
+| A | Howard, Ramdas, McAuliffe & Sekhon 2021, Annals of Statistics (arXiv 1810.08240) | "these four properties come at a numerical cost of less than doubling the fixed-sample, asymptotic interval width" | section 7, T1 |
+| A | "Design effect", WikiJournal of Science (peer-reviewed venue; SECONDARY on Kish 1965, p. 162) | quoted in section 3, S1 | section 3, S1 |
+| B | the same manual as section 3's S3, arguing the other way | "Because of the noise in the correlation estimates rho-hat_t as t increases, a typical truncated sum of rho-hat_t is used." | section 3, S3 |
+
+
+**Agreement:** S1-3: the research (Kish's design effect, A) and the measurement on our stores agree that raw fills overcount independent bets. The pre-registered run (a040c38e) DISAGREED with step 3's placement and overturned it: the within-member n_eff belongs in T-R3 via 46.3, and H2 failed by its letter (disclosed in section 6). S1-1: the research (Howard 2021, A: a confidence sequence costs "less than doubling" the width) and the simulation agree that always-valid monitoring is slower than one fixed look. They DISAGREE on which rule wins at Stage 1's horizon. The run (0552f3e4) found O5, group-sequential at 63-day looks, beat step 3's O3 (Robbins mixture) by 0.20 to 0.26 power on every seed, so the recommendation moved to O5 (section 10), with K put to Hussain.

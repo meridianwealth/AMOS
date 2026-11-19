@@ -108004,3 +108004,74 @@ LEFTOVERS: tests/test_f98_store_writes.py fails on HEAD from benchmark.py _write
 RULINGS: none. This is an engineering fix to promotion tooling that reuses a ruled mechanism and its figure.
 
 FILES. `adaptive_apex/governance/sealed_suite.py`, `tests/test_cl877_sealed_suite_deadline.py`, `research/R-CL877-sealed-suite-deadline.md` (d61b24c4), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines 26dff8ec), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1347 — F194 / CL-760 BUILT (session A10, worktree wt-A10, 2026-11-19): the Sharia business screen gets a pinned KNOWN-CASE set, run over both in-house exclusion paths. It found CL-875: the GICS leg reads 2023-coded lenders as clean
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-760: *"no test pins the equity table's excluded businesses (banks, alcohol, gambling, weapons), so a regression in the business screen would pass every test"*.
+
+**Routed (R4).** Answered at steps 1 and 5. The claim SURVIVES, NARROWED, by clause (a): the row and the tests disagree.
+- Banks (JPM) and tobacco (MO) WERE pinned on the gate path, in `tests/test_prospecting_universe_and_gate.py`.
+- Banks and Tobacco WERE pinned on the GICS path, in `tests/test_ratio_screen.py`.
+- Nothing pinned insurance, finance, alcohol, gambling, weapons or entertainment on either path.
+- Pork and adult content are named in `equity_screen.py` and implemented on NO path (clause (b)).
+
+Two in-house mechanisms exist:
+- `equity_screen.TABLE`, read through `screening_gate.equity_screener_v1`. This is a decision path, the prospecting gate.
+- `ratio_screen.GIC_EXCLUSIONS` / `gic_exclusion`. It is report-only today (`scripts/fetch_fundamentals.py` -> `data/compliance/ratio_screen_report.json`).
+
+**Gap (R3).** One declared known-case set was missing, run on both paths, with a coverage rule. What the build does that the check does not require:
+- (i) The category list becomes a code constant, so a category added or dropped without a known answer fails.
+- (ii) Cases run on CURRENT taxonomy codes, cited from the standard and never from the map. This turned a stale map from a hypothesis into a red.
+- (iii) Categories no path implements are DECLARED, not left silent.
+
+**Built** (37e8215f).
+- `adaptive_apex/compliance/equity_screen.py`: `EXCLUSION_CATEGORIES`, the docstring's ten categories as data. No verdict reads it.
+- `tests/test_instrument_screening.py`: `TestKnownBusinessCases`, with these parts:
+  - `KNOWN_EXCLUDED`: 19 cases, comprising all 16 TABLE FAIL rows, each pinned by `test_every_table_fail_row_is_a_known_case`, plus 3 GICS-only cases by code.
+  - `KNOWN_GICS_MISSES`: 3 cases, CL-875, pinned EXACTLY. The fix turns the pin red and retires it, which is xfail-strict's contract kept inside a green test, because `tools/known_failures.py` is held at zero.
+  - `DECLARED_GAPS`: 5.
+  - `KNOWN_CLEAN`: 3 twins (AAPL, KO, COST).
+  - 4 RED plants, each caught by name: a FAIL flipped to PASS, a FAIL row deleted, a GICS key dropped, a category with no case and no gap.
+- Declared GICS-blind cases:
+  - UNH: the TABLE says insurer; GICS files it under Managed Health Care.
+  - LVMUY: an alcohol SEGMENT that no GICS code shows.
+
+**Measured (derived from data, live stores read 2026-11-19):**
+- `data/prospecting/screen_buckets.json`: all 16 TABLE FAIL names are `rejected_permanent`.
+- `screening_register.jsonl`: all 16 are FAIL.
+- `ratio_screen_report.json` (2026-09-18): 60 of 60 read `excluded: False`, all TABLE PASS names. No excluded business has ever crossed the GICS path on vendor data.
+- The vendor serves GICS 2023 names (cache: COST "Consumer Staples Distribution & Retail", UL "Personal Care Products").
+
+**Found: CL-875**, logged through the door (K04). Vault row 20be0933; moved to F218-GICS-MAP-VINTAGE at Hussain's yes (fb6bf438).
+- `gic_exclusion` returns `excluded: False` for these three under Financials / "Financial Services":
+  - "Commercial & Residential Mortgage Finance"
+  - "Specialized Finance"
+  - "Multi-Sector Holdings"
+- Source, grade B (S&P DJI / MSCI, 2022-03-31, the sellers of the GICS licence): *"discontinuing the Thrifts & Mortgage Finance Sub-Industry"*; *"Commercial & Residential Mortgage Finance Sub-Industry under the Diversified Financials Industry Group (to be renamed Financial Services)"*.
+- The fix changes what the screen excludes. It is the screen owner's.
+
+**Research.** Graded in the note, section 7:
+- S1 GICS release (B); S3 MSCI Islamic (B); S6 AAOIFI SS21 (B, unread: members only).
+- Two sources argue the other way: Derigs & Marzban 2008 (A-/B), *"a substantial number of assets which are specified as halal or haram but classified the opposite way for other indexes"*, and Qadi et al. 2026 (E).
+- The set therefore holds only cases whose answer is settled across boards. V and MA (LOOK, "boards split"), hotels and music stay out.
+
+**Simulation.** None owed: no figure, threshold or policy moves. The claim that the set catches regressions is proven by the plants.
+
+RULINGS: none taken. CL-875's fix needs one; it is F218's, with the screen owner. One question for Hussain goes to amos-assistant, a question, not a fault: MSCI Islamic (B) excludes "Hotels" and "Music", and DJIM (a grade C source) excludes hotels. `equity_screen.py` calls itself "DJIM-style" and names neither.
+
+FILES. In the repo:
+- `adaptive_apex/compliance/equity_screen.py`
+- `tests/test_instrument_screening.py`
+- `research/R-CL760-screen-known-cases.md`
+- this addendum
+
+In the vault: `05-build/open-items.md`, the CL-760 Status cell.
+
+LEFTOVERS: CL-875, the GICS map keyed on a pre-2023 vintage, sits in F218-GICS-MAP-VINTAGE and needs the screen owner's ruling — `CL-875`
+LEFTOVERS: pork and adult content have no known case on either path and no GICS key, declared in DECLARED_GAPS — `LIMIT — no GICS code exists for either`
+LEFTOVERS: the question of whether the screen should exclude hotels and music as MSCI does goes to Hussain via amos-assistant — `RULING`
+LEFTOVERS: RATIO_GAP and the equity_screen.py docstring say EODHD fundamentals returned 403 (2026-08-30), while ratio_screen_report.json holds 60 fundamentals reports from 2026-09-18; not verified as a defect (the fetch route may differ) — `LIMIT — unverified, the screen owner's text`
+
+**Learn (step 23).** The fault door's cluster join made my own cluster ruling-blocked, and the claim extension was then refused. A defect found mid-build whose fix needs a ruling should open its OWN cluster, handed through the coordinator, not join the cluster being built.
+
+Tests: the three touched files went from 34 collected / 34 passed to 46 / 46. On HEAD without the constant: 3 failed, 23 passed. Focused (the selector's 4 files plus the 7 screen-path files): 143 collected, 143 passed.

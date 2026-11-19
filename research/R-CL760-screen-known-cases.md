@@ -256,3 +256,14 @@ the owner as a question, with no fault filed.
 - On HEAD before `EXCLUSION_CATEGORIES`: 3 failed, 23 passed (ImportError).
   After: the three touched files went from 34 collected / 34 passed to
   46 collected / 46 passed.
+
+
+## R-24 (c) graded leg, restated (dated addition, 2026-11-19, session A10)
+
+*Added at amos-assistant's word after CL-863 (21097e96): `tools/r24_conformance.py` reads a graded row only when the GRADE is the row's first cell. The sources below are already in this note above, with their grades; they are restated here in that form, nothing is re-graded upward, and where an earlier grade sits above the A/B/C/E scale (addendum 411) it is corrected here and said.*
+
+| Grade | Source | Quoted | Where above |
+|---|---|---|---|
+| B | S&P DJI / MSCI joint release, 2022-03-31, GICS 2023 revisions (the GICS owners, who sell index and GICS data licences) | "discontinuing the Thrifts & Mortgage Finance Sub-Industry under the Banks Industry Group"; "Commercial & Residential Mortgage Finance Sub-Industry under the Diversified Financials Industry Group (to be renamed Financial Services)" | section 7, S1 |
+| B | MSCI Islamic Indexes page (MSCI sells index licences) | excluded: "Hotels", "Music", "Cinema", "Adult entertainment", "Conventional financial services" | section 7, S3 |
+| A | Derigs & Marzban (2008), IJIMEFM 1(4):285-303, abstract only (peer-reviewed; replication not checked, so A-) | "a substantial number of assets which are specified as halal or haram but classified the opposite way for other indexes" | section 7, S7 (the source arguing the other way) |
