@@ -2526,7 +2526,7 @@ CLUSTERS = (
     Cluster(
         key="F251-COPY-ARTIFACTS-UNCOPIED",
         mechanism="an estate copy takes part of the artifacts folder while its own repository indexes all of it, so a question that diffs the folder against the index reads every uncopied record as a loss in every copy",
-        rows=("931",),
+        rows=("931", "950"),
         founded_on=("931",),
         files=("adaptive_apex/health/benchmark.py", "adaptive_apex/governance/git_env.py", "adaptive_apex/health/artifact_records.py"),
         tier=3,

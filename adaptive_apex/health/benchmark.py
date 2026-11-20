@@ -2518,6 +2518,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a junk input reaches the judge: a block of leading bars on a wrong
     # split basis, trusted by provenance
     "CL-948": "K04",
+    # a worktree-sourced copy's private clone takes the main checkout's HEAD,
+    # not the worktree's
+    "CL-950": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
