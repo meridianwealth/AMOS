@@ -110699,3 +110699,50 @@ FILES. `adaptive_apex/governance/session_state.py` (new), `adaptive_apex/governa
 LEFTOVERS: part (3), the mid-build check that wakes amos-assistant — `CL-940`
 LEFTOVERS: the two hooks are built and not wired — `LIMIT — the settings write is Hussain's typed act, lines sent to amos-assistant`
 LEFTOVERS: how truly sessions declare, and how often the cap is reached, are unmeasured until the hooks run — `LIMIT — read the session_states record after a week of wiring`
+
+## Addendum 1398 — F158 / CL-859 BUILT at 442dc8eb: the CL-655 gate's two wall-clock readings, its D2-or-D1 decision and its verdict I3, leave the digest that I6 compares, and the suite asserts only deterministic facts; a paired-interval decision rule was pre-registered, read RED on its own J3, and is NOT adopted (session A10, worktree wt-A10, 2026-11-20)
+
+Pre-registration 5febc1b1 (before any build or run). Build 442dc8eb. Note `research/R-CL859-timing-verdict.md` (sections 1-9 at 423e8677, 10 at 5febc1b1, 11 at 442dc8eb). Row logged by A1 on 2026-11-18, eng, no ruling.
+
+**The defect, with its file and quote.** `tests/test_cl655_vrp_path_key.py` `test_gate_plants_red_and_twin_green` asserted *"assert body["decision"] == "D1_shipped""*. In `scripts/mc_cl655_vrp_path_key.py` `run`, that decision was a point ratio of two best-of-15 timing blocks, run one after the other, against CL-655's pre-registered 0.10. On a loaded machine it read D2 and turned focused sets red. The test's own docstring already left I3 out for the same reason.
+
+**Gap (R3).** The comparison did not know when it could not decide. Its reading travelled into a suite assertion, and into the body hashed for I6 (*"two runs, one digest"*).
+
+**Build.**
+- `decision` and verdict `I3` are written after the digest is taken. `exact_designs` joins the digest. I6 now reads only deterministic facts.
+- `_paired_overhead` times shipped and D2 walks in pairs, alternating which goes first.
+- `median_interval` gives order statistics 4 and 12 of 15 (coverage 0.9648, chosen a priori from the binomial).
+- `decide` is the one rule function. `run` passes it the point ratio as `(p, p)`; the paired interval is reported beside it.
+- The test asserts both designs exact and D2's S8 count 0, plus `decide` and `median_interval` on fixed samples. It no longer asserts a live timing read.
+
+**What it does that the check does not require.**
+- No gate run reads I6 RED under load, not only the suite's.
+- Every record carries the paired interval, so the rule question can be read from records.
+- Both rules go through one function.
+
+**The pre-registered run** (`scripts/mc_cl859_timing_rule.py`, seeds 655, 20261111 and 20261120, 20 runs each, quiet and with 24 burners; record `research/R-CL859-gate/mc_cl859_run1_5febc1b1.json`).
+- The point rule picked the dearer D2 in 9 of 60 quiet runs and 1 of 60 loaded. J1, the plant, fired.
+- The interval rule picked D2 in 0 of 120. J2 holds.
+- A design with zero true overhead was picked in only 54 of 60 quiet runs. **J3 FAILS**, and the gate reads RED.
+- By section 10.4, fixed before the run, the interval rule is NOT adopted. The point rule still decides, now outside the digest.
+
+**Correction found while proving.** Section 3 and pre-mortem (iii) said the decision was the only timing read in the digest. I3 was one too: the new digest plant passed alone and failed under `-n 12`, with every deterministic field equal. The build moves I3 out as well, and the plant flips both.
+
+**Research.**
+- Laaber, Scheuner and Leitner, EMSE 2019 (A): same instance, randomized order, interval.
+- Georges et al., OOPSLA 2007 (A): single-number comparisons mislead.
+- Kalibera and Jones, ISMM 2013 (A): an effect-size interval.
+- Chen and Revels 2016 (B, argues the other way, BenchmarkTools.jl maintainers): the minimum is right for one quiet benchmark. That does not cover two designs timed one after the other under drifting load, which is this failure.
+
+**Tests.**
+- `tests/test_cl655_vrp_path_key.py`: 10 collected before; 13 collected and 13 passed after. The three new tests fail on HEAD's gate (3 failed).
+- Focused (`tools/suite_time.py focused --run` on the three changed paths): 13 collected, 13 passed.
+- The CL-655 gate on the build: GREEN on I1-I6, decision D1_shipped, paired interval 0.301-0.346.
+
+**Learn (step 23).** The I3 miss is R4 step 2 read too narrowly. The test's docstring names I3 as a timing verdict, but the digest body was not then read field by field against it. The plant run under load caught it.
+
+RULINGS: none yet. One provisional, R-CL859-1, goes to amos-assistant, self-resolved to the status quo by the pre-registered outcome rule: which rule decides D2 against D1. (P) the point rule, as built; (I) the interval rule as pre-registered, accepting J3's miss; (I+) the interval rule with 31 pairs (order statistics 10 and 22), pre-registered and re-run before adoption. Recommended: (I+). A wrong pick changes shipped code and a miss does not, and the J3 widths (median 0.115 quiet) are the measured cure. No line, scenario or threshold of CL-655 moves under any option.
+
+FILES. `scripts/mc_cl655_vrp_path_key.py` (`run`, `_paired_overhead`, `median_interval`, `decide`), `tests/test_cl655_vrp_path_key.py`, `research/R-CL859-timing-verdict.md` and `research/R-CL859-gate/mc_cl859_run1_5febc1b1.json` are at 442dc8eb. `scripts/mc_cl859_timing_rule.py` is at 5febc1b1. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: R-CL859-1 waits on amos-assistant for the decision rule between P, I and I+, and the gate decides on the point ratio until then — `RULING CL-859`
