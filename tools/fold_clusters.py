@@ -2607,7 +2607,7 @@ CLUSTERS = (
     Cluster(
         key="F260-TURNOVER-TABLE-STALE",
         mechanism="the families' a-priori turnover table is measured once and never re-measured or dated",
-        rows=("955",),
+        rows=("955", "965"),
         founded_on=("955",),
         files=("scripts/loop_background.py", "scripts/loop_kk_queue.py"),
         tier=3,

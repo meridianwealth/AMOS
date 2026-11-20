@@ -2567,6 +2567,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruling's unmodelled input is now measured (maker 40.0 bps on this
     # account) and its re-ask has no row of its own (R-CL803-2, F206)
     "CL-964": "K09",
+    # CL-NEW (F260, CL-955 step 1): TURNOVER mixes run starts (addendum 99)
+    # and flips (2026-09-01); F254 halves the run-start ones at kk_queue and
+    # first_pass
+    "CL-965": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
