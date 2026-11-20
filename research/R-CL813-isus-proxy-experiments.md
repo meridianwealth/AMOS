@@ -470,3 +470,33 @@ moves materially between "returns on SPY USD" and "returns on the route".
 This would apply in a world where its score were positive, because today the
 member is excluded. Materiality is carried from E4: a 0.10 move in the
 member's mean lower-tail correlation, or a sign change in its contribution.
+
+### 10.1 Step 1b — (H) broken alone, on the code and the stores (its own commit)
+
+**The break as written above is REFUTED by the consumer's code.** The held
+book has exactly one decision consumer: `judge.g4_correlation_to_book`
+(`adaptive_apex/research/judge.py:289`, called from `scripts/
+loop_background.py` through `load_held_book`; `scripts/calibration_run.py`
+reads it too). Its docstring: *"Mean lower-tail correlation to the held book,
+running-score weighted."* The weight multiplies a per-member CORRELATION, and
+a member's returns enter only through that correlation, which is centred and
+quantile-based. No expected return is ever formed from weight × returns, so
+the drift gap between SPY and the route (−1.3% to −2.2%/yr) has no term to
+enter. Under (H), weight and returns standing on different series is
+coherent by construction: the score says how much the member COUNTS, and the
+US-close returns say how it CO-MOVES.
+
+**What (H) does move, measured on the stores (E4's record, derived from
+data):** nothing in the book's co-movement input, because that stays on
+SPY.US. What moves is the weight. Re-based, BH-ISUS-001's score is −0.251
+on the route against −0.817 published. Both are negative, so it stays
+excluded. Had it been positive, its tail correlation to the five members
+would have read on SPY USD (mean of the five raw tail correlations 0.433),
+not on the route (0.317). That is a −0.116 gap, beyond the 0.10 line,
+which is exactly what (G) avoids. **The one real break of (H) is the
+sign-flip risk it inherits from (C).** At short horizons, membership follows
+the route's score, which is noisy (se about 1.07 on 58 points, per the shadow
+row). That is a property of scoring any held position on a short window, not
+of (H), and it bears equally on (A) and (B), with their larger errors on top.
+
+**(H) survives step 1b.**
