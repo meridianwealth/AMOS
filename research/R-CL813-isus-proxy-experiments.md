@@ -791,3 +791,31 @@ cite it.
 **Unchanged:** 200 worlds of 2,343 days; φ 0.5 with a 0.3 sensitivity run;
 S1, S2 and S3 with every line in section 11; and what is withdrawn if an arm
 fails (section 13).
+
+## 16. Step 4 results — fresh, against the pre-registration at f7bea4e7
+
+*Gate `scripts/mc_cl813_split_by_purpose_fresh.py`, blob `d93c36c8`, commit
+b1052700 (alone, after the pre-registration f7bea4e7, not edited since).
+Run with `--prereg-sha f7bea4e7c3c2…`. Record:
+`artifacts/mc_cl813_split_by_purpose/fresh_f7bea4e7.json`. Instruments
+GREEN: 12 of 12 plants alarmed, 0 of 12 twins. Seeds 23, 29 and
+int(f7bea4e7, 16) = **4156466407**. **Correction:** the gate commit's message
+(b1052700) printed the fresh seed as 4156482791, an arithmetic slip in the
+MESSAGE only. The gate computes the seed from the sha, and the record
+carries 4156466407.*
+
+| Arm (line unchanged) | φ = 0.5, seeds 23 / 29 / 4156466407 | φ = 0.3 | Verdict |
+|---|---|---|---|
+| S1: route error below SPY GBP's at 60 and 250 bars for σ_r ≤ 0.26% | at σ_r 0.26%: 60 bars route **0.22-0.23** against SPY GBP 0.64-0.67; 250 bars **0.056-0.057** against 0.32-0.33. Sign disagreement at 60: route **3.7-4.2%** against 14.7-15.6%. Met at every σ_r up to 0.26% on every seed | 60: 0.24-0.25 against 0.65-0.68; 250: 0.062-0.063 against 0.31-0.33 | **MET** |
+| S2: flags at least 90% at 0.64%, at most 10% at 0 | **100%** / **2.5-5.5%** | 100% / 3-6% | **MET** |
+| S3: proxy tail error at least 0.05 below the route's | route 0.173-0.183 against proxy 0.109-0.115; margin **0.071 / 0.063 / 0.068** | margin 0.082-0.088 | **MET** |
+
+**Step 4 is MET on a self-contained gate and seeds never run before.** The
+recommendation, (H), stands as restated in section 12. Declared again: the
+world was SEEN before this pre-registration (section 15); the seeds were not.
+
+**Agreement (step 4, fresh):** the three legs agree on (H). Code and stores
+(E1'-E4, the Lo test), this simulation (and its two earlier runs, sections
+11.3 and 14) and the full-text literature all agree, except on tail
+correlation under asynchrony, where the literature is silent and our
+measurement and simulation stand alone.
