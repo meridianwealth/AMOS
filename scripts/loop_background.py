@@ -2159,6 +2159,40 @@ JUDGED_OBJECT = "station"
 
 
 @_lr.journaled_judge(lambda: _record())
+def _registration_record(batch_id, run_on, family, inst_key, interval,
+                         window_dates, bars_per_year, pool_trials_before):
+    """F24 / CL-99: write the batch's §18 registration row beside the pool.
+
+    `window_dates` is the batch's labelled window, the same dates the judge
+    cuts. The held-out count is read from the cut of those dates alone, so no
+    return is looked at. A window the boundary cannot cut writes nothing here
+    and the caller raises where it always did. Returns the row, or None.
+    """
+    try:
+        from adaptive_apex.research import family_mechanism as _fm
+        from adaptive_apex.research import registration_record as _rr
+        cut = boundary_for_dated([(d, 0.0) for d in window_dates]).index
+        try:
+            mech, mech_version = _fm.mechanism_of(family)
+            mech_note = ""
+        except _fm.MechanismMisuse as exc:
+            mech, mech_version, mech_note = None, _fm.MECHANISM_VERSION, str(exc)
+        row = _rr.build(
+            trial_id=batch_id, registered_on=run_on, family=family,
+            instrument_bar_size=f"{inst_key} {interval}",
+            planned_holdout_bars=len(window_dates) - cut,
+            bars_per_year=int(bars_per_year),
+            pool_trials_before=int(pool_trials_before),
+            mechanism=mech, mechanism_version=mech_version,
+            mechanism_note=mech_note)
+        _rr.append(_rr.beside_pool(POOL), row)
+        return row
+    except Exception as exc:                            # noqa: BLE001
+        log(f"  registration record NOT written for {batch_id}: "
+            f"{type(exc).__name__}: {exc}")
+        return None
+
+
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
@@ -2289,6 +2323,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    "faces the full judge; registered before any holdout "
                    "statistic was computed" + _data_note),
             held_out_batch_id=batch_id, regime_label=held_label))
+        # F24 / CL-99: ARCH-06 §18's four registration fields, written WITH
+        # the registration and before any holdout statistic exists. It
+        # records and never refuses: a failure is logged and the batch is
+        # judged exactly as before. The count is the pool BEFORE this batch.
+        _registration_record(batch_id, run_on, family, inst_key, interval,
+                             _win, bars_per_year, len(pool_ids))
         pool_ids.add(batch_id)
 
     # CL-671 (F17): the version in force WITH this cell's scope, never a ruled
