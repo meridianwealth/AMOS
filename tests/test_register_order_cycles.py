@@ -65,8 +65,12 @@ def test_a_cycle_between_cells_that_OPEN_with_a_not_blocked_literal_is_named():
     """The L28 and L32 shape of 2026-11-20: both cells said nothing blocks the
     row and then named the other. `ready` lets both into the frontier, so the
     fallback never fires and nothing was ever printed."""
-    rows = _rows(("L28", "OPEN", "nothing blocks it. Named and NOT done: L32"),
-                 ("L32", "OPEN", "nothing. See L28"))
+    # Reworded 2026-11-20 (R-CL902-2 option D, ratified, ledger 6d451fde): a
+    # not-blocked cell DECLARES a blocker only with the token, so the knot is
+    # written with it. The prose pair of 2026-11-20 is now no knot at all:
+    # `test_a_PROSE_mention_pair_in_not_blocked_cells_is_NO_cycle_under_D`.
+    rows = _rows(("L28", "OPEN", "nothing blocks it. BLOCKED-BY: L32."),
+                 ("L32", "OPEN", "nothing. BLOCKED-BY: L28."))
     assert all(r.startable for r in rows)
     assert _paths(rows) == [["L28", "L32"]]
 
@@ -135,8 +139,8 @@ def test_an_EMPTY_frontier_is_always_a_declared_cycle():
 
 
 def test_the_message_says_who_waits_on_whom_and_what_to_do():
-    rows = _rows(("L28", "OPEN", "nothing. See L32"),
-                 ("L32", "OPEN", "nothing. See L28"))
+    rows = _rows(("L28", "OPEN", "nothing. BLOCKED-BY: L32."),
+                 ("L32", "OPEN", "nothing. BLOCKED-BY: L28."))
     text = "\n".join(RO.cycle_lines(RO.declared_cycles(rows)))
     assert "L28 -> L32 -> L28" in text
     assert "Blocked on" in text
@@ -220,7 +224,8 @@ def test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_reads_red(
     text = REGISTER.read_bytes().decode("utf-8")
     a, b = _two_free_live_rows(text)
     planted = _append_to_blocked_cell(
-        _append_to_blocked_cell(text, a, f" see {b}"), b, f" see {a}")
+        _append_to_blocked_cell(text, a, f" BLOCKED-BY: {b}."), b,
+        f" BLOCKED-BY: {a}.")   # the token: a mention declares nothing (D)
     p = tmp_path / "open-items.md"
     p.write_bytes(planted.encode("utf-8"))
     rows = RO.parse(p)[2]
@@ -239,7 +244,8 @@ def test_LIVE_BYTES_TWIN_one_planted_name_is_no_cycle_and_reads_ok(
     before = _paths(RO._parse_lines(
         [x for x, _e in RO.split_lines(text)])[2])
     p = tmp_path / "open-items.md"
-    p.write_bytes(_append_to_blocked_cell(text, a, f" see {b}").encode("utf-8"))
+    p.write_bytes(_append_to_blocked_cell(text, a, f" BLOCKED-BY: {b}.")
+                  .encode("utf-8"))
     assert _paths(RO.parse(p)[2]) == before, "one name must add no cycle"
     assert RO.write_column(p, lock=tmp_path / "door.md.lock") == 0
     capsys.readouterr()
@@ -286,7 +292,8 @@ def random_register(rng, n=14, edges=12, settled=0.2, startable=0.5):
     for s in seqs:
         words = " and ".join(sorted(named[s]))
         if rng.random() < startable or not words:
-            cell = ("nothing. See " + words) if words else "nothing"
+            # a not-blocked cell declares with the token (R-CL902-2, D)
+            cell = ("nothing. BLOCKED-BY: " + words + ".") if words else "nothing"
         else:
             cell = words
         specs.append((s, "BUILT" if rng.random() < settled else "OPEN", cell))
@@ -311,3 +318,15 @@ def test_the_knots_match_plain_reachability_on_random_registers(seed):
         seen_knot += bool(cycles)
         seen_clean += not cycles
     assert seen_knot >= 30 and seen_clean >= 30, (seen_knot, seen_clean)
+
+
+def test_a_PROSE_mention_pair_in_not_blocked_cells_is_NO_cycle_under_D():
+    """The L28 and L32 bytes of 2026-11-20: both cells opened "nothing" and
+    named the other in prose. Under the ratified rule (R-CL902-2 option D,
+    ledger 6d451fde) a not-blocked cell's prose declares nothing, so there is
+    no edge, no knot, and the order test has nothing to fail on."""
+    rows = _rows(("L28", "OPEN", "nothing blocks it. Named and NOT done: L32"),
+                 ("L32", "OPEN", "nothing. See L28"))
+    assert RO.declared_cycles(rows) == []
+    _by, _b, live, _u = RO.analyse(rows)
+    assert live["L28"] == set() and live["L32"] == set()

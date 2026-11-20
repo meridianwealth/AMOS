@@ -80,8 +80,11 @@ TOKEN = "BLOCKED-BY:"
 _TOKEN_RE = re.compile(re.escape(TOKEN) + r"([^.;]*)")
 _FIRST_SENTENCE_RE = re.compile(r"^(.*?)(?:\.\s|\.$|$)", re.S)
 
-_ORIG_BLOCKERS = RO.blockers_of
-_ORIG_READY = RO.ready
+#: T, FROZEN as the tool read before D was built (F242, 2026-11-20): the shipped tool now
+#: applies D, so today's rule is the gate's frozen copy, not the module's.
+from scripts.mc_f242_order_rule import _today_blockers as _ORIG_BLOCKERS  # noqa: E402
+from scripts.mc_f242_order_rule import _today_ready as _ORIG_READY  # noqa: E402
+_SHIPPED = (RO.blockers_of, RO.ready)
 
 
 def _ids_in(text, row, by_seq, seq_of_id):
@@ -128,7 +131,7 @@ def rule(option):
     try:
         yield
     finally:
-        RO.blockers_of, RO.ready = _ORIG_BLOCKERS, _ORIG_READY
+        RO.blockers_of, RO.ready = _SHIPPED
 
 
 def rows_of(text):

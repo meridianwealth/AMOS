@@ -58,6 +58,15 @@ blocked by something they never name — 20 of 61 when this was written. Those
 are undeclared dependencies, and the honest position is that the order cannot
 see them.
 
+**WHAT A CELL DECLARES (R-CL902-2 option D, RATIFIED by Hussain 2026-11-20,
+ledger 6d451fde; `research/R-F242-order-rule-ask.md`).** A `Blocked on` cell
+that opens with a not-blocked literal ("nothing", "none", a dash) declares no
+blocker by its prose: a row it names is a MENTION. A cell that does not is
+read whole, every row it names. In either, the rows after `BLOCKED-BY:` (to
+the next `;` or `.`) are declared. Before this, every row named anywhere was
+a blocker while `ready` let a not-blocked row start; on the live register all
+five such names were mentions, and they held Order positions 1 to 5.
+
 **It NAMES a declared cycle and does not resolve one** (F242 / CL-902,
 2026-11-20). Rows whose `Blocked on` cells name each other cannot each come
 after their blocker. `declared_cycles` finds every such knot among the live
@@ -202,8 +211,54 @@ def parse(path: pathlib.Path = DEFAULT_REGISTER):
     return lines, header, rows, idx
 
 
+#: The token that DECLARES a blocker in any cell (R-CL902-2, option D, RATIFIED
+#: by Hussain 2026-11-20, ledger 6d451fde): the ids after it, up to the next
+#: `;` or `.`, are declared blockers.
+TOKEN = "BLOCKED-BY:"
+_TOKEN_RE = re.compile(re.escape(TOKEN) + r"([^.;]*)")
+
+
+def _named_in(text: str, row: Row, by_seq, seq_of_id) -> set:
+    """Every row a piece of cell text names by its Seq or its qualified id."""
+    out = set()
+    for tok in _SEQ_RE.findall(text):
+        if tok in by_seq and tok != row.seq:
+            out.add(tok)
+    for tok in _ID_RE.findall(text):
+        s = seq_of_id.get(tok)
+        if s and s != row.seq:
+            out.add(s)
+    return out
+
+
 def blockers_of(row: Row, by_seq, seq_of_id) -> set:
-    """The rows this row DECLARES as holding it. Declared, not inferred."""
+    """The rows this row DECLARES as holding it. Declared, not inferred.
+
+    The rule RATIFIED as R-CL902-2 option D (Hussain, 2026-11-20, ledger
+    6d451fde; `research/R-F242-order-rule-ask.md`):
+
+      * a cell that opens with a not-blocked literal ("nothing", "none", a
+        dash) declares NO blocker by its prose: a row it names is a mention;
+      * a cell that does not is read as before: every row it names;
+      * in EITHER kind of cell, the rows named after `TOKEN` are declared.
+
+    Before this, every row named anywhere in the cell was a blocker while
+    `ready` let a not-blocked cell's row start: two owners disagreeing (CL-902).
+    On the live register all five such names were mentions, and they held
+    Order positions 1 to 5.
+    """
+    cell = row.get("Blocked on", "")
+    out = set()
+    for m in _TOKEN_RE.finditer(cell):
+        out |= _named_in(m.group(1), row, by_seq, seq_of_id)
+    if not row.startable:
+        out |= _named_in(cell, row, by_seq, seq_of_id)
+    return out
+
+
+def _blockers_of_superseded(row: Row, by_seq, seq_of_id) -> set:
+    """The rule before R-CL902-2, kept for the record and never called: every
+    row named anywhere in the cell."""
     out = set()
     cell = row.get("Blocked on", "")
     for tok in _SEQ_RE.findall(cell):
@@ -235,14 +290,20 @@ def analyse(rows):
 
 
 def ready(row: Row, live_blockers) -> bool:
-    """Can this row start? Its own declaration, or every named blocker settled.
+    """Can this row start? When every row it DECLARES as a blocker is settled.
 
-    The second clause is the one that earns this tool its place: a row blocked
-    on work that has since FINISHED still reads BLOCKED, and nothing tells
-    anybody otherwise. Six of 61 live rows were in that state when this was
-    written.
+    The clause that earns this tool its place: a row blocked on work that has
+    since FINISHED still reads BLOCKED, and nothing tells anybody otherwise.
+    Six of 61 live rows were in that state when this was written.
+
+    Corrected 2026-11-20 (R-CL902-2 option D, ratified, ledger 6d451fde). This
+    used to read *"return row.startable or not live_blockers.get(row.seq)"*,
+    so a row whose cell opened "nothing" was ready even while `blockers_of`
+    declared a live row for it. The literal now decides what a cell DECLARES
+    (`blockers_of`), so a not-blocked cell with no `TOKEN` declares nothing and
+    is ready by this one test, and a `TOKEN` in it holds the row.
     """
-    return row.startable or not live_blockers.get(row.seq)
+    return not live_blockers.get(row.seq)
 
 
 class Cycle(collections.namedtuple("Cycle", "path members")):

@@ -55,7 +55,30 @@ P_BLOCKED_REAL = 0.5
 N_REGISTERS = 2000
 TIERS, WORKSTREAMS = (1, 2, 3), tuple(f"ws{i}" for i in range(6))
 
-_ORIG_BLOCKERS, _ORIG_READY = RO.blockers_of, RO.ready
+def _today_blockers(row, by_seq, seq_of_id):
+    """T, FROZEN as `tools/register_order.py` `blockers_of` read before D was built (F242, 2026-11-20): every
+    Seq or id anywhere in the cell. Carried here because the shipped tool now applies D, and a T read from
+    it would silently be D (the gate's records at 4299e78c stand on this rule)."""
+    out = set()
+    cell = row.get("Blocked on", "")
+    for tok in RO._SEQ_RE.findall(cell):
+        if tok in by_seq and tok != row.seq:
+            out.add(tok)
+    for tok in RO._ID_RE.findall(cell):
+        s = seq_of_id.get(tok)
+        if s and s != row.seq:
+            out.add(s)
+    return out
+
+
+def _today_ready(row, live_blockers):
+    """T's `ready`, FROZEN as shipped before D: its own literal, or no live named row."""
+    return row.startable or not live_blockers.get(row.seq)
+
+
+_ORIG_BLOCKERS, _ORIG_READY = _today_blockers, _today_ready
+#: what the shipped tool carries, restored after every scoring, whatever rule it applies
+_SHIPPED = (RO.blockers_of, RO.ready)
 
 
 def _token_ids(row, by_seq, seq_of_id):
@@ -99,7 +122,7 @@ def rule(option, plant):
     try:
         yield
     finally:
-        RO.blockers_of, RO.ready = _ORIG_BLOCKERS, _ORIG_READY
+        RO.blockers_of, RO.ready = _SHIPPED
 
 
 def draw_register(rng, q):
