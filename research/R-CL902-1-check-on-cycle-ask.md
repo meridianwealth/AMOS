@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F242-REGISTER-ORDER-ST
 
 **Nothing is changed by this note.** `tools/register_order.py` and every register cell stay as they are until he rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 0. The question
 
@@ -132,3 +132,35 @@ Two options came out of step 2 and are broken here BEFORE any recommendation nam
 **vi, ii with an opt-in strict flag.**
 - *What it gets right.* Every consumer today reads the default, so on our stores it is ii exactly. A future exit-only consumer (ii's one named break) can opt in, as tsort's `-w` lets it.
 - *Where it breaks.* (a) A flag with no consumer: nothing passes `--strict` today, and step 1's grep found no exit-only reader to give it to. (b) A future consumer that reads only the exit code but does not know to pass the flag is in ii's position anyway. So vi buys the exit-only reader's protection only for a reader who already knows about cycles.
+
+## 4. Step 3: the options refined, and the recommendation
+
+**What the six options come to, on our stores and against the sources.**
+
+| | Cycle still reds the suite? | Pin red with a current column (wrong remedy) | F46 refuses a correct fix | Column frozen while a cycle stands | An exit-only reader told | Verdict |
+|---|---|---|---|---|---|---|
+| i (as built) | yes, 3 tests | yes | yes | no | yes | breaks (a), (b) |
+| ii | yes, 2 tests, rows named | no | no | no | no, printed only | one named limit |
+| iii | yes, 3 tests | yes, and its remedy is refused | yes | **yes, 39.8 h on the record** | yes | worst |
+| iv | identical to i on every world measured | | | | | is i |
+| v | yes, 3 tests | yes (pin tests `== 0`) | yes (F46 tests `!= 0`) | no | yes, with its own code | is i on today's consumers |
+| vi | yes, 2 tests | no | no | no | only if it passes `--strict` | ii plus an unused flag |
+
+**Refinement.** The question in step 0 was "should `--check` read red on a cycle". The stores reframe it: a cycle ALREADY reads red, in every option, through the order test and the live no-cycle test, each naming the rows (94 of 94 cycle commits). What the options actually decide is whether the COLUMN check's exit code carries that second question too. Step 2's check tools (git diff, GNU diff, Black, Terraform, read twice) each give one question one code; POSIX's rationale names the cost of folding two: *"applications cannot distinguish, from the exit status, errors caused by cycles from other errors"*. On our stores that cost is concrete: the pin reads the 1 as stale and prescribes `--write`, which cures nothing, and the fold tool refuses correct work.
+
+The other way (Kudrjavets and others, read twice: warnings are ignored) is answered by the stores, not set aside: under ii a cycle is never only a warning, because two tests fail on it. If the order test or the live no-cycle test were ever removed, that answer would go, and the recommendation with it; that is why the recommendation names them as the condition.
+
+**RECOMMENDATION: A = ii.** `--check`'s exit answers one question, is the stored column the computed order; on a declared cycle it still PRINTS the `CYCLE:` lines and the rows, and exits 0 when the column is current. The cycle's red lives in the two tests that already carry it. Reason: on our stores it is the only option under which no consumer of the exit is misled or refuses correct work (step 1 and its continuation), it keeps the column regenerable through a cycle (against iii), and it is the check-tool convention the sources read twice agree on. Its named limit: a future reader of `--check`'s exit ALONE is not told of a cycle; none exists today (step 1's grep).
+
+Then, in order: **B = vi** (ii plus an opt-in `--strict`; worth it only if an exit-only consumer is ever named, and then that consumer should pass it), **C = i as built** (in force today; correct about the cycle, wrong for the pin and F46), **D = v** (honest code, but every consumer reads it as i). iii and iv are not offered: iii freezes the whole column and forbids the pin's own remedy, and iv is i.
+
+**What adopting A would change, stated now so the ruling is on the change itself.** One clause in `check_column` (the exit ignores `knots`; the lines are still printed). `tests/test_register_order_cycles.py` `test_check_reads_RED_on_a_cycle_and_prints_it` and the LIVE-BYTES plant `test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_reads_red` would assert 0 with the cycle printed: these are pins of the provisional itself, written at 89ef7ccc, so changing them on a ruling is the ruling's act, not an S1 regression. The docstrings of the module, `check_column` and `_say_cycles` would say where a cycle reads red. Nothing in the order test, the live no-cycle test or the anti-drift pin changes.
+
+**Break-test of A before adopting it (build-method's seven items).**
+- *Reused holdout.* The history (874 and 877 commits) was read once in step 1 and is not re-scored for the recommendation; the gate in step 4 runs on worlds it draws itself.
+- *Hindsight labels.* The L28/L32 episode is known to be a cycle by construction; it is reported as a replay, and the planted cycle on live bytes carries the forward evidence.
+- *Small N per cell.* One cycle episode in 877 commits. Nothing here estimates a rate from it; the claims are structural (which consumer reads which code), and the gate must show them on many drawn registers.
+- *Uncounted trials.* Six options, all reported; none dropped after measuring.
+- *Cost differences.* None: no money path.
+- *A settled ruling it re-opens.* R-CL902-2 option D (RATIFIED, ledger 6d451fde) decides what a cell DECLARES; A leaves it untouched. R-CL902-1 itself is a provisional, sent back, not ruled.
+- *An existing module it duplicates.* None; A removes a clause.
