@@ -5,9 +5,9 @@ batch B-7, Hussain 2026-11-19 "yes", held by the build order). No build, no clai
 moves. The earlier note of this cluster is `research/R-F85-drift-statistic.md` (A7, CL-711); it is read
 and not redone.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1.)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2.)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -269,3 +269,65 @@ says no matched-venue equity quote exists while the store holds delayed US quote
 rules a realtime feed: an unbuilt intent meeting a ruling dated before the feed was chosen. And the
 drift reader's label says "read as the median" for points the registry's own text says are Roll
 estimates, ticks and means: an assumption the registry's own provenance overturns.
+
+## 11. CL-741, step 2 of the four steps — research at each break (2026-11-20, session A9)
+
+Two research legs, run 2026-11-20. **How every quote reached this note:** through a fetch tool whose
+own model returns quotes in fragments of about 125 characters, and PDFs through a text proxy. No quote
+was checked by eye against its page; table figures are as that chain transcribed them. A source read
+only as an abstract, or not obtained, is listed NOT USED and nothing rests on it. **Hyndman & Fan (1996),
+graded A in `R-F85-drift-statistic.md`, could NOT be read in full text in this run and is NOT USED
+here**; nothing in this section rests on it.
+
+| Grade | Source, depth | Finding, in its words | Scope: what it does not cover |
+|---|---|---|---|
+| A | Roll (1984), *J. Finance* 39(4); FULL TEXT (OCR of a scan) | p. 1129: *"First, note that s is not necessarily the quoted spread."* p. 1134: *"This is an estimate of the average effective spread and should be smaller than the quoted spread"*. p. 1133: weekly estimates *"are about six times as large on average as those derived from daily data"* | US daily and weekly returns, 1963 to 1982. No intraday bars, no FX |
+| A | Corwin & Schultz, 2009 NBER draft of the *J. Finance* 2012 paper; FULL TEXT of the draft | Table 1 Panel B, 911,719 stock-months: quoted spread median 0.0178, p90 0.0760; Roll median 0.0127 with negative estimates set to zero, 0.0275 with them dropped. *"positive monthly serial correlation estimates occur for 37.6% of the stock months"*. Table 3: Roll mean error +0.0006, mean absolute error 0.0174 | US stocks 1993 to 2005, monthly from daily data. Percentiles are ACROSS stock-months, not inside one sample. Draft, not the published tables |
+| A | Hasbrouck (2009), *J. Finance* 64(3); FULL TEXT | *"The moment estimate is feasible, however, only if the first-order sample autocovariance is negative."* On a large active issue: *"No approach using daily trade data is likely to achieve a precise estimate of such a magnitude."* | About 300 US firms a year, annual estimates from daily closes |
+| A | Abdi & Ranaldo, April 2017 working paper of the *RFS* 2017 paper; FULL TEXT of the working paper | Table III: effective spread mean 0.82%, Roll mean 1.50%, correlation 0.454 | US stocks 2003 to 2015, monthly. Working-paper version |
+| A | Goyenko, Holden & Trzcinka (2009), *JFE* 92(2); FULL TEXT of the body. **Argues the other way** | *"We can safely assert that the literature has generally not been mistaken in the assumption that liquidity proxies measure liquidity."* And its own limit: *"Roll and Gibbs do well in many cases, but they are not consistent: they have periods of much lower correlation (1997–2000) and subsamples that are much lower (large cap stocks and low effective spread stocks)"* | Pooled research use, monthly and annual. Tests no per-instrument tolerance |
+| A | Mancini, Ranaldo & Wrampelmeyer, August 2009 draft of the *J. Finance* 2013 paper; FULL TEXT of the draft | Table 2: quoted spread, bps, mean and median across 488 days: EUR/USD 1.09 and 0.96, USD/CHF 2.60 and 2.21, GBP/USD 4.38 and 2.82 | EBS interdealer, 2007 to 2008. Across days, not inside a sample. Draft |
+| A | JCGM 200:2012 (the VIM), entries 2.46 and 2.41; FULL TEXT. A standard, not an empirical finding | 2.46: *"comparability of measurement results, for quantities of a given kind,"* ... *"that are metrologically traceable to the same reference"*. 2.41: the chain is *"documented"* | Defines a term. Says nothing of what a monitor should do when the kind is unrecorded; mapping "median, p90, model estimate" onto "kind" is our analogy |
+| A | Saltzer & Schroeder (1975), *Proc. IEEE* 63(9), fail-safe defaults; FULL TEXT | A mistake in a permission-based mechanism *"tends to fail by refusing permission"*, *"a safe situation, since it will be quickly detected."* The opposite *"may go unnoticed in normal use."* | Access control. Its reason refusal is safe is that it is NOTICED |
+| A | Molinari (2020), "Microeconometrics with Partial Identification", arXiv 2004.11751; FULL TEXT of sections 1.1 to 2.3 | *"the objective is to make transparent the relative role played by the data and the assumptions in shaping the inference that one draws"*. And the limit: *"the data alone are silent on the sign of the ATE"* | Econometric identification, not monitoring |
+| A | Geifman & El-Yaniv (2017), "Selective Classification for Deep Neural Networks", arXiv 1705.08500; FULL TEXT. **Argues the other way** | *"Clearly, the risk of a selective classifier can be traded-off for coverage."* | Classifiers. Abstaining has a cost in coverage; it is never free |
+| A | Michels et al. (2025), "Alarm fatigue in healthcare: a scoping review", *BMC Nursing* 24:664; FULL TEXT (first 100,000 of 115,084 characters) | *"A high frequency of false alarms creates distrust in the alarm system"* ... *"eventually leading to disregard of the alarm"* | Bedside alarms with human responders; qualitative |
+| B | Beyer et al., *Site Reliability Engineering* (2016), ch. 6 and ch. 10; FULL TEXT. Google sells cloud services | *"Every page should be actionable."* And: *"Borgmon allows engineers to write smarter alerting rules by using the collection failure itself as a signal."* | One vendor's practice, no measurement |
+
+NOT USED (abstract only, unreadable or not obtained): Hyndman & Fan (1996); Harris (1990); McInish &
+Wood (1992); Chordia, Roll & Subrahmanyam (2001); Leamer (1983); Manski (any primary); Parasuraman &
+Riley (1997); Chow (1970); El-Yaniv & Wiener (2010). Fong, Holden & Trzcinka (2017) was read in full
+but one of its transcribed figures needs a spot-check, and nothing here rests on it.
+
+**What the sources say at each break, and where they stop.**
+
+- **Break a1 (unlike things compared).** 48 of the 56 undeclared points mention a Roll estimate. Roll's
+  own text says the figure is not the quoted spread and should sit below it, and it moves about
+  sixfold with the sampling interval. Corwin & Schultz's table puts the Roll median at 0.71 or 1.54 of
+  the quoted median depending only on how undefined estimates are handled (derived from data: Table 1
+  Panel B, 0.0127/0.0178 and 0.0275/0.0178). Either ratio is outside the reader's 25% tolerance. So
+  for a Roll point a DRIFT verdict can be true of nothing but the estimator. **Limit:** every Roll
+  validation read uses daily closes of US stocks; ours are Roll on intraday bars, and no source covers
+  that. The VIM's definition agrees by analogy only.
+- **Break a2 (the act names a statistic).** Nothing in the literature read speaks to it. It is a
+  finding about our reader's own text, and R-COST-CORRECTIONS already governs how a point is restated.
+- **Break a3 (a future undeclared p90).** No source gives a p90/median ratio INSIDE one instrument's
+  quote sample. Corwin & Schultz's 4.27 is across stock-months and is not that number. **Measured on
+  our store instead** (`data/health/ibkr_quote_spreads.jsonl` and the F81 fixture, read only): the
+  sample p90 over the sample median is 1.08, 1.12, 1.13, 1.16 (CHFZAR, n = 33, 59, 60, 12), 2.00
+  (EURUSD.FOREX, n = 29), 1.25 (AMD.US delayed, n = 17), and 1.00 twice (n = 3 and n = 5). Two of
+  eight are at or beyond the 25% tolerance. Eight samples; that is small and says so.
+- **Breaks b1 and b2 (refusing silences).** Saltzer & Schroeder's case for a refusing default rests on
+  the refusal being noticed. Measured on this tree: the two consumers act on DRIFT and ABSENT only
+  (`alerts/rules.py:536`, *"if status in ("DRIFT", "ABSENT")"*; `health/full_assurance.py:773`), so a
+  NOT_COMPARABLE is on the nightly line and raises nothing. As the reader stands, a refusal here is
+  the unnoticed kind. The selective-classification sources say the same from the other side: an
+  abstention is paid for in coverage. Google's text (B) treats an inability to evaluate as a signal
+  to raise.
+- **Both ways at once.** The bounds literature supports giving the verdict that holds under every
+  admissible assumption and reporting the rest as assumption-dependent, and records that such a rule
+  can end up saying nothing at all (Molinari). The alarm literature says a verdict that is often
+  wrong gets ignored. Neither literature covers a reference whose kind is unrecorded; **that case is
+  E, ours to measure**, and step 4 is where.
+
+**Not decided here.** Step 3 states the recommendation.
