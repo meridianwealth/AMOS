@@ -212,6 +212,34 @@ def _roster_read_on(folder: str) -> Optional[str]:
     return max(days) if days else None
 
 
+def restated_past(old, new, through: str) -> dict:
+    """What an accepted re-read moves in the PAST: on every month-end from the
+    later of the two horizons up to `through` (the held page's read day), the
+    names the held and the new roster disagree on. R-CL858-1 part (1),
+    PROVISIONAL under Hussain's direction of ledger 0766b79b
+    (research/R-CL858-1-roster-read.md, step 3): the reader still reads the
+    newest roster, which the research measured to be the better one (60
+    member-months unserved against 89); this row says what moved, so a figure
+    computed on the older roster can be found. A record, never a refusal."""
+    start = max(old.horizon, new.horizon)
+    days, names, worst = [], set(), 0
+    y, m = int(start[:4]), int(start[5:7])
+    while True:
+        nxt = date(y + (m == 12), m % 12 + 1, 1)
+        end = (nxt - timedelta(days=1)).isoformat()
+        if end > through:
+            break
+        diff = set(old.members_on(end)) ^ set(new.members_on(end))
+        if diff:
+            days.append(end)
+            names |= diff
+            worst = max(worst, len(diff))
+        y, m = nxt.year, nxt.month
+    return {"month_ends_moved": len(days), "first": days[0] if days else None,
+            "last": days[-1] if days else None, "max_names_moved": worst,
+            "names": sorted(names)[:60], "through": through}
+
+
 def refresh_roster(root: str, today: date, fetch: Callable[[str], str]) -> dict:
     """Re-read both pages when the held copy is older than the roster's
     maximum age; accept them only if they parse and reach no less far."""
@@ -237,6 +265,11 @@ def refresh_roster(root: str, today: date, fetch: Callable[[str], str]) -> dict:
                    f"reaches {old.horizon} to {old_last}. Refused, the held one stands")
             _record(root, {"kind": "roster_refused", "on": today.isoformat(), "why": why})
             return {"fetched": True, "accepted": False, "why": why}
+    if old is not None:
+        moved = restated_past(old, new, read_on or max(c.effective for c in old._changes))
+        if moved["month_ends_moved"]:
+            _record(root, dict(moved, kind="roster_restated", on=today.isoformat(),
+                               held_read_on=read_on))
     for page, text in texts.items():
         base = _page_file(page)
         _write(os.path.join(live, WIKI, base[:-len(".wikitext")] + f".{today.isoformat()}.wikitext"), text)
