@@ -288,3 +288,34 @@ The gate is `scripts/mc_cl949_cell_planning.py`. It will be written after this c
 ### Verdict rule, fixed now
 
 The recommendation stands if S1, S2 and S3 pass in all three seeds of the base world; each plant turns its named criterion RED in all three seeds; and T1, T2 and T3 pass. Any other outcome is written as it falls, and step 3's recommendation is re-read against it, not re-fitted. Nothing above is changed after the first scored run.
+
+## 4. Step 4b: results, as they fell
+
+Gate `scripts/mc_cl949_cell_planning.py`, committed alone at a4a525bc (blob f9b95ffe0d71b7cbc2444ada4b8c5fb02fd01919) after the pre-registration (d25873f7). One scored run, record `artifacts/cl949_cell_planning/step4_run1.json`. Nothing in section 4a was changed.
+
+**Pre-registered verdict: the recommendation does NOT stand as registered.** One plant failed to turn its criterion RED in one seed. Every criterion on the recommended option itself passed.
+
+| criterion | seed 9491 | seed 94912 | seed 202611201 (fresh) | result |
+|---|---|---|---|---|
+| S1 PF >= SQ + 0.10 (BASE) | 0.947 vs 0.640 | 0.936 vs 0.575 | 0.922 vs 0.472 | PASS |
+| S2 SQ reads testable <= 5% (BASE) | 0% | 0% | 0% | PASS |
+| S3 PF >= MED and ANY (BASE) | 0.947 vs 0.701, 0.471 | 0.936 vs 0.735, 0.474 | 0.922 vs 0.811, 0.667 | PASS |
+| P-HOMOG turns S1 RED | 0.903 vs 0.904 | 0.927 vs 0.887 | 0.942 vs 0.951 | RED in all three, as required |
+| P-BAR turns S4 RED (PF false-testable > 0.20) | 0.2415 | **0.19992** | 0.2530 | **RED in 2 of 3: FAILED as registered** |
+| P-UNIT turns S5 RED (missed on the six > 0.20) | 0.376 | 0.379 | 0.306 | RED in all three, as required |
+| T1 PF >= 0.80 and >= SQ + 0.10 (stores) | | | | PASS: 0.862 vs 0.617 |
+| T2 PF false-testable <= 0.20 (stores) | | | | PASS: 0.105 (138 of 1,318) |
+| T3 families disagree in >= 80% of cells | | | | PASS: 86 of 89 cells (96.6%) |
+
+Leg T read 30 of 30 fresh daily records (89 cells, 2,136 rows; no family raised an error). There, SQ again read every row cannot-test and missed all 818 truly testable rows. PF missed 156 of 818 (19.1%).
+
+**What failed, and what it means.** P-BAR's simulated 1h harm is milder than the harm measured on our stores. In seed 94912 PF's false-testable share was 499 of 2,496 = 0.19992, inside the 0.20 line by 0.00008, so the plant did not turn S4 red there. On our own 1h files step 1 F5 measured 177 of 306 = 0.578. The simulation's range for r ([1/30, 1], R-CL895-1 E1) spreads the 1h slowdown over all families. On the stores it falls hardest on the slow calendar families, which the uniform draw does not reproduce. **So the failure is in the plant's power, not in the option.** The gate cannot show the 1h guard is needed in every simulated world. The guard rests on F5's store measurement, which is direct.
+
+**Step 3's recommendation re-read against the result, not re-fitted.**
+- The per-family reading on daily bars is supported on every leg: S1, S3, T1 and T2.
+- Its advantage comes from the families differing, as P-HOMOG shows: with one rate, PF and SQ are within 0.01 to 0.04.
+- The run-start guard (part 1) is needed: P-UNIT's six families are missed 31% to 38% of the time without it.
+- The 1h part (no can-test reading off daily bars) rests on store evidence (F5: 0.578; F3: SQ 18 false at 1h). In the simulation PF's 1h false-testable share is 0.20 to 0.25, so harm is shown, not its size. In P-BAR, SQ's accuracy is higher than PF's in two seeds (0.835 against 0.793, 0.867 against 0.822). At 1h neither figure is a measurement of that bar size, which is the reason to withhold the mark rather than pick between them.
+- **The recommendation is unchanged: PF-S in PF-D's form, with its four parts.** The ask must say that the gate's verdict as registered is NOT STANDS, and why.
+
+**Agreement:** code, record and research agree that the per-cell reading was meant per family: `evaluate`'s docstring, addendum 99, addendum 665's "per strategy" key, and S3/S4. They agree that the shipped minimum makes it constant on daily bars (F2, T: 0 of 2,136 testable). They disagree on how much the 1h reading misleads: the stores say 58% false-testable, the simulation 20% to 25%. That disagreement is recorded rather than resolved. Only the stores are evidence about our 1h series.

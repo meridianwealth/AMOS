@@ -1,0 +1,1120 @@
+{
+ "leg_s": {
+  "runs": [
+   {
+    "cells_families_disagree": 0.9416666666666667,
+    "kind": "BASE",
+    "scored": {
+     "ANY": {
+      "FN": 8,
+      "FP": 1516,
+      "TN": 328,
+      "TP": 1028,
+      "accuracy": 0.4708333333333333,
+      "false_testable": 0.8221258134490239,
+      "missed": 0.007722007722007722,
+      "n": 2880,
+      "reads_testable": 0.8833333333333333
+     },
+     "MED": {
+      "FN": 528,
+      "FP": 332,
+      "TN": 1512,
+      "TP": 508,
+      "accuracy": 0.7013888888888888,
+      "false_testable": 0.18004338394793926,
+      "missed": 0.5096525096525096,
+      "n": 2880,
+      "reads_testable": 0.2916666666666667
+     },
+     "PF": {
+      "FN": 76,
+      "FP": 76,
+      "TN": 1768,
+      "TP": 960,
+      "accuracy": 0.9472222222222222,
+      "false_testable": 0.04121475054229935,
+      "missed": 0.07335907335907337,
+      "n": 2880,
+      "reads_testable": 0.3597222222222222
+     },
+     "SQ": {
+      "FN": 1036,
+      "FP": 0,
+      "TN": 1844,
+      "TP": 0,
+      "accuracy": 0.6402777777777777,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 9491
+   },
+   {
+    "cells_families_disagree": 0.375,
+    "kind": "P-HOMOG",
+    "scored": {
+     "ANY": {
+      "FN": 27,
+      "FP": 350,
+      "TN": 621,
+      "TP": 1882,
+      "accuracy": 0.8690972222222222,
+      "false_testable": 0.3604531410916581,
+      "missed": 0.014143530644316397,
+      "n": 2880,
+      "reads_testable": 0.775
+     },
+     "MED": {
+      "FN": 118,
+      "FP": 129,
+      "TN": 842,
+      "TP": 1791,
+      "accuracy": 0.9142361111111111,
+      "false_testable": 0.13285272914521112,
+      "missed": 0.061812467260345734,
+      "n": 2880,
+      "reads_testable": 0.6666666666666666
+     },
+     "PF": {
+      "FN": 150,
+      "FP": 128,
+      "TN": 843,
+      "TP": 1759,
+      "accuracy": 0.9034722222222222,
+      "false_testable": 0.13182286302780638,
+      "missed": 0.0785751702462022,
+      "n": 2880,
+      "reads_testable": 0.6552083333333333
+     },
+     "SQ": {
+      "FN": 253,
+      "FP": 24,
+      "TN": 947,
+      "TP": 1656,
+      "accuracy": 0.9038194444444444,
+      "false_testable": 0.024716786817713696,
+      "missed": 0.13253012048192772,
+      "n": 2880,
+      "reads_testable": 0.5833333333333334
+     }
+    },
+    "seed": 9491
+   },
+   {
+    "PF_S_at_1h": "no can-test reading off daily bars: vacuous",
+    "cells_families_disagree": 0.8333333333333334,
+    "kind": "P-BAR",
+    "scored": {
+     "ANY": {
+      "FN": 0,
+      "FP": 1998,
+      "TN": 408,
+      "TP": 474,
+      "accuracy": 0.30625,
+      "false_testable": 0.830423940149626,
+      "missed": 0.0,
+      "n": 2880,
+      "reads_testable": 0.8583333333333333
+     },
+     "MED": {
+      "FN": 117,
+      "FP": 795,
+      "TN": 1611,
+      "TP": 357,
+      "accuracy": 0.6833333333333333,
+      "false_testable": 0.33042394014962595,
+      "missed": 0.2468354430379747,
+      "n": 2880,
+      "reads_testable": 0.4
+     },
+     "PF": {
+      "FN": 15,
+      "FP": 581,
+      "TN": 1825,
+      "TP": 459,
+      "accuracy": 0.7930555555555555,
+      "false_testable": 0.24147963424771404,
+      "missed": 0.03164556962025317,
+      "n": 2880,
+      "reads_testable": 0.3611111111111111
+     },
+     "SQ": {
+      "FN": 474,
+      "FP": 0,
+      "TN": 2406,
+      "TP": 0,
+      "accuracy": 0.8354166666666667,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 9491
+   },
+   {
+    "PF_S_guard_on_unit_families": "no reading (guard): vacuous",
+    "PF_on_unit_families": {
+     "FN": 62,
+     "FP": 0,
+     "TN": 555,
+     "TP": 103,
+     "accuracy": 0.9138888888888889,
+     "false_testable": 0.0,
+     "missed": 0.37575757575757573,
+     "n": 720,
+     "reads_testable": 0.14305555555555555
+    },
+    "cells_families_disagree": 0.9333333333333333,
+    "kind": "P-UNIT",
+    "scored": {
+     "ANY": {
+      "FN": 9,
+      "FP": 1240,
+      "TN": 303,
+      "TP": 1328,
+      "accuracy": 0.5663194444444445,
+      "false_testable": 0.8036292935839274,
+      "missed": 0.006731488406881077,
+      "n": 2880,
+      "reads_testable": 0.8916666666666667
+     },
+     "MED": {
+      "FN": 314,
+      "FP": 441,
+      "TN": 1102,
+      "TP": 1023,
+      "accuracy": 0.7378472222222222,
+      "false_testable": 0.2858068697342839,
+      "missed": 0.23485415108451757,
+      "n": 2880,
+      "reads_testable": 0.5083333333333333
+     },
+     "PF": {
+      "FN": 146,
+      "FP": 71,
+      "TN": 1472,
+      "TP": 1191,
+      "accuracy": 0.9246527777777778,
+      "false_testable": 0.04601425793907971,
+      "missed": 0.10919970082273747,
+      "n": 2880,
+      "reads_testable": 0.43819444444444444
+     },
+     "SQ": {
+      "FN": 1337,
+      "FP": 0,
+      "TN": 1543,
+      "TP": 0,
+      "accuracy": 0.5357638888888889,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 9491
+   },
+   {
+    "cells_families_disagree": 0.9583333333333334,
+    "kind": "BASE",
+    "scored": {
+     "ANY": {
+      "FN": 2,
+      "FP": 1514,
+      "TN": 142,
+      "TP": 1222,
+      "accuracy": 0.4736111111111111,
+      "false_testable": 0.9142512077294686,
+      "missed": 0.0016339869281045752,
+      "n": 2880,
+      "reads_testable": 0.95
+     },
+     "MED": {
+      "FN": 297,
+      "FP": 465,
+      "TN": 1191,
+      "TP": 927,
+      "accuracy": 0.7354166666666667,
+      "false_testable": 0.2807971014492754,
+      "missed": 0.2426470588235294,
+      "n": 2880,
+      "reads_testable": 0.48333333333333334
+     },
+     "PF": {
+      "FN": 117,
+      "FP": 67,
+      "TN": 1589,
+      "TP": 1107,
+      "accuracy": 0.9361111111111111,
+      "false_testable": 0.04045893719806763,
+      "missed": 0.09558823529411764,
+      "n": 2880,
+      "reads_testable": 0.4076388888888889
+     },
+     "SQ": {
+      "FN": 1224,
+      "FP": 0,
+      "TN": 1656,
+      "TP": 0,
+      "accuracy": 0.575,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 94912
+   },
+   {
+    "cells_families_disagree": 0.3416666666666667,
+    "kind": "P-HOMOG",
+    "scored": {
+     "ANY": {
+      "FN": 8,
+      "FP": 321,
+      "TN": 1504,
+      "TP": 1047,
+      "accuracy": 0.8857638888888889,
+      "false_testable": 0.17589041095890412,
+      "missed": 0.007582938388625593,
+      "n": 2880,
+      "reads_testable": 0.475
+     },
+     "MED": {
+      "FN": 121,
+      "FP": 74,
+      "TN": 1751,
+      "TP": 934,
+      "accuracy": 0.9322916666666666,
+      "false_testable": 0.040547945205479455,
+      "missed": 0.11469194312796209,
+      "n": 2880,
+      "reads_testable": 0.35
+     },
+     "PF": {
+      "FN": 126,
+      "FP": 83,
+      "TN": 1742,
+      "TP": 929,
+      "accuracy": 0.9274305555555555,
+      "false_testable": 0.04547945205479452,
+      "missed": 0.11943127962085308,
+      "n": 2880,
+      "reads_testable": 0.35138888888888886
+     },
+     "SQ": {
+      "FN": 306,
+      "FP": 19,
+      "TN": 1806,
+      "TP": 749,
+      "accuracy": 0.8871527777777778,
+      "false_testable": 0.010410958904109589,
+      "missed": 0.2900473933649289,
+      "n": 2880,
+      "reads_testable": 0.26666666666666666
+     }
+    },
+    "seed": 94912
+   },
+   {
+    "PF_S_at_1h": "no can-test reading off daily bars: vacuous",
+    "cells_families_disagree": 0.6583333333333333,
+    "kind": "P-BAR",
+    "scored": {
+     "ANY": {
+      "FN": 0,
+      "FP": 2232,
+      "TN": 264,
+      "TP": 384,
+      "accuracy": 0.225,
+      "false_testable": 0.8942307692307693,
+      "missed": 0.0,
+      "n": 2880,
+      "reads_testable": 0.9083333333333333
+     },
+     "MED": {
+      "FN": 78,
+      "FP": 558,
+      "TN": 1938,
+      "TP": 306,
+      "accuracy": 0.7791666666666667,
+      "false_testable": 0.22355769230769232,
+      "missed": 0.203125,
+      "n": 2880,
+      "reads_testable": 0.3
+     },
+     "PF": {
+      "FN": 13,
+      "FP": 499,
+      "TN": 1997,
+      "TP": 371,
+      "accuracy": 0.8222222222222222,
+      "false_testable": 0.1999198717948718,
+      "missed": 0.033854166666666664,
+      "n": 2880,
+      "reads_testable": 0.3020833333333333
+     },
+     "SQ": {
+      "FN": 384,
+      "FP": 0,
+      "TN": 2496,
+      "TP": 0,
+      "accuracy": 0.8666666666666667,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 94912
+   },
+   {
+    "PF_S_guard_on_unit_families": "no reading (guard): vacuous",
+    "PF_on_unit_families": {
+     "FN": 78,
+     "FP": 1,
+     "TN": 513,
+     "TP": 128,
+     "accuracy": 0.8902777777777777,
+     "false_testable": 0.0019455252918287938,
+     "missed": 0.3786407766990291,
+     "n": 720,
+     "reads_testable": 0.17916666666666667
+    },
+    "cells_families_disagree": 0.825,
+    "kind": "P-UNIT",
+    "scored": {
+     "ANY": {
+      "FN": 2,
+      "FP": 1518,
+      "TN": 502,
+      "TP": 858,
+      "accuracy": 0.4722222222222222,
+      "false_testable": 0.7514851485148515,
+      "missed": 0.002325581395348837,
+      "n": 2880,
+      "reads_testable": 0.825
+     },
+     "MED": {
+      "FN": 553,
+      "FP": 149,
+      "TN": 1871,
+      "TP": 307,
+      "accuracy": 0.75625,
+      "false_testable": 0.07376237623762376,
+      "missed": 0.6430232558139535,
+      "n": 2880,
+      "reads_testable": 0.15833333333333333
+     },
+     "PF": {
+      "FN": 166,
+      "FP": 50,
+      "TN": 1970,
+      "TP": 694,
+      "accuracy": 0.925,
+      "false_testable": 0.024752475247524754,
+      "missed": 0.1930232558139535,
+      "n": 2880,
+      "reads_testable": 0.25833333333333336
+     },
+     "SQ": {
+      "FN": 860,
+      "FP": 0,
+      "TN": 2020,
+      "TP": 0,
+      "accuracy": 0.7013888888888888,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 94912
+   },
+   {
+    "cells_families_disagree": 0.8666666666666667,
+    "kind": "BASE",
+    "scored": {
+     "ANY": {
+      "FN": 4,
+      "FP": 956,
+      "TN": 404,
+      "TP": 1516,
+      "accuracy": 0.6666666666666666,
+      "false_testable": 0.7029411764705882,
+      "missed": 0.002631578947368421,
+      "n": 2880,
+      "reads_testable": 0.8583333333333333
+     },
+     "MED": {
+      "FN": 192,
+      "FP": 352,
+      "TN": 1008,
+      "TP": 1328,
+      "accuracy": 0.8111111111111111,
+      "false_testable": 0.25882352941176473,
+      "missed": 0.12631578947368421,
+      "n": 2880,
+      "reads_testable": 0.5833333333333334
+     },
+     "PF": {
+      "FN": 114,
+      "FP": 110,
+      "TN": 1250,
+      "TP": 1406,
+      "accuracy": 0.9222222222222223,
+      "false_testable": 0.08088235294117647,
+      "missed": 0.075,
+      "n": 2880,
+      "reads_testable": 0.5263888888888889
+     },
+     "SQ": {
+      "FN": 1520,
+      "FP": 0,
+      "TN": 1360,
+      "TP": 0,
+      "accuracy": 0.4722222222222222,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 202611201
+   },
+   {
+    "cells_families_disagree": 0.2,
+    "kind": "P-HOMOG",
+    "scored": {
+     "ANY": {
+      "FN": 12,
+      "FP": 278,
+      "TN": 2460,
+      "TP": 130,
+      "accuracy": 0.8993055555555556,
+      "false_testable": 0.10153396639883126,
+      "missed": 0.08450704225352113,
+      "n": 2880,
+      "reads_testable": 0.14166666666666666
+     },
+     "MED": {
+      "FN": 142,
+      "FP": 0,
+      "TN": 2738,
+      "TP": 0,
+      "accuracy": 0.9506944444444444,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     },
+     "PF": {
+      "FN": 113,
+      "FP": 55,
+      "TN": 2683,
+      "TP": 29,
+      "accuracy": 0.9416666666666667,
+      "false_testable": 0.02008765522279036,
+      "missed": 0.795774647887324,
+      "n": 2880,
+      "reads_testable": 0.029166666666666667
+     },
+     "SQ": {
+      "FN": 142,
+      "FP": 0,
+      "TN": 2738,
+      "TP": 0,
+      "accuracy": 0.9506944444444444,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 202611201
+   },
+   {
+    "PF_S_at_1h": "no can-test reading off daily bars: vacuous",
+    "cells_families_disagree": 0.7583333333333333,
+    "kind": "P-BAR",
+    "scored": {
+     "ANY": {
+      "FN": 0,
+      "FP": 1842,
+      "TN": 360,
+      "TP": 678,
+      "accuracy": 0.36041666666666666,
+      "false_testable": 0.8365122615803815,
+      "missed": 0.0,
+      "n": 2880,
+      "reads_testable": 0.875
+     },
+     "MED": {
+      "FN": 71,
+      "FP": 809,
+      "TN": 1393,
+      "TP": 607,
+      "accuracy": 0.6944444444444444,
+      "false_testable": 0.3673932788374205,
+      "missed": 0.10471976401179942,
+      "n": 2880,
+      "reads_testable": 0.49166666666666664
+     },
+     "PF": {
+      "FN": 14,
+      "FP": 557,
+      "TN": 1645,
+      "TP": 664,
+      "accuracy": 0.8017361111111111,
+      "false_testable": 0.2529518619436876,
+      "missed": 0.02064896755162242,
+      "n": 2880,
+      "reads_testable": 0.4239583333333333
+     },
+     "SQ": {
+      "FN": 678,
+      "FP": 0,
+      "TN": 2202,
+      "TP": 0,
+      "accuracy": 0.7645833333333333,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 202611201
+   },
+   {
+    "PF_S_guard_on_unit_families": "no reading (guard): vacuous",
+    "PF_on_unit_families": {
+     "FN": 125,
+     "FP": 1,
+     "TN": 311,
+     "TP": 283,
+     "accuracy": 0.825,
+     "false_testable": 0.003205128205128205,
+     "missed": 0.30637254901960786,
+     "n": 720,
+     "reads_testable": 0.39444444444444443
+    },
+    "cells_families_disagree": 0.9333333333333333,
+    "kind": "P-UNIT",
+    "scored": {
+     "ANY": {
+      "FN": 18,
+      "FP": 956,
+      "TN": 342,
+      "TP": 1564,
+      "accuracy": 0.6618055555555555,
+      "false_testable": 0.736517719568567,
+      "missed": 0.011378002528445006,
+      "n": 2880,
+      "reads_testable": 0.875
+     },
+     "MED": {
+      "FN": 335,
+      "FP": 409,
+      "TN": 889,
+      "TP": 1247,
+      "accuracy": 0.7416666666666667,
+      "false_testable": 0.3151001540832049,
+      "missed": 0.21175726927939317,
+      "n": 2880,
+      "reads_testable": 0.575
+     },
+     "PF": {
+      "FN": 209,
+      "FP": 99,
+      "TN": 1199,
+      "TP": 1373,
+      "accuracy": 0.8930555555555556,
+      "false_testable": 0.07627118644067797,
+      "missed": 0.13211125158027812,
+      "n": 2880,
+      "reads_testable": 0.5111111111111111
+     },
+     "SQ": {
+      "FN": 1582,
+      "FP": 0,
+      "TN": 1298,
+      "TP": 0,
+      "accuracy": 0.45069444444444445,
+      "false_testable": 0.0,
+      "missed": 1.0,
+      "n": 2880,
+      "reads_testable": 0.0
+     }
+    },
+    "seed": 202611201
+   }
+  ],
+  "verdict": {
+   "P-BAR_turns_S4_red": false,
+   "P-HOMOG_turns_S1_red": true,
+   "P-UNIT_turns_S5_red": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4_on_BASE_recorded": [
+    0.04121475054229935,
+    0.04045893719806763,
+    0.08088235294117647
+   ]
+  }
+ },
+ "leg_t": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "disagree_share": 0.9662921348314607,
+  "leg": {
+   "cells": 89,
+   "cells_every_family_can_test_in_truth": 0,
+   "cells_no_family_can_test_in_truth": 3,
+   "cells_where_families_DISAGREE_in_truth": 86,
+   "errors": {},
+   "instruments_read": 30,
+   "per_instrument": {
+    "AZN.US": {
+     "bars": 3292,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 2143,
+      "VOLATILE_ADVANCE": 500,
+      "VOLATILE_DRAWDOWN": 377
+     },
+     "labelled": 3020,
+     "seconds": 5.7
+    },
+    "CAMP-USD.CC": {
+     "bars": 1633,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 1058,
+      "VOLATILE_ADVANCE": 128,
+      "VOLATILE_DRAWDOWN": 175
+     },
+     "labelled": 1361,
+     "seconds": 3.3
+    },
+    "CHEOY.US": {
+     "bars": 4045,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 2579,
+      "VOLATILE_ADVANCE": 629,
+      "VOLATILE_DRAWDOWN": 565
+     },
+     "labelled": 3773,
+     "seconds": 9.2
+    },
+    "CHT.US": {
+     "bars": 5875,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 3849,
+      "VOLATILE_ADVANCE": 978,
+      "VOLATILE_DRAWDOWN": 776
+     },
+     "labelled": 5603,
+     "seconds": 10.8
+    },
+    "COST.US": {
+     "bars": 9290,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6333,
+      "VOLATILE_ADVANCE": 1392,
+      "VOLATILE_DRAWDOWN": 1293
+     },
+     "labelled": 9018,
+     "seconds": 15.0
+    },
+    "CTAS.US": {
+     "bars": 9290,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6224,
+      "VOLATILE_ADVANCE": 1511,
+      "VOLATILE_DRAWDOWN": 1283
+     },
+     "labelled": 9018,
+     "seconds": 15.5
+    },
+    "EOG.US": {
+     "bars": 9290,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6236,
+      "VOLATILE_ADVANCE": 1449,
+      "VOLATILE_DRAWDOWN": 1333
+     },
+     "labelled": 9018,
+     "seconds": 14.7
+    },
+    "EURNOK.FOREX": {
+     "bars": 9695,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6436,
+      "VOLATILE_ADVANCE": 1755,
+      "VOLATILE_DRAWDOWN": 1232
+     },
+     "labelled": 9423,
+     "seconds": 15.7
+    },
+    "FFIV.US": {
+     "bars": 6909,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 5118,
+      "VOLATILE_ADVANCE": 725,
+      "VOLATILE_DRAWDOWN": 794
+     },
+     "labelled": 6637,
+     "seconds": 10.9
+    },
+    "GBPNZD.FOREX": {
+     "bars": 9756,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6925,
+      "VOLATILE_ADVANCE": 1414,
+      "VOLATILE_DRAWDOWN": 1145
+     },
+     "labelled": 9484,
+     "seconds": 15.5
+    },
+    "GST-USD.CC": {
+     "bars": 1400,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 434,
+      "VOLATILE_ADVANCE": 341,
+      "VOLATILE_DRAWDOWN": 353
+     },
+     "labelled": 1128,
+     "seconds": 1.7
+    },
+    "JPYMXN.FOREX": {
+     "bars": 9684,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6725,
+      "VOLATILE_ADVANCE": 1756,
+      "VOLATILE_DRAWDOWN": 931
+     },
+     "labelled": 9412,
+     "seconds": 15.0
+    },
+    "MPWR.US": {
+     "bars": 5535,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 3746,
+      "VOLATILE_ADVANCE": 766,
+      "VOLATILE_DRAWDOWN": 751
+     },
+     "labelled": 5263,
+     "seconds": 8.4
+    },
+    "NVS.US": {
+     "bars": 7556,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 5061,
+      "VOLATILE_ADVANCE": 1142,
+      "VOLATILE_DRAWDOWN": 1081
+     },
+     "labelled": 7284,
+     "seconds": 11.7
+    },
+    "PLAY-USD.CC": {
+     "bars": 2519,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 1604,
+      "VOLATILE_ADVANCE": 346,
+      "VOLATILE_DRAWDOWN": 297
+     },
+     "labelled": 2247,
+     "seconds": 3.5
+    },
+    "RBC-USD.CC": {
+     "bars": 2229,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 1651,
+      "VOLATILE_ADVANCE": 132,
+      "VOLATILE_DRAWDOWN": 174
+     },
+     "labelled": 1957,
+     "seconds": 3.1
+    },
+    "RCRUY.US": {
+     "bars": 1999,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 1121,
+      "VOLATILE_ADVANCE": 319,
+      "VOLATILE_DRAWDOWN": 287
+     },
+     "labelled": 1727,
+     "seconds": 2.7
+    },
+    "SDVKY.US": {
+     "bars": 5475,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 3339,
+      "VOLATILE_ADVANCE": 884,
+      "VOLATILE_DRAWDOWN": 980
+     },
+     "labelled": 5203,
+     "seconds": 8.3
+    },
+    "SEKJPY.FOREX": {
+     "bars": 9706,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6968,
+      "VOLATILE_ADVANCE": 966,
+      "VOLATILE_DRAWDOWN": 1500
+     },
+     "labelled": 9434,
+     "seconds": 14.8
+    },
+    "SIEGY.US": {
+     "bars": 6462,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 4259,
+      "VOLATILE_ADVANCE": 995,
+      "VOLATILE_DRAWDOWN": 936
+     },
+     "labelled": 6190,
+     "seconds": 11.7
+    },
+    "SNY.US": {
+     "bars": 6138,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 4214,
+      "VOLATILE_ADVANCE": 769,
+      "VOLATILE_DRAWDOWN": 883
+     },
+     "labelled": 5866,
+     "seconds": 13.6
+    },
+    "SONY.US": {
+     "bars": 9290,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6214,
+      "VOLATILE_ADVANCE": 1536,
+      "VOLATILE_DRAWDOWN": 1268
+     },
+     "labelled": 9018,
+     "seconds": 20.6
+    },
+    "STN.TO": {
+     "bars": 7891,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 5461,
+      "VOLATILE_ADVANCE": 1172,
+      "VOLATILE_DRAWDOWN": 986
+     },
+     "labelled": 7619,
+     "seconds": 17.9
+    },
+    "TRUST-USD.CC": {
+     "bars": 755,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 443,
+      "VOLATILE_DRAWDOWN": 40
+     },
+     "labelled": 483,
+     "seconds": 0.8
+    },
+    "UNP.US": {
+     "bars": 9290,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 6025,
+      "VOLATILE_ADVANCE": 1642,
+      "VOLATILE_DRAWDOWN": 1351
+     },
+     "labelled": 9018,
+     "seconds": 14.1
+    },
+    "USD1-USD.CC": {
+     "bars": 524,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 219,
+      "VOLATILE_ADVANCE": 16,
+      "VOLATILE_DRAWDOWN": 17
+     },
+     "labelled": 252,
+     "seconds": 0.4
+    },
+    "USDT-USD.CC": {
+     "bars": 4280,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 2833,
+      "VOLATILE_ADVANCE": 597,
+      "VOLATILE_DRAWDOWN": 578
+     },
+     "labelled": 4008,
+     "seconds": 6.1
+    },
+    "VIPS.US": {
+     "bars": 3687,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 2599,
+      "VOLATILE_ADVANCE": 379,
+      "VOLATILE_DRAWDOWN": 437
+     },
+     "labelled": 3415,
+     "seconds": 5.1
+    },
+    "WBTC-USD.CC": {
+     "bars": 2850,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 2055,
+      "VOLATILE_ADVANCE": 238,
+      "VOLATILE_DRAWDOWN": 285
+     },
+     "labelled": 2578,
+     "seconds": 4.0
+    },
+    "YGG-USD.CC": {
+     "bars": 1941,
+     "cells": {
+      "LOW_VOLATILITY_RANGE": 1364,
+      "VOLATILE_ADVANCE": 127,
+      "VOLATILE_DRAWDOWN": 178
+     },
+     "labelled": 1669,
+     "seconds": 2.5
+    }
+   },
+   "rows": 2136,
+   "scored": {
+    "ANY": {
+     "FP": 1246,
+     "TN": 72,
+     "TP": 818,
+     "accuracy": 0.4166666666666667,
+     "false_testable_share_of_truly_untestable": 0.9453717754172989,
+     "missed_share_of_truly_testable": 0.0,
+     "n": 2136,
+     "reads_testable_share": 0.9662921348314607
+    },
+    "MED": {
+     "FN": 395,
+     "FP": 201,
+     "TN": 1117,
+     "TP": 423,
+     "accuracy": 0.7209737827715356,
+     "false_testable_share_of_truly_untestable": 0.15250379362670713,
+     "missed_share_of_truly_testable": 0.4828850855745721,
+     "n": 2136,
+     "reads_testable_share": 0.29213483146067415
+    },
+    "PF": {
+     "FN": 156,
+     "FP": 138,
+     "TN": 1180,
+     "TP": 662,
+     "accuracy": 0.8623595505617978,
+     "false_testable_share_of_truly_untestable": 0.1047040971168437,
+     "missed_share_of_truly_testable": 0.19070904645476772,
+     "n": 2136,
+     "reads_testable_share": 0.37453183520599254
+    },
+    "SQ": {
+     "FN": 818,
+     "TN": 1318,
+     "accuracy": 0.6170411985018727,
+     "false_testable_share_of_truly_untestable": 0.0,
+     "missed_share_of_truly_testable": 1.0,
+     "n": 2136,
+     "reads_testable_share": 0.0
+    }
+   }
+  },
+  "pool": 962,
+  "sample": [
+   "AZN.US",
+   "CAMP-USD.CC",
+   "CHEOY.US",
+   "CHT.US",
+   "COST.US",
+   "CTAS.US",
+   "EOG.US",
+   "EURNOK.FOREX",
+   "FFIV.US",
+   "GBPNZD.FOREX",
+   "GST-USD.CC",
+   "JPYMXN.FOREX",
+   "MPWR.US",
+   "NVS.US",
+   "PLAY-USD.CC",
+   "RBC-USD.CC",
+   "RCRUY.US",
+   "SDVKY.US",
+   "SEKJPY.FOREX",
+   "SIEGY.US",
+   "SNY.US",
+   "SONY.US",
+   "STN.TO",
+   "TRUST-USD.CC",
+   "UNP.US",
+   "USD1-USD.CC",
+   "USDT-USD.CC",
+   "VIPS.US",
+   "WBTC-USD.CC",
+   "YGG-USD.CC"
+  ]
+ },
+ "r24": {
+  "P_BAR_r_loguniform": [
+   0.03333333333333333,
+   1.0
+  ],
+  "P_UNIT_families": 6,
+  "S1_margin": 0.1,
+  "S2_sq_testable_ceiling": 0.05,
+  "S4_false_testable_ceiling": 0.2,
+  "S5_missed_ceiling": 0.2,
+  "T1_margin": 0.1,
+  "T1_pf_floor": 0.8,
+  "T2_false_testable_ceiling": 0.2,
+  "T3_disagree_floor": 0.8,
+  "T_sample": 30,
+  "T_seed": 202611201,
+  "T_step1_seed": 20261120,
+  "cell_bars_loguniform": [
+   50,
+   20000
+  ],
+  "cell_multiplier_lognormal_sd": 0.5,
+  "cells_per_seed": 120,
+  "families": 24,
+  "family_rate_loguniform": [
+   0.0005,
+   0.3
+  ],
+  "min_trades": 30,
+  "prereg": "research/R-CL949-gate-cell-planning-value.md section 4 (d25873f7)",
+  "seeds": {
+   "fixed": [
+    9491,
+    94912
+   ],
+   "fresh": [
+    202611201
+   ]
+  },
+  "table_error_lognormal_sd": 0.3
+ },
+ "seeds": [
+  9491,
+  94912,
+  202611201
+ ],
+ "verdict": {
+  "P-BAR_turns_S4_red": false,
+  "P-HOMOG_turns_S1_red": true,
+  "P-UNIT_turns_S5_red": true,
+  "RECOMMENDATION_STANDS": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "T1": true,
+  "T2": true,
+  "T3": true
+ }
+}
