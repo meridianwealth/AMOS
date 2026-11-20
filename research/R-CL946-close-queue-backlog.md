@@ -538,6 +538,58 @@ CL-572's pre-registered rule. Provisional **R-CL946-2: run trial E as pre-regist
 with this note once the pre-registration and its analysis gate are committed. This session does not change
 `CLOSE_SLOTS` before the ruling.
 
+## 12. Step 4, cycle 2 — pre-registration of trial E (committed alone, before its analysis gate exists)
+
+**What runs only after R-CL946-2 is ruled yes:** a small build that writes `concurrent` (the number of runs active,
+the new one included) on every `started` row of the close queue; then `CLOSE_SLOTS` set to 3 for the trial period;
+then back to 2 when the trial ends, unless the adoption rule below says 3. Nothing of that is done before the ruling.
+
+**Analysis gate:** `scripts/mc_cl946_slot_trial.py`, committed alone after this section. It reads the queue record,
+the run outputs' phase stamps (CL-878, CL-891) and `data/governance/test_durations.jsonl`, and prints the verdict
+below. Before the trial, it is proved on synthetic worlds only (plants below); those runs are the only results this
+note can carry until the trial has run.
+
+**The trial's length.** The trial runs until 40 runs have started at three concurrent, or for 4 days, whichever comes first.
+- 40 is chosen a priori from Kalibera and Jones's starting count of "say 30" repetitions, plus a margin of 10 for
+  deaths, which run at 0.195 per run on the record.
+- 4 days is derived from data: cycle 1's simulated D finished about 15 to 20 closes a day, so 40 runs take about 2
+  to 3 days; 4 caps a slow trial.
+
+**The comparison period** is the 4 days before the trial starts, at two slots, read from the same stores. The
+trial's runs are compared with that period, never with the whole record, so that era effects (section 10) stay
+small.
+
+**Primary measure:** the verify phase's hours per run (stamped since CL-878).
+- It is the part of a close that every run performs.
+- It is the most stable measure on the record: 0.13 to 1.29 h on the stamped runs.
+- R is the ratio of the mean verify hours at three to the mean at two.
+- R's 95% interval comes from a bootstrap of runs, 10,000 resamples, seed 946. This follows Kalibera and Jones's
+  ratio-of-means form, unpaired, which their paper covers.
+- **Secondary measure, reported but not decisive:** the per-test time ratio from the durations store, paired by file
+  and commit, with the count of pairs stated however few there are.
+
+**THE ADOPTION RULE (a new number; derived, not chosen).** Adopt three slots if and only if both of these hold:
+1. The upper 95% bound of R is below 1.5. Basis: three slots finish more closes than two if and only if 3 / R > 2,
+   that is R < 1.5. Requiring the UPPER bound below 1.5 means the gain is shown, not hoped for.
+2. The trial's deaths per run, excluding `MACHINE_STOP` and the CL-899 command-line death, do not exceed the
+   comparison period's rate by more than its own 95% upper bound (a binomial interval on the comparison runs).
+
+Otherwise the slot count returns to two, and the result is recorded as the measured slowdown.
+
+**THE STOPPING RULE (checked after every 10 trial runs, from the 10th).** Stop and return to two slots if either holds:
+- the LOWER 95% bound of R is above 1.5, which means three is already shown worse than two;
+- the deaths per trial run exceed twice the record's 0.195, i.e. 0.39. The 2x is chosen a priori: a doubled death
+  rate costs more slot-hours than a third slot adds at R = 1.
+
+**Plants that prove the gate before the trial** (synthetic worlds, seeds 946 and 20261120, 1,000 worlds each):
+- RED: worlds with a true R of 1.8 and 40 runs a side, drawn from the stamped verify hours. The gate must read "do not
+  adopt" in at least 95% of them.
+- GREEN twin: worlds with a true R of 1.0. The gate must read "adopt" in at least 80% of them. The 80% is the trial's
+  power, chosen a priori as the conventional figure.
+- RED stop: worlds with a true R of 2.5. The stopping rule must fire by the 20th run in at least 95% of them.
+- **If the GREEN twin's power is below 80% at 40 runs,** the gate prints the run count that reaches it, and the
+  trial's length is restated in a new pre-registration before any ask. It is not quietly lengthened.
+
 ## Sources
 
 | Grade | Source | Used for |
