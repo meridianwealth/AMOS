@@ -433,3 +433,100 @@ grid. m: a grid, as in A14's note. Whether the assistant, once woken, acts well.
 - *A settled ruling it re-opens:* none. CL-692 is read, not changed; the one addition (a third wake cause) is named
   in step 3b. Parts (1), (2) and (4) as ruled are assumed built.
 - *An existing module it duplicates:* none in the gate; the recommendation extends `stall_reader` (step 2.1).
+
+## 7. Step 4 results (2026-11-20; these results answer the pre-registration committed at 38c23093)
+
+Order: pre-registration 38c23093, gate alone 76acd816 (`scripts/mc_cl926_3_midbuild.py`, compiled and not run
+before its commit, unchanged since), these results. Run by A15 on 2026-11-20. Fixed seeds 926 and 20261120; fresh
+seed 498883722, drawn at run time from the operating system and never run before. 500 worlds a cell. No bar was
+changed. Records: `artifacts/mc_cl926_3/` (four JSON files: the fixed seeds, the fresh seed, each plant).
+
+| | Invariant | Bar | seed 926 | seed 20261120 | fresh 498883722 | Holds |
+|---|---|---|---|---|---|---|
+| I1 | K's weekly USD below T30's, every r, m up to 0.2 | lower | 6.49 to 40.25 v 62.04 | 6.87 to 40.12 v 62.04 | 6.85 to 40.34 v 62.04 | yes |
+| I2 | K's p90 stall delay no greater than T30's, m = 0 | no greater | 19.2 to 19.3 v 24.9 to 25.4 min | 19.3 to 19.4 v 24.8 to 25.0 | 19.2 to 19.3 v 24.6 to 25.0 | yes |
+| I3 | K's false wakes at m = 0 | 0 in every world | 0 | 0 | 0 | yes |
+| I4 | seed 926 twice | identical | identical (byte compare) | | | yes |
+
+**Verdict: PASS on all three seeds.**
+
+**The plants, each on both fixed seeds, each FAILS.** `--plant-silence-only`: I3 fails in all 500 worlds of every
+cell at m = 0, and I1 fails with it (K at about USD 123 a week against T30's 62), which was not named in advance.
+`--plant-model-every-check`: I1 fails in every cell, USD 351 a week.
+
+**I5, reported, not a bar** (seed 926, r = 0.1; per week; the other seeds within 4%):
+
+| m | D: USD, p50, p90 min | T15 | T30 | T60 | K |
+|---|---|---|---|---|---|
+| 0 | 0, 33.0, 149.9 | 119.83, 6.9, 13.2 | 62.04, 11.8, 25.0 | 364.34, 17.6, 44.8 | **13.48, 16.6, 19.3** |
+| 0.2 | 0, 32.4, 149.2 | 119.83, 8.0, 30.1 | 62.04, 13.0, 30.1 | 364.34, 19.0, 52.7 | 32.21, 16.8, 30.1 |
+| 0.5 | 0, 32.9, 160.7 | 119.83, 11.2, 90.8 | 62.04, 16.7, 90.8 | 364.34, 22.8, 90.8 | 54.50, 17.8, 90.8 |
+
+K's dollars never reach T30's on the grid (I5's crossing is "none" for every r, all three seeds).
+
+### 7.1 What the results say
+
+1. **(K) notices a stall within about 20 minutes at the p90, for about USD 1 to 4 a day** with true declarations
+   (USD 6.5 to 25 a week across r), against **(T30) at about USD 9 a day for a p90 of 25 minutes.**
+2. **At the median, (K) is slower than the timers:** 16.6 minutes against T30's 11.8, because it waits 15 minutes of
+   silence before it names anyone, where a timer names any declared-RUNNABLE episode it happens to land on. That is
+   the threshold's price, stated in step 3b; it buys I3.
+3. **(T60) is the dearest of all, USD 364 a week, about USD 52 a day,** because every night wake falls at or past
+   the cache's hour and pays the cold price. Step 1.6's break, confirmed.
+4. **Wrong declarations cost every policy alike.** At m = 0.2 every policy's p90 delay converges (30.1), because a
+   stall declared as a wait is named by no policy; (K)'s false wakes then run near the timers' (2,331 against
+   T30's 2,538 a cell). The declaration's truth, not the check, bounds what any check can do.
+
+### 7.2 What the results do NOT show, and one reading stated
+
+- **r and m are grids.** How many stalls parts (1) and (2) leave, and how truly sessions declare, are unmeasured
+  until those parts run. Every dollar rests on step 1.5's cached price table and per-token billing.
+- **"Within the previous 60 minutes" was read as a gap strictly under 60.** So a 60-minute timer's night wakes are
+  all cold. Read as 60 or under, T60's figure would fall; it would not change I1 to I3, which do not involve T60.
+- **The ceiling was not simulated.** (K)'s highest week on the grid, USD 54.50 at m = 0.5, is under (T30)'s 62.04,
+  so a ceiling at (T30)'s price would not have bound in any cell.
+- **Soundness is not checked by any policy.** The close stays the soundness check.
+
+### 7.3 Sources by letter grade, and where the legs agree
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | Drew et al. 2014 (step 2.2) | most alarms of a silence rule are false: the base rate (12% here) |
+| A | Dean and Ghemawat 2004 (step 2.2) | a cheap periodic ping for liveness, a costly act only on a slow worker |
+| A | Mogul and Ramakrishnan 1996 (step 2.2, A14) | events at low load, a poll behind |
+| B | SRE book ch. 6, Google (sells cloud and SRE services) (step 2.2) | a page must need judgement; a script does the robotic part |
+| B | FrugalGPT 2023, self-published preprint (step 2.2) | a cascade saves only when its cheap stage is sure |
+| E | how many stalls parts (1) and (2) leave; how truly sessions declare | ours to measure after the build |
+
+**Agreement:** the code (`stall_reader` reads these signals in code, by a ruled p90 rule, step 2.1), the record
+(record silence finds idle at 0.88 precision but not why, step 1.4; a cold wake costs twenty times a warm one,
+step 1.5) and the research (a sure cheap stage in front of a costly one, step 2.2) agree on (K): code checks
+often, a model only on a sure signal. The simulation agrees on price (about a sixth of T30's) and on the p90; **it
+disagrees at the median**, where a timer that happens to land early beats a 15-minute threshold. **The record and
+Hussain's direction disagree in one place:** he asked that soundness be checked mid-build, and nothing on record or
+in the sources gives a mid-build soundness signal to read; this note recommends pace only and says so.
+
+### 7.4 The ask (for amos-assistant to present)
+
+**R-CL926-3. The mid-build check (part 3 of R-CL926-1), refined at his direction of 2026-11-20.** Plain terms:
+check every running build every 5 minutes in code, which costs nothing, and wake the assistant only when the code
+can name a stall.
+
+- **(K), recommended.** Interval: a code check every **5 minutes** (chosen a priori: the code check is free).
+  Reads: each session's declared state (part 1), its transcript activity time, commits, progress rows, claims and
+  the close queue, as an extension of `stall_reader`. Wakes amos-assistant only on: STALLED (declared RUNNABLE,
+  transcript silent **15 minutes**, chosen a priori), LOOP (part 2's cap reached), EVENT_PASSED (a declared wait's
+  event has happened). Never for a session waiting on Hussain or a clear; never on a timer. The assistant then
+  messages the session or him as it does now. **Expected spend: about USD 1 to 4 a day** with true declarations,
+  up to about USD 8 a day at half of them wrong (simulated; step 1.5's price table). **Ceiling, proposed: USD 9 a
+  day**, the simulated price of the 30-minute timer it replaces (USD 62.04 a week); past it, signals wait for the
+  assistant's next wake from another cause. The ceiling is his to name.
+- **(T30):** the assistant every 30 minutes, about USD 9 a day, p90 25 minutes to notice. Not recommended: it pays
+  a model for what a script reads.
+- **(T60):** not recommended: about USD 52 a day, because night wakes pay the cold price.
+- **What is NOT offered:** a mid-build check of soundness. Nothing on record or in the sources has a signal for it;
+  the close remains the soundness check.
+
+It adds one thing to CL-692's ruling, as (R) did: a third cause that may wake the assistant, here a named signal
+from code. Break-test: each option broken alone on the record, twice (steps 1 and 4); gate PASS on three seeds;
+two plants RED.
