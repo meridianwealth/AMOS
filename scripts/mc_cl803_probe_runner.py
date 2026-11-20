@@ -137,6 +137,7 @@ class Order:
     end_at: float | None = None
     end_state: str = ""
     inc: int = 1
+    end_t: float | None = None
 
 
 @dataclass
@@ -160,6 +161,8 @@ class Venue:
     calls_log: list = field(default_factory=list)          # (incarnation, method, ref, t)
     _rows_at_last_call: int = -1
     dead: bool = False
+    kill_t: float | None = None
+    restart_t: float | None = None
     _rest_violation_noted: bool = False
 
     # -- time -----------------------------------------------------------------------------------
@@ -210,16 +213,17 @@ class Venue:
                     self.fallen = True                     # P1: the 5% fall that fills a far order
                 self._fill(o, o.price, maker=True)
             elif kind == "end":
-                o.state = o.end_state
+                o.state, o.end_t = o.end_state, self.t
             else:
                 for oo in self._open():
-                    oo.state = "canceled"
+                    oo.state, oo.end_t = "canceled", self.t
                 self.armed, self.trigger = False, None
         self._check_interval(self.t, t1)
         self.t = max(self.t, t1)
 
     def _fill(self, o: Order, price: float, maker: bool) -> None:
         o.state, o.filled_qty, o.avg_price, o.maker = "filled", o.qty, price, maker
+        o.end_t = self.t
         if o.side == "BUY":
             self.held += o.qty
             self.cost += o.qty * price
@@ -369,7 +373,7 @@ class Venue:
                 if o.end_at is None or o.end_at > self.t + w.cancel_lag:
                     o.end_at, o.end_state = self.t + w.cancel_lag, "canceled"
             else:
-                o.state = "canceled"
+                o.state, o.end_t = "canceled", self.t
         self._maybe_kill(False)
         self._answered()
         return {"result": "canceled"}
@@ -462,9 +466,9 @@ def run_world(world: World, runner_cls) -> dict:
     except Kill:
         killed = True
         kill_state = {"t": venue.t, "open": [o.ref for o in venue._open()], "held": venue.held}
-        venue.dead = True
+        venue.dead, venue.kill_t = True, venue.t
         venue.advance(venue.t + world.restart_delay)
-        venue.dead = False
+        venue.dead, venue.restart_t = False, venue.t
         venue.incarnation = 2
         venue._rows_at_last_call = -1
         out = runner_cls(run_id=run_id, venue=venue, clock=clock, journal=journal, params=PARAMS).run()
@@ -593,11 +597,12 @@ def twin_must_fail(name: str, world: World, res_candidate: dict, res_twin: dict,
     world is not one the requirement covers."""
     inv = {x[0] for x in viol}
     if name == "T1":
-        # judged on the TWIN's own run (scored run 1 judged it on the candidate's, and a kill lands at
-        # a different moment in T1's run, which makes fewer calls: P4#66 of 803, P4#181 of 80301)
-        covered = any(r["kind"] == "found" and (r.get("view") or {}).get("state") == "open"
-                      and r["t"] - _submit_t(res_twin, r["ref"]) > PARAMS.renew_s
-                      for r in res_twin["journal"] if r.get("ref"))
+        # judged on the TWIN's own run (scored run 1 judged it on the candidate's: P4#66 of 803,
+        # P4#181 of 80301), counting only the time the twin was ALIVE: while it is dead it cannot
+        # renew and I3 asks only for the armed trigger (scored run 2, P4#66 of 803: 30.0 s alive,
+        # 26 s dead, read as covered)
+        covered = any(_alive_rest(res_twin["venue"], o) > PARAMS.renew_s + EPS
+                      for o in res_twin["venue"].orders)
         return ("I3" in inv) if covered else None
     if name == "T2":
         return ("I1" in inv) if world.klass == "P7" else None
@@ -609,6 +614,16 @@ def twin_must_fail(name: str, world: World, res_candidate: dict, res_twin: dict,
         covered = world.klass == "P4" and res_twin["killed"] and bool(ks.get("open"))
         return ("I7" in inv) if covered else None
     return None
+
+
+def _alive_rest(venue: "Venue", o: "Order") -> float:
+    """How long order `o` rested while the runner that sent it was alive."""
+    end = o.end_t if o.end_t is not None else venue.t
+    if venue.kill_t is None:
+        return end - o.t0
+    dead_from, dead_to = venue.kill_t, venue.restart_t if venue.restart_t is not None else venue.t
+    overlap = max(0.0, min(end, dead_to) - max(o.t0, dead_from))
+    return (end - o.t0) - overlap
 
 
 def _submit_t(res: dict, ref: str) -> float:
