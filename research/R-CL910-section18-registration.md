@@ -317,3 +317,20 @@ the one §18 names, and choosing it is Hussain's.
 Limits. The pooled figures assume every member earns exactly its SESOI and equal risk weights; they
 size a test and predict nothing. 35 of T2's 46 strategies have no SESOI and are outside every figure
 in this section. The dating classes rest on step 1's reading, with its limits.
+
+## 13. Option 5i, found while refining, broken on the stores before step 3 uses it
+
+Reading §19 to word R-CL99-5 produced one more option. §19's text: *"Edge states: PROPOSED,
+RESEARCHING, VALIDATING, QUALIFIED, ACTIVE, CONSTRAINED, SUSPENDED, RETIRED."* and *"The portfolio
+contains exploitation, challenger, exploratory and evidence-acquisition allocations."* So §19 itself
+holds a place for an exploratory edge. §18's *"cannot promote an edge through section 19"* and
+addendum 665's *"never a pass mark"* can both stand if an exploratory result may hold only an
+exploratory or evidence-acquisition allocation, and the step to QUALIFIED is what needs confirmatory
+evidence.
+
+| Option | What it is | Broken on the stores |
+|---|---|---|
+| **5i. An exploratory result may enter §19 only as an exploratory or evidence-acquisition allocation; QUALIFIED needs a confirmatory test** | The label is not a pass mark at creation and does not stop forward testing. It stops the step from forward testing to an exploitation allocation. | **Nothing on the estate records §19's states or allocation kinds.** Searched 2026-11-20: `tools/capability_inventory.py --check "edge state"` and `--check lifecycle` match no owner, and no module under `adaptive_apex/` holds the state names. The forward stage's own states stand in for them: `data/tester/t2_status.json` reads 46 of 49 strategies HOLDING_AT_T1, 2 VOID, 1 DEMOTED. None has passed T2. So 5i would refuse nothing today, and its refusal point, the step out of forward testing, has not yet been reached by any strategy. Its breaks: it needs a mapping from the estate's stages to §19's states, which is a reading Hussain must rule; and by section 12 the confirmatory test it waits for is reachable per strategy for one of 11 within five years, so alone it holds the book in forward testing for years. It is workable only with 5h, the pooled test, or with a stated horizon. |
+
+Searched and not found is recorded as that, not as proof of absence (S4): a §19 state owner may exist
+under a name these searches do not reach.
