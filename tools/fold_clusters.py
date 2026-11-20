@@ -2517,7 +2517,7 @@ CLUSTERS = (
     Cluster(
         key="F250-IDLE-SESSION-WAKE",
         mechanism="nothing wakes a session that ended a turn with its next step known and nobody prompting, so startable work waits for a human or the assistant to message it; the wake is a design with a cost, to be ruled",
-        rows=("926",),
+        rows=("926", "940"),
         founded_on=("926",),
         files=("tools/stall_reader.py", "adaptive_apex/governance/coord_speed.py"),
         tier=2,
