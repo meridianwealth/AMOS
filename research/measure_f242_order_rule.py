@@ -27,6 +27,11 @@ THE OPTIONS, each stated as the rule it would put in the tool:
       carries the token today, so this option is measured as it would stand
       on the day it is adopted, before any cell is reworded.
       ready = names no live declared row.
+  D   B AND C3 together (added 2026-11-20, broken here before any
+      recommendation names it).  A cell that opens with a not-blocked
+      literal declares no blocker by its prose; a cell that does not is read
+      as today; and in EITHER kind of cell an id after `TOKEN` is a declared
+      blocker. ready = names no live declared row.
 
 WHAT IS MEASURED, per option:
 
@@ -60,7 +65,7 @@ sys.path.insert(0, str(ROOT))
 from tools import register_order as RO  # noqa: E402
 
 REL = "05-build/open-items.md"
-OPTIONS = ("T", "A", "B", "C1", "C2", "C3")
+OPTIONS = ("T", "A", "B", "C1", "C2", "C3", "D")
 
 #: C2's marker words. Chosen a priori from how this register's blocked cells
 #: are worded today (read 2026-11-20), NOT fitted to make any count come out:
@@ -90,6 +95,13 @@ def _blockers(option):
         cell = row.get("Blocked on", "")
         if option in ("T", "A"):
             return _ORIG_BLOCKERS(row, by_seq, seq_of_id)
+        if option == "D":
+            out = set()
+            for m in _TOKEN_RE.finditer(cell):
+                out |= _ids_in(m.group(1), row, by_seq, seq_of_id)
+            if not row.startable:
+                out |= _ORIG_BLOCKERS(row, by_seq, seq_of_id)
+            return out
         if option == "B":
             return set() if row.startable else _ORIG_BLOCKERS(
                 row, by_seq, seq_of_id)
@@ -104,7 +116,7 @@ def _blockers(option):
 
 
 def _ready(option):
-    if option in ("A", "C2", "C3"):
+    if option in ("A", "C2", "C3", "D"):
         return lambda row, live_blockers: not live_blockers.get(row.seq)
     return _ORIG_READY
 
@@ -148,9 +160,10 @@ def _is_hussain_item(r):
                          re.I) is not None)
 
 
-def plant_one_name(text, option):
+def plant_one_name(text, option, words=" see {target}"):
     """Append one live row id to the first-ordered row's cell. No cycle: the
-    named row is the LAST-ordered live row that names nothing live."""
+    named row is the LAST-ordered live row that names nothing live. `words`
+    is how the id is written: as a mention (the default) or after `TOKEN`."""
     rows = rows_of(text)
     base = reading(rows, option)
     order = sorted(base["pos"], key=base["pos"].get)
@@ -167,7 +180,7 @@ def plant_one_name(text, option):
     at = header.index("Blocked on")
     (i, row), = [(i, r) for i, r in zip(idx, prow) if r.seq == first]
     lines[i] = RO._replace_cell(lines[i], at,
-                                row["Blocked on"] + f" see {target}")
+                                row["Blocked on"] + words.format(target=target))
     planted = rows_of("".join(b + e for b, (_o, e) in zip(lines, pairs)))
     got = reading(planted, option)
     return {"row": first, "names": target,
@@ -297,6 +310,8 @@ def main(argv=None) -> int:
             "sitting_frees_changed": {s: v for s, v in unb.items()
                                       if s in hussain},
             "plant_one_name": plant_one_name(text, o),
+            "plant_with_token": plant_one_name(
+                text, o, words=" " + TOKEN + " {target}."),
             "bytes_2c59517e": {"violations": past["violations"],
                                "cycles": past["cycles"]},
         }

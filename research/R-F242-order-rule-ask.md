@@ -94,3 +94,26 @@ The readings in the last column are mine, from the words quoted; the full cells 
 4. Its strength, stated: it is the only option under which a cell can say "nothing blocks the research; BLOCKED-BY: X17 for the build" and be read correctly, and the only one where a mention can never become an edge.
 
 **What step 1 does not settle.** Whether the five readings above are right is a judgement on five cells, and they are the entire evidence that prose is being read as blockers. Thirty-two not-blocked cells is a small register to rule on. The measurement cannot say how often a future cell will need to open "nothing" and still declare a blocker; it can only say none does today.
+
+## Step 1, continued: option D broken alone on our stores
+
+Added 2026-11-20, before any source is read and before any recommendation. B and C3 each fail where the other holds (B cannot declare a blocker in a not-blocked cell; C3 drops every blocked cell's ids on day one), so their combination is a candidate, and a candidate is broken on the stores before it is named in a recommendation.
+
+**D, the literal wins AND a fixed token declares.** A cell that opens with a not-blocked literal declares no blocker by its prose. A cell that does not is read as today. In either kind of cell an id after `BLOCKED-BY:` is a declared blocker. A row is ready when it names no live declared row.
+
+Same script, record `artifacts/f242_order_rule/step1_run3.json` (vault 3afcd77, tree d989206e; the six earlier options read the same as in run 2). A second plant was added for every option: the same row gains ` BLOCKED-BY: X14.` in place of ` see X14`.
+
+| | Order cells that move | Rows held at the start | Live edges | Mention plant: declared / held / order test fails | Token plant: declared / held / order test fails | History: order test fails (of 400) | Sitting `frees` that change |
+|---|---|---|---|---|---|---|---|
+| T | 0 | 0 | 5 | yes / no / **FAILS** | yes / no / **FAILS** | 94 | 0 |
+| A | 0 | 5 | 5 | yes / yes / passes | yes / yes / passes | 94 | 0 |
+| B | 40 | 0 | 0 | no / no / passes | **no / no** / passes | 0 | 2 |
+| C3 | 40 | 0 | 0 | no / no / passes | yes / yes / passes | 0 | 2 |
+| D | 40 | 0 | 0 | no / no / passes | yes / yes / passes | 0 | 2 |
+
+**D's breaks.**
+1. On today's register D is B, cell for cell: the same 40 Order cells move, the same 14 unblock counts change, L32 and X17 lose "frees 1" at the sitting. Every cost of B on the day of adoption is a cost of D.
+2. Its one difference from B cannot be seen on the stores: 0 cells carry the token, so the token leg is measured only on a plant.
+3. A blocked cell is still read as today, so a mention inside a BLOCKED cell is still an edge. Measured: the 14 blocked live rows name 7 rows, all settled, so no such edge is live today. The exposure is real and currently empty.
+4. Two ways to declare (wording a cell as blocked, or the token) is one more than one. Nothing checks a writer used the token when they meant a blocker.
+5. Its strength, stated: against B, the token plant is declared and held (B reads it as prose and holds nothing); against C3, no blocked cell loses its ids and `--freed` keeps reporting; against A, no row is held on a mention.
