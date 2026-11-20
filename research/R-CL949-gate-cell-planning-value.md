@@ -247,3 +247,44 @@ Four reasons:
 - **Cost differences:** none. The prior carries no cost.
 - **A settled ruling it re-opens:** none found. It implements R-CL-22's *"bars x family a-priori turnover"* per family as written, and addendum 665's *"per strategy"* key. It keeps the estimate at every bar size and withholds only the can-test mark where the figure was not measured. R-CL895-1 (option C, the unit) is not touched: PF-S uses C's conversion per family.
 - **An existing module it duplicates:** none. It reuses `TURNOVER`, `completed_trips_prior` and the per-family call pattern `loop_kk_queue` and `loop_first_pass` already have. WK, the option that would duplicate the loop's F198 refusals, is not recommended.
+
+**Four-step: step 4 of 4** (step 3 committed dcce36ee)
+
+## 4. Step 4a: pre-registration (committed before the gate script exists)
+
+The gate is `scripts/mc_cl949_cell_planning.py`. It will be written after this commit and committed ALONE before any scored run. Its blob is pinned in the results. Seeds: fixed 9491 and 94912, and fresh 202611201. Record: `artifacts/cl949_cell_planning/step4_run1.json`, through `gate_report.write_record`. Every number in this section is chosen a priori, with its reason, before any run (R1).
+
+### Leg S: simulated families and cells, where the truth is known
+
+**Worlds.** In each seed there are 24 families, as in step 1.
+- **Family rates.** Each family's true completed-trip rate per bar is drawn log-uniform on [0.0005, 0.3], which spans step 1's PF priors (0.0012 to 0.3232).
+- **Cells.** 120 cells, each with a length in bars drawn log-uniform on [50, 20,000]. That spans step 1's cells, 11 to 56,745, trimmed at both ends where every option agrees.
+- **Trips.** A family's completed trips in a cell are Poisson(rate x bars x m). The multiplier m is drawn log-normal(0, 0.5) per (family, cell), the cell's own departure from the family's rate. Step 1 measured that real cells depart from the table; the sd 0.5 is chosen a priori, about a 1.6x factor at one sd.
+- **Priors.** Each family's prior is its rate times a table error log-normal(0, 0.3) per family, since the table is measured, not known.
+- **The options' arithmetic is the gate's:** `can_test = bars x prior >= 30`.
+  - SQ: the minimum prior.
+  - PF: each family's own prior.
+  - ANY: the maximum.
+  - MED: the median.
+- **Truth:** trips >= 30.
+
+**Criteria, base world, every seed:**
+- **S1.** PF accuracy >= SQ accuracy + 0.10. *Basis:* chosen a priori at more than three times the gap between step 1's two daily legs for PF (0.865 against 0.892, 0.027), so a pass is not sampling noise.
+- **S2.** SQ reads testable on <= 5% of rows. *Basis:* the constancy F2 measured, reproduced from the mechanism alone. It shows the simulation is the same problem, not that SQ is wrong.
+- **S3.** PF accuracy >= MED accuracy and >= ANY accuracy. *Basis:* step 1 F6, on any world drawn from these ranges.
+
+**Plants. Each must turn its named criterion RED, or the gate cannot see what it claims.**
+- **P-HOMOG.** Every family has the SAME rate (one draw per seed). The advantage of PF comes only from families differing (F1). In a homogeneous world PF and SQ differ only by table error, so **S1 must FAIL**. If S1 passes here, the gate is rewarding something other than heterogeneity.
+- **P-BAR.** The world is read at "1h": each family's true rate is its daily rate times r, with r drawn log-uniform on [1/30, 1] per family. That is R-CL895-1 E1's range: calendar families up to 30x fewer trips per bar. The prior stays the daily one. A new criterion **S4: the false-testable share of truly untestable rows is <= 0.20** must FAIL for PF. Under PF-S, which writes no reading at 1h, it is vacuous and recorded as such. *Basis:* 0.20 is chosen a priori above step 1's worst daily PF false-testable (0.15) and well below its 1h figure (0.578).
+- **P-UNIT.** Six of the 24 families' table entries are run starts: the prior is the true rate, not twice it. The build's conversion then halves them anyway, so their prior is half the truth. A new criterion **S5: PF's missed share of truly testable rows, on the six, is <= 0.20** must FAIL. Under the guard (part 1 of the recommendation: no reading for the six), those six give no answer, recorded as such. *Basis:* 0.20 is chosen a priori, near step 1's daily PF missed shares (0.116 and 0.171).
+
+### Leg T: our stores, a fresh sample
+
+`research/measure_cl949_cell_planning_value.run_leg` (step 1's code, unchanged) on 30 daily records drawn with the fresh seed 202611201 from the same 992, excluding step 1's 30. Same truth and options.
+- **T1.** PF accuracy >= 0.80, and PF accuracy minus SQ accuracy >= 0.10. *Basis:* 0.80 is chosen a priori below step 1's 0.865 and 0.892, by a margin for a new sample; 0.10 as S1.
+- **T2.** PF false-testable share <= 0.20 (as S4's basis).
+- **T3.** The families disagree in truth in >= 80% of cells. *Basis:* step 1 measured 144 of 150 (96%); 80% is chosen a priori as clearly short of "almost every cell".
+
+### Verdict rule, fixed now
+
+The recommendation stands if S1, S2 and S3 pass in all three seeds of the base world; each plant turns its named criterion RED in all three seeds; and T1, T2 and T3 pass. Any other outcome is written as it falls, and step 3's recommendation is re-read against it, not re-fitted. Nothing above is changed after the first scored run.
