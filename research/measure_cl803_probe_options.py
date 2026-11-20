@@ -19,6 +19,12 @@ Figures passed in, each with its basis:
                          2026-09-26; Kraken's fee page read the same on 2026-11-20.
   --ordermin 0.00006     Kraken AssetPairs, XBTGBP, as served 2026-11-20.
 No clock is read, no network is touched, nothing is written.
+
+ADDED 2026-11-20, the return to step 1 that step 2 sent back: `rate_n_wilson`. The normal approximation
+above is called inadequate at small n and at a proportion near zero by the two full-text sources step 2
+read (NIST/SEMATECH e-Handbook 7.2.4.1; McGrath & Burke, arXiv 2109.02516). So the order count is also
+found from the Wilson score interval, and the exact (Clopper-Pearson) interval at that count is printed
+beside it. The normal figures stay printed, as what step 1 first said.
 """
 from __future__ import annotations
 
@@ -66,6 +72,37 @@ def book(probe_path: str) -> dict:
             "last_ask_gbp": asks[-1]}
 
 
+def wilson(x: int, n: int, z: float = 1.96):
+    ph = x / n
+    centre = (ph + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return centre - half, centre + half
+
+
+def exact(x: int, n: int, alpha: float = 0.05):
+    from scipy.stats import beta
+    lo = 0.0 if x == 0 else float(beta.ppf(alpha / 2, x, n - x + 1))
+    hi = 1.0 if x == n else float(beta.ppf(1 - alpha / 2, x + 1, n - x))
+    return lo, hi
+
+
+def rate_n_wilson(p: float, w: float) -> dict:
+    """The smallest n whose Wilson interval, at the count nearest p * n, is no wider than 2w, and stays
+    so for the next 25 counts (the interval's width is not monotone in n)."""
+    def ok(n):
+        lo, hi = wilson(round(p * n), n)
+        return (hi - lo) / 2 <= w
+    n = 2
+    while not all(ok(m) for m in range(n, n + 26)):
+        n += 1
+    x = round(p * n)
+    wl, wh = wilson(x, n)
+    el, eh = exact(x, n)
+    return {"true_rate": p, "half_width": w, "orders": n, "events_at_that_rate": x,
+            "wilson_interval": [round(wl, 4), round(wh, 4)],
+            "exact_interval": [round(el, 4), round(eh, 4)]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bars", required=True)
@@ -94,9 +131,16 @@ def main(argv=None) -> int:
                            "fees_gbp_if_85pct_fill_and_taker_unwind":
                                round(n * 0.85 * n_gbp * (a.maker_bps + a.taker_bps) / 1e4, 2),
                            "notional_gbp_passed_through": round(n * 0.85 * n_gbp, 2)})
+    rate_w = []
+    for p in (0.05, 0.15):
+        for w in (0.10, 0.05):
+            row = rate_n_wilson(p, w)
+            row["fees_gbp_if_85pct_fill_and_taker_unwind"] = round(
+                row["orders"] * 0.85 * n_gbp * (a.maker_bps + a.taker_bps) / 1e4, 2)
+            rate_w.append(row)
     zero_bound = {str(n): round(1 - 0.05 ** (1 / n), 3) for n in (1, 3, 4, 5, 10, 30, 60)}
     print(json.dumps({"far": far(a.bars, a.recent_bars), "book": bk, "money": money,
-                      "rate_n": rate_n, "zero_event_95pct_upper_bound": zero_bound}, indent=1))
+                      "rate_n": rate_n, "rate_n_wilson": rate_w, "zero_event_95pct_upper_bound": zero_bound}, indent=1))
     return 0
 
 

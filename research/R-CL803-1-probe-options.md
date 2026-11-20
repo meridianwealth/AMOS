@@ -205,3 +205,47 @@ argument that a transactions-built replay is a poor proxy now rests on Albers et
    order every ten seconds and is silent on it.
 5. **Two things the far acts rested on are unstated by the venue:** the charge for a cancel after 300
    seconds, and whether a dead-man cancel is charged by age.
+
+---
+
+# RETURN TO STEP 1 — the option step 2 added, broken alone, and the counts recomputed (added 2026-11-20, its own commit)
+
+*Step 2 sent two things back. Both are measured here on our own stores and code, before any recommendation.*
+
+## The order counts for a rate, by the Wilson and the exact method (derived from data; the same script)
+
+| True rate | Half-width wanted | Orders, normal approximation (step 1) | Orders, Wilson | Exact interval at that count | Fees |
+|---|---|---|---|---|---|
+| 5% | ±10 points | 19 | 24 | 0.1% to 21.1% | GBP 1.71 |
+| 5% | ±5 points | 73 | 82 | 1.3% to 12.0% | GBP 5.85 |
+| 15% | ±10 points | 49 | 51 | 7.0% to 28.6% | GBP 3.64 |
+| 15% | ±5 points | 196 | 198 | 10.5% to 20.9% | GBP 14.14 |
+
+The counts move by 2 to 9 orders and the fees by pence. Step 1's reading of O4 stands on the better
+method: a rate is affordable in fees, and what it costs is 24 to 198 venue orders, time and independence.
+The fee and fill assumptions are step 1's, unchanged.
+
+## O6. Kraken's Spot test environment, asked for and used in place of live orders
+
+Kraken's Quickstart, read in full text in step 2: "Spot UAT is available on request — contact your Account
+Manager." and "Once provisioned, it uses a separate base URL and isolated API keys but mirrors the full
+production trading stack."
+
+- Break 14, we do not have it, and nothing on our stores says we can get it. The live tree's secrets file
+  names two Kraken keys, `KRAKEN_API_KEY` and `KRAKEN_API_SECRET` (names read, values not), and no test
+  key. The ledger records no Kraken test environment and no Account Manager (grep for both, 2026-11-20).
+  The account's tier is not recorded either: the adapter's own call counter says "The account's tier is
+  not read by this code" (`adaptive_apex/execution/venue_call_counter.py`). Asking is an act toward the
+  venue in the account holder's name, which is Hussain's.
+- Break 15, it cannot answer the fourth act. A test book is not the production book, so an order at the
+  touch there says nothing about a real fill, the maker flag on this account, or the fee this account is
+  charged.
+- Break 16, "mirrors the full production trading stack" is the venue's sentence, unmeasured. Whether the
+  test environment's rate counter, expiry and reason strings equal production's is exactly what a probe
+  would be trusting.
+- What it would answer, if granted and if it mirrors production: the three silent facts of acts 1 to 3,
+  for no money and with no venue order on the live account.
+- What the code needs: nothing new. The adapter takes its base URL from configuration
+  (`config/system.yaml` `api_base_url`, `adaptive_apex/execution/live_factory.py` line 90), and
+  `scripts/postonly_probe_run.py` (6b9eff4f) builds the acts.
+- Cost: none in money. Venue orders on the live account: none. Time: unknown, a request to the venue.
