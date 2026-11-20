@@ -164,3 +164,35 @@ dataset that was read says nothing against Wikipedia and is not used.
   source measures how often a changes table's past is edited. Our own count stands alone.
 - **Option (e)'s break stands:** nothing read offers a free point-in-time source with departed
   members.
+
+## Step 1, continued — the two options step 2 suggested, broken alone on our stores
+
+Measured 2026-11-20, read only, by `research/measure_cl858_1_refined.py` (its main and its
+`coverage`), against the same two page pairs, the frozen vendor record and the scratch pass's
+price cache. Records: the CL-858-1 refined and coverage run files under the artifacts folder.
+
+- **(f) APPEND-ONLY ROSTER: re-read weekly, but accept only rows dated after the held page's
+  read day; a differing past row is recorded, not applied.**
+- **(e') THE VENDOR'S CURRENT COMPONENTS AS A WEEKLY CHECK of the re-read roster.**
+
+### Step 1, option (f) alone
+
+- **What restatement does to the past, measured:** the frozen and the fresh rosters disagree on
+  187 of the 188 month-ends up to the frozen read day, by at most 9 names. After the read day,
+  (f) agrees with the fresh roster on every month-end, and the frozen roster disagrees on 3.
+- **Break f-1, it keeps the WORSE past.** On every month-end 2011 to 2026-11, roster members
+  with no price series in the cache: 89 member-months for the frozen roster and for (f), 60 for
+  the fresh one. The whole difference is one name: the frozen page codes Dayforce under its old
+  ticker CDAY, which the cache does not hold; the fresh page codes it DAY, which it does. The
+  restatement was a correction, and (f) refuses it.
+
+### Step 1, option (e') alone
+
+- **Break e'-1, it flags everything.** On all 68 change days since 2022 the vendor's record and
+  the Wikipedia roster disagree, by a median of 16 names. On the latest days it is the same five
+  every time: CBOE and PSKY only in the vendor's record; IR, SKYD and WAB only in Wikipedia's.
+  That is ticker coding, not membership. A check that fires on every read is not a check.
+- It would need a rename map before it could say anything, which is option (e)'s break e-2
+  again.
+
+Both are broken. (f) is refused by its own measurement, and (e') reads coding noise as alarms.
