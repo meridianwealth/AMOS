@@ -2406,6 +2406,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_f10_cost_input I8: the plant and the invariant read live T2 refusals,
     # silent and vacuous when the store has none
     "CL-913": "K01",
+    # a new probe script landed as an order sender with no live-root gate and
+    # no anchored lock (F206, found by the F105 census)
+    "CL-919": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
