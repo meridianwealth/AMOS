@@ -1036,3 +1036,5 @@ the cost of `drill_double_loop`.
 **CL-914 is a separate ask** and is not ready: the ladder never steps; nightly
 stepping empties quarantine of meaning; stepping on a documented change has no
 record to read; and the H12 gate as shipped passes most detectors.
+
+*Dated note, 2026-11-20 (session A14), under STEP 4 RESULTS: these results answer the pre-registration committed at 4d3ce8c5 ("STEP 4 — PRE-REGISTRATION", above), in the order pre-registration 4d3ce8c5, gate alone 7d44bbc4, results 396bd9ae. The results section named the gate commit and did not name the pre-registration commit; this note supplies it. No figure, bar or verdict is changed.*
