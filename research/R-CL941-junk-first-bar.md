@@ -215,3 +215,87 @@ first closes (O3) departs from the literature's own practice.
 * **O5's second source.** Source 3 (C) is the only one that names a second
   source as the remedy. The tree holds no second source for these prints, so
   O5 has no way out.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**A break found while refining (read in the code, 2026-11-20).** O2 drops bar
+0, and that moves the holdout.
+* `research/holdout.boundary_for_dated` places the boundary by COUNT:
+  *"index = int(total * (1.0 - fraction))"*.
+* A series one bar shorter puts its boundary at original bar
+  1 + int((N-1) x 0.75), which is one bar LATER than int(N x 0.75)
+  whenever the fractional part of 0.75N is 0.75. Example: N = 101 gives 75
+  before and 76 after.
+* Computed over every N from 1,000 to 8,999: exactly one series in four.
+  In those, dropping bar 0 moves the first holdout bar into development.
+  That is a reused holdout bar, which `holdout_discipline` exists to
+  refuse.
+* **O2 as written cannot be made honest.**
+
+**O2R, the refined option: neutralise the bar in place.**
+* The rule:
+  * Where SCAN flags bar 0 of a daily series the creation loop prepares, its
+    value is replaced by bar 1's, so no return is earned across it.
+  * The bar's date stays, so the series' length and its holdout boundary do
+    not move.
+  * The original value is recorded on the judged row as an
+    `outlier_policy.Exclusion` (rule `first_bar_scan`, version 1, the
+    statistic, the band). Source 2's form: the case is written before the
+    model reads the data, and every exclusion is a record.
+* The rule is applied ONCE, to bar 0 only. A second junk bar is not looked
+  for, because the rule has no case for any bar but the listing print.
+* The cache file is not rewritten.
+* **Only the creation loop's series preparation reads it.** The T1 paper
+  and T2 live runners, the live adapters and the forward registry are not
+  touched.
+* **What it does on today's stores:**
+  * The 6 SCAN series' comparators lose their junk factor: CHRW's goes from
+    crushed to true, and TAO's 696-fold inflation is gone.
+  * Their future verdicts are judged on true comparators.
+  * No other series changes.
+  * S-BG-11265's legacy pass is not re-judged by this build. The series its
+    CL-814 re-check reads would change, and that re-check is Hussain's
+    (R-CL814-2).
+* **What it still cannot do:**
+  * Tell a real day-2 doubling from junk at exactly SCAN's bar. EXPE sits
+    there at 2.01, and step 4 measures how often our real first days cross
+    it.
+  * Find a junk bar that is not bar 0.
+  * Settle crypto listings, for which no source was found.
+
+**Why not the others:**
+* O1 leaves a pass on a comparator crushed 15.8-fold.
+* O3 changes 433 series against source 1's own convention and source 2's
+  item 3(a).
+* O4 flags 28 first days, including ETH's and ETC's, on a band the policy
+  validated two-sided only, and the policy itself says it cannot tell a
+  spike from a jump there.
+* O5 has no way out, because there is no second source.
+* O6 amends a ratified criterion's window, which is §51's route.
+
+**THE RECOMMENDATION (stated before the pre-registration; provisional until
+step 4): O2R.**
+* SCAN's two numbers (2x, and 5x the next four moves) are chosen a priori.
+  They are new numbers in a decision path, so they are pre-registered and
+  simulated in step 4, not adopted on argument.
+
+**THE EXCEPTION QUESTION (Hussain's direction of 2026-11-20, ledger note
+0766b79b): it falls under NONE, so it is built provisionally.**
+* **Sharia:** no screening record or eligibility is read or changed.
+* **Live orders or money:** the build is confined to the creation loop's
+  series preparation and the judge's comparator.
+  * No forward-pool strategy is re-judged, held or voided by it.
+  * The T1 and T2 runners read their own series, which are unchanged.
+  * A 1990s or listing-day bar is in no live lookback anyway. TAO's first
+    bar is 2023-03-05, about 1,300 bars before today, and no live
+    strategy's window reaches it.
+* **ARCH-06 ratifications:** KC1-KC3's definition is unchanged; the
+  comparator still starts at the series' bar 0. No section is amended.
+  * The one place it touches a ruling: if Hussain's answer to R-CL814-2
+    re-checks S-BG-11265, the re-check reads the neutralised series. That
+    is his ruling's business and is said here so he can see it.
+
+**Step 4 measures** SCAN's recall on planted junk and its false neutralisations
+on our own real first days, against the alternatives.
