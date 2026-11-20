@@ -2521,6 +2521,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a worktree-sourced copy's private clone takes the main checkout's HEAD,
     # not the worktree's
     "CL-950": "K05",
+    # a derived reading printed at session start computed once and never
+    # recomputed from the register
+    "CL-952": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
