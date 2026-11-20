@@ -40,7 +40,8 @@
             "timeout": 43200
           }
         ]
-      }
+      },
+      {"matcher": "startup|resume|compact", "hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/notice_wait.py"], "asyncRewake": true, "timeout": 43200}]}
     ],
     "PreToolUse": [
       {
@@ -125,7 +126,9 @@
     "Stop": [
   {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"], "asyncRewake": true, "timeout": 43200}]},
   {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]},
-  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_figure_check.py"], "async": true}]}
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_figure_check.py"], "async": true}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/turn_state.py"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/notice_wait.py"], "asyncRewake": true, "timeout": 43200}]}
 ],
 
 "PostToolUse": [
