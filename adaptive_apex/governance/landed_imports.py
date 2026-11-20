@@ -364,6 +364,51 @@ def run_importer(root: Path, rels: Sequence[str], budget_s: float,
             pass
 
 
+#: F255 / CL-936: the one path the standing census does not import, with its
+#: reason. Each entry is a path prefix; the census reads the rest of the package.
+CENSUS_EXCLUDED = {
+    "adaptive_apex/research/design_sims/": (
+        "design simulations that RUN at import: two batches of ten took 43.5 s and "
+        "19.4 s on d8509846 against about 1 s per 120 elsewhere; three print non-cp1252 "
+        "characters into a pipe (CL-907's residue). The modules the estate reads are "
+        "imported by tests/test_design_sim_stations.py and tests/test_cl134_salted_hash_seeds.py"),
+}
+
+#: Paths per isolated interpreter. Chosen a priori: CL-907's measurement script
+#: used 120, and one command line of all 1,685 library paths exceeds Windows'
+#: limit (WinError 206, measured 2026-11-20).
+CENSUS_BATCH = 120
+
+
+def census(root, prefix: str = "adaptive_apex/", budget_s: float = BUDGET_S) -> Dict[str, str]:
+    """F255 / CL-936: {path: why} for every library module under `prefix` that
+    does not import, read in the route's own isolated interpreter
+    (`run_importer`), CENSUS_BATCH paths at a time. Empty means every module
+    outside CENSUS_EXCLUDED imported.
+
+    The gap it closes: `check` reads only what a landing touches and prints a
+    HEAD failure as inherited, so a module nothing lands near can be broken at
+    HEAD for good (runtime/attribution.py, from the initial commit to
+    2026-11-20). A batch that gives no reading (`TIMED_OUT`, `NO_READING`)
+    names every module in it with that reason: never read as clean. Files are
+    enumerated from disk, never by `pkgutil.walk_packages`, which ignores a
+    package's ImportError by default."""
+    root = Path(root)
+    texts = _library_texts(root)
+    rels = sorted(r for r, s in texts.items()
+                  if r.startswith(prefix) and is_library(r, s)
+                  and not any(r.startswith(x) for x in CENSUS_EXCLUDED))
+    out: Dict[str, str] = {}
+    for i in range(0, len(rels), CENSUS_BATCH):
+        batch = rels[i:i + CENSUS_BATCH]
+        got, why = run_importer(root, batch, budget_s)
+        if got is None:
+            out.update({r: why for r in batch})
+            continue
+        out.update({r: v for r, v in got.items() if v != "OK"})
+    return out
+
+
 def compile_status(root: Path, rels: Sequence[str]) -> Dict[str, str]:
     out = {}
     for rel in rels:

@@ -1243,6 +1243,15 @@ def surface() -> tuple:
 #: script, reads no clock, and `runtime/pipeline.py` does not import it. The fall-through declines in
 #: `classify` (the generic UNCLASSIFIED note and the register's shared unblocker) name no execution or
 #: quote subject. No decline changes.
+#: **DEPARTURE, 2026-11-20 (F255 / CL-936, session A8): `runtime/attribution.py` leaves the surface.**
+#: Retired, not moved: it imported `trade_lifecycle.OpenPosition`, a class that never existed (absent at
+#: 49b3b1c1), so it never imported, and the per-trade expected-against-realised record it describes is
+#: written by `runtime/paper_bot.py` (`record_realized_trade`). Re-read for a departure: every decline of
+#: both harnesses was searched by word for attribution, realised and realized, post-trade and per-trade, and
+#: the module's names (`OpenPosition`, `TradeAttribution`, `build_trade_attribution`); no decline cites the
+#: module or its names. K2-2's "attribution" is the corporate-action registry's `attribute_move`, another
+#: module. A file that could not import was no capability, so its leaving cannot make an "Apex lacks X"
+#: decline stale. HARVEST NIL. No decline changes.
 VERIFIED_ON = "2026-11-20"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1415,7 +1424,6 @@ VERIFIED_SURFACE = (
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
-    "runtime/attribution.py",
     "runtime/bar_orders.py",  # arrived 2026-11-11 (F153, CL-521 IOC), harvest NIL: order-gated D4 need the HARNESS's size
     "runtime/bar_scheduler.py",  # arrived 2026-11-10 (F131), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/book_monitor.py",
