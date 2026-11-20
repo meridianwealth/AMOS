@@ -7,7 +7,7 @@ and not redone.
 
 **Four-step: step 3 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3.)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and section 14 on its step 4.)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -395,3 +395,52 @@ zero-spread schedules, a model estimate), and the reader compares only like kind
 
 **Carried to the refinement:** (c), with c2 and c4 as the things it must answer; and from (d) only
 the structural piece. (d) as a whole is dropped: it cannot be made honest without 56 claims.
+
+## 13. CL-741, step 3, second part — the refined set and the recommendation (2026-11-20)
+
+Stated before any pre-registration and before any simulation code exists, from sections 7, 11 and 12
+only.
+
+**The refined set of three.**
+
+- **(a) as built.** An undeclared point is read against the sample median, labelled UNDECLARED; a
+  DRIFT prescribes a new version *"with the measured median spread"*.
+- **(b) refuse.** An undeclared point is NOT_COMPARABLE.
+- **(c′) both statistics, with three repairs from the breaks.**
+  1. An undeclared point is read against the sample median AND the sample p90, each at the reader's
+     existing 25% tolerance. EQUAL if both read EQUAL, DRIFT if both read DRIFT, otherwise a third
+     state, STATISTIC_DEPENDENT, whose text carries both figures.
+  2. A DRIFT on an undeclared point prescribes no statistic. Its act reads: say which statistic the
+     point is, then a dated version (answers break a2).
+  3. STATISTIC_DEPENDENT is a state the two consumers act on, beside DRIFT and ABSENT (answers break
+     c2, and section 11's point that a refusal is safe only when it is noticed).
+  The zero-spread schedules keep their 1 bp touch bound and are read under the same both-statistics
+  rule; nothing is declared for any schedule (the one structural piece kept from (d)).
+
+**Recommendation: (c′).** The reasons, each from a section above:
+
+- (a) is wrong about half the time on an undeclared p90 point (section 7, a3, the CL-711 gate's own
+  plant) and it chooses the statistic of a future registration (a2). On the store it called three
+  tail-spike nights EQUAL (section 12).
+- (b) gives up 155 of 159 stored verdicts that hold under either statistic, among them EURUSD's
+  DRIFT, and its refusal reaches no consumer (sections 11 and 12).
+- (c′) keeps those 155, turns the 3 that depend on the statistic into a state that says so, and
+  prescribes nothing it cannot know. Section 11's sources support a verdict that holds under every
+  admissible assumption (Molinari) and warn that an abstention costs coverage (Geifman & El-Yaniv).
+  (c′) pays that cost only where the two statistics disagree.
+
+**What (c′) does not do, stated before it is tested.**
+
+- It does not make a Roll point comparable with a quote (break c3). A DRIFT under both statistics on
+  such a point means the charged figure is far from the quotes whichever of the two is read. That is a
+  finding about the charge, and it is not evidence the market moved.
+- On a sample whose p90 sits more than 25% above its median it can read STATISTIC_DEPENDENT on a
+  healthy night (break c4). 5% of stored rows are that wide. If the simulation shows the third state
+  on more than one healthy night in four in the store-shaped worlds, (c′) is not adopted (section 14
+  fixes that figure and its basis before any run).
+- It changes behaviour two test files pin, and it adds a state to two consumers. That is a build with
+  its own plants, taken only if Hussain rules (c′). Nothing is built here.
+
+**The fallback, fixed now:** if (c′) fails its pre-registered criterion, the recommendation is that
+(a) stays in force as built with repair 2 alone (the act names no statistic), and the note says (c′)
+failed and by how much. No fourth option is introduced after the simulation.
