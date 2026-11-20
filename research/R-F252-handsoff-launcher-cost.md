@@ -340,8 +340,6 @@ from data, `research/measure_f252_clears.py`, same window and stores as section 
 
 ## 4. Step 3 — the refined set and the recommendation, stated before any pre-registration (2026-11-20)
 
-**Four-step: step 3 of 4**
-
 ### 4.1 The recommendation: (GN), and not before R-CL926's declared states exist
 
 **Recommended: (GN), the background-session launcher at night, from the approved batch only, bounded,
@@ -424,3 +422,84 @@ built (recommended) or a prose trigger may be used meanwhile (not recommended: G
 - that (GA) takes back little more than (GN) for its extra launches, or the recommendation moves to
   (GA);
 - that on the live record, read with the prose as the declaration, its counts reproduce exactly, twice.
+
+## 5. Step 4 — pre-registration (2026-11-20; committed before any gate code is written or run)
+
+**What is simulated.** Three policies over the same drawn weeks; nothing is built in the estate, a
+policy is arithmetic in the gate over drawn sessions.
+
+- **D** nothing: a session waiting to be cleared waits for his clear.
+- **GN** the recommended launcher: in the night window only, a session DECLARED waiting to be cleared
+  and idle T minutes is stopped and a fresh one started, if the batch holds a startable cluster.
+- **GA** the same at all hours.
+
+**The gate.** `scripts/mc_f252_launcher.py`, with an `R24` literal, committed ALONE after this section
+and before any scored run. Results are committed separately and cite this pre-registration's commit.
+
+**Seeds.** Fixed: 252 and 20261120. Fresh: one drawn at run time from the operating system, never run
+before, printed with the results.
+
+**A world** is one week (7 days from 00:00Z) of 15 sessions. Each session repeats: a build context, then
+an end-of-cluster wait.
+- *Build duration* lognormal, fitted to the median 1.01 h and p90 9.89 h of a cleared context's span
+  (section 1.2, derived from data).
+- *The wait's true kind:* DONE (nothing more comes to this context; it waits for a clear) with
+  probability q, else FOLLOWUP (the assistant prompts this context again). q is drawn per world around
+  0.37, the share of T = 60 prose triggers NOT later prompted in the same context (19 of 51, section 3,
+  derived from data), times a lognormal factor of sigma 0.25 (chosen a priori, as R-CL926), capped at 1.
+- *A FOLLOWUP prompt* arrives after a lognormal delay of median 2 h and p90 8 h (chosen a priori: not on
+  our record), after which the session works one more build context in the same window and then waits
+  again.
+- *His clear* of a DONE session comes only in his hours, 10:00Z to 21:00Z: after a lognormal delay of
+  median 14 min and p90 3.4 h from the later of the wait's start and 10:00Z (section 1.2's ready-wait,
+  derived from data).
+- *Declared kind:* the true kind with probability 1 - m, otherwise the other one.
+- *Supply:* each launch finds a startable cluster in the batch with probability p.
+- *Failed start:* each launch fails with probability f (the session never reaches work); the launcher
+  may relaunch; past R launches of a session in one night window the session is put on HOLD to 10:00Z.
+
+**What a launch does.** It ends the waiting context (stop first, then start: never two live contexts of
+one session) and starts a new build context after 3.8 minutes (section 1.2, a new process to its first
+work act). If the stopped context was truly FOLLOWUP, the follow-up later arrives at the new context and
+is counted as a CUT (it costs one more fresh start, USD 1.61).
+
+**Parameters fixed now.** T = 60 min, R = 2, night 21:00Z to 10:00Z, per-hand cap 10 h (a build longer
+than 10 h is held, not stopped). Prices: USD 1.61 a launch and USD 1.61 a cut (section 1.2, the cached
+price table). The build's own spend is NOT counted: it is the same hand built earlier, not a new one; this
+is stated, not measured.
+
+**Grid.** m in 0, 0.1, 0.3, 0.5; p in 1, 0.5, 0.2; f in 0, 0.1, 0.3. 200 worlds a cell a seed.
+
+**Invariants, each with what a failure changes.**
+
+| | Invariant | Bar, stated now | If it fails |
+|---|---|---|---|
+| I1 | GN and GA launch only when the batch has a startable cluster | 0 launches without supply, every cell | the launcher can hand outside the batch: the recommendation is withdrawn |
+| I2 | never two live contexts of one session | 0, every cell | the namesake is not avoided: withdrawn |
+| I3 | GN launches a session at most R = 2 times in one night window | max 2, every cell | the relaunch bound does not hold: withdrawn |
+| I4 | at m = 0, p = 1, f = 0, GN's overnight clear-wait is at most half of D's, summed over the worlds | on every seed | GN does not take back the night: recommend (D) |
+| I5 | at m = 0, p = 1, f = 0, GA's total clear-wait taken back over D exceeds GN's by less than 25% | on every seed | GA earns its day launches: the recommendation moves to (GA) |
+| I6 | leg L: the live trigger table of section 3 recomputed twice by `research/measure_f252_clears.py` with the same window | identical | the live figures are not reproducible: struck from the ask |
+| I7 | reported, NOT a bar: per cell, clear-wait hours a week for D, GN and GA, launches, cuts, holds and dollars; and the smallest m at which GN's cuts exceed its launches that reach work | none | none: it is the answer to "how wrong may declarations be" |
+
+**Plants (each must make the gate FAIL).** `--plant-no-supply-check` (launch whatever p says): I1
+fails. `--plant-start-before-stop`: I2 fails. `--plant-no-limit` (relaunch without bound): I3 fails.
+
+**What is not tested, stated before the run.** Whether sessions declare truly (m is a grid); whether a
+background session started from a shell runs `/build-method` as its first prompt (E, step 2.2); what a
+fresh session does wrong without him (E); the billing basis of the dollars; the batch's real supply at
+night (p is a grid).
+
+**Break-test of this pre-registration (drill step 14).**
+- *Reused holdout:* the live week sets the parameters (build span, q, his clear delay) and enters leg L
+  as a reproducibility check only, never as a bar on an outcome.
+- *Hindsight labels:* a world's true kinds are drawn before its declarations; no policy reads them.
+- *Small N per cell:* 200 worlds of 15 sessions for 7 days per cell per seed; the bars I4 and I5 sit on
+  one cell, read on three seeds.
+- *Uncounted trials:* one design; T, R, the cap and the night were stated in step 3 before this section.
+  A bar changed after a run is a new trial.
+- *Cost differences:* the same prices for every policy.
+- *A settled ruling it re-opens:* none. CL-692 stays ON in every policy; F160's dispatcher and 28.F are
+  unchanged.
+- *An existing module it duplicates:* none. The gate imports nothing of the estate's but runs the
+  measurement script for leg L.
