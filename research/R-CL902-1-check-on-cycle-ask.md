@@ -164,3 +164,57 @@ Then, in order: **B = vi** (ii plus an opt-in `--strict`; worth it only if an ex
 - *Cost differences.* None: no money path.
 - *A settled ruling it re-opens.* R-CL902-2 option D (RATIFIED, ledger 6d451fde) decides what a cell DECLARES; A leaves it untouched. R-CL902-1 itself is a provisional, sent back, not ruled.
 - *An existing module it duplicates.* None; A removes a clause.
+
+## 5. Step 4: pre-registration (written before the gate or any run of it)
+
+No gate code exists when this is committed. `scripts/mc_cl902_1_check_on_cycle.py` is committed ALONE after it, unrun, and its records and results in a later commit. Nothing below has been run. Step 1's script read the stores; it draws no world and scores no criterion. This changes nothing in `tools/register_order.py` and no register cell.
+
+**What the gate is.** Seeded worlds of registers whose truth is known by construction: whether a cycle is declared, and whether the stored column is current. Every check runs on the SHIPPED path: the register is written to a scratch file, the column by `RO.plan_write`, and `RO.check_column` is run on it with its printed lines captured. The as-built exit IS option i. The other options are read from the same run: STALE = the shipped output carries `STALE:`; CYCLE = it carries `CYCLE:`; then ii = 1 if STALE else 0; iii = i's exit, and `--write` refused when CYCLE; iv = 1 if STALE or (CYCLE and the order test fails); v = 1 if STALE, else 2 if CYCLE, else 0; vi = ii (no consumer passes `--strict`). The order test is `RO.plan`'s order checked against `analyse`'s live blockers, as `test_a_row_comes_AFTER_every_live_row_it_declares_as_a_blocker` reads it; the live no-cycle test is `RO.declared_cycles` non-empty.
+
+**A world's register.** Live rows drawn uniformly from 20 to 60 (chosen a priori around the live register's 46 to 48 live rows, step 1), and settled rows from 0 to twice that (chosen a priori; settled rows only exercise the parser). Seq handles `A1` to `A99`, so one- and two-digit handles both appear. Each live row's `Blocked on` cell is "nothing." with probability 0.7, else it declares one or two earlier live rows by `BLOCKED-BY:` (chosen a priori; the declared graph is drawn acyclic, the shape D reads). Tiers 1 to 3 and four workstreams drawn evenly. Four kinds of world from each drawn register, each scored:
+
+- **H** healthy: no cycle, column regenerated.
+- **S** stale: no cycle, column regenerated, then ONE live row's Order cell changed to a wrong value.
+- **C** cycle: a two-row or three-row cycle (even odds) planted among live rows by adding `BLOCKED-BY:` to their cells, then the column regenerated, so only the cycle can make the check red.
+- **CS** cycle and stale: C, then one Order cell changed.
+
+**The consumers, as they read the exit today.**
+
+- PIN: red when the exit is not 0 (`test_the_written_column_matches_what_the_register_implies`). MISLEADING when red and the column is current.
+- FIXER: as `tools/fold_pending/F46_fix_order_cell.py` does: one live row's Order cell is blanked, the correct value is written back, and the fix is REFUSED when the exit after the fix is not 0. Every fix here is correct, so every refusal is wrong.
+- WRITER: one new live row is appended (cell "nothing."), then `--write` runs; under iii it is refused on a cycle. STALE AFTER WRITE when the column then differs from the computed order.
+- EXIT-ONLY READER: told of a cycle when the exit is not 0 on a C world. No such consumer exists today; it is ii's named limit.
+
+**The criteria. N = 300 registers per seed, each scored as H, S, C and CS. All must hold on every seed.**
+
+- G1. In every C and CS world, the order test or the live no-cycle test is red (share 1.0). The cycle reds the suite whatever `--check` does.
+- G2, THE DECIDING ONE. Under ii: the PIN is red on 0 of the C worlds and on 0 of the H worlds, and on every S and CS world (share 1.0). The pin keeps its meaning and still catches a stale column.
+- G3. Under ii, the FIXER refuses a correct fix on 0 of the C worlds and 0 of the H worlds.
+- G4. Under ii, STALE AFTER WRITE on 0 of the C worlds.
+- G5, the gate's own power. Under i, the PIN is red on every C world and the FIXER refuses on every C world (share 1.0 each). Under iii, STALE AFTER WRITE is above 0 of the C worlds. A gate that cannot see i's and iii's breaks cannot be trusted when ii passes.
+- G6, ii's named limit, shown. On every C world the EXIT-ONLY READER is told under i and is NOT told under ii. If ii told it, the gate would be modelling something other than the option.
+- G7. Under ii, the check's printed output names every member of the planted cycle on every C world (the cycle is still SAID).
+- G8. iv's exit equals i's on every world; vi's equals ii's; under v the PIN is red on every C world.
+
+**Plants, each RED on its own criterion.**
+
+- `ii_reads_cycle`: ii is given i's exit. G2, G3 and G6 red.
+- `ii_refuses_write`: ii refuses `--write` on a cycle as iii does. G4 red.
+- `ii_silent`: the `CYCLE:` lines are dropped from the captured output. G7 red.
+
+**Seeds.** Fixed 9021 and 20261121. One fresh seed drawn from the operating system at the run, printed and written into its record.
+
+**Decision fixed now.**
+
+- G1 to G8 GREEN on the three seeds and all three plants RED: the ask is presented with ii recommended, as in step 3.
+- G2, G3 or G4 fails on any seed: the recommendation of ii is WITHDRAWN in the results, and the ask is presented with C (i as built) recommended and the figures.
+- G5 fails: the gate cannot see the breaks step 1 found on the stores; said in the results, and the ask then rests on step 1 alone, recommended as in step 3 but marked as resting on one plant and two consumers.
+- G1 or G6 fails: the gate is modelling something else; nothing is presented until it is understood, and the criterion is not reworded.
+- A plant reads GREEN: the gate has no power on that criterion; said, and the ask does not rest on it.
+
+**What would make this wrong, written first.**
+
+1. The worlds are mine, and the consumers are the two that exist today. A future consumer that reads the exit alone is ii's limit by construction (G6 shows it, it does not price it).
+2. The gate shows STRUCTURE (which consumer reads which code on which world), not frequency. How often a cycle stands is step 1's one episode in 877 commits; nothing here estimates a rate.
+3. Every check runs on the shipped `check_column` and derives the other options from its printed lines. If the shipped words `STALE:` or `CYCLE:` change, the derivation breaks; the gate must refuse rather than guess when neither line nor `OK:` appears.
+4. The order test and the live no-cycle test are the condition of the recommendation (step 3). The gate assumes both stay in the suite; it cannot show that they will.
