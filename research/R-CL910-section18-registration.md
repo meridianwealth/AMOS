@@ -8,9 +8,11 @@ The hand is research only. CL-910's ruling cell reads YES, so the cluster holds 
 ruling gates is built. Five asks go to Hussain through amos-assistant: R-CL99-1 to R-CL99-5. Each owes
 the four steps in strict order, one commit each. **Step 1 is every option, broken alone on
 our stores** (sections 0 to 6, commit d275dcca). Step 2, the research at each break, follows it
-(sections 7 to 11). Steps 3 and 4 are appended in later commits.
+(sections 7 to 11). The options the research and the refining added are broken on the stores in
+sections 12 and 13. Step 3, the refined set and the recommendation, is sections 14 and 15. Step 4 is
+appended in later commits.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Measured by `research/measure_cl910_options.py`, read-only, on the live stores at
 `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`. The record is
@@ -334,3 +336,81 @@ evidence.
 
 Searched and not found is recorded as that, not as proof of absence (S4): a §19 state owner may exist
 under a name these searches do not reach.
+
+---
+
+# Step 3: the refined set and the recommendation
+
+## 14. Each ask, refined, with its recommendation
+
+Each recommendation is stated here, from steps 1 and 2, before anything is pre-registered or simulated.
+Step 4 can overturn one. It cannot be used to choose one afterwards. Every option named below has its
+break on the stores in sections 1 to 5, 12 or 13.
+
+### R-CL99-3, the deflated threshold. Recommendation: 3d.
+
+Record both scalars, each named. `deflated_threshold` is POPULATED with the bar in force: the SPA's
+ruled level 0.05, its pool rule and the count at registration. Beside it the row carries FIX4 §3.1's
+Bonferroni z at that count, named as the deflation the count implies and as an upper bound.
+
+- **Why.** The level is fixed before the data and the critical value is not (Romano & Wolf; Hsu, Hsu & Kuan; both A). A5's reading was true of the critical value and the field asks for the threshold. R-KILL-2 already rules the level. FIX4 defines the z, and at our count no source uses it as a hurdle (Harvey, Liu & Zhu; Chordia, Goyal & Saretto), so it is recorded and never applied.
+- **Dropped.** 3a (its stated reason is contradicted by the record). 3e (an amendment the section's present words do not need). 3b and 3c alone (each invites the misreading the other corrects).
+- **What changes.** One field of a record that gates nothing. No number enters a decision path. This is inside the delegation interval once Hussain has seen it: it is put to him because A5's provisional said the opposite and is in force.
+
+### R-CL99-1, the effect size at creation. Recommendation: 1c with 1f.
+
+The effect size registered for a creation batch is the ratified SESOI, by its ratified formula, at the
+framework's size. Where it computes, the row records it, the power at one hypothesis and at the count,
+and the reading against the window: the ratio of the detectable effect to the SESOI and the years the
+window is short. Where it cannot compute, power stays unknowable and the row names the missing input.
+
+- **Why.** It is the estate's ruled effect size (addendum 665) and it has the form the A sources endorse: set by cost and benefit, before the data, independent of the result (Lakens, Scheel & Isager). Lakens prefers power at a SESOI and, for a fixed sample, a sensitivity reading against it. 1f is that reading and is the only option that separates one batch from another (section 12).
+- **The caveat carried with it.** Gelman & Carlin (A) warn that an importance-based effect can exceed the true one and overstate power. Ours understates nothing: every measured power is already below 0.80. The row says the SESOI is the smallest edge worth funding, not an estimate of the edge.
+- **Dropped.** 1b (the pilot cost is ruled a label that never decides). 1e (no such figure is ruled, and any chosen now is chosen after the pool was seen). 1a and 1d (in force today; they leave §18's field unpopulated for ever).
+- **What it needs before it can be built.** A trade profile for the 19 ruled families that have none, and for intraday bar sizes. That is a measurement the estate has made before (`scripts/mc_cl41_required_depth.py`) and is an engineering row, not a ruling. Until it exists the option computes for about half the book.
+- **What it does not do.** It makes no batch CONFIRMATORY. That is R-CL99-5.
+
+### R-CL99-5, what an exploratory label may stop. Recommendation: 5i with 5h, and 5e's permanence.
+
+Put to Hussain as the ruling owed since 2026-10-09, in three parts.
+
+1. **The label applies to every strategy, old and new.** "New strategies only" does not differ from refusing everything spawned from now on (section 5, 5c).
+2. **The label stops one step: from forward testing to an exploitation allocation.** It is not a pass mark at creation and does not stop a strategy entering forward testing as an exploratory or evidence-acquisition allocation, which §19 names. The label is carried on the strategy's record permanently and is never rewritten after a result (FIX4 §5.2).
+3. **The confirmatory test is registered before its data, and is the pooled forward book where no single strategy can reach 0.80 power.** A strategy that can reach it alone is tested alone.
+
+- **Why.** Refusing at creation or at entry to forward testing refuses the whole book today (0 CONFIRMATORY of 46; none of 57 passes) and re-opens *"never a pass mark"*. No source read in full defends 0.80 as a gate (Lakens, Bacchetti). The A sources agree on what low power damages, the meaning of a pass, and on the remedy: a prediction fixed in advance and tested on data not used for discovery (Nosek; Harvey, Liu & Zhu). Forward data is that. Per strategy it cannot finish (one of 11 within five years). Pooled, it can (4.4 years at the measured median correlation).
+- **Its known weak points, stated with it.** The pooled test cannot name which member has the edge. It is carried by its strongest members. It rests on nine measured correlations. And mapping the estate's stages onto §19's states is a reading only Hussain can give.
+- **Dropped.** 5b and 5c (close the book). 5d (an unmeasured label is our artifact's gap, not a failed test). 5g alone (moves the refusal to a test that cannot finish). 5f (an amendment is not needed if §19's own allocation kinds are read as above; if Hussain reads §19 otherwise, 5f is the route and it is his).
+- **What is NOT built on a yes.** Any refusal. A yes rules the reading. The gate at the step out of forward testing is a build with its own break-test, and the pooled test's registration (members, weights, horizon, level) is its own pre-registration.
+
+### R-CL99-2, dating and marking an ex-post mechanism. Recommendation: 2c, 2d and 2e, with 2g as a label.
+
+- **Going forward:** the registration row carries the run's own stamp (2c), which also repairs the date defect logged as CL-916. A family's ruling date becomes data beside its mechanism, checked against git by a test (2d).
+- **The past:** one dated table marks each ruled family RULED_BEFORE, RULED_AFTER or UNDATED, with its evidence (2e). The mark is written on the registration row and the judged row (2f).
+- **UNDATED is its own label and is read as not ex ante** (2g). It refuses nothing.
+
+- **Why.** P1.2 asks for the mark, and nothing in the stores can date 16 families. No source reads an undated record as prospective. The two A precedents either pool it with retrospective (Dechartres) or give it a third label with the same effect (Pscheidl). The mark must not refuse: none of the 57 passes sits in a RULED_BEFORE family, so a refusing mark closes the book for a reason that says nothing about any strategy. The measured value of a prospective date is small (Dechartres: an interval including 1; Chen, Lopez-Lira & Zimmermann: little out-of-sample difference), which supports a label and not a gate.
+- **Dropped.** 2b (a new column on the pool, the deflation count's source, for a clock the estate already mints). 2a (in force; leaves 8 provably ex-post families unmarked).
+- **Stated limit.** Both clocks are self-recorded: the run's stamp and git's commit date. A third party attests neither (RFC 3161). The record says so.
+- **What is Hussain's.** Only the reading of UNDATED. The rest is a record that gates nothing.
+
+### R-CL99-4, protocol items P1.1 and P1.2. Recommendation: 4d now, 4c after the builds.
+
+- **Now (4d):** correct P1.1's dated note, which says the registry is unreached. That stops being true when 35a9a676 is adopted with CL-916 fixed. It is a check repair and its own act.
+- **After R-CL99-2 is built (4c):** P1.1 and P1.2 name the registration record and the mechanism table, each with a planted exercise. P1.1's exercise must plant both of its clauses: dated before the first backtest, by the clock; and read at judgement. P1.2's must plant a family ruled after its first trial and see it marked.
+- **Dropped.** 4b: naming the record today would grade P1.1 PRESENT on a record that is neither clock-dated nor read. 4a: leaves both items unable to grade whatever is built.
+- **Why it is asked at all.** The map is a check, and R3 forbids changing a check in the same act as a build. The ask is for leave to make the two map edits as their own acts, in that order.
+
+## 15. What step 4 must test, and what would overturn a recommendation
+
+The pre-registration follows in its own commit, before any code is written or run. It will state, for
+each clause, the figure that counts as material. In outline:
+
+| Recommendation | The claim a simulation can break | Worlds it must contain (each is a break from sections 1 to 13) |
+|---|---|---|
+| R-CL99-5: 5i with 5h | Against refusing at creation (5b), the recommended route promotes far more true edges for a bounded rise in false ones. Against no refusal at all (5a), it promotes fewer false ones. The pooled test holds its level when no member has an edge. | No true edge at all. A book carried by two members. Correlation at the measured low, median and high. Members with no SESOI. A pool where every strategy is underpowered alone. |
+| R-CL99-1: 1c with 1f | The ratio read at registration orders batches by how far a pass can be trusted: a pass at a low ratio is true more often than one at a high ratio. If it does not, 1f is decoration and 1d would do. | Windows from 1.4 to 19 years. SESOIs from 0.2 to 2.2. Families with no profile. |
+| R-CL99-3: 3d | Applied as a hurdle, the Bonferroni z at the nominal count would reject almost every true edge that the SPA level passes. That is the reason it is recorded and never applied. | Counts of 7,188 and 237,064. Correlated rule variants. |
+| R-CL99-2: 2g | Reading UNDATED as not ex ante mislabels few families compared with reading it as ex ante, under the mix the stores show. | The measured mix: 5 before, 8 after, 16 undated. |
+
+R-CL99-4 moves no figure, threshold or policy, so it has no simulation: its test is the planted exercise.
