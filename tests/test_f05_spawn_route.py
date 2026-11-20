@@ -391,7 +391,11 @@ def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
     # ~~assert fm.MECHANISM_VERSION == "mech-v7"~~  # v7 2026-11-06 (CL-577) changed no v4 entry either
     # mech-v8 (CL-777, 2026-11-18) added abnormal_fall_fx and changed no earlier entry; the pin moves, the
     # resolution check below does not.
-    assert fm.MECHANISM_VERSION == "mech-v8"
+    # ~~assert fm.MECHANISM_VERSION == "mech-v8"~~
+    # mech-v9 (CL-777 wave 4, 2026-11-20) added abnormal_rise_fx and abnormal_day_momentum and changed no
+    # earlier entry; the pin moves, the resolution check below does not.
+    assert fm.MECHANISM_VERSION == "mech-v9"
+    assert "mech-v8" in fm.PREVIOUS_MECHANISM_VERSIONS
     assert "mech-v7" in fm.PREVIOUS_MECHANISM_VERSIONS
     assert "mech-v4" in fm.PREVIOUS_MECHANISM_VERSIONS
     assert "mech-v5" in fm.PREVIOUS_MECHANISM_VERSIONS

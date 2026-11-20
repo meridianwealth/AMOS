@@ -47,6 +47,40 @@ closed_cells:
       The hold such a bar would need is a daily rule's, and a day-span rule on these
       bars read phi 0.92 with its daily form at 4h.
     reopen_when: "a venue or tier whose registered crypto round trip is under 40 bps"
+  # ---- wave 4 closures (F216 / CL-777, session A3, 2026-11-20). Self-resolved under R-CL577-1 and PROVISIONAL
+  # as R-CL777-1 until Hussain confirms. Each was fixed in the pre-registration (ba49f9b6) before any bench run.
+  # The cost door is trades a year <= c x mean hold in bars, c = (vol / round trip)^2 / bars a year
+  # (research/R-CL777-rule-programme-wave4.md, gate scripts/mc_cl777_wave4.py I7).
+  - market: crypto
+    intervals: ["4h", "8h"]
+    dated: "2026-11-20"
+    reason: >-
+      At the registered 180 bps round trip a rule holding one day may trade 4.1 times a year at 4h and 4.3 at 8h
+      (measured frontier), so every rule that passes holds for days a trade, which is a daily rule's span: the
+      Donchian ratchet read phi 0.92 with its daily form. Five structures are refused here and three graded
+      research passes (waves 1, 3 and 4) found no sourced sub-day structure: the best break-even read is 30 to
+      40 bps a transaction (Mroziewicz and Slepaczuk 2026, WP), against a registered 90.
+    reopen_when: "a registered crypto round trip under 60 bps (at 8h, under 74 bps): where wave 3's benched sub-day event rule reads 1.0"
+  - market: fx
+    intervals: ["15m", "1h"]
+    dated: "2026-11-20"
+    reason: >-
+      At the registered 12.4 bps round trip a rule may trade about 12 times a year per day of hold (11.0 at 15m,
+      12.4 at 1h), so a hold of hours allows 3 to 6 trades a year. The one sourced low-turnover intraday
+      structure, abnormal_day_momentum (Caporale and Plastun 2020, Strategy 1), benched at 1h, needs a gross
+      Sharpe of 1.46 (1.66 corrected for the bench's dead span); three graded passes found no intraday FX rule
+      tested net of 10 bps. Its hold is a span of hours, not of bars, so 15m reads the same; separately, a
+      63-day window is 6,048 15m bars, over the bench's 6,000-bar tail. 15m keeps intraday_momentum (R-CL517-1).
+    reopen_when: "a registered fx round trip under 7.5 bps (12.4 over the corrected 1h reading of 1.66), or a sourced intraday structure holding a day or more"
+  - market: fx
+    intervals: ["4h"]
+    dated: "2026-11-20"
+    reason: >-
+      At the registered 12.4 bps round trip a one-day hold may trade 15.8 times a year at 4h. Both wave 4
+      candidates read REFUSE_COST there
+      (abnormal_rise_fx 1.32 at 34.6 trades a year, abnormal_day_momentum 1.26 at 8.0 trades and a 1.9-bar
+      hold), as wave 3's abnormal fall did (1.37) and the filter read phi 0.80 with its daily form.
+    reopen_when: "a registered fx round trip under 9.8 bps (12.4 over the smaller reading, 1.26)"
 
 candidates:
   # ---- admitted before the programme existed, entered so the table reads them ----
@@ -280,17 +314,35 @@ candidates:
     structure: "a bar above its 63-day mean plus k sd, held one day, on currencies (inertia after an overreaction)"
     family: abnormal_rise_fx
     theme: momentum
-    state: OPEN
+    state: ADMITTED
     dated: "2026-11-20"
     markets: [fx]
-    intervals: ["1d", "8h", "4h"]
-    evidence: "wave 4 pre-registration; abnormal_rise_fx; Caporale, Gil-Alana & Plastun, Computational Economics (abstract only: the inertia rule profitable in FOREX; k, window and hold unverified there). Grade E for our use"
+    intervals: ["1d", "8h"]
+    evidence: "Dated 2026-11-20, after the bench: 1d ADMIT (breadth +0.783, cost Sharpe 0.49), 8h ADMIT (breadth +0.645, cost Sharpe 0.91, phi 0.40 with its daily form), family false pass clears on seeds 20261106 and 577, records artifacts/rule_programme_wave4_2026-11-20; ADMITTED and wired the same day; 4h refused below. wave 4 pre-registration; abnormal_rise_fx; Caporale, Gil-Alana & Plastun, Computational Economics (abstract only: the inertia rule profitable in FOREX; k, window and hold unverified there). Grade E for our use"
   - id: RP-abnormal-day-momentum
     structure: "long once the day's move so far passes its 63-day mean plus k sd, flat at the day's end, on currencies"
     family: abnormal_day_momentum
     theme: momentum
-    state: OPEN
+    state: ADMITTED
     dated: "2026-11-20"
     markets: [fx]
-    intervals: ["8h", "4h", "1h"]
-    evidence: "wave 4 pre-registration; abnormal_day_momentum; Caporale & Plastun 2020, J. Economic Studies 48(1), Strategy 1 (full-text HTML; five pairs 2008-2018, in sample, no costs charged; long side 55 to 76 trades in 11 years a pair)"
+    intervals: ["8h"]
+    evidence: "Dated 2026-11-20, after the bench: 8h ADMIT (breadth +0.756, cost Sharpe 0.61, 4.1 trades a year); the bench could not read its duplicate door (daily null worlds), read under amendment 1: max excess phi 0.107 against abnormal_rise_fx, overlap_abnormal_day_momentum.json; family false pass clears on both seeds; ADMITTED and wired the same day; 4h and 1h refused below. wave 4 pre-registration; abnormal_day_momentum; Caporale & Plastun 2020, J. Economic Studies 48(1), Strategy 1 (full-text HTML; five pairs 2008-2018, in sample, no costs charged; long side 55 to 76 trades in 11 years a pair)"
+  - id: RP-abnormal-rise-fx-4h
+    structure: "a four-hour bar above its 63-day mean plus k sd, held one day, on currencies"
+    state: REFUSED
+    dated: "2026-11-20"
+    markets: [fx]
+    intervals: ["4h"]
+    reason: "needs a gross Sharpe of 1.32 (34.6 trades a year at the registered 12.4 bps round trip), over 1.0. No re-bench at another k, window or hold (pre-registered)"
+    evidence: "bench abnormal_rise_fx__fx__4h, wave 4"
+    reopen_when: "a registered fx round trip under 9.4 bps"
+  - id: RP-abnormal-day-momentum-subday
+    structure: "long once the day's move so far passes its 63-day mean plus k sd, flat at the day's end, on 4h and 1h currency bars"
+    state: REFUSED
+    dated: "2026-11-20"
+    markets: [fx]
+    intervals: ["4h", "1h"]
+    reason: "4h: needs a gross Sharpe of 1.26 (8.0 trades a year, mean hold 1.9 bars). 1h: 1.46, and 1.66 corrected for the 1,536 bars before the rule can fire (11.5 trades a year, mean hold 9.3 bars). No re-bench at another k or window (pre-registered)"
+    evidence: "bench abnormal_day_momentum__fx__4h and __1h, wave 4"
+    reopen_when: "a registered fx round trip under 9.8 bps (4h) or 7.5 bps (1h)"

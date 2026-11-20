@@ -511,6 +511,10 @@ ADMITTED_SCOPE: Dict[str, dict] = {
     "abnormal_drop": {"markets": ("crypto",), "intervals": ("1d",), "us_only": False},
     # CL-777 wave 3 (2026-11-18): benched ADMIT on fx 1d and 8h; fx 4h refused by cost (RP-abnormal-fall-fx-4h).
     "abnormal_fall_fx": {"markets": ("fx",), "intervals": ("1d", "8h"), "us_only": False},
+    # CL-777 wave 4 (2026-11-20): the rise benched ADMIT on fx 1d and 8h, the day momentum on fx 8h; fx 4h and
+    # 1h refused by cost (RP-abnormal-rise-fx-4h, RP-abnormal-day-momentum-subday).
+    "abnormal_rise_fx": {"markets": ("fx",), "intervals": ("1d", "8h"), "us_only": False},
+    "abnormal_day_momentum": {"markets": ("fx",), "intervals": ("8h",), "us_only": False},
 }
 ADMITTED: Tuple[str, ...] = tuple(ADMITTED_SCOPE)
 

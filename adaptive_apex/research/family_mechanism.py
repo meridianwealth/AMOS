@@ -23,7 +23,8 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v8"  # v8 2026-11-18 (CL-777, R-CL577-1): abnormal_fall_fx as time_series. v1-v7 unchanged.
+MECHANISM_VERSION = "mech-v9"  # v9 2026-11-20 (CL-777 wave 4, R-CL577-1): abnormal_rise_fx and abnormal_day_momentum as time_series. v1-v8 unchanged.
+# ~~MECHANISM_VERSION = "mech-v8"~~  v8 2026-11-18 (CL-777, R-CL577-1): abnormal_fall_fx as time_series. v1-v7 unchanged.
 # ~~MECHANISM_VERSION = "mech-v7"~~  v7 2026-11-06 (CL-577, R-CL577-1): opex_week, nr7_close and abnormal_drop.
 # ~~MECHANISM_VERSION = "mech-v6"~~  v6 2026-11-03 (CL-517, R-CL517-3, self-resolved
 # and PROVISIONAL, IN FORCE, AWAITING PRESENTATION): intraday_momentum added as
@@ -51,7 +52,8 @@ MECHANISM_VERSION = "mech-v8"  # v8 2026-11-18 (CL-777, R-CL577-1): abnormal_fal
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
 PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3", "mech-v4",
-                               "mech-v5", "mech-v6", "mech-v7")
+                               "mech-v5", "mech-v6", "mech-v7",
+                               "mech-v8")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -130,6 +132,9 @@ FAMILY_MECHANISM = {
     "abnormal_drop": "time_series",
     #: mech-v8, 2026-11-18 (CL-777): one currency pair's own closes, ranking nothing.
     "abnormal_fall_fx": "time_series",
+    #: mech-v9, 2026-11-20 (CL-777 wave 4): each reads one currency pair's own closes, ranking nothing.
+    "abnormal_rise_fx": "time_series",
+    "abnormal_day_momentum": "time_series",
 }
 
 

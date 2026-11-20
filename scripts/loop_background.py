@@ -786,7 +786,10 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            ("opex_week", "opex_week"), ("nr7_close", "nr7_close"),
            ("abnormal_drop", "abnormal_drop"),
            # CL-777 (2026-11-18, R-CL577-1): wave 3, on fx 1d and 8h (`rule_library.ADMITTED_SCOPE`).
-           ("abnormal_fall_fx", "abnormal_fall_fx"))
+           ("abnormal_fall_fx", "abnormal_fall_fx"),
+           # CL-777 wave 4 (2026-11-20, R-CL577-1): fx 1d and 8h, and fx 8h (`rule_library.ADMITTED_SCOPE`).
+           ("abnormal_rise_fx", "abnormal_rise_fx"),
+           ("abnormal_day_momentum", "abnormal_day_momentum"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -816,7 +819,12 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             # CL-777 (2026-11-18): measured the same way on the four FX reference names (EURUSD, USDJPY,
             # GBPUSD, CHFZAR), none of which is among the six, last 6,000 daily bars: 0.0543, 0.0672, 0.0598,
             # 0.0445, the median. At 8h the same names read 0.0492.
-            "abnormal_fall_fx": 0.0571}
+            "abnormal_fall_fx": 0.0571,
+            # CL-777 wave 4 (2026-11-20): measured the same way on the same four FX reference names, from the
+            # bench records under artifacts/rule_programme_wave4_2026-11-20/bench. abnormal_rise_fx, daily
+            # bars: 0.0487, 0.0525, 0.0501, 0.0708, the median (8h reads 0.0522). abnormal_day_momentum, PER 8h
+            # BAR, its only cell: 0.0124, 0.0084, 0.0058, 0.0128, the median.
+            "abnormal_rise_fx": 0.0513, "abnormal_day_momentum": 0.0104}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -1280,6 +1288,20 @@ KU_HYPS = {
                          "pass for long-after-fall. The window is 63 DAYS (189 bars at 8h). Against: Caporale, "
                          "Gil-Alana & Plastun 2018 read reversal unprofitable in FX; Zarrabi et al. 2017 read FX "
                          "technical rules not consistently profitable after costs"),
+    "abnormal_rise_fx": ("breakout", 63,
+                         "Caporale, Gil-Alana & Plastun (Computational Economics, ABSTRACT only, grade E for our "
+                         "use): after an overreaction day the inertia rule, same direction, is the one reported "
+                         "profitable in FOREX; its k, window and hold were not read, so k 2.0 is the same "
+                         "authors' stated FX value and the rest is abnormal_fall_fx's. The window is 63 DAYS "
+                         "(189 bars at 8h). Against: the same authors' 2020 JES paper trades the OPPOSITE side "
+                         "of this event the next day; Zarrabi et al. 2017 and Hutchinson et al. 2022 read FX "
+                         "technical rules unprofitable after costs and out of sample"),
+    "abnormal_day_momentum": ("breakout", 63,
+                              "Caporale & Plastun 2020 (J. Economic Studies 48(1), grade A-, full-text HTML), "
+                              "Strategy 1, long side: on five FX pairs 2008-2018 a position opened once the day "
+                              "is abnormal and closed at the day's end; in sample, no cost charged, 55 to 76 "
+                              "trades a pair in 11 years. The window is 63 DAYS (189 bars at 8h). Against: Neely "
+                              "& Weller 2003 find no intraday FX excess return at realistic costs"),
     "abnormal_drop": ("stretch", 63,
                       "Caporale & Plastun 2020 (FMPM, grade A-, read): long after a day below mean less 1.5 sd, "
                       "ETH 3.96% a trade, no cost charged. Against: direction chosen after the sample; Zaremba et "
@@ -1430,6 +1452,15 @@ E_FIELDS = {
                                      "standard deviations",
                          "E10_exit": "flat once one day of bars passes with no further such bar",
                          "E12_lookback": "n_days=63 k=2.0 hold_days=1 candidate"},
+    "abnormal_rise_fx": {"E9_entry": "a bar's log return above the mean of the bars of its prior 63 days plus 2 "
+                                     "standard deviations",
+                         "E10_exit": "flat once one day of bars passes with no further such bar",
+                         "E12_lookback": "n_days=63 k=2.0 hold_days=1 candidate"},
+    "abnormal_day_momentum": {"E9_entry": "the day's log return so far, this bar's close over the previous "
+                                          "day's last close, above the mean of the prior 63 daily returns "
+                                          "plus 2 standard deviations",
+                              "E10_exit": "flat at the day's last bar, read from the bar's own stamp",
+                              "E12_lookback": "n_days=63 k=2.0 candidate"},
     "abnormal_drop": {"E9_entry": "a bar's log return below its prior 63-bar mean less 1.5 standard deviations",
                       "E10_exit": "flat once 3 bars pass with no further such bar",
                       "E12_lookback": "n=63 k=1.5 hold=3 candidate"},
@@ -1576,6 +1607,14 @@ FORM_BASIS = {
         "primary source cited",
         "rule_library: k 2.0 from Caporale & Plastun (2020, JES) on five FX pairs; the one-day hold is that paper's "
         "next-day reversal; the window of 63 days is abnormal_drop's a priori one")},
+    "abnormal_rise_fx": {"candidate": (
+        "chosen a priori",
+        "rule_library: the mirror of abnormal_fall_fx at its own settings; k 2.0 is Caporale & Plastun's stated "
+        "FX value (2020, JES), the inertia source states none that was read")},
+    "abnormal_day_momentum": {"candidate": (
+        "primary source cited",
+        "rule_library: k 2.0, the entry and the day-end exit are Caporale & Plastun (2020, JES) Strategy 1; the "
+        "window of 63 days is abnormal_drop's a priori one, the paper states none")},
     "abnormal_drop": {"candidate": (
         "chosen a priori",
         "rule_library: k 1.5 from Caporale & Plastun (2020) for ETH; the window of 63 and the hold of 3 chosen a "

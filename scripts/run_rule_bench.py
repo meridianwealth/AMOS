@@ -37,6 +37,9 @@ COST_REFERENCE = {"crypto": "BTC-USD.CC", "equity": "AMD.US", "fx": "EURUSD.FORE
 TAIL = 6000
 CAUSAL_INSTRUMENTS, CAUSAL_CUTS = 2, 100
 NULL_WORLDS, NULL_BARS = 6, 3000
+#: CL-912: days of sub-day null world. CHOSEN A PRIORI: the longest window a candidate states (63 days) plus 200
+#: days in which it can hold; `scripts/measure_cl777_wave4_overlap.py` read the first such rule on this length.
+NULL_DAYS_SUBDAY = 263
 SUBDAY_SAME_BET_PHI = 0.70
 SEEDS = (20261106, 577)
 
@@ -147,9 +150,27 @@ class _NullBar(tuple):
     low = property(lambda self: self[2])
 
 
-def null_phis(rule, cand: dict, book: List[str], vol: float, seed: int) -> Dict[str, float]:
+def _stamped(world, interval: str):
+    """A null world restamped at `interval` on a 24-hour clock, so a rule that reads the day from its stamps
+    can hold on it. The walk is untouched."""
+    import datetime as dt
+    step = 1440 // rl._BARS_PER_DAY[interval]
+    t0 = dt.datetime(2010, 1, 1)
+    return [((t0 + dt.timedelta(minutes=step * k)).strftime("%Y-%m-%d %H:%M"), v)
+            for k, (_d, v) in enumerate(world)]
+
+
+def null_phis(rule, cand: dict, book: List[str], vol: float, seed: int,
+              interval: str = "1d") -> Dict[str, float]:
+    """The book overlap of two rules on random walks. `interval` other than 1d (CL-912) stamps the worlds at
+    that bar size and lengthens them to NULL_DAYS_SUBDAY days, for a rule that cannot hold on a daily bar; the
+    caller passes the per-BAR volatility then."""
     import scripts.run_specifications as rs
-    worlds = rb.null_worlds(NULL_BARS, worlds=NULL_WORLDS, seed=seed, vol=vol)
+    bars = NULL_BARS if interval == "1d" else max(NULL_BARS,
+                                                   NULL_DAYS_SUBDAY * rl._BARS_PER_DAY[interval] + rs.WARMUP)
+    worlds = rb.null_worlds(bars, worlds=NULL_WORLDS, seed=seed, vol=vol)
+    if interval != "1d":
+        worlds = [_stamped(w, interval) for w in worlds]
     rows: Dict[str, List[float]] = {f: [] for f in book}
     real = rl._range
     try:
@@ -230,6 +251,13 @@ def bench_family(fam: str, cell: Cell, admitted: List[str], as_of: str, daily_pa
     vols = [rows[x]["annual_vol"] for x in rows]
     null_vol = statistics.median(vols) / math.sqrt(365.25 if cell.market == "crypto" else 252.0)
     null = null_phis(rule, _with_cell(rule.candidate, "NULL", "1d"), book, null_vol, SEEDS[0])
+    null_stamps = "1d"
+    if book and not null and cell.interval != "1d":
+        # CL-912: a rule that exists only on sub-day bars never holds on a daily world, so every null phi was
+        # undefined and the duplicate door went unread. Read it on worlds stamped at the cell's own interval.
+        null_stamps = cell.interval
+        null = null_phis(rule, _with_cell(rule.candidate, "NULL", cell.interval), book,
+                         null_vol / math.sqrt(rl._BARS_PER_DAY[cell.interval]), SEEDS[0], cell.interval)
     med_phi = {k: statistics.median(v) for k, v in phis.items()}
     excess = rb.excess_overlap(med_phi, null)
     known = {k: v for k, v in excess.items() if v is not None}
@@ -242,7 +270,7 @@ def bench_family(fam: str, cell: Cell, admitted: List[str], as_of: str, daily_pa
             "median_trades_per_year": round(statistics.median(trades), 2) if trades else 0.0,
             "median_cost_sharpe": round(statistics.median(cost), 3) if cost else None,
             "median_phi": {k: round(v, 3) for k, v in med_phi.items()},
-            "null_phi": {k: round(v, 3) for k, v in null.items()},
+            "null_phi": {k: round(v, 3) for k, v in null.items()}, "null_stamps": null_stamps,
             "max_excess_phi": round(known[nearest], 3) if nearest else None, "nearest": nearest,
             "median_phi_with_its_own_daily_form": round(statistics.median(same_bet), 3) if same_bet else None,
             "breadth": verdict.as_dict(),
@@ -250,6 +278,11 @@ def bench_family(fam: str, cell: Cell, admitted: List[str], as_of: str, daily_pa
 
 
 def read_verdict(rec: dict, door_clears=None) -> Tuple[str, str]:
+    if rec.get("book") and rec.get("max_excess_phi") is None:
+        # CL-912: `rule_bench.verdict` skips the duplicate door on a None, which is right for an empty book and
+        # was a silent pass for a rule whose overlap could not be measured. An unread door is not a cleared one.
+        raise rb.BenchMisuse(f"{rec['family']} on {rec['market']} {rec['interval']}: the duplicate door was "
+                             f"not read (no excess phi against a book of {len(rec['book'])})")
     same = rec.get("median_phi_with_its_own_daily_form")
     if same is not None and same >= SUBDAY_SAME_BET_PHI and rec["causal"]["moved"] == 0:
         return rb.REFUSE_DUPLICATE, (f"its end-of-day position reads phi {same:.2f} with its own daily form, "

@@ -156,3 +156,96 @@ on crypto 4h and 8h: the best break-even read is 30 to 40 bps a transaction agai
 nothing yet on FX, because no FX rule has been run; the pre-registration's predictions are the test, and the Results
 section records whether the bench agreed.
 
+## Results (bench as pre-registered, ba49f9b6; records `artifacts/rule_programme_wave4_2026-11-20/bench/`)
+
+Derived from data: the wave-1 FX reference series (EURUSD, USDJPY, GBPUSD, CHFZAR), live cache read shared, 2026-11-20.
+No mean return or Sharpe of a rule was read. The wrapper, whole: import `scripts.run_rule_bench`, replace its `read_rows`
+with one that sets `REPO` to `live_root()` for the read alone, then call `main(["--as-of", "2026-11-20", "--out",
+"artifacts/rule_programme_wave4_2026-11-20/bench", "--only", "abnormal_rise_fx", "abnormal_day_momentum"])`.
+
+| Rule, cell | Trades a year | Mean hold (bars) | Cost Sharpe | Predicted before the run | Excess phi (nearest) | Phi with daily form | Breadth | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| **abnormal_rise_fx, fx 1d** | 6.7 | 1.1 | 0.49 | pass, near 0.53 | 0.02 (bollinger_squeeze) | n/a | **+0.783** | ADMIT |
+| **abnormal_rise_fx, fx 8h** | 20.4 | 3.3 | 0.91 | pass, near 0.91 | 0.15 (hull_ma) | 0.40 | **+0.645** | ADMIT |
+| abnormal_rise_fx, fx 4h | 34.6 | 7.0 | 1.32 | fail, near 1.37 | 0.25 (hull_ma) | 0.34 | n/a | REFUSE_COST |
+| **abnormal_day_momentum, fx 8h** | 4.1 | 1.0 | 0.61 | pass (about 0.77) | 0.107 (abnormal_rise_fx), amendment 1 | none exists | **+0.756** | ADMIT |
+| abnormal_day_momentum, fx 4h | 8.0 | 1.9 | 1.26 | marginal (about 1.07) | 0.04 (breakout), amendment 1 | none exists | n/a | REFUSE_COST |
+| abnormal_day_momentum, fx 1h | 11.5 | 9.3 | 1.46 (1.66 corrected) | fail (about 1.2 to 1.4) | 0.06 (breakout), amendment 1 | none exists | n/a | REFUSE_COST |
+
+The frontier predicted every verdict before the run. Two readings sat off their prediction and are findings about the rule,
+not the frontier: at 4h and 1h the day-momentum rule trades MORE than the source's 5 to 7 a year (8.0 and 11.5), because a
+close-only detector on finer bars catches days whose move passed the threshold and came back, which a daily open-to-close
+count never sees. Causality: 0 decision bars moved on every cell (35 to 301 checked).
+
+**The 1h dead span, as pre-registered:** 1.462 x sqrt(5,748 / 4,464) = 1.66. Both figures refuse.
+
+**Found by running: the bench never read its duplicate door for a sub-day-only rule.** FILE `scripts/run_rule_bench.py`,
+QUOTE: *"null = null_phis(rule, _with_cell(rule.candidate, "NULL", "1d"), book, null_vol, SEEDS[0])"*; the worlds are
+daily, the rule cannot hold on a daily bar, every null phi is undefined, and FILE `adaptive_apex/research/rule_bench.py`,
+QUOTE: *"if r.max_excess_phi is not None and r.max_excess_phi >= DUPLICATE_PHI"* skips the door. R4: step 2 (the
+runner's own docstring) does not declare it and step 5 (the three records) shows `max_excess_phi: null` beside an ADMIT,
+so the defect claim survives. Amendment 1 (3c31ce21) was committed BEFORE any overlap figure of the rule was opened and
+fixed a reading that could only refuse: the same computation on worlds stamped at the cell's interval
+(`scripts/measure_cl777_wave4_overlap.py`, record `overlap_abnormal_day_momentum.json`). It reads a maximum excess phi of
+0.107 at 8h, against 0.40. The fault is logged through the door as **CL-912** (K05, F216; vault
+bda978bb) and repaired in this cluster: `run_rule_bench.bench_family` reads the null on worlds stamped at the cell's own
+interval when the daily worlds read nothing (`null_stamps` on the record says which), and `read_verdict` raises
+`BenchMisuse` on a non-empty book with no excess phi, so an unread door can no longer read as a cleared one. A daily
+rule's null is unchanged. Plant: `tests/test_cl912_bench_duplicate_door.py`
+`test_plant_an_unread_duplicate_door_is_refused_not_read_as_cleared`; on the HEAD copy of the runner the same record
+reads `('ADMIT', 'breadth +0.756, door clears, cost Sharpe 0.61')`.
+
+**The family false pass (CL-254, 0.05), 4,000 reps a seed, k_new 1:** abnormal_rise_fx fx 1d upper-95 0.034 and 0.030
+(seeds 20261106, 577); fx 8h 0.037 and 0.032; abnormal_day_momentum fx 8h 0.042 and 0.044. All clear. Inputs as
+`mc_cl577_rule_programme._door_inputs` reads them: 8 or 9 same-theme families in the book, 6 or 7 others, rho 0.25.
+
+**Where each cell ends** (`tools/rule_programme.py coverage`, 2026-11-20): fx 1d FULL (the fall and the rise); fx 8h FULL
+(the fall, the rise, the day momentum); fx 4h, fx 1h, fx 15m, crypto 4h and crypto 8h CLOSED, each by the rule the
+pre-registration fixed before the run. `owed` reads *"nothing owed: every cell is at its target or closed with a reason"*.
+
+## Reconciliation
+
+**Code:** both rules are small pure functions beside the fall they mirror; the bench, the register and the closure
+mechanism existed and are reused whole. **Ruling:** R-CL577-1 gives rule entry and cell closure to engineering; R-CL576-1
+and addenda 1083 and 1085 keep seasonality and the range off FX, and neither rule touches them. **Research:** no source
+shows either FX rule earning anything after costs, and no source at all was found for a sub-day crypto structure. Where
+they disagree, and why: the literature gives no edge and the bench admits three cells anyway, because the bench reads
+distinctness and turnover and never edge (addendum 1100's design; the judge decides edge). The register said seven cells
+were owed research; the measurement says five of them cannot hold a sub-day rule at the registered cost, which is an
+unbuilt-intent gap in the register (a closure that had not been written), not a stale document.
+
+## Break test (step 14)
+
+- **Reused holdout:** none. No return of a rule was read; the bench reads positions, costs and overlaps.
+- **Hindsight labels:** grids, candidate points, bench order, the 1h correction and every closure rule were committed
+  (ba49f9b6) before the first bench run; amendment 1 (3c31ce21) before the overlap it governs was opened.
+- **Small N per cell:** four reference series a cell. The 8h day-momentum admission rests on 13 to 29 trades a pair in 5.8
+  years, and GBPUSD alone reads 2.25 a year, under the 3.0 floor the MEDIAN clears at 4.06. Stated as a limit.
+- **Uncounted trials:** no judged look spent. Three admissions add one counted family each to their cells' doors.
+- **Cost differences:** fx 8h's rise reads 0.91, near the 1.0 screen, and EURUSD and GBPUSD read over 1.0 on their own
+  (1.16, 1.03); the median passes. A registry move on FX could refuse it. Every closure names the round trip it stands on.
+- **A settled ruling re-opened:** none. Wave 2's finality is kept: nothing refused was re-benched at another setting.
+- **An existing module duplicated:** none. The rise is the fall's mirror through the same day-unit path; the closures use
+  `closed_cells` as prod-53 did.
+- **What broke and was fixed:** the unread duplicate door (above). **What was dropped:** a weekly-momentum candidate
+  (its source is cross-sectional), a 12-month sign rule (`ts_momentum` is in the book), and any carry rule (S13, no feed).
+
+## Limits
+
+- No rule is shown to earn anything; the judge decides. The inertia source was read at abstract depth only.
+- The two event rules on FX (fall, rise) trade opposite sides of one event family; the door counts each as its own
+  family, and their positions never overlap by construction.
+- `abnormal_day_momentum` reads the day by the stamp's calendar date. A session gap that swallows a day's last bars
+  leaves the position on until the next bar that exists; the rule then ends it (tested). On a weekend that is one hold
+  over the gap, which the source's "closed at the end of the day" does not have.
+- The 1h cost reading is on 0.95 years of tail and 6 to 12 trades a pair. It refuses on the raw and on the corrected
+  figure, but it is a thin reading of a rare event.
+- The closures are PROVISIONAL (R-CL777-1) until Hussain confirms, and stand on the registered 12.4 and 180 bps.
+- The research passes could not open most full texts; what was not found is not shown absent.
+
+**Agreement (final):** the three legs agree. The frontier measured on our stores predicted all six bench verdicts before
+the run; the gate holds that frontier equal to the shipped door; the research found no costed source that contradicts a
+refusal or a closure. They DISAGREE in one place, on purpose: the literature shows no FX edge after costs and the bench
+admits three cells, which is an admission of a distinct look and nothing more. The bench disagreed with ITSELF once: an
+ADMIT beside an unread door, found, pre-registered around, and logged.
+

@@ -143,6 +143,17 @@ admissions:
     ruled: "2026-11-18"
     ruling: "R-CL577-1, ledger addendum 1091"
     tests: "whether a currency pair's fall below its 63-day mean less 2 sd reverses over the next day on daily and 8h bars (Caporale & Plastun 2020, JES), the sign the same authors' 2018 FX paper argues against"
+  # CL-777 wave 4 (2026-11-20, session A3, F216). Bench records under artifacts/rule_programme_wave4_2026-11-20/.
+  - family: abnormal_rise_fx
+    theme: momentum
+    ruled: "2026-11-20"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's rise above its 63-day mean plus 2 sd continues over the next day on daily and 8h bars (the inertia rule of Caporale, Gil-Alana & Plastun, read at abstract depth), the sign the same authors' 2020 next-day reversal argues against"
+  - family: abnormal_day_momentum
+    theme: momentum
+    ruled: "2026-11-20"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's day, once its move so far passes the 63-day mean plus 2 sd, keeps rising to the day's end on 8h bars (Caporale & Plastun 2020, JES, Strategy 1, in sample and gross), which Neely & Weller 2003 argue no intraday FX rule survives at realistic costs"
 
 # PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
 # "yes for both"): martingale_dca LEFT short_term_reversal's first pass above

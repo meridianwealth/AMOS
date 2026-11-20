@@ -117,3 +117,67 @@ def test_the_note_s_cost_frontier_is_the_shipped_cost_door():
     ok, got = gate.i7_frontier_is_the_door(216, None)
     assert ok, got
     assert gate.i7_frontier_is_the_door(216, "frontier")[0] is False
+
+
+@pytest.mark.parametrize("family", WAVE4)
+def test_each_admitted_wave4_rule_is_in_every_owner_and_reads_admitted(family):
+    """The PLANT for the wiring: benched ADMIT (artifacts/rule_programme_wave4_2026-11-20/bench), so the rule must sit
+    in every table rule entry spans and the register must read it ADMITTED, or the hunt never runs it."""
+    assert family in rl.ADMITTED
+    assert rp.wiring_gaps(family, REPO) == []
+    by_family = {c.family: c for c in rp.load(REPO).candidates if c.family}
+    assert by_family[family].state == rp.ADMITTED
+
+
+@pytest.mark.parametrize("family,sym,iv,allowed", [
+    ("abnormal_rise_fx", "EURUSD.FOREX", "1d", True), ("abnormal_rise_fx", "USDJPY.FOREX", "8h", True),
+    ("abnormal_rise_fx", "EURUSD.FOREX", "4h", False),          # refused by cost, RP-abnormal-rise-fx-4h
+    ("abnormal_rise_fx", "BTC-USD.CC", "1d", False),
+    ("abnormal_day_momentum", "GBPUSD.FOREX", "8h", True),
+    ("abnormal_day_momentum", "GBPUSD.FOREX", "4h", False),     # refused by cost
+    ("abnormal_day_momentum", "GBPUSD.FOREX", "1h", False),     # refused by cost
+    ("abnormal_day_momentum", "GBPUSD.FOREX", "1d", False),     # the rule cannot hold on a daily bar
+    ("abnormal_day_momentum", "ETH-USD.CC", "8h", False),
+])
+def test_each_wave4_rule_is_scoped_to_the_cells_it_was_admitted_on(family, sym, iv, allowed):
+    """The GREEN TWIN, same scope path: only the admitted cells, nothing the bench refused."""
+    market = "fx" if sym.endswith(".FOREX") else "crypto"
+    assert (rl.scope_refusal(family, market, sym, iv) is None) is allowed
+
+
+def test_the_scope_hands_a_wave4_rule_its_symbol_and_interval():
+    """Without its interval the day-unit window reads bars and the day-momentum rule holds flat, silently."""
+    from adaptive_apex.research import family_scope as fs
+    for family in WAVE4:
+        assert family in fs.PROGRAMME_FAMILIES
+
+
+def test_the_refused_wave4_cells_carry_their_own_entries_and_reopen_conditions():
+    by_id = {c.id: c for c in rp.load(REPO).candidates}
+    rise, day = by_id["RP-abnormal-rise-fx-4h"], by_id["RP-abnormal-day-momentum-subday"]
+    assert rise.state == rp.REFUSED and rise.intervals == ("4h",) and rise.reopen_when
+    assert day.state == rp.REFUSED and set(day.intervals) == {"4h", "1h"} and day.reopen_when
+    assert set(by_id["RP-abnormal-rise-fx"].intervals) == {"1d", "8h"}
+    assert by_id["RP-abnormal-day-momentum"].intervals == ("8h",)
+
+
+@pytest.mark.parametrize("market,interval", [("crypto", "4h"), ("crypto", "8h"), ("fx", "15m"), ("fx", "1h"),
+                                             ("fx", "4h")])
+def test_each_wave4_closure_names_its_measured_reason_and_what_reopens_it(market, interval):
+    prog = rp.load(REPO)
+    cell = next(c for c in rp.coverage(prog) if c.market == market and c.interval == interval)
+    assert cell.state == "CLOSED"
+    assert "round trip" in cell.closed_reason and "round trip under" in cell.reopen_when
+
+
+def test_a_closed_cell_still_reads_the_rule_it_holds():
+    cell = next(c for c in rp.coverage(rp.load(REPO)) if c.market == "fx" and c.interval == "15m")
+    assert cell.designed == ("intraday_momentum",)
+
+
+def test_fx_daily_and_8h_are_at_target_and_wave4_closes_neither():
+    prog = rp.load(REPO)
+    for cell in rp.coverage(prog):
+        if cell.market == "fx" and cell.interval in ("1d", "8h"):
+            assert cell.state == "FULL" and not cell.closed_reason, cell
+    assert not [o for o in rp.owed(prog)]

@@ -180,6 +180,10 @@ FAMILY_SHAPE = {
     "nr7_close": "breakout",
     "abnormal_drop": "stretch",
     "abnormal_fall_fx": "stretch",       # CL-777 (2026-11-18): the same shape on currencies
+    # CL-777 wave 4 (2026-11-20), R-CL577-1, CHOSEN A PRIORI from the shape's definition: a move out of the
+    # recent range of returns, followed in its own direction.
+    "abnormal_rise_fx": "breakout",
+    "abnormal_day_momentum": "breakout",
 }
 
 #: The provisional part of version 2, named so no reader takes it as ruled.
@@ -187,7 +191,8 @@ PROVISIONAL_SHAPES = frozenset({"aux_trend", "lead_lag", "aux_extreme",
                                 "volume_spike", "vrp_timing", "low_vol_rank",
                                 "rsi2_trend", "intraday_momentum",
                                 "opex_week", "nr7_close", "abnormal_drop",
-                                "abnormal_fall_fx"})
+                                "abnormal_fall_fx",
+                                "abnormal_rise_fx", "abnormal_day_momentum"})
 
 #: Each shape's bias direction (the 2026-10-09 key ruling: version 2
 #: "records each shape's bias direction"). CHOSEN A PRIORI from each shape's
@@ -243,7 +248,9 @@ FAMILY_THEME = {
         # sub-day end (R-CL517-3, PROVISIONAL)
         "intraday_momentum",
         # CL-577 (2026-11-06): a break out of a contracted bar (R-CL577-1)
-        "nr7_close")},
+        "nr7_close",
+        # CL-777 wave 4 (2026-11-20): continuation after an abnormal rise, on currencies (R-CL577-1)
+        "abnormal_rise_fx", "abnormal_day_momentum")},
     **{f: "short_term_reversal" for f in (
         "stretch_reversion", "rsi_reversion", "stoch_rsi", "log_corridor",
         "divergence", "dead_cat", "martingale_dca",
