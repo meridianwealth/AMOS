@@ -2428,6 +2428,10 @@ FAULT_CLASS: Dict[str, str] = {
     # ask_readiness says a heading rename cures UNREADABLE; after results a
     # rename lands late
     "CL-922": "K05",
+    # K05: the readiness check reads any level-2 heading holding the word
+    # result as the results, and gives a builder no reading at step 1 (its
+    # first defect is CL-922's; measured on R-CL910 by A15)
+    "CL-923": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
