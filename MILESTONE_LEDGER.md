@@ -111335,3 +111335,37 @@ LEFTOVERS: the waiter is built and not wired for amos-assistant — `LIMIT — t
 LEFTOVERS: ~~no daily dollar cap on the timer's wakes — LIMIT — Hussain asked what the cap is for, not ruled under ee2fc766, with amos-assistant~~ RULED by Hussain, no cap (ledger 0766b79b), nothing owed — `LIMIT — no daily dollar cap by Hussain's ruling 0766b79b`
 
 *Dated note, 2026-11-20 (session A15, at amos-assistant's word):* the daily dollar cap on the timer's wakes, written above as asked and not ruled, IS ruled. Hussain answered verbatim *"no cap"* (ledger note 0766b79b, recorded by amos-assistant). Checked by reading that commit's ledger lines. The RULINGS line and the LEFTOVERS line above are struck and restated. The built timer is unchanged, since it never carried a cap.
+
+## Addendum 1407 — F242 / CL-902, R-CL902-1 option ii BUILT as a PROVISIONAL at 620e6303: `tools/register_order.py --check` prints a declared cycle but its exit answers only whether the Order column is current; a cycle reads red in the order test and the live no-cycle test (session A1, worktree wt-A1, 2026-11-20)
+
+Session A1, worktree wt-A1. Cluster F242-REGISTER-ORDER-STARTABLE-BLOCKER, row CL-902 (folded at fa9d52ad). **PROVISIONAL.** Built under Hussain's direction of ledger note 0766b79b, verbatim *"the ones waiting on a ruling by me. they should get built on with provisional rulings using four step methods and then i will be looking at them once done"* ("yes for 1"), relayed by amos-assistant on 2026-11-20, which said to build it. I read the note at 0766b79b before building. R-CL902-1 is none of the three kinds that wait (Sharia, live money, ARCH-06 ratification). It is not RATIFIED and stays open for his review.
+
+**The ask's research.** `research/R-CL902-1-check-on-cycle-ask.md`, READY on `tools/ask_readiness.py` (prereg 95fbd116, results ab587b17, gate `scripts/mc_cl902_1_check_on_cycle.py`). Commit order: step 1 d7f79035, step 1 continued (options v and vi) 725f0a9e, step 2 6eab69e1, step 3 with the recommendation e1693e92, pre-registration 95fbd116, gate alone 4acb0d5f, results ab587b17.
+
+**The gap (R3).** From 89ef7ccc, `--check` read 1 on any declared cycle, column current or not. The anti-drift pin (`tests/test_register_order_is_derived.py` `test_the_written_column_matches_what_the_register_implies`) asserts that exit is 0. On a cycle it then told its reader *"re-run `tools/register_order.py --write`"*, which cannot cure a cycle. `tools/fold_pending/F46_fix_order_cell.py` refused correct one-cell fixes while any cycle stood. Neither gave earlier warning: the pin runs in the same suite as the order test, and on the record the order test read red on 94 of 94 cycle commits and on 0 others (vault, 874 commits since 2026-10-20; one episode, L28 and L32, 39.8 hours).
+
+**Built (620e6303).**
+- `check_column` still prints the `CYCLE:` lines and the rows. It returns 1 only when the column is stale. When it is current it prints `OK:`, and adds a pointer to the cycle above when there is one.
+- The module docstring, `_say_cycles` and `check_column` say where a cycle reads red: the order test and `test_the_LIVE_register_declares_no_cycle`, both unchanged.
+- `tests/test_register_order_cycles.py` (S2, edited by function identity):
+  - `test_check_reads_RED_on_a_cycle_and_prints_it` is replaced by the plant `test_check_reads_OK_on_a_cycle_with_a_current_column_and_prints_it` and its twin `test_TWIN_check_reads_STALE_on_a_cycle_with_a_stale_column`.
+  - The LIVE-BYTES plant is renamed `..._is_named_and_check_reads_ok`. It now also asserts that the order test reads the planted knot red.
+  - The live twin asserts 0.
+  - These were pins of the provisional itself (89ef7ccc). Changing them on this direction is the direction's act, not an S1 regression.
+- `scripts/mc_cl902_1_check_on_cycle.py`: option i was read from the SHIPPED exit, which is now ii. It is FROZEN inside the gate as "1 if STALE or CYCLE". The frozen form reproduces the recorded digests fe5df8b8a90f17d3 (seed 9021) and f17b0cd9f5bd2235 (plant `ii_reads_cycle`) on the old tool, and fe5df8b8a90f17d3 on the new. The records of ab587b17 stand.
+
+**What it does that the check does not require.** The exit code answers one question, so a consumer that tests it is not misled. The cycle is still said everywhere it was said, rows named. And a cycle no longer hides or blocks anything: a stale column under a cycle still reads 1 (the twin), and `--write` regenerates the column through a cycle.
+
+**Proof.**
+- Plant on the OLD tool: the two changed tests fail and the twin and the rest pass (24 collected, 2 failed, 22 passed). Run from a scratch copy against HEAD before the edit.
+- Gate: GREEN 8 of 8 on seeds 9021, 20261121 and the fresh 73105. Its three plants are RED as pre-registered.
+
+**Known gap, carried.** A reader of `--check`'s exit ALONE is not told of a cycle. None exists today (grep of `adaptive_apex/`, `scripts/`, `tools/`, `tests/`). The answer to "warnings get ignored" holds only while the two cycle tests stay in the suite.
+
+**Suite.**
+- The two register-order files: before, 33 collected, 32 passed, 1 skipped; after, 34 collected, 33 passed, 1 skipped.
+- Focused (`tools/suite_time.py focused --paths` over the three changed paths; loop census added because `tools/register_order.py` is in a standing loop's reach): 9 files, 149 collected, 148 passed, 1 skipped.
+
+RULINGS: none yet. R-CL902-1 option ii is a PROVISIONAL, built under ledger 0766b79b's direction and with amos-assistant for Hussain's review, ask text in the note's section 7; to reverse it, restore the `or knots` clause in `check_column` and the two pins.
+
+FILES. `tools/register_order.py`, `tests/test_register_order_cycles.py`, `scripts/mc_cl902_1_check_on_cycle.py` (620e6303); `research/R-CL902-1-check-on-cycle-ask.md`, `research/measure_cl902_1_check_on_cycle.py`, `artifacts/cl902_1_check_on_cycle/` (d7f79035 to ab587b17); `MILESTONE_LEDGER.md` (this addendum).
