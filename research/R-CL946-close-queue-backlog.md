@@ -5,7 +5,7 @@ research, so it needs no hand; log it through the door first, then the four step
 Logged as CL-946 (vault 6d4b0883, door lines a86051c7). Research only: nothing here is built. Ruled method: the
 four steps in strict order, each its own commit (Hussain, 2026-11-14, tightened 2026-11-17, -18 and -19).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Settled rulings this note does not re-open** (R2; carried from amos-assistant's list, 2026-11-20): 1116
 (R-CL607-1: every selected gate runs, no thinning); 1113 (R-CL604-1: a gate's GREEN is reused only the day it was
@@ -150,6 +150,68 @@ yield is two events in ten days, 118.7 h, both before CL-861, and the same hours
 wall time if a healthy run prints often enough, which this note has not measured; it is still a new number. Under O3 a
 run's slot-held length falls to its verify phase (0.13 to 1.29 h on the stamped runs), which makes any bound far
 easier to set. Touches no ruling.
+
+## 3. Step 2 — graded sources, quoted from full text, at each break
+
+Fetched 2026-11-20 by a research leg, then re-fetched by this session as raw text and every quote below checked
+VERBATIM against it (21 of 21 found; whitespace and dash forms normalised only). Grades: A peer-reviewed and
+replicated, B practitioner self-published (seller named), C anecdote, E worth pre-registering. None of the industry
+papers is independently replicated, so "A, single site" is written where the paper is peer-reviewed but one site.
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A | Little, "Little's Law as Viewed on Its 50th Anniversary", Operations Research 59(3), 2011 | full text | O1, the slope |
+| A, single site | Memon et al., "Taming Google-Scale Continuous Testing", ICSE-SEIP 2017 | full text | O1, O3, the lag |
+| A, single site | Henderson et al., "Flake Aware Culprit Finding", ICST 2023 (Industry) | full text (author's HTML) | O3 |
+| A, single site | Henderson et al., "SafeRevert", ICST 2024 (Industry) | full text (author's HTML) | O3, O7 |
+| A, single site | Jin and Servant, "What helped, and what did not?", arXiv 2102.06666, 2021 (venue not verified) | full text | contrary: O3, O4 |
+| B (Uber, its own system; sells nothing, promotes it) | Juloori et al., "CI at Scale: Lean, Green, and Fast", arXiv 2501.03440v2, 2025 | full text | O1, O4, O7 |
+| B (the Zuul project documenting its own tool) | Zuul, "Project Gating" documentation | full text | contrary: speculation |
+| B (the bors-ng project's own text) | bors-ng README | full text | contrary: batching |
+
+**NOT USED** (could not be read in full text, or not checked verbatim): Ananthanarayanan et al., EuroSys 2019
+(read only through a blog summary); Fallahzadeh et al., arXiv 2308.13129 (fetch returned an image page; its 40%
+threshold is itself second-hand from a TSE 2021 paper not read); Bansal and Harchol-Balter, SIGMETRICS 2001;
+Maister 1985; Pender et al. 2016; GitLab merge-train documentation; the "not rocket science rule" post.
+
+**At O1's break (capacity multiplies the waste) and the slope.** Little: "the only way to reduce inventory" is to
+reduce the wait per item when the arrival rate is fixed, and as the arrival rate approaches the service rate the
+queue and the stay grow "slowly at first and then rapidly". Our arrivals exceed service, so there is no steady
+state at all; either capacity or work per close has to move. Memon: "Even with Google's massive compute resources,
+TAP is unable to keep up with the developers' code churn rate", and "we have observed unacceptably large delays of
+up to 9 hours" — capacity alone did not close it at Google either. Scope: Memon's failure rate is "Less than 0.5%"
+of changes, ours is most closes, and the paper says its relationships "may not generalize to other companies".
+
+**At O3 (verdict first, localise apart).** SafeRevert describes the arrangement O3 proposes: "Tests are
+periodically run in Testing Cycles", and "When breakages inevitably occur culprit finding is conducted using the
+FACF algorithm to locate the offending change" — the cycle's verdict, then culprit finding as its own step. FACF:
+"We measure cost as the number of test executions performed by the algorithm", which is the cost our close pays
+inside the slot. SafeRevert also bounds O3's value: the usefulness of acting on a culprit "is critically dependent
+on its latency from the point of discovering that a breakage exists", so localisation moved out of the slot must
+still run soon, or 1110's re-run (which needs the causes) waits. Scope: Google postsubmit, culprits per test target;
+neither paper measures the queue lag the separation saves.
+
+**Contrary, at O3 and O4 (cutting or reordering work).** Jin and Servant, 100 open-source projects: "the decisions
+that made techniques save higher cost also made them make more mistakes", and "the build-selection techniques that
+produced higher cost savings also introduced higher delays in build-failure observation". O3 skips nothing (every
+red is still localised), which is why it is not the kind of saving Jin and Servant warn against; an option that
+dropped localisation would be. On ordering they found prioritisation "had a very low impact ... because builds very
+rarely occurred concurrently" — the opposite of our queue, so their null result on ordering does not transfer.
+
+**At O7 (green tip) and speculation.** Juloori et al. (Uber): under speculative builds "A significant number of
+builds are prematurely aborted, with an estimated 40-65% of builds being affected"; their fixes cut "P95 waiting
+times by 37%" (the abstract's figure; the per-repository figures in their section X-C do not match it, a defect of
+the source). Zuul, against speculation when failures are common: "it assumes that all jobs will succeed"; "In the
+worst case, changes are tested one at a time"; and if failures are frequent, "Zuul can end up using increasingly
+large amounts of test resources for little gain". bors-ng's batching likewise rests on "the assumption that the
+tests usually pass". With most of our closes red, batching or speculating closes would be the worst case these
+sources name; no option here proposes it, and these sources are why.
+
+**At O4 (newest first).** Juloori et al. name the starvation cost of ordering: "smaller changes that arrive after
+larger conflicting changes are often delayed". No full-text source read here measures LIFO under overload; O4's
+starvation break stands on step 1's own arithmetic.
+
+**At O6 (tell the wait) and O8 (run bound).** No source read in full text bears on them; both stand on step 1 alone.
 
 ## Sources
 
