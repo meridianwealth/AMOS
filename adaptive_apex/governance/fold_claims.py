@@ -377,16 +377,40 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
         return d
 
 
-def release(ledger: str, session: str, cluster: str, *, on: str) -> bool:
+def live_of_ledger(ledger: str) -> Optional[str]:
+    """The live root a claims ledger sits in, when it sits at `LEDGER_REL`; otherwise None."""
+    p = os.path.normpath(os.path.abspath(ledger))
+    rel = os.path.normpath(LEDGER_REL)
+    if p.lower().endswith(os.sep + rel.lower()):
+        return p[: -len(rel) - 1]
+    return None
+
+
+def release(ledger: str, session: str, cluster: str, *, on: str,
+            notices_live: Optional[str] = None) -> bool:
+    """Release a holding (or a wait). F250 / CL-926 part (4), ruled (R), ledger 199f1283: a release of an ACTIVE
+    holding TELLS every session the fold records as waiting on it (`session_state.notify_release`), and the release
+    row names them in `told`. The notices go to the live root the ledger sits in (`live_of_ledger`) or to
+    `notices_live`; a ledger elsewhere tells nobody. Telling never blocks the release: a failure to post is
+    recorded on the row as `told_error` and the release stands."""
     with pair_lock(ledger):
         st = fold(load(ledger))
         k = (session, cluster)
         if k not in st.active and k not in st.waiting:
             return False
-        append_line(ledger, json.dumps(
-            {"verb": "release", "session": session, "cluster": cluster,
-             "units": sorted(st.active[k].units) if k in st.active else [],
-             "on": on}, sort_keys=True))
+        row = {"verb": "release", "session": session, "cluster": cluster,
+               "units": sorted(st.active[k].units) if k in st.active else [],
+               "on": on}
+        live = notices_live if notices_live is not None else live_of_ledger(ledger)
+        if k in st.active and live:
+            try:
+                from adaptive_apex.governance import session_state as SS
+                told = SS.notify_release(live, st, session, cluster, on=on)
+                if told:
+                    row["told"] = told
+            except Exception as exc:                  # noqa: BLE001 - telling must never block a release
+                row["told_error"] = f"{type(exc).__name__}: {exc}"[:200]
+        append_line(ledger, json.dumps(row, sort_keys=True))
         return True
 
 
