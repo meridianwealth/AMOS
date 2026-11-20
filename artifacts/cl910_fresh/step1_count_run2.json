@@ -1,0 +1,71 @@
+{
+ "c5": {
+  "kc4_spa_on_passes": {
+   "None": 23,
+   "not run: the SPA needs the instrument's swept timing pool": 34
+  },
+  "passes": 57,
+  "pool_fields": [
+   "basis",
+   "cluster_id",
+   "date",
+   "event",
+   "family",
+   "held_out_batch_id",
+   "instrument_bar_size",
+   "regime_label",
+   "result_summary",
+   "retrospective",
+   "route",
+   "strategy_id",
+   "trial_id",
+   "trial_type",
+   "w_form"
+  ],
+  "pool_fields_naming_a_configuration_count": []
+ },
+ "c6": {
+  "cells": 2310,
+  "confirmatory_cells": 150,
+  "confirmatory_instruments_at_each_sesoi": {
+   "0.213": 0,
+   "0.2971": 0,
+   "0.3144": 0,
+   "0.4611": 0,
+   "0.4949": 0,
+   "0.6883": 0,
+   "0.8021": 0,
+   "0.9533": 0,
+   "1.0131": 0,
+   "1.5541": 0,
+   "2.1603": 150
+  },
+  "interval": "1d",
+  "k_at_last_day": 16972,
+  "readings": {
+   "2026-10-13": {
+    "cells_measured": 19,
+    "effective_trials": 8239,
+    "hold_screens": 0,
+    "screens_beyond_sweep": 2234,
+    "sweep_cells": 3000
+   },
+   "2026-11-01": {
+    "cells_measured": 197,
+    "effective_trials": 10671,
+    "hold_screens": 706,
+    "screens_beyond_sweep": 3598,
+    "sweep_cells": 3155
+   },
+   "2026-11-20": {
+    "cells_measured": 1261,
+    "effective_trials": 16972,
+    "hold_screens": 712,
+    "screens_beyond_sweep": 7422,
+    "sweep_cells": 4209
+   }
+  }
+ },
+ "count_record": "artifacts/cl910_fresh/step1_count_run1.json",
+ "what": "F243 / CL-910 fresh step 1 again: count options c5 and c6 on the stores"
+}

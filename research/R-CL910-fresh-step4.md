@@ -154,3 +154,33 @@ swapped for a per-test Bonferroni power.
 The research adds one option, **c5: the count of configurations the run will compare, fixed when the
 run is set up**. That is the judge's k, known before the data. It is owed a break on the stores before
 step 3 may use it.
+
+## 3. Step 1 again, for the count options added after it
+
+### 3.1 c5 and c6, each broken alone on the stores
+
+Breaking c5 turned up a sixth option, c6, so both are broken here, in this commit, before step 3 may
+use either. Measured by `research/measure_cl910_count_options_b.py`, read-only, on the live stores,
+2026-11-20. Record `artifacts/cl910_fresh/step1_count_run2.json`. **Derived from data**: the pass rows
+(`data/loop_state/bg_passes.jsonl`) and the pool (`data/trials/kc4_pool.jsonl`), read through the
+shipped `trial_registry.read` and `pool_deflation.read_pool`.
+
+| Option | What it is | Broken on the stores |
+|---|---|---|
+| **c5. The run's configuration count, fixed at set-up** | Power at the count the SPA compares, R-KILL-2's *"EVERY CONFIGURATION COMPARED IN THE RUN"*. | **The test it models was applied to no recorded pass.** Of the 57 passes, 34 carry `kc4_spa` *"not run: the SPA needs the instrument's swept timing pool"*, and 23 carry none. No pool field records a configuration count: the pool row has 15 fields, and none names a count, a grid or a comparison set. So c5 has no value on the record at registration, and it describes a test the record shows was not run. |
+| **c6. The programme's clustered count at registration** | Power at the shipped `pool_deflation.read_pool(...).effective_trials`, read as of the registration day. This is the count the creation score deflates against (R-CL-23), and the creation score is what the judge applied on every recorded pass. | Computable before the batch's data: `read_pool` is *"a pure function of the trials and `as_of`"*, and a trial dated after `as_of` *"does not exist yet"*. Daily, it reads **8,239** on 2026-10-13, **10,671** on 2026-11-01 and **16,972** on 2026-11-20. So it doubled in five weeks, and a label read at registration falls as the programme grows: two identical batches registered a month apart get different labels. §18 wants that: the count is *"monotonic across the programme, never reset"*. At 16,972, **150 of 2,310 cells read CONFIRMATORY, all at SESOI 2.16**, between c3 (161) and c4 (121). Its own docstring calls it an overcount (*"The sum treats cells as independent, an overcount"*). |
+
+**Two facts this corrects in step 1.**
+
+- c2's measured values (2 to 694, median 79) are the judge's counts as written on the pass rows, and
+  `pool_deflation`'s own docstring says how most of them arose: *"The judge passed the cluster count of
+  ONE cell's grid, 2 on most rows"*, and *"34 holds judged in one sweep read 11 up to 694"*. That was
+  CL-07's defect. So c2's values on the record are not the programme count the judge now uses, and c2
+  breaks on its values as well as on timing.
+- Section 2.2 took the SPA to be "the test actually performed". On the record it is not: the creation
+  score at the programme's clustered count is what was applied. The sources' rule, k from the test
+  actually performed, therefore points at c6, not c5.
+
+**What this step finds for the count.** Four counts are known at registration: c1, c3, c4 and c6. Of
+these, c6 alone is the count of the test the judge actually applies. At today's size it labels only the
+costliest SESOI CONFIRMATORY, as c3 and c4 do. c1 labels five SESOIs.
