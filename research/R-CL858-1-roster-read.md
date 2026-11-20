@@ -7,7 +7,7 @@ steps back for them (ledger 6d451fde); this one *"stays in force as built and ow
 before it is presented again"* (amos-assistant, 2026-11-20). This note runs them. Nothing here
 changes code until he rules.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **The gap (R3).** The roster and its change log were read once, by hand, on 2026-08-24. A
 roster held for ever misses every index change after its read day; the cross-asset panel's
@@ -105,3 +105,62 @@ vendor we already pay, and no publisher.
 No option is free. (c) and (d) trade staleness for stability; (a) and (b) trade restatement for
 freshness; (e) is wrong as history. Step 2 asks the sources what the publisher allows, how the
 index announces changes, and how fast the page is corrected.
+
+## Step 2 — the sources, read at each break
+
+Read 2026-11-20 by a research leg. FULL TEXT means the page body was fetched in that run, in
+sentence-level extracts. Not opened, so NOT USED: S&P Dow Jones Indices' U.S. Indices
+Methodology and its Equity Policies and Practices (HTTP 403, no archived copy reachable), and the
+peer-reviewed papers on Wikipedia repair times (Viegas, Wattenberg and Dave, CHI 2004 and HICSS
+2007; Priedhorsky et al., GROUP 2007; Geiger and Halfaker, WikiSym 2013), which arrived as 404,
+403 or an unreadable PDF. Nothing here is graded A.
+
+**Primary policy statements of the service read** (Wikimedia's own rules for its own API; they
+measure nothing and sell nothing, so they are not graded on the scale):
+
+- MediaWiki API etiquette, mediawiki.org/wiki/API:Etiquette, FULL TEXT: *"There is no hard speed
+  limit on read requests, but be considerate and try not to take a site down."* and *"API
+  requests to Wikimedia wikis must include a meaningful User-Agent header."*
+- Wikimedia APIs, rate limits, mediawiki.org/wiki/Wikimedia_APIs/Rate_limits, FULL TEXT: 200
+  requests a minute for *"Unauthenticated bot requests with a compliant User-Agent"*; 10 a minute
+  for requests with *"no identifying characteristics other than IP address"*.
+- User-Agent policy, foundation.wikimedia.org/wiki/Policy:User-Agent_policy, FULL TEXT:
+  *"Scripts should use an informative User-Agent string with contact information, or they may be
+  blocked without notice."*
+- Wikipedia's general disclaimer, en.wikipedia.org/wiki/Wikipedia:General_disclaimer, FULL TEXT:
+  *"Wikipedia cannot guarantee the validity of the information found here."* and *"The content of
+  any given article may recently have been changed, vandalized, or altered."*
+
+| Grade | # | Source (and what its publisher sells) | Depth | What it says | Bears on |
+|---|---|---|---|---|---|
+| B | 1 | S&P DJI press release, quarterly rebalance, 2026-09-04, press.spglobal.com. S&P DJI sells index licences and data | FULL TEXT | *"effective prior to the open of trading on Monday, September 21, 2026, to coincide with the quarterly rebalance."* | lead time of a scheduled change: 17 days |
+| B | 2 | S&P DJI press release, an ad hoc change on a merger, 2026-10-30. Same seller | FULL TEXT | Okta replaces Kenvue *"prior to the opening of trading on Wednesday, November 4."* | lead time of an ad hoc change: 5 days |
+| B | 3 | S&P DJI press release, an ad hoc change, 2026-02-04. Same seller | FULL TEXT | *"effective prior to the opening of trading on Monday, February 9."* and *"Thoma Bravo L.P. acquired Dayforce in a deal that closed today."* | lead time 5 days; the departure follows a deal's close |
+| C | 4 | Signpost report on Priedhorsky et al. 2007 (secondary; the paper was not read) | FULL TEXT of the report | *"a probability of less than one-half percent (0.0037)"* that a view is damaged; *"for 11% of incidents, the damage persisted beyond an estimated 100 page views"* | a read can catch a damaged page; NOT the misdating we measured |
+| C | 5 | Student summary of Viegas et al., HICSS 2007 (secondary) | FULL TEXT of the summary | *"The median time to revert a "mass deletion" of a page was 2.9 minutes"* | repair is fast for mass deletion; says nothing of a quiet row edit |
+| C | 6 | **Contrary.** Signpost, 2009, one editor's study of 100 random articles; sells nothing | FULL TEXT | *"The median time to correction was four minutes."* and *"an estimated 10% of all vandalism endures for months and even years"* | a long tail of damage that a re-read would pick up and carry |
+| C | 7 | **Contrary.** A practitioner's blog on building S&P 500 history from Wikipedia; sells nothing | FULL TEXT | *"These tables are pretty messy though"* | the page is not built for point-in-time research |
+
+**Not found.** No source saying a licensed point-in-time constituent dataset is required, and no
+source on re-reading a revisable page making results irreproducible. The one vendor of such a
+dataset that was read says nothing against Wikipedia and is not used.
+
+### Step 2, what the sources do to step 1's breaks
+
+- **New break a-4 and b-3, found by reading the policy against our code:** the fetch sends the
+  User-Agent `AdaptiveApex-research/1.0` (`adaptive_apex/data_vendors/index_membership.py`,
+  `_wikitext`), which carries no contact information. The policy says such a script *"may be
+  blocked without notice"*, and the rate table puts it in the 10-a-minute tier. A weekly read of
+  two pages is far inside either tier, so the rate is not the problem; being blocked is, and a
+  block reads to the producer as a failed roster read, which it now survives (the held roster
+  stands). Adding a contact means sending an address or a URL of Hussain's to Wikimedia: that is
+  his to give, never a session's.
+- **The lead times say weekly can miss a change before it takes effect, not after.** Two ad hoc
+  changes were announced 5 days ahead. A weekly read misses an ad hoc change for up to two days
+  after it takes effect, which is step 1's mean of 0.11 changes. The lag between S&P's release
+  and the page's edit is NOT measured by anything read: worth pre-registering (E).
+- **Restatement (a-1, a-3) has no source either way.** The repair-time studies measure deliberate
+  damage, mostly mass deletion; the six rows we measured are corrections, not damage, and no
+  source measures how often a changes table's past is edited. Our own count stands alone.
+- **Option (e)'s break stands:** nothing read offers a free point-in-time source with departed
+  members.
