@@ -5,7 +5,7 @@ research, so it needs no hand; log it through the door first, then the four step
 Logged as CL-946 (vault 6d4b0883, door lines a86051c7). Research only: nothing here is built. Ruled method: the
 four steps in strict order, each its own commit (Hussain, 2026-11-14, tightened 2026-11-17, -18 and -19).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Settled rulings this note does not re-open** (R2; carried from amos-assistant's list, 2026-11-20): 1116
 (R-CL607-1: every selected gate runs, no thinning); 1113 (R-CL604-1: a gate's GREEN is reused only the day it was
@@ -231,6 +231,55 @@ larger conflicting changes are often delayed". No full-text source read here mea
 starvation break stands on step 1's own arithmetic.
 
 **At O6 (tell the wait) and O8 (run bound).** No source read in full text bears on them; both stand on step 1 alone.
+
+## 5. Step 3 — the options refined, and the recommendation
+
+From steps 1 and 2 only; no simulation has run. Every option below is one broken alone in step 1 (parts B to D);
+nothing new is raised here.
+
+**Refined set offered.**
+- **A = O3-fifo plus O6.** The close writes its verdict when T or G fails and frees its slot; the red's
+  localisation runs as its own job of the same queue, behind the closes already waiting, one job per run (not per
+  red; the pre-registration fixes it); the relay carries the verdict first and the causes when that job finishes;
+  ruling 1110's automatic re-run fires from the localisation job's finish. `submit` prints the depth and the queue's
+  own measured finish rate, stated as a rate and not a promise.
+- **B = O3-fifo alone**, with no wait figure at submit.
+- **C = no queue change; O7 routed instead**: the standing reds that recur across runs (f199 census, the
+  register-order nodes, `test_protocol_lens` k17, `test_f132_station_timing`) go to their owners through F74's
+  route as the queue's first priority.
+- **D = O1 alone**: a third close slot.
+
+**Not offered.** O2 (about 1% of hours on this record), O4 (starves the oldest at today's rates and moves no hour),
+O5 (no duplicate exists), O3-idle (0 idle hours in a week: no cause would ever exist), O8 now (its basis is two
+events, both before CL-861; it becomes easier to set under A, and is left for after A is measured).
+
+**RECOMMENDATION: A**, with C done beside it as a routing act, not a build.
+
+**Reason, from steps 1 and 2.** The record says the lag a submitter feels is the whole run (1.9 h median, up to
+14.7 h, and 59 h when it hangs), while the verdict is fixed at the verify phase (0.13 to 1.29 h on the stamped
+runs). A is the only option that returns the verdict at that point; it removes the 39.9 h of post-verdict deaths
+and the 25 h of in-localisation deaths from the close's path; and it skips no work, so it is not the kind of saving
+Jin and Servant found costs accuracy (every red is still localised, every selected gate still runs: rulings 1116,
+990 and 1110 stand). It is the arrangement SafeRevert describes at Google (the test cycle's verdict, then culprit
+finding as its own step). O6 is added because A leaves the slope unchanged (step 1 part D, break (a)), so the wait
+stays long and the submitter should be told it. D is not recommended now: about 75% of the hours went on deaths and
+others' reds, so a third slot buys mostly more of the same, and Memon's "unable to keep up" at Google says capacity
+alone does not close an overloaded verification queue; D is re-read after A is measured. C carries the largest
+single yield on the record (169 slot-hours of others' reds) but it is the owners' work, not the queue's; the
+recommendation is that amos-assistant route it, not that this cluster build it.
+
+**What A changes, and what it must not.** Changes: the close's runner (`adaptive_apex/governance/close_queue.py`:
+a second job kind, localisation, with its own record rows), the close's split (`tools/handoff_check.py --close`
+writes the verdict before red-cause; red-cause runs from the new job), the relay (two reports per red close),
+1110's trigger, and `submit`'s printout. Must not move: what a close proves (T and every selected gate, unchanged),
+the verdict of any close, the per-red cause labels, and addendum 773's owner-closes rule.
+
+**Its known costs, carried into the pre-registration.** A cause arrives a queue-wait after the verdict (days at
+today's depth), so 1110's re-run comes later than today; the relay becomes two messages; total slot-hours do not
+fall. The pre-registration must measure all three, not only the lag A shortens.
+
+**Is this an ask?** Yes: it changes when the assistant relays a cause and when 1110's re-run fires, which are
+ruled routes. Provisional **R-CL946-1**: adopt A. To amos-assistant with this note, once step 4's results land.
 
 ## Sources
 
