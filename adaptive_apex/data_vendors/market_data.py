@@ -1155,6 +1155,28 @@ def _clock_cut_hours(symbol: str, hourly: list, interval: str) -> list:
     return _CB.cut_for(symbol, hourly, span_minutes=60 * _RESAMPLE_FROM_1H[interval], step_minutes=60)
 
 
+def _precut_15m(path, interval: str) -> bool:
+    """True for an EODHD intraday cache of a CLOCK-CUT interval whose sidecar
+    carries no cut mark: written before the clock cut (F14 / CL-518, 8f1a9e87)
+    by a release without it, so its bars are every third 5-minute bar BY
+    POSITION. F14 / CL-963 (measured 2026-11-20): 287 such 15m files remained
+    in the live cache, all fetched 2026-11-10, while every one fetched from
+    2026-11-16 carried the mark. Such a file is read as a cache MISS, the same
+    as a missing file: re-fetched and cut by the clock, never served as if it
+    were cut. A file with no sidecar is not judged here (the pair reader's own
+    mismatch rule, CL-351, holds)."""
+    if interval not in _EODHD_RESAMPLE:
+        return False
+    side = pathlib.Path(path).with_suffix(".provenance.json")
+    from adaptive_apex.runtime import durable_replace as _dr
+    try:
+        # CL-351: through the shared reader, never a plain open in a loop's reach
+        meta = json.loads(_dr.read_shared_text(side, encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return meta.get("vendor") == "eodhd-intraday" and "cut" not in meta
+
+
 def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
                     refresh: bool = False,
                     observed_at: Optional[str] = None) -> list:
@@ -1169,7 +1191,7 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     native, max_days = _EODHD_NATIVE[interval]
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
-    if path.exists() and not refresh:
+    if path.exists() and not refresh and not _precut_15m(path, interval):
         # F70 (CL-213): the vendor's intraday bars are UNADJUSTED; 98 of 107
         # recorded splits sat in the cached US 1h series as raw jumps.
         try:
