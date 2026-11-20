@@ -151,6 +151,25 @@ wall time if a healthy run prints often enough, which this note has not measured
 run's slot-held length falls to its verify phase (0.13 to 1.29 h on the stamped runs), which makes any bound far
 easier to set. Touches no ruling.
 
+## 4. Step 1, part D — O3's two scheduling variants, broken alone before step 3
+
+Refining O3 raises a question step 1 did not break: once the verdict frees the slot, WHEN does the localisation
+job run? Two variants. Measured on the same record by replaying its events (derived from data, 2026-11-20).
+
+**O3-idle — localise only when no close is waiting.** Measured: since 2026-11-13 00:00Z there were 0.0 hours, of
+183.1, in which no close was waiting. Under this variant no localisation would have run for a week, so no cause
+would exist, ruling 1110's automatic re-run (which needs every red to be PEER or ENV) would never fire, and the
+assistant would relay verdicts with no cause. **Broken beyond repair on this record: dropped.**
+
+**O3-fifo — the localisation job joins the same queue behind the closes already waiting, in a close slot.**
+Every red is still localised (1110 and the relay's causes are kept), the verdict arrives at the verify phase, and
+a localisation that dies costs only itself (the 25 h of step 1 part C, and the 39.9 h of post-verdict deaths, no
+longer re-run a close). Breaks: (a) total work is unchanged, so the backlog's slope is unchanged: O3-fifo cuts
+the lag to a verdict, not the queue's length; (b) a cause now arrives one queue-wait after the verdict, which at
+today's depth is days, so 1110's re-run comes later than today, not sooner; (c) a NOT_CLOSED run localises a median
+of 2 reds (max 17, n 59): a localisation job per red, or per run, is a choice the pre-registration must fix.
+Touches no ruling: every red is localised, every gate runs.
+
 ## 3. Step 2 — graded sources, quoted from full text, at each break
 
 Fetched 2026-11-20 by a research leg, then re-fetched by this session as raw text and every quote below checked
