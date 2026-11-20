@@ -805,3 +805,40 @@ options added after step 1 were broken on the stores in c9af6bf4 and 62833c8f, b
 **For the next note.** Run `tools/ask_readiness.py` on the note at its first commit. Use level-2
 headings that begin "Step 1", "Step 2", "Step 3" and "Step 4 — Pre-registration", and put each step's
 sections one level below its heading.
+
+## 22. CL-910's door lines, kept here so a cleared session can land them
+
+*(Dated note, 2026-11-20, session A15. Nothing above is rewritten.)* CL-910 was logged through the
+door with its vault row committed (ad8ac7f1). Its two repo lines are NOT landed: cluster F243 is
+ruling-blocked by its own row, so `tools/fold_claim.py` gives it no claim on the two hub files and
+`tools/safe_commit.py` refuses the edit. The override is Hussain's to type, from this worktree
+(amos-assistant has given him the line):
+
+    py -3.14 tools/fold_claim.py claim F243-SECTION18-REGISTRATION-UNENFORCED --session A15 --fn adaptive_apex/health/benchmark.py::FAULT_CLASS --fn tools/fold_clusters.py::CLUSTERS --no-ruling-check
+
+Once he has typed it: sync, insert the lines below, dry-run with both paths, commit, release the
+claim at once, tell amos-assistant. They are the door's own output for this row, byte for byte.
+
+In `adaptive_apex/health/benchmark.py`, inside `FAULT_CLASS`, in id order (after the CL-909 entry
+and before the next higher id present):
+
+```python
+    # K09: section 18's exploratory rule and protocol P1.2's ex-post mark are
+    # ruled and built nowhere (residue of F24 / CL-99, addendum 1373)
+    "CL-910": "K09",
+```
+
+In `tools/fold_clusters.py`, inside `CLUSTERS`, in key order (after F242's entry and before the next
+higher key present):
+
+```python
+    Cluster(
+        key="F243-SECTION18-REGISTRATION-UNENFORCED",
+        mechanism="ARCH-06 section 18's registration discipline is recorded per held-out batch and nothing completes or reads it: no effect size is registered at creation so power is unknowable, a mechanism ruled after its family's first trial carries no mark and the pool has no wall-clock date to date it, and the exploratory label refuses no promotion",
+        rows=("910",),
+        founded_on=("910",),
+        files=("adaptive_apex/research/registration_record.py", "adaptive_apex/research/family_mechanism.py", "adaptive_apex/research/trial_registry.py", "config/protocol_reference.yaml"),
+        tier=2,
+        note="the residue of F24 / CL-99 (A5, addendum 1373, build 35a9a676, research/R-CL99-section18-registration-record.md), handed to A15 by amos-assistant on 2026-11-20. Research first: asks R-CL99-1, R-CL99-2, R-CL99-3, R-CL99-4 and R-CL99-5 each owe the four-step method before Hussain sees them, and nothing a ruling gates is built DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: its mechanism is the route by which a candidate is spawned and the edge map it reads; its rows (CL-42, CL-43, CL-47, CL-56, CL-143) ask for no registration field, as addendum 1373 measured; F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is slots the trial registry leaves blank on a registered try; this row asks for a wall-clock date and a section 18 record the registry was never designed to carry, and for a label that refuses, which is not a blank slot; F24-EVIDENCE-NOT-IN-THE-TREE: its mechanism is evidence a row cites not being re-runnable from the tree, and A5 built that part (CL-60, CL-99, CL-898); this residue is a ruled discipline no code enforces and is handed as its own cluster by amos-assistant; F74-STANDING-REDS-UNOWNED: its mechanism is a standing red test that no owner is routed; nothing here is red, and this row is a ruled registration discipline that no code completes or reads.",
+    ),
+```
