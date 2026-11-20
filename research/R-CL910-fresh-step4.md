@@ -312,3 +312,104 @@ This is unchanged from the first note. No figure, threshold or policy moves, so 
 | R-CL99-5 | The recommended route promotes far more true edges than refusing at the c6 label, and the pooled test holds its level with no true edge. | The reserved holdouts; refusal read at c6, not at a candidate count. |
 | R-CL99-3 | The two scalars carry different information: the z at the nominal count is neither vacuous nor a near copy of the level. | The reserved holdouts; the nominal count at registration. |
 | R-CL99-2 | Reading UNDATED as not ex ante mislabels fewer families. | Deterministic, with no draw. It is reported, not barred, because its value is computable before any gate. |
+
+## 5. Step 4 — Pre-registration
+
+Session A15, 2026-11-20. **Committed before the gate script exists.** The gate,
+`scripts/mc_cl910_fresh_step4.py`, is then committed ALONE, before any scored run, and the results
+cite this commit and the gate's blob in a third commit. Nothing in the estate is built.
+
+**What is reused, said now (break-test: reused holdout).** The world design follows the first note's
+gate (its section 16). Its results are known to this author: the first note's I1, I3 and I7 figures in
+particular. So where an invariant below re-tests a figure that note already reported, a pass is a
+confirmation on new inputs, not an independent test. What is new: the windows (203 reserved holdouts in
+place of 34 pass windows), the count (c6 in place of a candidate count of 500), the seeds, and three
+invariants (J3, J4 and J7's two-sided bar) that no earlier run scored.
+
+**The shipped path.** Every power and label is computed by the shipped `adaptive_apex.research.sesoi`
+(`power_at`, `label`, `ALPHA`, `POWER_BAR`, `CONFIRMATORY`). The detectable effect comes from
+`adaptive_apex.research.registration_record.detectable_effect`. The script wraps them and re-derives
+neither.
+
+**Not simulated.** Not the SPA, and not PSR's skew and kurtosis terms. Returns are not generated bar by
+bar. A candidate with true annual Sharpe S over Y years has holdout statistic S·√Y plus a standard
+normal draw. A creation pass is that statistic above the one-sided 0.05 bar, the same standard as the
+one-hypothesis bar that decided 34 of the 57 recorded passes (section 3.2). Costs enter only through
+the SESOI.
+
+### 5.1 Inputs, pinned
+
+| Input | Value | Basis |
+|---|---|---|
+| SESOIs | T2's eleven measured: 0.213, 0.2971, 0.3144, 0.4611, 0.4949, 0.6883, 0.8021, 0.9533, 1.0131, 1.5541, 2.1603 | derived from data; record `artifacts/cl910_fresh/step1_count_run1.json`, blob 18f35e66 |
+| Holdout windows | the 203 daily reservations' holdout years, 1.02 to 10.51, median 8.95 | derived from data; the same record, blob 18f35e66 |
+| c6, the label's count | 16,972, the daily programme count on 2026-11-20 | derived from data; `artifacts/cl910_fresh/step1_count_run2.json`, blob 958cd35b |
+| c6 at other days (reported only) | 8,239 (2026-10-13), and twice 16,972 (33,944) | 8,239 is derived from data (the same record); the doubling is chosen a priori, because the count doubled in the five weeks measured |
+| Nominal count for the z | 237,064 pool rows (`k_eff_at_registration`) | derived from data; first note's `artifacts/cl910_options/step1_run1.json`, blob f929e6b3 |
+| Forward correlation | 0.177, 0.416, 0.704 | derived from data; first note's `artifacts/cl910_options/step1b_run1.json`, blob 26594f12 |
+| Dating mix | 5 before, 8 after, 16 undated | derived from data; blob f929e6b3 |
+| Share of true edges, p0 | 0, 0.05, 0.10, 0.30 | chosen a priori: the stores cannot give it. 0 is the null world, and 0.30 is deliberately generous |
+| A true edge's size | TIED: 1 or 2 times the candidate's own SESOI, equally likely. INDEPENDENT: one of the eleven SESOIs, drawn without regard to the candidate's own | chosen a priori. TIED assumes edges scale with the SESOI, which nothing on the stores supports or refutes, so INDEPENDENT is run beside it |
+| Forward horizons | 3, 5 and 10 years | chosen a priori: the horizons the first note read |
+| Candidates a world; worlds a cell | 500; 2,000 | chosen a priori: a Monte Carlo standard error near 0.005 on a 0.05 rate |
+
+The gate reads both fresh records from disk and refuses to run if any literal differs.
+
+### 5.2 Policies
+
+Every world draws 500 candidates, each with a SESOI and a holdout from the inputs. A share p0 of them
+are true edges. A candidate passes creation when its holdout statistic clears the one-sided 0.05 bar.
+Then each policy acts:
+
+- **5a** promotes every creation pass.
+- **5b-c6** promotes a creation pass only if its label at registration is CONFIRMATORY at c6.
+- **5b-c1** is the same at one hypothesis. It is reported only.
+- **5g** promotes a strategy when its own forward statistic clears 0.05 divided by the number sent forward.
+- **5i+5h** promotes the whole forward book when the equal-weight book's forward statistic clears the one-sided 0.05 bar. The book's variance is its own (n + n(n−1)ρ), at the world's true ρ.
+
+Forward statistics are drawn with pairwise correlation ρ through one common factor.
+
+### 5.3 Invariants, each with its material bar and what failing it does
+
+| Id | Invariant | Material bar | If it fails |
+|---|---|---|---|
+| **J1** | The recommended route (5i+5h) promotes materially more of the true edges that passed creation than refusing at the c6 label (5b-c6). | 5i+5h minus 5b-c6 ≥ 0.30, at ρ 0.416 and horizon 5, for p0 0.10 and 0.30, in TIED and INDEPENDENT both | **R-CL99-5 changes:** refusing at the label is competitive, and the ask is re-opened from the first note's section 5 |
+| **J2** | The pooled test holds its level with no true edge. | at p0 = 0, the book is promoted in at most 0.05 + 3 standard errors of worlds, at every ρ and horizon (TIED) | 5h is not a valid test. R-CL99-5 loses its second half |
+| **J3** | The c6 label carries information: a creation pass labelled CONFIRMATORY at c6 is a true edge more often than one labelled EXPLORATORY. | share true among CONFIRMATORY passes minus share true among EXPLORATORY passes ≥ 0.10, TIED, p0 0.10 | **R-CL99-1 changes:** the c6 label is decoration, and the row records the c1 power and the ratio only |
+| **J4** | The label is fixed before the data: among null candidates, being labelled CONFIRMATORY at c6 does not depend on passing. | the absolute difference between the CONFIRMATORY share among null passes and among null non-passes ≤ 0.02, TIED, p0 0.10 | the gate cannot be trusted to read the label from registration inputs. It is a fault of the gate, and the run is void |
+| **J5** | The per-strategy forward test cannot finish, so 5g alone does not make 5h unnecessary. | 5g promotes fewer than 0.50 of the true edges of 1 × SESOI that passed creation, at horizon 5, ρ 0.416, p0 0.10, TIED | **R-CL99-5 changes:** 5i with 5g, and 5h is dropped |
+| **J6** | 1f still orders passes on the reserved holdouts: a pass in the lowest third of detectable-over-SESOI is a true edge more often than one in the highest third. | gap ≥ 0.10, TIED, p0 0.10 | **R-CL99-1 changes:** 1f is dropped and 1d would do |
+| **J7** | The two scalars of R-CL99-3 differ: among the true edges that clear the 0.05 level, the share that also clears FIX4's two-sided Bonferroni z at the nominal count 237,064 is neither near 0 nor near 1. | between 0.10 and 0.90, at p0 0.10, in TIED and INDEPENDENT both | below 0.10: the z is vacuous as a yardstick, and the row names it so. Above 0.90: the z duplicates the level, and **R-CL99-3 changes** to recording the level only |
+
+**Reported whichever way they go, and not bars:**
+
+- **R1**, the share of nulls inside a book that 5i+5h promotes, at every cell.
+- **R2**, J3 and J6 in the INDEPENDENT worlds.
+- **R3**, J3's gap read at c1 instead of c6, and 5b-c1's share of true edges promoted.
+- **R4**, J1 and J5 at every ρ and horizon.
+- **R5**, J3's gap, and the share of creation passes labelled CONFIRMATORY, at c6 = 8,239, 16,972 and 33,944: what the label's fall with the programme's growth does.
+- **R6**, J7's share at c6 and at 7,188 batches, beside the nominal count.
+- **R7**, for R-CL99-2, by arithmetic: misclassified families out of 16 under each reading at q = 5/13, and the probability that q < 0.5 under a Jeffreys Beta(5.5, 8.5).
+
+### 5.4 Plants: each must turn its own invariant RED on both fixed seeds
+
+- `--plant-independence`: the book's statistic is divided by √n. **J2 must fail.**
+- `--plant-hindsight`: the c6 label's power is computed at the candidate's observed holdout Sharpe, not at its SESOI. **J4 must fail.**
+- `--plant-shuffle`: the c6 label and the ratio are each permuted across candidates before they are read. **J3 and J6 must fail.**
+- `--plant-level-as-z`: the z is replaced by the level's own one-sided cut. **J7 must fail (above 0.90).**
+
+A plant that does not turn its invariant red means that invariant cannot see the fault it exists for.
+The gate is then not evidence for it, and the results say so.
+
+### 5.5 Seeds
+
+Fixed: **1243** and **1910**. They are new: the first note's gate used 243 and 910. Fresh: **the
+integer value, base 16, of the first eight hex characters of this pre-registration's own commit
+sha**. Nobody can know it before this commit exists, and nobody can choose it after. It is run once,
+after the fixed seeds, by `--seed`. An invariant holds only if it holds on all three seeds.
+
+### 5.6 What this cannot settle
+
+p0 and a true edge's size are chosen, not measured. The simulation can show that a recommendation
+fails under these worlds. It cannot show that these worlds are ours. The 203 reservations pair with
+the eleven SESOIs by draw, not by the strategy that would trade them.
