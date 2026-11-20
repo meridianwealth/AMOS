@@ -322,3 +322,7 @@ Carries forward, unchanged, the level-1 section "# STEP 2 — every source in fu
 ## 102. Step 1 (re-headed, the return after step 2)
 
 Carries forward, unchanged, the level-1 section "# RETURN TO STEP 1 — the option step 2 added, broken alone, and the counts recomputed", first committed at e75e7791. No content is added or changed by this heading.
+
+## 103. Step 3 (re-headed): the refined set and the recommendation
+
+Carries forward, unchanged, the level-1 section "# STEP 3 — the refined set and the recommendation", first committed at f737cf0c. No content is added or changed by this heading.
