@@ -719,7 +719,8 @@ def close_standing(a, hist, jobs: dict):
 
 
 def start_lines(events: Iterable[dict], session: Optional[str],
-                batch_rows: Iterable[dict] = (), jobs: Optional[dict] = None) -> List[str]:
+                batch_rows: Iterable[dict] = (), jobs: Optional[dict] = None,
+                open_rows: Optional[Iterable[str]] = None) -> List[str]:
     """`YOUR NEXT CLUSTER` lines for the dispatched OPEN hands of `session`,
     else nothing: a session typed its hand in by the assistant reads its hands
     on the OPEN HANDS line, as before. Clauses, not commands (addendum 940).
@@ -730,10 +731,18 @@ def start_lines(events: Iterable[dict], session: Optional[str],
       * the hold words are `hold_reading`'s, not the hand row's: a hold that no longer stands is said to be
         released, with what was read.
     Without `jobs` (the queue could not be read) every dispatched hand is printed with the words it was handed
-    with, as before CL-897: unread is never read as released."""
+    with, as before CL-897: unread is never read as released.
+
+    F160 / CL-952 (R-CL897-1 amended to C7, research/R-CL911-CL897-four-step-redo.md): `open_rows`, the register's
+    OPEN fault rows (`open_rows_now`, both copies unioned, "CL-N" or "N"), given by the two printers. A row that
+    joined a SUBMITTED hand is printed as work only while it is open there; a hand whose joined rows are all
+    closed goes on the closing line, with those rows named. It is a parameter, never read here, because this
+    module is in the loops' import closure (CL-731). None (the register unread): the joined rows print as before,
+    because unread is never read as closed. Limit: a row folded into another register's row reads closed."""
     if not session:
         return []
     from adaptive_apex.governance import assignments as AS
+    reg_open = None if open_rows is None else {AS._norm(r) for r in open_rows}
     live = batches(batch_rows)
     evs = list(events)
     state = AS.fold(evs) if jobs is not None else {}
@@ -750,8 +759,15 @@ def start_lines(events: Iterable[dict], session: Optional[str],
         else:
             hist = state.get(row["cluster"]) or []
             j, later, same = close_standing(hist[-1], hist, jobs) if hist else (None, [], [])
+            built: List[str] = []
+            if j is not None and reg_open is not None:            # CL-952: joined rows read against the register
+                built = [r for r in later + same if AS._norm(r) not in reg_open]
+                later = [r for r in later if r not in built]
+                same = [r for r in same if r not in built]
             if j is not None and not later and not same:
-                submitted.append(f"{row['cluster']} ({j.id} {j.outcome or j.state})")
+                submitted.append(f"{row['cluster']} ({j.id} {j.outcome or j.state}"
+                                 + (f"; the rows that joined it are closed in the register: {', '.join(built)}"
+                                    if built else "") + ")")
                 continue
             if j is not None:
                 rows = later + same
@@ -759,7 +775,8 @@ def start_lines(events: Iterable[dict], session: Optional[str],
                         + (f"after that submit: {', '.join(later)}" if later else "")
                         + (" and " if later and same else "")
                         + (f"on the submit's own day, which the board (a date, no time) cannot order: "
-                           f"{', '.join(same)}" if same else ""))
+                           f"{', '.join(same)}" if same else "")
+                        + (f"; joined and since closed in the register: {', '.join(built)}" if built else ""))
             words, note = hold_reading(row, state, jobs, ruled)
             hold = (f"; {words}; {CARRY_WORDS}" if words else "") + (f"; {note}" if note else "")
         out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(rows) or 'none open'}"
@@ -852,6 +869,23 @@ def _tools_module(name: str):
         sys.modules.pop(key, None)
         raise
     return mod
+
+
+def open_rows_now() -> Optional[set]:
+    """F160 / CL-952: the register's OPEN fault rows as the dispatcher reads them (`read_world`'s reading): the
+    working copy's `open_rows()` unioned with the vault HEAD copy's (`copies_view`, CL-890), for the two printers
+    of `start_lines` to pass in as `open_rows`. None when either copy cannot be read: a row closed in one copy may
+    be open in the other, and unread is never read as closed. IO; never called by `start_lines` itself."""
+    try:
+        fc = _tools_module("fold_clusters")   # CL-731: the dispatcher's own loader, as read_world uses
+        with fc.one_read():
+            rows = set(fc.open_rows())
+            copies = copies_view(fc)
+        if copies.unread or copies.open_committed is None:
+            return None
+        return rows | set(copies.open_committed)
+    except Exception:                         # noqa: BLE001 - None: the caller prints the lines as before
+        return None
 
 
 def read_world(session: str, *, live=None, assign_root=None, notes=None, provisional=None) -> Reading:

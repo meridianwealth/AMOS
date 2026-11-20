@@ -147,7 +147,8 @@ def dispatch_block(root=None, session=None) -> str:
         except Exception:  # noqa: BLE001 - start_lines then prints every hand with its stored words
             jobs = None
         lines = DSP.start_lines(AS._rows(AS.ledger_path()), session,
-                                DSP.read_rows(DSP.batch_path(live)), jobs=jobs)
+                                DSP.read_rows(DSP.batch_path(live)), jobs=jobs,
+                                open_rows=DSP.open_rows_now())   # F160 / CL-952: joined rows read now
     except Exception as e:  # noqa: BLE001 - the method above stands; this is named, never silent
         return f"\n=== YOUR NEXT CLUSTER — could not read the dispatcher ({type(e).__name__}: {e}) ===\n"
     if not lines:

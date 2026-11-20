@@ -23,6 +23,12 @@ counterfactuals on the same acts and the same readings, stated here:
       register goes to the closing line.
   C6  every submitted hand goes to the closing line.
 The oracle for K1 to K4 is this script's own reading of the board rows, the jobs and the register set.
+
+Dated addition, 2026-11-20 (F160 / CL-952, after the results a93cb878): the pre-registration's section 5 says the
+build under CL-952 must pass K1 to K4 through the shipped path. C7S is that leg: the shipped
+`dispatcher.start_lines(..., open_rows=...)` given the simulated register's open rows, scored by K1 to K4 and by K6
+(it places every hand where the wrapper C7 placed it, 0 differences). No original leg or criterion is changed;
+`--artifact` keeps the build's record apart from the redo's.
 """
 from __future__ import annotations
 
@@ -61,7 +67,11 @@ R24 = {
         "One drawn script per world on one scratch board through the shipped writers, pick_next and start_lines; "
         "the unbuilt options are counterfactual readings of the same acts and the same printed lines."),
     "seeds": {
-        "fixed": [20261121 + i for i in range(20)],
+        # CL-952: written out (20261121 + range(20), as pre-registered); a comprehension is not a literal, so
+        # tools/r24_conformance.py read this declaration as malformed from 739a34a8 until this build
+        "fixed": [20261121, 20261122, 20261123, 20261124, 20261125, 20261126, 20261127, 20261128, 20261129,
+                  20261130, 20261131, 20261132, 20261133, 20261134, 20261135, 20261136, 20261137, 20261138,
+                  20261139, 20261140],
         "fresh": "one per run, drawn from the OS and printed; or --seed",
     },
 }
@@ -240,10 +250,17 @@ def simulate(world: dict, root: str) -> Counter:
         events, state = board()
         if set(AS.fold_pooled(events)) != truth:
             c["Q1_B1"] += 1                      # the board's pooled record must BE the truth
+        # CL-952 (added after the results a93cb878, as section 5 required of the build): C7S is the SHIPPED
+        # start_lines given the simulated register's open rows; the original legs above and below are unchanged
+        reg_open = ({r for rs in world["rows"].values() for r in rs}
+                    | {e["row"] for e in events if e.get("event") == "row_added"}) - closed_rows
         for s in world["sessions"]:
             lines = D.start_lines(events, s, jobs=jobs)
             nexts = [ln for ln in lines if ln.startswith("YOUR NEXT CLUSTER")]
             closing = [ln for ln in lines if ln.startswith("CLOSE SUBMITTED")]
+            s_lines = D.start_lines(events, s, jobs=jobs, open_rows=reg_open)
+            s_nexts = [ln for ln in s_lines if ln.startswith("YOUR NEXT CLUSTER")]
+            s_closing = [ln for ln in s_lines if ln.startswith("CLOSE SUBMITTED")]
             for r in D.dispatched_hands(events, s):
                 k = r["cluster"]
                 a = state[k][-1]
@@ -265,20 +282,28 @@ def simulate(world: dict, root: str) -> Counter:
                         c7_line = None
                 c7_closing = on_closing or (nxt is not None and c7_line is None)
                 c6_line = None if act else nxt
+                s_line = next((ln for ln in s_nexts if ln.startswith(f"YOUR NEXT CLUSTER: {k},")), None)
+                s_on_closing = any(f" {k} (" in ln for ln in s_closing)
+                c["K6_C7S_vs_C7_placement"] += (s_line is None) != (c7_line is None)
                 if act and joined:
                     c["K_submitted_joined_readings"] += 1
                     if not open_j:
                         c["K1_C1"] += nxt is not None
                         c["K1_C7"] += c7_line is not None
+                        c["K1_C7S"] += s_line is not None
                     for x in open_j:
                         c["K2_open_joined_rows"] += 1
                         c["K2_C7"] += not (c7_line is not None and x in line_rows(c7_line)[1])
                         c["K2_C6"] += not (c6_line is not None and x in line_rows(c6_line)[1])
+                        c["K2_C7S"] += not (s_line is not None and x in line_rows(s_line)[1])
                     if open_j == joined:
                         c["K3_compared"] += 1
                         c["K3_C7_differs"] += c7_line != nxt
+                        c["K3_C7S_differs"] += s_line != nxt
                 if c7_line is None and not c7_closing:
                     c["K4_C7_missing"] += 1
+                if s_line is None and not s_on_closing:
+                    c["K4_C7S_missing"] += 1
     return c
 
 
@@ -312,7 +337,9 @@ def run(seeds, worlds: int) -> dict:
                 mine += simulate(draw(rng, w), str(Path(tmp) / f"{seed}_{w}"))
             tot += mine
             per_seed[str(seed)] = {k: mine[k] for k in ("Q1_B1", "K1_C1", "K1_C7", "K2_C7", "K2_C6", "K3_C7_differs",
-                                                        "K4_C7_missing", "P1_A5_session_admitted")}
+                                                        "K4_C7_missing", "P1_A5_session_admitted", "K1_C7S",
+                                                        "K2_C7S", "K3_C7S_differs", "K4_C7S_missing",
+                                                        "K6_C7S_vs_C7_placement")}
     a2 = a2_on_the_live_board()
     t = tot
     checks = {
@@ -329,6 +356,13 @@ def run(seeds, worlds: int) -> dict:
         "K2_plant_C6": t["K2_C6"] > 0,
         "K3_C7_equals_C1": t["K3_C7_differs"] == 0 and t["K3_compared"] > 0,
         "K4_C7_nothing_hidden": t["K4_C7_missing"] == 0 and t["K4_readings"] > 0,
+        # CL-952: the BUILT C7, through the shipped start_lines(open_rows=...), by K1 to K4, and placed as the
+        # pre-registered wrapper placed every hand (K6, 0 required)
+        "K1_C7S": t["K1_C7S"] == 0 and t["K_submitted_joined_readings"] > 0,
+        "K2_C7S": t["K2_C7S"] == 0 and t["K2_open_joined_rows"] > 0,
+        "K3_C7S_equals_C1": t["K3_C7S_differs"] == 0 and t["K3_compared"] > 0,
+        "K4_C7S_nothing_hidden": t["K4_C7S_missing"] == 0 and t["K4_readings"] > 0,
+        "K6_C7S_places_as_C7": t["K6_C7S_vs_C7_placement"] == 0 and t["K4_readings"] > 0,
         "K5_shipped": all(f.__module__ in ("adaptive_apex.governance.assignments",
                                            "adaptive_apex.governance.dispatcher")
                           for f in (AS.hand, AS.pool, AS.pool_refusal, D.pick_next, D.start_lines)),
@@ -342,7 +376,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seed", type=int, action="append", help="seeds to run (repeatable); default the fixed seeds")
     ap.add_argument("--worlds", type=int, default=25)
-    ap.add_argument("--write", action="store_true", help="write artifacts/mc_cl911_897_redo.json")
+    ap.add_argument("--write", action="store_true", help="write the run's record (see --artifact)")
+    ap.add_argument("--artifact", default="artifacts/mc_cl911_897_redo.json",
+                    help="CL-952: where --write puts the record; the redo's own record is never overwritten by "
+                         "the build's run (artifacts/ are append-only)")
     a = ap.parse_args(argv)
     seeds = a.seed or R24["seeds"]["fixed"]
     out = run(seeds, a.worlds)
@@ -357,7 +394,7 @@ def main(argv=None) -> int:
     print(text)
     if a.write:
         from adaptive_apex.governance.gate_report import write_record
-        write_record(text + "\n", "artifacts/mc_cl911_897_redo.json")
+        write_record(text + "\n", a.artifact)
     return {"GREEN": 0, "RED": 1}.get(out["verdict"], 2)
 
 

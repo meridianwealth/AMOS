@@ -208,7 +208,9 @@ def dispatch_lines(session: str, cwd: str) -> list:
                     "Hussain's clear, asked through amos-assistant")
     # CL-897: with the queue, a hand whose close is submitted is not printed as a cluster to begin, and a
     # hold is read against the board as it stands
-    return reds + DSP.start_lines(events, session, DSP.read_rows(DSP.batch_path(live)), jobs=jobs)
+    # F160 / CL-952: a submitted hand's joined rows are read against the register (None: unread, as before)
+    return reds + DSP.start_lines(events, session, DSP.read_rows(DSP.batch_path(live)), jobs=jobs,
+                                  open_rows=DSP.open_rows_now())
 
 
 def fit(out: str) -> str:
