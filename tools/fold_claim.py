@@ -26,6 +26,7 @@ THE RULES, from the break test (`research/R-WAVE-CLAIMS.md`):
   * F27 / CL-942 (2026-11-20): a claim naming ONLY the fault door's own lines (`benchmark.py` FAULT_CLASS,
     `fold_clusters.py` CLUSTERS; `DOOR_UNITS`) is a RECORD claim. A ruling-blocked or deferred cluster grants it,
     and the row records `ruling_check: record`; anything else in the claim makes it a build claim, read whole.
+    CL-986: a record claim is never ALONE, even under an ALONE cluster.
   * `--researched-at` is the HEAD your research measured. On a granted claim
     every surface file is diffed WHOLE since then and printed: read it before
     you build.
@@ -328,7 +329,11 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
 
     # claim
     c = _cluster(a.cluster)
-    alone = a.alone or bool(c and c.alone)
+    # F27 / CL-942: the door's own lines, named alone (never --from-forecast, which fills build units)
+    record = door_record_claim(a.file + a.fn) and not a.from_forecast
+    # CL-986: ALONE keeps a cluster's BUILD alone on the board; a record claim builds nothing, so it is never
+    # ALONE - it waits only on holders of its own two constants and reserves nothing else (CL-701)
+    alone = (a.alone or bool(c and c.alone)) and not record
     deferred = {}                     # CL-639: rows whose open part waits on this build
     provisional = None                 # F247 / CL-947: the provisional-build admission, when one is made
     behind = _behind_note(repo)        # CL-750: said before any verdict, granted or refused
@@ -353,8 +358,6 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
               "read for an open ruling. The door writes a new cluster into this tree's copy: claim from the "
               "tree that holds it, or sync") + " (CL-921)")
         return 1
-    # F27 / CL-942: the door's own lines, named alone (never --from-forecast, which fills build units)
-    record = door_record_claim(a.file + a.fn) and not a.from_forecast
     if ruling_check is None and c is not None:
         from tools import fold_clusters as FC
         try:

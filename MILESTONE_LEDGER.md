@@ -112742,3 +112742,52 @@ LEFTOVERS:
 - the fold of CL-970 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cell, ratchet) `CL-970`
 - whether a not-ready cell should be refused at all is F03's founding question, unasked here `LIMIT — a ruling question, not built`
 FILES. `adaptive_apex/reporting/failure_learning.py`, `tests/test_cl970_data_gate_line.py`, `research/R-F03-screening-readers.md` (0b14549d). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1433 — F27 / CL-986 BUILT: a door-only RECORD claim (CL-942) is never ALONE, even under an ALONE cluster, so a two-line door landing for an F21 row waits only on holders of its own two constants and reserves nothing else; a BUILD claim under an ALONE cluster is ALONE as before (2026-11-20, session A9, worktree wt-A9)
+
+**The gap (R3), named before the build** (`research/R-CL942-door-lines-record-claim.md`, section "CL-986").
+`tools/fold_claim.py` took `alone` from the cluster, never from the units, so the record claim CL-942 made
+inherited F21's ALONE flag: it waited on every holder on the board and, waiting, reserved against every new
+claim (CL-701). A3's CL-981 door landing waited on A11's unrelated `fx_candle.py` hold, and earlier the same
+day blocked A2's and A11's claims for hours until released. Two owners contradicted (R4 (a)): CL-692's
+always-open door and CL-701's board-wide ALONE wait.
+
+**Measured** (derived from data: the live claims ledger, 4108 rows, read-only): door-only rows are 111
+claims, 107 releases and 41 waits; 5 waits were ALONE, all under F21. Replayed through `fold_claims.decide`
+on the state before each, 3 of the 5 are granted at once; 2 still wait on holders whose units overlap, which
+is right.
+
+**Simulated:** no figure moves, so the planted run is the gate (CL-888),
+`tests/test_cl986_record_claim_not_alone.py`: two plants RED on 42d95742, two twins green before and after.
+
+**What is built.** `tools/fold_claim.py` `main`: `record` is computed before `alone`, and
+`alone = (a.alone or cluster.alone) and not record`. A record claim waits on overlap only; a waiting one
+reserves only the units it wants (CL-930).
+
+**What the mechanism does that the check does not require.** Two door landings still never race (overlap on
+FAULT_CLASS or CLUSTERS still waits); a build claim under an ALONE cluster is unchanged; an ACTIVE ALONE build
+still holds every claim back, record ones included, which is the conflict ALONE exists to stop (a LIMIT, not
+a gap).
+
+**Break-test before adopting** (in the note): reused holdout (the five waits are the defect's own evidence,
+the twins carry the rest), small N (five; stated), a settled ruling re-opened (none: CL-701 is unchanged for
+builds), an existing module duplicated (none: `door_record_claim` is reused).
+
+**Tests.** `tests/test_cl986_record_claim_not_alone.py` (new, 4 nodes): plants
+`test_cl986_plant_a_door_only_claim_under_an_alone_cluster_passes_an_unrelated_holder` and
+`test_cl986_plant_a_waiting_door_only_claim_reserves_nothing_unrelated`, twin
+`test_cl986_twin_a_build_claim_under_the_alone_cluster_still_waits_on_any_holder`; 2 RED on 42d95742, 4 of 4
+with the build. Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 13 files for 2 paths):
+205 collected, 205 passed. `scripts/fix_blast.py --base 42d95742`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (record `artifacts/fix_blast/cl986_2026-11-20.json`).
+
+**The fold.** `adaptive_apex/governance/fold_notes/F27-FAULT-INTAKE.json` now records CL-834, CL-939, CL-942
+and CL-986 DONE (addenda 1426, 1423, 1420 and this one); its `addendum` field names this one.
+
+RULINGS: none yet. None asked: engineering, and the row's needs-ruling cell reads no.
+
+FILES. `tools/fold_claim.py`, `tests/test_cl986_record_claim_not_alone.py` (new),
+`research/R-CL942-door-lines-record-claim.md` (a CL-986 section appended),
+`adaptive_apex/governance/fold_notes/F27-FAULT-INTAKE.json`, `artifacts/fix_blast/cl986_2026-11-20.json`
+(new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: an ACTIVE ALONE build still holds a record claim back, as it holds every claim — `LIMIT — CL-701's design for a live F21 build, kept`

@@ -161,3 +161,53 @@ PermissionError reading the vault register (a peer writing it); rerun, recorded 
 override carried build units). They DISAGREE on breadth: CL-692's record set is a whole-file set, and the research
 (least privilege) and the gate's G2 say a ruling gate must admit the two named constants only — so the narrow set
 is built here and the clear rule's wider set is left as it is, each right for its own gate.
+
+## CL-986 — a record claim under an ALONE cluster was itself ALONE (added 2026-11-20, session A9, F27)
+
+**Route (R4).** The claim, with its file and quote: `tools/fold_claim.py` at 42d95742, *"alone = a.alone or
+bool(c and c.alone)"* — `alone` is read from the CLUSTER, never from the units; `fold_claims.decide`: *"if alone
+or h.alone or overlap(union, h.units)"* and, waiting, *"an ALONE wait reserves everything (CL-701)"*. Step 2
+answered (the docstrings): ALONE is the F21 and F19 clusters' BUILD rule (`tools/fold_clusters.py` notes:
+*"Running it concurrently with any of them guarantees a conflict"*); CL-942 made a door-only claim a record
+claim, and the record claim inherited the build's ALONE flag. Clause (a): CL-692 says the door is always open,
+CL-701 makes an F21 door landing a board-wide lock.
+
+**Differential.** (1) The record claim inherits ALONE from its cluster (chosen: the five waits below are all
+door-only claims under F21). (2) ALONE itself is too wide and should be per-file. Rejected here: ALONE for a
+BUILD is ruled design (CL-701) and two clusters' notes give its reasons; this row is about a claim that builds
+nothing. (3) An ACTIVE alone holder should also let record claims past. Not taken: when F21 builds alone, a
+door landing into `fold_clusters.py` is the conflict ALONE exists to stop; stated as a LIMIT.
+
+**Gap (R3).** Missing: a record claim is never ALONE. Today: it waits on every holder and, waiting, reserves
+against every new claim. What the mechanism does that the check does not require: it still waits on a holder of
+its own two constants (overlap), so two door landings never race; a build claim under the same cluster is ALONE
+as before.
+
+**Classification.** Not parked; engineering, needs-ruling `no`.
+
+**Pre-mortem.** A record claim granted while F21 builds alone could land a CLUSTERS line under F21's feet: only
+if F21's build holds no CLUSTERS unit; then the line is a door line, the one thing ALONE never needed to stop.
+
+**Research.** The A-graded sources above (Saltzer & Schroeder's least privilege; Gray & Reuter 1993 ch. 7-8 lock
+compatibility, where a lock's mode follows the operation, not the transaction's label).
+
+**Reconciliation.** Code took ALONE from the cluster; the record (CL-701) ruled ALONE for builds; the research
+says the lock mode follows what is locked. Why they disagree: CL-942 added a claim class and did not decide its
+ALONE mode.
+
+**Measurement.** Measured on this tree 2026-11-20, the live claims ledger (4108 rows): door-only rows: 111
+claims, 107 releases, 41 waits, 5 of them ALONE (A5 on 2026-11-17 and 2026-11-20, A3 three times on 2026-11-20,
+all F21). Replayed through `fold_claims.decide` on the state before each: 3 of the 5 are granted at once
+(rows 3774, 4087, 4101); 2 still wait on holders whose units overlap (rows 2934, 4082), which is right.
+
+**Simulation leg (planted run):** tests/test_cl986_record_claim_not_alone.py
+
+No figure moves; the planted run is the gate (CL-888): two plants RED on 42d95742, two twins green.
+
+**Break-test.** Reused holdout: the five waits are the defect's own evidence; the twins carry the rest. Small N:
+five; stated. A settled ruling re-opened: none, CL-701 is unchanged for builds. An existing module duplicated:
+none, `door_record_claim` is reused.
+
+**Agreement:** the store (5 ALONE door waits, 3 needless), the record (CL-692's always-open door) and the
+research (a lock's mode follows the operation) agree; they DISAGREE on an active ALONE build, where this build
+keeps CL-701's wait, so the door yields to a live F21 build.
