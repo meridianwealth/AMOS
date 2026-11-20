@@ -109852,3 +109852,48 @@ LEFTOVERS: trade profiles are missing for 19 of 35 ruled families and for intrad
 LEFTOVERS: the pooled test cannot name which member has an edge, and the gate at the step out of forward testing is not designed — `LIMIT — each returns to Hussain with its own evidence if R-CL99-5 is a yes`
 
 FILES. `research/R-CL910-section18-registration.md`, `research/measure_cl910_options.py`, `research/measure_cl910_options_b.py`, `research/measure_cl910_own_holdout.py`, `scripts/mc_cl910_registration_options.py`, `artifacts/cl910_options/step1_run1.json`, `artifacts/cl910_options/step1b_run1.json`, `artifacts/cl910_options/own_holdout_run1.json`, `artifacts/cl910_options/gate_fixed_seeds.json`, `artifacts/cl910_options/gate_fresh_seed_20261120.json`, `artifacts/cl910_options/gate_plant_independence.json`, `artifacts/cl910_options/gate_plant_hindsight.json`, `artifacts/cl910_options/gate_plant_shuffle.json`, `MILESTONE_LEDGER.md`.
+
+## Addendum 1382 — F25 / CL-918 RESEARCHED, nothing built: EVT-013's change criterion is PROPOSED on its module and in addendum 46, and ruling R-COV-12 calls it ratified. Taken through the four steps in order. One ask, R-CL918-1 (session A10, worktree wt-A10, 2026-11-20)
+
+**Why.** A8 found the disagreement while binding R-COV-12's 0.10 as a ruled figure. `adaptive_apex/runtime/regime_events.py` says "THE CRITERION — PROPOSED 2026-08-13, AWAITING RATIFICATION". Addendum 46 says the same twice. R-COV-12 in `adaptive_apex/governance/ruling_register.py` says "EVT-013's ratified criterion (support-set change OR total variation >= 0.10)". No ledger line ratifies it.
+
+**The note.** `research/R-CL918-evt013-criterion-proposed-or-ratified.md`. `tools/ask_readiness.py` reads READY at c0b024bd.
+
+- Step 1, every option broken alone on the live store, read-only: cecdf2f4.
+- Step 2, research at each break: ac23d0e0. Nine graded sources, none graded A. Three were read in full text by this session; the rest were read from web pages by a research leg and are marked so. Sources not read in full text are listed NOT USED.
+- Step 3, the refined options and the recommendation, before any pre-registration: a34bef13.
+- Step 4: the pre-registration 10b00211, committed before the gate existed. The gate `scripts/mc_cl918_evt013_noise.py` committed alone at 26207875 (blob b33100dd). Results 2f0f9d77, on fixed seeds 918 and 20261120 and fresh seed 121652.
+- A dated note at c0b024bd puts the pre-registration's commit into the results section. The readiness check had read NOT READY on that one point. No figure changed.
+
+**What was found.**
+
+- The word "ratified" has no ruling behind it. Its one use in the ledger is a passing word in addendum 69, which ruled on two scenario builders. R-COV-12 is stored as `OPERATOR_VERBATIM`, and its wording is nowhere in the ledger: "drives a real distribution change", "never written by the builder" and "own machinery" each return no hit.
+- Nothing in production reads the event. Three scenario builders and two oracles read the constant.
+- On the live store of cross-asset regime calls (named in the note), current estimator, 1,333 daily pairs: the criterion fires on 370 days (27.8%). 24 label changes below 0.10 did not fire, which is what the floor is for. 84 of the 370 fires are undone on the next bar.
+- The support-set limb fired 0 times in 5,631 pairs. The shipped cross-asset estimator floors every state at 1e-3, so on it the limb cannot fire.
+- The module's reason for 0.10 is that estimator jitter cannot reach it. A change of panel definition alone moves the same bar by 0.10 or more on 95 of 1,303 bars.
+- The simulation, on the shipped `_distribute` and `detect`, with the true regime never changing: deep inside a regime the event does not fire (0 in three worlds; 0.24% in a fourth at the highest noise). At a threshold it fires on 15% to 58% of days when a quarter of daily input movement is noise. H1 fails on all three seeds.
+- The floor holds: 0 events below threshold, 0 support changes, in every world. The plants read as declared.
+- No threshold of 0.05, 0.10 or 0.20 separates boundary noise from a real change (H3 fails for all three).
+
+**The recommendation, by the pre-registered rule.** Correct the record and leave the criterion PROPOSED. One dated note says "ratified" was the ledger's own word, and R-COV-12's `text_provenance` reads `LEDGER_FORMULATION`. R-COV-12's substance stands. The criterion is ratified or re-derived when a production consumer is first wired to EVT-013, with a measured rate of fires under an unchanged regime in hand. It changes no number, no scenario and no code path. The alternatives: ratify it now as a floor, with the unsupported sentence struck; or re-derive it, which is not buildable today.
+
+**Also found, and where it went.** CL-924 (F248, K00:design): the persistence window in `detect` loses a change that completes in one bar. In the simulation, detection of a true step within 5 days is 100% with the window off and 0% with it on, on every seed. Logged through the door, vault row cc96dae3, placeholder owner amos-assistant. No production consumer passes a window today.
+
+**A correction of my own.** The gate commit's message names blob 3770410a and two smoke runs. The committed blob is b33100dd, and there were three unscored smoke runs, all on seed 1 with one replication, to scratch. The note's results section carries the correction. The step skipped: I wrote the message before the commit route refused the first version of the script, and did not rebuild it after the edit.
+
+**Limits.** One store and one estimator, the cross-asset one. The per-asset loop's store holds labels only. The simulation sweeps the size of the noise and does not measure it. Its noise is independent from day to day, and real inputs are not. No outside source gives the day-to-day movement of regime probabilities under an unchanged regime.
+
+**Suite.** None run: no tracked code under adaptive_apex or tests changed. New files are one research note, two read-only measurement scripts under research, one gate script and five records.
+
+RULINGS: none yet. One ask awaits Hussain through amos-assistant: R-CL918-1, whether EVT-013's criterion is ratified, with its options, break-tests and evidence in the note. Nothing a ruling gates is built.
+
+LEFTOVERS: the one ask of the row is not yet answered — `RULING CL-918`
+
+LEFTOVERS: CL-918's door lines are not landed, because a ruling-blocked cluster holds no claim on the two hub files — `LIMIT — A8 holds the two lines as a patch and amos-assistant has the override route`
+
+LEFTOVERS: CL-924's door lines wait for their place in the door-line queue, after CL-923 — `CL-924`
+
+LEFTOVERS: A8's binding of 0.10 to R-COV-12 in `adaptive_apex/health/ruled_figures.py` follows the ruling, whichever way it goes — `LIMIT — A8's, after R-CL918-1 is answered`
+
+FILES. `research/R-CL918-evt013-criterion-proposed-or-ratified.md`, `research/measure_cl918_tv.py`, `research/measure_cl918_noise.py`, `scripts/mc_cl918_evt013_noise.py`, `artifacts/measure_cl918_tv.json`, `artifacts/measure_cl918_noise.json`, `artifacts/mc_cl918/gate_seed918.json`, `artifacts/mc_cl918/gate_seed20261120.json`, `artifacts/mc_cl918/gate_seed121652.json`, `MILESTONE_LEDGER.md` (this addendum).
