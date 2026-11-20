@@ -106,3 +106,125 @@ precision at high recall; Rahimi & Cleland-Huang on decay; Florez 2021 on one-to
 DECLARED, one-to-many binding of ruled figure to code sites, verified both ways nightly, over
 recovered links. They disagree with nothing measured; the A-grade literature that would decide it was
 not reachable, so the design rests on B and our own measurement, and says so.
+
+## Sites, measured (2026-11-20, A8; derived from data: this tree at ff02173d and `RULINGS`)
+
+Where each real ruled figure lives, found by reading (grep on module constants, then each site's own line):
+
+| Ruling | Ruled figure, in the ruling's words | Site(s) that carry it | By the ruling's own name? |
+|---|---|---|---|
+| R-EST-10 | "MIN_DIAGONAL = 0.80" | `adaptive_apex/research/regime_fit.py` `MIN_DIAGONAL = 0.80` | yes |
+| R-EST-11 | "MIN_SD_RATIO = 1.5" | `adaptive_apex/research/regime_fit.py` `MIN_SD_RATIO = 1.5` | yes |
+| R-REG-2 | "The effective-N floor stands at 80" | `adaptive_apex/scenarios/gate_review.py` `MIN_EFFECTIVE_N = 80` AND `adaptive_apex/scenarios/gate_scorer.py` `MIN_EFFECTIVE_N = 80` | no name in the ruling; TWO sites |
+| R-REG-3 | "The ICC ceiling is pinned at 0.4000" | `adaptive_apex/scenarios/gate_review.py` `PLANNING_ICC = 0.40` | no |
+| R-COV-9 | "the round-trip cost basis is 160.0 bps" | `config/system.yaml` `round_trip_cost_bps: 160.0` | no |
+| R-COV-12 | "total variation >= 0.10" | `adaptive_apex/runtime/regime_events.py` `TOTAL_VARIATION_THRESHOLD = 0.10` | no |
+| R-KILL-4 | "ALPHA = 0.05 ... block length 5.0 periods; 10,000 resamples; seed 20260821" | `adaptive_apex/research/hansen_spa.py` `KC4_SIGNIFICANCE_LEVEL = 0.05`, `KC4_BLOCK_LENGTH = 5.0`, `KC4_RESAMPLES = 10_000`, `KC4_SEED = 20260821` | NO: the ruling says ALPHA, the code says KC4_SIGNIFICANCE_LEVEL |
+
+- **Name-matching finds the wrong sites and misses the right one for R-KILL-4.** Module constants named
+  `ALPHA` exist at `research/forward_edge_check.py:101`, `research/sesoi.py:95`, `testing/containment.py:98`
+  (0.05, other tests' levels) and `series/series_clock.py:131` (0.001); KC4's own level is under another
+  name. Of the 7 rulings, 2 are found by name, 1 is found wrongly, 4 are not found at all.
+- One figure in two sites (R-REG-2), four figures under one ruling (R-KILL-4): the binding is many-to-many
+  in small numbers, as Florez et al. measured (44% of constraints in more than one statement).
+- R-TB-1's "60" is an example in the ruling's prose (a spacing with no unit), not a ruled figure: no binding.
+- Seen while reading, NOT yet routed (R4): `regime_events.py`'s comment over `TOTAL_VARIATION_THRESHOLD`
+  reads *"PROPOSED 2026-08-13, awaiting ratification"* while R-COV-12 (2026-08-14) calls the 0.10 criterion
+  *"EVT-013's ratified criterion"*. Two owners disagree on whether it is ratified; to be routed before any
+  claim, and named here so it is not lost.
+
+## Gap (R3)
+
+**Missing:** no record says which code carries a RULED figure, so nothing can compare the two unless the
+code's own comment cites the ruling. **Today, in its absence:** `cited_values` reads 183 constant-owner
+pairs and is silent on the 37 number-bearing rulings no constant cites; a change of
+`KC4_SIGNIFICANCE_LEVEL` to 0.10, or of one of the two `MIN_EFFECTIVE_N`, would be seen by no lens (the
+tests that pin some of them pin the code's value against itself, not against the ruling's text).
+
+**What the mechanism does that the check does not require.** The check is "a constant that contradicts a
+ruling without citing it is named". The mechanism (a) binds each ruled figure to EVERY site that carries
+it, so two sites of one figure cannot drift apart silently; (b) reads the binding in BOTH directions
+nightly: the ruling must be in force and its text must still state the figure in the quoted words (a
+re-ruled or superseded figure turns the binding stale), and each site must exist and hold it; (c) reports
+its own coverage: how many in-force rulings carry a number token and have no binding, so a new ruled
+figure nobody bound is counted, never invisible; (d) refuses a binding whose quote is not in the ruling's
+text, so the table cannot be extended by assertion.
+
+## Classification (drill step 6)
+
+Not a HALT class. A health lens in SHADOW that reads code and the register and writes a receipt: no money,
+venue, universe or compliance; no amendment; no append-only rewrite; no external send. **No new number in a
+decision path:** every figure in the table is quoted from an in-force ruling and compared for equality; the
+lens changes none. The table itself is a NEW RECORD of trace links, and whether engineering may declare a
+link is checked against the ledger (2026-11-20: no addendum rules on a figure-to-code binding; the
+`cited_values` addendum, ledger line 71525, built the cited direction with no ruling). A link is a
+checkable fact (the ruling's quote, the site's value), not a decision, so it is self-resolved under
+Hussain's 2026-10-05 word on health-checker upgrades and goes to the sitting as provisional **R-CL92-1**:
+"engineering declares the bindings; each carries the ruling's own words; the lens stays in shadow until the
+detector gate adopts it".
+
+## Pre-mortem (drill step 7)
+
+Assume this failed in a month:
+1. A ruling is re-ruled with a new figure, the code follows, the binding is not updated and the lens reads
+   RED on correct code. That is the lens working (the table is stale); the receipt names the binding and
+   both values. Mitigation: direction (b) names WHICH side moved.
+2. A bound constant is renamed and the lens reads "site missing" nightly until someone edits the table.
+   Accepted: a rename of a ruled constant is rare and the alarm is cheap to check (Wickens 2009's reading in
+   R-CL824: a checkable flag is cheap).
+3. The table rots because nobody adds new rulings' figures. Mitigation: (c), the unbound count, with the
+   ruling ids named when the count RISES against the last receipt.
+4. The lens duplicates `cited_values`. Checked: that lens starts from the code's comment and asks whether
+   the owner states the value; this one starts from the ruling. A pair both see is reported by both under
+   different questions; no code is shared except the constant reader, which is reused.
+5. A site holds the figure in another unit (0.4000 against 0.40; 160.0 bps against 0.016). Mitigation:
+   equality is numeric with the binding stating the site's unit scale explicitly; no tolerance is invented.
+
+## Reconciliation (drill step 9)
+
+- **Code:** `cited_values` reads the cited direction; seven ruled figures live at eleven sites, nine of them
+  with no citation the lens can read.
+- **Vault:** I51 names the uncited direction and the behaviour part OPEN; CL-92's row.
+- **Research:** declared links over recovered ones at this size (Zhao 2017, Rahimi & Cleland-Huang, Florez
+  2021, all B, full text), and our own measurement (name-matching: 2 right, 1 wrong, 4 missed of 7).
+
+**Where they disagree, and why:** an unbuilt intent. The register was built to hold what was ruled, the
+lens to hold what code says about its owner, and nothing was built to hold the link from the first to the
+second.
+
+## The behaviour part (D3) — scoped, not built here
+
+A ruled section that constrains BEHAVIOUR has no figure to bind. What exists: the ARCHITECTURE checker's
+enforcement-gap check (a binding ruling must be cited by a test). What is open is whether that test still
+ASSERTS the ruled behaviour, which is a plant question: break the behaviour in a copy and see the citing
+test fail. That is the aimed-plant mechanism of CL-812 asked of enforcement tests, and it is sized by the
+number of binding rulings (to be measured), not by this lens. It is carried as CL-92's remaining part and
+is NOT claimed closed by the constant lens.
+
+## Simulation leg (drill step 13) and pre-registration (2026-11-20, A8; before any code)
+
+No figure, threshold or policy moves, so no mc_ gate is owed for a threshold. What is owed is the E row of
+the second-pass table: does a DECLARED table catch a contradiction that name-matching misses, without
+alarming on the name collision? Pre-registered here, before the lens is written:
+
+- **Arms.** D = the declared table (the seven rulings above, eleven sites). N = name-matching (a module
+  constant whose name appears in a ruling's text with a value; the baseline measured above).
+- **Plants, on a temporary copy of the eleven site files (never the live tree):** for each of the eleven
+  sites, change the value (multiply by 2). **Twins:** (t1) the untouched copy; (t2) change
+  `series/series_clock.py` `ALPHA` (a same-named constant that is NOT KC4's level); (t3) re-format a value
+  without changing it (0.80 to 0.8, 10_000 to 10000).
+- **Pass, chosen a priori:** D names 11 of 11 plants, each by its own binding and no other; D is silent on
+  t1, t2 and t3. N is run on the same plants and its hits and false hits are REPORTED beside D's, never
+  graded. Anything less than 11 / 0 for D is a FAIL and the lens is not wired.
+- **Register direction:** three more plants on a copy of the register rows: a bound ruling marked
+  superseded; a bound ruling's text with its figure changed; a binding whose quote is absent from the text.
+  D names each. Twin: an unbound ruling edited: silent.
+- No seed: the plant set is the whole population (11 sites, 3 register plants), not a sample.
+- The run is a test file (plants and twins as test nodes), committed with the lens; its counts go in the
+  note's Build section. N per cell is 1 by construction and is stated as such: this proves the mechanism on
+  these eleven sites, and says nothing about ruled figures nobody has bound.
+
+**Agreement:** the code (no lens reads from the ruling), the vault (I51 open on exactly this) and the
+research with our measurement (declared links; name-matching wrong or silent on 5 of 7) agree on a declared,
+many-to-many, both-ways binding in shadow. They DISAGREE on nothing measured; the behaviour part is agreed
+to be a different object and stays open.
