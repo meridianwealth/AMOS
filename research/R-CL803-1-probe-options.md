@@ -422,3 +422,5 @@ answers the venue could give, so the runner is tested against every answer and n
   to read the real ones.
 - It does not show latency or partial fills beyond a single fill per order. A partial fill is drawn
   only in H0's act 4, as either none or all.
+
+**Agreement:** (added 2026-11-20 with no change to the pre-registration above; the results will add their own) the code, the venue's pages read in full and our probe store agree that three venue answers are unstated and that one order settles each. They disagree on whether Kraken's test environment equals production, which nothing read states; that disagreement is why acts 1 to 3 are offered on the test environment as the alternative.

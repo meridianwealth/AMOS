@@ -432,3 +432,5 @@ The gate is `scripts/mc_cl803_2_tif_fees.py`.
 - Any strategy we hold (section 104).
 - The fourth fee rung.
 - Queue position beyond `mc_cl521_tif`'s back-of-queue rule.
+
+**Agreement:** (added 2026-11-20 with no change to the pre-registration above; the results will add their own) our store and the step-2 sources agree that, at the bottom fee rung, resting is cheaper than IOC on average. They disagree on what a bottom-rung account keeps after adverse selection, which no source measured on Kraken spot, and the held book has no sub-day strategy to measure it on (section 104).
