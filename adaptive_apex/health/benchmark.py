@@ -2403,6 +2403,9 @@ FAULT_CLASS: Dict[str, str] = {
     # sub-day-only rule always produces on daily null worlds (F216 / CL-777
     # wave 4)
     "CL-912": "K05",
+    # mc_f10_cost_input I8: the plant and the invariant read live T2 refusals,
+    # silent and vacuous when the store has none
+    "CL-913": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
