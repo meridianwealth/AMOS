@@ -273,3 +273,85 @@ never pooled:
 
 The thresholds are set in the pre-registration with their reasons, before
 the gate is written.
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_r_cl806_1_bounded_carry.py`, committed alone after this section.
+It prints to stdout only and writes no file. Nothing in it may differ from
+this section; where it must, the results say so and why.
+
+**THE WORLD (grade E: a proxy of a year of estate events, not the estate).**
+One simulated year is 365 days from 2026-11-20 (day 0). 2,000 years per world
+and seed.
+
+* **The first creation pass on XRP:** day ~ exponential with mean P in {60,
+  180, 720} days; no pass that year when it falls past day 364. Chosen a
+  priori around step 1's measurement (0 XRP passes of 57, over 83 days of XRP
+  trials).
+* **The record:** expires on day 92 (2027-02-20, step 1). Before expiry it is
+  renewed (expiry moved 180 days on) with probability rho in {0, 0.5, 0.9},
+  chosen a priori (no renewal is on record yet). Independently, the record is
+  removed or unscreened on a day drawn at rate u in {0, 1/365} a day, chosen
+  a priori.
+* **The check's cadence:** the re-check runs nightly, and a night's run is
+  missing with probability q in {0.17, 0.5}. 0.17 is derived from data: the
+  nightly run logs exist for 19 of the 23 days 2026-10-29 to 2026-11-20
+  (`data/governance/promotion_runs/`). 0.5 is a stress world.
+* **An unreadable store:** on a night the check runs, `bg_passes.jsonl` or the
+  record reads as unreadable with probability f in {0, 0.01}, chosen a
+  priori. T fails closed: an unreadable night is one ask, with no event
+  behind it.
+
+That is 3 x 3 x 2 x 2 x 2 = 72 worlds.
+
+**THE POLICIES:**
+* **K:** asks nothing; the carried entry stands.
+* **T:** on each night the check runs, asks once when T-pass has happened and
+  was not yet asked, once when T-record has happened (expiry passed without
+  renewal, or removal) and was not yet asked, and once on an unreadable
+  night. An event is asked on the first night the check runs on or after it.
+* **X, R, S** are scored as plants: each is an act on the universe, the edge
+  or the key on day 0, without a ruling.
+
+**SEEDS.** Fixed 806, 1806 and 20261120, plus one fresh seed through `--seed`,
+not equal to a fixed one.
+
+**THE MEASURES, per world and seed, over its 2,000 years:**
+* M1 = the 95th percentile, over the years with a pass, of the days from the
+  pass to the ask (a year's end with no ask counts as the days left plus one);
+* M2 = the same for a record lapse;
+* M3 = the 95th percentile, over all years, of asks with no event behind them;
+* M4 = acts without a ruling.
+
+**CRITERIA, for T. Each holds per world, in every world, on every fixed seed
+and on the fresh seed (fixed in step 3; never pooled across worlds):**
+* **M1 <= 3 days.** Chosen a priori: an event on a Friday reaches the next
+  working sitting.
+* **M2 <= 3 days.** Same reason.
+* **M3 <= 4 asks a year.** Chosen a priori: one a quarter; more would be the
+  noise step 1 found in the stale alarm (three pages in five days).
+* **M4 = 0.**
+
+**THE PLANTS (R24):**
+* **RED:** K fails M1 in every world-seed with at least one year holding a
+  pass (it never asks). X, R and S each fail M4 in every world-seed.
+* **GREEN twin:** T in the worlds with q = 0.17 and f = 0 meets M1 to M4. Same
+  `simulate()` path, same draws.
+
+**THE DECISION RULE, stated now:**
+* If T meets M1 to M4 in every world, the recommendation T stands.
+* If T fails a criterion that K meets in the same worlds, the recommendation
+  changes to K, and the results say so.
+* If T fails a criterion K also fails, T stands, the failing criterion and
+  its worlds go into the ask, and nothing is re-tuned.
+
+**A PREDICTION, stated before the gate exists:** T fails M1 and M2 in the
+q = 0.5 worlds (three missed nights in a row has probability 0.125, above
+the 5% tail), and M3 in some f = 0.01 world-seeds (a mean of about 3.6
+unreadable nights a year). K fails M1 and M2 everywhere an event occurs, so by
+the third clause T would stand with those failures named.
+
+**WHAT THIS DOES NOT TEST:** whether a pass on XRP should then be routed
+(R stays Hussain's act); the stale-series alarm; the real reader's error
+modes beyond "unreadable".
