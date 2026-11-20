@@ -153,3 +153,45 @@ page carried it and the URL answered 404, so it is not used.
 - **The contrary source bears on step 4's question, not on step 1's breaks.** It says to expect a
   small move from restoring the 29 (row 9). It also says a reference history is rewritten, which
   is the producer's restatement test again, on a series nobody refreshes.
+
+## Step 1, continued — option E, which step 2 added, broken alone on our stores
+
+Step 2 found the vendor's documented route: its delisted symbol list. That is a fifth option, and
+an option that appears after step 1 is broken on the stores before anything is recommended.
+
+- **E, THE VENDOR'S DELISTED LIST AS THE CHECK.** Look every removed ticker up in the vendor's
+  delisted list. A code `<TICKER>_old` there says the symbol was reused, and its NAME says which
+  company the code is.
+
+Measured 2026-11-20 by `research/measure_cl917_delisted_list.py`: two vendor requests (the
+delisted list, 60,511 codes of which 1,861 end `_old`, and the active list, 50,441 codes), read
+against all 355 removed tickers. Record: the CL-917 delisted-list run file under the artifacts
+folder.
+
+- **It confirms 33 of the date rule's 36.** INFO, MI and TE have no `_old` code; their plain
+  symbol is an active, unrelated listing (an ETF, NFT Limited, T1 Energy). For those three the
+  date rule is the only evidence.
+- **Break E-1, the code does not say WHICH earlier company.** `ATI_old` is Airtouch
+  Communications; the member removed in 2015 is Allegheny, which still trades as ATI, so its plain
+  series is right and the `_old` one is somebody else. `ANR_old` is Annuity & Life Re, not Alpha
+  Natural Resources (removed 2012). `CTRA_old` is Alpha Metallurgical, not Coterra (removed 2026).
+  `DAY_old` is Dayton Mining, not Dayforce. So "an `_old` code exists" is not "the departed
+  member is under it". 32 removed tickers outside the 36 have an `_old` code, 21 of them cached,
+  and for these the code may name a company older than the member.
+- **Break E-2, a name is not a key we hold.** Telling Airtouch from Allegheny needs the code's
+  name matched to the change log's company name. That is a text match with a threshold: a new
+  number, and a new way to be wrong, in a join that today has neither.
+- **Break E-3, it sees only 1 of the 3 holes.** NFX has an `_old` code (Newfield Exploration).
+  NVLS and WIN have none: their plain symbol is on the delisted list under a later company's name
+  (Nivalis Therapeutics, Windstream Holdings), so a second company's bars sit in the same file
+  after the hole and the list files them under the plain code.
+- **Break E-4, 4 removed tickers are on neither list** in any form tried (ACE, CFC, HNG, LDW).
+- **Break E-5, listed is not served.** LIFE, PCS, SAI and SLE have an `_old` code on the list and
+  step 1 measured zero bars under it.
+
+**What E adds and what it cannot do.** It turns B's observed suffix into a looked-up one and it
+exposes that a symbol can have had more than two holders. It cannot, alone, say which holder was
+the index member. A DATE can: whichever listing traded under the symbol on the member's last day
+in the index is the member, by what a roster is. Of the 29 series step 1 found served under
+`_old`, every one has bars on or before its ticker's removal day and none begins after it. That
+date test is carried into step 3 as the refinement of B; it needs no name match.
