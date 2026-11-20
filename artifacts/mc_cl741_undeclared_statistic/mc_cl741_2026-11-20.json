@@ -1,0 +1,1152 @@
+{
+ "R24": {
+  "green": [
+   "arm c, the shipped drift_vs_registry read twice (median, then the row's p90) and a verdict given only where the two agree"
+  ],
+  "red": [
+   "arm a, the shipped median read of an undeclared point, on a point that is secretly a p90, in the tail scenario T: the CL-711 defect in this gate's worlds"
+  ],
+  "same_path": "every arm calls venue_fee_measure.drift_vs_registry on the shipped default registry with the same row; arm c differs only by a second call with the row's p90 in the median field",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "arm_b": "NOT_COMPARABLE on every row by definition: wrong 0, silent 1, caught 0",
+ "bars": {
+  "caught": 0.9,
+  "silent": 0.25,
+  "wrong": 0.1
+ },
+ "nights_per_cell": 100,
+ "per_seed": {
+  "11": {
+   "C1_c_wrong_by_kind": {
+    "MEAN": 0.0008,
+    "MEDIAN": 0.0088,
+    "P90": 0.0037
+   },
+   "C2_wrong_pooled": {
+    "a": 0.1731,
+    "c": 0.0044
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEAN": 0.1083,
+    "MEDIAN": 0.1367,
+    "P90": 0.02
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEAN": 0.9458,
+    "MEDIAN": 0.9258,
+    "P90": 0.9575
+   },
+   "a_wrong_by_kind_store": {
+    "MEAN": 0.2412,
+    "MEDIAN": 0.0088,
+    "P90": 0.2692
+   },
+   "by_kind_scenario_store": {
+    "MEAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.8917,
+      "STATISTIC_DEPENDENT": 0.1083
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.8917,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.1083
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/T": {
+     "a": {
+      "DRIFT": 0.035,
+      "EQUAL": 0.965
+     },
+     "c": {
+      "DRIFT": 0.035,
+      "EQUAL": 0.0033,
+      "STATISTIC_DEPENDENT": 0.9617
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.8633,
+      "STATISTIC_DEPENDENT": 0.1367
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEDIAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.8517,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.1483
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/T": {
+     "a": {
+      "DRIFT": 0.035,
+      "EQUAL": 0.965
+     },
+     "c": {
+      "DRIFT": 0.035,
+      "EQUAL": 0.0017,
+      "STATISTIC_DEPENDENT": 0.9633
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/H": {
+     "a": {
+      "DRIFT": 0.0183,
+      "EQUAL": 0.9817
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.98,
+      "STATISTIC_DEPENDENT": 0.02
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.9983,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0017
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/S": {
+     "a": {
+      "DRIFT": 0.9167,
+      "EQUAL": 0.0833
+     },
+     "c": {
+      "DRIFT": 0.9167,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0833
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/T": {
+     "a": {
+      "DRIFT": 0.025,
+      "EQUAL": 0.975
+     },
+     "c": {
+      "DRIFT": 0.025,
+      "EQUAL": 0.015,
+      "STATISTIC_DEPENDENT": 0.96
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    }
+   },
+   "c_silent_healthy_by_cell": {
+    "MEAN/0.06": 0.0,
+    "MEAN/0.12": 0.035,
+    "MEAN/0.17": 0.29,
+    "MEAN/0.3": 0.88,
+    "MEAN/0.54": 0.85,
+    "MEDIAN/0.06": 0.0,
+    "MEDIAN/0.12": 0.025,
+    "MEDIAN/0.17": 0.385,
+    "MEDIAN/0.3": 0.965,
+    "MEDIAN/0.54": 0.92,
+    "P90/0.06": 0.0,
+    "P90/0.12": 0.0,
+    "P90/0.17": 0.06,
+    "P90/0.3": 0.875,
+    "P90/0.54": 0.845
+   },
+   "clauses": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "plant_a_wrong_P90_T": 0.975,
+   "roll_reported_healthy_drift_share": {
+    "ROLL_HIGH": {
+     "a": 1.0,
+     "c": 0.4817
+    },
+    "ROLL_LOW": {
+     "a": 0.9967,
+     "c": 0.9967
+    }
+   },
+   "wide_sigma_reported": {
+    "MEAN/0.3": {
+     "a_wrong": 0.1963,
+     "c_silent": 0.6412,
+     "c_wrong": 0.0
+    },
+    "MEAN/0.54": {
+     "a_wrong": 0.2988,
+     "c_silent": 0.6863,
+     "c_wrong": 0.0338
+    },
+    "MEDIAN/0.3": {
+     "a_wrong": 0.0688,
+     "c_silent": 0.6675,
+     "c_wrong": 0.0688
+    },
+    "MEDIAN/0.54": {
+     "a_wrong": 0.1588,
+     "c_silent": 0.5387,
+     "c_wrong": 0.1412
+    },
+    "P90/0.3": {
+     "a_wrong": 0.645,
+     "c_silent": 0.6462,
+     "c_wrong": 0.0125
+    },
+    "P90/0.54": {
+     "a_wrong": 0.4625,
+     "c_silent": 0.52,
+     "c_wrong": 0.0437
+    }
+   },
+   "zero_reported": {
+    "H/n17": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n5": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "TAIL150/n17": {
+     "a": {
+      "DRIFT": 3,
+      "EQUAL": 97
+     },
+     "c": {
+      "DRIFT": 3,
+      "STATISTIC_DEPENDENT": 97
+     },
+     "nights": 100
+    },
+    "TAIL150/n5": {
+     "a": {
+      "DRIFT": 13,
+      "EQUAL": 87
+     },
+     "c": {
+      "DRIFT": 13,
+      "EQUAL": 17,
+      "STATISTIC_DEPENDENT": 70
+     },
+     "nights": 100
+    },
+    "TAIL150/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "STATISTIC_DEPENDENT": 100
+     },
+     "nights": 100
+    },
+    "X100/n17": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n5": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n60": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    }
+   }
+  },
+  "7": {
+   "C1_c_wrong_by_kind": {
+    "MEAN": 0.0017,
+    "MEDIAN": 0.0096,
+    "P90": 0.0013
+   },
+   "C2_wrong_pooled": {
+    "a": 0.1704,
+    "c": 0.0042
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEAN": 0.0917,
+    "MEDIAN": 0.165,
+    "P90": 0.0117
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEAN": 0.9475,
+    "MEDIAN": 0.9158,
+    "P90": 0.97
+   },
+   "a_wrong_by_kind_store": {
+    "MEAN": 0.2404,
+    "MEDIAN": 0.0096,
+    "P90": 0.2612
+   },
+   "by_kind_scenario_store": {
+    "MEAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.9083,
+      "STATISTIC_DEPENDENT": 0.0917
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.895,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.105
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/T": {
+     "a": {
+      "DRIFT": 0.0383,
+      "EQUAL": 0.9617
+     },
+     "c": {
+      "DRIFT": 0.0383,
+      "EQUAL": 0.0067,
+      "STATISTIC_DEPENDENT": 0.955
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.835,
+      "STATISTIC_DEPENDENT": 0.165
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEDIAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.8317,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.1683
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/T": {
+     "a": {
+      "DRIFT": 0.0383,
+      "EQUAL": 0.9617
+     },
+     "c": {
+      "DRIFT": 0.0383,
+      "EQUAL": 0.01,
+      "STATISTIC_DEPENDENT": 0.9517
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/H": {
+     "a": {
+      "DRIFT": 0.0117,
+      "EQUAL": 0.9883
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.9883,
+      "STATISTIC_DEPENDENT": 0.0117
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/S": {
+     "a": {
+      "DRIFT": 0.94,
+      "EQUAL": 0.06
+     },
+     "c": {
+      "DRIFT": 0.94,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.06
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/T": {
+     "a": {
+      "DRIFT": 0.0267,
+      "EQUAL": 0.9733
+     },
+     "c": {
+      "DRIFT": 0.0267,
+      "EQUAL": 0.005,
+      "STATISTIC_DEPENDENT": 0.9683
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    }
+   },
+   "c_silent_healthy_by_cell": {
+    "MEAN/0.06": 0.0,
+    "MEAN/0.12": 0.015,
+    "MEAN/0.17": 0.26,
+    "MEAN/0.3": 0.9,
+    "MEAN/0.54": 0.88,
+    "MEDIAN/0.06": 0.0,
+    "MEDIAN/0.12": 0.06,
+    "MEDIAN/0.17": 0.435,
+    "MEDIAN/0.3": 0.965,
+    "MEDIAN/0.54": 0.94,
+    "P90/0.06": 0.0,
+    "P90/0.12": 0.0,
+    "P90/0.17": 0.035,
+    "P90/0.3": 0.915,
+    "P90/0.54": 0.875
+   },
+   "clauses": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "plant_a_wrong_P90_T": 0.9733,
+   "roll_reported_healthy_drift_share": {
+    "ROLL_HIGH": {
+     "a": 1.0,
+     "c": 0.5083
+    },
+    "ROLL_LOW": {
+     "a": 1.0,
+     "c": 1.0
+    }
+   },
+   "wide_sigma_reported": {
+    "MEAN/0.3": {
+     "a_wrong": 0.2175,
+     "c_silent": 0.665,
+     "c_wrong": 0.0
+    },
+    "MEAN/0.54": {
+     "a_wrong": 0.3025,
+     "c_silent": 0.7025,
+     "c_wrong": 0.0288
+    },
+    "MEDIAN/0.3": {
+     "a_wrong": 0.0663,
+     "c_silent": 0.6625,
+     "c_wrong": 0.0663
+    },
+    "MEDIAN/0.54": {
+     "a_wrong": 0.1575,
+     "c_silent": 0.5613,
+     "c_wrong": 0.1288
+    },
+    "P90/0.3": {
+     "a_wrong": 0.6538,
+     "c_silent": 0.6575,
+     "c_wrong": 0.0125
+    },
+    "P90/0.54": {
+     "a_wrong": 0.4387,
+     "c_silent": 0.4775,
+     "c_wrong": 0.04
+    }
+   },
+   "zero_reported": {
+    "H/n17": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n5": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "TAIL150/n17": {
+     "a": {
+      "DRIFT": 3,
+      "EQUAL": 97
+     },
+     "c": {
+      "DRIFT": 3,
+      "EQUAL": 2,
+      "STATISTIC_DEPENDENT": 95
+     },
+     "nights": 100
+    },
+    "TAIL150/n5": {
+     "a": {
+      "DRIFT": 18,
+      "EQUAL": 82
+     },
+     "c": {
+      "DRIFT": 18,
+      "EQUAL": 21,
+      "STATISTIC_DEPENDENT": 61
+     },
+     "nights": 100
+    },
+    "TAIL150/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "STATISTIC_DEPENDENT": 100
+     },
+     "nights": 100
+    },
+    "X100/n17": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n5": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n60": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    }
+   }
+  },
+  "739940": {
+   "C1_c_wrong_by_kind": {
+    "MEAN": 0.0017,
+    "MEDIAN": 0.0092,
+    "P90": 0.0029
+   },
+   "C2_wrong_pooled": {
+    "a": 0.1717,
+    "c": 0.0046
+   },
+   "C3_c_silent_healthy_by_kind": {
+    "MEAN": 0.1183,
+    "MEDIAN": 0.1417,
+    "P90": 0.02
+   },
+   "C4_c_caught_gross_by_kind": {
+    "MEAN": 0.9417,
+    "MEDIAN": 0.9183,
+    "P90": 0.9675
+   },
+   "a_wrong_by_kind_store": {
+    "MEAN": 0.2387,
+    "MEDIAN": 0.0092,
+    "P90": 0.2671
+   },
+   "by_kind_scenario_store": {
+    "MEAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.8817,
+      "STATISTIC_DEPENDENT": 0.1183
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.8833,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.1167
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEAN/T": {
+     "a": {
+      "DRIFT": 0.045,
+      "EQUAL": 0.955
+     },
+     "c": {
+      "DRIFT": 0.045,
+      "EQUAL": 0.0067,
+      "STATISTIC_DEPENDENT": 0.9483
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/H": {
+     "a": {
+      "DRIFT": 0.0,
+      "EQUAL": 1.0
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.8583,
+      "STATISTIC_DEPENDENT": 0.1417
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "MEDIAN/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 0.8367,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.1633
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/S": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "MEDIAN/T": {
+     "a": {
+      "DRIFT": 0.0367,
+      "EQUAL": 0.9633
+     },
+     "c": {
+      "DRIFT": 0.0367,
+      "EQUAL": 0.005,
+      "STATISTIC_DEPENDENT": 0.9583
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/H": {
+     "a": {
+      "DRIFT": 0.02,
+      "EQUAL": 0.98
+     },
+     "c": {
+      "DRIFT": 0.0,
+      "EQUAL": 0.98,
+      "STATISTIC_DEPENDENT": 0.02
+     },
+     "truths": [
+      "EQUAL"
+     ]
+    },
+    "P90/N": {
+     "a": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0
+     },
+     "c": {
+      "DRIFT": 1.0,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.0
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/S": {
+     "a": {
+      "DRIFT": 0.935,
+      "EQUAL": 0.065
+     },
+     "c": {
+      "DRIFT": 0.935,
+      "EQUAL": 0.0,
+      "STATISTIC_DEPENDENT": 0.065
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    },
+    "P90/T": {
+     "a": {
+      "DRIFT": 0.0167,
+      "EQUAL": 0.9833
+     },
+     "c": {
+      "DRIFT": 0.0167,
+      "EQUAL": 0.0117,
+      "STATISTIC_DEPENDENT": 0.9717
+     },
+     "truths": [
+      "DRIFT"
+     ]
+    }
+   },
+   "c_silent_healthy_by_cell": {
+    "MEAN/0.06": 0.0,
+    "MEAN/0.12": 0.03,
+    "MEAN/0.17": 0.325,
+    "MEAN/0.3": 0.925,
+    "MEAN/0.54": 0.9,
+    "MEDIAN/0.06": 0.0,
+    "MEDIAN/0.12": 0.03,
+    "MEDIAN/0.17": 0.395,
+    "MEDIAN/0.3": 0.98,
+    "MEDIAN/0.54": 0.945,
+    "P90/0.06": 0.0,
+    "P90/0.12": 0.0,
+    "P90/0.17": 0.06,
+    "P90/0.3": 0.9,
+    "P90/0.54": 0.865
+   },
+   "clauses": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "plant_a_wrong_P90_T": 0.9833,
+   "roll_reported_healthy_drift_share": {
+    "ROLL_HIGH": {
+     "a": 0.9983,
+     "c": 0.5017
+    },
+    "ROLL_LOW": {
+     "a": 1.0,
+     "c": 1.0
+    }
+   },
+   "wide_sigma_reported": {
+    "MEAN/0.3": {
+     "a_wrong": 0.205,
+     "c_silent": 0.6663,
+     "c_wrong": 0.0
+    },
+    "MEAN/0.54": {
+     "a_wrong": 0.2762,
+     "c_silent": 0.6825,
+     "c_wrong": 0.0238
+    },
+    "MEDIAN/0.3": {
+     "a_wrong": 0.065,
+     "c_silent": 0.6687,
+     "c_wrong": 0.065
+    },
+    "MEDIAN/0.54": {
+     "a_wrong": 0.1613,
+     "c_silent": 0.5437,
+     "c_wrong": 0.1388
+    },
+    "P90/0.3": {
+     "a_wrong": 0.6512,
+     "c_silent": 0.66,
+     "c_wrong": 0.0075
+    },
+    "P90/0.54": {
+     "a_wrong": 0.4562,
+     "c_silent": 0.5062,
+     "c_wrong": 0.0387
+    }
+   },
+   "zero_reported": {
+    "H/n17": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n5": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "H/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "EQUAL": 100
+     },
+     "nights": 100
+    },
+    "TAIL150/n17": {
+     "a": {
+      "DRIFT": 5,
+      "EQUAL": 95
+     },
+     "c": {
+      "DRIFT": 5,
+      "EQUAL": 6,
+      "STATISTIC_DEPENDENT": 89
+     },
+     "nights": 100
+    },
+    "TAIL150/n5": {
+     "a": {
+      "DRIFT": 19,
+      "EQUAL": 81
+     },
+     "c": {
+      "DRIFT": 19,
+      "EQUAL": 17,
+      "STATISTIC_DEPENDENT": 64
+     },
+     "nights": 100
+    },
+    "TAIL150/n60": {
+     "a": {
+      "EQUAL": 100
+     },
+     "c": {
+      "STATISTIC_DEPENDENT": 100
+     },
+     "nights": 100
+    },
+    "X100/n17": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n5": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    },
+    "X100/n60": {
+     "a": {
+      "DRIFT": 100
+     },
+     "c": {
+      "DRIFT": 100
+     },
+     "nights": 100
+    }
+   }
+  }
+ },
+ "plant_red": true,
+ "registered_bps": 1.309,
+ "run_on": "2026-11-20",
+ "seeds": [
+  7,
+  11,
+  739940
+ ],
+ "target": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3",
+ "tolerance_rel": 0.25,
+ "truths": {
+  "MEAN/0.06/H": "EQUAL",
+  "MEAN/0.06/N": "DRIFT",
+  "MEAN/0.06/S": "DRIFT",
+  "MEAN/0.06/T": "DRIFT",
+  "MEAN/0.12/H": "EQUAL",
+  "MEAN/0.12/N": "DRIFT",
+  "MEAN/0.12/S": "DRIFT",
+  "MEAN/0.12/T": "DRIFT",
+  "MEAN/0.17/H": "EQUAL",
+  "MEAN/0.17/N": "DRIFT",
+  "MEAN/0.17/S": "DRIFT",
+  "MEAN/0.17/T": "DRIFT",
+  "MEAN/0.3/H": "EQUAL",
+  "MEAN/0.3/N": "DRIFT",
+  "MEAN/0.3/S": "DRIFT",
+  "MEAN/0.3/T": "DRIFT",
+  "MEAN/0.54/H": "EQUAL",
+  "MEAN/0.54/N": "DRIFT",
+  "MEAN/0.54/S": "DRIFT",
+  "MEAN/0.54/T": "DRIFT",
+  "MEDIAN/0.06/H": "EQUAL",
+  "MEDIAN/0.06/N": "DRIFT",
+  "MEDIAN/0.06/S": "DRIFT",
+  "MEDIAN/0.06/T": "EQUAL",
+  "MEDIAN/0.12/H": "EQUAL",
+  "MEDIAN/0.12/N": "DRIFT",
+  "MEDIAN/0.12/S": "DRIFT",
+  "MEDIAN/0.12/T": "EQUAL",
+  "MEDIAN/0.17/H": "EQUAL",
+  "MEDIAN/0.17/N": "DRIFT",
+  "MEDIAN/0.17/S": "DRIFT",
+  "MEDIAN/0.17/T": "EQUAL",
+  "MEDIAN/0.3/H": "EQUAL",
+  "MEDIAN/0.3/N": "DRIFT",
+  "MEDIAN/0.3/S": "DRIFT",
+  "MEDIAN/0.3/T": "EQUAL",
+  "MEDIAN/0.54/H": "EQUAL",
+  "MEDIAN/0.54/N": "DRIFT",
+  "MEDIAN/0.54/S": "DRIFT",
+  "MEDIAN/0.54/T": "EQUAL",
+  "P90/0.06/H": "EQUAL",
+  "P90/0.06/N": "DRIFT",
+  "P90/0.06/S": "DRIFT",
+  "P90/0.06/T": "DRIFT",
+  "P90/0.12/H": "EQUAL",
+  "P90/0.12/N": "DRIFT",
+  "P90/0.12/S": "DRIFT",
+  "P90/0.12/T": "DRIFT",
+  "P90/0.17/H": "EQUAL",
+  "P90/0.17/N": "DRIFT",
+  "P90/0.17/S": "DRIFT",
+  "P90/0.17/T": "DRIFT",
+  "P90/0.3/H": "EQUAL",
+  "P90/0.3/N": "DRIFT",
+  "P90/0.3/S": "DRIFT",
+  "P90/0.3/T": "DRIFT",
+  "P90/0.54/H": "EQUAL",
+  "P90/0.54/N": "DRIFT",
+  "P90/0.54/S": "DRIFT",
+  "P90/0.54/T": "DRIFT"
+ },
+ "verdict": "GREEN"
+}

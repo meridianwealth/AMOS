@@ -5,9 +5,9 @@ batch B-7, Hussain 2026-11-19 "yes", held by the build order). No build, no clai
 moves. The earlier note of this cluster is `research/R-F85-drift-statistic.md` (A7, CL-711); it is read
 and not redone.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and section 14 on its step 4 (the pre-registration first).)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and sections 14 and 15 its step 4. Section 16 is the ask.)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -535,3 +535,94 @@ recommendation. The thresholds are not revisited after a run.
 - *An existing module it duplicates:* `scripts/mc_cl711_spread_statistic.py` tests a DECLARED p90
   point; this gate tests the undeclared case that gate left as its leftover. It reuses that gate's
   scenarios, sample sizes and bar.
+
+## 15. CL-741, step 4 — the RESULT (2026-11-20)
+
+**Simulated.** `scripts/mc_cl741_undeclared_statistic.py --run-on 2026-11-20`, committed alone at
+cc29f8c0 (blob b4101b9e) after the pre-registration (b842dca5) and before this run. Seeds 7, 11 and
+739940, 100 nights per cell. **Run once; no re-run.** Record:
+`artifacts/mc_cl741_undeclared_statistic/mc_cl741_2026-11-20.json`. Before the script was committed it
+was compiled and one hand-made row was put through each arm; no world was drawn.
+
+**Verdict: GREEN on every seed, and the plant reads RED on every seed.** At n >= 17, store-shaped sigmas:
+
+| Clause | Bar | Seed 7 | Seed 11 | Seed 739940 |
+|---|---|---|---|---|
+| C1, (c′) wrong, worst kind (MEDIAN) | at most 0.10 | 0.0096 | 0.0088 | 0.0092 |
+| C2, wrong pooled, (c′) against (a) | (c′) below (a) | 0.0042 against 0.1704 | 0.0044 against 0.1731 | 0.0046 against 0.1717 |
+| C3, (c′) silent on healthy nights, worst kind (MEDIAN) | at most 0.25 | 0.165 | 0.1367 | 0.1417 |
+| C4, (c′) catches a gross move, worst kind (MEDIAN) | at least 0.90 | 0.9158 | 0.9258 | 0.9183 |
+| Plant, (a) wrong on a P90 point in the tail world | above 0.10 | 0.9733 | 0.975 | 0.9833 |
+
+(a)'s wrong rate by the point's secret kind: MEDIAN 0.009, P90 0.26 to 0.27, MEAN 0.24. (a) is right
+when the point happens to be a median and wrong about a quarter of the time when it is not. (b) is a
+constant: never wrong, silent every night, catches nothing.
+
+**Held against what section 14 expected.**
+
+- *The sigma 0.17 cell exceeds the bar, as expected.* On healthy nights (c′) reads STATISTIC_DEPENDENT
+  0.385 to 0.435 of the time for a MEDIAN point at sigma 0.17 and 0.26 to 0.325 for a MEAN point. Both
+  are above 0.25. C3 passes only because the two narrower sigmas read 0.00 to 0.06. Named as a limit.
+- *The tail world, as expected and wider than I wrote.* In scenario T (c′) reads STATISTIC_DEPENDENT
+  0.95 to 0.97 of the time in EVERY kind. For a P90 or MEAN point truth is DRIFT and (a) says EQUAL
+  0.96 to 0.98 of the time; for a MEDIAN point truth is EQUAL and (a) is right. (c′) is wrong in
+  neither and gives a verdict in neither. I expected the miss for P90 and did not write down that
+  it is also silent where (a) is right.
+- *The Roll worlds, half wrong.* I expected both arms to say DRIFT on most healthy nights for both
+  Roll kinds. For a point at 0.71 of the median both do, every night. For a point at 1.54 of the
+  median (a) says DRIFT every night and (c′) only 0.48 to 0.51 of nights, because the p90 lands near
+  the registered figure. Reported, not scored.
+
+**Reported only (section 14 fixed these as outside the criterion).**
+
+- *Wide samples, break c4.* At sigma 0.30 and 0.54 (c′) is silent on 0.85 to 0.98 of healthy nights
+  and 0.48 to 0.70 of all nights. Its wrong rate for a MEDIAN point at sigma 0.54 is 0.13 to 0.14,
+  above the 0.10 bar. On a sample that wide (c′) is option (b) with rare verdicts. One stored
+  instrument is that wide: EURUSD.FOREX (2.00), whose DRIFT is 8 to 16 times and holds anyway.
+- *The zero-spread schedule, break c1.* Healthy and x100 worlds: both arms agree on every night. With
+  a 30% tail at x150, (a) says EQUAL on 81 to 100 of 100 nights and (c′) says STATISTIC_DEPENDENT on
+  64 to 100. These are the three stored Kraken nights of section 12.
+
+**Does it miss a scenario the research covered?** Checked against section 11: unlike kinds (the three
+scored kinds and two Roll kinds), a tail move (T), a wide sample (the two wide sigmas), a zero bound.
+Not covered: Roll on intraday bars, which no source read covers either; and a sample with fewer than
+5 quotes.
+
+**Break-test of the result (the seven, after the run).** No holdout reused; truth never read a sample;
+600 or more nights behind every clause; one design, one run; no cost moves; no ruling re-opened; the
+CL-711 gate is extended, not duplicated. One thing the result does NOT license: C3's pass is a pass
+on a grid weighted equally over three sigmas I chose from eight stored samples. An estate whose
+instruments mostly sample like sigma 0.17 or wider would see the third state far more often than
+0.17, and the gate says so in its own cells.
+
+**Agreement:** the store (section 12), the literature (section 11) and the simulation agree that a
+verdict holding under both statistics is rarely wrong (0.004) where the median read is wrong about a
+quarter of the time on any point that is not a median, and that refusing outright gives up verdicts
+that are right. They **disagree** on how often (c′) falls silent: 1.9% of stored rows, 14 to 17% of
+healthy nights in the store-shaped worlds, and most nights on a wide sample or a tail move. The store
+is mostly Kraken rows with a p90 equal to the median, so the store's figure is the optimistic one.
+
+## 16. The one ask (R-CL741-1), as it goes to amos-assistant
+
+**Question.** When a registered spread does not say what statistic it is (56 of the registry's 61
+schedules), how should the nightly cost-drift check read it?
+
+- **(a) Keep it as built.** Compare with the sample median and label the verdict UNDECLARED.
+  Breaks: wrong about a quarter of the time on any point that is not a median (simulated 0.24 to
+  0.27; 0.97 on a p90 point when the tail moves); its DRIFT message tells the reader to register
+  the median. Right when the point is a median.
+- **(b) Refuse.** NOT_COMPARABLE for every undeclared point. Breaks: never wrong and never says
+  anything; on the store it gives up 156 of 159 verdicts that hold under either statistic, EURUSD's
+  drift among them, and no alert reads the refusal.
+- **(c′) Read both the median and the p90 (RECOMMENDED).** A verdict where both agree, a named third
+  state where they do not, raised to the two consumers; a DRIFT prescribes no statistic. Breaks:
+  silent on 14 to 17% of healthy nights in store-shaped worlds, on about 40% at the widest
+  store-shaped sample, and on most nights when only the tail moves or the sample is wide; it does not
+  make a Roll estimate comparable with a quote. Wrong 0.4% of the time.
+
+**Recommendation: (c′).** It passed the pre-registered gate on every seed. Until ruled, (a) stays in
+force as built (addendum 718).
+
+**What a yes costs:** a build in `venue_fee_measure.drift_vs_registry` and the two consumers, with its
+own plants, and a change to behaviour two test files pin. **What it does not settle:** the 56 points
+stay undeclared; declaring them is 56 dated claims and is not proposed.
