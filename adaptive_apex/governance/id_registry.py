@@ -3149,6 +3149,10 @@ CL_DISPOSITION: dict = {
     # F239 (2026-11-20, A3): CL-894 the loop no-op gate's world holds the market-data layer and a reach for the
     # network is an I5 leak; the caller was the regime-proposal sweep (3d7fcd36; ledger addendum 1391; vault ffb7e3a6)
     "894": FOLDED_DONE,
+    # F119 (2026-11-20, A10): CL-883 the SessionStart hook and the route read one namesake-counting rule,
+    # session_identity.counted_namesakes, so a parked viewer is named, never printed a collision (113de914;
+    # ledger addendum 1392 at 758c688b; vault ce9c58de)
+    "883": FOLDED_DONE,
 }
 
 
