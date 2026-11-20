@@ -10,7 +10,7 @@ methods and then i will be looking at them once done"*. R-F94-1 was DEFERRED on
 over-charge standing as built. The earlier research is A9's
 `research/R-F94-roll-print-bounce.md` (70e001ad); it is read, not repeated.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The question
 
@@ -116,3 +116,117 @@ Measured on this tree and the live stores, read-only, 2026-11-20, wt-A12 at
   against a figure (B, C)?
 * Is a low-frequency range estimator known to over-read liquid names (E), and
   is there a published plausibility bound for a spread estimate (F)?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Read on 2026-11-20 by a research leg for this note. Each source below was read
+in full unless its row says otherwise; a working-paper version is named where
+the journal text was not reached. Every IBKR pricing page returned HTTP 403.
+Quotes are verbatim.
+
+| Grade | Source | Read as |
+|---|---|---|
+| A | Hansen & Lunde, "Realized Variance and Market Microstructure Noise" (JBES 24(2), 2006; read: the Sept 2004 working paper, full) | noise includes the bar construction, not only bounce |
+| A | Corwin & Schultz (J. Finance 2012; read: the 2009 NBER draft, full) | argues the other way: Roll is accurate on intraday trade prices |
+| A | Jahan-Parvar & Zikes (RFS 2023; read: FEDS 2019-051, full) | daily-data estimators are highly upward biased for liquid names |
+| B | Finanstilsynet notat, "Tegn på øget likviditet på det danske aktiemarked siden 2008", 2019-01-10, full (a regulator; sells nothing, graded B as self-published) | Nasdaq Copenhagen large-cap quoted spreads, 2008–2017 |
+| B | IBKR TWS API documentation, "Delayed streaming data" (IBKR sells the market-data subscriptions) | delayed data without a subscription for "many" instruments; no exchange list |
+| C | Hagströmer, Swedish House of Finance outreach article, 2023 (second-hand, no spread definition) | Nordic large-cap spread figure |
+
+Abstract-only or not read, each NOT USED: Frazzini, Israel & Moskowitz,
+"Trading Costs" (AQR; abstract only, NOT USED); Ardia, Guidotti & Kroencke
+2024 EDGE (fetched, not read, NOT USED); Heston, Korajczyk & Sadka's
+midpoint-autocorrelation diagnostic (search snippet only, NOT USED); IBKR's
+market-data price pages and the Nasdaq Nordic price list (403 / timed out,
+NOT USED). Brownlees & Gallo, Aït-Sahalia–Mykland–Zhang and the TickData
+filtering paper were not re-read; A9's note carries them.
+
+### At the breaks of B and F: is a vendor's bar close a transaction price for Roll?
+
+Hansen & Lunde, p. 3: *"The noise process, u, may be due to market
+microstructure effects such as bid-ask bounces, but the discrepancy between p
+and p∗ can also be induced by the technique that is used to construct p(t)."*
+And p. 13: *"CTS will sample the same price multiple times when m is large,
+which induces (artificial) autocorrelation in intraday returns."* Against it,
+p. 16, for coarse sampling: *"the conclusions of these papers may hold as long
+as intraday returns are not sampled more frequently than every 15 ticks,
+say."* And the counter-source, Corwin & Schultz p. 9: *"It can provide
+accurate spread estimates with intraday data if a researcher has trade prices
+but not quotes (Schultz (2000))."*
+
+Read together: Roll is valid on trade prices and reads construction noise as
+readily as bounce. Whether EODHD's `.CO` close is a trade price is the open
+fact, and our own data answers it for these two names (step 1: 9.8% and 8.7%
+of closes outside the official range; A9's 2025-11-03 bars below the official
+low). No source read gives a test that separates bounce from recording error
+inside one series; the midpoint-return idea (a bounce vanishes in mid-quote
+returns, a recording error does not) needs a quote series, so it is grade E
+and it belongs to D.
+
+Containment has primary precedent, Corwin & Schultz p. 8: *"we found a number
+of cases where the open price was outside the high-low price range reported by
+CRSP, suggesting that open price data may be unreliable."* It is an
+observation used to drop data, not a published test with a bound, so F's
+threshold has no source.
+
+### At the breaks of B and C: what is the real spread, against 83–88 bps?
+
+Finanstilsynet p. 1: *"Målene opgøres ved hjælp af ordrebogsdata fra Nasdaq
+Copenhagen fra begyndelsen af 2008 til slutningen af 2017."* p. 6:
+*"large cap-aktierne har betydeligt lavere spænd end mid cap- og især small
+cap-aktierne"*; its Box 1 example for one Danish share on 2017-04-18 gives a
+relative spread of *"= 0,126%"* (12.6 bps). Its Figure 2 large-cap line reads
+about 0.2% at end-2017 (read from the plot, no number printed; large caps from
+EUR 1bn, so the bucket pools both names with far smaller shares). The C-grade
+article: *"For large stocks, the spread is tiny --- only 9.1 basis points in
+January 2022."*
+
+Read together: Copenhagen large caps quote spreads in the single to low double
+digits of bps; Roll's 83–88 is an order of magnitude above. C's charge is an
+over-charge on every source reached. No source names GMAB or NOVO-B, so none
+sets B's constant: 11.02 bps sits inside the pooled range, not on a per-name
+measurement.
+
+### At the breaks of A and D: does IBKR serve a delayed Copenhagen quote free?
+
+IBKR's API documentation: *"10-15 minute delayed streaming data is available
+for many types of instruments without market data subscriptions."* and *"If
+live data is available, it will always be returned instead of delayed
+data."* It names no exchange. Whether Copenhagen is covered is UNSETTLED by
+the vendor's text, as by our probe (the gateway was down). The realtime Level 1
+price is unsourced (every IBKR price page 403). D stays a pre-registrable
+experiment (E): its first act is a probe in the Copenhagen session.
+
+### At the break of E: is a daily-range estimator a witness for a large cap?
+
+Jahan-Parvar & Zikes, abstract: *"the measures based on daily data are highly
+upward biased and imprecise; (ii) the bias is a function of volatility"*;
+p. 23: *"for the very large caps, the bias is almost 156% of the TAQ spread
+even at the annual frequency."*; Table 10, DJIA 30 monthly means: effective
+spread 4.30 bps, CS 15.8–49.3, AR 37.4–54.8, Roll 56.9. Corwin & Schultz p. 21:
+*"The high-low spread estimator has trouble with the largest stocks in part
+because the signal-to-noise ratio is so small for these stocks."* E is broken
+on the literature as on our MSFT readings: it caps one upward-biased number
+with another.
+
+### Which error is worse, under- or over-charging?
+
+Jahan-Parvar & Zikes p. 4: *"Our findings about the upward bias of the
+low-frequency measures raise questions about their suitability ... for
+evaluation of trading strategies and asset pricing anomalies, where small
+changes in transaction costs have a large impact on performance."* No full
+text read settles the asymmetry; the estate's own rule (Chen & Velikov,
+carried in `kind_interim`'s docstring) is that a flat figure near the cheap
+mode under-charges the cells a search selects. Both directions cost; the size
+of each is what step 4 must measure.
+
+### What step 2 gives step 3, by option
+
+| Option | After the sources |
+|---|---|
+| A | Sound in kind (a quote is the witness every source asks for) but a spend, price unsourced: a kept kind. |
+| B | Directionally right (the real spread is far below Roll) but the constant has no per-name source and lowers the charge exactly where creation selects. |
+| C | An over-charge on every source reached, by an order of magnitude. |
+| D | The witness the literature asks for, free only if IBKR serves delayed Copenhagen quotes, which nothing reached settles; an experiment, E. |
+| E | Broken: A-graded sources say daily estimators over-read large caps. |
+| F | Precedent for treating out-of-range prices as unreliable; no source for a bound. |
