@@ -2561,6 +2561,9 @@ FAULT_CLASS: Dict[str, str] = {
     # basket_lane joins dates outside series_clock (60 weekend stamps of 321),
     # latent
     "CL-962": "K05",
+    # CL-518's FIXED claim (re-cut on next fetch) and the refetched 15m caches
+    # (still positional) disagree
+    "CL-963": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
