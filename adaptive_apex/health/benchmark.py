@@ -2475,6 +2475,10 @@ FAULT_CLASS: Dict[str, str] = {
     # R-ECON-1's four-times-cost conjunct in capital_framework.economic can be
     # removed with every test green
     "CL-934": "K01",
+    # a finished session waits for Hussain's /clear before its next hand (442
+    # session-hours in 6.69 days, 243 overnight); the hands-off launcher is a
+    # design to be ruled
+    "CL-935": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

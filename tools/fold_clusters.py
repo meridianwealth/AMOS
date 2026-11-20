@@ -2532,6 +2532,15 @@ CLUSTERS = (
         tier=3,
         note="logged by A7 while profiling CL-909 (F118); its own cluster at the assistant's word (2026-11-20), so F20's close is not held; pooled by the assistant DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: same estate, but A8 closes F20 today and the assistant ruled an open row must not hold that close; the mechanism (what a copy takes against what its index holds) is copy-specific; F22-HARNESS-HYGIENE: shares git_env.py only; F22 is a harness's own git touching the live repository, this is a copy's index naming files the copy never took; F74-STANDING-REDS-UNOWNED: shares benchmark.py only; F74 is reds nobody owns, this raises no red (the question is in shadow).",
     ),
+    Cluster(
+        key="F252-HANDSOFF-LAUNCHER",
+        mechanism="a session that finished its cluster cannot begin the next hand until Hussain types /clear, because nothing starts a fresh context for it; a launcher that does so changes who starts work and is a design with a cost, to be ruled",
+        rows=("935",),
+        founded_on=("935",),
+        files=("adaptive_apex/governance/dispatcher.py", "tools/dispatch.py", "adaptive_apex/governance/clear_rule.py"),
+        tier=2,
+        note="logged 2026-11-20 by A3 on amos-assistant's hand, on Hussain's answer \"c\" to R-CL926-2 (ledger 500e50f1); four steps first, one ask, nothing built before he rules; F172-CLEAR-PER-CLUSTER is closed DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what a hand-off close costs and holds (the session it ties up, the gates it runs); this is what starts the next context after the close is submitted, which no close mechanism does; F160-LIVE-DISPATCHER: F160 chooses and records the next hand from the approved batch; this is who starts a fresh process to take that hand, which F160 leaves to Hussain's /clear by its ruled option (b), R-CL658-2; F167-RESEARCH-CARRY: F167 carries committed research to the next holder at a hand-over; this is whether a fresh context is started at all, not what it is shown once started.",
+    ),
 )
 
 
