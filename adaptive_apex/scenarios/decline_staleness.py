@@ -1270,6 +1270,19 @@ def surface() -> tuple:
 #: itself. It is driven only by `scripts/mc_cl803_probe_runner.py` (a planted venue) and
 #: `scripts/postonly_probe_live.py` (Hussain's word, R-CL803-1). No scenario module and no
 #: `runtime/pipeline.py` imports it. No decline changes.
+#: **ARRIVAL, 2026-11-20 (F14 / CL-858 and CL-811, session A11, build a20cfd60):
+#: `data_vendors/breadth_pit_feed.py` enters the surface. HARVEST NIL, re-read:** the module is the
+#: PRODUCER of the point-in-time breadth cache, an aux feed run at the creation loop's sweep start: it
+#: re-reads the S&P 500 roster and change log weekly, extends each member's adjusted closes, settles a
+#: reused symbol (CL-917), and writes a marker the companion and the cross-asset panel read. Every
+#: DeclineEvidence of both harnesses (28, an AST read of apex_harness and apex_harness_m11) was searched
+#: by word for breadth, roster, membership, survivorship, constituent, S&P, index, delisting, point in
+#: time, Wikipedia, universe and rebalance. Two hits. C3-3 is BLOCKED on the estimator's INPUTS, a
+#: conjunction of a non-crypto input and at least 2 effective instruments
+#: (`parameter_store.cross_asset_estimator_inputs_unblocker`): the panel already read point-in-time
+#: breadth before this module, which keeps that input CURRENT and adds none, so the conjunction does
+#: not move. C6-4 waits on A REGISTERED CROSS-CLASS UNIVERSE, a capital-allocation decision, not data.
+#: The module places, sizes and sends nothing and no scenario module imports it. No decline changes.
 VERIFIED_ON = "2026-11-20"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1329,6 +1342,7 @@ VERIFIED_SURFACE = (
     "data_vendors/aux_feeds.py",  # arrived 2026-10-19 (F14), harvest NIL: on-chain, breadth, ETF and own-volume feeds; no depth
     "data_vendors/bar_completeness.py",    # arrived 2026-10-05, harvest NIL
     "data_vendors/base.py",
+    "data_vendors/breadth_pit_feed.py",    # arrived 2026-11-20 (F14, a20cfd60), harvest NIL
     "data_vendors/default_registry.py",
     "data_vendors/delisted_join.py",   # arrived 2026-09-26, harvest NIL
     "data_vendors/eodhd_adapter.py",
