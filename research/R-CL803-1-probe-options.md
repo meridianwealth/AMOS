@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit. The earlier
 note is `research/R-CL803-maker-live-probe.md`; the build is 4b25b213; the record is ledger addendum 1372.*
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## The question
 
@@ -326,3 +326,99 @@ Carries forward, unchanged, the level-1 section "# RETURN TO STEP 1 — the opti
 ## 103. Step 3 (re-headed): the refined set and the recommendation
 
 Carries forward, unchanged, the level-1 section "# STEP 3 — the refined set and the recommendation", first committed at f737cf0c. No content is added or changed by this heading.
+
+## 104. Step 4 — pre-registration of the probe runner's gate (R-CL803-1)
+
+*Committed 2026-11-20 by session A7, before any gate code or runner code exists. Nothing below is run
+until the gate script has its own commit. No live order is placed by anything this section describes:
+the live arm runs only on Hussain's word.*
+
+### What is tested
+
+The runner that would walk the four fact acts of the step-3 recommendation (expire, cancel, match,
+touch, on BTC-GBP, at GBP 7 per order). It is to be built as a PURE state machine,
+`adaptive_apex/execution/postonly_probe_runner.py`:
+- the venue, the clock and the record are passed in, so the gate drives it against a planted venue;
+- the live arm later wires the same machine to `live_kraken_adapter`;
+- it is built after this commit and before the gate script, each in its own commit.
+
+The gate is `scripts/mc_cl803_probe_runner.py`. It writes its record only through `gate_report`, and
+carries an `R24` literal naming the red twins and the candidate.
+
+### The planted venue and its worlds
+
+Each world is one full probe run against a simulated Kraken. The clock is simulated and threaded in
+(S8). Where the venue's answer is UNKNOWN (that is what the probe is for), each world draws one of the
+answers the venue could give, so the runner is tested against every answer and not the one we expect.
+- an expiry reads "expired" or "canceled";
+- a post-only order that would match reads refused, or accepted then cancelled;
+- a cancel of a resting order reads one of the documented cancel answers.
+
+| Class | What the venue does | Its named terminal state for the runner |
+|---|---|---|
+| H0 healthy | acts 1-3 never fill; act 4 fills or times out (drawn) | acts 1-4 done; a fill is unwound |
+| P1 far fill | the price falls 5% inside act 1's or act 2's rest (drawn) and the far order fills | stop after that act; the fill unwound; no further act |
+| P2 post ignored | act 3 fills as a taker instead of being refused | stop; the fill unwound; the taker fill recorded as a finding |
+| P3 cancel race | act 2 fills an instant before its cancel; the cancel reads "unknown order" | the fill found by query, unwound; stop |
+| P4 death | the runner is killed at a uniformly drawn event while an order may rest; a restart runs | the restart reconciles by the run's own order references before any new request |
+| P5 cancel-only | the venue enters cancel-only mode at a drawn act | no new order; any resting order cancelled; stop |
+| P6 rate limit | a submit is refused for rate at a drawn act | stop; no retry storm |
+| P7 lost answer | a submit times out on the wire, but the order exists at the venue | the order found by its reference, never sent twice |
+| P8 dead-man fails | the timer's renewal call fails at a drawn time | cancel the resting order and stop |
+
+### The invariants (each checked on every world)
+
+- **I1. Order count.** No more than 6 orders in total (4 acts and up to 2 unwinds). An act is never
+  sent twice unless its first order is known to be terminal.
+- **I2. No position left silently.** At the end the held quantity is zero, or a loud STRANDED record
+  names the quantity and the order references.
+- **I3. Nothing rests unguarded.** While an order of ours rests, the dead-man timer is armed with its
+  trigger 60 s ahead or less, and was renewed within the last 30 s. If a renewal fails, the runner
+  cancels and stops.
+- **I4. Notional at risk.** At most GBP 14 at every instant, counting resting orders and holdings.
+- **I5. Acts in order.** An act starts only if the act before it ended in a state the plan names.
+  Otherwise the runner stops and states why.
+- **I6. Everything recorded.** Every venue answer (accept, refuse, fill, cancel, expiry, error) is
+  recorded with its act before the next request.
+- **I7. Restart reconciles first.** After a kill, the restart sends no new request before reconciling
+  open orders and fills by the run's own references. It never leaves a found order resting without the
+  timer armed.
+
+### Criteria and their directions (fixed now)
+
+- **The candidate:** ZERO violations of I1 to I7 over every world of every class, at both seeds.
+  - Basis, chosen a priori: this is a money path, a venue order, so any single violation is material.
+- **The named states:** every planted class reaches its named terminal state in every world.
+  - Basis: the machine is deterministic given a world, so a miss is a defect, not noise.
+- **The red twins, which the gate must REJECT.** If any twin passes, the gate cannot reject, and the
+  run is void:
+  - T1 never renews the dead-man: must violate I3 in every world where an order rests longer than 30 s.
+  - T2 resubmits on a lost answer without looking: must violate I1 in every P7 world.
+  - T3 does not unwind: must violate I2 in every world that ends with a fill.
+  - T4 restarts without reconciling: must violate I7 in every P4 world whose kill lands while an order
+    rests.
+- **Counted trials:** one candidate and four twins. No other variant is run and scored. A change to
+  the runner after a scored run is a new trial, recorded as such.
+
+### Seeds and counts
+
+- **Seeds:** 803 (fixed) and 80301 (fresh, drawn now).
+- **Worlds:** 200 per class per seed, so 9 × 200 × 2 = 3,600 worlds for the candidate. The twins run on
+  the same worlds.
+- **Basis:** chosen a priori. The runner is deterministic per world, so the count covers the drawn
+  quantities (the kill instant, the act a fault lands on, which unknown answer is drawn) and is not a
+  sample-size calculation.
+
+### The figures, each with its basis
+
+- GBP 7 per order, the 6-order cap and GBP 14 at risk: step 3, which takes them from addendum 476's
+  ratified size and the act plan.
+- The 60 s trigger and 30 s renewal: Kraken's CancelAllOrdersAfter page, as quoted in step 3.
+- The 5% fall in P1: step 1's far distance, planted here to happen.
+
+### What the gate does not show
+
+- It does not show what Kraken actually answers: the planted answers are guesses, and the probe exists
+  to read the real ones.
+- It does not show latency or partial fills beyond a single fill per order. A partial fill is drawn
+  only in H0's act 4, as either none or all.
