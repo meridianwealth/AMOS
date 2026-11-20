@@ -152,3 +152,59 @@ against paying K1's price, 80% of the history, for it.
   summer, so the literature's day is not the estate's, a difference that
   matters by one hour at most. Its breaks are of the store, not the clock:
   it is stale (CL-967) and starts in 2010.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**K3R, the refined option: an FX basket's members are read from the
+estate's own FX candle, and the common calendar is where every member has a
+complete own candle.**
+* `basket_lane` reads each FX member through `series/fx_candle.read`: one
+  cutoff, 17:00 New York, weekdays, holes not published as days.
+* It intersects THOSE dates. No vendor bar is spliced in where the store has
+  no candle.
+* The basket's history is then 2010-01-04 onward: about 16 years, against
+  K1's six.
+* There are no weekend dates by construction, and both members have the
+  same day boundary by construction.
+* **Its precondition is CL-967:** the store must be refreshed on a
+  schedule. Until it is, the basket's last date is the store's last
+  candle, and that age must be named on the basket's record (as
+  `fx_candle.read`'s own sidecar allows), never hidden.
+* It applies to the FX basket only. A mixed or equity basket keeps its own
+  readers. `basket_lane.select_us`'s US basket is on one exchange's
+  calendar and has no clock question.
+
+**Refining each break:**
+* **K0's two breaks** are both removed: no weekend dates, and one day
+  boundary.
+* **K1's 80% loss** is avoided. The own candle needs no per-quarter clock
+  reading, because its clock is fixed by construction (L77).
+* **K2's leftover mis-pairing** is gone for the same reason.
+* **K3's staleness** is not refined away. It is CL-967's to fix (A11's
+  F14), and the basket must say its last date. Its depth (2010) is the
+  store's. That is enough for a basket that has no decision caller today,
+  and named so that a later decision caller sees it.
+
+**The pre-adoption checklist (addendum 411):**
+* reused holdout: none, since no judgement is re-run;
+* hindsight labels: none;
+* small N: none;
+* uncounted trials: none, since nothing is judged;
+* cost differences: none;
+* a settled ruling it re-opens: none (addendum 768's 17:00 New York day is
+  the one it uses);
+* **an existing module it duplicates: none, because it READS the existing
+  module, L77's `fx_candle`, instead of re-deriving a clock.**
+
+**THE RECOMMENDATION (stated before the pre-registration): K3R.**
+* It adds no number to any decision path: the cutoff is addendum 768's.
+* It is latent (`basket_returns` has no decision caller).
+* No ruling is needed: the row's own cell reads "no".
+
+**Step 4 will measure, not argue:** on planted two-member worlds with known
+clocks (one ALIGNED, one OFFSET by one day, and weekend bars added), the
+correlation of the members' joined returns against the truth, under K0, K1,
+K2 and K3R. Source 2 says mis-pairing understates correlation. The gate
+reads how much, and whether K3R recovers it.
