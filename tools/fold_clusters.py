@@ -570,7 +570,7 @@ CLUSTERS = (
                   "script or artifact in the tree; and three modules "
                   "(hypothesis registry, family mechanism, series provenance) "
                   "are reachable and unreached",
-        rows=("60", "99", "898"),
+        rows=("60", "99", "898", "916"),
         founded_on=("60", "99"),
         files=("adaptive_apex/series/provenance.py",),
         tier=3,

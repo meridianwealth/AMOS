@@ -2409,6 +2409,9 @@ FAULT_CLASS: Dict[str, str] = {
     # K00:design: a shared temporary folder of the test runner, no benchmark
     # planter class names it
     "CL-915": "K00:design",
+    # K00:measured: a build's insertion displaced the judge's journal
+    # decorator; reproduced with an armed record (35a9a676, found by A15)
+    "CL-916": "K00:measured",
     # a new probe script landed as an order sender with no live-root gate and
     # no anchored lock (F206, found by the F105 census)
     "CL-919": "K01",
