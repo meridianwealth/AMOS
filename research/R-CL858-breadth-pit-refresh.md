@@ -209,3 +209,44 @@ marker was a `.json` file and the shipped reader read it as a price file. Fixed 
 original must not be rewritten, and that a restated history is kept, not overwritten. They
 DISAGREE in one place: CL-811's row says the roster after August is today's, and the code shows
 it is August's; the build follows the code.
+
+## 10. Dated addition, 2026-11-20, after the build: CL-917's first act, measured
+
+The reused ticker of section 5 was logged through the door as CL-917 (vault cf6447ed). Its first
+act is the count this note left unmeasured. Measured on the live tree's frozen cache, read only,
+by `research/measure_cl917_reused_tickers.py`. Of the tickers the cached change log removes on or
+after 2011-01-01 and that are not members again (318):
+
+| Class | Count | Reading |
+|---|---|---|
+| The cached series BEGINS after the ticker's last removal | **36** | another listing under a reused symbol: not the departed company's prices |
+| The series runs on more than 30 days after removal | 163 | the same company still trading outside the index, or a reused symbol; the cache alone cannot tell them apart |
+| The series ends by the removal (within 30 days) | 103 | consistent with a delisting or acquisition |
+| No prices | 2 | a vendor gap the companion already names |
+| Member again later | 14 | left out of the count |
+
+The 36, each with its last removal day and the first cached bar: ADT 2016-05-03 / 2018-01-19;
+ALTR 2015-12-29 / 2017-11-01; APC 2019-08-09 / 2026-02-12; BEAM 2014-05-01 / 2020-02-06; BTU
+2014-09-20 / 2017-04-03; CA 2018-11-06 / 2023-12-14; CAM 2016-04-04 / 2025-10-06; DNB 2017-04-05
+/ 2020-07-01; DO 2016-09-30 / 2022-03-30; DTV 2015-07-29 / 2016-10-11; DV 2012-10-01 /
+2021-04-21; EMC 2016-09-08 / 2023-05-15; FRX 2014-07-01 / 2021-01-15; INFO 2022-03-02 /
+2024-10-10; LIFE 2014-01-24 / 2026-01-29; LLL 2019-07-01 / 2021-10-13; MI 2011-07-05 /
+2015-11-25; MMI 2012-05-21 / 2013-10-31; MNK 2017-07-26 / 2022-10-27; MON 2018-06-07 /
+2021-03-16; NE 2015-07-20 / 2021-06-09; NSM 2011-09-23 / 2012-03-08; PCL 2016-02-22 /
+2025-08-01; PCS 2013-04-30 / 2025-08-01; PGN 2012-07-02 / 2014-07-21; PLL 2015-08-28 /
+2017-11-07; POM 2016-03-30 / 2025-10-08; S 2013-07-08 / 2021-06-30; SAI 2013-09-20 /
+2021-06-28; SE 2017-02-28 / 2017-10-20; SHLD 2012-09-05 / 2023-09-13; SLE 2012-06-29 /
+2019-02-26; SPLS 2017-09-18 / 2026-01-16; STI 2019-12-09 / 2022-05-02; TE 2016-07-01 /
+2020-01-10; WFR 2011-12-16 / 2014-07-15.
+
+**What this corrects in section 5 and section 8.** Both said no figure moves today. That was
+argued from APC alone, whose reused series is too short to enter any window. It does not hold
+for the 36: a companion window that starts while such a ticker was a member and ends after its
+reused series has enough bars averages the other listing's returns under the departed member's
+name, and takes the delisting haircut on the other listing's last bar. ADT is the plain case:
+a member until 2016-05-03, cached from 2018-01-19 with 2,159 bars. And for all 36 the departed
+company's OWN bars are missing, which is a vendor gap that reads as served. Not measured here:
+how far this moves the NOW minus point-in-time figures F199 measured at bc727ede (+0.13 to +0.15
+Sharpe on the four trend families); that is CL-917's second act and it bears on a ruled
+measurement, so it goes to amos-assistant with this count. The step skipped when I wrote "no
+figure moves" was R4 clause (c): one measured name explained one name, not the class.
