@@ -3,7 +3,7 @@
 Session A15, worktree wt-A15, 2026-11-20. Cluster F243-SECTION18-REGISTRATION-UNENFORCED (CL-910).
 Research only: CL-910's ruling cell is YES, so nothing a ruling gates is built.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Why this note exists.** Hussain sent the five asks back on 2026-11-20 (ledger note 6d451fde, *"ones
 which are not please send them back to finish the four step method"*). The first note,
@@ -83,3 +83,74 @@ Two facts from the stores bear on every option:
 46 strategies have no SESOI. The counts at c1 differ by one or five instruments from the first note's
 section 18 (179 against 178 at 1.55, 199 against 194 at 2.16): that record rounded each holdout to two
 decimals before reading it, and this one reads four. No conclusion moves.
+
+## 2. Step 2 — research at each break
+
+### 2.1 Carried by citation from the first note
+
+The sources for every break of 1a to 5i were fetched on 2026-11-20 for this same ask, read in full
+text, graded, and the abstract-only ones marked NOT USED, in the first note's sections 7 to 11 (commit
+871ab5ee). Their verdicts are carried, not re-argued. The quotes each verdict stands on, verbatim from
+that commit:
+
+| Break | Verdict carried | Quote it stands on (first note, section) |
+|---|---|---|
+| No source defends 0.80 power as a gate (R-CL99-1, R-CL99-5) | A: Lakens 2022; Bacchetti 2010 | Lakens: *"the default recommendation to aim for 80% power lacks a solid justification"* (section 8) |
+| The SESOI has the endorsed form | A: Lakens, Scheel & Isager 2018 | *"The SESOI is thus independent of the outcome of the study, and should be determined before looking at the data."* (section 8) |
+| Exploratory converts by later evidence on data not used for discovery (R-CL99-5) | A: Nosek et al. 2018; Harvey, Liu & Zhu 2016 | Harvey, Liu & Zhu: *"When feasible, out-of-sample testing is the cleanest way to rule out spurious factors."* (section 8) |
+| Pooling raises power (5h) | A: Button et al. 2013 | *"Combining data increases the total sample size (and therefore power)"* (section 8) |
+| No policy reads an undated record as prospective (R-CL99-2) | A: Dechartres 2016; Pscheidl 2025 | Pscheidl: *"Retrospectively registered or non-registered RCTs were rated as 'exclude'"* (section 9) |
+| A date counts when a third party attests it (R-CL99-2, R-CL99-4) | A (standard): RFC 3161; ICMJE | ICMJE: *"Retrospective registration, for example at the time of manuscript submission, meets none of these purposes."* (section 9) |
+| The level is fixed before the data, the critical value is not (R-CL99-3) | A: Romano & Wolf 2005; Hsu, Hsu & Kuan | Hsu, Hsu & Kuan: *"Given the pre-specified level α0, the bootstrapped SPA critical value is determined as"* (section 10) |
+| No source uses a Bonferroni hurdle at a nominal count of thousands (R-CL99-3) | A: Harvey, Liu & Zhu 2016; Chordia, Goyal & Saretto (a draft, shapes only) | Harvey, Liu & Zhu: *"Should a t-ratio of 3.0 be used for every factor proposed in the future? Probably not."* (section 10) |
+
+NOT USED there, and not used here: Hansen 2005, Kerr 1998, Rubin 2017 and 2022, Halpern 2002,
+Wagenmakers 2012 and the others that note's sections 8 to 10 list.
+
+### 2.2 New: sources on the count the label's power uses (c1 to c4)
+
+Fetched 2026-11-20 for this note by one research-leg agent, read as text through the fetch tool. The
+tool caps a quote at about 125 characters, so the quotes are exact fragments. No PDF could be rendered.
+
+| Grade | Source | Depth read | What it says (verbatim fragments) | Scope limit |
+|---|---|---|---|---|
+| A | Lakens (2022), "Sample Size Justification", Collabra 8(1); the author's own revision-1 manuscript source (the publisher refused the fetch) | full text, two passes; NOT the version of record | *"If researchers correct the alpha level when testing multiple hypotheses,"* *"the a-priori power analysis should be based on this corrected alpha level."* Example: *"and a Bonferroni correction is used, the a-priori power analysis should be based on a corrected alpha level of .0125."* And: *"Make sure to correct for multiple comparisons where needed."* | Its k is the tests planned in one study (four, in the example). It says nothing on counting every test ever run, and it leaves "where needed" open. |
+| A | Harvey & Liu (2020), "False (and Missed) Discoveries in Financial Economics", JF 75(5); arXiv 2006.04269 | full text of the preprint, two passes | *"the price we have to pay for making fewer Type I errors is a higher Type II error rate."* *"thresholds need to be higher when more strategies are tested."* *"we set the Type I error rate at α and find the corresponding Type II error rate."* | Their Type II rate is computed at the threshold that meets the multiple-testing target. Its denominator is the declared negatives, so it is not classical per-test power. Their k is the strategies in the data set evaluated (484 managers; 18,113 anomalies). |
+| A | Vickerstaff, Omar & Ambler (2019), BMC Med Res Methodol 19:129; Europe PMC full-text XML | full text, two passes | *"To account for multiplicity in the sample size calculation, we recommend that the Bonferroni adjustment is used."* *"The power requirements of a trial should match the clinical objective."* *"It is not necessary to control the FWER for all types of trial designs"* *"it is generally accepted that adjustments to control the FWER are required in confirmatory studies"* | k is one trial's primary outcomes. It ties the need for a familywise correction to confirmatory designs. |
+| C (an unrefereed preprint; nothing sold). **Argues the other way.** | Pawitan & Sjölander (2020), "Dealing with multiple testing: To adjust or not to adjust", arXiv 2010.02205 | full text, one pass | *"Strict adherence to multiple-testing adjustment protects against inflation of type-I errors and increases type-II errors."* *"any test can legitimately belong to distinct collections"* | The family has no principled boundary. That cuts against both "the tests in this study" and "every test ever run". It gives no power rule. Shapes only. |
+
+**NOT USED** (not read in full text): Rothman (1990), "No adjustments are needed for multiple
+comparisons" (the scan was unreadable, and it was seen only second-hand through Pawitan & Sjölander);
+Rubin (2021), "When to adjust alpha during multiple testing", Synthese (abstract only; the most direct
+source on which k, owed a re-fetch with a PDF reader); Perneger (1998), BMJ (a captcha); FDA (2022),
+"Multiple Endpoints in Clinical Trials" (the PDF was unreadable).
+
+**What these settle.** Three A sources agree that where a correction is part of the test that will be
+applied, power is computed at the corrected level. So c1, power at no count, overstates the power of a
+test whose bar is set over many comparisons, and step 1's break of c1 stands.
+
+**What they leave open: which k.** Every A source takes k from the test actually performed: the tests
+in the planned study, the trial's outcomes, the strategies in the data set evaluated. None read in full
+text sets k at "every test ever run". On our record the test actually performed is the judge's SPA
+over *"EVERY CONFIGURATION COMPARED IN THE RUN"* (R-KILL-2, `adaptive_apex/governance/ruling_register.py`).
+R-KILL-2's own basis measured that the SPA barely moves with that count: *"growing S207's pool from its
+own 3 configurations to all 30 swept moved its p-value 0.0140 -> 0.0190"*. The judge's count is read
+at judgement (c2), so it cannot date a label. The counts on record at registration, c3 and c4, are
+estate-wide counts, and no A source uses one as k.
+
+**Where they conflict.** Lakens and Vickerstaff tie the correction to a planned family; Pawitan and
+Sjölander say no family is principled. Harvey and Liu's power is a declared-negatives rate and cannot be
+swapped for a per-test Bonferroni power.
+
+### 2.3 What the research does to the count options
+
+| Option | What the sources say |
+|---|---|
+| c1, one hypothesis | It overstates the power of the test actually applied wherever that test corrects (three A sources). It is kept only as the kinder figure shown beside. |
+| c2, the judge's count | The k the sources would choose, because it is the test actually performed. But it is read after the result, and it breaks on timing (step 1), which no source overrides. |
+| c3, held-out batches | An estate-wide count. No A source uses one as k. |
+| c4, pool rows (shipped) | The same, and larger. No A source uses one. |
+
+The research adds one option, **c5: the count of configurations the run will compare, fixed when the
+run is set up**. That is the judge's k, known before the data. It is owed a break on the stores before
+step 3 may use it.
