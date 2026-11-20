@@ -365,3 +365,100 @@ until step 4): P3L.**
 665 defines (a pass the LEGACY judge would fail at the fill). It covers drift
 levels from none to large, and fill effects from none to large. It is a
 simulation: no live judge, no live store.
+
+**Four-step: step 4 of 4**
+
+## Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_cl814_2_attributable_pair.py`, committed alone after this
+section. It prints to stdout only and writes no file. Nothing in it may differ
+from this section; where it must, the results say so and why.
+
+**THE WORLD (grade E: a proxy of the judge, not the judge)**, in door-margin
+units, where 1 is one holdout standard error. All figures below are chosen a
+priori, with the reasoning given; none is derived from data.
+
+* Each candidate has 4 LEGACY doors (proxies for kc1, kc2, kc3 and KC4; door
+  4 is KC4) and 1 NEW door (the proxy for XR).
+* **Decision-close reading:** c_j = mu_j + e_j, with mu_j ~ N(0.5, 1) and
+  e_j ~ N(0, 1). e_j is the holdout's own noise and is SHARED by both arms,
+  because both read the same holdout. The 0.5 makes a typical door pass more
+  often than it fails, as legacy passes did.
+* **Fill effect:** each candidate draws one family.
+  * NONE: d = 0, half the candidates.
+  * SMALL: d ~ U(0, 0.3), 30%.
+  * GAP: d ~ U(0.5, 1.5), 20%.
+  The family shapes are R-CL814-1's, carried over; the mix is chosen a
+  priori.
+* **Fill reading:** f_j = c_j - a_j * d - h_j, with a_j ~ U(0.5, 1.5) per
+  door (a fill moves doors by different amounts) and h_j ~ N(0, 0.2^2).
+  h_j is the part of the fill reading not shared with the close; it is
+  small because both arms read the same bars.
+* **Legacy judge:** threshold 0 on each legacy door. A candidate is a
+  LEGACY PASS when all four c_j >= 0. Only legacy passes enter; this is the
+  selection that sources 5 and 7 warn about.
+* **Today's judge, at drift level D in {0, 0.3, 0.6, 1.0}:**
+  * each legacy door's threshold is t_j = D * b_j, b_j ~ U(0, 1), so some
+    doors are stricter and some barely move;
+  * the new door is present when D > 0. Its close reading is
+    g_c = nu + e, nu ~ N(1, 1), e ~ N(0, 1). Its fill reading is
+    g_f = g_c - a * d - h. Its threshold is 2D, so it fails more often as D
+    grows.
+* **Truth T665 (addendum 665's literal case):** the LEGACY judge fails the
+  fill, meaning some legacy door has f_j < 0. Every candidate passes at the
+  close by selection.
+* **Null (for C4):** mu_4 < 0, meaning no true KC4 edge.
+
+**THE POLICIES, read on today's judge:**
+* **P0:** hold when the fill fails today's judge (any legacy f_j < t_j, or
+  g_f < 2D).
+* **P1:** hold when the close passes today's judge AND the fill fails it.
+* **P3:** hold when ANY door, legacy or new, has close >= threshold and
+  fill < threshold.
+* **P3L:** as P3, on the four legacy doors only.
+* **P2:** hold when f_4 - c_4 <= -k, at k = 1. It is also reported at
+  k = 0.5 and k = 2, because k is unruled.
+* **ALL (a plant):** hold every pass.
+
+**SEEDS AND SIZE.**
+* Fixed seeds 8142, 1120 and 20261120, plus one fresh seed through
+  `--seed`, not equal to a fixed one.
+* 50,000 candidates per (D, seed), before selection.
+* Rates carry Wilson 95% intervals.
+
+**CRITERIA, for P3L. Each must hold at every D, on every fixed seed and on
+the fresh seed:**
+* **C1, coverage of the ruled case:** recall of T665 (held / T665) >= 0.90.
+  Chosen a priori: a re-check that misses more than one ruled case in ten
+  is not the ruled re-check.
+* **C2, drift is not held:** false-hold rate (held / not T665) <= 0.10.
+  Chosen a priori, the mirror of C1.
+* **C3, better than the alternatives:** recall minus false-hold rate for
+  P3L is at least P1's and at least P0's, at every D >= 0.3.
+* **C4, hold-only does no harm:** the share of nulls among the passes left
+  UNHELD under P3L is at most the share among all legacy passes, plus 0.01.
+  This is the grade-E question of step 2: whether a hold-only pair can
+  leave a worse set behind.
+
+**THE PLANTS (R24):**
+* **RED:** ALL fails C2 at D = 0. P0 fails C2 at D = 0.6, which is the
+  drift hold step 1 measured.
+* **GREEN twin:** P3L at D = 0 has recall 1.0 and false holds 0.0. At D = 0
+  every threshold is 0, so P3L's rule IS T665. This runs on the same
+  `simulate()` path.
+
+**THE DECISION RULE, stated now:**
+* If P3L meets C1 to C4 everywhere, the recommendation (A) stands.
+* If P3L fails any criterion and another option meets all four, the
+  recommendation changes to that option, and the results say so.
+* If no option meets all four, A stands as provisional, the failing
+  criterion and the D at which it fails go into the ask, and nothing is
+  re-tuned to pass.
+
+**WHAT THIS DOES NOT TEST:**
+* the real judge;
+* the knife-edge question (source 6), which belongs to addendum 665's
+  criterion, not to the option;
+* the cost of the second look, which is computed in step 3
+  (expected_bar_change 1.0000041).
