@@ -2220,7 +2220,7 @@ CLUSTERS = (
     Cluster(
         key="F205-VENUE-IDENTITY",
         mechanism="the pipeline prices cost on the market event's venue and judges eligibility on the instrument spec's venue, with no check that they agree",
-        rows=("800",),
+        rows=("800", "927"),
         founded_on=("800",),
         files=("adaptive_apex/runtime/pipeline.py", "adaptive_apex/compliance/universe.py"),
         tier=2,

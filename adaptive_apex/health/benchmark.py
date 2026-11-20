@@ -2435,6 +2435,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: detect's persistence window compares with the previous call and
     # keeps no memory, so a one-bar change is refused once and never reported
     "CL-924": "K00:design",
+    # symbol identity: spec symbol and event symbol never compared (found by
+    # A4 in the CL-800 build)
+    "CL-927": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
