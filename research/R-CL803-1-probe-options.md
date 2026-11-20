@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit. The earlier
 note is `research/R-CL803-maker-live-probe.md`; the build is 4b25b213; the record is ledger addendum 1372.*
 
-**Four-step: step 4 of 4**
+**Four-step: step 3 of 4** (step 4 is begun, not done: its pre-registration is committed at f51b764c, and its gate and results are not built yet. This marker stays until the results commit, at A6's word of 2026-11-20.)
 
 ## The question
 
@@ -422,5 +422,3 @@ answers the venue could give, so the runner is tested against every answer and n
   to read the real ones.
 - It does not show latency or partial fills beyond a single fill per order. A partial fill is drawn
   only in H0's act 4, as either none or all.
-
-**Agreement:** (added 2026-11-20 with no change to the pre-registration above; the results will add their own) the code, the venue's pages read in full and our probe store agree that three venue answers are unstated and that one order settles each. They disagree on whether Kraken's test environment equals production, which nothing read states; that disagreement is why acts 1 to 3 are offered on the test environment as the alternative.
