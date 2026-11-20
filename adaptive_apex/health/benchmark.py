@@ -2396,6 +2396,9 @@ FAULT_CLASS: Dict[str, str] = {
     # nightly smoke budget is 1.24x a solo run against its own 3x rule (368 s
     # on 2026-11-16, 893.77 s on 2026-11-20); times out under close load
     "CL-909": "K01",
+    # K09: section 18's exploratory rule and protocol P1.2's ex-post mark are
+    # ruled and built nowhere (residue of F24 / CL-99, addendum 1373)
+    "CL-910": "K09",
     # the dispatcher re-hands a cluster pooled by ruling at every close submit
     # (F19, twice by 2026-11-20)
     "CL-911": "K05",
