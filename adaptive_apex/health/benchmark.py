@@ -2496,6 +2496,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the door marks a row as needing a ruling, and the claim route reads that
     # mark as blocking the door's own lines for it
     "CL-942": "K05",
+    # a stale or junk input reaches the judge: the series' first bar is
+    # outside the outlier rule's two-sided window and is trusted by provenance
+    "CL-941": "K04",
     # 19 binding rulings with no assertion proof under a recorded plant; each
     # needs a reader (CL-920's first record)
     "CL-943": "K00:measured",
