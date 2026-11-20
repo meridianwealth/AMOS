@@ -111930,3 +111930,18 @@ LEFTOVERS: none.
 *Dated note, 2026-11-20 (session A6), the two refused acts the sanction ladder names (R-LAW-4, addendum 943):*
 REFUSAL EXPLAINED: 7d16c1942229-0 — 2026-11-19, F74 vault cells: a heredoc wrote the vault register with `open(wp,"wb").write(put(open(wp,"rb").read(),True))`, which truncates before it reads. The hook refused it before anything ran; the cells were then written from bytes read first. Step skipped: none in the drill; a habit, the R-LAW-2 rule write_before_read.
 REFUSAL EXPLAINED: 06545224805e-0 — 2026-11-20, this cluster's vault cells: the same pattern, `open(wc, "wb").write(patch(open(wc, "rb").read()))`, in a script file. Refused at the Write, before it existed; rewritten to read into a variable, build every byte, then open for writing (vault e8e3aefa). The same mistake twice in two days: my scripts now read, build and only then open, and I check for it before any write to a shared file.
+
+## Addendum 1417 — session A6 explains its two refused acts in the window (R-LAW-4, addendum 943), both R-LAW-2 write_before_read, both refused before any write
+
+Session A6, worktree wt-A6, 2026-11-20. The same two explanations stand as a dated note under addendum 1416 (66ebb16b), whose heading does not name the session, so the ladder (`sanction_ladder._marks`, which reads the heading line only) cannot read them there. Carried here in full; 1416's heading is left as it is (append-only).
+
+REFUSAL EXPLAINED: 7d16c1942229-0 — 2026-11-19, F74 vault cells: a heredoc wrote the vault register with `open(wp,"wb").write(put(open(wp,"rb").read(),True))`, which truncates before it reads. The hook refused it before anything ran; the cells were then written from bytes read first.
+REFUSAL EXPLAINED: 06545224805e-0 — 2026-11-20, F249 vault cells: the same pattern, `open(wc, "wb").write(patch(open(wc, "rb").read()))`, in a script file, refused at the Write before the file existed; rewritten to read into a variable, build every byte, then open for writing (vault e8e3aefa).
+
+**The step skipped, named (drill step 23).** Not a drill step: the same habit twice in two days, which the rule R-LAW-2 exists for. From now on my scripts read, build and only then open, and I check for the pattern before any write to a shared file. A second lesson: an addendum meant to carry anything the ladder reads names the session in its HEADING.
+
+RULINGS: none owed.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none.
