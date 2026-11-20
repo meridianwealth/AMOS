@@ -318,3 +318,7 @@ Carries forward, unchanged, the title line and everything under it to the next l
 ## 101. Step 2 (re-headed): every source in full text, graded
 
 Carries forward, unchanged, the level-1 section "# STEP 2 — every source in full text, graded", first committed at 03df9020. No content is added or changed by this heading.
+
+## 102. Step 1 (re-headed, the return after step 2)
+
+Carries forward, unchanged, the level-1 section "# RETURN TO STEP 1 — the option step 2 added, broken alone, and the counts recomputed", first committed at e75e7791. No content is added or changed by this heading.

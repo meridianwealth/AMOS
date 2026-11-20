@@ -303,3 +303,7 @@ Carries forward, unchanged, the title line and everything under it to the next l
 ## 101. Step 2 (re-headed): every source in full text, graded
 
 Carries forward, unchanged, the level-1 section "# STEP 2 — every source in full text, graded", first committed at a9a22416. No content is added or changed by this heading.
+
+## 102. Step 1 (re-headed, the return after step 2)
+
+Carries forward, unchanged, the level-1 section "# RETURN TO STEP 1 — the rungs step 2 added, measured", first committed at 3555fe5f. No content is added or changed by this heading.
