@@ -110440,6 +110440,15 @@ LEARN (drill step 23). The order test had been the only place a cycle surfaced, 
 
 Both are written up in `research/R-F242-register-order-cycle-naming.md`. RULINGS: none for either. R-CL902-2 still waits on Hussain.
 
+*Dated note, 2026-11-20, later (session A1, worktree wt-A1), under addendum 1390:* **R-CL902-2 RATIFIED, option D, and BUILT.** Hussain, verbatim *"the ones which are ready are ratified"* (ledger 6d451fde); changing the order test instead was not ruled.
+
+- **Built, a366f96e.** `tools/register_order.py`: a `Blocked on` cell that opens with a not-blocked literal declares no blocker by its prose; a cell that does not is read whole as before; in either, the rows after `BLOCKED-BY:` (to the next `;` or `.`) are declared. `ready` is now one test for every row: every declared blocker settled. The superseded `blockers_of` is kept, uncalled, for the record.
+- **The gate keeps its meaning.** `scripts/mc_f242_order_rule.py` and `research/measure_f242_order_rule.py` read "today" from the live tool, which now applies D, so today's rule is frozen inside the gate. Its digests on seeds 20261120 and 902, and its three plants' digests, equal the records committed at 4299e78c.
+- **Vault 46c3b191.** The register's preamble gains one dated paragraph, above the table, saying how a cell declares a blocker. CL-902's Needs-a-ruling cell leads with **YES** and carries the ratification; its Status reads FIXED.
+- **Tests.** `tests/test_register_order_token.py`, 14 tests: 7 plants failed on the base (A2's live plant there: `[('L01', 'G39')]`) and 7 twins passed. In `tests/test_register_order_cycles.py`, six tests that wrote a declared blocker as prose in a not-blocked cell now write it with the token, edited by function identity, and one new test pins the L28 and L32 prose pair as no cycle. Register-order files: 57 collected, 56 passed, 1 skipped before; 72 collected, 70 passed, 1 skipped, 1 failed after. Focused, loop census added: 148 collected, 146 passed, 1 skipped, 1 failed. The one failure each time is the written Order column, which D moves (39 of 46 live cells on today's register); amos-assistant regenerates it. Register shape tests after the vault edit: 52 collected, 52 passed.
+
+RULINGS: R-CL902-2 RATIFIED, option D (ledger 6d451fde), built here. R-CL902-1 (`--check` reads 1 on a declared cycle) was sent back with the other provisionals that did not run the four steps: it stays in force as built and owes the four steps before it is presented again.
+
 ## Addendum 1391 — F239 / CL-894 BUILT at 3d7fcd36: the loop no-op gate's world holds the market-data layer, and a reach for the network is an I5 leak. The caller the row could not name was the regime-proposal sweep, and in a session worktree it was fetching ten series from the vendor on every drive (2026-11-20)
 
 **Asked for.** F239-LOOP-NOOP-GATE-LEAK, row CL-894, handed to A3 by the dispatcher at A3's F216 close submit (batch B-8, Hussain 2026-11-20: "b-8 is approved"). The row: `scripts/mc_loop_stage_noop.py` reads RED on I5 on a tree identical to HEAD, "the caller is NOT identified". Research note: `research/R-CL894-noop-gate-data-layer.md`.
