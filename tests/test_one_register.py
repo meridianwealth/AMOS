@@ -1452,8 +1452,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "42d81d85989413af847b9d8e871cc7fad96b1730"~~   # its pin, struck 2026-11-20 by the F248 fold below
 #: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-20 by the F254 / CL-937 fold below; was: 2026-11-20 by the F248 / CL-924 fold (A1, ledger addendum 1412; left since the pin 42d81d8: CL-924; arrived: none) MEASURED with tools/ratchet_pin.py at vault 42d81d8
 #: ~~UNFOLDED_CL_VAULT = "42d81d85989413af847b9d8e871cc7fad96b1730"~~   # its pin, struck 2026-11-20 by the F254 fold below
-UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F254 / CL-937 fold (A14, ledger addendum 1413; left since the pin 42d81d8: CL-937; arrived: CL-954, CL-955) MEASURED with tools/ratchet_pin.py at vault 78e19e2
-UNFOLDED_CL_VAULT = "78e19e23b792656fb2a222bf0214845b7d7e425d"
+#: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-20 by the F160 / CL-952 fold below; was: 2026-11-20 by the F254 / CL-937 fold (A14, ledger addendum 1413; left since the pin 42d81d8: CL-937; arrived: CL-954, CL-955) MEASURED with tools/ratchet_pin.py at vault 78e19e2
+#: ~~UNFOLDED_CL_VAULT = "78e19e23b792656fb2a222bf0214845b7d7e425d"~~   # its pin, struck 2026-11-20 by the F160 fold below
+UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F160 / CL-952 fold (A5, ledger addendum 1415; left since the pin 78e19e2: CL-952; arrived: CL-953, CL-956, CL-957, CL-958) MEASURED with tools/ratchet_pin.py at vault ff2adec
+UNFOLDED_CL_VAULT = "ff2adeca44d3bab9a346a4222ac4979513893bac"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2822,6 +2824,7 @@ FOLDED_CL_IDS = frozenset({
     "947",    # FOLDED_DONE - provisional build of a ruling-held cluster on a READY note (F247, 8f43de27, addendum 1408)
     "924",    # FOLDED_DONE - EVT-013's persistence window delays a one-bar change, not deletes it (F248, 5f85c397, addendum 1412)
     "937",    # FOLDED_DONE - the data gate's prior is in completed round trips, PROVISIONAL (F254, 363ca9e4, addendum 1413)
+    "952",    # FOLDED_DONE - a submitted hand's joined rows are read against the register when printed (F160, 439a3399, addendum 1415)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

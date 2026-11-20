@@ -3211,6 +3211,10 @@ CL_DISPOSITION: dict = {
     # flips table halved by data_gate.completed_trips_prior; the record states its intraday limit (363ca9e4).
     # R-CL895-1 option C, PROVISIONAL under ledger 0766b79b. Ledger addendum 1413; vault bf04ec1e
     "937": FOLDED_DONE,
+    # F160 (2026-11-20, A5): CL-952 a submitted hand's joined rows are printed as work only while open in the
+    # register (dispatcher.start_lines open_rows, read by open_rows_now). R-CL897-1 amended to C7, PROVISIONAL
+    # under ledger 0766b79b (439a3399). Ledger addendum 1415; vault ff2adeca
+    "952": FOLDED_DONE,
 }
 
 
