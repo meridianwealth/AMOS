@@ -2493,6 +2493,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a row move takes a cluster number the board already holds; only the door
     # checks the one number space
     "CL-939": "K05",
+    # the door marks a row as needing a ruling, and the claim route reads that
+    # mark as blocking the door's own lines for it
+    "CL-942": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
