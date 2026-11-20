@@ -156,8 +156,6 @@ written rule on whether a check's inputs are part of the check, and it says they
 
 ## 3. Step 1 again — the refined option, broken on our records (2026-11-20)
 
-**Four-step: step 1 of 4**
-
 Step 2 refines (P) into **(P+)**: as built, plus the two things the sources say it owes. (i) A fidelity test: the
 planted pair is compared, key by key and type by type, with a pair the real layer published, so a change of the
 layer's shape reads RED (Google ch. 13; step 1, P1). (ii) A regime-stage plant among the gate's plants, a version of
@@ -181,3 +179,46 @@ and the test (i) would pin it. Derived from data: the live pair read at 2026-11-
   missed three callers. Each is a test that reads RED when it drifts, not a list kept by hand, so it fails loud.
 
 The options (S), (E), (L) and (D) are not changed by the refinement; their breaks stand as in section 1.
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-11-20)
+
+**Four-step: step 3 of 4**
+
+**Recommended: confirm R-CL894-1 as built, (P), and complete it as (P+)**: a fidelity test of the planted pair
+against a real published pair, and a regime-stage plant, `regime-drop-instrument`, that drops one instrument from
+what the loop passes to `sweep_once`, which the gate must catch. Both are built as a CHECK repair in their own act,
+eng, after the ruling. **The reading to rule:** a no-op gate's world is its fixture, not its criterion; but the world
+decides the gate's power, so a change to it is made only in its own act, never with a build the gate proves (R3's
+act rule), and its record states the counts before and after, as CL-218 and CL-551 did.
+
+**The reasons, each from a step above.**
+1. **(P) is the only option that is GREEN on no change, runs the stage's real code on an input fixed in the tree,
+   and keeps the vendor out** (step 1). (L) runs real code on an input that moves daily and lives outside the tree;
+   (S) ran a stub whose shape was wrong at once; (E) and (D) read RED on no change.
+2. **R3 names scenario, threshold and criterion; none moved** (step 2.1). The act rule held: CL-894 was its own act,
+   and no build of F19 rode with it.
+3. **46.3 argues the other way for registered scenarios** (their stressor is frozen), and Gherkin for specification
+   by example (step 2.1, 2.2). The gate is not a registered scenario, and the old world's regime leg was a verdict
+   that "measures the harness", which 46.3 itself calls defective (removal case (c)). So (P) repaired a defect of
+   that kind rather than making a result more favourable.
+4. **The sources agree the world bounds what a two-version comparison can catch** (Industrial Logic; the TDT
+   preprint), and step 1 found that no plant touches the regime stage. Without (ii), (P) ended the vendor reach and
+   bought no measured power on the stage it brought in. (P+) is what makes the input change earn its place.
+5. **A fake owes a fidelity test** (Google ch. 13); today the planted pair matches the real shape (step 3), and (i)
+   pins it.
+
+**What it changes, exactly.** Nothing in R3, 46.3 or any threshold. In the gate: one test and one plant, later, by
+build. In the record: a stated reading that a gate's world is its fixture, changed only in its own act.
+
+**What is his to rule.** (1) The reading: the world is the fixture, changed in its own act (recommended), or the
+world is part of the check, so each change to it needs his ruling first (then the plant and re-point come out by
+dated edit and `sweep_once` is pinned, as the provisional said, and step 1's S1 applies). (2) Whether (P+)'s two
+additions are built.
+
+**Why not the others.** (S): its stub failed in every drive and the gate read GREEN over it (step 1, S1). (E): RED
+on no change. (L): an input outside the tree that moves daily. (D): the RED that started CL-894.
+
+**What step 4 will test, so this can fail.** That (P) is GREEN on no change and catches `regime-drop-instrument` on
+every seed; whether (S) catches it (predicted: no, its stub ignores what it is passed); that (E) reads RED on no
+change; and that (L) behaves as (P). If (P) misses the regime plant, the recommendation falls back to confirming (P)
+for the vendor reach alone and reports that its inputs bought no power on the stage.
