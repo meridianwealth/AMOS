@@ -2587,6 +2587,15 @@ CLUSTERS = (
         note="logged by A13 2026-11-20 at amos-assistant's word (take the close-queue backlog, research first, the four steps on what would cut the lag); placeholder owner amos-assistant, pooled DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what ONE close costs and holds (the session it ties up, the gates it selects, how often it runs them); this is the QUEUE's aggregate: arrivals above the service rate and a lag nothing measures or bounds, which stands even at a fixed per-close cost. F140's close is also queued (A9), and an open row added there would fail it, as with F233 and F234; F149-AGENT-ROLE-REGISTRY: F149 is a vendor-neutral role registry; it shares close_queue.py only as one route a role uses, not the queue's service rate; F151-HOOK-UPKEEP: F151 is session-hook upkeep (the finish notice re-armed by memory, hook-ran records); it touches the close's notice, not how fast closes are served.",
     ),
     Cluster(
+        key="F258-DATA-GATE-CAN-TEST-CONSTANT",
+        mechanism="the data gate's per-cell can_test reading is near-constant: prepare_instrument hands it the CROSS-FAMILY minimum turnover, so on daily records 2,990 of 2,991 cells read CANNOT-TEST (2,991 under the round-trip prior), a check that cannot answer its own question; the basis of the per-cell planning value needs a ruling",
+        rows=("949",),
+        founded_on=("949",),
+        files=("scripts/loop_background.py", "adaptive_apex/research/data_gate.py", "adaptive_apex/research/creation_feedback.py"),
+        tier=3,
+        note="logged by A14 2026-11-20 from R-CL895-1 step 1 F2 (research/R-CL895-1-gate-turnover-prior.md); first joined F254 by mechanism at the door, moved here before landing at amos-assistant's word so that F254 builds R-CL895-1 option C on CL-937 alone: F254 is the prior's UNIT, this is the choice of planning value; placeholder owner amos-assistant, pooled; four steps owed before its ruling is asked",
+    ),
+    Cluster(
         key="F259-PREREG-CRITERION-INFEASIBLE",
         mechanism="a pre-registration's deciding criterion is not checked, before the scored run, to be satisfiable by the inputs it names (a deciding world or window with no decisions, or a cell that cannot fill), so a gate can be committed and run whose verdict was fixed in advance",
         rows=("951",),
@@ -2594,6 +2603,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/ask_readiness.py",),
         tier=3,
         note="logged 2026-11-20 by A7 from F206 / R-CL803-2 (research/R-CL803-2-kraken-tif-with-fees.md section 106), at amos-assistant's word, as its own row; written POOLED with amos-assistant as placeholder owner at its word (A7 holds F206, CL-692); F258 is A14's (CL-949) DECLINED PROPOSALS at intake — F197-ASK-FOUR-STEP-UNCHECKED: F197 is whether the four steps ran in order before an ask; that check is built and passed here. This row is whether a pre-registered criterion can be met at all, a property of the pre-registration's content, not of the step order.; F247-CLAIM-RULING-CHECK-NEW-CLUSTER: F247 is the claim tool's ruling check for a new cluster; no claim or ruling check is involved here.; F249-ASK-READINESS-UNREADABLE-NO-CURE: F249 is ask_readiness misreading a note's headings or misnaming a cause; here it read the headings correctly, and the gap is a check it was never given..",
+    ),
+    Cluster(
+        key="F260-TURNOVER-TABLE-STALE",
+        mechanism="the families' a-priori turnover table is measured once and never re-measured or dated",
+        rows=("955",),
+        founded_on=("955",),
+        files=("scripts/loop_background.py", "scripts/loop_kk_queue.py"),
+        tier=3,
+        note="F254 leftover (R-CL895-1 F5); key F260 because F258 and F259 are taken DECLINED PROPOSALS at intake — F06-TRIAL-REGISTRY-BLANK-SLOTS: trial registry slots, not turnover figures; F198-PILOT-TRADE-UNIT-WIRING: the pilot's trade unit, not the table's currency; F240-PILOT-UNIT-OTHER-CALLERS: callers' unit (flips vs trips), not whether the figures are current; its close is queued.",
     ),
 )
 

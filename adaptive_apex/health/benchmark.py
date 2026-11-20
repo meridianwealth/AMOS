@@ -2518,6 +2518,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a junk input reaches the judge: a block of leading bars on a wrong
     # split basis, trusted by provenance
     "CL-948": "K04",
+    # the data gate's per-cell reading is constant under the cross-family
+    # minimum prior
+    "CL-949": "K05",
     # a worktree-sourced copy's private clone takes the main checkout's HEAD,
     # not the worktree's
     "CL-950": "K05",
@@ -2534,6 +2537,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a live sender's journal writer stubbed in every test, so the real append
     # path was never called before a live run (F206, 536447d0)
     "CL-954": "K03",
+    # CL-955 (F254 leftover, R-CL895-1 F5): TURNOVER stale in four families,
+    # nothing re-measures or dates it
+    "CL-955": "K05",
     # a gate's refusal (no verdict) and the release gate's reading (RED)
     # disagree on what an rc-2 exit means
     "CL-956": "K05",
