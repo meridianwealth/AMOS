@@ -325,3 +325,87 @@ Wilson 95% intervals.
 * If both fail C2, neither is built until Hussain's review, and the result
   goes to him.
 * Nothing is re-tuned in any case.
+
+## 6. Step 4 — results
+
+**The run.**
+* Pre-registration: **9b5b236a**.
+* Gate: `scripts/mc_cl948_leading_block.py`, committed alone at 84367b15.
+  It was not edited after; a smoke run at 200 worlds before that commit
+  only checked that it executes.
+* Run 2026-11-20 on the fixed seeds 948, 5127 and 20261120 and the fresh
+  seed 71603, at 20,000 planted worlds each.
+* It read 436 series through `live_root` (the cache has grown by 3 since
+  step 1) and cut 11,037 genuine starts.
+
+**The real side, genuine starts** (deterministic):
+
+| Rule | False neutralisation | Mean erased |ln| |
+|---|---|---|
+| **B1C** | **1 of 11,037** (0.0001; Wilson upper bound 0.0005) | 0.00014 |
+| SCAN | 0 of 11,037 (upper bound 0.0003) | 0 |
+| NONE | 0 | 0 |
+| ALL20 (plant) | 11,037 of 11,037 | 0.07733 |
+
+* The one B1C flag is ARB-USD.CC at bar 2,250: a 15-bar block in October
+  2021 at about $0.001, jumping 3.6x on 2021-10-13.
+* The cache's ARB-USD history starts on 2015-05-21 at $0.0067. The
+  Arbitrum token that trades as ARB today launched in 2023, so this stretch
+  may be a different asset under the same ticker.
+* **That is an identity question, not established here.** It goes to
+  Hussain's review as an item. If the stretch is another asset, this flag
+  is not a false one.
+
+**The planted side** (ranges over the four seeds):
+
+| Rule | Recall F >= 4, all blocks | L = 1 | L >= 2 | Mixture error |
+|---|---|---|---|---|
+| **B1C** | **0.9988-0.9995** | 0.9976-1.0000 | 0.9987-0.9996 | **0.00055-0.00060** |
+| SCAN | 0.0484-0.0506 | 0.9976-1.0000 | 0.0000 | 0.05619-0.05652 |
+| NONE | 0.0000 | 0.0000 | 0.0000 | 0.05905-0.05944 |
+| ALL20 | 0.0488-0.0514 | 0.0000 | 0.0514-0.0540 | 0.13205-0.13257 |
+
+**Against the criteria, for B1C:**
+* **C1 HOLDS** (recall at least 0.9988).
+* **C2 HOLDS** (1 of 11,037, against 0.01).
+* **C3 HOLDS** (the lowest mixture error: about 100 times below SCAN's and
+  NONE's).
+
+**For CL-941:** SCAN neutralises **0 of 11,037** genuine starts, which
+MEETS CL-941's own 0.01 bar. That note's vacuous C2 now has a real
+measurement, on genuine starts and not on its own complement.
+
+**The plants: all behave.**
+* RED: NONE fails C1.
+* RED: SCAN fails C1 overall (0.048), as a one-bar rule must on blocks.
+* RED: ALL20 fails C2 (1.0).
+* GREEN: B1C's flag equals SCAN's on every planted L = 1 world whose first
+  gap is at most 7 days: 985, 963, 979 and 1,023 of the same.
+
+**By the pre-registered decision rule, B1C is built for both rows.**
+
+**THE LIMIT, carried into the record:** genuine starts are mid-history, so
+they are calmer than a real listing month.
+* The 0.0001 false rate holds for ordinary bars.
+* On a listing's own first weeks, CL-941's gate showed that early
+  volatility blinds SCAN (and so B1C) to some junk. That is the miss side,
+  not the false side.
+* How often B1C would neutralise a REAL wild listing month is measured on
+  no real listing. The only real listings it touches today are the 7 it
+  flags, and step 3 argued each one.
+
+**Agreement:** the legs agree that MRVL's three leading bars and CL-941's six
+first bars are not tradable prices, and that one rule can repair both rows.
+* **The code leg:** the comparator starts at bar 0, and holdout boundaries
+  are by count, hence neutralise and do not drop.
+* **The stores:** MRVL's split product of 4 and its smooth divide-by-4
+  path. SU.PA's 585-day gap is excluded by the calendar condition.
+* **The research leg:** source 2's exclusion form and *"valid data"*
+  condition. Source 3 is a pointer to start dates as an error site.
+* **The simulation:** recall 0.999, and 1 false flag in 11,037 genuine
+  starts, itself a possible identity defect.
+
+They DISAGREE at one point: source 1 says wild prices in 2000 were often
+real, and the simulation cannot test real listing months, only mid-history.
+The build records every neutralised bar with its original value, so a
+wrong call can be read back.
