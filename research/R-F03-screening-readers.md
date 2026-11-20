@@ -468,3 +468,55 @@ of R-CL850-1's step 2, restated grade-first, with nothing added or changed:
 | B | MSCI Islamic Index Series Methodology, Oct 2024, §1, §2.2, §3.4 (MSCI sells index licences; read in full) | business-activity and ratio screens, and the Sharia advisors' certification |
 | B | iShares fund page, product 251393 (BlackRock) | the benchmark |
 | A | AGAINST: Derigs and Marzban 2008, IJIMEFM 1(4):285-303 (ABSTRACT ONLY; paywalled) | providers classify the same stocks opposite ways |
+
+
+## CL-970 — the report's data-gate line said the gate refuses the cell (A2, 2026-11-20)
+
+**Route (R4).**
+* The claim, with file and quote:
+  `adaptive_apex/reporting/failure_learning.py` `data_gate_line` said *"the
+  budget goes elsewhere by construction (the gate refuses the cell)"*.
+* Step 2, the failing thing's own docstring: `data_gate.decide` is *"The
+  instrument-level gate"*; *"The FIRST gating breach refuses"*.
+* Step 4, who consumes the value: `scripts/loop_background.py` records
+  `evaluate`'s verdict, and its own comment says *"it changes no verdict
+  here"*. Only `_f03.refusal` (from `decide`) stops an instrument. A
+  search of the loop for `untestable`, `can_test` and `CANNOT-TEST` finds
+  no reader that skips a cell on the gate's verdict.
+* Step 5, the store (derived from data: the live
+  `data/loop_state/bg_data_gate.json`, run_on 2026-11-20, 4,234 records):
+  * 3,118 ready;
+  * **413 refused at instrument level** (`decision.refused_by` set, no
+    cells evaluated);
+  * **703 not ready by `evaluate` and NOT refused**: their cells proceed,
+    and the verdict is recorded only.
+* So the line credited a refusal to 703 instruments that the gate did not
+  refuse.
+
+**Differential.** Either (a) the report misstates a mechanism that does not
+run, or (b) the mechanism should run and is missing.
+* (a) is this row: K05, two owners disagree, the report against the loop's
+  own comment.
+* (b) is F03's founding question: whether a not-ready cell should be
+  refused, a decision-path change and a ruling. It is NOT taken here.
+
+**Gap (R3).** The report line had no reading of what the gate actually
+refused. It said "refuses the cell" whatever happened.
+
+**Built.** The line now counts the instrument-level refusals
+(`decision.refused_by`) apart from the not-ready verdicts recorded only, and
+says the gate refuses no cell.
+* What it does that the check does not require: the line now carries the
+  two counts, so a reader sees 413 against 703 instead of one word.
+
+**Classification (drill step 6):** a report's text; no money, order,
+universe or compliance; no number in a decision path. No ruling, matching
+the row's cell.
+
+**Pre-mortem.** If this fails in a month, it will be because the loop
+started refusing cells on the gate's verdict and the line still says
+"refuses no cell". The plant pins the current mechanism, so that change
+would red it, which is the intended alarm.
+
+Simulation leg (planted run): tests/test_cl970_data_gate_line.py (3 plants
+RED and 1 twin GREEN on HEAD; with the fix, 4 passed). No figure moves.

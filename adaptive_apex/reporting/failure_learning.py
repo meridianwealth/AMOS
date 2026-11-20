@@ -235,10 +235,25 @@ def data_gate_line(gate) -> Optional[dict]:
               f"({', '.join(f'{k} {n}' for k, n in hard.most_common(3)) or 'no hard fail named'})")
     response = (f"{cells} untestable cell(s) counted; four remedy routes LISTED on each "
                 f"record; a route chosen on {chosen} record(s)")
-    return _line("creation", "MA", "data_gate", failed, response,
-                 ("the budget goes elsewhere by construction (the gate refuses the cell); "
-                  "no record says which route was taken" if not chosen else
-                  f"{chosen} route(s) chosen on the record"),
+    # F03 / CL-970: say what the gate DOES. An instrument-level refusal of
+    # `data_gate.decide` (the record's `decision.refused_by`) stops the
+    # instrument; `data_gate.evaluate`'s not-ready verdict is RECORDED and
+    # refuses no cell (`scripts/loop_background.py`: "it changes no verdict
+    # here"). ~~"the budget goes elsewhere by construction (the gate refuses
+    # the cell)"~~ described a mechanism that does not run.
+    def _refused(v):
+        d = v.get("decision")
+        return isinstance(d, dict) and bool(d.get("refused_by"))
+    refused = sum(1 for v in not_ready.values() if _refused(v))
+    recorded = len(not_ready) - refused
+    effect = (f"{refused} instrument(s) refused by the gate's instrument-level decision; "
+              f"{recorded} not-ready verdict(s) recorded only: the gate refuses no cell, "
+              "so those cells are still judged")
+    if chosen:
+        effect += f"; {chosen} route(s) chosen on the record"
+    else:
+        effect += "; no record says which route was taken"
+    return _line("creation", "MA", "data_gate", failed, response, effect,
                  "recorded_only" if not chosen else "learned",
                  "data/loop_state/bg_data_gate.json", gate.get("run_on"))
 
