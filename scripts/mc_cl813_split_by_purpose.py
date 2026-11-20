@@ -46,6 +46,8 @@ from adaptive_apex.research import tail_correlation as tc       # noqa: E402
 
 R24 = {
     "red": [
+        "WORLD-MATCHES-STORES (amendment 1): the section-11 smoothing clock "
+        "must read a mean route lag-1 autocorrelation above +0.3",
         "SIGN-FLIPPED: a score series equal to minus the truth must read sign "
         "disagreement above 95% in S1's scorer",
         "NOISY-OWN: a route with sigma_r 0.64% must be flagged by S2's ac1 "
@@ -56,7 +58,9 @@ R24 = {
     "green": [
         "the same scorer on a series equal to the truth: error 0, sign "
         "disagreement 0; S2's test at sigma_r 0 with no clock: flagged in at "
-        "most 10% of worlds; S3 on the synchronous series: error under 0.05",
+        "most 10% of worlds; S3 on the synchronous series: error under 0.05; the amended split clock "
+        "at sigma_r 0 reads a route lag-1 autocorrelation within +/-0.05 of 0 "
+        "(the stores: -0.017)",
     ],
     "same_path": ("plant and twin go through the SAME scorer, the SAME ac1 "
                   "test and the SAME shipped tail_correlations over the SAME "
@@ -76,6 +80,11 @@ HORIZONS = (60, 250)
 WINDOWS_PER_WORLD = 20
 S3_SIGMA = 0.0026
 BETAS = (0.3, 0.4, 0.5, 0.6)
+#: Amendment 1 (section 11.2): the share of a US day before the London close,
+#: chosen a priori (16:30 London = 11:30 New York; overnight gap and opening
+#: hour carry much of the variance); PHI_SENS is the reported sensitivity.
+PHI = 0.5
+PHI_SENS = 0.3
 
 
 def sharpe(r):
@@ -101,15 +110,38 @@ def _dates(n):
 DATES = _dates(N_DAYS)
 
 
-def world(rng, sigma_r, lam=LAM):
+def world(rng, sigma_r, lam=LAM, clock="split", phi=None):
+    """`clock="split"` (amendment 1, section 11.2): each day is two
+    independent pieces, before and after the London close, with shares phi and
+    1 - phi; route_t = before_t + after_{t-1}. `clock="smooth"` is the
+    section-11 world (route_t = lam*fvG_t + (1-lam)*fvG_{t-1}), kept ONLY as
+    the WORLD-MATCHES-STORES plant. lam = 1.0 means synchronous either way."""
     n = N_DAYS
-    f = [rng.gauss(0.0003, F_SD) for _ in range(n)]
-    fv = [f[i] + rng.gauss(0.0, TE_SD) for i in range(n)]
-    x = [rng.gauss(0.0, FX_SD) for _ in range(n)]
-    fvg = [fv[i] - x[i] for i in range(n)]
+    phi = PHI if phi is None else phi
+    if clock == "smooth" or lam == 1.0:
+        f = [rng.gauss(0.0003, F_SD) for _ in range(n)]
+        fv = [f[i] + rng.gauss(0.0, TE_SD) for i in range(n)]
+        x = [rng.gauss(0.0, FX_SD) for _ in range(n)]
+        fvg = [fv[i] - x[i] for i in range(n)]
+        route = [lam * fvg[i] + (1 - lam) * (fvg[i - 1] if i else 0.0) for i in range(n)]
+    else:
+        def piece(share):
+            k = math.sqrt(share)
+            fp = [rng.gauss(0.0003 * share, F_SD * k) for _ in range(n)]
+            ip = [rng.gauss(0.0, TE_SD * k) for _ in range(n)]
+            xp = [rng.gauss(0.0, FX_SD * k) for _ in range(n)]
+            return fp, ip, xp
+        fb, ib, xb = piece(phi)
+        fa, ia, xa = piece(1.0 - phi)
+        f = [fb[i] + fa[i] for i in range(n)]
+        fv = [f[i] + ib[i] + ia[i] for i in range(n)]
+        x = [xb[i] + xa[i] for i in range(n)]
+        fvg = [fv[i] - x[i] for i in range(n)]
+        before = [fb[i] + ib[i] - xb[i] for i in range(n)]
+        after = [fa[i] + ia[i] - xa[i] for i in range(n)]
+        route = [before[i] + (after[i - 1] if i else 0.0) for i in range(n)]
     e = [rng.gauss(0.0, sigma_r) for _ in range(n + 1)] if sigma_r else [0.0] * (n + 1)
-    route = [lam * fvg[i] + (1 - lam) * (fvg[i - 1] if i else 0.0) + e[i + 1] - e[i]
-             for i in range(n)]
+    route = [route[i] + e[i + 1] - e[i] for i in range(n)]
     u = [rng.gauss(0.0, FIX_SD) for _ in range(n + 1)]
     pgbp = [f[i] - x[i] + u[i + 1] - u[i] for i in range(n)]
     members = [[b * f[i] + rng.gauss(0.0, 0.012) for i in range(n)] for b in BETAS]
@@ -168,12 +200,18 @@ def instruments(seed):
                  "detail": {"async": ea, "sync": es}})
     rows.append({"arm": "ASYNC-TAIL", "world": "twin", "alarmed": es >= 0.05,
                  "detail": es})
+    smooth = st.mean(ac1(world(rng, 0.0, clock="smooth")["route"]) for _ in range(10))
+    split = st.mean(ac1(world(rng, 0.0)["route"]) for _ in range(10))
+    rows.append({"arm": "WORLD-MATCHES-STORES", "world": "plant", "alarmed": smooth > 0.3,
+                 "detail": smooth})
+    rows.append({"arm": "WORLD-MATCHES-STORES", "world": "twin", "alarmed": abs(split) > 0.05,
+                 "detail": split})
     for r in rows:
         r["seed"] = seed
     return rows
 
 
-def run(seed):
+def run(seed, phi=None):
     rng = random.Random(seed)
     out = {"S1": {}, "S2": {}}
     for sg in SIGMAS:
@@ -181,7 +219,7 @@ def run(seed):
                for L in HORIZONS}
         flags, td_ac = 0, []
         for _ in range(WORLDS):
-            w = world(rng, sg)
+            w = world(rng, sg, phi=phi)
             s1_world(rng, w, acc)
             flags += abs(ac1(w["route"])) > 2 / math.sqrt(N_DAYS)
             td_ac.append(ac1([a - b for a, b in zip(w["route"], w["pgbp"])]))
@@ -192,7 +230,7 @@ def run(seed):
                               "td_ac1_mean": round(st.mean(td_ac), 4)}
     er, ep = [], []
     for _ in range(WORLDS):
-        w = world(rng, S3_SIGMA)
+        w = world(rng, S3_SIGMA, phi=phi)
         a = tail_err(w["route"], w["members"], w["fv"])
         b = tail_err(w["pusd"], w["members"], w["fv"])
         if a is not None and b is not None:
@@ -221,6 +259,8 @@ def main(argv=None):
     rec = {"verdict": verdict, "ok": ok, "seeds": seeds, "instruments": rows}
     if ok:
         rec["arms"] = {str(s): run(s) for s in seeds}
+        rec["arms_phi_sensitivity"] = {"phi": PHI_SENS,
+                                       **{str(s): run(s, phi=PHI_SENS) for s in seeds}}
     text = json.dumps(rec, indent=1, default=str)
     if args.out:
         from adaptive_apex.governance import gate_report
