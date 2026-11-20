@@ -190,3 +190,110 @@ row H2 asks for exactly that, the research supports it, and the simulation leg n
 seeds. Where the legs differ: the measurement found no production pair that disagrees, so the guard moves no
 decision today, and the simulation shows what it would do on pairs the stores do not hold. Still open and not
 built here: symbol identity (G-c), which owes its own row.
+
+## CL-927 and CL-929: the symbol half, and the replay entry point (2026-11-20, session A4)
+
+*Dated note, 2026-11-20: both rows were logged through the door during the CL-800 build and joined to F205.
+The graded sources, the classification and the reconciliation above apply unchanged: it is the same split on
+the other half of the identity.*
+
+### Route (R4)
+
+**CL-927, the claim with its file and quote.** `adaptive_apex/runtime/pipeline.py` `process_market_event`:
+`symbol = market_event.get("symbol")` feeds `source_health.state_of(symbol)`, `halt_register.is_halted(symbol)`,
+`increments_from_event(market_event, instrument=symbol, venue=venue)`, the candidate values and every result's
+`symbol`; `cost_model.estimate(instrument_id=instrument.symbol, ...)`, `fee_change_watch.assess(
+instrument_id=instrument.symbol, ...)` and `compliance/sharia.py`'s `asset_id=instrument.symbol` read the
+SPEC's. Step 4 (the consumers) answered: two readers each, no comparison. The claim survives.
+
+**CL-929, the claim with its file and quote.** `adaptive_apex/run_replay.py`: `CSVReplayAdapter(
+csv_path=args.csv, symbol="BTC-USD", venue="replay")`, then `ReplayRunner(replay_adapter=adapter)`, whose
+default instrument was `venue="kraken"`. Step 2, the adapter's own docstring: the venue *"defaulted to
+'replay' — not a venue"*; the default moved and this caller still passed it by name. **Correction of this
+note:** the Own-measurement section above says of production callers that `replay_runner` *"hard-codes the
+spec as venue=kraken beside the event's own"* and counts one latent mismatch (T1). That missed this caller,
+which was a second one and not latent: it is the step-4 read (who consumes the value) done on the runner and
+not on the script that constructs it.
+
+### Differential
+
+* **CL-927. G-a (taken):** no comparison. **G-b:** the symbol is equal by construction of the event, so no
+  check is needed. Refuted by the code: the instrument and the event are two arguments set by the caller, and
+  the two replay defaults pair a literal BTC-USD with whatever the adapter carries.
+* **CL-929. G-a (taken):** the caller passes a venue that is not one. **G-b:** the session calendar should
+  register "replay". Refuted by the adapter's docstring, which retired the word as a venue, and by the cost
+  registry, which holds no schedule for it.
+
+### Gap (R3)
+
+**CL-927.** Missing: an identity check between `InstrumentSpec.symbol` and `market_event["symbol"]`. Today a
+spec for one instrument beside an event for another is judged and priced as the first and halted, sized and
+recorded as the second. **CL-929.** Missing: an entry point whose adapter and instrument agree. Today
+`run_replay` decides no bar.
+
+### Own measurement (measured on this tree)
+
+A recording wrapper over the 50 test files that reach `process_market_event`: **4,377 calls, 4,377 with
+identical symbols, 0 disagreeing.** No fixture change is owed. For CL-929: a kraken BTC-USD instrument beside
+an event at venue "replay", through a pipeline whose venue guard never fires, raises `SessionCalendarMisuse`;
+through the pipeline as CL-800 left it, it is SKIPPED at VENUE_IDENTITY.
+
+### Pre-mortem
+
+Assume it failed in a month. (1) A caller normalises symbols on one side only (`BTC-USD` against `BTC/USD` or
+`BTC-USD.CC`): every decision refuses, visibly, at SYMBOL_IDENTITY. The live and paper bots take both from one
+adapter literal, read. (2) A replay of another instrument under the default BTC-USD spec is refused on every
+bar. That is the intent: before, it was priced and screened as BTC-USD.
+
+### Built
+
+`RuntimePipeline._symbol_identity_halt`, asked right after the venue guard, at its own stage `SYMBOL_IDENTITY`,
+reason `SYMBOL_IDENTITY:spec=<a>:event=<b>`; exact string; absent or empty on either side refuses. The venue is
+asked first and the order is fixed, so a pair wrong on both halves always records the same reason.
+`ReplayRunner`'s default instrument takes the adapter's venue (as T1's does since CL-800) and keeps BTC-USD as
+its symbol on purpose. `run_replay.py` no longer names a symbol or a venue: the sidecar declares the
+instrument.
+
+**What the mechanism does that the check does not require (R3).** It refuses the absent and the both-empty
+pairs and a case-only difference, and it gives the symbol its own stage so the record says which half
+disagreed.
+
+**Limit, stated.** `run_replay` now hands the pipeline an agreeing pair and passes the identity stages, the
+session gate and compliance. A one-series replay then ends in `ResolutionAbsent` from
+`adaptive_apex/contracts/resolution.py`, because the default alpha asks for a resolution a single series does
+not carry. That refusal is deliberate (*"No default and no nearest match"*) and belongs to another owner. This
+build does not claim the entry point produces decisions, only that identity no longer stops it.
+
+### Plants
+
+`tests/test_cl927_symbol_identity.py`, 12 nodes. On the tree at 5609de93, before the symbol guard: 9 RED and 3
+GREEN (the twins, and the both-halves case, which CL-800's guard already answers). After: 12 passed.
+
+### Simulation leg
+
+`scripts/mc_cl927_symbol_identity.py`, built on the venue gate's worlds (one owner), 400 worlds a run, the
+venue pair always agreeing and the symbol pair drawn. Measured on this tree, 2026-11-20:
+
+| Seed | Agreeing worlds | Disagreeing worlds | I1 breaks | I2 breaks | Verdict |
+|---|---|---|---|---|---|
+| 927 (fixed, chosen a priori: the row's number) | 224 | 176 | 0 | 0 | GREEN |
+| 4377 (fixed, chosen a priori: the call count measured above) | 208 | 192 | 0 | 0 | GREEN |
+| 20261120 (fresh, the run day) | 202 | 198 | 0 | 0 | GREEN |
+
+Plants, RED on both fixed seeds: `--plant-none` (176 and 192 I1 breaks), `--plant-casefold` (33 and 29),
+`--plant-cost-only` (176 and 192). The agreeing worlds reached four or five distinct ends on each seed.
+`scripts/mc_cl800_venue_identity.py` re-run after this build: GREEN.
+
+### Break-test before adopting
+
+Reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences: as for CL-800, not
+applicable or none. A settled ruling it re-opens: none found. An existing module it duplicates: none; the
+gate reuses the venue gate's worlds and adds no second world builder. What broke: the first version of the
+entry-point plant asserted that `run_replay` completes, and it does not, for the reason stated under Limit.
+The plant was narrowed to what this build owns before the build was called done, and the limit is written
+down.
+
+**Agreement:** *(dated 2026-11-20, for CL-927 and CL-929)* code, vault rows and research agree on refusing at
+the boundary, and the simulation agrees on all three seeds. Where the legs differ: the measurement found no
+suite call that disagrees on the symbol, so the guard moves no decision today; and the read of production
+callers in the CL-800 section was wrong about `run_replay`, corrected above.

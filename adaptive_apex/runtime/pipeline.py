@@ -913,6 +913,21 @@ class RuntimePipeline:
             return None
         return f"VENUE_IDENTITY:spec={spec_venue}:event={venue}"
 
+    @staticmethod
+    def _symbol_identity_halt(instrument: InstrumentSpec, symbol) -> str | None:
+        """The refusal reason when the instrument's symbol and the event's
+        symbol are not the same non-empty string, else None (F205 / CL-927).
+
+        The other half of `_venue_identity_halt`, under the same rules: exact
+        comparison, and an absent or empty symbol on either side is a
+        disagreement. The reason names both symbols.
+        """
+        spec_symbol = getattr(instrument, "symbol", None)
+        if (isinstance(spec_symbol, str) and spec_symbol
+                and isinstance(symbol, str) and symbol == spec_symbol):
+            return None
+        return f"SYMBOL_IDENTITY:spec={spec_symbol}:event={symbol}"
+
     def process_market_event(
         self,
         instrument: InstrumentSpec,
@@ -1066,11 +1081,25 @@ class RuntimePipeline:
         # nothing.
         #
         # Wired, not injectable: no flag, no parameter, no collaborator.
-        venue_halt = self._venue_identity_halt(instrument, venue)
-        if venue_halt is not None:
+        #
+        # SYMBOL IDENTITY, the other half (F205 / CL-927, 2026-11-20). The
+        # same split on the symbol: cost and compliance resolve on
+        # `instrument.symbol`, while source health, the halt register, the
+        # sizing increments, the candidate values and every result's `symbol`
+        # read the EVENT's. Measured equal on 4,377 of 4,377 calls in the
+        # suite, by construction of every caller and by nothing else. Refused
+        # under the same rules, at its own stage so the record says which
+        # half disagreed. The venue is asked first; the order is fixed, so a
+        # pair wrong on both halves always records the same reason.
+        identity_stage = "VENUE_IDENTITY"
+        identity_halt = self._venue_identity_halt(instrument, venue)
+        if identity_halt is None:
+            identity_stage = "SYMBOL_IDENTITY"
+            identity_halt = self._symbol_identity_halt(instrument, symbol)
+        if identity_halt is not None:
             return PipelineResult(
                 status="SKIPPED",
-                stage="VENUE_IDENTITY",
+                stage=identity_stage,
                 symbol=symbol,
                 venue=venue,
                 compliance=None,
@@ -1080,7 +1109,7 @@ class RuntimePipeline:
                 economics=None,
                 decision=KernelDecision(
                     action="NO_TRADE",
-                    reasons=(venue_halt,),
+                    reasons=(identity_halt,),
                     alpha=None,
                     cost=None,
                     economics=None,

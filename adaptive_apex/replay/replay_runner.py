@@ -68,7 +68,17 @@ class ReplayRunner:
             symbol="BTC-USD",
             # Matches CSVReplayAdapter's default: the replay is priced against
             # a real venue's registered cost schedule, not a placeholder.
-            venue="kraken",
+            #
+            # *Dated note, 2026-11-20 (F205 / CL-929):* the default takes the
+            # ADAPTER's venue, the one every event it emits carries, and keeps
+            # "kraken" only for an adapter that states none. The pipeline
+            # refuses a pair whose venues disagree (CL-800), so a literal here
+            # refused every bar of an adapter at any other venue. The symbol
+            # stays BTC-USD on purpose: a sidecar that declares another
+            # symbol is refused at SYMBOL_IDENTITY (CL-927) rather than
+            # replayed as BTC-USD, and the caller passes the instrument it
+            # means.
+            venue=getattr(replay_adapter, "venue", None) or "kraken",
             asset_class="crypto",
             instrument_type="spot",
             sharia_approved=True,

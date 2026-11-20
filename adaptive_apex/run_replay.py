@@ -26,11 +26,12 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    adapter = CSVReplayAdapter(
-        csv_path=args.csv,
-        symbol="BTC-USD",
-        venue="replay",
-    )
+    # *Dated note, 2026-11-20 (F205 / CL-929):* this passed `symbol="BTC-USD",
+    # venue="replay"`. "replay" is not a venue: no session calendar registers
+    # it and no instrument sits at it, so every bar raised at the session
+    # gate (since 2026-08-06) and was refused at VENUE_IDENTITY after CL-800.
+    # The sidecar declares the instrument (R-TB-1); the adapter reads it.
+    adapter = CSVReplayAdapter(csv_path=args.csv)
 
     runner = ReplayRunner(replay_adapter=adapter)
     metrics = ReplayMetrics()
