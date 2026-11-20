@@ -2421,6 +2421,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the join key is the ticker and the ticker is not the company: a reused
     # symbol joins a departed member to another listing's prices
     "CL-917": "K14",
+    # EVT-013's criterion: the module and the ledger say PROPOSED, ruling
+    # R-COV-12 says ratified
+    "CL-918": "K05",
     # a new probe script landed as an order sender with no live-root gate and
     # no anchored lock (F206, found by the F105 census)
     "CL-919": "K01",
