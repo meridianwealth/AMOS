@@ -270,3 +270,21 @@ def test_the_loop_hands_the_judge_the_runs_day_not_the_cells_date():
     judge = inspect.getsource(lb.judge_survivor)
     assert "registered_day=registered_day" in judge
     assert inspect.signature(lb.judge_survivor).parameters["registered_day"].default is None
+
+
+def test_the_exempt_parameter_reaches_the_seam_and_nothing_else():
+    """The judged-replay manifest declares `registered_day` EXEMPT (CL-916).
+
+    That exemption is true only while no door can read the parameter. Pinned
+    here: inside the judge the name appears in the signature, in the docstring
+    and in the one call that hands it to the registration seam, and the seam's
+    return value is not used by the judge.
+    """
+    import inspect
+    from adaptive_apex.research import judged_replay as jr
+    assert "registered_day" in jr.EXEMPT and "registered_day" not in jr.MANIFEST
+    src = inspect.getsource(lb.judge_survivor.__wrapped__)
+    body = src[src.index('"""', src.index('"""') + 3) + 3:]
+    uses = [line.strip() for line in body.splitlines() if "registered_day" in line]
+    assert uses == ["registered_day=registered_day)"]
+    assert "= _registration_record(" not in body
