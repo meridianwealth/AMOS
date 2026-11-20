@@ -232,17 +232,17 @@ pdftotext) unless marked. A research leg found the sources; it could not
 open PDFs, so what it reported from web pages is marked "via the leg" and
 its quotes are short extracts.
 
-| # | Source | Read | Grade | Why that grade |
-|---|---|---|---|---|
-| 1 | Bulla, Mergner, Bulla, Sesboüé, Chesneau, "Markov-switching Asset Allocation: Do Profitable Strategies Exist?", MPRA Paper 21154 (2010; later Journal of Asset Management 12, 2011) | full text, this session | B | Peer-reviewed in its journal form, not replicated that I found. The authors sell nothing I could identify. Five indices, one filter setting |
-| 2 | Ang and Timmermann, "Regime Changes and Financial Markets", NBER Working Paper 17182 (2011; later Annual Review of Financial Economics 2012) | sections 3 to 4 in full text, this session | B | A survey by two academics. Its illustration is a simulated path, not a measurement |
-| 3 | Kuhn, Mandjes, Taimre, "Practical Aspects of False Alarm Control for Change Point Detection: Beyond Average Run Length", Methodology and Computing in Applied Probability 21 (2019) | abstract and introduction in full text, this session | B | Peer-reviewed theory. Not an empirical result, so "replicated" does not apply |
-| 4 | Polunchenko and Tartakovsky, "State-of-the-Art in Sequential Change-Point Detection" (arXiv 1109.2938) | via the leg, web page, first 100k characters | B | Peer-reviewed review of theorems |
-| 5 | NIST/SEMATECH e-Handbook of Statistical Methods, section 6.3.2 | via the leg, web page | B | Government handbook, standard normal-theory figures |
-| 6 | Shu, Yu, Mulvey, "Regime-Aware Asset Allocation: a Statistical Jump Model Approach" (arXiv 2402.05272) | via the leg, web page | B | Preprint, one split. The authors propose the competing method (the jump model); that is their interest |
-| 7 | Hamilton, the Econbrowser Recession Indicator Index, his own description | via the leg, web page | B | Practitioner rule, self-published, a public real-time record. He sells nothing |
-| 8 | Poenaru-Olaru, Cruz, van Deursen, Rellermeyer, "Are Concept Drift Detectors Reliable Alarming Systems?" (arXiv 2211.13098) | via the leg, web page | B | Empirical comparison, not replicated |
-| 9 | Wheeler, "Why Three-Sigma Limits?" (Quality Digest, 1996) | via the leg, web page | C | Argument without measurement. He sells SPC books and training |
+| Grade | # | Source | Read | Why that grade |
+| --- | --- | --- | --- | --- |
+| B | 1 | Bulla, Mergner, Bulla, Sesboüé, Chesneau, "Markov-switching Asset Allocation: Do Profitable Strategies Exist?", MPRA Paper 21154 (2010; later Journal of Asset Management 12, 2011) | full text, this session | Peer-reviewed in its journal form, not replicated that I found. The authors sell nothing I could identify. Five indices, one filter setting |
+| B | 2 | Ang and Timmermann, "Regime Changes and Financial Markets", NBER Working Paper 17182 (2011; later Annual Review of Financial Economics 2012) | sections 3 to 4 in full text, this session | A survey by two academics. Its illustration is a simulated path, not a measurement |
+| B | 3 | Kuhn, Mandjes, Taimre, "Practical Aspects of False Alarm Control for Change Point Detection: Beyond Average Run Length", Methodology and Computing in Applied Probability 21 (2019) | abstract and introduction in full text, this session | Peer-reviewed theory. Not an empirical result, so "replicated" does not apply |
+| B | 4 | Polunchenko and Tartakovsky, "State-of-the-Art in Sequential Change-Point Detection" (arXiv 1109.2938) | via the leg, web page, first 100k characters | Peer-reviewed review of theorems |
+| B | 5 | NIST/SEMATECH e-Handbook of Statistical Methods, section 6.3.2 | via the leg, web page | Government handbook, standard normal-theory figures |
+| B | 6 | Shu, Yu, Mulvey, "Regime-Aware Asset Allocation: a Statistical Jump Model Approach" (arXiv 2402.05272) | via the leg, web page | Preprint, one split. The authors propose the competing method (the jump model); that is their interest |
+| B | 7 | Hamilton, the Econbrowser Recession Indicator Index, his own description | via the leg, web page | Practitioner rule, self-published, a public real-time record. He sells nothing |
+| B | 8 | Poenaru-Olaru, Cruz, van Deursen, Rellermeyer, "Are Concept Drift Detectors Reliable Alarming Systems?" (arXiv 2211.13098) | via the leg, web page | Empirical comparison, not replicated |
+| C | 9 | Wheeler, "Why Three-Sigma Limits?" (Quality Digest, 1996) | via the leg, web page | Argument without measurement. He sells SPC books and training |
 
 No source is graded A. NOT USED, because not read in full text: Basseville and
 Nikiforov (1993), Lorden (1971), Page (1954), Hamilton (1989), Nystrup et al.
