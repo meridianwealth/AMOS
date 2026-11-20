@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit, and the ruling
 of 2026-11-11 stands as ruled.*
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The question, and why it is open
 
@@ -229,3 +229,65 @@ not on our stores: the registry holds the ladder, and the last measured fee is i
 
 Step 1's sentence *"which rung the account stands on is its 30-day volume"* is wrong and is corrected by
 step 2 above; it is left in place, as this note is corrected by addition.
+
+---
+
+# STEP 3 — the refined set and the recommendation (added 2026-11-20, its own commit)
+
+*From steps 1 and 2 and the return to step 1. Stated before any pre-registration, as the four steps
+require. The ruling of 2026-11-11 is Hussain's and stays in force until he rules otherwise; nothing here
+changes what a live order does.*
+
+## What the breaks removed
+
+- **P2 (rest to the day end) and P3 (rest, the entry cancelled at the exit decision) are not put forward.**
+  The fee makes both the cheapest on average, and it does not touch the grounds they were refused on:
+  the worst 1% outcome of −193 to −227 bps in the momentum world against IOC's −108, an exit that rests for
+  hours, 28% of fills more than a bar late, and 1.5 to 10% of entries missed. A fee does not repair a tail.
+- **P1 (IOC, as ruled) is not shown wrong.** It is shown expensive on one venue: about 160 bps a round
+  trip at the bottom rung against 2.3 to 8.7 bps of execution penalty for resting. It keeps the best tail
+  and no missed entry in every world.
+- **P4 (post at the touch for T minutes, then take) survives its breaks better than P2 and P3.** It always
+  trades, its worst 1% is within 14 to 32 bps of IOC's, nothing rests past T, and it is cheaper than IOC in
+  every world at all four rungs measured. Its margin is thin at the third rung and above (5.7 bps at the
+  least favourable bound for T = 1), and it has never been simulated with latency or traded.
+
+## The recommendation
+
+**Put to Hussain: that the Kraken case of the 2026-11-11 ruling may be reopened, by a stated route, and
+that IOC stays the rule until that route is walked.** The ruling's own reopening route names EURUSD and a
+paper account only. The route proposed for Kraken has two legs, and both must come back before any change
+is asked for:
+
+1. **A pre-registered gate with the fees in**, on P1 against P4 at T of 1, 5 and 15 minutes, carrying the
+   worlds step 1 lacks: a latency arm in which a post whose level is gone on arrival pays the taker fee; a
+   world in which unfilled orders run away further than the fee gap; a held strategy's own decisions in
+   place of the toy; and every rung of the venue's table up to the fifth.
+2. **The venue's own answers from R-CL803-1's probe**: that a post-only order on this account fills as
+   maker and is charged the maker fee, and what a timeout and a cancel return.
+
+**Why this and not a change now.** Three reasons, each from the steps. The measurement is one store of six
+days with toy decisions and no latency (step 1). Three full-text sources say a fee gap is absorbed into
+quoted prices, and the one real-order crypto measurement of a touch fill's adverse selection is on a
+perpetual with a 2 bp gap, so nothing read tells us what a bottom-rung account keeps on Kraken spot (step
+2). And the saving is the rung's: at the third rung, which a balance alone can now reach, the margin of
+the candidate is a few bps (the return to step 1).
+
+**Why not leave it.** The fee the 2026-11-11 test left out is, at the bottom rung, about 18 times the
+largest penalty that test measured. A ruling whose evidence excludes the largest term on one venue is
+worth one pre-registered re-test on that venue.
+
+**The candidate's parameter, with its basis.** T = 5 minutes is the primary candidate, chosen a priori as
+the longest horizon addendum 476's recorded window supports; 1 and 15 minutes are tested beside it and
+none is preferred until the gate has run. No figure enters a decision path by this step.
+
+**What would change the recommendation.** If the probe finds a post-only fill is not charged the maker fee
+on this account, the question closes with IOC standing. If the account's rung is found to be the third or
+higher, the gate is still run, on that rung, and its margin decides.
+
+## What step 4 owes
+
+The pre-registration of that gate, committed before any gate code exists: its worlds, its plants (a world
+where resting must lose, a world where it must win, and the zero-fee world that must reproduce the
+2026-11-11 result), its criteria and their directions, its seeds, and the count of trials. Then the gate
+script alone, then its results, each its own commit.
