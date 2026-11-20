@@ -258,3 +258,85 @@ F199's own bar (0.10 Sharpe, and its H1 readings) and no new one:
 together recover the true point-in-time mean WORSE than doing nothing; or a date test that
 admits a planted wrong company; or fewer than half of the 29 passing the date test on the real
 series (then B is not worth its second name for a member, and A alone is the recommendation).
+
+## Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before `scripts/mc_cl917_reused_symbols.py` is written. The gate is committed
+alone after this, then run, then the results are committed with this commit's hash. Nothing below
+is changed after a run; a criterion that turns out badly chosen is reported as such.
+
+### Step 4a, the planted worlds (truth is known)
+
+One world: 120 index members over 1,500 trading days, each a seeded geometric random walk
+(daily drift 0.0003, daily volatility 0.02). Planted on top:
+
+- **12 DEPART** on a day drawn in [400, 1100]. A departing company's drift is -0.0005 from day
+  0, and its own series ENDS on the departure day (the truth). Its symbol is REUSED with
+  probability 0.6: an unrelated listing with drift +0.0010 starts 60 to 400 days later, and the
+  vendor's plain file then holds ONLY the new listing (the shape measured in step 1). Where the
+  symbol is reused, the vendor serves the departed company under the delisted code with
+  probability 0.8 (step 1 measured 29 of 36).
+- **8 LEAVE THE INDEX AND KEEP TRADING.** Their series runs to the end. This is option C's trap.
+- **2 OLD-HOLDER TRAPS.** The member never departs and its plain file is right, but a delisted
+  code exists for its symbol holding an OLDER unrelated company whose bars end before day 0
+  (break E-1's shape, ATI). A correct join never uses it.
+
+**Truth** for a world: the mean, over the 120 members of the day-0 roster, of each member's
+annualised Sharpe of daily returns from day 0 to the end of ITS OWN series, where a member whose
+company DEPARTED takes the delisting haircut of -0.30 on its last bar and a member that only left
+the index takes none. (-0.30 is F199's pre-registered delta, read, not chosen.)
+
+**Arms**, each computing the same statistic from the cache that arm would leave:
+
+- AS_IS: joined by ticker. A reused symbol's member reads the new listing's series.
+- A: a series that begins after the member's removal day is not the member's; the member is a
+  gap and leaves the mean.
+- AB: A, and the delisted-code series is held as the member's if it has a bar in the 30 calendar
+  days up to and including the removal day (calendar days are trading days times 7/5 here).
+- C: every removed member's series is cut at its removal day and takes the haircut.
+
+Error of an arm in a world is |arm minus truth|. 400 worlds per seed.
+
+### Step 4a, the criteria, fixed now
+
+| # | Criterion | If it fails |
+|---|---|---|
+| S1 | mean error of AB is no greater than mean error of AS_IS, in EVERY seed | the recommendation is OVERTURNED: doing nothing is no worse |
+| S2 | mean error of AB is no greater than mean error of A, in every seed | B adds nothing: the recommendation becomes A alone |
+| S3 | the date test admits 0 old-holder series, in every world of every seed | the date test is UNSOUND and refined B is withdrawn |
+| S4 | rule A names every planted reused symbol (recall 1.0) and no member that only left the index (0 false), in every seed | rule A is UNSOUND |
+| S5, the plant | mean error of C is GREATER than mean error of AS_IS, in every seed | the gate cannot see the trap it was built to see: the GATE is unsound and no criterion above is read |
+
+No tolerance is used: each criterion is an ordering or an exact count.
+
+### Step 4a, the real-data arm, fixed now
+
+Not seeded; run once, after the planted worlds.
+
+- **Input, fetched once and frozen for the run:** for each of the 36 tickers of step 1, the
+  vendor's `<TICKER>_old` daily adjusted closes from 2010-01-01 to 2026-11-19, written to one
+  dated input file under the artifacts folder with its digest in the record. The gate reads that
+  file and never the network.
+- **R1.** Count the series that pass the date test. Step 3's bar, restated: fewer than 15 of the
+  29 served (half) and B is not worth a second name for a member; the recommendation becomes A
+  alone.
+- **R2.** F199's own measurement (`research/measure_f199_cl58_survivorship.py`, its loader, its
+  seed 20261118, 5,000 draws) on three caches: AS_MEASURED; REUSED_OUT (A); RESTORED (AB: the
+  reused series out, each series that passed the date test in, under the member's ticker).
+  Reported per family at the decision delta: NOW minus PIT under each, and the move of RESTORED
+  against AS_MEASURED.
+- **The reading, fixed now, with F199's own bar and no new one.** If RESTORED moves no family's
+  NOW minus PIT by 0.10 or more in absolute value and changes no H1 reading: the ask is "confirm
+  R-CL917-1 as an engineering correction of the cache". If it does either: the ask is "the ruled
+  measurement moves; re-rule", with the figures.
+- AS_MEASURED must reproduce F199's record (`artifacts/f199_cl58_survivorship/run1.json`) within
+  1e-12, or the real-data arm is not read.
+
+### Step 4a, seeds and scope
+
+Fixed seeds 917 and 1411; one fresh seed, the run day as 20261120, run once after the fixed
+seeds. The gate's record is written once per seed set and never overwritten.
+
+Scenarios step 2 covers that the worlds do NOT: a symbol reused more than twice; a vendor series
+that is itself restated later (step 2, row 9); the 3 holes of break A-1. Each stays a stated
+limit of the ask.
