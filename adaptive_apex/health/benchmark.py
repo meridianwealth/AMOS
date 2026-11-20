@@ -2555,6 +2555,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruled order no test can reject being reversed (R-CL-12's first dial
     # crossed)
     "CL-959": "K01",
+    # a fold closing an item's last carrier leaves the register item open and
+    # unowned (LF13.09 3 -> 11)
+    "CL-961": "K15",
+    # basket_lane joins dates outside series_clock (60 weekend stamps of 321),
+    # latent
+    "CL-962": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
