@@ -58,6 +58,13 @@ blocked by something they never name — 20 of 61 when this was written. Those
 are undeclared dependencies, and the honest position is that the order cannot
 see them.
 
+**It NAMES a declared cycle and does not resolve one** (F242 / CL-902,
+2026-11-20). Rows whose `Blocked on` cells name each other cannot each come
+after their blocker. `declared_cycles` finds every such knot among the live
+rows; the plan and `--write` print it and `--check` reads 1 on it, column
+current or not. The order the knotted rows carry is unchanged and arbitrary.
+The fix is a reworded cell, which is the register's, never this tool's.
+
 HOW `--write` TOUCHES THE SHARED REGISTER (CL-151, addendum of 2026-10-08)
 ==========================================================================
 The register is written by several sessions at once, so `--write` changes the
@@ -233,6 +240,108 @@ def ready(row: Row, live_blockers) -> bool:
     return row.startable or not live_blockers.get(row.seq)
 
 
+class Cycle(collections.namedtuple("Cycle", "path members")):
+    """One knot of live rows that wait on each other (F242 / CL-902).
+
+    `path` is the shortest loop through the knot's first `Seq`, in waits-on
+    order and without the closing repeat: `["L28", "L32"]` reads "L28 waits on
+    L32, which waits on L28". `members` is every row of the knot, sorted; it
+    is longer than `path` when the knot holds more than one loop.
+    """
+    __slots__ = ()
+
+
+def declared_cycles(rows) -> list:
+    """Every DECLARED cycle among the live rows, first `Seq` first.
+
+    A cycle is a set of live rows each of which can reach the others through
+    the rows their `Blocked on` cells name. No order puts every one of them
+    after its blocker, so the order such rows get is ARBITRARY, and this is
+    the one place that says so. It reads `analyse`'s live blockers, the same
+    set the order test reads, so it holds for a cell that opens with a
+    not-blocked literal too: that was the L28 and L32 pair of 2026-11-20,
+    which `ready` let into the frontier and the sort key split with no word.
+
+    Tarjan's strongly connected components (1972), iterative so a long chain
+    cannot exhaust the stack; every traversal is in `Seq` order, so the same
+    register always names the same cycles.
+    """
+    _by_seq, _blockers, live_blockers, _u = analyse(rows)
+    live = sorted(r.seq for r in rows if not r.settled)
+    edges = {s: sorted(live_blockers.get(s, ())) for s in live}
+    index, low, on_stack, stack, knots = {}, {}, set(), [], []
+    for root in live:
+        if root in index:
+            continue
+        work = [(root, iter(edges[root]))]
+        index[root] = low[root] = len(index)
+        stack.append(root)
+        on_stack.add(root)
+        while work:
+            node, it = work[-1]
+            for nxt in it:
+                if nxt not in index:
+                    index[nxt] = low[nxt] = len(index)
+                    stack.append(nxt)
+                    on_stack.add(nxt)
+                    work.append((nxt, iter(edges[nxt])))
+                    break
+                if nxt in on_stack:
+                    low[node] = min(low[node], index[nxt])
+            else:
+                work.pop()
+                if work:
+                    parent = work[-1][0]
+                    low[parent] = min(low[parent], low[node])
+                if low[node] == index[node]:
+                    knot = []
+                    while True:
+                        top = stack.pop()
+                        on_stack.discard(top)
+                        knot.append(top)
+                        if top == node:
+                            break
+                    if len(knot) > 1:
+                        knots.append(sorted(knot))
+    out = []
+    for members in sorted(knots):
+        inside, first = set(members), members[0]
+        # The shortest loop back to the knot's first row, breadth first.
+        came, queue, path = {first: None}, collections.deque([first]), None
+        while queue and path is None:
+            node = queue.popleft()
+            for nxt in edges[node]:
+                if nxt == first:
+                    path = [node]
+                    while came[path[-1]] is not None:
+                        path.append(came[path[-1]])
+                    path.reverse()
+                    break
+                if nxt in inside and nxt not in came:
+                    came[nxt] = node
+                    queue.append(nxt)
+        out.append(Cycle(path, members))
+    return out
+
+
+def cycle_lines(cycles) -> list:
+    """What a reader is told about the declared cycles; `[]` when none."""
+    if not cycles:
+        return []
+    out = [f"CYCLE: {len(cycles)} declared cycle(s) among the live rows. No "
+           "order can put each of these rows after the row it waits on, so "
+           "the order they carry is arbitrary:"]
+    for c in cycles:
+        out.append("   " + " -> ".join(c.path + c.path[:1]))
+        extra = [s for s in c.members if s not in c.path]
+        if extra:
+            out.append(f"      the same knot also holds {', '.join(extra)}")
+    out.append("Each arrow reads \"waits on\". The fix is in the REGISTER, "
+               "not here: reword one `Blocked on` cell so it stops naming "
+               "the other row, or settle one of the rows.")
+    return out
+
+
 def plan(rows):
     """The compounding order over the LIVE rows. Deterministic."""
     by_seq, _blockers, live_blockers, unblocks = analyse(rows)
@@ -244,9 +353,15 @@ def plan(rows):
                     if ready(r, live_blockers)
                     or not (live_blockers[r.seq] - emitted)]
         if not frontier:
-            # Everything left is held by something outside the declared graph.
-            # Emitting them in Seq order is honest: the tool cannot see what
-            # holds them, and pretending to an order would be a false claim.
+            # Corrected 2026-11-20 (F242 / CL-902). This comment used to say
+            # everything left "is held by something outside the declared
+            # graph". That was never so: a row held by something it does not
+            # name has NO declared blocker and is ready. An empty frontier
+            # means every remaining row waits on another remaining row, which
+            # in a finite graph is a DECLARED CYCLE. No order satisfies it,
+            # so the first row by Seq is emitted to break it, and
+            # `declared_cycles` is what names it, on the plan, on --check and
+            # on --write. The break itself is unchanged.
             frontier = sorted(remaining, key=lambda r: r.seq)[:1]
 
         def key(r):
@@ -398,6 +513,7 @@ def write_column(path: pathlib.Path = DEFAULT_REGISTER, *,
             new_text, changed = plan_write(text)
             if not changed:
                 print("Order column current: nothing written")
+                _say_cycles(text)
                 return 0
             body = new_text.encode("utf-8")
             if _between is not None:
@@ -417,7 +533,18 @@ def write_column(path: pathlib.Path = DEFAULT_REGISTER, *,
           f"({', '.join(changed[:12])}{' ...' if len(changed) > 12 else ''}); "
           f"{same} of {len(split_lines(text))} lines byte-identical; endings "
           f"kept (CRLF {eols['\r\n']}, LF {eols['\n']})")
+    _say_cycles(new_text)
     return 0
+
+
+def _say_cycles(text: str) -> None:
+    """Print the declared cycles of a register's text. `--write` is NOT
+    refused on one: the column it writes is still the computed order, and a
+    refusal would leave the register stale as well as knotted. `--check` is
+    where a cycle reads red."""
+    rows = _parse_lines([b for b, _e in split_lines(text)])[2]
+    for line in cycle_lines(declared_cycles(rows)):
+        print(line)
 
 
 def check_column(path: pathlib.Path = DEFAULT_REGISTER) -> int:
@@ -434,6 +561,15 @@ def check_column(path: pathlib.Path = DEFAULT_REGISTER) -> int:
         for seq, got, exp in bad[:12]:
             print(f"   {seq:6s} written {got!r}  computed {exp!r}")
         print("\nThe column is GENERATED. Re-run --write; never hand-edit it.")
+    # F242 / CL-902: a declared cycle reads RED here even when the column is
+    # current. The order test is already red on one (some row of a cycle must
+    # precede its blocker), and before this it was the only signal, with a
+    # message that named a symptom. Now the two owners agree and this one
+    # names the rows.
+    knots = cycle_lines(declared_cycles(rows))
+    if knots:
+        print(("\n" if bad else "") + "\n".join(knots))
+    if bad or knots:
         return 1
     print(f"OK: all {len(rows)} rows match the computed order")
     return 0
@@ -474,6 +610,8 @@ def report_plan(path: pathlib.Path = DEFAULT_REGISTER, limit=25) -> int:
     print(f"THE COMPOUNDING ORDER — {len(order)} live, {done} done, "
           f"{len(rows)} total")
     print("=" * 72)
+    for line in cycle_lines(declared_cycles(rows)):
+        print(line)
     last = None
     for i, r in enumerate(order[:limit], start=1):
         if r.get("Workstream") != last:
