@@ -2550,6 +2550,15 @@ CLUSTERS = (
         tier=2,
         note="moved out of F119-S28-RELEASE-FLOW on 2026-11-20 by A10 at amos-assistant's word, so F119 can close while CL-872's close waits on Hussain (ledger addendum 1392, research/R-CL872-moved-refusal-under-the-turn.md); left unheld (pooled); nothing to build unless he rules otherwise DECLINED PROPOSALS at intake — F232-COMMIT-STARVATION: F232 built the turn that orders route landings; this row is the refusal measured before that turn existed, and its open question is only whether the turn closes it; F119-S28-RELEASE-FLOW: F119 is how a worktree session lands; its other rows are done, and this row waits on a ruling, not a build.",
     ),
+    Cluster(
+        key="F254-DATA-GATE-TURNOVER-PRIOR",
+        mechanism="the data gate's a-priori turnover (prepare_instrument's min(TURNOVER.values()), the kk-queue and first-pass gate calls, drill_real's mirror) is a table in position flips read as completed round trips per bar; a round-trip prior needs a ruled figure",
+        rows=("937",),
+        founded_on=("937",),
+        files=("scripts/loop_background.py", "adaptive_apex/research/data_gate.py", "scripts/loop_kk_queue.py", "scripts/loop_first_pass.py", "adaptive_apex/health/drill_real.py"),
+        tier=3,
+        note="split from F240 / CL-895 by A4 on 2026-11-20 at the F240 build: F240 closes on the callers it built; this row waits on R-CL895-1 (the prior's basis: a measured completed-trip table on the Phase 1 basket, or the instrument's own measured minimum); pooled DECLINED PROPOSALS at intake — F240-PILOT-UNIT-OTHER-CALLERS: F240 is the per-cell callers, each measuring its own positions with no new figure; this is an instrument-level prior read before any rule runs, which needs a ruled figure, and F240 closes on what it built; F62-BOUNDARY-OWNER-CALLERS: F62 is who owns the holdout boundary in the callers; this is the unit of the data gate's turnover prior, not the boundary; F70-DATA-GAP-OPEN-ITEMS: F70 is data gaps raised as open items; this is a unit error in the gate's own estimate, which no fetch closes.",
+    ),
 )
 
 

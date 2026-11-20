@@ -2479,6 +2479,8 @@ FAULT_CLASS: Dict[str, str] = {
     # session-hours in 6.69 days, 243 overnight); the hands-off launcher is a
     # design to be ruled
     "CL-935": "K00:design",
+    # data gate turnover prior in flips (CL-895 split, F240)
+    "CL-937": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
