@@ -593,7 +593,7 @@ Otherwise the slot count returns to two, and the result is recorded as the measu
 ## 13. Step 4, cycle 2 — results of the gate's plants (pre-registration 6f9926cb, gate 5260bf91)
 
 One run, `--plants`, seeds 946 and 20261120 (fixed), 1,000 worlds each, every run counted. Its pool was the record's
-12 stamped verify-phase times, read 2026-11-20 ~16:30Z (0.13 to 1.29 h). **PASS on both seeds.**
+12 stamped verify-phase times, read 2026-11-20 ~~~16:30Z~~ *(corrected 2026-11-20 by A13: the run was at about 15:20Z, read from the shell's own `date -u` at 15:37Z just after; the earlier time was a guess)* (0.13 to 1.29 h). **PASS on both seeds.**
 
 | Seed | RED (true R 1.8) adopted | GREEN (true R 1.0) adopted | RED-stop (true R 2.5) stopped by run 20 |
 |---|---|---|---|

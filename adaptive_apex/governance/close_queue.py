@@ -51,6 +51,40 @@ RUNNER_LOCK_REL = "data/governance/close_queue.runner.lock"
 #: How many closes run at once. `scripts/mc_cl572_close_queue.py`'s pre-registered rule chose 2 at two gate slots and
 #: reads 1 at four; this stays 2 as a stated override, research/R-F140-close-cost.md section 5.
 CLOSE_SLOTS = 2
+
+# ------------------------------------------------------------------ F257 / CL-946: trial E (PROVISIONAL)
+#: THE GAP (R3). The queue's service rate is below its arrival rate (CL-946; 115 waiting on 2026-11-20), and the one
+#: lever the research left is a third slot, whose cost on this machine nothing on the record can measure: 90 of 92
+#: runs overlapped another, and no started row said how many ran beside it. Trial E runs TRIAL_SLOTS closes at once
+#: for a bounded period and TAGS every start with `concurrent`, so the slowdown becomes a measurement.
+#: WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE: the trial cannot overrun. The runner returns to CLOSE_SLOTS by
+#: itself at TRIAL_RUNS three-wide starts or at TRIAL_ENDS, and at once on a recorded `trial_stopped` row (the
+#: pre-registered stopping rule, read by `scripts/mc_cl946_slot_trial.py`), with no edit and no restart.
+#: PROVISIONAL R-CL946-2, built under Hussain's direction of 2026-11-20 (ledger 0766b79b); he reviews it after.
+#: Pre-registered in research/R-CL946-close-queue-backlog.md section 12 (6f9926cb): 40 runs or 4 days.
+TRIAL_SLOTS = 3
+#: Chosen a priori in the pre-registration: Kalibera and Jones's starting count of "say 30", plus 10 for deaths.
+TRIAL_RUNS = 40
+#: Four days from the build day (2026-11-20 ~16:00Z), the pre-registered cap; fixed as a literal so the end is
+#: the same whenever the runner adopts the code (a later adoption shortens the trial and never lengthens it).
+TRIAL_ENDS = "2026-11-24T16:00:00Z"
+TRIAL_STOPPED = "trial_stopped"
+
+
+def slots(rows: Iterable[dict], now_t: str) -> int:
+    """How many closes may run now: TRIAL_SLOTS inside trial E, CLOSE_SLOTS otherwise. `now_t` is the record's
+    time form, passed in (S8)."""
+    rows = list(rows)
+    if now_t >= TRIAL_ENDS or any(r.get("event") == TRIAL_STOPPED for r in rows):
+        return CLOSE_SLOTS
+    wide = sum(1 for r in rows if r.get("event") == "started" and r.get("concurrent") == TRIAL_SLOTS)
+    return CLOSE_SLOTS if wide >= TRIAL_RUNS else TRIAL_SLOTS
+
+
+def stop_trial(path, *, by: str, why: str, now: str) -> dict:
+    """Record that trial E's stopping rule fired (or that it was ended by a person): the runner reads it at its next
+    pass and takes CLOSE_SLOTS. Not a job: `fold` skips it."""
+    return write(path, {"event": TRIAL_STOPPED, "by": by, "why": why, "t": now})
 #: A close that dies with no verdict runs at most this many times. Chosen a priori: one restart and one
 #: more covers a machine stop during a retry; a third death says the close itself is what is dying.
 #: Since CL-861 a run a machine stop ended (`MACHINE_STOP`) is not counted here at all; the value is unchanged.
@@ -324,7 +358,7 @@ def _machine_stop(job: Job, boot_time: Optional[float]) -> Optional[str]:
 
 
 def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
-         read_output: Callable[[Job], str], now: Callable[[], str], cap: int = CLOSE_SLOTS,
+         read_output: Callable[[Job], str], now: Callable[[], str], cap: Optional[int] = None,
          cleanup: Optional[Callable[[Job], None]] = None, boot_time: Optional[float] = None) -> List[Job]:
     """One pass of the runner: settle every RUNNING close whose process has gone, then start
     the oldest QUEUED ones up to `cap`. Returns the jobs still active. `cleanup` removes a settled
@@ -344,12 +378,15 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
             write(path, row)
             if cleanup is not None and j.tree:
                 cleanup(j)
-    jobs = fold(read(path))
+    rows = read(path)
+    jobs = fold(rows)
+    if cap is None:
+        cap = slots(rows, now())          # F257 / CL-946: trial E, bounded by itself
     running = sum(j.state == RUNNING for j in jobs.values())
     for j in sorted((x for x in jobs.values() if x.state == QUEUED), key=lambda x: x.submitted):
         if running >= cap:
             break
-        write(path, {"event": "started", "id": j.id, **start(j), "t": now()})
+        write(path, {"event": "started", "id": j.id, **start(j), "concurrent": running + 1, "t": now()})
         running += 1
     return [j for j in fold(read(path)).values() if j.state in ACTIVE]
 

@@ -4,6 +4,7 @@ r"""Submit a hand-off close and be free: it runs detached, and its result waits 
     py -3.14 tools/close_queue.py status [--session ID]                            # what is waiting, running, done
     py -3.14 tools/close_queue.py report [--ack --by NAME]                         # finished, not yet relayed
     py -3.14 tools/close_queue.py cancel JOB --by NAME --why TEXT                  # a queued close only
+    py -3.14 tools/close_queue.py trial-stop --by NAME --why TEXT                  # end trial E (F257 / CL-946)
     py -3.14 tools/close_queue.py wait --by NAME                                   # block until one finishes
 
 THE RUNNER'S OWN CODE (F140 / CL-608). The runner always launches from the MAIN tree (`live_root`), never from the
@@ -705,6 +706,18 @@ def cmd_cancel(a) -> int:
     return 0
 
 
+def cmd_trial_stop(a) -> int:
+    """F257 / CL-946: record that trial E ends now (its stopping rule fired, or a person ended it); the runner takes
+    CLOSE_SLOTS at its next pass. Refuses a second stop, so the record holds one."""
+    path = _live() / CQ.RECORD_REL
+    if any(r.get("event") == CQ.TRIAL_STOPPED for r in CQ.read(path)):
+        print("REFUSED: trial E is already stopped on the record")
+        return 1
+    CQ.stop_trial(path, by=a.by, why=a.why, now=_now())
+    print(f"TRIAL STOPPED: the runner takes {CQ.CLOSE_SLOTS} slots at its next pass")
+    return 0
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -725,12 +738,15 @@ def main(argv=None) -> int:
     c.add_argument("job")
     c.add_argument("--by", required=True)
     c.add_argument("--why", required=True)
+    ts = sub.add_parser("trial-stop", help="F257 / CL-946: end trial E now (its stopping rule fired)")
+    ts.add_argument("--by", required=True)
+    ts.add_argument("--why", required=True)
     w = sub.add_parser("wait", help="block until a close finishes; run it in the background")
     w.add_argument("--by", required=True)
     sub.add_parser("run", help="the detached runner; a command starts it, not a person")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    return {"submit": cmd_submit, "status": cmd_status, "report": cmd_report, "cancel": cmd_cancel,
+    return {"submit": cmd_submit, "status": cmd_status, "report": cmd_report, "cancel": cmd_cancel, "trial-stop": cmd_trial_stop,
             "wait": cmd_wait, "run": lambda _a: run_runner()}[a.cmd](a)
 
 
