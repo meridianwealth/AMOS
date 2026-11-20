@@ -1,0 +1,436 @@
+{
+ "K1": true,
+ "K2": {
+  "ambers": [
+   {
+    "deadline": 3.7071827691534396,
+    "i": 7,
+    "spacing": 3.999192
+   },
+   {
+    "deadline": 3.709322645238095,
+    "i": 25,
+    "spacing": 3.99385
+   }
+  ],
+  "n": 29
+ },
+ "K3_finding": {
+  "deadline_pinned": 4.284475682586207,
+  "deadline_with_48d": 10.048740648505749,
+  "limit": 14.0,
+  "verdict": "GREEN"
+ },
+ "K4": true,
+ "P2": true,
+ "P5": true,
+ "fault": "CL-780",
+ "gate": "mc_cl780_regime_stall_r2",
+ "once": {
+  "P2": {
+   "plant": {
+    "file_touched": true,
+    "first_written": true,
+    "second_unchanged": true
+   },
+   "twin": {
+    "file_touched": false,
+    "first_written": true,
+    "second_unchanged": true
+   },
+   "verdict": "RED"
+  },
+  "P3": {
+   "deadline_pinned": 4.284475682586207,
+   "deadline_with_48d": 10.048740648505749,
+   "limit": 14.0,
+   "verdict": "GREEN"
+  },
+  "P4": {
+   "plant": {
+    "missing": 78,
+    "stale": true
+   },
+   "twin": {
+    "missing": 1,
+    "stale": false
+   },
+   "verdict": "RED"
+  },
+  "P5": {
+   "calls": [
+    [
+     [
+      "BTC-USD"
+     ],
+     "2026-11-20"
+    ]
+   ],
+   "verdict": "RED"
+  }
+ },
+ "prereg": "32e41bcd",
+ "recorded_on": "2026-11-20",
+ "seeds": [
+  780,
+  20261120,
+  61120
+ ],
+ "stable_across_seeds": true,
+ "worlds": {
+  "20261120": {
+   "P1": {
+    "first_amber": 5,
+    "first_past_deadline": 5,
+    "first_red": 7,
+    "plant": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 1.425,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 2.498,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 3.281,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 4.204,
+       "day": 4,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 5.133,
+       "day": 5,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 6.102,
+       "day": 6,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 7.92,
+       "day": 7,
+       "outcome": "RED"
+      },
+      {
+       "age": 8.128,
+       "day": 8,
+       "outcome": "RED"
+      },
+      {
+       "age": 9.121,
+       "day": 9,
+       "outcome": "RED"
+      },
+      {
+       "age": 10.208,
+       "day": 10,
+       "outcome": "RED"
+      }
+     ]
+    },
+    "twin": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 0.1,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 4,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 5,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 6,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 7,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 8,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 9,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 10,
+       "outcome": "GREEN"
+      }
+     ]
+    },
+    "verdict": "RED"
+   }
+  },
+  "61120": {
+   "P1": {
+    "first_amber": 4,
+    "first_past_deadline": 4,
+    "first_red": 6,
+    "plant": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 1.307,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 2.052,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 3.378,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 4.439,
+       "day": 4,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 5.037,
+       "day": 5,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 6.038,
+       "day": 6,
+       "outcome": "RED"
+      },
+      {
+       "age": 7.657,
+       "day": 7,
+       "outcome": "RED"
+      },
+      {
+       "age": 8.621,
+       "day": 8,
+       "outcome": "RED"
+      },
+      {
+       "age": 9.001,
+       "day": 9,
+       "outcome": "RED"
+      },
+      {
+       "age": 10.447,
+       "day": 10,
+       "outcome": "RED"
+      }
+     ]
+    },
+    "twin": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 0.1,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 4,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 5,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 6,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 7,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 8,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 9,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 10,
+       "outcome": "GREEN"
+      }
+     ]
+    },
+    "verdict": "RED"
+   }
+  },
+  "780": {
+   "P1": {
+    "first_amber": 4,
+    "first_past_deadline": 4,
+    "first_red": 6,
+    "plant": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 1.193,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 2.773,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 3.802,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 4.928,
+       "day": 4,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 5.176,
+       "day": 5,
+       "outcome": "AMBER"
+      },
+      {
+       "age": 6.811,
+       "day": 6,
+       "outcome": "RED"
+      },
+      {
+       "age": 7.901,
+       "day": 7,
+       "outcome": "RED"
+      },
+      {
+       "age": 8.395,
+       "day": 8,
+       "outcome": "RED"
+      },
+      {
+       "age": 9.57,
+       "day": 9,
+       "outcome": "RED"
+      },
+      {
+       "age": 10.064,
+       "day": 10,
+       "outcome": "RED"
+      }
+     ]
+    },
+    "twin": {
+     "deadline": 4.284475682586207,
+     "looks": [
+      {
+       "age": 0.1,
+       "day": 1,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 2,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 3,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 4,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 5,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 6,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 7,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 8,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 9,
+       "outcome": "GREEN"
+      },
+      {
+       "age": 0.1,
+       "day": 10,
+       "outcome": "GREEN"
+      }
+     ]
+    },
+    "verdict": "RED"
+   }
+  }
+ }
+}

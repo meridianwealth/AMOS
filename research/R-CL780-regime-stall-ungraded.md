@@ -421,3 +421,54 @@ committed alone after this amendment. It is identical except for `component_no` 
 value `scripts/mc_alive_spacing.py` uses for a simulated store, and the record path
 `artifacts/mc_cl780_regime_stall_r2.json`. Every plant, twin, seed, input, criterion and
 prediction of §11 stands unchanged.
+
+## 13. Step 4 — results
+
+The run is scored against the pre-registration at **32e41bcd** (§11), as amended at
+**033048e7** (§12). Gate `scripts/mc_cl780_regime_stall_r2.py`, committed alone at
+ff3ea8d6. Run `--recorded-on 2026-11-20 --write`, exit 0. Seeds 780, 20261120 and 61120
+(the fresh seed). Record `artifacts/mc_cl780_regime_stall_r2.json`. Verdicts were stable
+across seeds.
+
+| Criterion | Result | Prediction | Scored |
+|---|---|---|---|
+| **K1** (P1, planted panel stall) | Deadline 4.284 d. The first look past it is AMBER at day 4 (seeds 780 and 61120) or day 5 (seed 20261120), and RED two looks later (day 6 / 7). The twin is GREEN at every look. | AMBER day 5, RED day 7 | **PASS**. The day was predicted one early for the two seeds whose look hour put day 4 past 4.284 d; the criterion (AMBER at the first look past the deadline, RED by the third) holds on every seed. |
+| **P2** (unchanged refresh) | The plant moved the file; the shipped twin left bytes and mtime_ns untouched and returned `unchanged` | plant RED, twin GREEN | **PASS** |
+| **K3** (one 48-day spacing) | The deadline widens from 4.284 d to **10.049 d** | about 9-10 d, below 14 | **GREEN** (below 14). Slightly above the predicted band. |
+| **K4** (stale seed sidecar) | stale under the plant, not stale under the twin | as designed | **PASS** |
+| **P5** (seed reader) | `regime_proposals.load_series` was called by `read_daily` with no loader | called | **PASS** |
+| **K2** (replay, leave one out) | **2 of 29 AMBER**: spacing 7 (3.999 d against 3.707 d) and spacing 25 (3.994 d against 3.709 d) | 0 | **PREDICTION FAILED** |
+
+### 13.1 What the results say
+
+- **(b) B3 holds.** ALIVE catches a stalled panel on the shipped path within 4-5 daily
+  looks and turns RED two looks later (K1). Its one assumption, that an unchanged refresh
+  leaves the panel unwritten, is now planted (P2).
+- **(c) C3 holds.** A 78-day-stale seed series reads stale through the shipped assessor
+  (K4), and the regime loop's seed reads that graded path (P5).
+- **Findings about ALIVE.** Both were pre-registered as informing ALIVE's owner, not as
+  moving CL-780.
+  - **K2:** each 4-day spacing, which is a holiday weekend's shape, reads AMBER when the
+    baseline does not already hold one. The pinned deadline sits at 4.28 only because the
+    two 4-day spacings are in it. This supports S8 (**A**) against S9 (B): XmR limits
+    false-alarm on calendar-structured spacings. The Thanksgiving prediction (§4.2) tests
+    it on the live receipts.
+  - **K3:** after one long stall closes, the deadline is 10.05 days, so for a while a
+    second stall goes unflagged for about ten days instead of about four.
+  - Neither is a confirmed defect in a live receipt yet. Both are carried as a candidate
+    door row for ALIVE's calendar-blindness, to be logged if the Thanksgiving receipts
+    show the AMBER (R4 clause (b): a prediction is not a measurement).
+- **The recommendation stands.** (b) B3 and (c) C3, each to be recorded DONE-SINCE with
+  this gate and a test pinning P1, P2, P4 and P5. (d) D1, which is the ask.
+
+### 13.2 Disclosed
+
+The first gate file (bcb352d6) crashed before any verdict (§12). It is superseded and cited
+for nothing.
+
+**Agreement:** the three legs agree on (b) and (c): the code (ALIVE and HC.freshness
+grade the conditions), the store measurements (§4) and the gate (K1, P2, K4, P5). They
+DISAGREE on ALIVE's false-alarm behaviour: addendum 501's simulation measured 0.00 false
+alarms per 100 healthy nights on a daily writer, while K2's replay of this store's real
+calendar-shaped spacings raises 2 of 29, and S8 sides with K2. That disagreement belongs
+to ALIVE and is not resolved here.
