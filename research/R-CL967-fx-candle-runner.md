@@ -5,7 +5,7 @@ logged from CL-962's step 1). The row needs no ruling, but its fix chooses how a
 scheduled, which this estate has treated as a reviewable choice before (R-CL858-1), so the four
 steps are run and the choice is brought, not assumed.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Step 1 — route, and each option broken alone on our stores
 
@@ -48,3 +48,25 @@ second on its own and needs no new fetch, no new daemon and nobody's act. (a), (
 the first, and each is a scheduling choice for a store with eight pairs and no reader yet;
 CL-962's own build is where a reader arrives, and the cadence it needs is that build's input.
 Steps 2 to 4 follow.
+
+## Step 2 — the sources, read at each break
+
+Read 2026-11-20 by a research leg. NOT USED: ISO/IEC 25012 (HTTP 403), the DAMA DMBOK (not
+opened), Chengalur-Smith, Ballou and Pazer 1999 (not opened). Row 4 was read at its abstract only
+and is marked so.
+
+| Grade | # | Source (and what its publisher sells) | What it says | Bears on |
+|---|---|---|---|---|
+| A | 1 | Wang and Strong, "Beyond Accuracy: What Data Quality Means to Data Consumers", J. Management Information Systems 12(4), 1996, MIT full text (peer-reviewed; replication not checked in this run) | *"TIMELINESS: The extent to which the age of the data is appropriate for the task at hand."* and *"ultimately it is the consumer who will judge whether or not a product is fit for use"* | (d): the age is the consumer's to judge, so the reader must be told it |
+| B | 2 | Google, The Site Reliability Workbook, "Data Processing Pipelines", sre.google/workbook/data-processing. Google sells cloud | *"The oldest data is no older than Y."* and *"Stale data is almost always better than incorrect data."* | a freshness bound needs a running pipeline to meet it: (a), (b), (c) |
+| B | 3 | Google, The Site Reliability Workbook, "Implementing SLOs". Google sells cloud | *"Make all clients of the league table check the watermark when they request fresh data"* | (d): the watermark is read on every request |
+| C | 4 | **Contrary.** Fisher, Chengalur-Smith and Ballou, Information Systems Research 14(2), 2003, ABSTRACT only, so NOT USED for a decision | *"Doing so would be worthwhile only if DQI is used and affects the decision made."* | a stated age helps only if a reader acts on it: (d) alone may go unread |
+
+### Step 2, what the sources do to step 1's breaks
+
+- **(d) is what the consumer-side literature asks for** (rows 1 and 3): tell the reader the age
+  and let the reader judge it for its task.
+- **Break d-1 stands and is sharpened by row 4:** a label nobody reads changes nothing. So (d)
+  must hand the age to the reader in the value it reads, not in a log line.
+- **(a), (b), (c) need an owner and a bound** (row 2), and the bound is the reader's need, which
+  does not exist yet: the store's first reader is CL-962's unbuilt build.
