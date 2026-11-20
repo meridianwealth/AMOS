@@ -512,3 +512,58 @@ p0 and the size of a true edge are chosen, not measured. The pooled test's reach
 simulation can show that a recommendation fails under these worlds. It cannot show that the worlds
 are ours. Two own-experiments remain for the log, both grade E: whether families ruled first retain
 more out of sample, and how the SPA's p-value behaves on thousands of collinear rule variants.
+
+## 17. Results, as registered
+
+Gate `scripts/mc_cl910_registration_options.py`, committed alone at 55f8d03c (blob f75146c2) after
+the pre-registration 4e7372ee and before any world was drawn. Not edited since. Run 2026-11-20 on
+seeds 243 and 910 (fixed) and 20261120 (fresh). Records, each published once through
+`gate_report.write_record`: `artifacts/cl910_options/gate_fixed_seeds.json`,
+`gate_fresh_seed_20261120.json`, `gate_plant_independence.json`, `gate_plant_hindsight.json` and
+`gate_plant_shuffle.json`. **The gate exits FAIL on every seed. Two invariants fail and six hold.**
+
+| Id | Invariant | Bar | Seed 243 | Seed 910 | Fresh 20261120 | Verdict |
+|---|---|---|---|---|---|---|
+| I1 | 5b-kN promotes almost no true edge | at most 0.05 | 0.131 | 0.132 | 0.132 | **FAILS** |
+| I2 | pooled test's level with no true edge (worst cell) | at most 0.0646 | 0.049 | 0.056 | 0.054 | holds |
+| I3 | 5i+5h minus 5b-kN, share of true edges past creation (p0 0.10; 0.30) | at least 0.30 | 0.73; 0.81 | 0.74; 0.81 | 0.74; 0.81 | holds |
+| I4 | a book with no true edge: 5a promotes it always, 5i+5h as I2 | as I2 | 0.049 | 0.056 | 0.054 | holds |
+| I5 | 5g promotes true edges of 1 x SESOI, horizon 5 | below 0.50 | 0.315 | 0.315 | 0.313 | holds |
+| I6 | lowest ratio third minus highest, share true | at least 0.10 | 0.200 | 0.199 | 0.202 | holds |
+| I7 | true edges past the 0.05 bar that also clear the Bonferroni z at 7,188 | below 0.20 | 0.386 | 0.384 | 0.387 | **FAILS** |
+| I8 | UNDATED read as not ex ante mislabels fewer (6.15 against 9.85 of 16) | at least 2 fewer | 3.69 | 3.69 | 3.69 | holds |
+
+**The plants.**
+
+- `--plant-independence`: I2 (and I4, the same figure) turns RED on both fixed seeds, the pooled test promoting a no-edge book in up to 0.36 of worlds. The invariant sees its fault.
+- `--plant-shuffle`: I6 turns RED on both, the gap falling to 0.002 and 0.001. The invariant sees its fault.
+- `--plant-hindsight`: I1 moves from 0.13 to 0.265. **As a proof it is void**, because I1 is already RED with no plant. It shows the figure moves the right way and nothing more.
+
+**The figures reported whichever way they went** (seed 243; the other two seeds agree to the second decimal):
+
+- **R1, nulls inside a promoted book.** 0.56 at p0 0.05, 0.39 at p0 0.10 and 0.14 at p0 0.30 (TIED, rho 0.416, horizon 5). The pooled test promotes its null members with the true ones, as expected. At a tenth of candidates true, four in ten of what it promotes has no edge.
+- **R2, the INDEPENDENT worlds.** The ratio's gap falls to 0.00 to 0.01, and the bare detectable effect's is 0.02 to 0.04. Neither orders passes there. **1f's value rests wholly on the assumption that edges scale with the SESOI.**
+- **R3, a label at one hypothesis.** 5b-k1 promotes 0.33 of all true edges in the TIED worlds and 0.20 in the INDEPENDENT ones.
+- **R4, every cell.** 5i+5h promotes 0.78, 0.92 and 0.99 of true edges at horizons 3, 5 and 10 (rho 0.416, TIED, p0 0.10); at rho 0.704, 0.61, 0.78 and 0.95. In the INDEPENDENT worlds the bar cell reads 0.68, and at p0 0.05 it reads 0.72. 5g promotes 0.20, 0.32 and 0.50 of true edges of 1 x SESOI at horizons 3, 5 and 10: at ten years it sits on I5's bar.
+- **R5, who carries the book** (the eleven measured strategies, rho 0.416, horizons 3, 5, 10). All eleven true: 0.64, 0.85, 0.98. Only the two strongest true: 0.23, 0.30, 0.47. Only the weakest five true: 0.10, 0.15, 0.18. None true: 0.05.
+- **Beside I7.** With the one-sided z the share is 0.41; at the pool's 237,064 rows it is 0.30.
+
+### What the two failures do, as pre-registered
+
+**I7 fails, so the recommendation for R-CL99-3 changes.** The pre-registration says: *"3b is usable as
+a hurdle and 3d's 'never applied' is wrong."* In these worlds the Bonferroni z at the count still
+passes almost four in ten of the true edges the 0.05 level passes, because the holdout windows are
+long (median 8.9 years) and a funded edge is large. Section 14 called the z *"an upper bound"* that is
+*"recorded and never applied"*. The first half stands on the sources. The second half was this note's
+own claim and the simulation refutes it. Revised in section 19.
+
+**I1 fails, so R-CL99-5 is re-opened from section 5.** The pre-registration says: *"Step 1's reading of
+5b is wrong."* Refusing every batch that is not CONFIRMATORY does not close the book in these worlds:
+13% of true edges are promoted even at a count of 500, and a third at one hypothesis. The cause is the
+pairing of inputs. Step 1 read power for the T2 strategies over T2's planned forward years (1.4 to 19),
+and for the passes at class medians. The simulation pairs T2's own SESOIs with the creation holdout
+windows, which are far longer. Whether that pairing is ours is a question for the stores, and it is
+measured next, in its own commit, before any recommendation is revised.
+
+**I6 holds and R2 qualifies it.** The ratio orders passes only if edges scale with the SESOI. That is
+carried into the recommendation as a stated condition.
