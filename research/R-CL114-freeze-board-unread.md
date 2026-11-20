@@ -1038,3 +1038,62 @@ stepping empties quarantine of meaning; stepping on a documented change has no
 record to read; and the H12 gate as shipped passes most detectors.
 
 *Dated note, 2026-11-20 (session A14), under STEP 4 RESULTS: these results answer the pre-registration committed at 4d3ce8c5 ("STEP 4 — PRE-REGISTRATION", above), in the order pre-registration 4d3ce8c5, gate alone 7d44bbc4, results 396bd9ae. The results section named the gate commit and did not name the pre-registration commit; this note supplies it. No figure, bar or verdict is changed.*
+
+# R-CL114-1 — BUILT, option (E) (session A14, 2026-11-20)
+
+**The ruling.** RATIFIED by Hussain, verbatim "the ones which are ready are
+ratified" (ledger 6d451fde, which lists CL-114 (E)). CL-914 is NOT ruled.
+
+**What was built, against the costs STEP 3b stated.**
+
+- *E1, the bar:* `authority.NOT_ELIGIBLE_FOR_RED` maps
+  `architecture.append_only` and `double_loop.reask` to `CL-914`.
+  `red_barred` is read FIRST by `SuiteRecord.eligible_for_red`, by
+  `SuiteRecord.effective_outcome` and by `authority_gate.effective_outcomes`,
+  so a barred suite's RED reads AMBER even at a RED_TRIGGER rung written into
+  the ladder file by hand. `tests/test_cl114_1_enrolment.py`
+  `test_the_bar_names_cl_914_and_emptying_it_needs_that_ruling` pins the map
+  and says it is retired only by the ruling it names.
+- *K2, K3, K4, the carry:* `false_alarms.carried_record` is a pure function of
+  the harness ledger (the checker's OWN run days) and the false-alarm ledger
+  (rows BY CHECKER, whatever their `suite`), replayed through the shipped
+  `record_run` and `record_false_alarm` before a date the caller passes.
+  `seed_carried`, called first in `apply_to_ladder` (the nightly's step 1),
+  seeds a carried suite drilled tonight that was never carried and has counted
+  nothing: on first enrolment, and again if the ladder file is lost.
+  `SuiteRecord.carried_from` records where the record came from.
+- *K1:* DOUBLE_LOOP enrols QUARANTINED, as the replay said.
+- *The drills:* `self_test.run_self_test` runs `drill_architecture` and
+  `drill_double_loop`; `false_alarms.SUITE_OF_CHECKER` maps both checkers,
+  so their future false alarms are charged to a suite.
+- *Retired deliberately:* `test_p1_is_switched_off_until_r_cl114_1_is_ruled`,
+  struck in place with a dated note.
+
+**Measured on this tree (derived from data, the live `data/health`, read-only,
+2026-11-20 ~14:40Z; scratch script run twice in one process).**
+`carried_record(..., before="2026-11-21")`: ARCHITECTURE 70 run days from
+2026-09-07, 2 false alarms, AMBER_ONLY; DOUBLE_LOOP 62 run days from
+2026-09-07, 3 false alarms, QUARANTINED; identical on the second run. This
+is the pre-registered I4 exactly. *E2, measured:* `drill_double_loop` 0.050 s
+(1 of 1), `drill_architecture` 0.0036 s (3 of 3). Not zero, and not material.
+
+**Plants on a HEAD copy (git archive of 1df8812c).** The four RED plants fail;
+the unbarred green twin passes. After the build: the new file 10 of 10, and
+the focused set 120 passed.
+
+**The pinned gate after the build, stated so nobody reads it as a
+regression.** `scripts/mc_cl114_1_enrolment.py` (blob 570c8acd, unchanged)
+re-run on seeds 1141 and 20261120 now prints FAIL: I1 and I4 hold, I6 holds
+(0.5385, 0.5538), and I2, I3 and I5 read 0. The gate drives the SHIPPED
+`eligible_for_red`, and the shipped ladder now bars both suites, so its (A'),
+(B') and (A0) arms can no longer be built from shipped code: every arm
+behaves as (E). The gate's verdict at 396bd9ae was a comparison of options
+before a choice. It is not a standing check, nothing re-runs it (grep), and
+it is not edited to accommodate the build (R3).
+
+**What the mechanism does that no check requires (R3).** It keeps the two
+checkers' record across a lost ladder file, and it bars a RED that a
+hand-edited rung would otherwise let act. Neither is in any scenario.
+
+**Left open:** CL-914 (F245), how a rung ever moves. Until then the bar is
+the whole protection: STEP 4's result 4 says the carry is the small part.

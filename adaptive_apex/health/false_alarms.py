@@ -51,7 +51,7 @@ import os
 from typing import Dict, Iterable, List, Optional, Sequence
 
 from . import HEALTH_DATA_DIR
-from .authority import STORM_BUDGET_PER_WEEK, AuthorityLadder
+from .authority import STORM_BUDGET_PER_WEEK, AuthorityLadder, SuiteRecord
 from .closure_chain import (RESOLVED_GREEN_DAYS, all_green, latest_orders, load_acts,
                             load_chain, question_days)
 from .ledger import CheckReceipt
@@ -69,18 +69,36 @@ SUITE_OF_CHECKER = {
     "CORRECT": "correct.mutation_drill",
     "GROUNDED": "grounded.deterministic",
     "PRODUCTIVE": "productive.charts",
+    # R-CL114-1 option E, RATIFIED 2026-11-20 (ledger 6d451fde): enrolled for
+    # the count and the drills, record carried in (CARRIED_SUITES), and
+    # barred from RED by authority.NOT_ELIGIBLE_FOR_RED until CL-914 is ruled.
+    "ARCHITECTURE": "architecture.append_only",
+    "DOUBLE_LOOP": "double_loop.reask",
 }
 
 #: I59 P1 (F201 / CL-114, 2026-11-19): the suites the two RED-filing checkers
 #: without one WOULD be graded under (drills `self_test.drill_architecture`
-#: and `drill_double_loop`). NOT CONSULTED by anything until R-CL114-1 is
+#: and `drill_double_loop`). ~~NOT CONSULTED by anything until R-CL114-1 is
 #: ruled: mapping DOUBLE_LOOP opens a path for its RED to freeze the creation
 #: loop after MIN_RUNS_FOR_RED clean runs. Today their false alarms are charged
-#: to suite null (3 and 2 on the record, 2026-11-19).
+#: to suite null (3 and 2 on the record, 2026-11-19).~~
+#: *(Struck 2026-11-20, session A14: R-CL114-1 was ruled (E). Both are now in
+#: SUITE_OF_CHECKER, and the path to a freeze is closed by the RED bar, not
+#: by leaving them unmapped. The name is kept because the pinned gate
+#: scripts/mc_cl114_1_enrolment.py imports it; it is no longer "pending".
+#: The record on 2026-11-20 is 2 false alarms for ARCHITECTURE and 3 for
+#: DOUBLE_LOOP; the struck "3 and 2", read in the order the drills are named,
+#: had them the wrong way round.)*
 SUITES_PENDING_RULING = {
     "ARCHITECTURE": "architecture.append_only",
     "DOUBLE_LOOP": "double_loop.reask",
 }
+
+#: R-CL114-1 option E: the checkers whose suites are seeded from their OWN
+#: record, not started at zero (research note, breaks K2-K4): runs are the
+#: checker's own run days on the harness ledger, false alarms are the
+#: false-alarm ledger's rows BY CHECKER (its older rows say suite null).
+CARRIED_SUITES = {c: SUITE_OF_CHECKER[c] for c in ("ARCHITECTURE", "DOUBLE_LOOP")}
 
 STORM_WINDOW_DAYS = 7
 
@@ -210,11 +228,78 @@ def week_count(run_on: str, health_root: str = HEALTH_DATA_DIR) -> int:
     return n
 
 
+def carried_record(checker: str, suite: str, ledger_rows: Iterable,
+                   false_alarm_rows: Iterable[dict], before: str) -> SuiteRecord:
+    """R-CL114-1 option E: a suite's standing re-derived from its checker's
+    OWN record before `before` (exclusive, an ISO date), replayed day by day
+    through the shipped `record_run` / `record_false_alarm`, so the
+    quarantine falls out as H10 would have set it (break K1).
+
+    Runs are the checker's distinct run days on the harness ledger, not the
+    estate's (K2). False alarms are the false-alarm ledger's rows whose
+    `checker` is this checker, whatever their `suite` says (K3). It is a pure
+    function of the two stores, so a lost or rebuilt ladder file re-derives
+    the same record (K4). No wall clock is read: `before` is the caller's."""
+    days = set()
+    for r in ledger_rows:
+        c = r.checker if hasattr(r, "checker") else r.get("checker")
+        d = str(r.run_on if hasattr(r, "run_on") else r.get("run_on"))[:10]
+        if c == checker and d < before:
+            days.add(d)
+    fa: Dict[str, int] = {}
+    for r in false_alarm_rows:
+        d = str(r.get("recorded_on"))[:10]
+        if r.get("checker") == checker and d < before:
+            fa[d] = fa.get(d, 0) + 1
+    rec = SuiteRecord(suite=suite)
+    for d in sorted(days | set(fa)):
+        k = fa.get(d, 0)
+        if d in days:
+            rec.record_run(false_alarm=k > 0, run_on=d)
+            k -= 1
+        for _ in range(max(k, 0)):
+            rec.record_false_alarm(d)
+    first = min(days | set(fa)) if (days or fa) else None
+    rec.carried_from = (f"{checker}'s own record before {before}: "
+                        f"{rec.runs} run days from {first}, {rec.false_alarms} "
+                        "false alarms by checker (R-CL114-1 option E)"
+                        if first else
+                        f"{checker} had no record before {before} (R-CL114-1 option E)")
+    return rec
+
+
+def seed_carried(ladder: AuthorityLadder, run_on: str, drilled: Iterable[str],
+                 health_root: str = HEALTH_DATA_DIR) -> List[str]:
+    """Seed each CARRIED suite drilled tonight whose record was never carried
+    and has counted nothing (first enrolment, or a ladder file lost). Its
+    tonight's recall is kept. Returns the suites seeded."""
+    from .ledger import LEDGER_BASENAME
+    drilled = set(drilled)
+    todo = [(c, s) for c, s in CARRIED_SUITES.items() if s in drilled
+            and (s not in ladder.suites
+                 or (ladder.suites[s].carried_from is None and ladder.suites[s].runs == 0))]
+    if not todo:
+        return []
+    ledger = _rows(os.path.join(health_root, LEDGER_BASENAME))
+    fa_rows = _rows(os.path.join(health_root, FALSE_ALARMS_BASENAME))
+    out = []
+    for checker, suite in todo:
+        rec = carried_record(checker, suite, ledger, fa_rows, before=run_on[:10])
+        old = ladder.suites.get(suite)
+        if old is not None:
+            rec.mutation_recall = old.mutation_recall
+        ladder.suites[suite] = rec
+        out.append(suite)
+    return out
+
+
 def apply_to_ladder(ladder: AuthorityLadder, run_on: str,
                     new_rows: Sequence[dict], recalls: Dict[str, float],
                     health_root: str = HEALTH_DATA_DIR) -> Dict[str, int]:
     """The nightly's step 1, with the measured value: one run per drilled
-    suite, false_alarm = charged tonight; the storm counter derived."""
+    suite, false_alarm = charged tonight; the storm counter derived.
+    A CARRIED suite is seeded from its own record first (R-CL114-1 E)."""
+    seed_carried(ladder, run_on, recalls, health_root)
     charged = charged_tonight(new_rows)
     for suite, recall in recalls.items():
         rec = ladder.suite(suite)

@@ -242,11 +242,22 @@ def test_p1_a_check_that_reds_its_twin_scores_zero(tmp_path, monkeypatch):
     assert self_test.drill_architecture() == (0, 3)
 
 
-def test_p1_is_switched_off_until_r_cl114_1_is_ruled(tmp_path):
-    from adaptive_apex.health import false_alarms, self_test
-    from adaptive_apex.health.authority import AuthorityLadder
-    assert "ARCHITECTURE" not in false_alarms.SUITE_OF_CHECKER
-    assert "DOUBLE_LOOP" not in false_alarms.SUITE_OF_CHECKER
-    assert set(false_alarms.SUITES_PENDING_RULING) == {"ARCHITECTURE", "DOUBLE_LOOP"}
-    got = self_test.run_self_test(AuthorityLadder(root=str(tmp_path)), str(tmp_path), seed=114)
-    assert not set(got) & set(false_alarms.SUITES_PENDING_RULING.values())
+# ~~def test_p1_is_switched_off_until_r_cl114_1_is_ruled(tmp_path):~~
+#     ~~assert "ARCHITECTURE" not in false_alarms.SUITE_OF_CHECKER~~
+#     ~~assert "DOUBLE_LOOP" not in false_alarms.SUITE_OF_CHECKER~~
+#     ~~run_self_test(...) runs neither drill~~
+# *(RETIRED deliberately, 2026-11-20, session A14: R-CL114-1 was RULED (E) by
+# Hussain, "the ones which are ready are ratified", ledger 6d451fde. The test
+# pinned "switched off UNTIL ruled"; the ruling is given, and both drills now
+# run and both checkers are mapped. What it guarded, that no DOUBLE_LOOP RED
+# can freeze the creation loop, is now pinned in tests/test_cl114_1_enrolment.py
+# by the RED bar, test_red_plant_a_double_loop_red_never_acts_even_at_a_hand_set_rung
+# and test_the_bar_names_cl_914_and_emptying_it_needs_that_ruling.)*
+
+
+def test_p1_both_suites_stay_named_for_the_pinned_gate():
+    """The gate scripts/mc_cl114_1_enrolment.py (blob 570c8acd) imports this
+    map by name; it now names suites that are enrolled, not pending."""
+    from adaptive_apex.health import false_alarms
+    assert false_alarms.SUITES_PENDING_RULING == {
+        c: false_alarms.SUITE_OF_CHECKER[c] for c in ("ARCHITECTURE", "DOUBLE_LOOP")}

@@ -122,7 +122,11 @@ def test_weekly_boundary_runs_every_heavy():
 def test_self_test_measures_full_recall_and_feeds_ladder(tmp_path):
     lad = AuthorityLadder(root=str(tmp_path))
     recalls = run_self_test(lad, str(tmp_path), seed=123)
+    # Dated note, 2026-11-20 (R-CL114-1 option E, RATIFIED, ledger 6d451fde;
+    # session A14): the two drills of ARCHITECTURE and DOUBLE_LOOP joined
+    # the self-test; their suites are barred from RED (CL-914).
     assert set(recalls) == {"grounded.deterministic", "alive.deadlines",
-                            "productive.charts", "correct.mutation_drill"}
+                            "productive.charts", "correct.mutation_drill",
+                            "architecture.append_only", "double_loop.reask"}
     assert all(r == 1.0 for r in recalls.values()), recalls
     assert lad.suite("grounded.deterministic").mutation_recall == 1.0

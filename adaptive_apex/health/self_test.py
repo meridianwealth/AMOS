@@ -75,11 +75,16 @@ def run_self_test(ladder: AuthorityLadder, tmp_root: str, *,
     """Measure recall per harness suite and write it into the ladder.
     Returns suite -> recall. A recall below 1.0 is itself a finding the
     caller must file."""
+    from .false_alarms import SUITE_OF_CHECKER as _SOC
     results = {
         "grounded.deterministic": drill_grounded(),
         "alive.deadlines": drill_alive(tmp_root),
         "productive.charts": drill_productive(),
         "correct.mutation_drill": drill_correct(seed),
+        # R-CL114-1 option E, RATIFIED 2026-11-20 (ledger 6d451fde): drilled
+        # and counted; barred from RED by authority.NOT_ELIGIBLE_FOR_RED.
+        _SOC["ARCHITECTURE"]: drill_architecture(),
+        _SOC["DOUBLE_LOOP"]: drill_double_loop(tmp_root),
     }
     out: Dict[str, float] = {}
     for suite, (caught, planted) in results.items():
@@ -95,7 +100,11 @@ def run_self_test(ladder: AuthorityLadder, tmp_root: str, *,
 # RED with no suite. BUILT SWITCHED OFF: `run_self_test` does not run them and
 # `false_alarms.SUITE_OF_CHECKER` does not map them until R-CL114-1 is ruled,
 # because a DOUBLE_LOOP suite opens a path for its RED to freeze the creation
-# loop's spawn_and_judge (research/R-CL114-freeze-board-unread.md). Each drill
+# loop's spawn_and_judge (research/R-CL114-freeze-board-unread.md).
+# *(Dated note, 2026-11-20, session A14: R-CL114-1 was RULED (E), ledger
+# 6d451fde. `run_self_test` now runs both and SUITE_OF_CHECKER maps both;
+# "BUILT SWITCHED OFF" above is history. The freeze path stays shut by
+# authority.NOT_ELIGIBLE_FOR_RED until CL-914 is ruled.)* Each drill
 # runs the SHIPPED check and counts a plant caught only while its healthy twin
 # on the same path reads GREEN: a check that reds on everything scores zero.
 

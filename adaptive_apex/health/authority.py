@@ -65,6 +65,30 @@ RED_TRIGGER = "RED_TRIGGER"
 AMBER_ONLY = "AMBER_ONLY"
 QUARANTINED = "QUARANTINED"
 
+#: R-CL114-1 option (E), RATIFIED by Hussain 2026-11-20 ("the ones which are
+#: ready are ratified", ledger 6d451fde; F201 / CL-114, session A14). These
+#: suites are enrolled for the COUNT and the DRILLS and are NOT ELIGIBLE FOR
+#: RED, whatever their record, until the ruling named here is given: CL-914
+#: (F245), how a rung ever moves. Without the bar, a DOUBLE_LOOP suite that
+#: met H12 would freeze the creation loop's spawn_and_judge in about 64% of
+#: simulated worlds once stepping exists, on a checker whose every RED on
+#: record was a false alarm (research/R-CL114-freeze-board-unread.md, STEP 4
+#: RESULTS, gate blob 570c8acd). Emptying this map is (A') with no ruling:
+#: `tests/test_cl114_1_enrolment.py` pins it and says so. Suite -> ruling.
+NOT_ELIGIBLE_FOR_RED: Dict[str, str] = {
+    "architecture.append_only": "CL-914",
+    "double_loop.reask": "CL-914",
+}
+
+
+def red_barred(suite: Optional[str]) -> Optional[str]:
+    """The reason a suite may not raise RED by declaration, or None."""
+    ruling = NOT_ELIGIBLE_FOR_RED.get(suite or "")
+    if ruling is None:
+        return None
+    return (f"not eligible for RED until {ruling} is ruled "
+            "(R-CL114-1 option E, ledger 6d451fde)")
+
 
 @dataclass
 class SuiteRecord:
@@ -78,6 +102,9 @@ class SuiteRecord:
     consecutive_false_alarms: int = 0
     mutation_recall: Optional[float] = None   #: Last measured, 0..1.
     quarantine_note: Optional[str] = None
+    #: R-CL114-1 (E): where a suite's record was carried in from, when it was
+    #: (false_alarms.carried_record); None for a suite that counted from zero.
+    carried_from: Optional[str] = None
 
     def record_run(self, false_alarm: bool, run_on: str) -> None:
         self.runs += 1
@@ -104,7 +131,12 @@ class SuiteRecord:
         return (self.false_alarms / self.runs) if self.runs else None
 
     def eligible_for_red(self) -> Tuple[bool, str]:
-        """The H12 gate, both conditions, with the small-N honesty rule."""
+        """The H12 gate, both conditions, with the small-N honesty rule.
+        A suite barred by NOT_ELIGIBLE_FOR_RED fails first, whatever else
+        holds (R-CL114-1 option E, 2026-11-20)."""
+        barred = red_barred(self.suite)
+        if barred:
+            return False, barred
         if self.rung == QUARANTINED:
             return False, "quarantined (H10)"
         if self.mutation_recall is None:
@@ -139,8 +171,9 @@ class SuiteRecord:
     def effective_outcome(self, raw_outcome: str) -> str:
         """What the estate sees: a RED from an unauthorized suite is AMBER.
         The raw verdict is still on the receipt — authority shapes action,
-        never the record."""
-        if raw_outcome == "RED" and self.rung != RED_TRIGGER:
+        never the record. A barred suite's RED is AMBER even at a
+        RED_TRIGGER rung written by hand into the ladder file (R-CL114-1 E)."""
+        if raw_outcome == "RED" and (self.rung != RED_TRIGGER or red_barred(self.suite)):
             return "AMBER"
         return raw_outcome
 

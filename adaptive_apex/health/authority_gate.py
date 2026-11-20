@@ -34,6 +34,14 @@ board (I27) and summarised in one receipt, `HC.authority`.
 Checkers with no drill suite (CAPABILITY, HARMONY, DOUBLE_LOOP, WATCH,
 ARCHITECTURE) have no rung: AMBER-only, which is the ladder operating.
 
+*Dated note, 2026-11-20 (R-CL114-1 option E, RATIFIED, ledger 6d451fde;
+F201 / CL-114, session A14):* DOUBLE_LOOP and ARCHITECTURE now HAVE drill
+suites (`double_loop.reask`, `architecture.append_only`), enrolled for the
+count and the drills with their records carried in, and BARRED from RED by
+`authority.NOT_ELIGIBLE_FOR_RED` until CL-914 is ruled. Their REDs read
+AMBER here with that reason, checked before the rung. CAPABILITY, HARMONY
+and WATCH still have no suite.
+
 New rule: none. H12, H31 and freeze_policy.amber are the spec's; the
 persistence figure is the estate's (AMBER_PERSISTENCE_DAYS, reused).
 """
@@ -46,7 +54,7 @@ from collections import defaultdict
 from typing import Dict, Iterable, List, Optional, Sequence
 
 from . import HEALTH_DATA_DIR
-from .authority import RED_TRIGGER, AuthorityLadder
+from .authority import RED_TRIGGER, AuthorityLadder, red_barred
 from .false_alarms import SUITE_OF_CHECKER
 from .ledger import CheckReceipt
 from .receipt_findings import AMBER_PERSISTENCE_DAYS, defect_key
@@ -102,6 +110,10 @@ def effective_outcomes(tonight: Sequence[CheckReceipt],
         if suite is None:
             effective, reason = "AMBER", (f"{r.checker} has no drill suite: no "
                                           "authority to raise RED (H12)")
+        elif red_barred(suite):
+            # R-CL114-1 option E (2026-11-20): enrolled for the count and the
+            # drills, never for RED, whatever rung the ladder file holds.
+            effective, reason = "AMBER", f"{suite}: {red_barred(suite)} (H12)"
         else:
             rec = ladder.suite(suite)
             if rec.rung != RED_TRIGGER:
