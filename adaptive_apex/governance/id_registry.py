@@ -3215,6 +3215,12 @@ CL_DISPOSITION: dict = {
     # register (dispatcher.start_lines open_rows, read by open_rows_now). R-CL897-1 amended to C7, PROVISIONAL
     # under ledger 0766b79b (439a3399). Ledger addendum 1415; vault ff2adeca
     "952": FOLDED_DONE,
+    # F249 (2026-11-20, A6, ledger addendum 1416; vault e8e3aefa): the ask-readiness reader dates a step by the
+    # words it heads, so a heading-only rename cures an unreadable step (CL-922); levels 1 to 4 and results
+    # outside parentheses, with the unread step heading printed at landing (CL-923); IN PROGRESS named (CL-938)
+    "922": FOLDED_DONE,
+    "923": FOLDED_DONE,
+    "938": FOLDED_DONE,
 }
 
 
