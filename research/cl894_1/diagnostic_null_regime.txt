@@ -1,0 +1,4 @@
+Diagnostic run, 2026-11-20, A3, NOT a scored run: option P materialised by scripts/mc_cl894_world_inputs.py materialise('P','null_regime') at d8509846, run with --seed 20261007 --plant-regime-drop-instrument, output decoded as UTF-8 with replacement:
+rc 1
+PLANT regime-drop-instrument     GREEN — NOT CAUGHT   [drops one instrument from what the loop passes to the regime stage (R-CL894-1)]
+RED: the extraction is a no-op on 228 recorded calls and 62 ledgers; 0 of 1 plants RAN and were caught

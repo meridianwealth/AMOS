@@ -223,10 +223,8 @@ for the vendor reach alone and reports that its inputs bought no power on the st
 
 ## 5. Step 4 — pre-registration (2026-11-20; committed before any gate code is written or run)
 
-**Four-step: step 3 of 4**
-
-(Kept until the results land, as the commit route admits a note before its step-4 legs exist; the gate is
-committed alone next, and the results add its **Simulation leg:** line.)
+(Until the results landed, this section carried the line "Four-step: step 3 of 4", as the commit route admits a
+note before its step-4 legs exist; the results below add its simulation-leg line.)
 
 **What is run.** The estate's own no-op gate, `scripts/mc_loop_stage_noop.py` at the commit this pre-registration
 lands on, under four options, each materialised by the new gate as a temporary copy beside it (removed after):
@@ -296,3 +294,99 @@ act) and the research (fixture apart from oracle in the xUnit tradition) agree t
 and not its criterion. They DISAGREE in two places: 46.3 and Gherkin put a scenario's inputs inside its
 specification; and the research says the inputs bound the gate's power, which no plant has yet measured on the
 regime stage. The run is for the second.
+
+## 6. Step 4 results (2026-11-20; these results answer the pre-registration committed at 826c3c68)
+
+Order: pre-registration 826c3c68, gate alone d8509846, these results. Gate `scripts/mc_cl894_world_inputs.py`, blob
+`cfd5635d04d444879c9388d710d22c89890c0a0c`, unchanged since its commit; compiled and not run before it. Run by A3 on
+2026-11-20 in wt-A3. Fixed seeds 20261007 and 894; fresh seed 1374758382, drawn at run time from the operating
+system and never run before. No bar was changed. Records: `research/cl894_1/gate_*.json`.
+
+**Simulation leg:** scripts/mc_cl894_world_inputs.py
+
+**One difference from the pre-registration's wording, stated:** section 5 says each option is "a temporary copy
+beside it (removed after)". Writing such a copy is refused by the commit route's record-writers census, so the gate
+as committed runs each option's edited source from memory under the gate's own path; nothing is written. The edits,
+the plant, the runs and the bars are as pre-registered.
+
+| | Invariant | Bar | seed 20261007 | seed 894 | fresh 1374758382 | Holds |
+|---|---|---|---|---|---|---|
+| J1 | (P) unplanted GREEN, I5 HOLDS | every seed | IDENTICAL, 228 calls / 62 ledgers | IDENTICAL, 234 / 60 | IDENTICAL, 230 / 58 | yes |
+| J2 | (P) catches `regime-drop-instrument` | every seed | RED (caught) | RED (caught) | RED (caught) | yes |
+| J3 | (P) catches the six existing plants | every seed | 6 of 6 | 6 of 6 | 6 of 6 | yes |
+| J4 | (E) unplanted RED with a refused network reach | every seed | RED, refused | RED, refused | RED, refused | yes |
+
+**Verdict: PASS on all three seeds.**
+
+**J5, reported, not a bar** (the same on all three seeds):
+
+| Option | Unplanted | Catches `regime-drop-instrument` | Ledgers compared (seed 20261007 / 894 / fresh) |
+|---|---|---|---|
+| (P) planted | GREEN | **yes** | 62 / 60 / 58 |
+| (S) pinned | GREEN | **no** (predicted no) | 40 / 38 / 36 |
+| (E) empty | RED (vendor reached, refused) | — | 42 / 40 / 38 |
+| (L) live snapshot | GREEN | yes (predicted yes) | 62 / 60 / 58 |
+
+**The plants of this gate.**
+- `--plant-no-repoint`, both fixed seeds: **J1 FAILS** on both ((P) reads RED with a refused network reach), as
+  required. On seed 894 J3 also fails, which was not named in advance: with no re-point the planted (P) run stops at
+  its RED baseline and reports one plant line, not seven.
+- `--plant-null-regime`: **the scored run CRASHED and recorded no verdict.** The no-op gate printed its plant line
+  "GREEN — NOT CAUGHT", whose dash reached the pipe as byte 0x97, and this gate's text decoding raised
+  (`research/cl894_1/gate_plant_null_regime_crash.txt`). That is a defect of this gate, found by its own plant, and
+  NOT fixed here (a fix would be a new trial). A diagnostic run, NOT scored (the same `materialise`, seed
+  20261007, output decoded with replacement; `research/cl894_1/diagnostic_null_regime.txt`), reads "PLANT
+  regime-drop-instrument GREEN — NOT CAUGHT" and "RED ... 0 of 1 plants RAN and were caught": under the null
+  plant J2 would fail, as required. One seed only, and by a diagnostic, not the gate.
+
+### 6.1 What the results say
+
+1. **The planted world buys power on the regime stage.** (P) catches a loop that drops one instrument from what it
+   passes to the stage, on every seed; (S) does not, on any. The stub ignores what it is passed, so a change there is
+   invisible to it. This is the measurement step 1 lacked: (P) did not only end a vendor reach.
+2. **(P) keeps everything else.** No-op on no change, I5 holds, the six existing plants caught, on three seeds.
+3. **(L) does what (P) does here, on today's live files**, and its breaks of step 1 stand (an input outside the tree,
+   rewritten daily).
+4. **(E) is RED on no change on every seed**, as step 1 found.
+
+### 6.2 What the results do NOT show
+
+- Changes inside the regime stage's own module: the gate compares two versions of the loop, not of the stage.
+- Whether "a world is its fixture" is the right reading: that is his ruling, not a measurement.
+- One plant of this gate was read only by a diagnostic (above).
+
+### 6.3 Sources by letter grade, and where the three legs agree
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| B | Fowler, "TestDouble" (sells consulting and books) | a planted store is a fake; a pinned stage is a stub |
+| B | *Software Engineering at Google*, ch. 13 (O'Reilly) | a stub cannot be shown to behave like the real thing; a fake owes a fidelity test |
+| B | Industrial Logic, "Characterization Testing" (sells coaching) | the inputs decide what a comparison exercises |
+| spec | pytest, Jest; Gherkin the other way | fixture apart from oracle; or the Given inside the specification |
+
+**Agreement:** the code (the gate's runs), the record (R3's named parts; CL-218 and CL-551 as check repairs in their
+own act) and the research (fixture apart from oracle; inputs bound power) agree that (P) changed the gate's fixture,
+not its criterion, and the run adds what the research predicted: the planted inputs give the gate power on the
+regime stage that the stub has not. **They disagree in one place:** ARCH-06 46.3 and the Gherkin tradition put a
+scenario's inputs inside its specification. The gate is not a registered scenario, so the reading is put to him.
+
+### 6.4 The ask (for the assistant to present; nothing is built)
+
+**R-CL894-1. May the loop no-op gate's world hold planted inputs?** Plain terms: to stop the gate reaching the
+market-data vendor, CL-894 gave its sandbox ten synthetic price series. The gate now runs the regime stage on them
+and catches a change around that stage that a stub misses. The question is whether giving a test new inputs is a
+change to the test.
+
+- **(P+), recommended:** confirm it as built. Rule that a gate's world is its fixture, not its criterion, so it is
+  changed only in its own act with its counts before and after, as CL-218 and CL-551 were. Later, as a check repair
+  in its own act: add the regime-stage plant and a test that the planted series keep the real files' shape.
+  Measured: GREEN on no change and the regime plant caught, on three seeds; the stub misses it on all three.
+- **(S):** treat the world as part of the check; take the planted inputs out and pin the stage instead. Measured: the
+  stub failed inside the loop in every drive (KeyError 'skipped') while the gate read GREEN, and it misses the
+  regime plant.
+- **(L):** copy the live tree's files in. Same result today, but the input is outside the tree and changes every day.
+- **Not offered:** an empty world, or the gate as it was. Both read RED on no change.
+
+Break-test: each option broken alone on the record, twice (sections 1 and 3); sources graded and quoted, five
+outside sources dropped as unreadable in full; gate PASS on three seeds; one of its two plants failed as required,
+the other crashed the gate and was read by a stated diagnostic.
