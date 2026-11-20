@@ -110320,3 +110320,80 @@ that sorts by a session's words owes a read of a sample before its shares are be
 LEFTOVERS: how truly a session declares its state, and what it does on a blind wake, are unmeasured and can only be measured after a build that he has not ruled — `RULING CL-926`
 LEFTOVERS: the gate draws episode lengths with no upper limit, which inflates every policy's simulated hours and dollars alike and leaves the invariants untouched — `LIMIT — stated flaw, a re-run would be a new trial`
 LEFTOVERS: a WAITING claim is never re-read when its holder releases — `CL-930`
+
+## Addendum 1389 — F238 / CL-890 BUILT at bf4d01b2 (session A15, worktree wt-A15, 2026-11-20): the register is read in BOTH copies, the working copy and the vault's HEAD; a fault row they read differently is named with both readings, its cluster is not handed, and the close counts it open
+
+Session A15, worktree wt-A15. Handed by the dispatcher from batch B-8 (Hussain, 2026-11-20: "b-8 is
+approved"). Row CL-890, logged by A3 from the F29 phantom hand. Research note:
+`research/R-CL890-register-copies.md`, sections 1 to 12.
+
+**The gap (R3).** The dispatcher (`read_world`) and the close's checks R and B (`verify`) read the fault
+rows' Status from the vault working copy alone, and nothing compared it with the committed register. On
+2026-11-19 CL-292 read OPEN in the working copy, a month-old residue, against FIXED at vault HEAD
+2d8a7a8. The dispatcher handed F29 to A3 as live work, the close read "BAD R open row(s)" with no cause,
+and the residue had been reported in prose twice and left. Reading the working copy is ruled (F100 /
+CL-342, addendum 845) and stays. What was missing is the comparison.
+
+**Built.**
+
+- `tools/fold_clusters.py`: `register_copies` reads the working copy and the register as committed at
+  the vault's HEAD (`vault_head_index`, over `id_registry.build_index_at`), and returns every active
+  fault row whose Status reading differs, or that only one copy holds (`CopyDisagreement`,
+  `RegisterCopies`). It compares the READING (`status_reads_open`), not the bytes. It does not say
+  which copy is right: a residue and an edit about to be committed are the same bytes.
+- `adaptive_apex/governance/dispatcher.py`: `read_world` keeps a cluster unfinished when a row is open
+  in either copy; `pick_next(disputed=...)` skips a cluster holding a disputed row, for build and for
+  research, beside A5's pooled skip (pooled first, then held, then disputed), and never names it
+  OUTSIDE; `render` and `hand_on_submit` print one REGISTER COPIES DISAGREE line per disputed row with
+  the two remedies. `copies_view` is the seam.
+- `adaptive_apex/governance/handoff_check.py`: `verify` counts a disputed row open when it reads the
+  live register itself; `check_rows` names both readings and the remedy on the failing row.
+- A committed copy that cannot be read is said as UNVERIFIED by both readers, and the working copy
+  decides as before. It is never read as agreement.
+
+**What it does that the check does not require.** The F29 case needs only "do not hand a cluster whose
+open row HEAD reads FIXED". The build also names the other direction (a FIXED cell in the working copy
+over OPEN at HEAD, where the close would pass R on an uncommitted cell), a row only one copy holds, and
+the cells of rows with no disposition, which the close's fold-note leg reads.
+
+**Measured on our stores** (derived from data: the live vault, 2026-11-20, read-only). At vault HEAD
+095c27d3, 923 active fault rows in each copy, 113 open in each, none read differently; the same at
+1e452af5 and f08e0ea9. In the same minute `git diff` read 18 changed lines in the register, so the
+copies differ in bytes daily while the readings agree. The two reads together took 3.36 s and 3.41 s.
+One real disagreement is on record, CL-292, so no rate is claimed.
+
+**Simulation.** `scripts/mc_cl890_register_copies.py`, pre-registered in its docstring, the shipped
+`register_copies` and `pick_next`. Fixed seeds 890 and 891, 800 worlds: the working copy alone hands 44
+finished clusters and reads 380 open ones done; the committed copy alone 40 and 355; the build 0 and 0.
+Fresh seed 20261120 and a sparse rate (0 to 0.01 per row) read the same way; G1 to G5 hold in every
+run. Said in the script and the note: the rate option was added after the first run, because only 33 of
+800 worlds had no event; no gate or world rule moved. The price is stated: a truly open cluster with a
+disputed row is held until the copies agree.
+
+**Research, graded** (note section 6). Decided on Saltzer and Schroeder 1975, fail-safe defaults, and
+Terry et al. 1994, a guarantee that cannot be met is reported (both A). Shaped by the GitOps tools'
+named out-of-sync status (B; Argo CD, Flux, Terraform, each sold with support). Three sources argue the
+other way (Vogels 2009, B; Bailis et al. 2012, A; the Kubernetes cached read, B): a stale read is
+acceptable where staleness closes unaided and the reader chose it, and neither holds for a residue.
+
+**The drill, and one verb it could not run.** `scripts/fix_loop.py take CL-890` refused: "CL-890 is not
+a live row in the queue (state absent); only the checker opens rows". So the loop's diagnose, contract
+and prove verbs were not run for this row. The note carries their sections (Route, Differential, Gap,
+Classification, Pre-mortem, Reconciliation, the measurement, the simulation, Agreement), and the plants
+and twins were run by hand: four plants RED on 74aece14 (run against a git archive of it), each with
+its twin green.
+
+**Suite.** focused (tools/suite_time.py focused, test-select-4 direct, 59 test files, on the tree before the last sync): 1129 collected, 1128 passed, 1 failed. The failure is tests/test_cl899_selection_by_file.py::test_census_no_pytest_launch_passes_a_selection_on_the_command_line, "assert 5 >= 6" on the by_file count. It is RED on HEAD 7da0dda9 without this build (the census on a git archive of 7da0dda9 reads 5), and A10 measured its cause on git objects: 3e4ef7b5 (A12, F234 / CL-837) took tools/suite_time.py from three by_file sites to two. A peer red, not this build's; A10 has told A12 and amos-assistant. After the final sync: tests/test_cl890_register_copies.py, tests/test_cl911_897_pool_and_stale_holds.py and tests/test_cl658_live_dispatcher.py, 109 collected, 109 passed.
+
+**Learn (step 23).** A human did not find this; a session did, from its own phantom hand. The
+simulation's worlds are the planter: residue, in-flight edit, uncommitted door row, dropped row.
+
+RULINGS: none by Hussain. One default was self-resolved under addendum 718 and goes to him through amos-assistant for his confirm, R-CL890-1: a cluster holding a row the two copies read differently is not handed, for build or for research, until they agree. Basis: chosen a priori on the fail-safe default, and tested (0 phantom hands against 44 and 40). His alternative: hand it with a warning line.
+
+FILES. `tools/fold_clusters.py`, `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl890_register_copies.py`, `scripts/mc_cl890_register_copies.py`, `research/R-CL890-register-copies.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: nothing pages when a disagreement stands for days. It is printed at each dispatch and each close, and a nightly health question over the same reading would page it — `LIMIT — not built here: a new health question carries its own checklist, and amos-assistant decides whether it becomes a row`
+
+LEFTOVERS: the committed-register reader runs git without the scrubbed environment, so a git variable set by a hook makes the committed read fail. The readers then say UNVERIFIED and never read it as agreement — `LIMIT — named, not silent; the reader is CL-335's and is not this row's`
+
+LEFTOVERS: four other readers of the open rows (the done keys, the wave views, the assignments tool and the board view) still read the working copy alone — `LIMIT — they print and do not decide a hand or a close`
