@@ -89,3 +89,66 @@ that is noted for the triangulation in step 2 and not claimed further here.
 * K3 has the right clock and is stale.
 * Step 2 reads the sources on calendar alignment and on the vendor's
   weekend bars.
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+**How the sources were read.**
+* A research leg fetched them on 2026-11-20.
+* Session A2 then checked every quote below against the saved PDF's own
+  text (pypdf, letters and digits compared); the page is the PDF's page. A
+  quote that did not match, or that had no saved file to check, is not
+  used.
+* The estate's earlier study is read first: `research/R-CL410-series-clock.md`
+  already grades Burns, Engle & Mezrich A, and records that the FX day was
+  ruled as 17:00 New York (addendum 768).
+
+| Grade | Source (URL read) | Finding, verbatim, and where | Scope: what it does NOT cover |
+|---|---|---|---|
+| A | Andersen, Bollerslev, Diebold & Vega, "Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange", NBER WP 8959 (AER 93(1), 2003). nber.org/system/files/working_papers/w8959/w8959.pdf | The day boundary: *"we always cut from 21:05 GMT the night before to 21:00 GMT that evening"*. The weekend: *"the thin weekend trading period from Friday 21:05 GMT until Sunday 21:00 GMT"* is removed, because *"the activity in the foreign exchange market slows decidedly during weekends and certain holiday non-trading periods"* (p.5). | 5-minute interbank quotes on dollar majors, 1992-98. A fixed 21:00 GMT cut all year, which is 17:00 New York only under daylight time. No ZAR cross, and not a retail vendor's daily file. |
+| A | Burns, Engle & Mezrich, "Correlations and Volatilities of Asynchronous Data", J. Derivatives 5(4), 1998 (Discussion Paper 97-30R). burns-stat.com/pages/Finance/cor_vol_asynchronous.pdf | *"Asset prices are typically measured when markets close however the closing times may differ across markets."* *"As a result the returns appear to have predictability and correlations are understated."* (p.2). *"Estimates of correlations will typically be too small when the markets are highly asynchronous."* (p.8). **Arguing the other way, at longer horizons:** weekly data *"are relatively unaffected by the timing of markets since the degree of asynchronicity is much less"* (p.8); *"For longer horizons however the results should be very similar."* (p.12). | Equity indices whose closes are hours apart, daily data. Its remedy synchronises PART of a day's return; it does not relabel whole days. |
+| C | LSEG, "A new market structure? The challenges and opportunities for FX from the US and Canada shift to T+1" (white paper; LSEG sells FX venues and data). images.communications.lseg.com (the PDF) | *"An extra complexity comes from the 5pm EST value date change in FX markets"* (p.4). And a competing close: *"the 4pm Fix is largely seen as the market"* close by investment managers (p.10). | Marketing, with no measurement. A pointer to the 17:00 New York roll and to the 4pm London fix as a second "close"; leaned on for nothing. |
+
+**NOT USED (no saved file to check the quote against, or no full text):**
+* CME's EBS Value Date Calendar (2020). Its *"end of trading every day is
+  17:00 New York time"* and its weekend-to-Friday or Monday trade-date rule
+  came through a text proxy only.
+* Andersen, Bollerslev, Diebold & Labys (1999): proxy only.
+* Bernhardt & Davies (2005), *"the impact of nonsynchronous trading is
+  negligible"*: proxy only, and about stale trades inside one market.
+* The vendor's own spec (EODHD, FOREX *"Mon-Sun 00:00-23:59 UTC"*): proxy
+  only.
+* Andersen & Bollerslev (1998): a scanned PDF, unreadable.
+* Lo & MacKinlay (1990): abstract only.
+* Scholes & Williams (1977) and Martens & Poon (2001): not reached.
+
+**THE SOURCE THAT ARGUES THE OTHER WAY: source 2's own horizon clause.** The
+pairing error falls as the holding horizon lengthens: weekly data are
+*"relatively unaffected"*. A basket rule that holds positions for weeks
+loses less to a one-day mis-pairing than a daily one does. That argues
+against paying K1's price, 80% of the history, for it.
+
+**What the sources say at each break of step 1:**
+
+* **K0's weekend dates.** Source 1 (A) removes the weekend as a non-trading
+  period. The vendor's 2025 weekend stamps are therefore not trading days
+  for a daily FX rule, whatever the vendor's own product says (NOT USED
+  above).
+* **K0's mis-pairing.** Source 2 (A): different closing times bias
+  correlations down and create spurious lead-lag, and an equal-weight basket
+  of two mis-paired members is exactly that case. Source 2 also limits the
+  harm at weekly horizons.
+* **K1, which holds UNMEASURED quarters.** No source supports dropping data
+  where a clock cannot be measured. Source 2's remedy synchronises within
+  the data. K1's 80% loss is the estate's own conservatism (CL-410's "never
+  pick the largest noise"), not a literature rule.
+* **K2, dropping weekend bars.** Source 1 supports removing the weekend.
+  Neither source supports doing it without first fixing the day boundary,
+  which is K0's second break.
+* **K3, the own candle.** It is the only option on one documented day
+  boundary: 17:00 New York, the estate's ruled FX day (addendum 768), which
+  source 3 (C) also names. Source 1's fixed 21:00 GMT cut equals it only in
+  summer, so the literature's day is not the estate's, a difference that
+  matters by one hour at most. Its breaks are of the store, not the clock:
+  it is stale (CL-967) and starts in 2010.
