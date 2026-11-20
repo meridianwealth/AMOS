@@ -3196,6 +3196,13 @@ CL_DISPOSITION: dict = {
     "824": FOLDED_DONE,
     "879": FOLDED_DONE,
     "896": FOLDED_DONE,
+    # F247 (2026-11-20, A4, ledger addendum 1408 at 08952727; vault 980952e): CL-921 the claim route refuses a
+    # cluster key its ruling check cannot read; CL-930 a release is re-read by its waiters, an ordinary wait
+    # reserves its units and an override typed on a wait carries to the re-claim; CL-947 a ruling-held cluster
+    # is built PROVISIONALLY only on a READY four-step note outside the kinds Hussain kept (8f43de27)
+    "921": FOLDED_DONE,
+    "930": FOLDED_DONE,
+    "947": FOLDED_DONE,
 }
 
 

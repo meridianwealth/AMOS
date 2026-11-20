@@ -1446,8 +1446,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7d4ae32285da6b4f134668ad1bd0041c275d57f8"~~   # its pin, struck 2026-11-20 by the F158 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold below; was: 2026-11-20 by the F158 / CL-859 fold (A10, ledger addendum 1398; left since the pin 7d4ae32: CL-859; arrived: CL-948) MEASURED with tools/ratchet_pin.py at vault fd53258
 #: ~~UNFOLDED_CL_VAULT = "fd53258fa1268fe204e710b66453269ad379f1c8"~~   # its pin, struck 2026-11-20 by the F20 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold (A8, ledger addenda 1343, 1380, 1409; left since the pin fd53258: CL-812, CL-824, CL-879, CL-896; arrived: CL-949, CL-950) MEASURED with tools/ratchet_pin.py at vault 911e2aa
-UNFOLDED_CL_VAULT = "911e2aa31726540052c65085e5ad608051effae8"
+#: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F247 / CL-921, CL-930, CL-947 fold below; was: 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold (A8, ledger addenda 1343, 1380, 1409; left since the pin fd53258: CL-812, CL-824, CL-879, CL-896; arrived: CL-949, CL-950) MEASURED with tools/ratchet_pin.py at vault 911e2aa
+#: ~~UNFOLDED_CL_VAULT = "911e2aa31726540052c65085e5ad608051effae8"~~   # its pin, struck 2026-11-20 by the F247 fold below
+UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F247 / CL-921, CL-930, CL-947 fold (A4, ledger addendum 1408; left since the pin 911e2aa: CL-921, CL-930, CL-947; arrived: CL-951, CL-952) MEASURED with tools/ratchet_pin.py at vault 42d81d8
+UNFOLDED_CL_VAULT = "42d81d85989413af847b9d8e871cc7fad96b1730"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2811,6 +2813,9 @@ FOLDED_CL_IDS = frozenset({
     "824",    # FOLDED_DONE - the interval receipt reads X24's ratified file (F20, a8ad1c76, addendum 1343)
     "879",    # FOLDED_DONE - the plant power line counts TREND over the families it is owed to (F20, 7eb6d33d, addendum 1409)
     "896",    # FOLDED_DONE - an estate copy carries the live append-only baseline (F20, ff02173d, addendum 1380)
+    "921",    # FOLDED_DONE - the claim route refuses a cluster key its ruling check cannot read (F247, 8f43de27, addendum 1408)
+    "930",    # FOLDED_DONE - waits re-read at a release, ordinary waits reserve, overrides carried (F247, 8f43de27, addendum 1408)
+    "947",    # FOLDED_DONE - provisional build of a ruling-held cluster on a READY note (F247, 8f43de27, addendum 1408)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
