@@ -186,3 +186,60 @@ Not an option, a fact the options rest on, settled by test as the hand asked. Sc
   session ran a new turn about 10 s after it had stopped, answering the hook's stderr. This is the first
   confirmation on record of what F151's LEFTOVERS left open (ledger, addendum 1135).
 - Limits: haiku, one run each, a headless stream-json session, idle no longer than 60 s.
+
+## 2. Step 2 — research at each break, sources quoted from full text (2026-11-20)
+
+**How it was read.** Our own record by this session directly: `adaptive_apex/governance/stall_reader.py` (its
+docstring, read whole), and the CL-692 and addendum 1134 rulings as A14's note quotes them (step 2.1 and 2.2 there,
+not re-read here). The outside literature by one research leg (full text where reachable), then every quote this
+step leans on was re-read word for word by a second, separate fetch. **FOUND** below means that second read found
+the string exactly. Four sources the leg read from PDF text extraction could not be re-read (the PDFs have no text
+layer the fetch could read) and are **NOT USED**: Chandra and Toueg 1996, Hayashibara et al. 2004, Viola and Jones
+2001, Ananthanarayanan et al. 2010 (Mantri). What they were reported to say is not leaned on anywhere below.
+
+### 2.1 Our own record: the stall reader already exists, and so does its threshold rule
+
+- `adaptive_apex/governance/stall_reader.py` is *"the coordinator's duty 2, CATCH STALLS FIRST, as code with no
+  model"*. It reads exactly step 1.4's signals: *"ACTIVITY is any timed record by that session: a commit carrying
+  its `Commit-Session` trailer, a row on the builder progress log (F148), or a close-queue event it submitted."*
+- Its thresholds are ruled, not chosen: *"THRESHOLDS FROM EACH RECORD'S OWN HISTORY (duty 2's words), never a
+  guess"*, at *"QUANTILE = 0.90"*. Today that reads 1.8 h for hand silence (step 1.4).
+- It already knows its own blind spot: *"a hand waiting on a ruling reads as silent here, and the coordinator (who
+  carries the ruling) reads why."* That is step 1.4's finding (silence cannot say why), stated in the code.
+- It runs **only when the coordinator acts** (*"whenever the coordinator acts"*): nothing runs it on a timer.
+
+**So the mid-build check is not a new reader.** Any option that reads records in code duplicates this module
+unless it extends it. Break-test item "an existing module it duplicates" applies to every option of step 1 that
+reads records.
+
+### 2.2 Outside sources, graded
+
+| Grade | Source | Verbatim (re-read FOUND) | Scope, and whether it transfers |
+|---|---|---|---|
+| A | Drew, B.J. et al. 2014, "Insights into the Problem of Alarm Fatigue with Physiologic Monitor Devices", *PLOS ONE*, doi:10.1371/journal.pone.0110274 | "88.8% of the 12,671 annotated arrhythmia alarms were false positives." | ICU monitors and human responders. What transfers is the base rate: our silence flags are about 12% real stalls (step 1.4), worse than the ICU's. That a model checker tires as a nurse does is NOT shown |
+| A | Dean, J. and Ghemawat, S. 2004, "MapReduce: Simplified Data Processing on Large Clusters", OSDI '04 (usenix.org, full HTML) | "The master pings every worker periodically." ... the sort "takes 44% longer to complete when the backup task mechanism is disabled" | Liveness by a CHEAP periodic ping; acting on slow workers pays. Tasks there are interchangeable and safe to duplicate; a coding session holding a claim is neither. The 44% is one benchmark |
+| A | Mogul, J.C. and Ramakrishnan, K.K. 1996, "Eliminating Receive Livelock in an Interrupt-Driven Kernel", USENIX (full text; re-read FOUND by A14's note, step 2.3) | "During low loads, packet arrivals are unpredictable and we use interrupts to avoid latency." | THE OTHER WAY for events alone: polling wins under overload. A dozen sessions is far from overload, so it argues for events here, with a poll behind |
+| B | Beyer, Jones, Petoff and Murphy (eds.) 2016, *Site Reliability Engineering*, ch. 6 "Monitoring Distributed Systems" (sre.google, full chapter). Google sells cloud and SRE services | "Every page should be actionable." "If a page merely merits a robotic response, it shouldn't be a page." "such frequent measurements may be very expensive to collect, store, and analyze." | The costly reader there is a human on call; here it is a model turn. What transfers: a wake of the costly reader should need its judgement, and what a script can do, a script should do |
+| B | Chen, L., Zaharia, M. and Zou, J. 2023, "FrugalGPT", arXiv:2305.05176v1 (full HTML). Self-published preprint; the authors sell nothing, so B for unreviewed | "FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction" — and against: "However, FrugalGPT is unsure if the first LLMs are correct, resulting in the need to query all LLMs in the chain." | A cheap stage in front of a costly model cuts cost when the cheap stage is sure; when it is unsure, every stage runs and nothing is saved. The 98% is on one dataset with a trained scorer; we have 87 builds and no labelled stall set |
+| E | whether a scripted filter in front of a model check finds the stalls a model would; the right interval | none on record | ours to simulate (step 4) and then to measure after a build |
+
+### 2.3 What the sources support, and what they do not
+
+**Support.** (1) A cheap check in front of a costly one, where the cheap one is enough most of the time (Dean and
+Ghemawat's ping; FrugalGPT's cascade; SRE's "robotic response" rule). (2) A costly reader woken mostly for
+nothing degrades or wastes (Drew's 88.8%; SRE). (3) Events at low load, a poll behind them (Mogul, read with A14's
+step 2.3 sources: Kubernetes, Slurm, ZooKeeper).
+
+**Do not support.** No source prices a check like ours or gives an interval derived from a price; the interval is
+ours (step 1.5 found the price turns on the cache's 60 minutes, which no source knows of). No source measures what
+a scripted filter misses against a full model reading of a stalled agent: FrugalGPT's own limit is that an
+unsure first stage saves nothing. And no source checks a worker's SOUNDNESS mid-task; the straggler work checks
+pace only (step 1.6 (W) found the same in our records).
+
+### 2.4 What step 2 hands to step 3
+
+1. Extend `stall_reader`, do not build beside it: its signals and its p90 rule are ruled and running by hand.
+2. The scripted stage must be SURE before the model is woken, or the cascade saves nothing: silence alone is not
+   sure (12%); silence plus a declared RUNNABLE state (part 1) is the candidate for sure.
+3. Pace is the checkable thing; soundness mid-build has neither a record nor a source.
+4. Any model wake must fall inside the cache's hour, or it pays the cold price (step 1.5).
