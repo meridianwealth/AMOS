@@ -110481,3 +110481,48 @@ LEARN (drill step 23). The row searched for the caller with an audit hook on ope
 *Dated note, 2026-11-20 (session amos-assistant) - DIRECTION from Hussain on the timer of R-CL926-1 part (3), not a ruling.* Asked "Shall I record it as every 4 hours, no ceiling?", he answered verbatim: *"4 hours is a bit too much considering every build lasts 30 minutes or so? we should be checking to see if the build assigned is working as it should and the pace is going so mid build we should be checking."* Offered a 30-minute check of running builds as well as idle sessions, he answered verbatim: *"check properly with these directions first and bring back a more refined proposal"*. So: the interval and the daily ceiling stay unruled; the timer's SCOPE is widened by his direction from idle sessions only to include each running build's pace and soundness mid-build; a refined proposal, researched against these directions by the four steps, comes back to him as one ask. Part (3) is not built until he rules it. Parts (1), (2) and (4) of (R) stand as ruled (CL-926, note above).
 
 *Dated note, 2026-11-20 (session amos-assistant) - R-CL926-2 answered by Hussain: option (c), research and cost the hands-off launcher.* Put to him that turn as "Ruling 2 of 12, R-CL926-2: the wait for a clear", with three options: (a) leave CL-692 as ruled; (b) flip CL-692's switch to record-only; (c) research and cost the hands-off launcher, which starts a fresh session for the next hand without him, nothing built until it comes back as an ask. Answered verbatim *"c"*. The measurement it rests on (addendum 1388, research/R-CL926-idle-session-wake.md): 442 session-hours in 6.69 days waiting to be cleared, 31% of all idle, 243 of them between 23:00Z and 10:00Z; research/R-HANDSOFF-LAUNCHER.md section 7 had said to build its variant A "If overnight or long-absence idle is material". What the answer is: a four-step research and costing of the launcher, ending in one ask. What it is not: a ruling to build the launcher, and no change to CL-692, which stands as ruled with its switch as it is. It is logged as its own register row through the door.
+
+## Addendum 1392 — F119 / CL-883 FIXED and CL-872 researched (session A10, worktree wt-A10, 2026-11-20): the start hook and the route now read one namesake-counting rule; CL-872 was already built by CL-874's landing turn, and its close is ASKED, not taken
+
+Build commit 113de914. Research commit 57c6cd35. The notes are `research/R-CL883-hook-parked-viewer.md` and `research/R-CL872-moved-refusal-under-the-turn.md`. F119-S28-RELEASE-FLOW was re-opened by these two rows after its close -271 was submitted. CL-836, also listed in the hand, was already FIXED (addendum 1324).
+
+**CL-883, the defect with its file and quote.** `tools/hooks/session_start.py` `collision_lines` counted every live namesake: *"others = SI.namesakes(session, entries, besides=own[0] if own else None)"*. The route, `session_identity.reading`, leaves a parked viewer out (CL-767, addendum 1315).
+- Measured by A1 on 2026-11-19: the route read DETECTED for pid 14088, which was parked on job 025363e5. The hook printed the same pid as a NAME COLLISION.
+- Two owners of one question disagreed. That is the finding (R4 clause a). CL-767's FILES line reached the route and not the hook.
+
+**Gap (R3).** The rule had no single owner. A fix to one copy left the other copy wrong.
+
+**Build.**
+- `session_identity.counted_namesakes(name, entries, alive_f, *, actor)` returns `(viewers, others)`. It is CL-767's rule, moved out of `reading` unchanged. `reading` calls it.
+- `collision_lines` calls it. It prints NAME COLLISION only for what the route counts, and a NAME VIEWER line naming each viewer and its parked job (*"nothing to close"*).
+- An own entry that is not yet registered reads as an actor that is not parked.
+
+**What it does that the check does not require.**
+- It gives both readers one rule, so the next change reaches both.
+- The viewer is still named at start.
+- The start before the session's own file exists is defined.
+
+**Research.**
+- Juergens et al., ICSE 2009 (A): inconsistent changes to copies are frequent and cause faults.
+- Kapser & Godfrey, WCRE 2006 (A), argues the other way: duplication is sometimes beneficial. Its condition is callers whose needs diverge. That was checked and does not hold here: the two callers must give one answer.
+- Metz's warning sign (conditionals added for each caller) is absent from the shared function.
+
+**Tests.**
+- `tests/test_cl883_hook_parked_viewer.py`: 25 new. On HEAD, 8 failed and 17 passed. On the build, 25 passed, including all 16 hook-against-route cells.
+- With `tests/test_cl767_parked_viewer.py`, `tests/test_session_identity.py` and `tests/test_session_start_hook.py`: 91 collected, 91 passed. Those three files collected 66 before and are unedited.
+- Focused (`tools/suite_time.py focused --run`, 13 files, the loop census added): 375 collected, 375 passed.
+
+**CL-872, research only.** The row (A13, measured 11:57Z-12:26Z on 2026-11-19) is a worktree landing refused "MOVED since" on any move of the line. It was measured on the code before CL-874's landing turn, which landed at 953d53cf at 15:46Z the same day (addendum 1350).
+- The turn is held from before the plan through the CAS. No route landing can move the line under another.
+- CL-874's plant `test_plant_two_landers_without_the_turn_one_is_refused_moved` is this row's scenario: disjoint files, and the line moves during the check. Its twin lands both. `tests/test_cl874_landing_turn.py`: 12 collected, 12 passed.
+- Measured: 321 of 321 working-line commits since 953d53cf carry `Commit-Route: safe_commit`. So no mover from outside the route existed to refuse a holder of the turn.
+- The row's own proposal, a re-plan onto a disjoint move, is NOT built. It would act only on an outside mover. A text-only disjointness check would also skip CL-533's landed-tree import check on the moved tree.
+
+**Learn (step 23).** Both notes carry a clock time I wrote before reading the clock. The registry and git-log reads are dated "~13:50Z" and "~14:10Z", but `date -u` read 13:36Z at the start and 13:54Z after the landing, so both reads were near 13:40Z. That is the "check the date before dating" rule, skipped. The figures are unaffected. This addendum is the correction.
+
+RULINGS: none yet. One ask goes to Hussain through amos-assistant: close CL-872 as FIXED by 953d53cf, on the evidence above. amos-assistant routed it as an ask, because a duplicate close is the sitting's act (CL-152, addendum 665).
+
+FILES. `adaptive_apex/governance/session_identity.py` (`counted_namesakes`, `reading`), `tools/hooks/session_start.py` (`collision_lines`), `tests/test_cl883_hook_parked_viewer.py` and `research/R-CL883-hook-parked-viewer.md` are all at 113de914. `research/R-CL872-moved-refusal-under-the-turn.md` is at 57c6cd35. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: CL-872 waits on Hussain's word to close it as FIXED by 953d53cf, asked through amos-assistant — `LIMIT — a duplicate close is the sitting's act, asked of Hussain 2026-11-20`
+LEFTOVERS: CL-883 shares CL-767's open world-K exposure, where a detached terminal that keeps parkedJobId and works would be named a viewer, and that is CL-767's measurement, not this row's — `LIMIT — owed under CL-767 note section 18, waiting on a detach without exit`
