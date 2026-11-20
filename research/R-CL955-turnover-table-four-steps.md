@@ -232,3 +232,90 @@ A third research leg on Q2 reported after step 2 was committed. Nothing in §2 i
   - (i) the conservatism of halving a run-start figure across the whole daily cache, not two baskets (S1.2);
   - (ii) the trace's detection rate and false-alarm cost on mutations of a rule, a helper and a candidate (S1.3, M2);
   - (iii) as a scenario-coverage check, whether S1 misses a case the sources name: the untracked data leg (S1.4).
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+Gate: `scripts/mc_cl955_turnover_basis.py`, written AFTER this commit and committed ALONE before any scored run. No series has been drawn and no mutation has been made. It reads the live adjusted cache through `adaptive_apex.research.held_book.load_adjusted_series` and runs every rule through the shipped path: `run_specifications.SINGLE` and `GRIDS` for positions, `StepView` as `research/measure_cl955_turnover_staleness.py` does, and Phase 1's run-start count as `scripts/phase1_measurements.turnover_table` counts it (`abs(v) > 1e-12` on `rs.dated_single`, a run start being an active bar whose previous bar is not active). It writes its record through `gate_report.write_record` and changes nothing else.
+
+It tests the three things step 3 (§3.3) said S1 must survive. If a criterion fails, the recommendation changes as written under it, and nothing is re-tuned.
+
+### E1 — is halving a run-start figure conservative beyond the two baskets? (S1.2)
+
+**World.** Every daily file in the cache (1,339 `_daily.csv` stems on 2026-11-20) with at least 1,000 bars after `rs.WARMUP` is eligible. From those, 200 series are drawn without replacement per seed. On each one, the six run-start families' GRID candidates are run (`breakout`, `ma_cross`, `rsi_reversion`, `seasonality`, `stretch_reversion`, `ts_momentum`). Per (family, series) the gate records run starts per bar (Phase 1's count), flips per bar, and completed trips (flips / 2). A pair is admitted when it has at least 10 completed trips.
+
+**Why halving can stop being conservative.** Halving a run-start figure stays at or below true completed trips exactly when run starts ≤ flips.
+
+- **C1.** In each family, and pooled over all six, the share of admitted pairs with run starts > flips is **≤ 5%**.
+  - *Chosen a priori:* a figure exceeded in more than one pair in twenty is not a bound worth the word.
+- **C2.** No admitted pair has run starts / flips **> 1.25**.
+  - *Chosen a priori:* above 1.25, halving overstates true trips by more than 25%. F6's least conservative entry, `ts_momentum` at 0.87, sits 13% under true; a single overstatement twice that size is material.
+- **If C1 or C2 fails:** S1's label "conservative bound" is false. The recommendation becomes S2 (re-measure the six in flips on their own basket), and R-CL955-1's answer changes from "no" to "yes, for the six, not the four".
+
+**Plant (RED, must fire).** A synthetic series built from a real eligible one, with 30% of its bars repeated at the previous close (stale quotes: zero change on held bars, F3's cause). It must give run starts > flips for at least one of the six families. Otherwise E1 cannot see a violation.
+
+**Twin (GREEN).** The same real series unmodified.
+
+### E2 — does a verifying trace catch every code change that moves a figure, at what false-alarm cost? (S1.3, M2)
+
+**The traces compared.**
+
+| Trace | What it hashes |
+|---|---|
+| **TF** (S1's trace) | the `ast.dump` of the rule's source, plus each module helper it calls (transitive, by name, within `run_specifications`), plus `repr` of the GRID candidate |
+| **TR** (rule only) | the `ast.dump` of the rule's source plus the candidate, no helpers |
+| **TS** (raw source) | TF's members, hashed as raw source text, not AST |
+
+**Mutations**, per family, all 24 `TURNOVER` families, drawn per seed. Each mutated rule is exec'd into a COPY of the module namespace; the shipped module is never patched in place.
+
+- **(a)** one numeric literal in the rule's AST, scaled by 1.1 or offset by +1 for an int;
+- **(b)** one numeric literal in a helper the rule calls (the 4 helper-calling families only);
+- **(c)** one GRID candidate value, scaled by 1.1 or offset by +1 for an int;
+- **(d)** formatting only: a comment line and blank lines inserted, no AST change;
+- **(e)** one local variable renamed: the AST changes, the behaviour does not.
+
+For each mutation the gate records whether flips per bar change on two probe series (`SPY.US` and `AAPL.US` from the cache, whole series), and whether each trace changes.
+
+**Criteria.**
+- **T1.** Of the (a)-(c) mutations that change flips on a probe, TF detects **all**: 0 missed.
+- **T2.** Of the (d) mutations, TF raises **0** alarms.
+- **T3, reported, not a criterion:** TF's alarm rate on (e). That is the price of minimality, Mokhov §6.3, counted rather than hidden. Every such alarm costs one re-measure, about 3 s per family on the six names (§1.2 O3.2).
+- **If T1 fails:** TF is not a verifying trace, and S1 adopts no trace; its unit labels stand alone. Fixing TF is a build, not this note.
+- **If T2 fails:** S1's trace is TS-like, and its false-alarm cost is re-stated.
+
+**Plants (RED, must fire).**
+- TR misses at least 1 (b) mutation that changes flips (M2's blind spot made visible).
+- TS alarms on at least 1 (d) mutation.
+
+**Twin (GREEN).** TF on the unmutated rule is identical on two computations.
+
+### E3 — the untracked data leg: does a year of new data move the figures? (S1.4, the scenario the sources covered: environmental drift, Sculley §7 and SR 26-2's "market conditions")
+
+**World.** The 16 families measured on the six names on 2026-09-01. Flips per bar of the GRID candidate on the six names are pooled two ways: on each series cut at 2025-11-20 (one year before this note), and on the whole series.
+
+**Criteria.**
+- **D1.** In every family, |whole / cut − 1| **≤ 5%**.
+  - *Chosen a priori:* below the 13% margin of F6's least conservative entry. A year's drift that size cannot by itself turn a conservative halving permissive.
+- **D2, reported, not a criterion:** per family, max/min flips per bar across non-overlapping 3-year windows of the six names, pooled. This is the regime spread F1's single window could not show.
+- **If D1 fails:** S1's "no schedule for the data leg" is broken. The recommendation adds a yearly re-measure of the data leg only (Mokhov's volatile input), still no date-only re-measure (S3).
+
+**Plant (RED, must fire).** The same computation on a series whose last year is replaced by a regime-shifted copy (returns scaled ×3) must move at least one family by > 5%. Otherwise D1 is blind.
+
+### Seeds, materiality, what the gate must not miss
+
+**Seeds:**
+- E1 fixed **20261120**, plus one fresh seed per run, drawn from the OS and printed (or `--seed`). Both are reported, 200 series each.
+- E2 fixed **20261120 to 20261124**: five draws of the mutation sites.
+- E3 has no randomness.
+
+**Materiality.** The thresholds above are the materiality. Each is chosen a priori and its reason is stated with it. A plant that does not fire is a failure of the gate, not of S1, and the run is void.
+
+**The scenarios the research covered that the gate must not miss:**
+
+| Scenario | Source | Covered by |
+|---|---|---|
+| an untracked input | Mokhov §6.3 | E2 (b) and E3 |
+| a formatting change that is not a change | Mokhov's minimality | E2 (d) and (e) |
+| drift of the world | Sculley §7; SR 26-2 | E3 |
+| a unit kind that a dimensional check cannot see | §3.0 | E1: the gate measures the two kinds separately and never converts one into the other |
