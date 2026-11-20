@@ -17,6 +17,12 @@ THE RULES, from the break test (`research/R-WAVE-CLAIMS.md`):
   * RESEARCH claims nothing. Take a claim at BUILD start, for a READY cluster
     only — a cluster with an open row in the rulings queue holds no claim
     (`--no-ruling-check` skips the queue read; say why in your addendum).
+  * F247 (2026-11-20): a key the cluster table does not carry is REFUSED (CL-921): its rows cannot
+    be read. `--no-ruling-check` is written on the claim or wait row, and a wait carries it to its
+    re-claim (CL-930). `--provisional NOTE` builds a ruling-held cluster PROVISIONALLY (Hussain,
+    ledger 0766b79b) when the note reads READY on `tools/ask_readiness.py` and cites each blocking
+    row, never for Sharia, live-order-or-money or F203 rows
+    (`adaptive_apex/governance/provisional_build.py`); the claim row records it.
   * `--researched-at` is the HEAD your research measured. On a granted claim
     every surface file is diffed WHOLE since then and printed: read it before
     you build.
@@ -92,6 +98,26 @@ def _block_cells(ids, repo: str):
     # the sitting read RULED
     from adaptive_apex.governance import live_root as _LR
     return cells, RL._ledger_addenda(str(_LR.live_root(repo)))
+
+
+def _row_cells(ids):
+    """F247 / CL-947: {row id: its whole register cells} for `ids` (absent rows map to None, which the
+    kept-kind reading treats as keeping the cluster)."""
+    from adaptive_apex.alerts import rulings as RL
+    from adaptive_apex.governance.vault_path import vault_root
+    want = set(ids)
+    out = {i: None for i in want}
+    for c in RL._fault_rows(str(vault_root())):
+        cid = c[0].strip("| *")
+        if cid in want:
+            out[cid] = list(c)
+    return out
+
+
+def _open_of(c):
+    """F247 / CL-947: the cluster's OPEN rows as CL ids (a seam the tests replace)."""
+    from tools import fold_clusters as FC
+    return [f"CL-{r}" for r in FC.open_in(c)]
 
 
 def _behind_note(repo: str, live: str = None):
@@ -199,6 +225,9 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             s.add_argument("--from-forecast", action="store_true")
             s.add_argument("--researched-at")
             s.add_argument("--no-ruling-check", action="store_true")
+            s.add_argument("--provisional", action="append", default=[], metavar="NOTE",
+                           help="F247 / CL-947: build a ruling-held cluster PROVISIONALLY on this four-step "
+                                "note (READY on tools/ask_readiness.py, citing each blocking row)")
             s.add_argument("--alone", action="store_true",
                            help="(set automatically for a cluster marked alone)")
     sub.add_parser("status")
@@ -221,10 +250,15 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             for u in sorted(h.units):
                 print(f"      {u}")
         for (s, c), w in st.waiting.items():
+            # F247 / CL-930: the holders are re-read at every release, so none named here holds nothing
             print(f"  WAITING  {s:16s} {c:32s}"
                   + (" [ALONE: reserves against every new claim, CL-701]"
-                     if w.get("alone") else "")
-                  + " on " + ", ".join("/".join(x) for x in w["holders"]))
+                     if w.get("alone") else " [reserves the units it wants, CL-930]")
+                  + (" on " + ", ".join("/".join(x) for x in w["holders"]) if w["holders"] else
+                     " on nobody now: every holder it waited on has released - it keeps its place; "
+                     "re-run its claim")
+                  + (f" [ruling check {w['ruling_check']}]" if w.get("ruling_check") else "")
+                  + (" [PROVISIONAL]" if w.get("provisional") else ""))
         return 0
 
     if not a.session:
@@ -267,10 +301,30 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     c = _cluster(a.cluster)
     alone = a.alone or bool(c and c.alone)
     deferred = {}                     # CL-639: rows whose open part waits on this build
+    provisional = None                 # F247 / CL-947: the provisional-build admission, when one is made
     behind = _behind_note(repo)        # CL-750: said before any verdict, granted or refused
     if behind:
         print(behind)
-    if not a.no_ruling_check and c is not None:
+    # F247 / CL-930: an override typed on a WAIT is kept on the wait row and carried to its re-claim, by the
+    # same session for the same cluster only; the claim row then says so
+    my_wait = FCL.fold(FCL.load(ledger)).waiting.get((a.session, c.key if c else a.cluster)) or {}
+    ruling_check = None
+    if a.no_ruling_check:
+        ruling_check = "overridden"
+    elif my_wait.get("ruling_check") == "overridden":
+        ruling_check = "overridden"
+        print("  NOTE the --no-ruling-check typed on this claim's wait is carried to it (CL-930)")
+    if ruling_check is None and c is None:
+        # F247 / CL-921: a key the cluster table does not carry has no rows the check can read, and a guard
+        # that cannot read what it guards refuses (fail-safe defaults, Saltzer & Schroeder 1975)
+        from tools import fold_clusters as FC
+        n = len([x for x in FC.CLUSTERS if x.key == a.cluster or x.key.startswith(a.cluster + "-")])
+        print(f"REFUSED: {a.cluster!r} " + (f"matches {n} clusters; name one whole" if n else
+              "is not in the cluster table of this tree (tools/fold_clusters.py), so its rows cannot be "
+              "read for an open ruling. The door writes a new cluster into this tree's copy: claim from the "
+              "tree that holds it, or sync") + " (CL-921)")
+        return 1
+    if ruling_check is None and c is not None:
         from tools import fold_clusters as FC
         try:
             qids = FC.ruling_queue_ids() if queue_ids is None else set(queue_ids)
@@ -308,12 +362,44 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             reads = [CR.read_block(h, cells.get(h), held) for h in hits]
             blocking = [r.row for r in reads if r.verdict == CR.BLOCKS]
             deferred = {r.row: r.clause for r in reads if r.verdict == CR.DEFERRED_TO_BUILD}
+            if blocking and a.provisional:
+                # F247 / CL-947 (Hussain's direction, ledger 0766b79b): a PROVISIONAL build past an open
+                # ruling, only on a READY four-step note citing each blocking row, never for the kinds he kept
+                from adaptive_apex.governance import provisional_build as PB
+                try:
+                    rows = _row_cells(sorted(set(_open_of(c)) | set(blocking)))
+                except Exception as exc:               # noqa: BLE001 - said; the cluster is then kept
+                    print(f"  (the cluster's register rows are unreadable: {exc})")
+                    rows = {r: None for r in blocking}
+
+                def _text(p):
+                    try:
+                        with open(os.path.join(repo, p), encoding="utf-8", errors="replace") as fh:
+                            return fh.read()
+                    except OSError:
+                        return None
+                adm = PB.admit(c.key, blocking, rows, a.provisional, text_of=_text,
+                               ready=PB.readiness_of(repo))
+                if not adm.admitted:
+                    print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(blocking)} and its PROVISIONAL "
+                          "build is not admitted (ledger 0766b79b):")
+                    for why in adm.refusals:
+                        print(f"  {why}")
+                    return 1
+                provisional = adm.record()
+                print(f"  PROVISIONAL BUILD past {', '.join(blocking)} on {', '.join(adm.notes)} (READY; "
+                      "ledger 0766b79b): it lands on the working line only, Hussain reviews it after, and the "
+                      "addendum records each ruling as PROVISIONAL")
+                blocking = []
             if blocking:
                 print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(blocking)} — "
                       "a blocked cluster holds no claim; research it to station 3")
                 for r in reads:
                     if r.verdict == CR.BLOCKS:
                         print(f"  {r.row}: {r.clause}")
+                print("  (a PROVISIONAL build, Hussain's direction of 2026-11-20, ledger 0766b79b: pass "
+                      "--provisional <its four-step note>, READY on tools/ask_readiness.py and citing each "
+                      "blocking row; Sharia, live-order-or-money and F203 rows still wait for him)")
                 print("  (if a row's open part waits on a measurement this build makes, "
                       "the record must say so: \"<the part> still open, set by him after "
                       "<the measurement>\" — tools/record_ruling.py --still-open)")
@@ -376,12 +462,16 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     try:
         d = FCL.claim(ledger, a.session, key, want, on=today, head=head,
                       researched_at=a.researched_at or "", alone=alone,
-                      deferred=deferred, context=context)
+                      deferred=deferred, context=context, ruling_check=ruling_check,
+                      provisional=provisional)
     except ValueError as exc:
         print(f"REFUSED: {exc}")
         return 1
     if d.verb == "claim":
-        print(f"CLAIMED {a.session}/{key} at {head[:9]}:")
+        print(f"CLAIMED {a.session}/{key} at {head[:9]}"
+              + (" (PROVISIONAL BUILD, recorded on the claim row)" if provisional else "")
+              + (" (ruling check OVERRIDDEN, recorded on the claim row: say why in your addendum)"
+                 if ruling_check else "") + ":")
         for u in d.units:
             print(f"    {u}")
         for row, why in sorted(deferred.items()):

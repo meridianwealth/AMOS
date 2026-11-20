@@ -122,11 +122,18 @@ def test_cl640_the_tool_records_the_canonical_form(tmp_path, monkeypatch):
     (repo / "m.py").write_text(SRC, encoding="utf-8")
     monkeypatch.setattr(SB, "route_refusal", lambda *a, **k: None)
     monkeypatch.setattr(LAD, "live_standing", lambda *a, **k: None)
-    monkeypatch.setattr(TOOL, "_cluster", lambda key: None)
+    # F247 / CL-921: an unknown key is refused, so "X" is a KNOWN cluster no ruling holds (the sitting read
+    # empty); this test is the canonical spelling of a claimed unit, not the ruling check
+    from tools import fold_clusters as FC
+
+    class _Known:
+        key, alone, rows = "X", False, ()
+    monkeypatch.setattr(TOOL, "_cluster", lambda key: _Known)
+    monkeypatch.setattr(FC, "ruling_blocked", lambda q, live=None: {})
     monkeypatch.setattr(TOOL.SC, "rev", lambda *a, **k: "f" * 40)
     led = _ledger(tmp_path)
     rc = TOOL.main(["claim", "X", "--session", "s", "--fn", "m.py::LIMIT"],
-                   repo=str(repo), ledger=led)
+                   repo=str(repo), ledger=led, queue_ids=set())
     assert rc == 0
     row = FCL.load(led)[-1]
     assert row["units"] == ["m.py::module::LIMIT"]

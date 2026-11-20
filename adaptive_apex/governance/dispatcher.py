@@ -355,6 +355,8 @@ class Pick:
     #: CL-751: READY clusters OUTSIDE the batch, in build order. Named for the coordinator, never handed
     #: (R-CL658-1, RATIFIED, dated note under addendum 1151: "the dispatcher never hands outside it").
     outside: List[str] = field(default_factory=list)
+    #: F247 / CL-947: handed for a PROVISIONAL build past its open ruling (Hussain, ledger 0766b79b)
+    provisional: bool = False
 
 
 #: CL-751: the skip words for a ruling-blocked cluster whose every open row a recorded research note cites.
@@ -400,7 +402,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               deferred: Optional[Dict[str, List[str]]] = None, trading=None,
               researched: Optional[Dict[str, List[str]]] = None,
               pooled: Optional[Dict[str, str]] = None,
-              disputed: Optional[Dict[str, List[str]]] = None) -> Pick:
+              disputed: Optional[Dict[str, List[str]]] = None,
+              provisional: Optional[Dict[str, str]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -451,7 +454,12 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     pooling and a pooling is not a release. While it is pooled it holds nothing else back either: a pooled ALONE
     cluster whose last hand is still OPEN (its release owed) is not read as building. When nothing is left to
     hand, the why names the pooled clusters, so the occasion he pooled them for is in front of the coordinator.
-    None (a caller with no board) pools nothing."""
+    None (a caller with no board) pools nothing.
+
+    PROVISIONAL (F247 / CL-947, Hussain's direction, ledger 0766b79b): a ruling-blocked, RESEARCHED cluster in
+    `provisional` (key -> the READY notes it is admitted on, `provisional_build.admit`, outside the three kinds he
+    kept) is handed for a PROVISIONAL BUILD instead of skipped: after every READY cluster, before any hold or
+    research-only offer, and held back like any build while an ALONE cluster is building. None admits nothing."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
@@ -460,6 +468,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     researched = dict(researched or {})
     pooled = dict(pooled or {})
     disputed = dict(disputed or {})
+    provisional = dict(provisional or {})
+    prov: List[str] = []
     in_batch = set(batch.clusters)
     outside = [k for w in waves for k in w
                if k not in in_batch and k not in held and k not in finished and k not in deferred
@@ -487,6 +497,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         elif key in deferred:
             skipped.append((key, f"DEFERRED to an occasion by his ruling ({', '.join(deferred[key])}): "
                                  "neither built nor researched until he takes it up again"))
+        elif key in blocked and key in researched and key in provisional:
+            prov.append(key)
         elif key in blocked and key in researched:
             skipped.append((key, f"{RESEARCHED} ({', '.join(researched[key])} cites every open row): "
                                  f"waits only on {', '.join(blocked[key])}, nothing to hand until he rules"))
@@ -524,8 +536,16 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                         + ("" if tiers.get(key, 0) not in gate or lower else
                            f"; no tier-1/2 cluster is left to hand, so tier {tiers.get(key)} is handed to build "
                            "(Hussain 2026-11-12: a priority, not a block)") + trading_why(key))
+    for key in prov:                                # F247 / CL-947: after every READY cluster
+        if alone_building:
+            held_back[key] = [f"{', '.join(alone_building)} is ALONE and building: a wave to itself"]
+            continue
+        return Pick(key, provisional=True, blocked_by=list(blocked[key]), skipped=skipped, outside=outside,
+                    why=f"a PROVISIONAL BUILD past {', '.join(blocked[key])} on {provisional[key]} (READY on the "
+                        "four steps; Hussain's direction, ledger 0766b79b): claim it with --provisional, record "
+                        "each ruling as PROVISIONAL, he reviews it after" + trading_why(key))
     if held_back:                                   # CL-822: the hold that stops the batch, before a ruling's
-        key = min((rank[k], k) for k in held_back)[1]
+        key = min((rank.get(k, (len(waves) + 1, 0)), k) for k in held_back)[1]
         return Pick(key, research_only=True, hold="order", blocked_by=list(held_back[key]), skipped=skipped,
                     outside=outside,
                     why=f"no approved cluster may be built now; {ORDER_HOLD}: {held_back[key][0]}")
@@ -834,14 +854,18 @@ def _tools_module(name: str):
     return mod
 
 
-def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Reading:
+def read_world(session: str, *, live=None, assign_root=None, notes=None, provisional=None) -> Reading:
     """Everything `next` needs, read once, from the live records: the batch,
     the board, the close queue, the claims, the waves and the sitting.
 
     `notes` (F160 / CL-751): cluster key -> the research notes recorded on its hand (the fix loop's
     `recorded_notes`, given by the two tool routes, `tools/dispatch.py` and `tools/close_queue.py`). It is a
     parameter, not an import, because this module is in the alerts and executor loops' import closure (CL-731)
-    and the census follows lazy imports. None: no research record, and a researched cluster may be offered."""
+    and the census follows lazy imports. None: no research record, and a researched cluster may be offered.
+
+    `provisional` (F247 / CL-947): `provisional_build.dispatch_reader(live)`'s `admit_for`, given by the same two
+    routes for the same reason. Each researched ruling-blocked batch cluster it ADMITS is handed for a
+    provisional build (`pick_next`); a refusal leaves it skipped as before. None: none is admitted."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import fold_claims as FC
@@ -917,13 +941,27 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Read
         except Exception as exc:          # noqa: BLE001 - named in `unread`; the offer is then today's
             researched = {}
             unread.append(f"the research record ({type(exc).__name__}: {exc}): a researched cluster may be offered")
+    # F247 / CL-947: which researched ruling-blocked clusters may be built PROVISIONALLY (ledger 0766b79b)
+    admitted: Dict[str, str] = {}
+    if provisional is not None and researched:
+        for k in sorted(researched):
+            if k not in blocked or k not in table:
+                continue
+            try:
+                adm = provisional(k, list(blocked[k]), list(researched[k]),
+                                  [f"CL-{r}" for r in fc.open_in(table[k], live_rows)])
+            except Exception as exc:      # noqa: BLE001 - named in `unread`; the cluster then stays skipped
+                unread.append(f"the provisional admission of {k} ({type(exc).__name__}: {exc}): it is not handed")
+                continue
+            if adm.admitted:
+                admitted[k] = ", ".join(adm.notes)
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
                      deferred=deferred, trading=trading, researched=researched, pooled=pooled,
-                     disputed=disputed)
+                     disputed=disputed, provisional=admitted)
     out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note,
                   disputes=disputes)
     if pick.cluster:
@@ -1069,7 +1107,7 @@ def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -
 
 def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, main, live=None,
                    assign_root=None, line: Optional[dict] = None, read=None, act=None,
-                   timeout: float = HAND_LOCK_TIMEOUT_S, notes=None) -> List[str]:
+                   timeout: float = HAND_LOCK_TIMEOUT_S, notes=None, provisional=None) -> List[str]:
     """CL-667: the hand at the moment the owner's close is ACCEPTED into the queue. Called by
     `tools/close_queue.py submit` only after the queue row is written, so a refused submit never reaches it (H2).
     It hands only when the reading, taken under the hand lock, says the session is FREE (`freedom`: every open
@@ -1083,7 +1121,7 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
     try:
         with hand_lock(live, timeout):
             r = (read(session, live=live, assign_root=assign_root) if read is not None else
-                 read_world(session, live=live, assign_root=assign_root, notes=notes))
+                 read_world(session, live=live, assign_root=assign_root, notes=notes, provisional=provisional))
             unread = [f"COULD NOT READ: {u}" for u in r.unread] + dispute_lines(r)
             if not r.free:
                 return unread + [f"NEXT: no new cluster - {r.free_why}"]

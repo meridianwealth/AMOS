@@ -160,7 +160,18 @@ def _tool(monkeypatch, tmp_path):
     from adaptive_apex.governance import session_binding as SB
     monkeypatch.setattr(SB, "route_refusal", lambda *a, **k: None)
     monkeypatch.setattr(LAD, "live_standing", lambda *a, **k: None)
-    monkeypatch.setattr(TOOL, "_cluster", lambda key: None)
+    # F247 / CL-921: a key the table does not carry is refused, so the world's clusters are KNOWN, and no
+    # ruling holds them (the sitting read empty); this test is the one-build-per-context rule, not the check
+    from tools import fold_clusters as FC
+
+    class _Known:
+        def __init__(self, key):
+            self.key, self.alone, self.rows = key, False, ()
+    monkeypatch.setattr(TOOL, "_cluster", lambda key: _Known(key))
+    monkeypatch.setattr(FC, "ruling_queue_ids", lambda: set())
+    monkeypatch.setattr(FC, "ruling_blocked", lambda q, live=None: {})
+    from adaptive_apex.alerts import rulings as RL
+    monkeypatch.setattr(RL, "deferred_ids", lambda *a, **k: set())
     monkeypatch.setattr(TOOL.SC, "rev", lambda *a, **k: "f" * 40)
     repo = tmp_path / "repo"
     (repo / "adaptive_apex" / "governance").mkdir(parents=True)

@@ -260,12 +260,23 @@ def fold(rows: List[dict]) -> State:
             # order among waiting alone claims.
             prev_w = st.waiting.get(k)
             st.waiting[k] = {"want": r.get("units", []),
-                             "holders": r.get("holders", []),
+                             "holders": [h for h in r.get("holders", [])
+                                         if tuple(h) in st.active or tuple(h) in st.waiting],
                              "alone": bool(r.get("alone")),
                              "seq": prev_w.get("seq", i) if prev_w else i}
+            # F247 / CL-930: what the wait was asked under travels with it, so a re-claim finds it
+            for extra in ("ruling_check", "provisional"):
+                if r.get(extra):
+                    st.waiting[k][extra] = r[extra]
         elif v in ("release", "yield"):
             st.active.pop(k, None)
             st.waiting.pop(k, None)
+            # F247 / CL-930: a wait is RE-READ when one it waits on goes: the released key leaves every
+            # waiter's holders, so the board never names a holder that holds nothing. An empty list is a
+            # waiter whose way is clear (`tools/fold_claim.py status` says to re-claim); it keeps its place.
+            for w in st.waiting.values():
+                if any(tuple(h) == k for h in w["holders"]):
+                    w["holders"] = [h for h in w["holders"] if tuple(h) != k]
         else:
             raise ValueError(f"row {i}: unknown verb {v!r}")
     return st
@@ -291,7 +302,13 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
     (ledger order, `seq`) is in the way, so the claimant waits behind it rather
     than being granted past it and starving it. An ACTIVE holder extending its
     own claim is not new: it is what the alone claim waits on, and binding it
-    would deadlock the two. No cycle can pass through a reservation: only a
+    would deadlock the two.
+
+    F247 / CL-930 (2026-11-20): an ORDINARY waiting claim reserves too, but only the units it WANTS: a new
+    claimant whose request overlaps them waits behind it (a FIFO lock queue, Gray & Reuter 1993 ch. 7-8;
+    gate `scripts/mc_f247_wait_reserves.py`). A new claimant on other units passes it, as before.
+
+    No cycle can pass through a reservation: only a
     claimant holding nothing waits on one, and nothing waits on a key that
     holds nothing. For the same reason an ALONE claimant holding nothing WAITS
     where the deadlock rule would make it yield, since a yield records no place
@@ -309,11 +326,14 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
     if mine is None:
         my_seq = st.waiting.get(k, {}).get("seq")
         for wk, w in st.waiting.items():
-            if wk == k or wk in st.active or not w.get("alone"):
+            if wk == k or wk in st.active:
                 continue
             if my_seq is not None and w.get("seq", -1) >= my_seq:
                 continue                       # it queued after this claimant
-            reserved.append(list(wk))
+            # F247 / CL-930: an ORDINARY wait reserves the units it wants (a FIFO lock queue, Gray & Reuter
+            # 1993 ch. 7-8); an ALONE wait reserves everything (CL-701)
+            if w.get("alone") or overlap(union, w.get("want", [])):
+                reserved.append(list(wk))
     if not holders and not reserved:
         return Decision("claim", union, [], "granted")
     stuck = [h for h in holders if tuple(h) in st.waiting]
@@ -328,17 +348,30 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
     if holders:
         why.append("held by " + ", ".join("/".join(h) for h in holders))
     if reserved:
-        why.append("reserved by the waiting ALONE claim of "
-                   + ", ".join("/".join(h) for h in reserved)
-                   + " (CL-701: it is granted first once its holders release)")
+        al = [h for h in reserved if st.waiting.get(tuple(h), {}).get("alone")]
+        od = [h for h in reserved if h not in al]
+        if al:
+            why.append("reserved by the waiting ALONE claim of "
+                       + ", ".join("/".join(h) for h in al)
+                       + " (CL-701: it is granted first once its holders release)")
+        if od:
+            why.append("reserved by the earlier waiting claim of "
+                       + ", ".join("/".join(h) for h in od)
+                       + " on units this claim wants (CL-930: it is granted first once its holders release)")
     return Decision("wait", union, holders + reserved, "; ".join(why))
 
 
 def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
           on: str, head: str = "", researched_at: str = "",
           alone: bool = False, deferred: Optional[Dict[str, str]] = None,
-          context: Optional[str] = None) -> Decision:
+          context: Optional[str] = None, ruling_check: Optional[str] = None,
+          provisional: Optional[dict] = None) -> Decision:
     """Read-decide-append under one lock. Returns what was recorded.
+
+    `ruling_check` (F247 / CL-930): how the claim passed the rulings check when it did not read it plainly —
+    "overridden" (`--no-ruling-check`, Hussain's to type) — written on the claim OR wait row, so the record
+    says the check was skipped and a wait keeps the override for its re-claim. `provisional` (F247 / CL-947):
+    the provisional-build admission (`provisional_build.Admission.record`), written the same way.
 
     `context` (F172 / CL-692): the calling Claude Code session's id, the context window the claim was made in,
     written on the row so `clear_rule` can tell a second build in one window from a first.
@@ -359,6 +392,11 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
                "units": d.units, "on": on}
         if context:
             row["context"] = context
+        if d.verb in ("claim", "wait"):
+            if ruling_check:
+                row["ruling_check"] = ruling_check
+            if provisional:
+                row["provisional"] = provisional
         if d.verb == "claim":
             row.update(head=head, researched_at=researched_at, alone=alone)
             if deferred:
@@ -369,7 +407,9 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
             row["alone"] = alone              # CL-701: a waiting alone claim reserves
         if d.verb == "wait" and st.waiting.get(k, {}).get("holders") == d.holders \
                 and st.waiting[k].get("want") == d.units \
-                and st.waiting[k].get("alone") == alone:
+                and st.waiting[k].get("alone") == alone \
+                and st.waiting[k].get("ruling_check") == (ruling_check or None) \
+                and st.waiting[k].get("provisional") == (provisional or None):
             return d          # already recorded as waiting on exactly these
         if d.verb == "yield" and k not in st.active and k not in st.waiting:
             row["note"] = "held nothing; recorded so the yield is on the record"

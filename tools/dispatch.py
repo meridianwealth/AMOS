@@ -43,6 +43,18 @@ def _line(live) -> dict:
     return P.read_line(live, live)
 
 
+def _provisional(live):
+    """F247 / CL-947: the provisional-build admission the pick reads (`provisional_build.dispatch_reader`). A
+    failure to build it is raised at the first admission, inside `read_world`, which names it in COULD NOT READ."""
+    try:
+        from adaptive_apex.governance import provisional_build as PB
+        return PB.dispatch_reader(str(live))
+    except Exception as exc:                    # noqa: BLE001 - named by read_world
+        def _unread(*_a, exc=exc, **_k):
+            raise exc
+        return _unread
+
+
 def _notes(live):
     """CL-751: the research record the pick reads (`fix_loop.recorded_notes(`). A failure to read it is raised at
     the first lookup, inside `read_world`, which names it in COULD NOT READ."""
@@ -83,7 +95,7 @@ def main(argv=None) -> int:
     path = D.batch_path(live)
     try:
         if a.cmd == "next":
-            for line in D.render(D.read_world(a.session, live=live, notes=_notes(live))):
+            for line in D.render(D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live))):
                 print(line)
             return 0
         if a.cmd == "hand":
@@ -93,7 +105,7 @@ def main(argv=None) -> int:
                 return 1
             on = a.on or _dt.date.today().isoformat()
             with D.hand_lock(live):      # CL-667: the read and the hand are one act
-                r = D.read_world(a.session, live=live, notes=_notes(live))
+                r = D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live))
                 for line in D.render(r):
                     print(line)
                 done = D.dispatch(a.session, by=a.by, on=on, main=live, live=live,

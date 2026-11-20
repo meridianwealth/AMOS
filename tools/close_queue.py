@@ -584,8 +584,14 @@ def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
         except Exception as exc:                            # noqa: BLE001 - raised at first lookup, named there
             def notes(_key, exc=exc):
                 raise exc
+        try:                                                # F247 / CL-947: the provisional admission
+            from adaptive_apex.governance import provisional_build as PB
+            provisional = PB.dispatch_reader(str(live))
+        except Exception as exc:                            # noqa: BLE001 - raised at first admission, named there
+            def provisional(*_a, exc=exc, **_k):
+                raise exc
         return DSP.hand_on_submit(session, owner=owner, job_id=job_id, on=_now()[:10], main=live, live=live,
-                                  line=line, notes=notes)
+                                  line=line, notes=notes, provisional=provisional)
     except Exception as exc:                                # noqa: BLE001 - H7: the submit stands
         return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands"]
 
