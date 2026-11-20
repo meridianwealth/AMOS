@@ -249,7 +249,7 @@ CLUSTERS = (
                   "mechanism proposer exists so a UU lead has no path to a "
                   "stated mechanism; and a screen's trial id is keyed on the "
                   "SHAPE so 10 of 16 effects inherit another rule's verdict",
-        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76"),
+        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76", "975"),
         founded_on=("21", "34", "77", "113"),
         files=("adaptive_apex/research/edge_screen.py",
                "adaptive_apex/research/screen_core.py"),
@@ -753,7 +753,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123", "195", "733", "739", "821"),
+        rows=("123", "195", "733", "739", "821", "973"),
         founded_on=("123",),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
@@ -1405,7 +1405,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368", "472", "727", "749"),
+        rows=("368", "472", "727", "749", "974"),
         founded_on=("368",),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
@@ -2166,7 +2166,7 @@ CLUSTERS = (
     Cluster(
         key="F199-PIT-REPLAY-PROOFS",
         mechanism="`research/pit_replay.py` `replay_judged` and its one caller in `scripts/loop_background.py`: the replay through the paper engine is wired record-only (CL-721) but proves nothing it claims: `timing_skill` (the per-replay permutation) has no production caller so every row carries timing None, `candidate_basis` is a literal the caller declares, `admissibility` never receives the family-fix date or map version, and the universe half (`prospecting/departures.py`) has no caller, so a replay trades survivors only",
-        rows=("57", "58", "59", "851", "905", "906", "969"),
+        rows=("57", "58", "59", "851", "905", "906", "969", "972"),
         founded_on=("57",),
         files=("adaptive_apex/research/pit_replay.py", "scripts/loop_background.py", "adaptive_apex/prospecting/departures.py"),
         tier=1,

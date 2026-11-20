@@ -2590,6 +2590,17 @@ FAULT_CLASS: Dict[str, str] = {
     # the same thing: a by-reference ratification segment the recorder cannot
     # read
     "CL-971": "K05",
+    # a ruled as-of PIT leg (905f4bc5 decision 3) that no code implements
+    "CL-972": "K09",
+    # a ruled CROSS-2 back-label from 1993 (905f4bc5 decision 5) that no code
+    # implements
+    "CL-973": "K09",
+    # a ruled quarterly store-restore drill (905f4bc5 decision 6) that no code
+    # implements
+    "CL-974": "K09",
+    # a ruled forecast-ordering A/B (905f4bc5 decision 7) that no code
+    # implements
+    "CL-975": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
