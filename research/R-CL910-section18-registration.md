@@ -6,10 +6,11 @@ addendum 1373 first. This note does not repeat them.
 
 The hand is research only. CL-910's ruling cell reads YES, so the cluster holds no claim and nothing a
 ruling gates is built. Five asks go to Hussain through amos-assistant: R-CL99-1 to R-CL99-5. Each owes
-the four steps in strict order, one commit each. **This commit is step 1: every option, broken alone on
-our stores.** Steps 2 to 4 are appended below it in later commits.
+the four steps in strict order, one commit each. **Step 1 is every option, broken alone on
+our stores** (sections 0 to 6, commit d275dcca). Step 2, the research at each break, follows it
+(sections 7 to 11). Steps 3 and 4 are appended in later commits.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Measured by `research/measure_cl910_options.py`, read-only, on the live stores at
 `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`. The record is
@@ -145,3 +146,143 @@ Limits of this step. The power figures for the passes use addendum 665's class m
 per-strategy SESOI. 23 of 57 pass rows carry no holdout date. Ruling dates are committer dates of the
 first commit holding the key, so a mechanism ruled in session and committed later reads later than it
 was. The progress ledger's rows before 2026-10-13 are ordered and untimed.
+
+---
+
+# Step 2: research at each break
+
+## 7. How the sources were read
+
+Fetched 2026-11-20 by three research-leg agents. No PDF reader is installed, so each source was read as
+text through the fetch tool, most through the public reader proxy `r.jina.ai` over the original PDF.
+The tool caps a quote at about 125 characters, so the quotes below are exact fragments, not whole
+sentences, and none was checked against a page image. Equations were garbled and none is quoted. "Full
+text" means the whole document was walked. A source read at abstract depth, or second-hand, is listed
+**NOT USED** and nothing is decided on it. Where the published typeset version refused, the version
+read is named.
+
+Grades: **A** peer-reviewed and established; **B** practitioner-measured and self-published by someone
+selling something (named); **C** marketing, documentation or anecdote; **E** worth pre-registering as
+our own experiment. Decide on A, let B shape, never lean on C.
+
+## 8. Sources for R-CL99-1 and R-CL99-5 (the effect size, and what an underpowered result may do)
+
+| Grade | Source | Depth read | What it says (verbatim fragments) | Scope limit |
+|---|---|---|---|---|
+| A (tutorial, normative) | Lakens (2022), "Sample Size Justification", Collabra 8(1); published PDF on a course site, cross-read against the author's book chapter | full text | *"an a-priori power based on a smallest effect size of interest is generally preferred"*. *"A sensitivity power analysis fixes the sample size, desired power, and alpha level"*; *"the sensitivity curve should be compared against a smallest effect size of interest"*. *"the default recommendation to aim for 80% power lacks a solid justification"*. *"If a decision or claim is made, a compromise power analysis is worthwhile to consider"*. *"Having data always provides more knowledge about the research question than not having data"*. And: *"it is not worthwhile to collect the data, because the study does not have sufficient informational value"* | One designed study in psychology, where n is a choice. No multiple-testing count. |
+| A (tutorial; preprint read) | Lakens, Scheel & Isager (2018), "Equivalence Testing for Psychological Research: A Tutorial" | full text of the preprint | *"the SESOI should ideally be based on a cost-benefit analysis."* *"The SESOI is thus independent of the outcome of the study, and should be determined before looking at the data."* *"Third, the SESOI can be determined based on a resource question."* | Single studies. Our ratified SESOI has exactly the endorsed form: cost-benefit, fixed before the data, independent of the result. |
+| A | Gelman & Carlin (2014), "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors", Perspectives on Psychological Science; author-hosted | full text | *"Design calculations, whether prospective or retrospective, should be based on realistic external estimates of effect sizes."* Of an importance-based effect: it *"can also lead to specifying effect sizes that are larger than what is likely to be the true effect"*. *"statistically significant results in a noisy setting are highly likely to be in the wrong direction"*. *"or else reporting design calculations that clarify the limitations of the data"* | Single studies, normal approximation. Needs a credible external estimate, which a machine-generated family may not have. **Conflicts with Lakens on which effect size.** |
+| A | Button et al. (2013), "Power failure: why small sample size undermines the reliability of neuroscience", Nat Rev Neurosci 14 | full text | *"the lower the power and the higher the type I error, the lower the PPV"*. *"Effect inflation is worst for small, low-powered studies, which can only detect effects that happen to be large."* *"Pre-registration clarifies whether analyses are confirmatory or exploratory"*. *"Combining data increases the total sample size (and therefore power)"* | Neuroscience, with publication bias. Sets no numeric gate and does not say an underpowered result must be discarded. |
+| A (arXiv text of the JF paper) | Harvey & Liu (2020), "False (and Missed) Discoveries in Financial Economics", JF 75(5) | full text | *"Evaluating current methods, we find that they lack power to detect outperforming managers."* *"an odds ratio that weighs the number of false discoveries against the number of misses"*. *"The Type II error rates (i.e., the probability of failing to reject the null hypothesis) are very high."* *"We recommend a user-specific simulation study that resembles ours"* | The nearest setting to ours. Funds and published anomalies. The threshold is chosen by weighing misses against false discoveries, not by a power floor. No 0.80 gate appears. |
+| A (NBER w20592 read) | Harvey, Liu & Zhu (2016), "...and the Cross-Section of Expected Returns", RFS | full text | *"When feasible, out-of-sample testing is the cleanest way to rule out spurious factors."* *"it cannot be used in real time."* *"Type II errors — the mistake of missing true factors — are also important in multiple hypothesis testing."* *"A factor derived from a theory should have a lower hurdle than a factor discovered from a purely empirical exercise."* *"the power of the test is improved as we have more observations but this should not change the cutoff value."* | Published cross-sectional factors. Sets no power requirement. |
+| A | McLean & Pontiff (2016), "Does Academic Research Destroy Stock Return Predictability?", JF 71(1) | full text | *"Portfolio returns are 26% lower out-of-sample and 58% lower post-publication."* *"We can reject the hypothesis that return predictability disappears entirely"*. *"Post-publication declines are greater for predictors with higher in-sample returns"* | 97 published predictors that had already passed a human filter. The 26% does not transfer to a machine loop. It measures what later evidence does to an earlier result. |
+| A (practitioner authors) | Bailey & López de Prado (2012), "The Sharpe Ratio Efficient Frontier"; (2014), "The Deflated Sharpe Ratio", JPM | full text, each | 2012: *"a longer track record will be required the smaller"* the gap from the benchmark. 2014: *"Holdout assesses the generality of a model as if a single trial had taken place"*. *"Investment theory, not computational power, should motivate what experiments are worth conducting."* | Single track record. The finance form of a sensitivity analysis: state the length needed, not a pass or fail. |
+| A (normative) | Nosek et al. (2018), "The preregistration revolution", PNAS | full text | *"Preregistration distinguishes analyses and outcomes that result from predictions from those that result from postdictions."* *"Some discoveries will result in predictions worth testing."* *"One part is used for exploratory analysis to develop the models and predictions"*. *"Preregistration does not eliminate the challenge of multiple comparisons or selective reporting across studies"* | Human-designed studies. What makes a result confirmatory is that the prediction was fixed before the data. Power is not a condition of the label in the text read. The route from exploratory to confirmed is a test on data not used for discovery. |
+| A (debate article). **Argues the other way on the 0.80 gate.** | Bacchetti (2010), "Current sample size conventions: flaws, harms, and alternatives", BMC Medicine 8:17 | full text | *"The lack of any threshold undercuts the foundation of current standards: they guard against a non-existent danger."* A study's value has *"a concave shape that continually flattens, reflecting diminishing marginal returns"*. *"a two-fold increase in the assumed standard deviation produces a four-fold increase in sample size"*. *"even a small amount of inconclusive information may contribute to a later systematic review"* | Clinical single studies. Says nothing about multiple testing, which drives most of our measured power loss. |
+| A (normative, contested). **Argues the other way on the label.** | Rubin (2020), "Does preregistration improve the credibility of research findings?", TQMP 16(4) | full text | *"the distinction between confirmatory and exploratory analyses is problematic, and preregistration does not clarify it"*. *"multiple testing is only problematic if a researcher makes a claim based on multiple tests of the same joint hypothesis"* | Theory-driven psychology. Picking the best of many cells is the joint-hypothesis case in which Rubin's own text says the familywise rate *"is relevant"*. |
+| A (opinion; preprint read). **Argues the other way.** | Szollosi et al. (2020), "Is preregistration worthwhile?", TiCS 24(2) | full text of the preprint | *"Preregistration is not diagnostic of, nor does it necessitate, good science."* *"Researchers can preregister bad theories, the predictions of which are barely better than randomly picking an outcome"* | Cognitive science. A machine-generated grid is the atheoretical case the authors criticise. |
+| E | Whether power should be read per trial, per family or per pooled book, and what share of true edges a refusal at 0.80 would miss on our own pool. | none found: no source covers thousands of machine trials, each with a registered holdout, all below 0.80 at a cost-derived effect size | Harvey & Liu's own advice: *"a user-specific simulation study that resembles ours"*. | This is step 4's simulation. |
+
+**NOT USED** (not read in the authors' full text): Halpern, Karlawish & Berlin (2002), "The continuing
+unethical conduct of underpowered clinical trials", JAMA (a class-notes summary only; it is the one
+position found that treats low power as disqualifying, with an exception for pre-planned pooling);
+Wagenmakers et al. (2012); Edwards et al. (1997); Schulz & Grimes (2005); Bacchetti et al. (2005).
+
+**What these sources settle.**
+- Low power damages what a significant result means: it is less likely true and its size is inflated (Button, Gelman & Carlin, McLean & Pontiff, all A).
+- Where the sample is fixed, the sources converge on reporting what the data can detect: the minimal detectable effect and a sensitivity curve read against the SESOI (Lakens), a track-record length (Bailey & López de Prado), or wrong-sign and exaggeration figures (Gelman & Carlin). None of these is a pass or fail.
+- No source read in full defends 0.80 as a gate. Lakens: it *"lacks a solid justification"*. Bacchetti calls the threshold a myth.
+- An exploratory finding is converted by a prediction fixed in advance and tested on data not used for discovery (Nosek; Harvey, Liu & Zhu). In finance that means later data, which takes years.
+
+**What they leave open.** Which effect size. Lakens says the SESOI. Gelman & Carlin say a realistic
+external estimate of the true effect, and warn that an importance-based figure can exceed the truth and
+overstate power. No source covers our setting.
+
+**Where they conflict.** Lakens against Gelman & Carlin on the effect size. Nosek against Rubin and
+Szollosi on whether the confirmatory label is what makes a finding credible. Lakens against himself, in
+one paper: low-power data keep value, and some studies are not worth running.
+
+## 9. Sources for R-CL99-2 and R-CL99-4 (dating, and the mark for a mechanism stated after results)
+
+| Grade | Source | Depth read | What it says (verbatim fragments) | Scope limit |
+|---|---|---|---|---|
+| B (Arnott is at Research Affiliates, which sells index and investment strategies) | Arnott, Harvey & Markowitz (2019), "A Backtesting Protocol in the Era of Machine Learning"; SSRN 3275654 working paper, third-party mirror | full text | Exhibit 2: *"Did the economic foundation or hypothesis exist before the research was conducted?"* 1(b): *"Any suspicion that the hypothesis was developed after looking at the data is an obvious red flag."* 2(a): *"Keeping track of the number of strategies tried is crucial as well as is measuring their correlations"* | A checklist with no measurement. Working paper, not the journal text. No label scheme, no dating mechanism, no rule for an undatable case. This is the source of protocol items P1.1 and P1.2. |
+| A venue; an address's prescriptions | Harvey (2017), "Presidential Address: The Scientific Outlook in Financial Economics", JF 72(4); Duke copy | full text | *"One danger is HARKing (Hypothesizing After the Results are Known) (Kerr (1998))."* *"An effect that results from a theoretical prediction should be treated differently from an effect that arises from data mining."* *"Theories are more convincing if they have a new testable implication (in addition to explaining known patterns in the data)."* | No rule for labelling or dating. An after-the-fact theory earns weight through a NEW testable implication. |
+| A (standards body) | ICMJE Recommendations, "Clinical Trial Registration", current page; and the ICMJE registration FAQ | full page, full FAQ | *"Retrospective registration, for example at the time of manuscript submission, meets none of these purposes."* *"Editors should publish a statement indicating why an exception was allowed."* *"ICMJE uses the date trial registration materials were first submitted to a registry as the date of registration."* FAQ: *"The ICMJE journals will accept "retrospective registration" of trials that began before July 1, 2005"* | A two-state policy. The date that counts is the registry's, never the investigator's. The grandfather class is keyed to a KNOWN start before the policy date. Nothing addresses a date that cannot be established. |
+| A | Dechartres et al. (2016), "Association between trial registration and treatment effect estimates", BMC Medicine | full text | Trials whose status was not reported were pooled with the non-prospective arm (the reader's description). A sensitivity analysis *"assumed that trials not reporting the primary completion date were registered after"*. *"combined ROR = 0.81, 95 % CI 0.65–1.02"*. *"we could only observe a trend but no statistically significant results."* | 322 trials. The only fetched measurement of what prospective status is worth, and its interval includes 1. |
+| A (single study) | Pscheidl et al. (2025), research-integrity assessment of RCTs in COVID-19 evidence syntheses, BMJ Open | full text | *"Retrospectively registered or non-registered RCTs were rated as 'exclude'"*. Unclear cases were *"considered ineligible for evidence synthesis until clarification"*. *"15% were 'awaiting classification' due to inconsistent or missing information"* | 188 trials. UNKNOWN is its own third label, with the same practical effect as retrospective until resolved. |
+| A | Harriman & Patel (2016), Trials; Hunter, Seidler & Askie (2018), BMJ Open; Loder, Loder & Cook (2018), BMJ Open | full text, each | Harriman: a record that could not be located *"was therefore categorised as not registered."* Hunter: *"Any missing data were excluded from analyses."* Loder: with only a month reported, *"we assumed the trial had been registered prospectively."* And: *"The registration problem was disclosed in only 2 (2.9%)."* | The lenient readings are all month-level imprecision, never a wholly undated record. Loder measures that the retrospective label is rarely carried forward unless something forces it. |
+| A | Nosek et al. (2018), as above | full text | *"The extent to which testing predictions is possible on preexisting data depends on whether decisions about the analysis plan are blind to the data."* *"Partial blinding creates a gray area between prediction and postdiction."* *"Users can keep their completed forms private forever and selectively report preregistrations."* | What matters is blindness to the data, not the calendar alone. Names the weakness of a registration its owner controls. |
+| A (standards specification) | RFC 3161, Time-Stamp Protocol | full | *"The TSA's role is to time-stamp a datum to establish evidence indicating that a datum existed before a particular time."* | A protocol, not research practice. Defines a trustworthy date: a party other than the author attests it over a hash. |
+| C (tool documentation, one fact) | git-commit documentation | full page | *"Override the author date used in the commit."* Author and committer dates are taken from environment variables if set. | A commit date is self-recorded unless a third party saw the commit. This qualifies the ruling dates step 1 took from git. |
+| B (arXiv v7; no product seen). **Argues the other way.** | Chen, Lopez-Lira & Zimmermann, "Does Peer-Reviewed Research Help Predict Stock Returns?", arXiv 2212.10317 | most of the text (387,000 of 487,000 characters) | *"Research that takes a stand on the theoretical origin of predictability shows little, if any, outperformance."* *"published predictors retain 60% of their original-sample performance, compared to 52% for data-mined benchmarks"* | US cross-sectional equity predictors. It does not date the theory against the mining, so it tests "theory attached", not "theory attached first". |
+| E | Whether, on our own records, families whose mechanism was provably recorded first retain more out of sample than those provably recorded after. | no source measures it | Chen et al. is the nearest analogue and points to little difference, undated and in another asset class. | Answerable from our own log once a registration carries a clock. |
+
+**NOT USED:** Kerr (1998), "HARKing" (second-hand only); Rubin (2017) and Rubin (2022) (bot walls; only
+the author's blog summary was read, which argues that timing does not change the evidential relation);
+De Angelis et al. (2004) (partial read); the OSF help page (a vendor describing its own tool).
+
+**What these sources settle.** The mechanism must exist before the research. A date counts when someone
+other than the author recorded it. Registries carry a named retrospective class and still accept the
+work, under that name and with the reason published.
+**What they leave open.** No policy defines the undated case. Practice splits three ways: pooled with
+retrospective (Dechartres), a third label that is ineligible until resolved (Pscheidl), or read
+leniently where only the day of the month is missing (Loder, Harriman). No fetched source treats a
+wholly undated record as prospective.
+**Where they conflict.** Harvey and Arnott-Harvey-Markowitz hold that an ex-ante foundation should
+raise weight. Chen, Lopez-Lira & Zimmermann measure little out-of-sample difference for theory-backed
+predictors. The two do not measure the same thing, because Chen et al. do not date the theory.
+
+## 10. Sources for R-CL99-3 (the deflated threshold)
+
+| Grade | Source | Depth read | What it says (verbatim fragments) | Scope limit |
+|---|---|---|---|---|
+| A | White (2000), "A Reality Check for Data Snooping", Econometrica | full text | *"so the appropriate null is that the best model is no better than the benchmark."* *"We next specify the number of resamples, N, and the smoothing parameter"*. *"the p-value drops each time a new best performance is observed"* | One benchmark, forecasting models. The p-value moves as models are added. |
+| A (working paper read) | Romano & Wolf (2005), "Stepwise Multiple Testing as Formalized Data Snooping", Econometrica; UPF working paper 712 | full text of the working paper | *"The problem is that P is unknown in practice and therefore the ideal quantiles cannot be computed."* On Bonferroni and Holm: *"they achieve control of the FWE by assuming a worst-case dependence structure."* | Asymptotic control. The level is fixed and the critical value is an estimated quantile. |
+| A (RFS; 2009 working paper read) | Hsu, Hsu & Kuan, "Testing the Predictive Ability of Technical Analysis Using a New Stepwise Test without Data Snooping Bias" | full text | *"Given the pre-specified level α0, the bootstrapped SPA critical value is determined as"*. *"the RC test may lose power dramatically when many poor models are included in the same test."* | Second-hand on Hansen. The nearest setting to ours: thousands of technical rules on time series. The cleanest statement found: the level is pre-specified and the critical value is bootstrapped. |
+| The author's own manual; unrefereed; nothing sold | Hansen, Kim & Lunde (2003), "Testing for Superior Predictive Ability using Ox" | full text | The user sets the benchmark, the model set, the resample count and the dependence parameter. *"The upper bound is the p-value of a conservative test"*. *"While the conservative test is sensitive to including poor and irrelevant models in the comparison."* | The 2001 version of the test. It states no critical value in advance: the level is applied to a p-value. |
+| A (JBES 2012; working paper read) | Song, "Testing Predictive Ability and Power Robustification" | full text | *"in computing critical values, SPA weeds out candidates that perform poorly"*. *"power reduction due to many bad forecasting methods that survive the truncation in SPA"* | Its own simulation designs. SPA still loses power when many bad models survive its screen. |
+| A, contested (NBER w20592 read) | Harvey, Liu & Zhu (2016), as above | full text | *"the benchmark t-ratio starts at 1.96 and increases to 3.78 by 2012"* (Bonferroni). *"in the extreme case where all tests are the same (i.e., correlation = 1.0), we do not need to adjust at all"*. *"there is no consensus on how to systematically handle dependence."* *"Should a t-ratio of 3.0 be used for every factor proposed in the future? Probably not."* | 316 published factors, the count of tries estimated at 1,297. Our count is complete and 5 to 180 times larger. |
+| A | Harvey & Liu (2015), "Backtesting", JPM; Harvey & Liu (2020), as above | full text, each | 2015: *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests."* 2020, on Bonferroni: *"But this type of correction does not take the covariance structure into account."* And: *"we view it important to generate data-specific statistical cutoffs"* | The authors of the 3.0 hurdle moved to data-specific bootstrap cut-offs. |
+| B (López de Prado: Guggenheim Partners, then AQR Capital Management, both asset managers) | Bailey & López de Prado (2014), as above; López de Prado & Lewis (2018), "Detection of False Investment Strategies Using Unsupervised Learning Methods", working paper, third-party host | full text, each | 2014: *"It is critical to understand that the N used to compute"* the expected maximum *"corresponds to the number of independent trials."* *"Then the estimate of average correlation may itself be overfit."* 2018: *"The number of independent trials 𝐾 is less or equal to the number of trials N."* | Shapes, does not decide. An effective count needs every trial's return series and a clustering choice. |
+| Draft of an A paper | Chordia, Goyal & Saretto, May 2018 conference draft of "Anomalies and False Rejections" (RFS 2020) | first 100,000 of 167,140 characters; marked preliminary | *"We obtain a total of 2,385,778 possible signals."* *"the biggest disadvantage of the Bonferroni method is that it is very conservative"*. *"the MHT threshold for alpha t-statistic ( tα) is 3.79"*. *"we show through simulation that bootstrap-based methods tend to substantially over-reject the null hypothesis"* | Cross-sectional stock signals. The nearest setting to ours in scale. Its hurdle near 3.8 came from the data's cross-correlation: a result, not a formula. Partial read of a draft, so it shapes and does not decide. |
+| A. **Argues the other way.** | Jensen, Kelly & Pedersen, "Is There a Replication Crisis in Finance?", NBER w28432 (JF 2023) | full text | Bonferroni is *"an unnecessarily crude solution to the multiple testing problem."* *"Much of the discussion around MT adjustments in the finance literature fails to consider the loss of power"* | 153 published factors with economic priors. The authors' affiliations did not appear in the text fetched. |
+| A. **Argues the other way.** | Chen (2021), "The Limits of p-Hacking", FEDS 2019-016; Chen & Zimmermann (2020), "Publication Bias and the Cross-Section of Stock Returns", FEDS 2018-033 | full text; first 100,000 of 153,327 characters | *"These results show that p-hacking alone cannot explain the factor zoo."* *"a low t-stat hurdle of 1.8 controls for multiple testing"*. Their caveats: *"One might argue that factors can be mined at a much faster rate"*; *"our results do not imply that a randomly data-mined portfolio"* | Published factors. Each paper's own caveat sets aside fast machine mining, which is our case. |
+
+**NOT USED:** Hansen (2005), "A Test for Superior Predictive Ability", JBES. Only its abstract could be
+read: the open copy is a scanned image. What is said of SPA's mechanics above rests on Hansen's own
+manual and three full-text secondary sources. The `arch` package's SPA page is documentation and decides
+nothing; it says the same, that its `critical_values` method *"Returns data-dependent critical values"*.
+
+**What these sources settle.** For a max-statistic bootstrap test, the level, the null, the model set
+and the bootstrap design are fixed before the data. The critical value is not: it is a quantile
+estimated from the sample. So both readings are true, of different objects. "No scalar critical value
+exists before the result" is supported, and so is "a scalar level exists before the result". Bonferroni
+is valid and conservative under positive correlation. No source endorses a Bonferroni hurdle at a
+nominal count of 7,000 to 237,000, and the one study at that scale reports a hurdle near 3.8 from
+methods that use the dependence.
+**What they leave open.** How a registered scalar should relate to a test whose adjustment lives inside
+its bootstrap null. Whether SPA's own p-value is well calibrated on thousands of collinear rule
+variants.
+**Where they conflict.** Harvey-Liu-Zhu's hurdle near 3.0 against Chen-Zimmermann's 1.8 for the same
+literature. Jensen-Kelly-Pedersen against per-test corrections of any kind. Chordia-Goyal-Saretto's
+simulations against bootstrap methods, which they find over-reject.
+
+## 11. What the research does to each break of step 1
+
+| Break found in step 1 | What the sources say about it |
+|---|---|
+| No option makes a creation batch confirmatory (sections 1 and 5) | Expected, and not a reason to refuse. No source read in full defends 0.80 as a gate (Lakens, Bacchetti, both A). The damage low power does is to the meaning of a pass, and the remedy the A sources give is later evidence on data not used for discovery. FIX4 foresaw it: *"fewer hypotheses become testable, not more."* |
+| The label always reads the same (1a, 1c, 1d) | The sources converge on reporting what the window can detect, read against the SESOI (Lakens's sensitivity curve). That is a figure that differs by batch: the ratio of the detectable effect to the SESOI, or the years the window is short. A new option, 1f. It must go back to the stores before step 3 uses it. |
+| The SESOI needs a size and a profile that creation lacks (1b, 1c) | Lakens against Gelman & Carlin: a SESOI may overstate power if it exceeds the true effect. Either way the effect size must come from outside the trial's own results, which the ratified SESOI does. The missing profile is our artifact's gap, not a property of the method. |
+| 16 of 35 families cannot be dated (2e) | Not settled by any policy. No source reads an undated record as prospective. Two A precedents: pool it with the retrospective class, or give it a third label that is ineligible until resolved. |
+| Ruling dates come from git (2d) | A commit date is self-recorded (git documentation, RFC 3161's definition). The estate's own clock, minted by the run, has the same limit. A date a third party attests is the standard the registries use. Stated as a limit, not solved here. |
+| "No scalar exists before the result" (3a) | Half right. The critical value is data-dependent (Romano & Wolf, Hsu-Hsu-Kuan, both A). The level is pre-specified (the same sources). A5's reading and the ruled SPA level describe different objects. |
+| FIX4's Bonferroni z at the pool's count (3b) | Valid and, at our count, far above anything the literature uses: an upper bound on a hurdle, not an estimate of one (Harvey-Liu-Zhu; Chordia-Goyal-Saretto at 2.4 million signals report about 3.8). |
+| Refusing every exploratory hypothesis closes the book (5b, 5c) | The one source that treats low power as disqualifying could not be read in full and is NOT USED. The A sources name a route instead: carry the label, and convert it with forward evidence. |
+
+Options added by the research, each owed a break on the stores before step 3 may use it:
+**1f** (the detectable effect read against the SESOI, as a ratio and as years short),
+**2g** (a third label, UNDATED, that carries the retrospective class's consequences until resolved), and
+**5g** (an exploratory result may promote only to a forward stage, where the forward block is the
+confirmatory test).
