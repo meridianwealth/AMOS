@@ -2249,6 +2249,16 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
         return None
 
 
+def _arrival_block(inst_key, interval, fill_block):
+    """R-F14L-3's record for one judged row; a failure is the block, never a raise."""
+    try:
+        from adaptive_apex.research import arrival_record as _ar
+        return _ar.block(inst_key, interval, fill_block, root=str(REPO))
+    except Exception as exc:                            # noqa: BLE001
+        return {"state": "RAISED", "gates": False,
+                "reason": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
 @_lr.journaled_judge(lambda: _record())
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
@@ -3153,6 +3163,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # reasons — and its sensitivity to the paper twin's next close.
         # Recorded; `gates` is False and nothing above reads it.
         "fill_convention": _fill_block,
+        # F14 / R-F14L-3 (PROVISIONAL, ledger 0766b79b): the reader this verdict
+        # assumes, its fill offset and that reader's measured arrival. REPORT
+        # ONLY: no pass or fail word, `gates` False, nothing reads it.
+        "arrival": _arrival_block(inst_key, interval, _fill_block),
         # F88 / CL-298 (RULED, addendum 799): the §E form this verdict was
         # judged under, every field with its value, source and R1 basis, and
         # its shadow assessment. RECORDED; nothing below reads it.
