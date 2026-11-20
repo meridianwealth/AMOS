@@ -356,3 +356,49 @@ the simulation.
 
 Provisional: (b) and (c) close as DONE-SINCE only on the step-4 proof. (d) is Hussain's
 ruling, asked through amos-assistant as R-CL780-1 once the four steps read READY.
+
+## 11. Step 4 — pre-registration
+
+**Four-step: step 3 of 4**
+
+(Step 4's pre-registration: the line above stays at step 3 until the results land.)
+
+Committed BEFORE any code. The gate is `scripts/mc_cl780_regime_stall.py`. It is committed
+ALONE after this section, then run, and its results land in their own commit citing this
+one. It reads no live store and writes only `artifacts/mc_cl780_regime_stall.json`.
+
+**Inputs pinned.** The 29 spacings of `store:data/loop_state/cross_asset_panel.json` from
+`data/health/alive_baselines.json`, read 2026-11-20, are pasted into the gate as a literal
+(derived from data, the store named), so the run is reproducible after the live baseline
+moves. The deadline is computed by the shipped `AliveBaselines.deadline` in a temporary
+root, never the live one (`read_only` construction plus a scratch root).
+
+**Seeds.** Fixed 780 and 20261120, plus a fresh seed derived from `--recorded-on`. A seed
+sets the hour of each daily look (uniform over 0-23 h) and the order of K2's replay. A
+verdict that moves across seeds is reported as a non-deterministic gate.
+
+**Plants, each with a healthy twin on the same path (R24):**
+
+| Id | RED plant | GREEN twin | Criterion |
+|---|---|---|---|
+| P1 | the panel store last written at T0, then looked at daily with no write for 10 days, through `check_alive` with the pinned baseline | the same looks with a write before each look | **K1**: the plant is AMBER at the first look whose age exceeds the deadline, and RED by the third consecutive AMBER; the twin is GREEN at every look. Material: a stall unseen for more than 3 looks past the deadline is a miss. |
+| P2 | `cross_asset_panel.refresh` patched to rewrite the document on its unchanged path (the pre-mortem 2 change) | the shipped `refresh`, run twice on the same offline world (the `tests/test_f33_cross_asset_panel.py` helpers) | the panel file's bytes and mtime_ns after the second run: changed under the plant (RED), unchanged under the twin. Material: any rewrite on an unchanged run defeats B3. |
+| P3 | the pinned baseline plus one 48-day spacing (the August-October stall, closed by its write) | the pinned baseline | **K3**: report both deadlines. RED here means "the widened deadline exceeds 14 days" (a priori, §10.3). It is a FINDING about ALIVE either way and decides nothing about CL-780's options. |
+| P4 | a crypto sidecar (`venue` kraken, 1d) whose `last` is 78 days before its `fetched_on`, through `freshness.assess` | the same sidecar with `last` one day before | **K4**: `stale` True under the plant, False under the twin. Material: either way round fails. |
+| P5 | `regime_loop.read_daily` called with no loader and `regime_proposals.load_series` replaced by a recorder | — (the plant IS the check that the default path is the cache reader) | the recorder is called: the seed reads the graded cache path (pre-mortem 3). |
+
+**K2** (not a plant): replay each pinned spacing as an open gap against the deadline of the
+other 28. Report how many read AMBER. Prediction: 0, since the maximum spacing (4.0) is
+below the deadline (4.28). Material: any AMBER on a recorded healthy spacing is a false
+alarm on this store.
+
+**Predictions, written before the run:** P1 AMBER at the look of day 5, RED at day 7; P2
+plant RED, twin GREEN; P3 widened deadline about 9-10 days (below 14, so not RED); P4 as
+designed; P5 called; K2 0 AMBER.
+
+**What would change the recommendation.**
+- If K1 fails (no AMBER within 3 looks past the deadline), B3 is dropped and B2's
+  instant-aware grader is re-opened, through the four steps again.
+- If K4 or P5 fails, C3 is dropped and the seed needs its own grader.
+- K3 and K2 inform ALIVE's owner and do not move CL-780.
+- (d) is not simulated: it is a ruling on ownership, decided on §8.1's measured breaks.
