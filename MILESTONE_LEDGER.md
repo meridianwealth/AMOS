@@ -110140,3 +110140,44 @@ LEFTOVERS: nothing runs the reader nightly, so the split is read only when someo
 LEFTOVERS: whether shortening the larger phase shortens a close is unmeasured, since a side's gates run several at once (Coz, graded B, argues a time share does not predict a saving) — `LIMIT — grade E in the note and owed by whichever row next shortens G`
 
 **Learn (step 23).** My first reading at R4 step 1 was that G was already timed by its gate lines and only T was missing. Adding those lines up against the close's own wall time refuted it before any code was written. The step was not skipped; the lesson is the one clause (c) names: a figure printed per child is not a measurement of the parent. Also: the test file's first docstring said each twin passed on HEAD, and none could, since the reader did not exist there. It was corrected before the commit.
+
+## Addendum 1386 — F205 / CL-800, CL-927, CL-929 BUILT: the pipeline refuses a decision whose instrument and market event disagree on venue or on symbol, naming both; the replay entry point no longer hands it a pair that cannot agree; no decision moves today (session A4, worktree wt-A4; 2026-11-20)
+
+**The hand.** F205-VENUE-IDENTITY#2, CL-800, dispatched to A4 from batch B-7 (Hussain, 2026-11-19: "yes"). Rows: CL-800, plus CL-927 and CL-929, both logged through the door during the build and joined to the cluster with amos-assistant's agreement (same mechanism, built in the same context so the cluster closes whole).
+
+**Route (R4).** CL-800 says: *"Cost is priced on the market event's venue while eligibility is judged on the instrument spec's venue, and nothing refuses when the two disagree."* The owner's code, `adaptive_apex/runtime/pipeline.py` `process_market_event`, read `venue = market_event.get("venue")` and never read `instrument.venue`. Answered at step 4 (the consumers): the event's venue feeds the session calendar, the halt register, the venue rules and cost; the spec's feeds compliance only. The claim SURVIVES, and the row understates the reach. Register row H2 (`CP-VENUE-IDENTITY`) already rules the outcome: refuse at the boundary, name both, wired and not injectable.
+
+**Built.**
+- CL-800 (commit 5609de93). `RuntimePipeline._venue_identity_halt`, asked right after COMPONENTS and before the first stage that reads a venue. Unless both venues are the same non-empty string, exact and never case-folded, the call returns SKIPPED at stage `VENUE_IDENTITY`, NO_TRADE, reason `VENUE_IDENTITY:spec=<a>:event=<b>`, with nothing judged or priced. `t1_strategy_tester`'s default instrument takes the adapter's venue in place of the literal "replay".
+- CL-927 (commit 205e11db). `RuntimePipeline._symbol_identity_halt`, asked right after it, under the same rules, at its own stage `SYMBOL_IDENTITY`. Cost and compliance resolved on `instrument.symbol` while source health, the halt register, the sizing increments and every result read the event's symbol.
+- CL-929 (commit 205e11db). `adaptive_apex/run_replay.py` passed `venue="replay"` beside `ReplayRunner`'s default kraken instrument: every bar raised `SessionCalendarMisuse` before CL-800 and was refused at VENUE_IDENTITY after it. It now names neither symbol nor venue (the sidecar declares the instrument), and the runner's default instrument takes the adapter's venue.
+- **What the mechanism does that the check does not require (R3):** it guards the session calendar, the halt register and the venue rules as well as cost; it refuses an absent or empty value on either side, including two absent values that compare equal; it refuses a case-only difference; and each half has its own stage, so the record says which disagreed.
+- No constructor parameter, flag or collaborator reaches either guard.
+
+**Two fixtures changed, stated in the research note on 2026-11-19 before the build.** `tests/test_cost_registry_conformance.py` `test_t5_the_raise_propagates_out_of_the_pipeline_uncaught` and `tests/test_authority_model.py` `test_governance_preempts_a_compliance_path_that_would_otherwise_raise` each used a mismatched venue pair only to reach a raise. Each now uses an agreeing pair and asserts the same raise (`SessionCalendarMisuse`; `EligibilityAbsent`, then the GOVERNANCE stop). Edited inside the one function, the struck text kept. Those two files with the new plants: 92 collected before and after; 2 failed (these two) and 90 passed with the guard and the old fixtures; 92 passed after.
+
+**Measured on this tree, 2026-11-20.** Venue: 4,472 pipeline calls in the suite, 4,469 agreeing; the 3 others are the two fixtures above. Symbol: 4,377 calls over the 50 test files that reach the pipeline, 0 disagreeing. So neither guard moves a decision today.
+
+**Simulation.** `scripts/mc_cl800_venue_identity.py` and `scripts/mc_cl927_symbol_identity.py`, 400 worlds a run, each world through the shipped pipeline and, where the pair agrees, through a twin whose guard never fires:
+- I1: every disagreeing world is refused at its identity stage with the exact reason and nothing judged or priced. 0 breaks.
+- I2: every agreeing world ends where the guardless twin ends. 0 breaks.
+- I3: every disagreement kind is drawn and the agreeing worlds reach several distinct ends.
+- GREEN on the fixed seeds (800 and 4472; 927 and 4377) and on the fresh seed 20261120.
+- Plants `--plant-none`, `--plant-casefold` and `--plant-cost-only` are RED on both fixed seeds of each gate.
+
+**Tests.** `tests/test_cl800_venue_identity.py`: 11 collected; 9 failed and 2 passed before the guard (plants and twins), 11 passed after. `tests/test_cl927_symbol_identity.py`: 12 collected; 9 failed and 3 passed on 5609de93, 12 passed after. Focused (`tools/suite_time.py focused --run`): **518 collected, 518 passed** for CL-800; **515 collected, 515 passed** for CL-927 and CL-929.
+
+**Stated limits.**
+- A paused book handed a disagreeing pair records the identity refusal and not the pause; both are NO_TRADE, and the pause is still on its own ledger.
+- `run_replay` now passes the identity stages, the session gate and compliance. A one-series replay then ends in `ResolutionAbsent` from `adaptive_apex/contracts/resolution.py` under the default alpha. That refusal is deliberate and another owner's; this build does not claim the entry point produces decisions.
+- The identity refusals sit ahead of the regime recorder. R-WIRE-3's trigger counts the five named governance gates and reads 5, unchanged (`tests/test_ruling_register_conformance.py` passes).
+
+**Not run through the fix loop's verbs.** `scripts/fix_loop.py take CL-800` refuses: *"CL-800 is not a live row in the queue (state absent); only the checker opens rows"*. Diagnose, contract, prove and record could not run; their content is in the note's Route, Differential, Gap, Classification, Pre-mortem, Reconciliation, Simulation and Agreement sections, and `fix_loop.py progress` recorded the build.
+
+**Logged through the door.** CL-927 (K05; vault 095c27d; class lines ee572821) and CL-929 (K05; vault f08e0ea; class lines waiting their turn in id order behind A15's, named in the hand-off report). Both built above.
+
+**Learn (step 23).** The CL-800 research read `replay_runner` and concluded every production caller pairs agreeing venues. It missed `run_replay.py`, the script that constructs the runner: R4's step 4, who consumes the value, was done on the class and not on its caller. The note carries the correction.
+
+RULINGS: none raised. H2's definition of done was already on the register and is what was built.
+
+FILES. Commit 5609de93: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/strategy_testing/t1_strategy_tester.py`, `tests/test_cl800_venue_identity.py` (new), `tests/test_cost_registry_conformance.py`, `tests/test_authority_model.py`, `scripts/mc_cl800_venue_identity.py` (new), `artifacts/mc_cl800_venue_identity.json` (new), `research/R-CL800-venue-identity.md`. Commit 205e11db: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/replay/replay_runner.py`, `adaptive_apex/run_replay.py`, `tests/test_cl927_symbol_identity.py` (new), `scripts/mc_cl927_symbol_identity.py` (new), `artifacts/mc_cl927_symbol_identity.json` (new), `research/R-CL800-venue-identity.md`.
