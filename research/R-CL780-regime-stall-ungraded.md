@@ -217,3 +217,78 @@ is changed back to a non-cache path. Each is a plant the replay owes.
 
 Steps 2 (graded full-text sources at each break), 3 (refine and recommend) and 4
 (pre-registration, then simulation) follow, each its own commit.
+
+## 9. Step 2 — research at each break, graded (addendum 411's scale)
+
+**Four-step: step 2 of 4**
+
+Gathered by a research leg for this session on 2026-11-20. Each source below was read in
+FULL TEXT. "Direct" means read whole from the PDF, with quotes as in the bytes. "Via fetch"
+means the full page went through a fetch summariser: those quotes are as returned and are
+marked so. Sources read at abstract depth only are listed as NOT USED.
+
+### 9.1 Sources
+
+| # | Source | Read | Grade | Quote | Scope |
+|---|---|---|---|---|---|
+| S1 | Chandra & Chen, "Whither Generic Recovery from Application Faults?", DSN/FTCS 2000 | direct | **A** | *"We find that 72-87% of the faults are independent of the operating environment and are hence deterministic (non-transient)."* / *"only 5-14% of the faults were triggered by transient conditions"* | 139 bugs in Apache, GNOME and MySQL, classified from bug reports |
+| S2 | Lowell, Chandra & Chen, "Exploring Failure Transparency and the Limits of Generic Recovery", OSDI 2000 | via fetch | **A** (agrees with S1) | *"applications with Bohrbugs inherently violate Lose-work."* | generic recovery that preserves state; a restart that rebuilds from a store is outside its model |
+| S3 | Gray, "Why do computers stop...", Tandem TR 85.7, 1985 | via fetch | **B**: Tandem sold process-pair (NonStop) systems | *"one out of 132 software faults was a Bohrbug, the remainder were Heisenbugs"*; Gray calls it *"The one experiment I did"* | Tandem system software, 1985; not replicated, and contradicted by S1 |
+| S4 | Candea & Fox, "Crash-Only Software", HotOS 2003 | direct | **E** (peer-reviewed workshop position paper; its 78% figure is cited from the authors' own other work) | *"recovery code is exercised every time the system starts up"*; *"Components themselves can also implement progress counters that more accurately reflect application semantics, but they are less trustworthy, because they are inside the components."* | idempotent request/reply services, state kept in stores |
+| S5 | Google SRE Book ch. 25, "Data Processing Pipelines" | via fetch | **C** (Google sells cloud and monitoring; no data) | *"if a data processing problem is continuous or will organically grow to become continuous, don't use a periodic pipeline."* | large multi-worker batch pipelines |
+| S6 | Google SRE Workbook, "Data Processing Pipelines" | via fetch | **C** | *"Alerting on the symptom (versus the cause) reduces monitoring gaps."*; the SLO form *"The oldest data is no older than Y"* | data age and job completion, not write spacing |
+| S7 | Google SRE Book, "Monitoring Distributed Systems" (the other side of S6) | via fetch | **C** | *"White-box monitoring therefore allows detection of imminent problems, failures masked by retries"* | general monitoring practice |
+| S8 | Human, Kritzinger & Chakraborti, "Robustness of the EWMA control chart for individual observations", J. Applied Statistics 38(10), 2011 (preprint) | direct | **A** (its simulations match Borror, Montgomery & Runger 1999) | *"An excessive number of false alarms will be expected under this chart for the t, gamma and the contaminated normal distributions."* For Gam(1,1) with the MR/d2 sigma estimator, m=50: in-control ARL 27-49% short of nominal (Table 4) | EWMA, i.i.d. data; λ=1 (pure Shewhart) not tested; no calendar structure |
+| S9 | McNeese, "Control Charts and Non-Normal Data", SPC for Excel, 2014 (the other side of S8) | via fetch | **B**: BPI Consulting sells SPC for Excel | *"Data do not have to be normally distributed before a control chart can be used – including the individuals control chart."* | one simulated series of 100 points |
+| S10 | JMP, "Rare Event Control Charts" | via fetch | **C** (vendor documentation of its own tool) | *"using a T chart avoids flagging numerous points as out of control."* | mechanism only, no measurement |
+
+NOT USED, read at abstract depth or not at all: Wheeler, "Hazardous Ideas About Charts for
+Individual Values" (Quality Digest, 2026; paywalled after the introduction); Armstrong
+2003 (thesis, not rendered); Candea et al., "Microreboot" (OSDI 2004); Borror et al. 1999,
+Montgomery & Mastrangelo 1991, Wheeler 1991, Montgomery's textbook (each cited only
+second-hand in S8 or the SAS/QC documentation). The Erlang/OTP supervision documentation
+and the SRE cron chapter were read but carry no measurement (C) and decide nothing here.
+
+### 9.2 What each break meets in the research
+
+- **D1, confirm.** The A sources (S1, S2) undercut the reason `scripts/daemon_manager.py`
+  states for restarting: it cites Gray (S3) as grade A, but by this scale it is **B**,
+  with the seller named, and S1 contradicts its 1-in-132 figure. **D1 does not rest on
+  restart curing faults, though.** It rests on CL-123's measured silence and on the P0
+  alarm in `daemons_down` (§8.1), and on RESTART_RELEASE bringing adopted code in. S4's
+  condition for crash-only (idempotent restart, state in stores) is the shape CL-123
+  built: the `recorded_bars` restart guard and `should_record`. The grade on that comment
+  is a record correction to make with any build, not a reason to reverse. No break of D1
+  grows.
+- **D2, on demand.** S5 (C) agrees with the store evidence: periodic is fragile for work
+  that becomes continuous. It shapes and does not decide. CL-123's 36-42 days of silence
+  is our own measurement and decides.
+- **D3, cron the cross-asset loop.** No A source compares a supervised loop with cron for
+  daily-cadence work; S5 is silent on a single polling process. The break stays our own:
+  it re-opens R-F72-1 and leaves the one alarm table.
+- **B1/B2, grade the `panel-stalled` rows.** This is the producer's self-report. S4 says
+  such counters carry more meaning but are *"less trustworthy, because they are inside the
+  components"*. S7 (C) is the other side: internal signals catch failures that retries
+  mask. Our §4.2 measurement decides it: 65 of 71 rows are restarts, so the self-report
+  here says less, not more.
+- **B3, rely on ALIVE.** S6 (C) favours grading the symptom on the output side, but as data
+  AGE, not write spacing. ALIVE's spacing equals data age for `cross_asset_panel.json` only
+  because the unchanged path writes nothing (§4.2). Pre-mortem 2 is that equivalence
+  breaking. S8 (**A**) is against ALIVE's statistic: on skewed spacings (exponential-like)
+  XmR limits from MR/d2 run 27-49% short of the nominal in-control run length, so they
+  raise more false alarms than nominal. S9 (B, seller named) argues for robustness. No
+  source tests calendar-structured spacing, either way. This is ALIVE-wide, and it already
+  carries its own measured answer: addendum 501's simulation, *"false alarms per 100 healthy
+  nights 0.00 against 1.55 on a daily writer"* (`alive.py` docstring), plus the three-look
+  RED. The Thanksgiving prediction (§4.2) is where our data tests S8 on this store.
+- **C1/C2/C3, the seed gap.** No external source bears beyond S6/S7. C2 stays a STOP
+  class on the drill's own terms.
+
+### 9.3 E — worth pre-registering
+
+S8 leaves one question no source answers: on a calendar-driven writer, does the deployed
+XmR deadline (a) flag holiday spacings and (b) widen enough after one long spacing to miss
+a real stall? Step 4 replays each regime store's own write-spacing history through
+`AliveBaselines.deadline` and `check_alive`. It plants a panel stall, a stale seed series
+through `freshness.assess` / `stale_traded_series`, and a long-spacing contamination, then
+counts signals by weekday or holiday against the planted truth.
