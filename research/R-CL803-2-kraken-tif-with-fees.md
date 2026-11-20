@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit, and the ruling
 of 2026-11-11 stands as ruled.*
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The question, and why it is open
 
@@ -115,3 +115,83 @@ than IOC, by 2.3 to 8.7 bps, in every world. The ruling's evidence is reproduced
 - Step 4, if a re-test is what is put forward, pre-registers it before any gate code exists. The worlds it
   owes that this step lacks: a latency arm, a world in which the unfilled orders run away further than the
   fee gap, and a held strategy's own decisions in place of the toy.
+
+---
+
+# STEP 2 — every source in full text, graded (added 2026-11-20, its own commit)
+
+*Read on 2026-11-20 by a research leg briefed for full text only. No recommendation is made here: that is
+step 3. Limits that apply to every row: each quote was relayed by a fetch tool in pieces of about 115
+characters and rejoined, so it must be re-read at its URL before it is pinned; PDFs were read through a
+public text proxy; four published papers were reachable only as working-paper DRAFTS and are labelled so;
+replication was verified for no paper, so each grade A means peer-reviewed, replication unchecked.*
+
+## A finding that contradicts step 1
+
+Step 1 says *"which rung the account stands on is its 30-day volume"*. **That is wrong since 2026-07-09.**
+Kraken's support article "Cross-platform fee tier changes", full text: *"On July 9, 2026, we changed how
+your fee tier is determined on Kraken."* and *"Your tier reflects the most favorable of the three
+measures."* The three are spot 30-day volume, futures 30-day volume, and assets on platform, which is
+*"assessed point-in-time — it reflects your current balance, not a 30-day rolling average."* So a rung can
+be reached by a balance, with no trading. The third rung is 0.22% maker and 0.38% taker, a gap of 16 bps a
+side, and step 1 measured only the first two rungs. Both go back to step 1 in their own commit.
+
+## Sources used: the fee side
+
+| Grade | Source (all FULL TEXT; Kraken sells trading) | What it says | Scope, and what it does not say |
+|---|---|---|---|
+| B | Kraken Pro fees page, spot table. kraken.com/pro/fees | 17 tiers. $0+: maker 0.40%, taker 0.80%. $2.5K+: 0.30 / 0.60. $10K+: 0.22 / 0.38. $25K+: 0.20 / 0.35. $50K+: 0.15 / 0.30. The maker fee reaches 0.00% at $10M+ | The maker fee is a LOWER POSITIVE FEE, never a rebate. The gap is 40, 30, 16, 15 and 15 bps a side on the first five rungs (derived from the table) |
+| B | Same page, second table | "Symmetric maker and taker fees for FX, stablecoin-base and pegged-token pairs": 0.20% / 0.20% at $0+ | No maker-taker gap on those pairs. Which pairs they are was not listed in what was read |
+| B | Kraken support, "What are maker and taker fees?" | "A trade order gets the maker fee if the trade order is not matched immediately with an opposing order already on the order book." "Limit orders can also execute immediately, thus, incurring a taker fee." | Nothing on IOC, nothing on a partly filled order |
+| B | Kraken Exchange Trading Rules, as numbered by the reader | "A client can ensure that a maker fee is applied by placing limit orders as post-only." "Clients have the ability to cancel any order that is placed and not yet filled without incurring fees." "if the limit price is amended the order is placed at the back of the new price queue." | The rules name IOC and do not say which fee it pays. "Without incurring fees" is about money; the rate counter is a separate charge |
+| B | Kraken REST Get Trades History | field `maker`: "`true` if trade was executed with user as the maker, `false` if taker" | The maker flag is on each TRADE, not on the order |
+| B | Gemini ActiveTrader fee schedule (Gemini sells trading). Comparison only | $0: maker 0.60%, taker 1.20% | One other venue. Its bottom gap is 60 bps, also a lower positive maker fee. Coinbase's, Binance's and Bitstamp's own pages could not be read |
+| E | Can an IOC limit ever earn the maker fee, and what does a partly filled resting order pay | no Kraken page read states either | The per-trade maker flag suggests a mixed order is charged per fill. That is an inference |
+
+## Sources used: the literature
+
+| Grade | Source | What it says | Scope, and what it does not say |
+|---|---|---|---|
+| A | Colliard & Foucault, "Trading Fees and Efficiency in Limit Order Markets" (RFS 2012). DRAFT of September 2011 read in full. Theory | "...the breakdown of trading platforms' total trading fee between makers and takers is irrelevant... any change in the make/take fee breakdown is neutralized by changes in bid and ask quotes set by makers." | A market-level result with no informed traders. It says a fee gap is priced into the QUOTES. It does not say what one small account at a fixed gap earns |
+| A | Malinova & Park, "Subsidizing Liquidity" (JF 2015). DRAFT of April 2011 read in full. Empirical | After Toronto introduced a maker rebate in 2005: "...the time weighted quoted spread declines by 12.09 basis points..." and "...the liquidity providers share some portion of the rebate by lowering their revenue and also that adverse selection declines." | Equities, a true rebate, professional makers. Evidence that quotes absorb part of a fee gap |
+| A | Brolley & Malinova, maker-taker fees and informed trading. Preliminary DRAFT of October 2012 read in full. Theory | "In our benchmark setting, the maker-taker fees are passed through to all traders, and only the net fee (the amount that the exchange receives) has an economic impact..." | A model. The benchmark is our case: we face the venue's fees directly |
+| B | R. Battalio, written testimony to the US Senate, June 2014 (sworn testimony restating his own paper; the journal article could not be opened). **Argues the maker advantage is offset.** | "...limit orders sent to venues with high take fees will have lower fill rates and suffer greater adverse selection costs – they are more likely to trade when the price moves against them and less likely to trade when prices move in their favor." And: "investors whose orders go unfilled cannot be made whole through lower commissions, because their orders do not trade." | US equities, 2012. The mechanism is takers routing to the cheaper of SEVERAL venues showing one price. It compares a limit order on one venue with a limit order on another, not resting with crossing. No numbers in the testimony |
+| A | Anand, Samadi, Sokobin & Venkataraman, "Retail Limit Orders" (reported as Review of Finance 2026; that record was not opened). DRAFT of December 2024 read in full. **Argues patient limit orders win for small traders.** | "The IS for limit orders is approximately nine basis points lower than the marketable orders IS, which averages 1.1 basis points." "limit orders have lower averages, with a fill rate of 65%." Unfilled shares are charged: "The IS approach assumes that the trader is committed to filling the entire submitted quantity..." | US equities, May 2020, 19 retail brokers, median order 25 shares. No exchange fee is in the cost. For orders at or inside the quote the advantage is under 1 bp (the reader's paraphrase) |
+| A | Peterson & Sirri 2002, JFQA, read in full | "the average relative effective spread for market orders is 0.240%; for marketable limit orders it is 0.260%." | NYSE, 1997. Market against marketable limit, the nearest thing to market against IOC |
+| B | Cont & Kukanov, "Optimal order placement in limit order markets", arXiv 1210.1625v4 (preprint), read in full. Model | "At time T if the total executed quantity is less than S the trader also submits a market order to execute the remaining amount." "The optimal limit order size decreases with λu as it becomes more expensive not to fulfill the target, and increases with f as market orders become more expensive." "When it is costly to catch up on the unfilled portion of the order, we find that the optimal allocation shifts from limit to market orders." | This IS the post-then-take structure, with the fee in it. Its fill input is a queue-outflow distribution we have not measured. The formula was transcribed from rendered mathematics and is not relied on symbol by symbol |
+| B | Guéant, Lehalle & Fernandez-Tapia, arXiv 1106.3279v6 (preprint), read in full | "...since the broker does not know when his orders are going to be executed – if at all –, a new risk is borne: (non-)execution risk." | No fee anywhere in the model. Its backtest assumes a full fill whenever a trade prints at the quote |
+| B | Fabre & Ragel, arXiv 2307.04863v2 (preprint; one author's firm not characterised), read in full | "...the fee policy that sets a significant difference between the maker fee and the taker fee." | Coinbase spot BTC-USD and ETH-USD, one month of 2022: the one crypto SPOT source. Fill probabilities from a model, not from real orders |
+| B | Albers, Cucuringu, Howison & Shestopaloff, arXiv 2502.18625 (preprint), read in full | "...maker orders are either likely to fill but with a negative short-term return (loss-making) or unlikely to fill and having a positive return (failing to realize a profit)." "the average markout return is −0.296 bp for front-of-queue fills and −1.157 bp for back-of-queue fills." | Binance BTC PERPETUAL, real minimum-size orders, one week of 2024, a fee gap of 2 bps. The only real-order crypto measurement found, and it is not spot. Latency ignored by its own footnote |
+| B | Hasbrouck & Saar, the Island ECN working paper, DRAFT of September 2001 read in full | "The cumulative execution probability rises fairly slowly, reaching approximately 70% at two hours." | All limit orders at all price levels, Nasdaq 1999, no fees |
+| E | Whether the adverse selection of a touch fill on Kraken BTC-USD spot comes anywhere near the fee gap | no source read measures maker against taker cost on a crypto spot venue with real orders | The only real-order figures are under 2 bp, on a perpetual |
+
+## NOT USED (not read in full text; nothing above relies on them)
+
+Battalio, Corwin & Jennings 2016, JF (the article itself; only the testimony above was read). Harris &
+Hasbrouck 1996, JFQA (paywalled; reached only second-hand through Peterson & Sirri). Foucault, Kadan &
+Kandel 2005, RFS. Handa & Schwartz 1996 (a scan with no text). The published versions of Colliard-Foucault,
+Malinova-Park and Anand et al. Foucault, Kadan & Kandel's 2013 make/take draft (read, and not on point: no
+trader in it chooses between resting and crossing). Coinbase's, Binance's and Bitstamp's fee pages. Perold
+1988; Lo, MacKinlay & Zhang; Cartea & Jaimungal; Makarov & Schoar: not attempted.
+
+**What this does to `research/R-CL521-tif.md`.** That note grades Harris & Hasbrouck 1996 and Foucault,
+Kadan & Kandel 2005 as A. Neither could be read in full text here, and nothing read confirms the sentence
+it draws from the second. This note rests on neither. That is a statement about this note's sources, not a
+correction of the 2026-11-11 ruling, whose evidence was its measurement.
+
+## What step 2 changes in step 1
+
+1. **The rung is not set by spot volume alone** (above). Step 1's sentence is struck by this section, and
+   the third rung, 38 and 22, is owed its measurement.
+2. **The literature's main objection is not in step 1's worlds.** Three sources say a fee gap is absorbed
+   into quoted prices. If Kraken's BTC-USD touch is set by accounts on high rungs, whose gap is 10 bps or
+   less, then a bottom-rung account keeps most of its 40 bps: that would favour resting. If it is not, the
+   spread itself already carries the gap. Our stores hold one number on this: addendum 476 measured the
+   BTC-USD spread at 0.0119 bps, far below any rung's gap.
+3. **The cross-venue offset (Battalio) needs a second venue showing the same price.** Nothing on our
+   stores measures whether takers route around Kraken's taker fee.
+4. **The one real-order measurement of adverse selection is under 2 bp**, on a perpetual. Step 1's own
+   zero-fee penalties are 2.3 to 8.7 bps a decision, from a replay. Neither is a Kraken spot measurement.
+5. **Cont & Kukanov's result runs in step 1's direction and names its limit:** resting gains as the taker
+   fee rises, and loses as the cost of catching up an unfilled order rises. Step 4's run-away world is that
+   limit.
