@@ -1,0 +1,241 @@
+{
+ "digest": "fe5df8b8a90f17d3",
+ "fresh": false,
+ "ok": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": true,
+  "G8": true
+ },
+ "plant": null,
+ "r24": {
+  "green": [
+   "G1-G8 on the same seeded worlds, every check through the shipped check_column"
+  ],
+  "red": [
+   "--plant ii_reads_cycle: ii given i's exit breaks G2, G3 and G6",
+   "--plant ii_refuses_write: ii refuses --write on a cycle breaks G4",
+   "--plant ii_silent: the CYCLE lines dropped from the output breaks G7"
+  ],
+  "same_path": "each plant changes exactly one thing about how option ii is read; worlds, seeds and checks are shared",
+  "seeds": {
+   "fixed": [
+    9021,
+    20261121
+   ],
+   "fresh": "drawn from the operating system at the run, printed and recorded"
+  }
+ },
+ "seed": 9021,
+ "tally": {
+  "C": {
+   "iv_eq_i": 300,
+   "members_said_ii": 300,
+   "n": 300,
+   "per": {
+    "i": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 300,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "ii": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "iii": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 300,
+     "pin_red": 300,
+     "stale_after_write": 300
+    },
+    "iv": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 300,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "v": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 300,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "vi": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    }
+   },
+   "suite_red": 300,
+   "vi_eq_ii": 300
+  },
+  "CS": {
+   "iv_eq_i": 300,
+   "members_said_ii": 300,
+   "n": 300,
+   "per": {
+    "i": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "ii": {
+     "exit_only_told": 300,
+     "fixer_refuses": 289,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "iii": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 300
+    },
+    "iv": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "v": {
+     "exit_only_told": 300,
+     "fixer_refuses": 300,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "vi": {
+     "exit_only_told": 300,
+     "fixer_refuses": 289,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    }
+   },
+   "suite_red": 300,
+   "vi_eq_ii": 300
+  },
+  "H": {
+   "iv_eq_i": 300,
+   "members_said_ii": 300,
+   "n": 300,
+   "per": {
+    "i": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "ii": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "iii": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "iv": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "v": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    },
+    "vi": {
+     "exit_only_told": 0,
+     "fixer_refuses": 0,
+     "pin_misleading": 0,
+     "pin_red": 0,
+     "stale_after_write": 0
+    }
+   },
+   "suite_red": 0,
+   "vi_eq_ii": 300
+  },
+  "S": {
+   "iv_eq_i": 300,
+   "members_said_ii": 300,
+   "n": 300,
+   "per": {
+    "i": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "ii": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "iii": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "iv": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "v": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    },
+    "vi": {
+     "exit_only_told": 300,
+     "fixer_refuses": 293,
+     "pin_misleading": 0,
+     "pin_red": 300,
+     "stale_after_write": 0
+    }
+   },
+   "suite_red": 0,
+   "vi_eq_ii": 300
+  }
+ },
+ "verdict": "GREEN"
+}

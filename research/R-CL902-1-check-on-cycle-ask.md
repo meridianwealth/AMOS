@@ -4,8 +4,6 @@ Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F242-REGISTER-ORDER-ST
 
 **Nothing is changed by this note.** `tools/register_order.py` and every register cell stay as they are until he rules.
 
-**Four-step: step 3 of 4**
-
 ## 0. The question
 
 `tools/register_order.py` `check_column`, as built at 89ef7ccc:
@@ -218,3 +216,47 @@ No gate code exists when this is committed. `scripts/mc_cl902_1_check_on_cycle.p
 2. The gate shows STRUCTURE (which consumer reads which code on which world), not frequency. How often a cycle stands is step 1's one episode in 877 commits; nothing here estimates a rate.
 3. Every check runs on the shipped `check_column` and derives the other options from its printed lines. If the shipped words `STALE:` or `CYCLE:` change, the derivation breaks; the gate must refuse rather than guess when neither line nor `OK:` appears.
 4. The order test and the live no-cycle test are the condition of the recommendation (step 3). The gate assumes both stay in the suite; it cannot show that they will.
+
+## 6. Step 4 results against the pre-registration at 95fbd116
+
+**Order on the record.** Step 1 at d7f79035, and for options v and vi at 725f0a9e; step 2 at 6eab69e1; step 3 with the recommendation at e1693e92; the pre-registration at 95fbd116; the gate ALONE at 4acb0d5f, compiled and its helpers exercised on one drawn register before freezing (its commit message says so), no criterion scored, not edited since; this commit carries the records and these results. Nothing in `tools/register_order.py` or the register is changed.
+
+**Records.** `artifacts/cl902_1_check_on_cycle/`: `gate_seed9021.json` (digest fe5df8b8a90f17d3), `gate_seed20261121.json` (e1d72e7c3d281504), `gate_seed73105.json` (the fresh seed, drawn by the operating system at the run; 43276bf0e0a0b844), and the three plants on seed 9021.
+
+| Run | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| seed 9021 | pass | pass | pass | pass | pass | pass | pass | pass | GREEN 8 of 8 |
+| seed 20261121 | pass | pass | pass | pass | pass | pass | pass | pass | GREEN 8 of 8 |
+| fresh seed 73105 | pass | pass | pass | pass | pass | pass | pass | pass | GREEN 8 of 8 |
+| plant `ii_reads_cycle` | pass | **fail** | **fail** | pass | pass | **fail** | pass | **fail** | RED, on G2, G3 and G6 as pre-registered |
+| plant `ii_refuses_write` | pass | pass | pass | **fail** | pass | pass | pass | pass | RED, on G4 as pre-registered |
+| plant `ii_silent` | pass | pass | pass | pass | pass | pass | **fail** | pass | RED, on G7 as pre-registered |
+
+`ii_reads_cycle` also fails G8, which the pre-registration did not name: G8 checks that vi's exit equals ii's, and the plant changes ii only. It is the plant working, not a second finding.
+
+**Seed 9021, per world kind (300 registers each).**
+
+| | i | ii | iii | iv | v | vi |
+|---|---|---|---|---|---|---|
+| C: pin red, all MISLEADING (column current) | 300 | **0** | 300 | 300 | 300 | 0 |
+| C: fixer refuses a correct fix | 300 | **0** | 300 | 300 | 300 | 0 |
+| C: column stale after `--write` of a new row | 0 | 0 | **300** | 0 | 0 | 0 |
+| C: an exit-only reader told of the cycle | 300 | **0** | 300 | 300 | 300 | 0 |
+| S and CS: pin red (column really stale) | 300, 300 | 300, 300 | 300, 300 | 300, 300 | 300, 300 | 300, 300 |
+| C and CS: the suite red (order test or no-cycle test) | 300, 300 under every option | | | | | |
+
+The FIXER's refusals on S (293 of 300 under every option) and CS (289 under ii and vi, 300 under the rest) are correct refusals, not scored by any criterion: the register is still stale after a fix of a DIFFERENT row; where the fixer happened to pick the stale row itself the check reads 0.
+
+**The decision, as fixed in the pre-registration.** G1 to G8 GREEN on all three seeds and all three plants RED on their criteria: **the ask is presented with ii recommended, as in step 3.** The gate saw i's and iii's breaks (G5), so ii's pass is not the gate's blindness. ii's named limit is shown, not priced: an exit-only reader is told of a cycle on 0 of 300 C worlds under ii, against 300 under i (G6).
+
+**Simulation leg:** scripts/mc_cl902_1_check_on_cycle.py
+
+**Agreement:** the three legs agree. The stores (step 1: the pin's wrong remedy and the F46 refusal on a planted cycle, iii's 39.8-hour frozen column), the sources (step 2, read twice: a check's exit answers one question, and a folded code "cannot distinguish" which condition fired), and the gate (ii misleads no consumer and refuses no correct fix on any of 900 cycle worlds over three seeds, while i, iii, iv and v mislead the pin on every one) all point to ii. **Where they disagree:** the other-way source (Kudrjavets and others: printed warnings are ignored) is answered only because the order test and the live no-cycle test go red on every cycle (G1, 1,800 of 1,800 cycle worlds); the recommendation holds only while those two tests stay in the suite. And the gate shows structure, not frequency: one cycle episode in 877 commits is the only rate on record.
+
+## 7. The ask, R-CL902-1
+
+**Question.** When the register declares a cycle and the Order column is current, should `tools/register_order.py --check` exit red?
+
+**Recommendation: A = ii.** No: exit 0, and keep printing the `CYCLE:` lines with the rows. The cycle stays red in the suite through the order test and `test_the_LIVE_register_declares_no_cycle`. As built (C = i, in force since 89ef7ccc) a cycle also reds the anti-drift pin, whose message prescribes a `--write` that cannot cure it, and makes the one-cell fold tool refuse correct fixes. B = vi (ii plus an opt-in `--strict`) only if an exit-only consumer is ever named; D = v (exit 2) is i for every consumer we have.
+
+**On a yes, the build** (one clause and its own pins): `check_column`'s exit ignores the cycle lines it prints; `tests/test_register_order_cycles.py` `test_check_reads_RED_on_a_cycle_and_prints_it` and `test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_reads_red` re-pinned to exit 0 with the cycle printed; the docstrings of the module, `check_column` and `_say_cycles` say where a cycle reads red. Nothing in the order test, the live no-cycle test or the anti-drift pin changes.
