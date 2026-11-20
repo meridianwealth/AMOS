@@ -434,3 +434,60 @@ The gate is `scripts/mc_cl803_2_tif_fees.py`.
 - Queue position beyond `mc_cl521_tif`'s back-of-queue rule.
 
 **Agreement:** (added 2026-11-20 with no change to the pre-registration above; the results will add their own) our store and the step-2 sources agree that, at the bottom fee rung, resting is cheaper than IOC on average. They disagree on what a bottom-rung account keeps after adverse selection, which no source measured on Kraken spot, and the held book has no sub-day strategy to measure it on (section 104).
+
+## 106. Step 4 — results of the fee-counted time-in-force gate (R-CL803-2, leg 1)
+
+*Added 2026-11-20 by session A7, in the same commit as the record `artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json`. The gate is `scripts/mc_cl803_2_tif_fees.py`, committed alone at 483c372b after the pre-registration d8f39c18, and run once as committed on seeds 803, 1065 and 80302. It measures only: the 2026-11-11 ruling (IOC) stands whatever it reads, and nothing is built on time in force.*
+
+**Simulation leg:** scripts/mc_cl803_2_tif_fees.py
+
+### The verdict, as pre-registered: leg 1 FAILS for every T
+
+The cause is a defect in the pre-registration itself, found while building the gate and stated in the gate's commit (483c372b) before any scored run:
+- **R2**, the 2026-10-01 window, holds 12 minutes (720.98 s).
+- A decision needs 75 minutes: a 15-minute look-back and H = 4 bars of 15 minutes.
+- So **R2 has 0 decisions under both rules**. The pre-registered rule requires HOLDS on R1 **and** R2, so no T can pass, whatever the data show.
+
+This is reported, not repaired. The criterion was not changed. Whether to amend it (drop R2, or replace it with a window long enough to hold decisions) is a §46.3-shaped question for the ask; it is not for this note to settle.
+
+### The plants: all four pass on every seed
+
+- **G1:** IOC's rows equal `mc_cl521_tif.simulate`'s exactly at (0,0), q = 0, on every world.
+- **G2:** on S-rev at (80,40), q = 0, T = 5 BEATS IOC.
+- **G3:** on S-run at (80,40), every T reads WORSE than IOC.
+- **G4:** the fee-omission twin reads better than the honest candidate, by −40.0 bps at T = 1, −40.0 at T = 5 and −36.4 at T = 15 (seed 803), with CIs excluding 0.
+
+The gate can therefore see the fee it counts, and is not biased against resting.
+
+### The R1-only reading (printed by the gate; it DOES NOT DECIDE)
+
+R1 is the BTC-USD minute week of 2026-10-26 to 2026-10-31 (7,200 minutes), with 474 decisions per rule over 5 decision days. The cells are at rung (80,40), q = 0.5, seed 803. The figure is candidate minus IOC, in bps after fees, with its CI at 1 − 0.05/3.
+
+| T | Reversal C1 | Momentum C1 | C4 (net, 1% tail) | HOLDS (both rules, every seed) |
+|---|---|---|---|---|
+| 1 | −14.1 [−17.3, −11.3] | −12.0 [−14.3, −9.8] | momentum NOT within the saving, on every seed | no |
+| 5 | −36.9 [−41.6, −30.6] | −33.4 [−36.4, −28.9] | within the saving | yes, on 803, 1065 and 80302 |
+| 15 | −46.3 [−50.5, −40.6] | −43.6 [−45.9, −41.9] | within the saving | yes, on 803, 1065 and 80302 |
+
+### What the reading rests on, and its breaks
+
+- **Most of the saving is the fee spread.** At (80,40) every leg that rests saves 40 bps.
+  - At q = 0.5, about half the legs rest at T = 5 and about 60% at T = 15.
+  - At the top rung read, (30,15) with q = 1, the saving narrows to −5.6 to −10.5 bps at T = 5 and 15, and T = 1 TIES.
+  - The figure is therefore the fee ladder's, much more than any timing skill.
+- **Small N per cell.** R1 is 5 decision days, so the day-block bootstrap resamples 5 blocks. Its CIs are narrow because the blocks are few, not because the estimate is sure. This is the break item "small N per cell", and it is not fixed by this run.
+- **Minute closes hide the touch inside a minute.** The resting-fill and latency rules can only see whether the next minute's mid crossed a level. Adverse selection inside a minute is not measured, and the synthetic worlds cannot supply it (they BEAT in every rule, S-mom included).
+- **The maker fee itself is unverified.** Whether Kraken charges this account's post-only fill as maker is leg 2, R-CL803-1's probe, and has not been run.
+- **Not run:** the fourth fee rung, and any strategy we hold (section 104).
+
+### Development runs before the gate's commit (named, none scored)
+
+All three were on seed 7, which is not pre-registered:
+
+1. S-run overflowed `exp` at T = 1, where the drift is 80 bps a minute for 60 days. Fixed by one constant rescale of the path, which leaves every ratio unchanged.
+2. The G4 twin was compared with IOC's shortfall, not with the honest candidate's. Fixed: same fills, only the fee differs.
+3. G1-G4 all pass.
+
+The scored run is the first and only run of the committed gate.
+
+**Agreement:** (results, 2026-11-20) the simulation leg and step 1's arithmetic agree that, on our one real week, a post held 5 or 15 minutes then crossed costs less than IOC after fees. They also agree that the gap is mostly the maker-taker spread, and that it shrinks to single bps at the higher rungs. They disagree with the pre-registration's own decision rule, which cannot be met, because the 2026-10-01 window it names is too short to hold one decision. None of the legs measures adverse selection inside a minute, or whether this account is charged maker; the second is the probe's job (R-CL803-1).
