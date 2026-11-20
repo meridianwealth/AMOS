@@ -2571,7 +2571,7 @@ CLUSTERS = (
     Cluster(
         key="F256-RULED-BEHAVIOUR-RESIDUE",
         mechanism="the residue of CL-920's build: binding rulings that a recorded plant leaves with no assertion proof (UNREACHED or CRASHED), each a candidate for a reader, and a ruled-behaviour driver nothing re-runs, so a recorded proof can only go stale",
-        rows=("943", "944"),
+        rows=("943", "944", "959"),
         founded_on=("943",),
         files=("adaptive_apex/governance/declared_plants.py", "scripts/run_ruled_behaviour.py"),
         tier=3,

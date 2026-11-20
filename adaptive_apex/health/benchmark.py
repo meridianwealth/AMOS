@@ -2543,6 +2543,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the same gate reds recorded promotion after promotion and escalated by
     # nothing
     "CL-958": "K12",
+    # a ruled order no test can reject being reversed (R-CL-12's first dial
+    # crossed)
+    "CL-959": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
