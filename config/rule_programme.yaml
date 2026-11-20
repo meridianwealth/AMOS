@@ -49,8 +49,13 @@ closed_cells:
     reopen_when: "a venue or tier whose registered crypto round trip is under 40 bps"
     # R-CL777-1 (2026-11-20): the prose figure above carried as a number, so rule_programme.reopen_due reads it.
     reopen_under_bps: {"15m": 40.0, "1h": 40.0}
-  # ---- wave 4 closures (F216 / CL-777, session A3, 2026-11-20). Self-resolved under R-CL577-1 and PROVISIONAL
-  # as R-CL777-1 until Hussain confirms. Each was fixed in the pre-registration (ba49f9b6) before any bench run.
+  # ---- wave 4 closures (F216 / CL-777, session A3, 2026-11-20). Self-resolved under R-CL577-1 and [struck
+  # 2026-11-20: "PROVISIONAL as R-CL777-1 until Hussain confirms"]. Each was fixed in the pre-registration (ba49f9b6) before any bench run.
+  # Dated note, 2026-11-20 (A3): R-CL777-1 RATIFIED by Hussain, verbatim "the ones which are ready are ratified"
+  # (ledger 6d451fde), as recommended in research/R-CL777-1-cell-closure-ask.md: the refined closure of the
+  # five cells below (crypto 4h, 8h; fx 15m, 1h, 4h), each with its reopen figure. NOT ruled by that word:
+  # option (E), counting hunted families that pass the door toward a cell's designed rules. "The door is
+  # R-CL577-2, itself provisional" in the reasons below is about R-CL577-2 and is unchanged.
   # The cost door is trades a year <= c x mean hold in bars, c = (vol / round trip)^2 / bars a year
   # (research/R-CL777-rule-programme-wave4.md, gate scripts/mc_cl777_wave4.py I7).
   - market: crypto
