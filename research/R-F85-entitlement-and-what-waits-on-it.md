@@ -5,9 +5,9 @@ batch B-7, Hussain 2026-11-19 "yes", held by the build order). No build, no clai
 moves. The earlier note of this cluster is `research/R-F85-drift-statistic.md` (A7, CL-711); it is read
 and not redone.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2.)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3.)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -331,3 +331,67 @@ but one of its transcribed figures needs a spot-check, and nothing here rests on
   E, ours to measure**, and step 4 is where.
 
 **Not decided here.** Step 3 states the recommendation.
+
+## 12. CL-741, step 3, first part — the options refining adds, each broken ALONE on our stores (2026-11-20)
+
+Section 7 named two options the breaks suggest. Before either is carried they are broken here, in
+their own commit, on the stores. **Measured on this tree 2026-11-20**, read only: every HISTORICAL
+measured spread row in the live `data/health/venue_fee_measurements.jsonl` (Kraken public Ticker) and
+`data/health/ibkr_quote_spreads.jsonl`, 160 rows, each put through the shipped `drift_vs_registry` twice
+with the age gate off, once as written and once with its own p90 in the median's place. All 160 carry a
+p90. One (an early CHFZAR row) resolves no schedule for its day and reads ABSENT; 159 remain.
+
+| Venue, instrument | Rows | Registered | Under the median | Under the p90 |
+|---|---|---|---|---|
+| kraken BTC-USD | 149 | 0.0 | EQUAL | EQUAL |
+| kraken BTC-USD | 3 | 0.0 | EQUAL | DRIFT |
+| kraken BTC-USD | 2 | 0.0 | DRIFT | DRIFT |
+| ibkr CHFZAR.FOREX and CHFZAR | 4 | 1.309 | EQUAL | EQUAL |
+| ibkr EURUSD.FOREX | 1 | 1.40 | DRIFT | DRIFT |
+
+**A correction to section 7 first.** It said *"The store holds no row where the choice of statistic
+flips a verdict"*. That was true of the four LATEST rows it read and is not true of the history: **3 of
+159 rows flip** (1.9%), all Kraken BTC-USD, ten samples each, where the median stayed under the reader's
+1 bp touch bound and the p90 did not (for example 2026-10-30: median 0.013, p90 1.877). Section 7's
+sentence stands corrected by this paragraph; the step it skipped was reading the store's history and
+not only `latest_measurements`.
+
+**(c) Read an undeclared point under BOTH statistics; give a verdict only where they agree, otherwise
+say the verdict depends on the statistic; the prescribed act names no statistic.**
+
+- *Break c1, it abstains exactly where a tail moved.* The 3 flipping rows are nights when Kraken's
+  touch spiked in the tail of ten samples. (a) called them EQUAL; (c) would call them
+  statistic-dependent; neither says DRIFT. Whether a tail spike past the bound is a finding depends
+  on what the 1 bp bound is a bound ON, and that is undeclared too.
+- *Break c2, an abstention nothing raises.* The consumers act on DRIFT and ABSENT only (section 11).
+  As the consumers stand, (c)'s third state is as quiet as (b)'s refusal, on 1.9% of stored rows
+  where (b) is quiet on all of them.
+- *Break c3, it does not cure break a1.* A Roll point is compared with two quote statistics in place
+  of one. Agreement between two unlike comparisons is still an unlike comparison. What it does
+  give is a verdict that no choice between the two sample statistics could overturn: EURUSD's
+  DRIFT holds under both.
+- *Break c4, it could say nothing at all on a wide sample.* If a sample's p90 sits more than 25% above
+  its median, a point registered AT the median reads EQUAL under one and DRIFT under the other every
+  healthy night. On the store 8 of 160 rows (5%) have a p90 more than 1.25 times the median; the
+  other 152 do not. Whether that rate holds for instruments not yet sampled is not measurable here,
+  and is a world step 4 must carry.
+- *What did NOT break:* it needs nothing a row lacks (0 of 160 rows lack a p90); it leaves 155 of 159
+  stored verdicts as they are; it never prescribes a statistic.
+
+**(d) Each schedule declares the KIND of its spread** (a sample quantile, a touch bound for the
+zero-spread schedules, a model estimate), and the reader compares only like kinds.
+
+- *Break d1, 56 declarations are claims nobody can ground.* Section 1 measured it: none of the 56
+  undeclared points with a spread says what statistic it is, their texts mention Roll, ticks and
+  a priori figures in overlapping ways, and A7's station 4 already refused to declare from prose
+  (a keyword gate over basis text was refuted here, REG-35e). Declaring is 56 dated acts on the cost
+  registry, each a claim about a past session's method.
+- *Break d2, for a model estimate there is no like kind to compare with.* The samplers write quote
+  statistics; none writes a Roll estimate. A declared "model estimate" would be NOT_COMPARABLE every
+  night, which is option (b) for 48 points with more ceremony.
+- *What did NOT break:* the three zero-spread schedules are identifiable from the schedule itself
+  (`spread_bps == 0`, the spread folded into the taker figure), with no prose read. That one piece is
+  structural and survives.
+
+**Carried to the refinement:** (c), with c2 and c4 as the things it must answer; and from (d) only
+the structural piece. (d) as a whole is dropped: it cannot be made honest without 56 claims.
