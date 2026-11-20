@@ -618,3 +618,181 @@ needs. It is its own ask.
 (E), (A') and (B') with the record carried, and (S0), (S1), (S2), are new or
 changed since step 1. Each is broken on the stores in the next commit, before
 any recommendation.
+
+## STEP 1 AGAIN — the options step 3a added, each broken on the live record (2026-11-20)
+
+**Method.** A second read-only replay of the same stores, per checker on its
+OWN receipt days, under three stepping rules: never; every night; and only on
+a night a remediation was applied to one of that checker's orders
+(`closure_chain.jsonl`, state REMEDIATION_APPLIED). The script is at the end of
+this section, verbatim. All figures are derived from data: `harness_ledger.jsonl`,
+`false_alarms.jsonl` and `closure_chain.jsonl` under the live `data/health`,
+read on 2026-11-20.
+
+| checker | first receipt | run days | false alarms | nights QUARANTINED: never stepped | stepped nightly | stepped on a change |
+|---|---|---|---|---|---|---|
+| ARCHITECTURE | 2026-09-07 | 70 | 2 | 0 | 0 | 0 |
+| DOUBLE_LOOP | 2026-09-07 | 62 | 3 | 16 | 1 | 16 |
+| ALIVE | 2026-09-04 | 76 | 4 | 48 | 2 | 48 |
+| CORRECT | 2026-09-04 | 76 | 5 | 29 | 1 | 29 |
+| GROUNDED | 2026-09-04 | 72 | 4 | 0 | 0 | 0 |
+| PRODUCTIVE | 2026-09-04 | 72 | 28 | 44 | 4 | 44 |
+
+Nights at RED_TRIGGER: 0 for every checker under every rule.
+
+### The carried record: (A'), (B') and (E)
+
+- *Break K1: DOUBLE_LOOP enrols already QUARANTINED.* Its two false alarms of
+  2026-11-01 are two strikes on one night. With the record carried it has been
+  quarantined 16 nights and, as shipped, never leaves. This changes no outcome:
+  its RED is AMBER either way. It changes two report lines, the only readers of
+  a quarantine outside the ladder (`false_alarms.false_alarm_receipt` and
+  `reporting/crew_activity.py`, by grep).
+- *Break K2: the run counts are not the ledger's 76.* ARCHITECTURE has 70 run
+  days and DOUBLE_LOOP 62. A carry that used the estate's day count would
+  understate both rates.
+- *Break K3: two records then disagree on five rows.* The false-alarm ledger is
+  append-only and its five rows say `suite: null`. A carried suite counts them.
+  The seed must read by checker and say so, or a reader of the ledger and a
+  reader of the ladder get different totals for the same suite.
+- *Break K4: carrying is a one-time act on state,* the ladder's JSON. Nothing
+  re-derives it, so a ladder file lost or rebuilt starts the two suites at zero
+  again unless the seed is a function the nightly can re-run.
+
+### (E) alone
+
+- *Break E1: "not eligible" is a new mechanism.* It is one more condition in
+  `eligible_for_red`, keyed on a declared set. If the set is emptied, (E)
+  becomes (A') with no ruling. It needs a test that names the ruling it waits
+  on.
+- *Break E2: the drills' cost is half measured.* `drill_architecture` ran in
+  0.002 s and scored 3 of 3. `drill_double_loop` takes a scratch directory and
+  was not timed here: unmeasured, not zero.
+- *Not a break, checked:* storm mode is unchanged by any enrolment.
+  `week_count` counts every row of the false-alarm ledger whatever its suite.
+
+### (A') and (B') against (E)
+
+With the record carried and nothing stepping, (A'), (B') and (E) do the same
+thing tonight and on every night of the record. They differ only if stepping
+is built: under (A') a DOUBLE_LOOP suite that then met H12 could freeze
+`spawn_and_judge`; under (B') ARCHITECTURE could raise an effective RED that
+freezes nothing; under (E) neither could.
+
+### Layer 2: (S0), (S1), (S2)
+
+- *(S0), break:* the ruled words are false as shipped. R-7 says "inert until";
+  there is no until. Three suites sit in a quarantine with no exit (48, 29 and
+  44 nights so far).
+- *(S1), break: quarantine stops meaning anything.* Stepped nightly, a
+  quarantined suite is released on its next clean night, because the drills
+  re-measure recall at 1.0 every night and one clean night zeroes the
+  consecutive count. Quarantine lasts 1, 1, 2 and 4 nights in total where it
+  now lasts 16, 29, 48 and 44. H10's *"until repaired"* would be checked by
+  nothing. And (S1) promotes nobody on the record.
+- *(S2), break: the estate keeps no record of a checker's repair that the
+  ladder could read.* One order in the whole closure chain reached
+  REMEDIATION_APPLIED in 76 days (a CORRECT order, 2026-09-19). Repairs to
+  checkers are made by commit and recorded in the ledger. Stepped on that
+  record, (S2) is (S0) with one step. *Limit of this measurement:* the replay
+  reads the chain's top-level state words (DIAGNOSED 971, REMEDIATION_APPLIED
+  1); a repair recorded only inside an order's nested history would be missed.
+
+### The replay, verbatim (`py -3.14 replay_cl114_1b.py <repo> <live data/health>`)
+
+```python
+"""R-CL114-1 step 1 again, for the options step 3 added. Read-only; prints JSON to stdout.
+
+    py -3.14 replay_cl114_1b.py <repo with the code> <live data/health dir>
+
+Measures, per checker: its first and last receipt day on the harness ledger and its run days; the
+nights it would spend QUARANTINED under three stepping rules; the orders of that checker that reached
+REMEDIATION_APPLIED (a documented change) by day; and the wall time of the two pending drills.
+  never      : nothing steps (shipped)
+  nightly    : step_at_boundary after every night
+  on_change  : step_at_boundary only on a night a remediation was applied to one of the checker's orders
+"""
+import collections, json, os, sys, time
+
+REPO, HEALTH = sys.argv[1], sys.argv[2]
+sys.path.insert(0, REPO)
+from adaptive_apex.health.authority import RED_TRIGGER, SuiteRecord  # noqa: E402
+from adaptive_apex.health.false_alarms import SUITE_OF_CHECKER, SUITES_PENDING_RULING  # noqa: E402
+
+CHECKERS = dict(SUITE_OF_CHECKER, **SUITES_PENDING_RULING)
+
+
+def rows(name):
+    p = os.path.join(HEALTH, name)
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip().strip("\x00")
+            if line:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    pass
+
+
+days_of = collections.defaultdict(set)
+q_checker = {}
+for r in rows("harness_ledger.jsonl"):
+    c = r.get("checker")
+    if c in CHECKERS:
+        days_of[c].add(str(r.get("run_on"))[:10])
+        q_checker[r.get("question_id")] = c
+fa = collections.defaultdict(lambda: collections.defaultdict(int))
+for r in rows("false_alarms.jsonl"):
+    fa[r.get("checker")][str(r.get("recorded_on"))[:10]] += 1
+
+# documented changes: an order whose chain reached REMEDIATION_APPLIED, by the day it did
+order_checker, remediated = {}, collections.defaultdict(set)
+states = collections.Counter()
+for r in rows("closure_chain.jsonl"):
+    oid = r.get("order_id") or r.get("id")
+    qs = r.get("question_ids") or ([r.get("question_id")] if r.get("question_id") else [])
+    for q in qs:
+        if q in q_checker:
+            order_checker.setdefault(oid, q_checker[q])
+    st = r.get("state") or r.get("to") or r.get("status")
+    states[st] += 1
+    if st == "REMEDIATION_APPLIED" and oid in order_checker:
+        day = str(r.get("on") or r.get("run_on") or r.get("at") or r.get("recorded_on"))[:10]
+        remediated[order_checker[oid]].add(day)
+
+
+def replay(c, rule):
+    s = SuiteRecord(suite=CHECKERS[c], mutation_recall=1.0)
+    q_nights = trig = steps = 0
+    for d in sorted(days_of[c]):
+        n = fa[c].get(d, 0)
+        s.record_run(false_alarm=n > 0, run_on=d)
+        for _ in range(n - 1):
+            s.record_false_alarm(d)
+        if rule == "nightly" or (rule == "on_change" and d in remediated[c]):
+            s.step_at_boundary()
+            steps += 1
+        q_nights += s.rung == "QUARANTINED"
+        trig += s.rung == RED_TRIGGER
+    return {"final_rung": s.rung, "nights_quarantined": q_nights, "nights_red_trigger": trig, "steps": steps,
+            "runs": s.runs, "false_alarms": s.false_alarms}
+
+
+out = {"closure_chain_states": dict(states.most_common(8)), "checkers": {}}
+for c in sorted(CHECKERS):
+    d = sorted(days_of[c])
+    out["checkers"][c] = {"first_receipt": d[0] if d else None, "last_receipt": d[-1] if d else None,
+                          "run_days": len(d), "remediation_days": sorted(remediated[c]),
+                          **{rule: replay(c, rule) for rule in ("never", "nightly", "on_change")}}
+from adaptive_apex.health import self_test as ST  # noqa: E402
+for name in ("drill_architecture", "drill_double_loop"):
+    t = time.perf_counter()
+    try:
+        res = getattr(ST, name)()
+        out[name] = {"seconds": round(time.perf_counter() - t, 3), "result": str(res)[:120]}
+    except Exception as exc:  # noqa: BLE001
+        out[name] = {"seconds": round(time.perf_counter() - t, 3), "error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+print(json.dumps(out, indent=1))
+```
