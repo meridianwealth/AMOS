@@ -139,7 +139,13 @@ def test_census_no_pytest_launch_passes_a_selection_on_the_command_line():
         "pytest_launch.by_file / selection_args, or declare why it is bounded in "
         f"pytest_launch.BOUNDED_SPLATS: {found['undeclared']}")
     assert found["stale"] == [], f"declared in BOUNDED_SPLATS but no longer in the code: {found['stale']}"
-    assert found["by_file"] >= 6, found     # the close, the three builder runs, the two tools
+    # ~~assert found["by_file"] >= 6, found     # the close, the three builder runs, the two tools~~
+    # Dated note, 2026-11-20 (F234 / CL-837, session A12; reported by A10 and A15): 3e4ef7b5 merged the
+    # `focused --run` and `select --run` launches of tools/suite_time.py into ONE by-file site,
+    # `run_selection`, which both verbs call (they now also read their run's lane report). The builder
+    # runs are still three, and all three still pass their selection by file; the SITES fell from 6 to 5.
+    # The census above is unchanged and still reads undeclared [] and stale [].
+    assert found["by_file"] >= 5, found     # the close, the builder runs (two sites), the two tools
 
 
 def test_the_census_sees_a_planted_splat(tmp_path):
