@@ -314,3 +314,7 @@ live arm is built only after that gate, and runs only on Hussain's word.
 ## 100. Step 1 (re-headed): each option broken alone on our stores
 
 Carries forward, unchanged, the title line and everything under it to the next level-1 heading (line 1, "STEP 1: each option broken alone on our stores"), first committed at a4401231. No content is added or changed by this heading.
+
+## 101. Step 2 (re-headed): every source in full text, graded
+
+Carries forward, unchanged, the level-1 section "# STEP 2 — every source in full text, graded", first committed at 03df9020. No content is added or changed by this heading.
