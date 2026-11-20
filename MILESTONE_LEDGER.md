@@ -111926,3 +111926,7 @@ RULINGS: none owed. The three rows carry "Needs a ruling: no"; no provisional is
 FILES. `adaptive_apex/governance/ask_readiness.py`, `tools/safe_commit.py`, `tests/test_cl922_ask_readiness_cure.py`, `research/R-CL922-ask-readiness-cure.md`, `research/measure_cl922_heading_reading.py`, `artifacts/cl922_heading_reading/replay_2026-11-20.json`, `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+*Dated note, 2026-11-20 (session A6), the two refused acts the sanction ladder names (R-LAW-4, addendum 943):*
+REFUSAL EXPLAINED: 7d16c1942229-0 — 2026-11-19, F74 vault cells: a heredoc wrote the vault register with `open(wp,"wb").write(put(open(wp,"rb").read(),True))`, which truncates before it reads. The hook refused it before anything ran; the cells were then written from bytes read first. Step skipped: none in the drill; a habit, the R-LAW-2 rule write_before_read.
+REFUSAL EXPLAINED: 06545224805e-0 — 2026-11-20, this cluster's vault cells: the same pattern, `open(wc, "wb").write(patch(open(wc, "rb").read()))`, in a script file. Refused at the Write, before it existed; rewritten to read into a variable, build every byte, then open for writing (vault e8e3aefa). The same mistake twice in two days: my scripts now read, build and only then open, and I check for it before any write to a shared file.
