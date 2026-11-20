@@ -361,6 +361,62 @@ def print_real(rec: dict) -> None:
               f"noise ceiling); {pair[0]}/{pair[1]} {pair[2]:+.3f}")
 
 
+# ---- the artifact: a proof run may not remove a measurement (CL-898) -------
+class ArtifactUnreadable(ValueError):
+    """The artifact at the path exists and cannot be parsed.
+
+    A torn artifact cannot say whether it held a measured block, so it is not
+    read as "nothing measured" and it is not overwritten. The caller removes
+    it or names another path.
+    """
+
+
+def keep_measured(path: str, payload: dict) -> dict:
+    """`payload`, carrying the artifact's measured block when this run has none.
+
+    The `real` block is written only by a run that passes `--real`. Before
+    CL-898 every other run wrote the artifact without it, over one that had
+    it: measured 2026-11-20 on bacf89ae, one plant proof removed the block
+    from four tracked artifacts. A run that measures replaces the block. A run
+    that does not measure keeps the block it found and says so in
+    `real_carried`, which names the seed of the run that measured it, so a
+    carried figure is never read as one this run produced.
+    """
+    if "real" in payload or not os.path.exists(path):
+        return payload
+    try:
+        with open(path, encoding="utf-8") as fh:
+            before = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise ArtifactUnreadable(
+            f"{path}: exists and does not parse ({type(exc).__name__}: {exc}); "
+            "it may hold a measured block, so it is not overwritten. Remove "
+            "it, or pass another --artifact.") from exc
+    if not isinstance(before, dict) or "real" not in before:
+        return payload
+    earlier = before.get("real_carried") or {}
+    kept = dict(payload)
+    kept["real"] = before["real"]
+    kept["real_carried"] = {
+        "from_seed": earlier.get("from_seed", before.get("seed")),
+        "why": "this run did not pass --real, so it did not re-measure; the "
+               "block is the one the artifact already held (CL-898)",
+    }
+    return kept
+
+
+def plant_proof_argv(script: str, options: list) -> list:
+    """The child command of `--all-plants`: this script with the caller's options.
+
+    `options` is every option the caller gave except `--all-plants` itself, so
+    a child writes where the caller said and at the caller's seed. Before
+    CL-898 the children were rebuilt from the seed alone and wrote to the
+    default, tracked artifact whatever `--artifact` was passed.
+    """
+    return [sys.executable, os.path.abspath(script)] + [
+        o for o in options if o != "--all-plants"]
+
+
 # ---- main -----------------------------------------------------------------
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -380,9 +436,9 @@ def main() -> int:
 
     if a.all_plants:
         import subprocess
-        here = [sys.executable, os.path.abspath(__file__), "--seed", str(a.seed)]
-        if a.real:
-            here.append("--real")
+        # CL-898: the children carry every option the caller gave. The seed is
+        # stated last so a child's seed is the parsed one either way.
+        here = plant_proof_argv(__file__, sys.argv[1:]) + ["--seed", str(a.seed)]
         clean = subprocess.run(here + ["--twice"], cwd=REPO).returncode
         results = {"clean": clean}
         for flag in ("--plant-covariance", "--plant-pad-short-streams",
@@ -431,6 +487,7 @@ def main() -> int:
     name = a.artifact
     if planted:
         name = a.artifact.replace(".json", f".planted-{'-'.join(planted)}.json")
+    payload = keep_measured(os.path.join(REPO, name), payload)   # CL-898
     with open(os.path.join(REPO, name), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=1, sort_keys=True)
 

@@ -626,10 +626,12 @@ def main() -> int:
 
     if a.all_plants:
         import subprocess
-        base = [sys.executable, os.path.abspath(__file__), "--seed",
-                str(a.seed), "--worlds", str(a.worlds)]
-        if a.real:
-            base.append("--real")
+        # CL-898: the children carry every option the caller gave (the
+        # artifact path, the run date, the station arm), not the seed and the
+        # world count alone.
+        from scripts.mc_family_collinearity import plant_proof_argv
+        base = plant_proof_argv(__file__, sys.argv[1:]) + [
+            "--seed", str(a.seed), "--worlds", str(a.worlds)]
         results = {"clean": subprocess.run(base + ["--twice"],
                                            cwd=REPO).returncode}
         for flag in ("--plant-select-on-holdout",
@@ -697,6 +699,8 @@ def main() -> int:
     name = a.artifact
     if planted:
         name = a.artifact.replace(".json", f".planted-{'-'.join(planted)}.json")
+    from scripts.mc_family_collinearity import keep_measured
+    payload = keep_measured(os.path.join(REPO, name), payload)   # CL-898
     with open(os.path.join(REPO, name), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=1, sort_keys=True)
 
