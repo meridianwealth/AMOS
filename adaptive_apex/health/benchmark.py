@@ -2393,6 +2393,9 @@ FAULT_CLASS: Dict[str, str] = {
     # assignments.py report: the file form is undeclared and a wrong form is a
     # bare JSONDecodeError
     "CL-908": "K05",
+    # nightly smoke budget is 1.24x a solo run against its own 3x rule (368 s
+    # on 2026-11-16, 893.77 s on 2026-11-20); times out under close load
+    "CL-909": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
