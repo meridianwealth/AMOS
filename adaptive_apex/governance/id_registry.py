@@ -3095,6 +3095,9 @@ CL_DISPOSITION: dict = {
     # paper admission until its void's ruling (66ac093e; ledger addendum 1362; vault b55e899)
     "817": FOLDED_DONE,
     "892": FOLDED_DONE,
+    # F24 (2026-11-20, A5): CL-898 a gate's proof run keeps the artifact's measured block and its children write where
+    # the caller said (5a180b34; ledger addendum 1373; vault 95a59921)
+    "898": FOLDED_DONE,
 }
 
 
