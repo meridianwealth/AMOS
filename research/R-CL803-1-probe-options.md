@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit. The earlier
 note is `research/R-CL803-maker-live-probe.md`; the build is 4b25b213; the record is ledger addendum 1372.*
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The question
 
@@ -249,3 +249,60 @@ production trading stack."
   (`config/system.yaml` `api_base_url`, `adaptive_apex/execution/live_factory.py` line 90), and
   `scripts/postonly_probe_run.py` (6b9eff4f) builds the acts.
 - Cost: none in money. Venue orders on the live account: none. Time: unknown, a request to the venue.
+
+---
+
+# STEP 3 — the refined set and the recommendation (added 2026-11-20, its own commit)
+
+*From steps 1 and 2 and the return to step 1. Stated before any pre-registration, as the four steps
+require. Nothing here is a ruling: a live order is Hussain's.*
+
+## What the breaks removed
+
+- **O1 and O5 alone (no order)** leave three venue answers unknown for good and leave the new order path
+  untested until a strategy uses it. Not put forward as the answer; O5 continues beside whatever is chosen,
+  because it is free.
+- **O4 (a rate probe) is not put forward now.** It is affordable in fees (GBP 1.71 to GBP 14.14 for 24 to
+  198 orders). It is held back for two reasons the steps could not remove: no source read says how to
+  treat orders seconds or minutes apart as independent, and it needs the venue's answers first, which O3
+  supplies. It is the natural second ask, once O3 has run.
+- **O6 (the venue's test environment)** cannot answer the at-touch act, we hold no key for it, and
+  whether it equals production is the venue's unmeasured sentence. It is put to Hussain as the alternative
+  for acts 1 to 3, because asking the venue is his to do and costs no order.
+
+## The recommendation: O3, four fact acts on the live account, in a fixed order
+
+**Why.** One order settles a venue fact, and three facts are unstated by every Kraken page read in full.
+The whole set is four orders, at most two more to unwind, and under 12p in fees at GBP 7 an order. Step 2
+found no source arguing that a minimum-size order misleads about the venue's ANSWERS; the caveat found is
+about post-fill return and size.
+
+**The order of the acts, and why.** 1 expire, 2 cancel, 3 match, 4 touch. The three that should not fill
+come first, so that the venue's answers to post, GTD and cancel are known before the one act that is
+expected to fill. Each act runs only if the one before it ended in a state the plan names.
+
+**The parameters, each with its basis.**
+
+| Parameter | Value | Basis |
+|---|---|---|
+| Pair | BTC-GBP | chosen a priori: the account's cash is GBP (the probe store, 19 rows), so there is no conversion leg. Addendum 476's fill figures are BTC-USD and do not transfer; that is stated, not hidden |
+| Order size | GBP 7 | the figure addendum 476 records as ratified. Its number of orders is NOT recorded, so the ask states the number: 4, and up to 2 to unwind |
+| Far distance, acts 1 and 2 | 5% below the bid | derived from data: 0 of 70,079 fifteen-minute bars in the last two years moved 5%, and the worst was 4.49%; on the whole store since 2017 the floor is 0.012% of bars (step 1) |
+| Expiry, act 1 | 300 seconds | chosen a priori from the venue's own table: its cancel charge by age ends at 300 seconds, and whether an expiry is charged like a cancel is unstated, so the act is placed where the table charges least |
+| Rest before the cancel, act 2 | 300 seconds | the same basis; the charge after 300 seconds is unstated and is one of the things the act reads |
+| Timeout, act 4 | 300 seconds | derived from data: the longest horizon addendum 476's window supports, at which its BUY side filled 135 of 135 and its SELL side 115 of 135 |
+| Backstop while an order rests | the venue's dead-man timer at 60 seconds, renewed every 15 to 30 seconds | primary source: Kraken's CancelAllOrdersAfter page, "The recommended use is to make a call every 15 to 30 seconds, providing a timeout of 60 seconds." It cancels ALL the account's orders, so the probe runs only while no other order of the account rests |
+| Unwind of a fill | a post-only sell at the touch for 300 seconds, then a market sell, up to three attempts, a loud record if it fails | the three attempts and the loud record are the 2026-09-03 probe's ratified stranding guard (`scripts/crypto_probe_run.py`); the post-only first leg is chosen a priori, to read the maker flag a second time |
+| Spend bound | GBP 14 of notional at risk at any moment, 12p of fees expected | derived: at most one resting order and one unwound position at a time; fees from step 1's table |
+
+**What would change the recommendation.** If Hussain prefers no live order: O6 for acts 1 to 3, with the
+at-touch act left open. If the venue's test environment is refused or unavailable, O3 stands unchanged.
+
+## What step 4 owes
+
+A pre-registration, committed before any gate code exists, of a simulation of the probe RUNNER against a
+planted venue: a far order that fills, a post flag that is ignored, a cancel that loses to a fill, a
+process that dies while an order rests, a venue that enters cancel-only mode, and a rate counter near its
+threshold. The invariants: never more than the stated number of orders, never a position left without a
+loud record, never an order resting without the backstop armed, and a spend inside the bound above. The
+live arm is built only after that gate, and runs only on Hussain's word.
