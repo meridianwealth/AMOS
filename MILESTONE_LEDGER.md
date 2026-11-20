@@ -109046,3 +109046,41 @@ LEFTOVERS:
 - the loop still counts whole-series `flips` in its position pass, now unread by any gate `LIMIT — kept for the position pass's own shape, no consumer`
 
 FILES. Build commit 2b75c3e7: `adaptive_apex/research/pilot_test.py`, `adaptive_apex/research/fold_refit.py`, `adaptive_apex/research/delay_sweep.py`, `scripts/loop_background.py`, `tests/test_cl697_fold_refit.py`, `tests/test_cl802_cost_relook.py`, `tests/test_f198_pilot_trade_unit_wiring.py` (new), `scripts/mc_f198_pilot_wiring.py` (new), `research/R-F198-pilot-trade-unit-wiring.md` (new), `research/measure_f198_wiring.py` (new), `artifacts/f198_wiring/run1.json` (new). CL-895 door: vault 32b87e78, repo 558c8de0. `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
+
+## Addendum 1368 — F03 / CL-814 BUILT as RULED (R-CL814-1, A): the T2 gate reads a measured spread (h) and a legacy pass's re-check at its first tradable price (i); the 12 live legacy single-rule passes wait at T2 until re-checked; the counted run has NOT been run and waits on R-CL814-2 (session A2, worktree wt-A2, 2026-11-20)
+
+**The row (R3, R4, with file and quote).** CL-814: the T2 promotion gate had no measured-spread condition and no first-tradable-price condition. `adaptive_apex/research/convention_recheck.py` names the gap in its own docstring: R-CL476-1 moved the judge to the venue-executable fill for new judgements only, so *"every pass judged before it stood on the decision"* close and nothing re-read one at a fill it could have traded. Without the mechanism, the gate's lookups read a fill block a legacy pass row does not carry, returned None, and let the pass through.
+
+**What was built, in three commits (all landed 2026-11-19).**
+- **(h) the measured spread, f9ea175a.** `adaptive_apex/execution/quote_coverage.py` gives `measured_spreads` and `spread_wait_reason`; `adaptive_apex/testing/promotion_judge.py` reads them as condition `h_measured_spread`. An unmeasured spread is a wait with its reason, never a zero.
+- **(h) and CL-847 wired into the T2 runner, 81b88df9.** `scripts/t2_live_run.py` hands the gate the spread reading and holds a screening-held strategy by name. Insertions only.
+- **(i) the re-check, d4fa5470.** `adaptive_apex/research/convention_recheck.py` (pure, no clock, no file read) selects who is due, fixes the worst executable convention before the look (`worst_convention`), and gives T2 its wait (`wait_reason`). `scripts/run_convention_recheck.py` lists and runs it; *"`--list` judges NOTHING"*. `promotion_judge.py` reads the wait as condition `i_first_tradable_recheck`, documented there as *"A LEGACY PASS RE-CHECKED AT ITS FIRST TRADABLE PRICE"*. The re-check store is the convention re-check file under the tester data folder, append-only.
+
+**As ruled.** R-CL814-1, option (A), Hussain verbatim "A" (ledger note fbdf37fe under addendum 1348): once, hold-only, through the loop's own judge, at the worst executable convention fixed in code, counted in the KC4 pool as the row's second look, a failing pass waits with WAITS ON FINER DATA, re-owed only when the series moves. The 35 buy-and-hold passes are untouched. The four steps and the build plan are in `research/R-CL814-first-tradable.md`.
+
+**What it does that the check does not require.**
+- A legacy pass that is DUE and not yet re-checked waits. A missing reading is never a pass. On the live pool this holds 12 strategies at T2 today (13 in scope; S-BG-7903 is VOID).
+- A re-check that could not run is recorded as REFUSED and the pass waits, naming why.
+- Where the venue's measured delay prices the real fill, that fill is the first tradable price and no proxy is consulted, so the existing delay route is the way out of a wait.
+
+**PROVISIONAL R-CL814-2 (self-resolved, engineering; with the assistant, to go to Hussain).** Derived from data: the live creation pass store, all 13 legacy rows in scope. None carries a consumed identity, a charged cost, a judged object or f28, so CL-520's re-judge route cannot run on them. The runner therefore uses the loop's own `judge_survivor` in its legacy configuration: the candidate object at the params frozen at T0, no fold refit, cost as a rate, on today's series, registry cost and KC4 pool.
+
+**The break-test of that provisional, 211b036b** (an UNCOUNTED dry run on scratch copies of the pool and stores; derived from data; the table is in the note's section "BUILD, and R-CL814-2"). Each of the 12 was judged twice on the same day, at the decision close and at the executable fill:
+- as built, the re-check would hold 11 of 12;
+- 9 of those 11 fail today's judge at the decision close itself (effective trials 16,720 to 16,726 against 2 to 5 on the legacy rows, and doors added since August), which is the judge's drift and not the fill;
+- only 2 (S-BG-7685, S-BG-10696) pass at the decision close and fail at the fill, which is addendum 665's case; 1 (S-BG-11265) passes both.
+
+The ask carried to the assistant is the attributable pair (judge each pass at both prices, hold only on pass-then-fail; recommended, holds 2) against run as built (holds 11). **Until it is answered the counted run is not made**, because a counted look cannot be taken back. Both options are hold-only: neither can create a pass.
+
+**Also landed under this row.** f854d149: the T1 runner hands the screening root to its reader, which greened a peer's `tests/test_cl482` red that 81b88df9 caused (my own regression, S1; fixed the same day).
+
+**Tests.** `tests/test_cl814_convention_recheck.py`, `tests/test_cl814_measured_spread_gate.py` and `tests/test_cl847_holds_after_admission.py`, at a323b93c: 34 collected, 34 passed. At d4fa5470 the re-check file read 19 collected, 19 passed, with its RED plants failing on the base.
+
+**Learn (step 23).** The build plan's seam 2 assumed the CL-520 route could re-judge these rows. The rows' own fields were not read before the plan was written (R4 step 5, the store that records what happened). Reading them first would have put R-CL814-2 inside R-CL814-1's ask.
+
+RULINGS: none yet in this addendum. CL-814's R-CL814-1 was RULED (A) by Hussain in ledger note fbdf37fe. R-CL814-2 (the attributable pair against as built) awaits Hussain through amos-assistant.
+LEFTOVERS:
+- the counted re-check run is not made and waits on R-CL814-2 `RULING CL-814`
+- on the answer, the pair arm if chosen, then the counted run, a dated note here with its results, and the fold of the row `CL-814`
+- record_ruling refuses CL-814 because addendum 1348 carries no RULINGS segment for it, so the fold's vault Status cell cites fbdf37fe `CL-876`
+FILES. `adaptive_apex/execution/quote_coverage.py`, `adaptive_apex/testing/promotion_judge.py`, `scripts/measure_cl814_t2_data_gate.py`, `tests/test_cl814_measured_spread_gate.py` (f9ea175a). `scripts/t2_live_run.py`, `tests/t2_screened_world.py` (81b88df9). `adaptive_apex/research/convention_recheck.py`, `scripts/run_convention_recheck.py`, `tests/test_cl814_convention_recheck.py`, and `promotion_judge.py` and `t2_live_run.py` again (d4fa5470). `scripts/t1_paper_run.py` (f854d149). `research/R-CL814-first-tradable.md` (211b036b). `MILESTONE_LEDGER.md` (this addendum).
