@@ -4,7 +4,7 @@ Session A11, worktree wt-A11, 2026-11-20. Cluster F14-VENDOR-FETCH-AND-TIME, row
 logged by A2 from CL-962's step 1). No ruling is needed (the row says so). This note is written
 as the work goes, so it is on the record before any build.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Route (R4), so far
 
@@ -135,3 +135,40 @@ MacKinlay 1990 (abstract only), Andersen et al., Scholes and Williams 1977. Noth
 - **Break b-1 stands and is named by row 5:** a cross's one-day lag is non-synchronous sampling,
   which only the clock's lag reading (a) corrects. That is CL-410's fault and stays with it.
 - **No source measures the cost of folding a weekend FX bar.** That is step 4's question.
+
+## Step 3 — the options refined, and the recommendation
+
+**What each raw-date reader joins** (read in the code): `research/tail_correlation` joins
+RETURNS (*"`series` maps symbol -> {date: return}"*), and through it `research/held_book` and
+the judge's pair correlations; `compliance/shortlist` joins returns for its pairwise
+correlations and clusters; `research/basket_lane.align` joins PRICES onto a common calendar,
+which is CL-962's own row (A2) and is left to it.
+
+| Option | Stands? | Why |
+|---|---|---|
+| (a) every raw-date reader through `series_clock.align` | no, as the general fix | drops any instrument with no anchor from every join (gold: all 667 returns held) |
+| (b) fold a weekend-stamped return into the next weekday, for weekday instruments, in the joins that read RETURNS | yes | removes the phantom day everywhere, keeps every instrument, matches the clock on the majors |
+| (c) a weekday mix in the sidecar, refused by readers | no | refuses 156 of 157 FX files and joins nothing differently |
+
+**Recommendation (engineering, no ruling needed by the row): build (b).** In
+`adaptive_apex/stats/alignment.py`, one function folds a series of dated RETURNS onto weekdays
+(a weekend-stamped return compounded into the next weekday's), applied to every symbol that is
+not a crypto symbol (`.CC`), the same weekday rule `series_clock` uses (`weekdays =
+not symbol.endswith(".CC")`) and the same fold its `align` applies for kind 'return'. The two
+return joins, `tail_correlation` and `shortlist`, call it before `aligned_observations`.
+`aligned_observations` itself is unchanged, because it joins any VALUES and a close must be
+dropped rather than folded.
+
+**The reason, from steps 1 and 2.** Spot FX is shut from Friday 17:00 to Sunday 17:00 New York
+and the vendor labels FX by UTC day, so a weekend-stamped bar is a post-close quote, not a
+session (step 2); folding keeps its price move and removes the phantom day. It reads the clock's
+own figure on AUDUSD/NZDUSD and keeps gold (step 1).
+
+**What it does not do, stated.** It does not correct a cross's one-day lag (CL-410's fault; the
+clock does that where an anchor exists). It does not touch the basket's price calendar
+(CL-962).
+
+**What step 4 must test.** Planted worlds of two correlated weekday return series where a
+vendor adds weekend-stamped post-close quotes at a measured rate; the fold must recover the
+true correlation better than the raw join, and must change nothing where there are no weekend
+bars.
