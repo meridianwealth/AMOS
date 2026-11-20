@@ -2622,6 +2622,9 @@ FAULT_CLASS: Dict[str, str] = {
     # backfill split_row honours backticks, not the register's escaped pipe;
     # CL-306 read shifted
     "CL-983": "K05",
+    # two writers publish two price fields into one cache file; the judge
+    # reads whichever came last
+    "CL-984": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
