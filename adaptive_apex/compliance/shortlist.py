@@ -253,6 +253,11 @@ def _aligned_pairs(series: dict):
     caught.)*
     """
     try:
+        # F14 / CL-966: the series here are RETURNS (`evaluate` passes them); a
+        # weekend-stamped return of a weekday instrument is folded into the next
+        # weekday before the join, never read as a trading day.
+        from adaptive_apex.stats.alignment import fold_weekday_returns
+        series = fold_weekday_returns(series)
         for a_sym, b_sym, _dates, a, b in aligned_observations(
                 series, min_overlap=MIN_OVERLAP):
             rho = pearson(a, b)

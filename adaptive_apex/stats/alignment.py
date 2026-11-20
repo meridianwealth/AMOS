@@ -36,6 +36,49 @@ class SeriesMisaligned(ValueError):
     """A series was offered in a form that can only be aligned by position."""
 
 
+def fold_weekday_returns(series: dict) -> dict:
+    """`series` (symbol -> {date: RETURN}) with every weekend-stamped return of a
+    weekday instrument compounded into the next weekday's return.
+
+    F14 / CL-966 (research/R-CL966-fx-weekend-bars.md, READY; gate
+    scripts/mc_cl966_weekend_fold.py). The vendor labels FX by UTC calendar day
+    and since 2025 stamps post-close quotes on Saturdays and Sundays (156 of 157
+    FX daily files, about tenfold more than before); spot FX is shut from Friday
+    17:00 to Sunday 17:00 New York. A raw-date join takes such a date as a
+    shared trading day (up to 26% of a pair's shared dates, measured). This is
+    `series_clock.align`'s own weekend rule for kind 'return', without its lag
+    reading, so it keeps an instrument the clock has no anchor for.
+
+    A weekday instrument is any symbol not ending ``.CC`` (the clock's own
+    rule). Crypto trades every day and is returned unchanged. RETURNS only: a
+    CLOSE on a weekend must be dropped, not folded, so a caller joining closes
+    does not call this. A trailing weekend return with no weekday after it is
+    left out. Nothing else is touched: a series with no weekend date, or keyed by
+    anything other than ISO dates (some callers key by index), comes back equal
+    to its input."""
+    import datetime as _dt
+    out = {}
+    for sym, obs in series.items():
+        if str(sym).endswith(".CC") or not hasattr(obs, "items"):
+            out[sym] = obs
+            continue
+        try:
+            days = {d: _dt.date.fromisoformat(str(d)[:10]) for d in obs}
+        except ValueError:
+            out[sym] = obs          # keyed by something other than dates: not ours to fold
+            continue
+        folded, carry = {}, 1.0
+        for d in sorted(obs):
+            v = float(obs[d])
+            if days[d].weekday() >= 5:
+                carry *= 1.0 + v
+                continue
+            folded[d] = carry * (1.0 + v) - 1.0 if carry != 1.0 else obs[d]
+            carry = 1.0
+        out[sym] = folded
+    return out
+
+
 def aligned_observations(series: dict, *, min_overlap: int):
     """Yield `(sym_a, sym_b, dates, a_values, b_values)` for every usable pair.
 
