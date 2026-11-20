@@ -1,5 +1,13 @@
 {
  "families": {
+  "abnormal_day_momentum": {
+   "changes": 1,
+   "commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
+   "first_commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
+   "first_on": "2026-11-20T11:54:35Z",
+   "fixed_on": "2026-11-20T11:54:35Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
   "abnormal_drop": {
    "changes": 1,
    "commit": "cee38277d49b6f62b1e64f6530586437d336789b",
@@ -14,6 +22,14 @@
    "first_commit": "111def184829d2460186ad1e440c40c23bdf2027",
    "first_on": "2026-11-18T15:33:37Z",
    "fixed_on": "2026-11-18T15:33:37Z",
+   "owner": "adaptive_apex/research/rule_library.py"
+  },
+  "abnormal_rise_fx": {
+   "changes": 1,
+   "commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
+   "first_commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
+   "first_on": "2026-11-20T11:54:35Z",
+   "fixed_on": "2026-11-20T11:54:35Z",
    "owner": "adaptive_apex/research/rule_library.py"
   },
   "aux_extreme": {
