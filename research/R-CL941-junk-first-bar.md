@@ -163,8 +163,9 @@ The same three sources, by grade:
 | C | Rossi (2011) | a pointer only, leaned on for nothing |
 
 **NOT USED (no verifiable full text this run; nothing is leaned on):**
-* Ince & Porter (2006), J. Financial Research: abstract only, since Wiley
-  returned 403. Their screen's wording and thresholds were NOT read.
+* Ince & Porter (2006), J. Financial Research: NOT USED, abstract only,
+  since Wiley returned 403. Their screen's wording and thresholds were NOT
+  read.
 * Barndorff-Nielsen, Hansen, Lunde & Shephard (2009), "trades and quotes":
   not reachable. The 2007 Econometrica working paper the leg read instead
   did not match its quotes in the PDF's text layer, so it is dropped.
