@@ -52,3 +52,35 @@ field between consecutive publishes**, every one of them non-US: 005930.KO (5 ch
 
 Not yet measured: how far apart the two fields are on the 15 symbols, and which of the three live
 R-CL814-2 verdicts the row names read which vintage. Both are needed before a choice.
+
+## 4. Measured: how far apart the two fields are
+
+Measured 2026-11-20 by `research/measure_cl984_field_gap.py` (one vendor read per symbol,
+2016-01-01 to 2026-11-19; record: the CL-984 field-gap run file under the artifacts folder).
+Daily returns of raw `close` against `adjusted_close`:
+
+| Symbol | Correlation | Annual return gap | Largest one-day gap | Adjusted/close at the first bar |
+|---|---|---|---|---|
+| 005930.KO | 0.768 | 11.4% | **96%** (a split in raw close) | 0.016 |
+| DOL.TO | 0.748 | 6.7% | **69%** (a split in raw close) | 0.321 |
+| 1308.HK | 0.987 | 9.0% | 10.4% | 0.373 |
+| AI.PA | 0.949 | 6.2% | 9.2% | 0.492 |
+| BHP.AU | 0.986 | 6.3% | 6.8% | 0.498 |
+| ABBN.SW | 0.991 | 3.3% | 4.5% | 0.692 |
+| IMO.TO, STN.TO, TIH.TO, DPLM.LSE | 0.999 to 0.9996 | 1.3% to 2.4% | under 1.5% | 0.77 to 0.87 |
+| 009150.KO, ASML.AS, PME.AU | 0.9997 to 1.0 | 0.5% to 1.0% | under 1.7% | 0.90 to 0.95 |
+| CHFSGD.FOREX, CHFZAR.FOREX | 1.0 | 0 | 0 | 1.0 (the fields are identical) |
+
+**Reading.** For an equity outside the US, raw `close` is not a returns series: it carries
+unadjusted splits (005930.KO's 50-for-1 shows as a one-day move of 96%; `_split_adjusted` repairs a
+split only where a split record confirms it) and drops every dividend (up to 11.4% of return a
+year). So which field a reader got depends on which reader wrote last, and the difference is large
+enough to move a judged figure, which is the row's own claim. For FX the two fields are the same
+series and the alternation is harmless.
+
+**What this means for the options.** (c), one field per symbol, is a question of WHICH series a
+non-US strategy is judged and stepped on, and the measurement says it is not a small one; it
+bears on judged figures (R-CL814-2's verdicts read a raw-close vintage on three live passes, per
+the row). (a), the field in the cache key, stops the overwrite without deciding that question.
+The next acts are to break (a) and (b) alone against the stem-locating readers, and to bring (c)
+to amos-assistant.
