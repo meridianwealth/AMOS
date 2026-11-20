@@ -9,7 +9,7 @@ here and the recommended option is built PROVISIONAL once this note reads READY 
 `tools/ask_readiness.py`. Not a kept kind: no Sharia screening, no live order or money, no F203
 ratification.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Measured at wt-A4 HEAD ab50dd97 against vault afb16f1 (`C:\Users\info\Documents\AMOS-vault`) and
 the live alert store `data/alerts/outbox.jsonl` of the live tree.
@@ -133,6 +133,7 @@ The ask has two parts; each option is broken on its own.
 | **1a confirm as built** (P1; key = register + content hash) | Breaks on the empty register: `e3b0c44298fc` is every emptying's key; 11-10 and 11-13 were two incidents under one key, the second sent as `repeat` count 2 and mutable by the first's mute. Double page on 11-13 with F150's `shared_file` alarm. Holds on the five re-render keys. | breaks on one class (loss) |
 | **1b P1, keyed on register + hash + incident** (a new key each time the register goes from SOUND to not-SOUND) | Fixes the empty-hash collision. Does not fix the double page on a loss. Needs the incident boundary, which the outbox already records (`resolved` row): no new store. On record, 10-16 10:11 `1a0e…` resolved in the same second `ab22…` was sent: a damaged register edited again while still damaged. 1a paged twice for it; 1b would page once only if the register never read SOUND between them, which the outbox cannot show (it records keys, not verdicts) — unmeasured. No SOUND → not-SOUND flap shorter than 3 days is on record (the e3b0 pair). | breaks on the double page; the merge is unmeasured |
 | **1c P1 as built, but a register that is EMPTY or has LOST lines is F150's, not this alarm's** (`register_shape` yields no candidate when `shared_watch` has an open event for that register, or when the content is empty) | Removes the collision (the empty hash is never keyed) and the double page. Leaves the five re-render keys exactly as they fired. Break: a register emptied while the shared watcher is not running would page from nothing — `shared_watch` must be read alive (its own liveness rule), else this alarm keeps the case. | holds if F150's liveness is read |
+| *1c, measured further (added before step 2's commit)* | `governance/shared_watch.py` was first committed 2026-11-10 16:30Z (f6b1a25e); its first copy of `register-open-items` is 2026-11-11 12:32Z and its four loss events start 2026-11-11 (`data/governance/shared_watch/events.jsonl`). **The 11-10 09:48 emptying predates the watcher: under 1c without the liveness fallback it would have paged NOTHING.** Its heartbeat (`heartbeat.json`, stamp 2026-11-20T17:01:34Z, 45,570 polls) is the liveness to read. The watcher is itself supervised: `scripts/daemon_manager.py:216` runs it as `shared_watch`, and `alerts/rules.py`'s P0 `daemon:{name}` rule has paged `daemon:shared_watch` (4 outbox rows), so a dead watcher is not silent — but a P0 "daemon down" does not say a register was emptied, which is why the fallback keeps the shape alarm when the heartbeat is stale. The 11-17 17:58 loss (1653 → 1651 lines) paged `shared_file` alone; the register stayed SOUND, so 1c changes nothing there. | 1c holds only with the fallback |
 | **1d demote to P2 (nightly receipt)** | The five re-renders were each repaired within 3 to 23 minutes of the page except `1a0e…` (18 h) and `f11d…` (24 h); a nightly receipt arrives hours after every register reader has failed. R-F46-1's basis (Ctrl+Z while the tab is open) stands on this record. | breaks |
 
 ### R-F46-2 (escape content pipes)
@@ -150,3 +151,78 @@ The ask has two parts; each option is broken on its own.
 | **c1** `_fault_rows` reads through `id_registry._cells`, and a row not at the header's width is yielded as UNREADABLE with its id (not dropped) | Pre-mortem (ii): a mass re-render would queue every row UNREADABLE. Measured guard: today 0 such rows; on a re-render the register alarm already fires. Bound by yielding the UNREADABLE rows as ONE queue item per register naming the ids, not one each — to be settled in step 3. | holds with the bound |
 | **c2** swap the split only (`_cells`), keep dropping short rows | Plant: the unpadded re-render reads RIGHT under `_cells` (10 cells), but a bare-pipe row (12 cells) still routes by shifted index unless dropped — and if dropped, silent. | breaks (silence) |
 | **c3** leave it (latent) | The unpadded-separator plant drops an OPEN ruling row today. | breaks |
+
+## 5. Step 2 — research at each break, graded, quoted from full text
+
+Read by a research leg (this session, 2026-11-20) at each break of section 4. **Reading depth,
+stated:** S7 and S8 (PDFs) were read page by page; the other pages were fetched in full and the
+quotes were extracted by the fetch tool from that full text — they are quoted as returned and were
+not re-checked byte for byte here. Earlier notes are not carried over unread: R-F46's own sources
+(GFM, Cvach 2012) are re-read or marked below.
+
+| # | Source | Grade, and why | Full text |
+|---|---|---|---|
+| S1 | GitHub Flavored Markdown Spec, §4.10 "Tables (extension)", https://github.github.com/gfm/ | A — the published normative spec | yes |
+| S2 | RFC 9413, "Maintaining Robust Protocols" (Thomson, Schinazi, IAB, 2023) | A — published RFC (informational) | yes |
+| S3 | RFC 1122 §1.2.2 "Robustness Principle" (Braden 1989) — **argues the other way on Q2** | A — Internet standard | partial: the opening of §1.2.2 only |
+| S4 | Prometheus Alertmanager, overview page, https://prometheus.io/docs/alerting/latest/alertmanager/ | B — the vendor's specification of its own tool; open source (CNCF), sells nothing directly; describes a design, measures nothing | yes |
+| S5 | Prometheus Alertmanager, "Configuration" (`inhibit_rule`, `repeat_interval`) | B — as S4 | yes (100k of 111k characters) |
+| S6 | Google, *Site Reliability Engineering*, ch. "Monitoring Distributed Systems" | B — practitioner text; Google sells cloud and SRE services; anecdote, not measured | yes |
+| S7 | HSE, "Better alarm handling", Chemicals Sheet No 6 (CHIS6, 3/00) | A− — regulator guidance from the Milford Haven investigation; not peer-reviewed | yes, 4 pages |
+| S8 | NIH ORF Technical News Bulletin 122, "Alarm Management", May 2022 | C — a secondary explainer of ISA-18.2; shapes nothing | yes |
+| S9 | MITRE ATT&CK for ICS, T0878 "Alarm Suppression" — **argues the other way on suppression** | C — curated knowledge base; adversarial suppression only | yes |
+
+**NOT USED** (only an abstract, a refusal or a paywall reached): Cvach 2012 (PMC served a browser
+check; Europe PMC 500/403) — so R-F46-1's own citation of it is **not re-read and not leaned on
+here**; Joint Commission SEA 50 (403); ANSI/ISA-18.2 and EEMUA 191 (paywalled — S7 and S8 only
+cite them); SINTEF YA-711 and the IOGP report (404).
+
+### 5.1 At the breaks of R-F46-1 (1a to 1d)
+
+* **1a's collision and 1b (a recurrence after a clear).** No source read here states that a
+  recurrence after a clear must carry a new identity; ISA-18.2 is where that rule would live and it
+  was not reachable. S5 implies only that a NEW firing breaks repeat suppression: *"Notifications
+  are not repeated if any new alerts have fired or any firing alerts have resolved"*. **So 1b's
+  premise is unsourced (grade E at best), and the 1a break stands on our own measurement alone** —
+  the two emptyings under `e3b0c44298fc`.
+* **1c (one alarm muting another).** Inhibition is a documented design: S4, *"Inhibition is a
+  concept of suppressing notifications for certain alerts if certain other alerts are already
+  firing."*; S5, *"An inhibition rule mutes an alert (target) matching a set of matchers when an
+  alert (source) exists that matches another set of matchers."* Duplicate pages are named
+  unnecessary by S6: *"Are other people getting paged for this issue, therefore rendering at least
+  one of the pages unnecessary?"* and *"Every page should be actionable."* **The over-mute risk**
+  is S5's own rule: if *"all the label names listed in `equal` are missing from both the source
+  and target alerts,"* then *"the inhibition rule will apply."* — an inhibition whose join key is
+  absent mutes everything. **The other way:** S9, *"Adversaries may target protection function
+  alarms to prevent them from notifying operators of critical conditions."* (C; adversarial, not a
+  failed suppressor). **No source read addresses a DEAD suppressor** — the case 1c's liveness
+  fallback exists for; that fallback rests on our measurement (the 11-10 emptying predates the
+  watcher), not on literature.
+* **1d (demote to a nightly report).** S7, the flood that preceded an explosion: *"In the last 11
+  minutes before the explosion the two operators had to recognise, acknowledge and act on 275
+  alarms."*; and among EEMUA's quick fixes it lists *"re-engineer repeating alarms;"* and
+  *"suppress alarms from out-of-service plant;"*. These argue against duplicates, not against
+  timeliness; nothing read argues a damaged register can wait a night. 1d's break (repair times of
+  3 to 23 minutes on record) stands on our data.
+* **Fatigue** (why the double page matters): S6, *"When pages occur too frequently, employees
+  second-guess, skim, or even ignore incoming alerts"* (B); S8, *"resulting in an operator
+  unintentionally missing or ignoring important alarms because they are overwhelmed by the number
+  of alarms."* (C). No peer-reviewed measurement was reachable (Cvach NOT USED).
+
+### 5.2 At the breaks of R-F46-2 (2a to 2c) and of (c)
+
+* **2a / 2b.** S1: *"Include a pipe in a cell's content by escaping it, including inside other
+  inline spans:"* (Example 200: `\|` inside a code span renders as a pipe). So the escape is the
+  spec's form, and a bare pipe — even inside backticks — splits the cell: 2b reverts to a form the
+  spec itself reads as an extra cell. This also settles `backfill_external_discoveries.split_row`
+  (it keeps a pipe inside backticks): **it is the reader that departs from the spec**, not CL-306.
+* **(c) and the silent drop.** S1 is lenient about width: *"If there are a number of cells fewer
+  than the number of cells in the header row, empty cells are inserted."* … *"If there are
+  greater, the excess is ignored:"* — the renderer never refuses a row, which is exactly how a
+  shifted index passes in silence. S2 argues for refusing loudly: *"negative consequences to
+  interoperability accumulate over time if implementations silently accept faulty input."* (§2)
+  and *"Tolerating unexpected input instead conceals problems, making it harder, if not
+  impossible, to fix them later."* (§4.2), conceding *"Problems in other implementations can
+  create an unavoidable need to temporarily tolerate unexpected inputs."* (§4). **The other way:**
+  S3, *"Be liberal in what you accept, and conservative in what you send."* Scope: S2 and S3 are
+  about network protocols; carrying them to an internal register is our reading.
