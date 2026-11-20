@@ -1,7 +1,7 @@
 {
  "meta": {
   "register": "Apex question register",
-  "version": "2026-11-16c",
+  "version": "2026-11-20",
   "target_milestone": "M5.stage1_exit (goal contract v5)",
   "status": "DOCUMENTARY — nothing here has been run against Apex",
   "id_rules": "LF = new lens families; CQ- = Part 1/2 canonical questions; RQ3- = Part 3 questions; Q/L/V22 = 78-test matrix. Estate IDs (F01–F102, T0–T3, K01–K18, KC1–KC5) are canonical and must not be reused.",
@@ -425,6 +425,30 @@
    ],
    "question_count": 8,
    "file": "families/LF23.json"
+  },
+  {
+   "id": "LF24",
+   "name": "Validation machinery correctness (walk-forward, replay, batch control)",
+   "state": "ACTIVE",
+   "trigger": "Before adoption (code-level); first batch after adoption (behaviour); after any change to the door.",
+   "criteria_moved": [
+    "S1-3",
+    "S1-4"
+   ],
+   "question_count": 19,
+   "file": "families/LF24.json"
+  },
+  {
+   "id": "LF25",
+   "name": "Execution timing and bar semantics",
+   "state": "ACTIVE",
+   "trigger": "Before adoption (code-level); after adoption; whenever a feed, engine or session definition changes.",
+   "criteria_moved": [
+    "S1-3",
+    "S1-4"
+   ],
+   "question_count": 17,
+   "file": "families/LF25.json"
   }
  ],
  "existing_groups": [
@@ -665,7 +689,7 @@
     "LF07": 1,
     "LF20": 1
    },
-   "dedicated_family": "LF01"
+   "dedicated_family": "LF01 + LF25"
   },
   {
    "lens": "T03 Universe & instrument selection",
@@ -767,7 +791,7 @@
     "stage_N": 2,
     "LF01": 1
    },
-   "dedicated_family": "LF09 + stage_I"
+   "dedicated_family": "LF09 + LF25 + stage_I"
   },
   {
    "lens": "T09 Costs, fees, FX, financing/swap",
@@ -884,7 +908,7 @@
     "LF06": 1,
     "stage_F": 1
    },
-   "dedicated_family": "LF09"
+   "dedicated_family": "LF09 + LF24"
   },
   {
    "lens": "T16 Live monitoring / strategy decay / kill criteria",

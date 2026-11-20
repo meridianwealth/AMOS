@@ -1,0 +1,114 @@
+{
+ "id": "LF24",
+ "name": "Validation machinery correctness (walk-forward, replay, batch control)",
+ "lens": "Trading — validation machinery",
+ "state": "ACTIVE",
+ "why": "The new creation door (per-fold walk-forward, weekly BHY, basket) and the paper-engine replay decide what reaches paper. If they leak, double-count or mis-pool, every pass they produce is false evidence for S1-3 and S1-4.",
+ "prerequisite": "Walk-forward refit (8e499361), BHY (6e6cec9b), basket (60d2fb95), replay (be63db59): built, unreleased.",
+ "trigger": "Before adoption (code-level); first batch after adoption (behaviour); after any change to the door.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4"
+ ],
+ "expected_answer": "Per mechanism: leak paths found, look and trial accounting, measured false-pass rate and power against prediction, replay coverage and gap.",
+ "acceptance_check": "Simulated false-pass rate within tolerance of the nominal level; measured power within tolerance of the analytic figure; zero leak paths found in code review.",
+ "stop_rule": "Stop when the simulation matches prediction and every leak path is closed or logged.",
+ "spawns_toward": "LF06 overfitting, LF25 bar timing, LF01 data, LF09 paper parity.",
+ "questions": [
+  {
+   "id": "LF24.01",
+   "role": "Seed (open)",
+   "text": "Where could the new creation door let information from a test window reach the decision that is scored on it?"
+  },
+  {
+   "id": "LF24.02",
+   "role": "Alternate framing",
+   "text": "If the new door passed a strategy that was pure noise, which part of the machinery would most likely have let it through?"
+  },
+  {
+   "id": "LF24.03",
+   "role": "Alternate framing",
+   "text": "Does the door behave the way the analytic power figures say it should?"
+  },
+  {
+   "id": "LF24.04",
+   "role": "Probe (open)",
+   "text": "Does each fold choose parameters using only data before its test window, and is anything (feature scaling, thresholds, regime labels, warm-up statistics) fitted on the full span?"
+  },
+  {
+   "id": "LF24.05",
+   "role": "Probe (open)",
+   "text": "Is there a purge and embargo of at least the longest holding period between each training and test window?"
+  },
+  {
+   "id": "LF24.06",
+   "role": "Probe (open)",
+   "text": "Are all grid variants tried in each fold counted as trials in the KC4 pool?"
+  },
+  {
+   "id": "LF24.07",
+   "role": "Probe (open)",
+   "text": "Are walk-forward and holdout combined as a single look, with the holdout untouched by any fold-level choice?"
+  },
+  {
+   "id": "LF24.08",
+   "role": "Probe (open)",
+   "text": "How are fold results combined (concatenated returns or averaged Sharpe), and is the n passed to MinTRL/PSR the true out-of-sample count?"
+  },
+  {
+   "id": "LF24.09",
+   "role": "Probe (open)",
+   "text": "What happens to cells with short histories (270–1,000 bars): minimum folds, minimum bars, or exclusion?"
+  },
+  {
+   "id": "LF24.10",
+   "role": "Probe (open)",
+   "text": "How are basket instruments pooled, is their correlation measured, is ρ ≤ 0.2 enforced, and what happens when fewer than four qualify?"
+  },
+  {
+   "id": "LF24.11",
+   "role": "Probe (open)",
+   "text": "For weekly BHY: which p-value is used, how is a weekly batch defined, and how are cells straddling weeks or re-judged handled?"
+  },
+  {
+   "id": "LF24.12",
+   "role": "Probe (open)",
+   "text": "Does per-fold refitting reduce the number of cells judged per week, and by how much?"
+  },
+  {
+   "id": "LF24.13",
+   "role": "Probe (open)",
+   "text": "What exactly does the paper-engine replay replay: the same bars, the paper fill and cost model, the signal delay?"
+  },
+  {
+   "id": "LF24.14",
+   "role": "Probe (open)",
+   "text": "Does the replay run on as-of prices or on today's adjusted closes?"
+  },
+  {
+   "id": "LF24.15",
+   "role": "Probe (open)",
+   "text": "Does the replay read the holdout, and is that read counted as a look?"
+  },
+  {
+   "id": "LF24.16",
+   "role": "Probe (open)",
+   "text": "By family, what is the expected sign and size of the backtest-minus-replay gap, and how does CL-722's expectation use it?"
+  },
+  {
+   "id": "LF24.17",
+   "role": "Probe (open)",
+   "text": "After adoption: what share of judged cells carry a replay, what is the replay failure rate, and is the pre-registered switch-on trigger tracked?"
+  },
+  {
+   "id": "LF24.18",
+   "role": "Probe (open)",
+   "text": "Is the replay consistent with T0 parity results and with actual paper fills on the same strategies?"
+  },
+  {
+   "id": "LF24.19",
+   "role": "Double-down (converge)",
+   "text": "Run a planted-edge and edge-free simulation through the full new door (walk-forward, BHY, basket) and compare false-pass rate and power with the analytic predictions (single instrument at Sharpe 0.5: about 0.84 unadjusted, about 0.13 under batch control)."
+  }
+ ]
+}
