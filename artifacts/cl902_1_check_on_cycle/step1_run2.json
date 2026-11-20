@@ -1,0 +1,244 @@
+{
+ "history": {
+  "base": {
+   "commits": 877,
+   "cycle": 94,
+   "cycle_order_test_green": 0,
+   "order_test_red": 94,
+   "order_test_red_no_cycle": 0,
+   "stale": 867
+  },
+  "episodes": [
+   {
+    "commits": 94,
+    "cycles": [
+     [
+      "L28",
+      "L32"
+     ]
+    ],
+    "ended_by": "99a4e93",
+    "first": "f3d4271",
+    "first_when": "2026-11-18T19:13:17Z",
+    "hours_first_to_last": 39.77,
+    "last": "2c59517",
+    "last_when": "2026-11-20T10:59:43Z",
+    "order_test_red": 94,
+    "rule": "T",
+    "stale_commits": 94
+   }
+  ],
+  "newest": "df3eb49",
+  "oldest": "fa5709f",
+  "per_option": {
+   "i": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 0,
+    "write_refused_while_stale": 0
+   },
+   "ii": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 0,
+    "write_refused_while_stale": 0
+   },
+   "iii": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 94,
+    "write_refused_while_stale": 94
+   },
+   "iv": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 0,
+    "write_refused_while_stale": 0
+   },
+   "v": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 0,
+    "write_refused_while_stale": 0
+   },
+   "vi": {
+    "check_red": 867,
+    "green_order_test_red": 0,
+    "red_order_test_green": 773,
+    "write_refused": 0,
+    "write_refused_while_stale": 0
+   }
+  },
+  "regen_under_D": "27ed3e9",
+  "rule_counts": {
+   "D": 10,
+   "T": 867
+  },
+  "since": "2026-10-20"
+ },
+ "live_check_exit_today": {
+  "cycles": [],
+  "stale": 0,
+  "violations": []
+ },
+ "plants": {
+  "live": {
+   "cycles": [],
+   "per_option": {
+    "i": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "ii": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "iii": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "iv": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "v": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "vi": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    }
+   },
+   "stale_after_write": 0,
+   "violations": []
+  },
+  "plant_cycle": {
+   "cycles": [
+    [
+     "D10",
+     "D9"
+    ]
+   ],
+   "per_option": {
+    "i": {
+     "check": 1,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test",
+      "anti_drift_pin",
+      "F46_refuses_a_correct_fix"
+     ],
+     "write_refused": false
+    },
+    "ii": {
+     "check": 0,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test"
+     ],
+     "write_refused": false
+    },
+    "iii": {
+     "check": 1,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test",
+      "anti_drift_pin",
+      "F46_refuses_a_correct_fix"
+     ],
+     "write_refused": true
+    },
+    "iv": {
+     "check": 1,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test",
+      "anti_drift_pin",
+      "F46_refuses_a_correct_fix"
+     ],
+     "write_refused": false
+    },
+    "v": {
+     "check": 2,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test",
+      "anti_drift_pin",
+      "F46_refuses_a_correct_fix"
+     ],
+     "write_refused": false
+    },
+    "vi": {
+     "check": 0,
+     "tests_red": [
+      "order_test",
+      "live_no_cycle_test"
+     ],
+     "write_refused": false
+    }
+   },
+   "stale_after_write": 0,
+   "violations": [
+    [
+     "D10",
+     "D9"
+    ]
+   ]
+  },
+  "plant_rows": [
+   "D10",
+   "D9"
+  ],
+  "twin_one_name": {
+   "cycles": [],
+   "per_option": {
+    "i": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "ii": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "iii": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "iv": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "v": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    },
+    "vi": {
+     "check": 0,
+     "tests_red": [],
+     "write_refused": false
+    }
+   },
+   "stale_after_write": 0,
+   "violations": []
+  }
+ },
+ "tree_head": "6eab69e1",
+ "vault_head": "df3eb49"
+}

@@ -16,6 +16,11 @@ THE OPTIONS (what `--check` and `--write` do on a declared cycle):
   iii  as i, AND `--write` REFUSED on a cycle (the column is left as it was).
   iv   RED on a cycle only when a cycle row is ordered BEFORE its live blocker (the order
        test's own failure), else as ii.
+  v    (added in step 3, broken here first) a DISTINCT exit on a cycle with a current column:
+       0 current, 1 stale, 2 cycle only (the diff / Terraform convention).
+  vi   (added in step 3, broken here first) as ii by default; RED on a cycle only under an
+       opt-in `--strict` (the POSIX tsort `-w` convention). No consumer passes it today, so
+       every consumer reads the default.
 
 WHAT IS MEASURED:
 
@@ -49,7 +54,7 @@ from tools import register_order as RO  # noqa: E402
 import measure_f242_order_rule as M  # noqa: E402
 
 REL = "05-build/open-items.md"
-OPTIONS = ("i", "ii", "iii", "iv")
+OPTIONS = ("i", "ii", "iii", "iv", "v", "vi")
 #: the vault commit at which amos-assistant regenerated the Order column under D (2026-11-20
 #: 14:36:08Z). Before it the stored column was written by T; from it, by D. Derived from the
 #: vault's own log, not chosen.
@@ -80,6 +85,8 @@ def exits(cycles, violations, stale):
         "ii": {"check": int(st), "write_refused": False},
         "iii": {"check": int(st or cyc), "write_refused": cyc},
         "iv": {"check": int(st or (cyc and viol)), "write_refused": False},
+        "v": {"check": 1 if st else (2 if cyc else 0), "write_refused": False},
+        "vi": {"check": int(st), "write_refused": False, "strict_check": int(st or cyc)},
     }
 
 
@@ -186,8 +193,10 @@ def plants(text):
                 red.append("order_test")
             if cycles:
                 red.append("live_no_cycle_test")
-            if ex[o]["check"]:
+            if ex[o]["check"]:          # the pin asserts == 0
                 red.append("anti_drift_pin")
+            if ex[o]["check"] != 0:      # F46_fix_order_cell.py refuses on != 0
+                red.append("F46_refuses_a_correct_fix")
             tests[o] = {"check": ex[o]["check"], "write_refused": ex[o]["write_refused"],
                         "tests_red": red}
         out[name] = {"cycles": cycles, "violations": viol, "stale_after_write": len(stale),

@@ -107,3 +107,28 @@ Two other signals already fire on a cycle, independent of `--check`: the order t
 2. **Dependency tools split.** graphlib fails hard; POSIX tsort fails only under `-w` and otherwise may warn; GNU make warns and drops the edge. A cycle fails hard where the tool's OUTPUT is the order. Our tool's order outputs are the plan and `--write`, and option i fails neither; it fails the CHECK, which none of these tools has.
 3. **The other way, taken seriously.** Kudrjavets and others: warnings are ignored. Against step 1, this bears on whoever runs `--check` by hand and reads only its exit. On our stores the cycle is NOT left to a warning under ii: two tests go red on it, rows named, in every suite run (94 of 94 commits). The finding argues that a cycle must make SOMETHING red, which it does under every option; not that the column check must be the thing.
 4. **Disagreement between the legs, stated.** The research is general (compilers, ICU wards, CLI conventions); none measures redundant true alarms, and our suite is run by sessions under a drill that reads every red. Whether an exit-only consumer appears later is unmeasured; it is ii's named limit from step 1.
+
+## 3. Step 1, continued: options v and vi, raised by the sources, broken alone on our stores
+
+Two options came out of step 2 and are broken here BEFORE any recommendation names them. Same script, extended (`research/measure_cl902_1_check_on_cycle.py`, options v and vi added, and a column for `F46_fix_order_cell.py`'s refusal, which run 1 described in prose and did not tabulate). Record: `artifacts/cl902_1_check_on_cycle/step1_run2.json`, vault df3eb49, tree 6eab69e1 (877 commits; the four options of run 1 read as they did, and the history base is unchanged: 94 cycle commits, order test red on 94, on 0 without a cycle).
+
+| | What `--check` does on a declared cycle |
+|---|---|
+| v | a DISTINCT exit: 0 current, 1 stale, 2 a cycle with the column current (GNU diff's and Terraform's convention, step 2) |
+| vi | as ii by default; RED on a cycle only under an opt-in `--strict` (POSIX tsort's `-w`, step 2) |
+
+| World | Option | `--check` | Tests red / consumers refused |
+|---|---|---|---|
+| plant: D10 <-> D9, column regenerated | i, iii, iv | 1 | order test, live no-cycle test, anti-drift pin, F46 refuses a correct fix |
+| | ii | 0 | order test, live no-cycle test |
+| | v | **2** | order test, live no-cycle test, anti-drift pin, F46 refuses a correct fix |
+| | vi | 0 (`--strict`: 1) | order test, live no-cycle test |
+| twin, and the live register | all six | 0 | none |
+
+**v, a distinct exit.**
+- *What it gets right.* The code no longer lies about which question failed: 2 is not "stale", so a reader of the code alone can tell.
+- *Where it breaks.* Every consumer we have tests `== 0` or `!= 0` (the pin: *"assert check_column(REGISTER) == 0"*; F46: *"if RO.check_column(probe) != 0"*). Both read 2 exactly as they read 1, so on our stores v breaks in every place i breaks. It helps only once each consumer is rewritten to read the code, which is a change to the pin, a check, and not this ask's to make (R3: nothing about the check is changed to accommodate a build).
+
+**vi, ii with an opt-in strict flag.**
+- *What it gets right.* Every consumer today reads the default, so on our stores it is ii exactly. A future exit-only consumer (ii's one named break) can opt in, as tsort's `-w` lets it.
+- *Where it breaks.* (a) A flag with no consumer: nothing passes `--strict` today, and step 1's grep found no exit-only reader to give it to. (b) A future consumer that reads only the exit code but does not know to pass the flag is in ii's position anyway. So vi buys the exit-only reader's protection only for a reader who already knows about cycles.
