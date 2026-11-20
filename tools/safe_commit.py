@@ -294,6 +294,19 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
         # LANDS: its own files first (landing_reasons does that), then HEAD's
         read_landed = lambda path: CG.show(repo, p.expected, path)    # noqa: E731
         p.reasons.extend(R24C.landing_reasons(heads, texts, read_landed))
+        # F249 / CL-923: the ask-readiness reading of a research note's step headings, printed at the
+        # commit that lands them, while a heading is still cheap to write readably. It refuses nothing.
+        from adaptive_apex.governance import ask_readiness as AR
+        for path, text in sorted(texts.items()):
+            if (text is not None and path.startswith("research/R-") and path.endswith(".md")
+                    and AR.headings(text) != AR.headings(heads.get(path) or "")):
+                lines = AR.reading(text)
+                # printed only when a heading names a step and is NOT read as it: a line on every healthy
+                # step commit is the noise developers learn to ignore (Sadowski et al. 2018)
+                if any(ln.startswith("NOT READ") for ln in lines):
+                    print(f"  ask readiness, {path}'s step headings as they land (tools/ask_readiness.py):")
+                    for ln in lines:
+                        print(f"    {ln}")
     if estate and not p.reasons:
         # F21 / CL-533: the route proved the BYTES; this asks whether the tree
         # they land in still IMPORTS the modules the commit touches. Skipped
