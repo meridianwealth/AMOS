@@ -238,10 +238,20 @@ def test_asx_day_ends_at_its_session_close_not_utc_midnight():
 
 
 def test_crypto_and_unmapped_venues_end_at_utc_midnight():
-    for sym in ("BTC-USD.CC", "005930.KO"):
+    # 2026-11-20 (session A1, S1 repair of my own F43 / CL-62 build acc626a2): the unmapped
+    # venue was "005930.KO". CL-62 was RULED (a) (ledger note fe8a297e) and `.KO` now has the
+    # KRX calendar, so it is no longer unmapped; `.SW` still is (measured today).
+    for sym in ("BTC-USD.CC", "NESN.SW"):
         t = S.anchor_close_utc(sym, dt.date(2026, 1, 15))
         assert (t.date(), t.hour, t.minute) == (dt.date(2026, 1, 16), 0, 0)
         assert S.close_rule(sym) == S.UTC_DAY
+
+
+def test_a_krx_symbol_ends_at_its_own_session_close():
+    """CL-62, ruled (a): KRX closes 15:30:30 Seoul, 06:30:30 UTC, on the day itself."""
+    t = S.anchor_close_utc("005930.KO", dt.date(2026, 1, 15))
+    assert (t.date(), t.hour, t.minute, t.second) == (dt.date(2026, 1, 15), 6, 30, 30)
+    assert S.close_rule("005930.KO") != S.UTC_DAY
 
 
 def test_an_intraday_bar_belongs_to_the_day_its_close_falls_in():
