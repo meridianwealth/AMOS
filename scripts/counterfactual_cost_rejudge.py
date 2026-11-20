@@ -272,19 +272,29 @@ def _one_cell_judged(cell):
                 flips += 1
             pos = nxt
             posmap[i] = pos
-        trips_bar = (flips / len(posmap)) if posmap else 0.0
-        trips_bar = trips_bar or lb.TURNOVER.get(family, 0.02)
+        # F240 / CL-895 (2026-11-20, session A4): the loop's F198 trade unit,
+        # one copy (`pilot_test.dev_trade_unit`): COMPLETED round trips per
+        # bar over the DEVELOPMENT span. ~~`trips_bar = (flips / len(posmap))
+        # if posmap else 0.0`~~ (flips, whole series, holdout included);
+        # ~~`trips_bar = trips_bar or lb.TURNOVER.get(family, 0.02)`~~ (a
+        # flips table filling a zero). A zero-trip span sizes no window
+        # (`window_bars_for`'s own docstring), so it reads as infeasible.
+        from adaptive_apex.research.pilot_test import dev_trade_unit
+        from adaptive_apex.research import fold_refit as _fr
+        iidx = {d: i for i, (d, _) in enumerate(series)}
+        dev_positions, dev_unit = dev_trade_unit(
+            posmap, [iidx[d] for d, _ in dated[:dev_n]])
+        trips_bar = dev_unit.trips_per_bar
+        if not dev_unit.completed:
+            return "infeasible", None
         need = lb.window_bars_for(minimum_trades=lb.MIN_TRADES, trips_per_bar=trips_bar)
         if need > dev_n:
             return "infeasible", None
-        iidx = {d: i for i, (d, _) in enumerate(series)}
-        gross_dev = 0.0
-        for d, _ in dated[:dev_n]:
-            i = iidx[d]
-            if i > rs.WARMUP and posmap.get(i - 1):
-                gross_dev += math.log(series[i][1] / series[i - 1][1])
-        trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
-        capture = gross_dev / trips_dev
+        # ~~the inline `gross_dev / max(trips_bar * dev_n / 2, 1e-9)`~~: the
+        # `/ 2` converted flips; the loop's one copy of the statistic
+        capture = _fr.capture_per_trip(
+            series, posmap, iidx, [d for d, _ in dated[:dev_n]],
+            warmup=rs.WARMUP, trips_per_bar=trips_bar)
         if capture < 1.0 * cost:
             return "toll", None
         on_r, off_r = [], []
@@ -324,7 +334,10 @@ def _one_cell_judged(cell):
                                      in_sample_returns=[r for _, r in in_sample],
                                      holdout_start_index=dev_n, minimum_trades=lb.MIN_TRADES,
                                      minimum_trades_provenance=lb.MIN_TRADES_BASIS,
-                                     trips_per_bar=trips, regime_labels=plabels, run_on=run_on)
+                                     trips_per_bar=trips, regime_labels=plabels, run_on=run_on,
+                                     # F240 / CL-895: counted off the positions
+                                     # (F198 / CL-38), aligned with `in_sample`
+                                     in_sample_positions=dev_positions)
             except lb.PilotRefused:
                 outcome = "refused"
                 break

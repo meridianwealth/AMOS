@@ -2619,6 +2619,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # trips are the averaged position's, never the pilot's point
         gdev = [r for _, r in _sb.dated_gross][:dev_n]
         trips = _sd.round_trips_per_bar(_sb, _dev_raw)
+    elif trips is None:
+        # F240 / CL-895 (2026-11-20, session A4): a caller with no measured
+        # rate of its own (the re-judges) hands None and the judge measures
+        # the candidate's COMPLETED round trips per bar over ITS OWN
+        # development span, the unit `cost` is charged in (a round trip).
+        # The re-judges handed ~~`TURNOVER.get(family, 0.02)`~~, a basket
+        # table in position flips, doubling `cost_sr` (measured 1.87x-2.10x).
+        from adaptive_apex.research.pilot_test import cell_dev_unit as _cdu
+        trips = _cdu(series, rs.SINGLE[family], candidate,
+                     [d for d, _ in dated[:dev_n]],
+                     warmup=rs.WARMUP)[1].trips_per_bar
     sr_g = sharpe(gdev) * math.sqrt(bars_per_year)
     cost_sr = (trips * bars_per_year * cost) / vol_ann if vol_ann > 0 else None
     ceiling = sr_g / 3.0 if sr_g > 0 else 0.0

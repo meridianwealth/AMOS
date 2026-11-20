@@ -235,9 +235,13 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
         except Exception as exc:                                  # noqa: BLE001
             from adaptive_apex.research import cross_rule_door as _xrd0
             xr = _xrd0.PoolUnavailable(f"{type(exc).__name__}: {str(exc)[:300]}")
+        # F240 / CL-895: `trips=None`, so the judge measures the candidate's
+        # COMPLETED round trips per bar over its own development span, the
+        # unit its round-trip `cost` is charged in; ~~`lb.TURNOVER.get(fam,
+        # 0.02)`~~ was a basket table in position flips, doubling `cost_sr`
         final, row = lb.judge_survivor(
             strategy.strategy_id, fam, sym, series, labels, cost,
-            lb.TURNOVER.get(fam, 0.02), dict(params), as_of, pool_ids,
+            None, dict(params), as_of, pool_ids,
             f"CL-814 re-check of {sid}", interval=iv, cross_rule=xr,
             bars_per_year=lb.BARS_PER_YEAR[iv], cost_basis=cell.cost_basis,
             prior_judgements=1, prior_rows=[orig], discipline=dec,

@@ -50,7 +50,7 @@ from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import (              # noqa: E402
-    PilotRefused, run_pilot)
+    PilotRefused, cell_dev_unit, run_pilot)
 from adaptive_apex.research.spawn import respawn, spawn      # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
@@ -174,7 +174,12 @@ def _measured_respawns(record, run_on, pool_ids):
                     minimum_trades_provenance=fp.MIN_TRADES_BASIS,
                     trips_per_bar=trips,
                     regime_labels={d: labels[d] for d, _ in in_sample},
-                    run_on=run_on)
+                    run_on=run_on,
+                    # F240 / CL-895: `trips` is the predecessor's round-trip
+                    # rate, so the unit stands; the count is off positions
+                    in_sample_positions=cell_dev_unit(
+                        series, rs.SINGLE[fam], params,
+                        [d for d, _ in in_sample], warmup=rs.WARMUP)[0])
             except PilotRefused as exc:
                 resolve(POOL, sid2,
                         result_summary=f"pilot REFUSED: {exc}. Parked."[:600],
@@ -288,13 +293,20 @@ def main() -> None:
         dated = [(d, r) for d, r in dated if d in labels]
         dev_n = boundary_for_dated(dated).index
         in_sample = dated[:dev_n]
+        # F240 / CL-895: sized and counted in COMPLETED round trips off this
+        # cell's development positions; ~~`trips_per_bar=kq.TURNOVER[
+        # "ma_cross"]`~~ was a basket table in position flips, two per trip
+        from adaptive_apex.research.pilot_test import cell_dev_unit
+        dev_positions, dev_unit = cell_dev_unit(
+            series, rs.SINGLE["ma_cross"], {"N": 200},
+            [d for d, _ in in_sample], warmup=rs.WARMUP)
         pilot = run_pilot(
             POOL, strategy=s, in_sample_returns=[r for _, r in in_sample],
             holdout_start_index=dev_n, minimum_trades=fp.MIN_TRADES,
             minimum_trades_provenance=fp.MIN_TRADES_BASIS,
-            trips_per_bar=kq.TURNOVER["ma_cross"],
+            trips_per_bar=dev_unit.trips_per_bar,
             regime_labels={d: labels[d] for d, _ in in_sample},
-            run_on=args.run_on)
+            run_on=args.run_on, in_sample_positions=dev_positions)
         resolve(POOL, sid,
                 result_summary=f"pilot {pilot.outcome}: {pilot.reason}"[:600],
                 date=args.run_on)

@@ -176,13 +176,20 @@ def main() -> None:
         in_sample = dated_net[:dev_n]
         plabels = {d: labels[d] for d, _ in in_sample}
 
+        # F240 / CL-895: sized and counted in COMPLETED round trips off this
+        # cell's development positions; ~~`trips_per_bar=TRIPS_APRIORI`~~ was
+        # the Phase 1 table in position flips, two per round trip
+        from adaptive_apex.research.pilot_test import cell_dev_unit
+        dev_positions, dev_unit = cell_dev_unit(
+            series, rs.SINGLE[FAMILY], CANDIDATE, [d for d, _ in in_sample],
+            warmup=rs.WARMUP)
         pilot = run_pilot(
             POOL, strategy=strategy,
             in_sample_returns=[r for _, r in in_sample],
             holdout_start_index=dev_n, minimum_trades=fp.MIN_TRADES,
             minimum_trades_provenance=fp.MIN_TRADES_BASIS,
-            trips_per_bar=TRIPS_APRIORI, regime_labels=plabels,
-            run_on=run_on)
+            trips_per_bar=dev_unit.trips_per_bar, regime_labels=plabels,
+            run_on=run_on, in_sample_positions=dev_positions)
         print(f"[{inst}] pilot {pilot.outcome.upper()}: {pilot.reason[:100]}")
         outcome = {"strategy_id": sid, "outcome": pilot.outcome,
                    "trades": pilot.completed_trades,
@@ -214,7 +221,8 @@ def main() -> None:
                 in_sample_returns=[r for _, r in in_sample],
                 holdout_start_index=dev_n, minimum_trades=fp.MIN_TRADES,
                 minimum_trades_provenance=fp.MIN_TRADES_BASIS,
-                trips_per_bar=trips, regime_labels=plabels, run_on=run_on)
+                trips_per_bar=trips, regime_labels=plabels, run_on=run_on,
+                in_sample_positions=dev_positions)
             print(f"[{inst}] respawn {sid2} pilot "
                   f"{pilot2.outcome.upper()}: {pilot2.reason[:90]}")
             fate = (f"pilot {pilot2.outcome}: {pilot2.reason}"

@@ -40,7 +40,7 @@ import scripts.loop_ku_pass as ku                            # noqa: E402
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import (              # noqa: E402
-    PilotRefused, run_pilot)
+    PilotRefused, cell_dev_unit, run_pilot)
 from adaptive_apex.research.shape_family_map import bind     # noqa: E402
 from adaptive_apex.research.spawn import (                   # noqa: E402
     SpawnedStrategy, respawn)
@@ -81,7 +81,13 @@ def _pilot_chain(inst, cfg, base_strategy, params, run_on, pool_ids, rec):
     in_sample = dated[:dev_n]
     plabels = {d: labels[d] for d, _ in in_sample}
 
-    strategy, trips = base_strategy, ku.TRIPS_APRIORI
+    # F240 / CL-895: the first attempt sized and every attempt counted in
+    # COMPLETED round trips off this cell's development positions;
+    # ~~`ku.TRIPS_APRIORI`~~ was the Phase 1 table in position flips
+    dev_positions, dev_unit = cell_dev_unit(
+        series, rs.SINGLE[ku.FAMILY], params, [d for d, _ in in_sample],
+        warmup=rs.WARMUP)
+    strategy, trips = base_strategy, dev_unit.trips_per_bar
     for attempt in ("a-priori", "measured"):
         try:
             pilot = run_pilot(
@@ -89,7 +95,8 @@ def _pilot_chain(inst, cfg, base_strategy, params, run_on, pool_ids, rec):
                 in_sample_returns=[r for _, r in in_sample],
                 holdout_start_index=dev_n, minimum_trades=fp.MIN_TRADES,
                 minimum_trades_provenance=fp.MIN_TRADES_BASIS,
-                trips_per_bar=trips, regime_labels=plabels, run_on=run_on)
+                trips_per_bar=trips, regime_labels=plabels, run_on=run_on,
+                in_sample_positions=dev_positions)
         except PilotRefused as exc:
             resolve(POOL, strategy.strategy_id,
                     result_summary=(f"pilot REFUSED: {exc}. The cell parks "

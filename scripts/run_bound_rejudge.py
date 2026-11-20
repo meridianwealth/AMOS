@@ -269,9 +269,15 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
         except Exception as exc:                                  # noqa: BLE001
             from adaptive_apex.research import cross_rule_door as _xrd0
             xr = _xrd0.PoolUnavailable(f"{type(exc).__name__}: {str(exc)[:300]}")
+        # F240 / CL-895: `trips=None`. Under `judged_object="station"` the
+        # judge reads the station's own turnover (`round_trips_per_bar`), and
+        # under any other object it measures the candidate's completed round
+        # trips over its development span; ~~`lb.TURNOVER.get(family,
+        # 0.02)`~~ (a flips table) was overridden here, so no verdict moves,
+        # and no later change of the judged object can read flips as trips.
         final, row = lb.judge_survivor(
             strategy.strategy_id, family, sym, series, labels, cost,
-            lb.TURNOVER.get(family, 0.02), candidate, as_of, pool_ids,
+            None, candidate, as_of, pool_ids,
             f"CL-520 {t['kind']} re-run of {t['strategy_id']}", interval=iv,
             cross_rule=xr, bars_per_year=lb.BARS_PER_YEAR[iv],
             capture_per_trip_bps=(orig.get("f28") or {}).get("cost_dial_bps"),

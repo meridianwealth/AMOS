@@ -306,13 +306,21 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
     dated_net = [(d, r) for d, r in dated_net if d in labels]
     dev_n = boundary_for_dated(dated_net).index
     in_sample = dated_net[:dev_n]
+    # F240 / CL-895: the pilot sized and counted in COMPLETED round trips off
+    # this cell's own development positions (F198's unit); ~~`trips_per_bar=
+    # TRIPS_PER_BAR`~~ was the Phase 1 table in position flips, two per trip
+    from adaptive_apex.research.pilot_test import cell_dev_unit
+    dev_positions, dev_unit = cell_dev_unit(
+        series, rs.SINGLE[FAMILY], CANDIDATE, [d for d, _ in in_sample],
+        warmup=rs.WARMUP)
     pilot = run_pilot(
         POOL, strategy=strategy,
         in_sample_returns=[r for _, r in in_sample],
         holdout_start_index=dev_n, minimum_trades=MIN_TRADES,
         minimum_trades_provenance=MIN_TRADES_BASIS,
-        trips_per_bar=TRIPS_PER_BAR,
-        regime_labels={d: labels[d] for d, _ in in_sample}, run_on=run_on)
+        trips_per_bar=dev_unit.trips_per_bar,
+        regime_labels={d: labels[d] for d, _ in in_sample}, run_on=run_on,
+        in_sample_positions=dev_positions)
     rec["pilot"] = {
         "outcome": pilot.outcome, "window_bars": pilot.window_bars,
         "completed_trades": pilot.completed_trades,

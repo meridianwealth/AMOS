@@ -147,6 +147,14 @@ def main() -> None:
                                                 "family": family,
                                                 "instrument": inst})
         trips = trips0
+        # F240 / CL-895: `trips0` is already a round-trip rate (the
+        # predecessor's pilot count), so the window's unit stands; the pilot
+        # now COUNTS off this cell's development positions (F198 / CL-38),
+        # never off net-return runs (measured 0.73x to 2.15x off, L01)
+        from adaptive_apex.research.pilot_test import cell_dev_unit
+        dev_positions, _dev_unit = cell_dev_unit(
+            series, rs.SINGLE[family], params, [d for d, _ in in_sample],
+            warmup=rs.WARMUP)
         survived = None
         for attempt in ("first", "measured"):
             try:
@@ -157,7 +165,7 @@ def main() -> None:
                     minimum_trades=fp.MIN_TRADES,
                     minimum_trades_provenance=fp.MIN_TRADES_BASIS,
                     trips_per_bar=trips, regime_labels=plabels,
-                    run_on=run_on)
+                    run_on=run_on, in_sample_positions=dev_positions)
             except PilotRefused as exc:
                 resolve(POOL, strategy.strategy_id,
                         result_summary=f"pilot REFUSED: {exc}. Parked."[:600],

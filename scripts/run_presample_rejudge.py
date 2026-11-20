@@ -197,8 +197,11 @@ def _run(as_of, lb, *, limit, targets, pool, passes, failures, state_dir,
         series = list(blk.series)
         labels = lb.filtered_labels([{"ts": d, "close": p} for d, p in series])
         candidate = lb.rs.GRIDS[family][1]
+        # F240 / CL-895: completed round trips per bar over the block's
+        # development span; ~~`lb.TURNOVER.get(family, 0.02)`~~ (flips) no
+        # longer fills a zero
         trips = pr.fixed_rule_trips(series, lb.rs.SINGLE[family], candidate,
-                                    lb.rs.WARMUP, lb.TURNOVER.get(family, 0.02))
+                                    lb.rs.WARMUP, labels)
         if eff == "faber_sma":
             shape, cite = "ma_cross", lb.FABER_HYP
         elif eff in lb.KU_HYPS:

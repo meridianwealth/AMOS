@@ -265,6 +265,63 @@ def trade_unit(positions: Sequence, *, prior=0) -> TradeUnit:
                      completed=completed)
 
 
+def rule_positions(series: Sequence, fn, params, *, warmup: int) -> dict:
+    """{bar index: position} of a fixed rule walked causally over `series`
+    from `warmup` (F240 / CL-895): the loop's own positions pass
+    (`loop_background.run_cell_pipeline`), one copy for the callers outside
+    it. `fn(view, i, params, pos)` sees only bars up to `i`."""
+    from adaptive_apex.research.stepping_view import StepView
+    pos, out = 0, {}
+    for i in range(warmup, len(series)):
+        pos = fn(StepView(series, i), i, params, pos)
+        out[i] = pos
+    return out
+
+
+def dev_trade_unit(positions: Mapping, dev_indices: Sequence[int]) -> tuple:
+    """(development positions, `TradeUnit`) over the bar indices of the
+    DEVELOPMENT span only (F240 / CL-895; F198 wired the same lines inline in
+    the loop). The positions are aligned bar for bar with `dev_indices`, the
+    list `run_pilot(in_sample_positions=...)` takes; the prior is the
+    position held on the bar before the first, so the transition into the
+    span is counted. Holdout bars are never read: turnover measured on them
+    would reach a development-time gate (F198 G3)."""
+    dev_positions = [positions.get(i, 0) for i in dev_indices]
+    prior = positions.get(dev_indices[0] - 1, 0) if dev_indices else 0
+    return dev_positions, trade_unit(dev_positions, prior=prior)
+
+
+def cell_dev_unit(series: Sequence, fn, params, dev_dates: Sequence, *,
+                  warmup: int) -> tuple:
+    """(development positions, `TradeUnit`) of a fixed rule over `dev_dates`
+    (the dates of the `in_sample` a caller hands `run_pilot`, in order), for
+    the pilot callers outside the live loop (F240 / CL-895): size the window
+    from `unit.trips_per_bar` and hand the positions as
+    `in_sample_positions`, as `run_cell_pipeline` does since F198."""
+    posmap = rule_positions(series, fn, params, warmup=warmup)
+    idx = {d: i for i, (d, _) in enumerate(series)}
+    return dev_trade_unit(posmap, [idx[d] for d in dev_dates])
+
+
+def dev_trips_per_bar(series: Sequence, fn, params, *, warmup: int,
+                      labels: Mapping) -> float:
+    """COMPLETED round trips per bar of a fixed rule over its DEVELOPMENT
+    span, the span `judge_survivor` and the loop read: labelled bars from
+    `warmup`, cut at `holdout.boundary_for_dated`. The figure a re-judge
+    hands `judge_survivor` as `trips` (F240 / CL-895). 0.0 where the rule
+    completes no trip there: the true count, never a table's."""
+    from adaptive_apex.research.holdout import boundary_for_dated
+    posmap = rule_positions(series, fn, params, warmup=warmup)
+    dated = [(series[i][0], 0.0) for i in range(warmup, len(series))
+             if series[i][0] in labels]
+    if not dated:
+        return 0.0
+    dev_n = boundary_for_dated(dated).index
+    idx = {d: i for i, (d, _) in enumerate(series)}
+    _pos, unit = dev_trade_unit(posmap, [idx[d] for d, _ in dated[:dev_n]])
+    return unit.trips_per_bar
+
+
 def run_pilot(pool_path, *, strategy: SpawnedStrategy,
               in_sample_returns: Sequence[float],
               holdout_start_index: int,

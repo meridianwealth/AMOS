@@ -135,17 +135,23 @@ def decision_for(t: Mapping) -> hd.HoldoutDecision:
 
 
 def fixed_rule_trips(series: Sequence[Tuple[str, float]], fn, candidate,
-                     warmup: int, default: float) -> float:
-    """Trips per bar of the FIXED rule on the block — the loop's own
-    measurement (its positions loop at the candidate line), on this series."""
-    pos, flips, n = 0, 0, 0
-    for i in range(warmup, len(series)):
-        nxt = fn(_StepView(series, i), i, candidate, pos)
-        if nxt != pos:
-            flips += 1
-        pos = nxt
-        n += 1
-    return (flips / n) if n and flips else default
+                     warmup: int, labels: Mapping) -> float:
+    """COMPLETED round trips per bar of the FIXED rule over the block's
+    DEVELOPMENT span: the unit `judge_survivor`'s `trips` is read in
+    (`cost_sr = trips x bars_per_year x cost`, `cost` a round trip), and the
+    figure the live loop hands it since F198.
+
+    F240 / CL-895 (2026-11-20, session A4; research/R-CL895-pilot-unit-other-
+    callers.md): ~~position FLIPS per bar over the WHOLE block, holdout
+    included, and ~~`default`~~ (the flips-unit `loop_background.TURNOVER`
+    table) when the rule never moved~~. Flips are two per round trip for a
+    long/flat rule, so the judge's cost door read about twice the charged
+    cost (measured 1.87x to 2.10x on the four recorded re-judgements). A rule
+    with no completed trip in its development span reads 0.0, the true count,
+    never a table's figure. One copy: `pilot_test.dev_trips_per_bar`."""
+    from adaptive_apex.research.pilot_test import dev_trips_per_bar
+    return dev_trips_per_bar(series, fn, candidate, warmup=warmup,
+                             labels=labels)
 
 
 def effect_for(progress_rows: Iterable[Mapping], *, instrument: str,

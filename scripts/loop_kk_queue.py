@@ -75,7 +75,7 @@ from adaptive_apex.research.data_gate import evaluate as gate_evaluate  # noqa: 
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import (              # noqa: E402
-    run_pilot, window_bars_for)
+    cell_dev_unit, run_pilot, window_bars_for)
 from adaptive_apex.research.spawn import spawn               # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
@@ -183,8 +183,20 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
                    for i in range(rs.WARMUP, len(series))]
     dated_gross = [(d, r) for d, r in dated_gross if d in labels]
     dev_n = boundary_for_dated(dated_gross).index
+    # F240 / CL-895: the window in COMPLETED round trips off this cell's
+    # development positions (F198's unit); ~~`trips_per_bar=TURNOVER[family]`~~
+    # was the Phase 1 table in position flips, two per round trip. A rule that
+    # completes no trip there sizes no window: skipped ex ante, as infeasible.
+    dev_positions, dev_unit = cell_dev_unit(
+        series, rs.SINGLE[family], params,
+        [d for d, _ in dated_gross[:dev_n]], warmup=rs.WARMUP)
+    if not dev_unit.completed:
+        rec["skipped"] = ("no completed round trip in the development span: "
+                          "no pilot window can count one (F240 / CL-895)")
+        print(f"   [{name}] SKIP — {rec['skipped']}")
+        return
     need = window_bars_for(minimum_trades=fp.MIN_TRADES,
-                           trips_per_bar=TURNOVER[family])
+                           trips_per_bar=dev_unit.trips_per_bar)
     if need > dev_n:
         rec["skipped"] = (f"pilot window infeasible: {need} bars needed "
                           f"before the holdout, {dev_n} held — derivable "
@@ -271,8 +283,11 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
         in_sample_returns=[r for _, r in in_sample],
         holdout_start_index=dev_n, minimum_trades=fp.MIN_TRADES,
         minimum_trades_provenance=fp.MIN_TRADES_BASIS,
-        trips_per_bar=TURNOVER[family],
-        regime_labels={d: labels[d] for d, _ in in_sample}, run_on=run_on)
+        trips_per_bar=dev_unit.trips_per_bar,
+        regime_labels={d: labels[d] for d, _ in in_sample}, run_on=run_on,
+        # F240 / CL-895: counted off positions; the net and gross streams
+        # carry the same labelled dates, so `in_sample` aligns with them
+        in_sample_positions=dev_positions)
     rec["spawn"] = {"strategy_id": sid}
     rec["pilot"] = {"outcome": pilot.outcome,
                     "completed_trades": pilot.completed_trades,
