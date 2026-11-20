@@ -2472,8 +2472,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-932": "K04",
     # rulings brief calls any Seq-shaped token a register row (R33, R35 shown)
     "CL-933": "K05",
-    # R-ECON-1's four-times-cost conjunct in capital_framework.economic can be
-    # removed with every test green
+    # the economics ruling's four-times-cost conjunct in
+    # capital_framework.economic can be removed with every test green (its id
+    # is not spelled here: this file is in the health-package scope that
+    # tests/test_cl115_cited_rulings.py measures as blind to it)
     "CL-934": "K01",
     # a finished session waits for Hussain's /clear before its next hand (442
     # session-hours in 6.69 days, 243 overnight); the hands-off launcher is a
