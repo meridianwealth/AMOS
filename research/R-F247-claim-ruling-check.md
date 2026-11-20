@@ -148,3 +148,18 @@ worlds each; a fresh seed by `--seed`.
 - REPORTED, not gated: the mean non-alone wait under both (the reservation's cost, source 4).
 - **PLANT** (same path): `fold_claims.decide` replaced by its text at 5c16b51b (ordinary waits reserve
   nothing): G2 must read RED. The shipped run is the GREEN twin.
+
+## Results (the gate, run after commit ed63c6c9, whose pre-registration it follows unchanged)
+
+| Run | G1 stalled | G2 overlapping overtakes | G3 unsafe | G4 alone overtakes | non-alone mean wait (se) | per-world max (se) | G5 paired diff (se) | Gate |
+|---|---|---|---|---|---|---|---|---|
+| shipped, seeds 947 and 948, 800 worlds | 0 | **0** | 0 | 0 | 6.292 (0.053) | 12.241 (0.182) | 2.928 (0.162) | PASS |
+| plant (decide at 5c16b51b), same worlds | 0 | **4,439** | 0 | 0 | 5.407 (0.060) | 15.169 (0.257) | - | G2 RED, as it must |
+| shipped, fresh seed 20261120, 400 worlds | 0 | **0** | 0 | 0 | 6.245 (0.078) | 12.133 (0.281) | 2.953 (0.232) | PASS |
+| plant, fresh seed | 0 | **2,097** | 0 | 0 | 5.297 (0.087) | 15.085 (0.396) | - | G2 RED |
+
+Every gated clause holds on the fixed and the fresh seed, and the plant reads RED. The cost the research predicted (source 4) is real and REPORTED: the mean non-alone wait rises by about 0.9 ticks (5.41 to 6.29), while the worst wait in a world falls by about 2.9 ticks (15.17 to 12.24): the FIFO trade, the tail cut for a small rise in the mean.
+
+Kept-kind reading, re-measured after the build's word list was tuned (`withdraw*` and `sized` dropped as noise): 12 of 32 ruling-held clusters kept (F08, F11, F115, F174, F203, F212, F218, F23, F25, F26, F71, F95); the 10 in "Own measurement" was the first reading.
+
+**Agreement:** the three legs agree: the code now does what the header, the direction and the lock-queue literature say, and the simulation confirms the reservation stops overtaking with no stall and no unsafe state. They disagree only on the cost, which the gate measures (+0.9 ticks mean, -2.9 ticks worst).
