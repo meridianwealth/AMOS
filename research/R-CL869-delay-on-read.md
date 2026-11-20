@@ -79,6 +79,8 @@ The 1,000-order cold read is the existing exact binomial sum (`EXACT_MAX_N` = 10
 
 ## Simulation
 
+**Simulation leg:** scripts/mc_cl869_delay_on_read.py
+
 `scripts/mc_cl869_delay_on_read.py` (R24 literal in the file). Two worlds (U_fast; D_degrade, FAST for 30 days then 25-35 minutes), 60 days, 2 orders per leg per day, two reads a day (after the morning and afternoon orders), 20 reps. Every reader reads the same journal file; TRUTH is `execution_delay.report` over the rows in memory, never through the file or the memo, so the shipped path's file read and memo are tested, not assumed.
 
 - Plants RED: `--plant-hand-run` (the readers read the day-20 hand-run record, the shipped state before CL-869): G1 false; `--plant-memo-on-day-only` (a memo keyed on the day alone): G1 false.
