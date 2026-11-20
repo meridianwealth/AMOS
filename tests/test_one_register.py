@@ -1464,8 +1464,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b215a937ec2d22d8ae4ec7d5cf432d4a73373e52"~~   # its pin, struck 2026-11-20 by the F256 fold below
 #: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-20 by the F255 / CL-936 fold below; was: 2026-11-20 by the F256 / CL-943, CL-944, CL-959 fold (A1, ledger addendum 1422; left since the pin b215a93: CL-943, CL-944, CL-959; arrived: CL-965, CL-966, CL-967) MEASURED with tools/ratchet_pin.py at vault 71910e9
 #: ~~UNFOLDED_CL_VAULT = "71910e974556145ea84ae9a8a6fe0fb61f19c6ce"~~   # its pin, struck 2026-11-20 by the F255 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F255 / CL-936 fold (A8, ledger addendum 1425; left since the pin 71910e9: CL-936; arrived: CL-968, CL-969) MEASURED with tools/ratchet_pin.py at vault 859fd16
-UNFOLDED_CL_VAULT = "859fd16ff20bdbe8c4c968d2b8430662cc26b9c1"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F176 / CL-976 fold below; was: 2026-11-20 by the F255 / CL-936 fold (A8, ledger addendum 1425; left since the pin 71910e9: CL-936; arrived: CL-968, CL-969) MEASURED with tools/ratchet_pin.py at vault 859fd16
+#: ~~UNFOLDED_CL_VAULT = "859fd16ff20bdbe8c4c968d2b8430662cc26b9c1"~~   # its pin, struck 2026-11-20 by the F176 fold below
+UNFOLDED_CL_BASELINE = 115   # 2026-11-20 by the F176 / CL-976 fold (A3, ledger addendum 1428; left since the pin 859fd16: none; arrived: CL-970 to CL-983, peers' door rows, CL-976 folded here) MEASURED with tools/ratchet_pin.py at vault 0d856aa
+UNFOLDED_CL_VAULT = "0d856aa3c93b9dc57c1ebab9350c34eaa9425edf"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2815,6 +2817,7 @@ FOLDED_CL_IDS = frozenset({
     "927",    # FOLDED_DONE - a symbol disagreement is refused at SYMBOL_IDENTITY (F205, 205e11db, addendum 1386)
     "929",    # FOLDED_DONE - run_replay.py hands the pipeline an agreeing pair (F205, 205e11db, addendum 1386)
     "894",    # FOLDED_DONE - the loop no-op gate's world holds the market-data layer, a network reach is an I5 leak (F239, 3d7fcd36, addendum 1391)
+    "976",    # FOLDED_DONE - a walk-forward fold's window need is read off its own training span (F176, 8bfc0080, addendum 1428)
     "883",    # FOLDED_DONE - the start hook and the route read one namesake-counting rule (F119, 113de914, addendum 1392)
     "882",    # FOLDED_DONE - the ordering admission rule has one owner; outside repair needs no prediction (F219, 04187c83, addendum 1393)
     "909",    # FOLDED_DONE - the artifact-records question reads its blobs through one git process (F118, 27ace47f, addendum 1394)
