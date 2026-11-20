@@ -257,3 +257,111 @@ ruling):**
   * The kc doors measure return and drawdown against buy-and-hold, which a
     Sharpe shift does not see. That is a property of the judge, measured in
     step 1.
+
+**Four-step: step 3 of 4**
+
+## Step 3 — refine, and the recommendation
+
+**A fact found while refining** (derived from data: the live
+`bg_passes.jsonl`, first row of each of the 12). Every legacy pass row
+records the door set its judge had in `g1_doors`. All 12 carry the same
+eight:
+* cost_speed_limit
+* drawdown_envelope
+* kc1_risk_gate
+* kc2_return_floor
+* kc3_fragility
+* parameter_plateau
+* regime_lag
+* sample_sufficiency
+
+Each row also carries KC4 (`kc4_spa_p`; legacy p 0.0002 to 0.0474) and
+`effective_trials` (2 to 5).
+
+The cross-rule KC4 door ("XR") is on none of them: it was added after the
+legacy judgements. drawdown_envelope has since been retired from today's
+judge. So the doors a pass was judged on are KNOWN per row and need no
+reconstruction.
+
+**P3L, the refined option.** It keeps P3's attribution but restricts it to
+the doors the pass was judged on.
+* Two counted looks on the same day, through the same judge and series:
+  the decision close and the worst executable fill.
+* **A pass WAITS when a door named in its own legacy row (its `g1_doors`,
+  plus KC4) passes at the decision close and fails at the fill.**
+* XR and any other door added since cannot hold it "on the fill". A door
+  the row names but today's judge no longer runs (drawdown_envelope) is
+  read as absent, not as passing.
+* On today's stores P3L holds the same 8 as P3:
+  * S-BG-0239 (KC4, p 0.0122 at the close, 0.0517 at the fill);
+  * S-BG-7669, 7685, 12567 and 14325 (kc3_fragility);
+  * S-BG-10696 (kc1, kc2 and kc3);
+  * S-BG-10924 (kc2_return_floor);
+  * S-BG-15164 (sample_sufficiency and kc3).
+  It would differ from P3 only where XR alone flips, which no row does today.
+
+**Refining each break:**
+
+* **The judge's drift (P0's break).** P3L compares two readings taken by one
+  instrument in one session. Source 5's control is *"easily controlled where
+  the conditions for the control of intrasession history are met"*. A door
+  that fails at both prices is not attributed to the fill. Today that
+  releases the 3 that P0 holds for drift alone: S-BG-0238, 8878 and 10385.
+  They go on to the existing T2 gates, as R-CL814-1's O1 left the drift
+  question.
+* **The fails-both hole (P1's break iii).** P3L checks every door
+  separately, so a pass that already fails an unrelated door at the close is
+  still held when the fill breaks one of its own. 6 of P3L's 8 are such
+  passes, and P1 would let all 6 through.
+* **Selection and regression (sources 5 and 7).** Both arms read the same
+  selected set on the same holdout, so the regression appears in both and
+  the contrast removes it. P0 has no such control.
+* **Knife edges (source 6; P1's break ii).** These are NOT refined away.
+  S-BG-7685 (kc3 0.35% short) and S-BG-0239 (KC4 p 0.0517 against 0.05)
+  are held on margins any cost revision moves.
+  * This is addendum 665's own criterion: it is written as a verdict at
+    two prices (*"passes at the decision price but fails at the first
+    price"*), so the knife edge belongs to the ruled rule, not to the
+    option.
+  * Replacing the verdict with a size-of-change test (P2, with its k)
+    would amend that rule. That is §51's route, never taken in the same act
+    as a build (R3).
+  * Every hold is a WAIT that lifts on finer data or a measured delay
+    (build-plan seam 7), never a refusal.
+* **Two looks (break i of P1 and P3).** The cost of the second counted look
+  is computed, not argued (derived from data: `data/trials/kc4_pool.jsonl`,
+  237,373 rows on 2026-11-20, `pool_deflation.expected_bar_change`):
+  * 12 trials: 1.0000020;
+  * 24 trials: 1.0000041.
+  Both reads are fixed before either is made, and both are hold-only.
+  Whether a hold-only pair is safe is the grade-E question step 4
+  simulates. **It is a departure from the ruled text's "once", and that is
+  the main reason this is Hussain's.**
+* **What P3L still misses (stated so step 4 can measure it).** Take a
+  legacy door that today's judge has made stricter (a moved threshold or a
+  larger trial count), so that it fails at the close. If the fill would
+  ALSO break it, P3L cannot see the fill there, because the door fails at
+  both prices. P0 catches that case, and holds every drift fail with it.
+
+**THE RECOMMENDATION (stated before the pre-registration, and provisional
+until step 4): P3L.**
+* It is the only option that both separates the fill from the judge's drift
+  (P0 cannot) and checks every pass for the fill (P1 cannot).
+* It reads only what the legacy row already records, and it sees the
+  return-and-drawdown effect P2 is blind to.
+* It departs from "once" (two looks, 24 counted trials; bar change
+  1.0000041), and it holds knife edges because the ruled criterion does.
+
+**The options as they would go to Hussain:**
+
+| | What a pass waits on | Holds today | Looks |
+|---|---|---|---|
+| **A (recommended)** | P3L: a door of its own legacy judgement passes at the close and fails at the fill | 8 | 2 |
+| B | P1: the whole verdict passes at the close and fails at the fill | 2 | 2 |
+| C | P0, as built: the fill fails today's judge | 11 | 1 |
+| D | P2: a Sharpe fall of k standard errors (k to be ruled) | 0 at k >= 1 | 1 |
+
+**Step 4 will measure** recall and false holds against the truth addendum
+665 defines (a pass the LEGACY judge would fail at the fill). It covers drift
+levels from none to large, and fill effects from none to large. It is a
+simulation: no live judge, no live store.
