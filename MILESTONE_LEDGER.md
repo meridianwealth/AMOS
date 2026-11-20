@@ -109086,3 +109086,31 @@ LEFTOVERS:
 - on the answer, the pair arm if chosen, then the counted run, a dated note here with its results, and the fold of the row `CL-814`
 - record_ruling refuses CL-814 because addendum 1348 carries no RULINGS segment for it, so the fold's vault Status cell cites fbdf37fe `CL-876`
 FILES. `adaptive_apex/execution/quote_coverage.py`, `adaptive_apex/testing/promotion_judge.py`, `scripts/measure_cl814_t2_data_gate.py`, `tests/test_cl814_measured_spread_gate.py` (f9ea175a). `scripts/t2_live_run.py`, `tests/t2_screened_world.py` (81b88df9). `adaptive_apex/research/convention_recheck.py`, `scripts/run_convention_recheck.py`, `tests/test_cl814_convention_recheck.py`, and `promotion_judge.py` and `t2_live_run.py` again (d4fa5470). `scripts/t1_paper_run.py` (f854d149). `research/R-CL814-first-tradable.md` (211b036b). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1369 — F156 / CL-804 BUILT at 31bddadd: the prospecting gate reduces a crypto spelling through the one declared normaliser, so a cross or a foreign suffix is no longer read as the spot asset (register row G35, CP-GATE-NORMALISE; session A6, worktree wt-A6, 2026-11-20)
+
+**Asked for.** CL-804: the screening gate strips an instrument to its spot asset by string split instead of the declared normaliser, so a non-USD cross is bucketed as its spot asset. It carries register row G35, found by addendum 563 and left there for its own measurement. Handed from batch B-7 (Hussain, 2026-11-19, "yes").
+
+**Route (R4).** Answered at step 6, the ledger: a KNOWN, latent defect, reproduced at HEAD. The file and the quote: `adaptive_apex/prospecting/screening_gate.py` line 513 at 6d2b44ea, `asset = instrument.split("-")[0].split(".")[0]`. Step 2 gave the contradiction between two owners, which is the finding: `adaptive_apex/compliance/crypto_screening.py` declares its sets because a generic strip "would let an EQUITY spelling into the §8 CRYPTO screen", and the gate carried exactly that strip.
+
+**The gap (R3).** Missing: the gate's use of the one declared normaliser. Today, in its absence, the gate dropped any quote and any dotted suffix before the §8 lookup, so `ETH-EUR`, `ETH-BTC`, `BTC-USDT`, `ETH.US` and `UNI-EUR` were APPROVED with an approval window, and a board asset on a cross also wrote an operator-review row saying it was admitted.
+
+**Built.** One line of `crypto_screener_v1`: `asset = crypto_screening.normalise(instrument)`. The normaliser removes only the declared quote (`USD`) and the declared suffix (`.CC`) and maps the declared Kraken legacy codes. Any other spelling reaches the lookups whole, is named by neither §8 nor the board's table, and is PENDING under its own spelling: no approval window, no review row. No new bucket and no new number.
+
+**What it does that the check does not require.** The row's check is `ETH-EUR`. The call also refuses a stablecoin quote and an equity suffix; it writes the refused spelling whole into the verdict's basis; and it puts the gate under the normaliser's own gate, `scripts/mc_section8_symbol_namespace.py`: with that gate's generic-strip plant in place of the normaliser, HEAD's screener read `ETH-BTC` approved under both and the fixed screener follows the plant, so I2 now protects the gate's input too.
+
+**Measured BEFORE the swap, as G35 required (derived from data: the live stores, read-only, 2026-11-20).** 1,112 crypto spellings across every universe snapshot, `screen_buckets.json`, the hand and synced universe files and `targeting_table.json`. Every one carries the quote USD; 556 carry `.CC` and 556 no suffix. The old strip and the normaliser give a different asset on 0. HEAD's screener and the fixed one give the same verdict, field by field, on 1,112 of 1,112. The swap removes no approval the estate holds. The one visible change on an accepted spelling: a Kraken legacy code (`XETH-USD`) prints §8's plain name, `(ETH)`, in the basis; no store holds such a spelling.
+
+**Classification.** The row is tagged COMPLIANCE and the line is on an admission path, so it was read against the delegation interval. It changes no held verdict, can only remove an approval and never add one, and applies the sets addendum 563 measured, on a row whose cells read engineering and no ruling needed. It does NOT decide whether a non-USD quote is permissible. The research found no source that settles it (the Securities Commission Malaysia resolution reads an unbacked asset's class as the asset's own, and puts a currency-backed token under sarf). Admitting another quote is an entry in `SECTION8_QUOTE_CURRENCIES`, which is Hussain's; nothing asks for one today.
+
+**Proof.** `tests/test_cl804_gate_normalise.py`: 0 collected before, 19 collected and 19 passed after; on HEAD's gate 9 failed and 10 passed, every plant red and every twin green. Focused set (`tools/suite_time.py focused`, 14 files): 166 collected, 166 passed. The namespace gate on this tree: bare GREEN, `--plant-generic-quote-strip` RED on I2. Research: `research/R-CL804-gate-normalise.md`.
+
+**A correction of my own, for step 23.** My first verdict comparison printed 0 identical of 1,112. It compared two dataclass types, HEAD's and the fixed module's, which are never equal. I read the output before reporting it and compared the six fields. The step skipped was step 10's own: read what the measurement compares before reading its count.
+
+RULINGS: none outstanding and none raised.
+
+LEFTOVERS:
+- a non-USD-quoted crypto pair stays pending until the declared quote set is widened `LIMIT — a ruling on SECTION8_QUOTE_CURRENCIES, Hussain's; no store holds such a spelling`
+- other modules strip a crypto symbol for a vendor fetch or a cost lookup and are not screens `LIMIT — census in research/R-CL804-gate-normalise.md, none issues a bucket`
+
+FILES. `adaptive_apex/prospecting/screening_gate.py`, `tests/test_cl804_gate_normalise.py`, `research/R-CL804-gate-normalise.md`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
