@@ -109223,3 +109223,39 @@ LEFTOVERS: what the quantity-1 what-if returns per listing, and whether a second
 LEFTOVERS: the six stored LSE rows keep a notional_usd that was never ordered, because the store is append-only and their readers take the venue's own amount — `LIMIT — append-only store`
 LEFTOVERS: an fx cross or a spot metal is sized as before when the venue's quantity-1 answer states no amount, and its row says the size is unchecked, because no CASH what-if amount is on record to design a check against — `LIMIT — no measurement on record`
 LEFTOVERS: the start hook and the build-method skill kept printing this hand's build-order hold after F19 was released — `CL-897`
+
+## Addendum 1372 — F206 / CL-803 and CL-901 BUILT at 4b25b213: the Kraken adapter can send a priced post-only limit and refuses an order type it does not know; no order was sent, and two findings are recorded for Hussain (register row Y07, CP-POSTONLY; session A7, worktree wt-A7, 2026-11-20)
+
+**Asked for.** CL-803: post-only cancel and timeout are unmeasured because no live resting order has been placed. It carries register row Y07. Handed from batch B-7 (Hussain, 2026-11-19, "yes"), research only to station 3 until amos-assistant lifted the build-order hold on 2026-11-20.
+
+**Route (R4).** Answered at step 4 and step 6. The file and the quote: `adaptive_apex/execution/live_kraken_adapter.py` `submit_order` at 39af55f1 built its payload from `"pair"`, `"type"`, `"ordertype"` and `"volume"` only, with no price and no `oflags`. So the order the row waits for could not be sent. Step 4: nothing consumes a maker figure, because every live sender sends `MKT`. Step 6 gave a contradiction between two records, which is finding 1 below. The research is `research/R-CL803-maker-live-probe.md` (39af55f1).
+
+**The gap (R3).** Missing: a way to send, watch, expire and cancel a resting post-only limit order on Kraken. Today, in its absence, every Kraken order pays the taker rung of 80 bps a side, a `LIMIT` would have gone out with no price, and any order type the map did not know went out as a MARKET order (`_to_kraken_order_type` ended `.get(order_type.upper(), "market")`). That last one is logged as its own row, CL-901, at amos-assistant's ask.
+
+**Built.** `submit_order` sends `price` for a `LIMIT`, formatted on the pair's own `pair_decimals`, which is asked of the venue once per adapter. A price off the tick is refused and never rounded, because rounding a post-only price can move it across the touch. `post_only` sends `oflags=post`. `expire_after_s` sends `timeinforce=GTD` with `expiretm=+n`, and the venue's minimum of 5 seconds is enforced (primary source: Kraken's REST AddOrder page, read 2026-11-20, "minimum 5 seconds"). A `LIMIT` must state its timeinforce, so Kraken's GTC default is never taken silently. An unknown order type is refused (CL-901). A market order handed a price, `post_only` or an expiry is refused. `_normalize_order` keeps the venue's `reason` verbatim, the limit price, the post flag and the expiry. No caller is changed.
+
+**What it does that the check does not require.** The row's check is "cancel and timeout are measured". The path also refuses an unknown order type, refuses an off-tick price, refuses a resting order with no stated lifetime, and reads an expiry and its reason as an answer of the venue. None of those is needed to place one order and log two fields.
+
+**Measured (derived from data: the one recorded Kraken window of 2026-10-01, read-only, grade D).** `research/measure_cl803_cancel_timeout.py` drives the 476 replay unchanged and reads the orders that did NOT fill. At 60 seconds a post at the touch times out 14.6% (BUY) and 17.9% (SELL) of the time. The unfilled order has run away 3.0 to 3.9 bps by then. Posting and then taking at the timeout costs 46.2 to 47.8 bps a side, against 80.1 for taking at once, at the registry's bottom rung of taker 80 and maker 40. At most 2 of 59 unfilled attempts would have filled inside 2 seconds after the timeout. One window, one day, a falling market.
+
+**Research, graded (the note's table).** Grade A: Lo, MacKinlay and Zhang 2002 call a transactions-built hypothetical order a very poor proxy for a real one. Grade A the other way: Hasbrouck and Saar 2009 find over one-third of resting orders cancelled inside two seconds, so a back-of-queue replay under-counts fills. Grade B, Kraken's own pages: a post-only order that would match is "initially accepted but subsequently automatically cancelled" at 9 rate points. Kraken's pages are silent on three venue facts: the reason string of that cancel, whether GTD combines with the post flag, and what CancelOrder answers when it loses to a fill.
+
+**What a live probe can and cannot settle.** One order settles a venue FACT. No affordable number settles a RATE: zero events in five independent orders bounds a rate at 45% (derived, 1 - 0.05^(1/5)). So "place a few orders and report a cancel rate" is dropped as not honest. What survives is four acts, each written down before it runs: a post-only limit far from the touch left to expire, the same cancelled after 300 seconds, one priced to match on arrival, and one at the touch. Only the fourth spends money. None has run.
+
+**Finding 1 for Hussain: two records disagree.** Addendum 476 measured maker pricing as worth about 40 bps a side. The dated note under addendum 1065 (2026-11-11, "recommendation taken") keeps every live sub-day order off the book. Its break test, `research/R-CL521-tif.md`, says of itself "Maker and taker fees are not modelled". Its measured penalty for resting on BTC is +1.6 to +16.6 bps a decision, and the fee it left out is 40 bps a side. Neither record is wrong. The Kraken case is decided by neither. Nothing is re-asked here: the question owes its four steps first.
+
+**Finding 2 for Hussain: the GBP 7 authority has no entry of its own.** It is on the record only as addendum 476's sentence that the ratification "stands and is UNSPENT". Its date, its number of orders and its pair are not recorded. A live order under it parks for the sitting whatever this build did.
+
+**Classification.** A live resting order is a venue order and spends money: HALT class. A maker rate or a timeout entering a decision path is a new number in a decision path: HALT class. This build is neither. It adds an order shape no caller sends.
+
+**Proof.** `tests/test_cl803_post_only_path.py`: 17 collected, 14 failed on HEAD's adapter and 17 passed after. Focused set (`tools/suite_time.py focused`, 12 files and the loop census): 205 collected, 205 passed.
+
+RULINGS: none outstanding and none raised. Owed, each after its four steps and none asked here: R-CL803-1, the go for the four probe acts with the authority's wording put on the record; R-CL803-2, whether the Kraken case of the IOC ruling is re-tested with fees.
+
+LEFTOVERS:
+- the four probe acts are not built into the probe script and none has run `CL-803`
+- the door lines of CL-901 wait behind CL-899 and CL-900 in the id order `CL-901`
+- the replay stands on one falling window and a rising one is owed `CL-803`
+- the venue guard refuses every order in the venue's post-only mode, a post-only limit included `LIMIT — no caller sends a post-only order, venue_guard.mode_permits reads the order type only`
+
+FILES. `adaptive_apex/execution/live_kraken_adapter.py`, `tests/test_cl803_post_only_path.py`, `research/R-CL803-maker-live-probe.md`, `research/measure_cl803_cancel_timeout.py`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
