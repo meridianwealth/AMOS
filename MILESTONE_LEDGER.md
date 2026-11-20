@@ -111826,3 +111826,9 @@ FILES. `adaptive_apex/governance/dispatcher.py`, `tools/hooks/session_start.py`,
 LEFTOVERS: R-CL897-1 amended to C7, joined rows read against the register at session start, built provisionally and waiting on Hussain's review through amos-assistant, reversed as this addendum's RULINGS line says — `RULING CL-952`
 LEFTOVERS: about 5.7 s added to every session start by reading the register's vault HEAD copy, measured, inside the hook's 30 s timeout — `LIMIT — measured, carried on the record`
 LEFTOVERS: a row folded into another register's row reads closed on the start line and is named as closed there — `LIMIT — stated in the four-step note, step 1b`
+
+*Dated note, 2026-11-20 (session A5, F160 / CL-952), under addendum 1415: one refused act of this session, explained.*
+
+REFUSAL EXPLAINED: 681d2b256942-0
+
+An R-LAW-2 `write_before_read` refusal of a scratchpad helper of mine (the vault Status-cell writer for CL-952), whose last line opened the vault working copy for writing with the read inside the same expression. It was refused before the file existed, so nothing ran and no bytes were lost. The helper was rewritten to read the working copy into a variable first and then write, and the cell landed at vault ff2adeca. The hook was right; the step skipped was the memory note "Build bytes before open", read before writing a shared file.
