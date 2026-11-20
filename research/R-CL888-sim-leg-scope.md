@@ -2,7 +2,7 @@
 
 Session A6, worktree wt-A6, 2026-11-20. Research only: nothing is built and no bar moves until Hussain rules.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## The defect, with its file and its quote (R4's form)
 
@@ -495,3 +495,93 @@ form); the share of SIM notes refused for a gate without `R24`.
 The synthetic authors write what 4.1 tells them to. The run tests the READERS against forms, including forms
 nobody has written yet; it does not test whether people will game a declared line (no source measured that,
 2.3), nor R-CL888-1 itself, which is a ruling about what R-24 (c) admits and not a quantity.
+
+## Step 4 — results, against the pre-registration at 0a5e79bd
+
+The gate `scripts/mc_cl888_sim_leg_readers.py` was committed alone at bf3f43bf (blob d28dc31ec08a), after the
+pre-registration (0a5e79bd) and before any run, and is unchanged. Run as pre-registered: fixed seeds 888 and
+20261120, fresh seed 180496339; 2,000 worlds of 60 notes each, 120,000 notes per seed.
+
+| # | Criterion | Seed 888 | Seed 20261120 | Fresh 180496339 | Verdict |
+|---|---|---|---|---|---|
+| P1 | W admits at least 90% of must-refuse notes | 100% of 11,513 | 100% of 11,335 | 100% of 11,330 | PASS: the worlds reproduce the fault |
+| P2 | F1 and F2 admit 0 must-refuse notes | 0 and 0 | 0 and 0 | 0 and 0 | PASS |
+| P3 | F2 admits every in-spec SIM and PLANT note; F1 the SIM notes and no PLANT | 77,798 of 77,798; 7,083 of 7,083; F1 0 PLANT | 77,711; 7,117; 0 | 77,895; 7,133; 0 | PASS |
+| P4 | X admits more than 0 must-refuse notes | 2,752 (23.9%) | 2,666 (23.5%) | 2,659 (23.5%) | PASS: the declared line is not redundant |
+| P5 | L_every 0 escapes, L_add more than 0 | 0 and 10,187 | 0 and 10,138 | 0 and 10,014 | PASS |
+
+**The plants, each failing as it must** (seeds 888 and 20261120): `--plant-presence` fails P2 (2,666 and
+2,678 must-refuse notes admitted); `--plant-anywhere` fails P2 (2,752 and 2,666) and P3; `--plant-add-only`
+fails P5 (L_every escapes 10,187 and 10,138). The twin, the same run with no plant, passes.
+
+**No overturn condition fired** (4.6). The recommendation of step 3 stands as stated.
+
+### 4.8 Reported, with no bar (as pre-registered)
+
+- **Borrowed gates are admitted by every reader but the back-reference**: F1 and F2 admit 91% of BORROWED
+  notes (the rest borrowed a gate without `R24`), W and X admit all. (f) does not stop borrowing. Stated in
+  3.2 and unchanged.
+- **The back-reference refuses 41% of honest SIM notes** (41.0%, 41.2%, 41.0%). That is its input (14/34)
+  returned, not a discovery; it confirms the arithmetic of leaving it out.
+- **About one honest note in five is refused on its first try.** F2 admits 82% of SIM notes and 90% of PLANT
+  notes. The refused are the off-spec lines (all refused, every one for the line's form) and SIM gates
+  without a conforming `R24` (all refused). Each is cured by one line. A build owes a refusal message that
+  quotes the exact line form.
+- X, the reading options (a) and (b) share, admits about 24% of notes that ran nothing, through a gate
+  mentioned elsewhere in the text.
+
+### 4.9 What the simulation did and did not add (read this before leaning on it)
+
+The readers are deterministic and the synthetic authors write what the pre-registration told them to. So P2,
+P3 and P5 could only have failed through a defect in the reader's specification, and L_every's zero is true
+by construction once the last commit is read. What the run adds to the stores: (1) the line form holds over
+120,000 notes per seed in forms the stores do not yet contain, including the five no-file forms that already
+exist; (2) script-exists-anywhere leaks at the measured stray-path rate, which is the case against (a) and (b)
+as drawn; (3) the first-try refusal cost, about 18% for a SIM note, which no store could show. It does NOT
+show that authors will not game a declared line, and it does not bear on R-CL888-1.
+
+**Scenario check against the research (drill step 13).** Covered: a planned script (Goldacre's artifact
+existing before the claim: PLANNED, refused); a line met in form (Campbell: the no-file forms, refused); a
+plant named as a simulation (Morris, Jia & Harman: the off-spec wrong-kind lines, refused). Not covered, and
+not coverable by a reader: a retrofit written after the decision (Nosek), which (f) handles by not asking for
+one; Heesen's point that a uniform leg may not be warranted, which is CL-322's and is not re-opened.
+
+## Agreement
+
+**Simulation leg:** `scripts/mc_cl888_sim_leg_readers.py`
+
+**Agreement:** the three legs agree on the mechanism and on its limit. The measurement on our own stores (78
+of 459 conforming notes stand on words; 56 of them say none was run), the graded sources (a declared item is
+checked against an artifact, Goldacre; a plant is not a simulation, Morris and Jia & Harman) and the
+simulation (a declared line read by path admits no note that ran nothing and every in-spec note that ran
+something) agree that the leg should be read from a named file and that a planted run must carry its own
+name. They agree too on what is NOT closed: a borrowed gate passes every reader that does not ask the gate to
+name the note. They DISAGREE on the past: Kaplow argues for applying the new reading to every note, Nosek
+against writing the missing simulations afterwards; (f) follows both by re-counting and listing the old notes
+without retrofitting them. Whether a planted run may stand as R-24 (c)'s third leg is not settled by any leg:
+it is a ruling.
+
+## The ask, as it stands for amos-assistant (two questions, kept separate)
+
+**R-CL888-1. What may stand as a research note's third leg under R-24 (c)?**
+- (i) A simulation only: a `scripts/mc_*.py` gate. A note where no figure moves then owes a gate anyway, and
+  R-24 (c) overrides drill step 13.
+- (ii) **RECOMMENDED.** A simulation, or a planted run named as a planted run and counted apart. Every note
+  still owes a third leg that is a file; step 13 and R-24 (c) stop disagreeing.
+- Evidence: 15 of the 16 text-only notes added since 2026-11-19 say none was owed (measured); Morris and
+  Jia & Harman treat the two as different evidence (quoted, 2.2); under (i) the simulation's 7,083 PLANT notes
+  per seed are all refused, under (ii) all admitted as planted (P3).
+- Break-test of (ii): a note whose figure DOES move can declare a plant; the reader cannot tell. `fix_loop.py
+  prove` and review still must.
+
+**R-CL888-2. To which notes does the new reading apply?**
+- **RECOMMENDED: (f).** Notes first committed after the build are read by the declared line at every landing
+  that touches them. Earlier notes are not refused and not retrofitted: the ones standing on words (78 today)
+  are listed by name and pinned as a second count that may only fall. The pin of 72 does not move.
+- Against: (a) first commit only, which never reads a four-step note (10,014 to 10,187 escapes per seed);
+  (b) every note with a re-pin to about 148, which marks 56 honest notes nonconforming and reds the recorded
+  ratchet.
+- Break-test of (f): borrowing is still admitted (91% in the simulation); about one honest note in five is
+  refused on its first try and cured by one line.
+
+Nothing is built. No bar, pin or threshold has moved. The build waits on both answers.
