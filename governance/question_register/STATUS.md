@@ -71,6 +71,14 @@ The details are in `proposals/r20261118-9af1181-run5.md`, and the answers are in
 then CL-956, CL-957 and CL-958 in this run. Two candidates were routed for verification. The first is that the NO-GO
 candidate 784e31a wrote to the live stores. The second is that eodhd 15m caches mix two stamp conventions.
 
+**Batch 5 follow-up (16:55Z, Hussain: "answer them").** Ten records were added, so batch 5 now has 30 (validated OK).
+
+- **B2 (mixed calendars):** no live decision joins crypto with equities or FX on dates. Sizing compounds each pair over the same span; pools key by venue. Batch 5's "crypto loses 33%" claim is corrected: no live path performs that join. Latent: `basket_lane.align` keeps FX weekend stamps (NEW-3), but nothing calls it yet.
+- **B4 (as-of prices):** in a 300-row sample, 31% of the rows that can be checked judged a series that was later restated. No verdict can flip, though: every row fails 3–6 doors and none has door_p < 0.67. 87 older rows are UNKNOWN (no digest).
+- **C2 (power):** 80% power needs n = (4.72/d)² windows; that is 306 at the literature effect. At ρ = 0.2, adding instruments can never be worth more than 5 independent ones, so it takes at least 5.1 years. The Islamic funds' history (18.8 y) measures d 0.04–0.15.
+- **D (failing tests):** the 11-19 and 11-20 failing test names are in temp dirs this account cannot read (Permission denied). The nearest named set is seq 14. The 11-19 live red was probably a transient in test_health_loop_stages. S1-4 was not re-run, because re-running it writes.
+- **LF13.09 (unowned items):** 3 → 11. In every case the CL rows that carried the item were all fixed or folded, and nothing closed the item or named a new carrier. This is a process gap.
+
 ## Stage-1 criteria (M5.stage1_exit, contract v5; `score_milestone.py --on 2026-11-20`)
 
 | Criterion | State (11-20) | Changed since last run | Blocked by | Next action |
