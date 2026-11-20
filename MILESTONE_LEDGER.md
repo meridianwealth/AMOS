@@ -112222,3 +112222,66 @@ LEFTOVERS: none
 *Dated note, 2026-11-20 (session amos-assistant) — CL-910 R-CL99-3 RULED.* CL-910 R-CL99-3 RULED by Hussain, *"yes for cl99-3"*: the pass-mark box as revised in research/R-CL910-fresh-step4.md section 7 (ask_readiness READY: prereg 57b7fb02, results 6e3edae2, gate scripts/mc_cl910_fresh_step4.py). At first test the record carries the 5% level, named as the RULED bar of the test R-KILL-1 names, and beside it FIX4's stricter count-based z, named as the deflation that count implies; neither decides anything. Presented with its evidence and limits: the stricter figure passes about 3 in 10 of the real edges the 5% level passes (J7 holds); on the store the SPA decided none of the 57 recorded passes (34 nominated on a one-hypothesis dev PSR(0) >= 0.95, 23 unstated), so 'never applied' and 'the bar the judge really applies' are withdrawn; in the gate J3 failed narrowly and J4's plant did not read red, and no recommendation rests on J4. Still open on CL-910: R-CL99-1, R-CL99-2, R-CL99-4 and R-CL99-5. Owner A7 (F243).
 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-910 R-CL99-1 RULED.* CL-910 R-CL99-1 RULED by Hussain, *"yes"* (to the single question on R-CL99-1 alone): as CHANGED by step 4 in research/R-CL910-fresh-step4.md section 7 (ask_readiness READY: prereg 57b7fb02, results 6e3edae2). At first test the record carries the ratified SESOI, the power to detect it at ONE hypothesis (named as the power of a one-hypothesis bar), and the ratio of detectable effect to SESOI; NO label at the programme's count. Presented with its limits: the pre-registered J3 failed on one seed (0.0988 against 0.10), so the programme-count label goes as pre-registered (at every count measured it marks only the costliest SESOI); the A sources compute power at the corrected count, so the row states its figure is not power after deflation, which lives in k_eff_at_registration and R-CL99-3's z; the old ask's 237,064 pool count against evidence read at 1 and 7,188 is corrected. Still open on CL-910: R-CL99-2, R-CL99-4 and R-CL99-5. Owner A7 (F243).
+
+## Addendum 1423 — F27 / CL-939 BUILT: a cluster key issued by a row move, a move correction, a withdrawal or a hand passes the fault door's number check (CL-657), so a number already issued to another key is refused with its holder and the next free number named; keys already on the board stay workable (2026-11-20, session A9, worktree wt-A9)
+
+**The gap (R3), named before the build** (`research/R-CL939-move-number-space.md`). CL-657 made cluster
+numbers one space, checked only at the fault door. `assignments.move_row`, `correct_move`, `withdraw` and
+`hand` issue keys too and read no number, so a move onto a new key whose number another key held was written
+and handed; the collision surfaced when the second key's code line reached `tools/fold_clusters.py`, and the
+session landing second renumbered by hand (CL-936 to F255, 28f48035). R4 step 3 answered: the check's
+provenance scoped it to the door.
+
+**Measured** (derived from data: the live board, `data/governance/assignments/assignments.jsonl`, read-only, snapshot evidence@e9da3722df1f):
+214 cluster numbers, 5 held by two keys — F156 and F158 (two door hands each, 2026-11-11, before CL-657
+reached the board), F165, F208 and F253 (made by `row_moved`, the last on 2026-11-20).
+
+**Simulated** (`scripts/mc_cl939_move_number_space.py`, a deterministic replay of the board's first 1732
+rows, pre-registered in the note before its first run, R24 literal; records
+`artifacts/mc_cl939_move_number_space/`). **GREEN:** N1 the second key of each of the five shared numbers
+refused, 5 of 5 (events 843, 850, 973, 1420, 1669); N2 0 other key-issuing events refused; N3 361 events to an
+already-issued key all passed. Plants RED: `--plant hand-only` misses F165, F208 and F253 (the three made by
+moves); `--plant none` catches none.
+
+**What is built.**
+- `adaptive_apex/governance/cluster_numbers.py` (new): `cluster_number`, `next_cluster_number` and
+  `cluster_keys`, the one reader of the number space, pure.
+- `adaptive_apex/governance/fault_intake.py`: `cluster_number`, `next_cluster_number` and `_CLUSTER_KEY` are
+  now the shared module's (re-exported, no copy).
+- `adaptive_apex/governance/assignments.py`: `number_taken` (a NEW key whose number another key holds, on the
+  board or in the live tree's cluster table) and `_issuing_clusters_text`; `move_row`, `correct_move`,
+  `withdraw` (whose source's own number may pass to its successor) and `hand` refuse such a key under the
+  board's lock, naming every holder and the next free number.
+
+**What the mechanism does that the check does not require.** It reads the live cluster table as well as the
+board, so a cluster landed and never handed is seen; it names every holder and the next free number, so the
+caller acts without a second read; a key already issued passes, so the five collided keys stay workable and
+nothing is renumbered; a rename by withdrawal keeps its number; and the door and the board read one module.
+
+**A finding made while building.** The first build imported `fault_intake` from `assignments`, and the
+focused set's `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door` (HC-39d) went red. Fixed
+by the neutral module; `test_cl939_the_board_never_imports_the_door` pins it.
+
+**Break-test before adopting** (in the note): reused holdout (N2 carries the generality over 209 numbers),
+hindsight labels (structural), small N per cell (five collisions, three by moves; stated), uncounted trials
+(one design; the single-point variants are the plants), cost (none), a settled ruling re-opened (none:
+CL-657 is extended to routes it did not cover), an existing module duplicated (the door's readers are moved
+and shared, not copied).
+
+**Tests.** `tests/test_cl939_move_number_space.py` (new, 12 nodes): plants
+`test_cl939_plant_a_move_to_a_new_key_on_a_taken_number_is_refused`,
+`test_cl939_plant_a_hand_of_a_new_key_on_a_taken_number_is_refused`, twin
+`test_cl939_twin_a_move_to_a_key_already_on_the_board_is_accepted`; 6 RED on f8d0f18c, 12 of 12 with the
+build. Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 40 files for 5 paths): 969
+collected, 969 passed. `scripts/fix_blast.py --base f8d0f18c`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (record `artifacts/fix_blast/cl939_2026-11-20.json`).
+
+RULINGS: none yet. None asked: the check is engineering, and the register's needs-ruling cell reads no.
+
+FILES. `adaptive_apex/governance/cluster_numbers.py` (new), `adaptive_apex/governance/assignments.py`,
+`adaptive_apex/governance/fault_intake.py`, `tests/test_cl939_move_number_space.py` (new),
+`scripts/mc_cl939_move_number_space.py` (new), `research/R-CL939-move-number-space.md` (new),
+`artifacts/mc_cl939_move_number_space/` (three records, new), `artifacts/fix_blast/cl939_2026-11-20.json`
+(new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the five numbers already shared on the board stay shared, grandfathered by design — `LIMIT — renumbering an issued key is a board act of its own, not this check`
+LEFTOVERS: an unreadable live cluster table is read as empty and only the board half of the check runs — `LIMIT — a raising writer has no channel to say it without refusing`

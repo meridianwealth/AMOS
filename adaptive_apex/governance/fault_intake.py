@@ -73,6 +73,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+from adaptive_apex.governance import cluster_numbers as _CN  # CL-939
 from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER, _cells
 
 REPO = Path(__file__).resolve().parents[2]
@@ -463,20 +464,11 @@ def note_with_declines(nc: dict, not_joined: Optional[dict]) -> dict:
     return dict(nc, note=note + f"DECLINED PROPOSALS at intake — {why}.")
 
 
-_CLUSTER_KEY = re.compile(r"^F(\d+)-[A-Z0-9][A-Z0-9-]*$")
-
-
-def cluster_number(key: str) -> Optional[int]:
-    m = _CLUSTER_KEY.match(key or "")
-    return int(m.group(1)) if m else None
-
-
-def next_cluster_number(keys, taken: Iterable[int] = ()) -> int:
-    """The next free cluster number: one above every number in `keys` (this
-    tree's clusters) and in `taken` (every number issued anywhere, CL-657)."""
-    nums = [n for n in (cluster_number(k) for k in keys) if n is not None]
-    nums += [int(n) for n in taken]
-    return (max(nums) if nums else 0) + 1
+# F27 / CL-939: the number readers live in `cluster_numbers`, shared with the board (which may not import
+# the door, HC-39d); the names stay here for every caller of the door's own
+_CLUSTER_KEY = _CN.CLUSTER_KEY
+cluster_number = _CN.cluster_number
+next_cluster_number = _CN.next_cluster_number
 
 
 def shared_cluster_numbers(*, assign_root=None, live_clusters: Optional[Path] = None) -> set:

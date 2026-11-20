@@ -353,7 +353,7 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
          root=None, why: str = "", close_only: bool = False,
          logged_by: str = "", logger_session_id: str = "",
          tree: str = "", line: Optional[dict] = None, standing=None,
-         jobs: Optional[dict] = None) -> dict:
+         jobs: Optional[dict] = None, live_clusters=None) -> dict:
     """Write a `handed` row. Refused while another session holds it OPEN, and
     refused to a session on rung 2 of the sanction ladder (R-LAW-4, ledger
     addendum 943; F121 / CL-448). `standing` is that session's
@@ -375,7 +375,10 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
     verifier reads that builder's report and addendum. The stamp is what the
     hand believed then: the verifier re-resolves the builder at the close
     (F144 / CL-583), so a builder who reports after the hand is still found.
-    Refused when there is no previous assignment to have built it."""
+    Refused when there is no previous assignment to have built it.
+
+    CL-939: refused when `cluster` is a NEW key whose number another key holds
+    (`number_taken`, the door's one check, read here under the board's lock)."""
     if not cluster or not session or not by or not on:
         raise AssignmentRefused("a hand-out names the cluster, the session, who handed it and the date")
     from adaptive_apex.governance import sanction_ladder as LAD
@@ -384,7 +387,11 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
         raise AssignmentRefused(LAD.refusal_words(st, "hand"))
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
+    ctext = _issuing_clusters_text(root, live_clusters)
     with pair_lock(str(p)):
+        taken = number_taken(_rows(p), cluster, clusters_text=ctext)
+        if taken:
+            raise AssignmentRefused(f"{cluster}: {taken}")
         cur = current(cluster, root)
         pl = fold_pooled(_rows(p)).get(cluster)
         if pl is not None:               # CL-911: the one writer, so no route hands around his pooling
@@ -568,13 +575,67 @@ def close(cluster: str, *, by: str, on: str, verdict: dict, root=None,
         return _append(root, row)
 
 
+def number_taken(events: Iterable[dict], key: str, *, clusters_text: Optional[str] = None,
+                 retiring: Optional[str] = None) -> Optional[str]:
+    """F27 / CL-939: why ISSUING `key` would give its cluster number a second key, or None.
+
+    CL-657 made the cluster numbers one space, checked at the fault door only; a row move, a move
+    correction, a withdrawal and a hand issue keys too (measured 2026-11-20: three of the board's five
+    shared numbers were made by `row_moved`, research/R-CL939-move-number-space.md). A key already on the
+    board (any event naming it) or in `clusters_text` (the live tree's `tools/fold_clusters.py`) is ISSUED
+    and passes, so keys that already share a number stay workable; a key not of the form F<n>-<NAME> is not
+    a numbered key and passes. `retiring` is a key the act retires (a withdrawal's source), whose number
+    may pass to its successor. The readers are the door's own, shared through `cluster_numbers` (the board
+    may not import the door, HC-39d)."""
+    from adaptive_apex.governance import cluster_numbers as FI
+    n = FI.cluster_number(key)
+    if n is None:
+        return None
+    issued = set()
+    for e in events:
+        for v in e.values():
+            if isinstance(v, str) and FI.cluster_number(v) is not None:
+                issued.add(v)
+    if clusters_text:
+        try:
+            issued |= {k for k in FI.cluster_keys(clusters_text) if FI.cluster_number(k) is not None}
+        except Exception:                          # noqa: BLE001 - the board half still runs (LIMIT, the note)
+            pass
+    if key in issued:
+        return None
+    holders = sorted(k for k in issued if FI.cluster_number(k) == n and k not in (key, retiring))
+    if not holders:
+        return None
+    nxt = FI.next_cluster_number(sorted(issued))
+    return (f"F{n} is taken by {', '.join(holders)}: a cluster number is issued once (CL-657, CL-939); "
+            f"name the new key F{nxt}-<NAME>, the next free number")
+
+
+def _issuing_clusters_text(root=None, live_clusters=None) -> Optional[str]:
+    """CL-939: the cluster table the number check reads - `live_clusters` when given, else the LIVE tree's
+    `tools/fold_clusters.py` for the live board (root None); a planted board (a `root`) reads none, so a
+    test stays hermetic. Unreadable reads as None (the board half of the check still runs)."""
+    path = live_clusters
+    if path is None and root is None:
+        from adaptive_apex.governance import live_root as _LR
+        path = _LR.live_root(REPO) / "tools" / "fold_clusters.py"
+    if path is None:
+        return None
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
 def withdraw(cluster: str, *, moved_to: str, by: str, on: str, why: str,
-             root=None) -> dict:
+             root=None, live_clusters=None) -> dict:
     """`withdrawn` (CL-343): retire a KEY, moving its OPEN assignment to the
     successor `moved_to`. Refused without a reason, without a successor, onto
     itself, or with nothing OPEN. The event carries the rows it moves; the
     successor is handed as usual, and the nightly names any open row of the
-    old key that the successor does not hold."""
+    old key that the successor does not hold. CL-939: refused when `moved_to`
+    is a NEW key whose number another key holds (the withdrawn key's own
+    number may pass to its successor)."""
     if not str(why).strip() or not str(moved_to).strip() or not by or not on:
         raise AssignmentRefused("a withdrawal names the successor key, who withdrew it, "
                                 "the date and a reason")
@@ -582,7 +643,11 @@ def withdraw(cluster: str, *, moved_to: str, by: str, on: str, why: str,
         raise AssignmentRefused(f"{cluster} cannot be withdrawn onto itself")
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
+    ctext = _issuing_clusters_text(root, live_clusters)
     with pair_lock(str(p)):
+        taken = number_taken(_rows(p), moved_to, clusters_text=ctext, retiring=cluster)
+        if taken:
+            raise AssignmentRefused(f"{moved_to}: {taken}")
         cur = current(cluster, root)
         if cur is None or cur.state != "OPEN":
             raise AssignmentRefused(f"{cluster} has no OPEN assignment to withdraw")
@@ -593,7 +658,7 @@ def withdraw(cluster: str, *, moved_to: str, by: str, on: str, why: str,
 
 
 def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: str,
-             root=None, board_rows: Optional[Iterable[str]] = None) -> dict:
+             root=None, board_rows: Optional[Iterable[str]] = None, live_clusters=None) -> dict:
     """`row_moved` (CL-388): move ONE row's accountability out of `cluster`'s
     current assignment to `moved_to`. Refused without a reason, a successor,
     who moved it or the date; onto itself; when the source has no assignment
@@ -602,7 +667,8 @@ def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: st
     rows on the board) is given, when the board does not place the row
     there - the board owns membership, so a move it does not show is refused.
     The successor is handed as usual; the nightly names a moved open row it
-    does not hold (MOVED_UNHELD)."""
+    does not hold (MOVED_UNHELD). CL-939: refused when `moved_to` is a NEW key
+    whose number another key holds (`number_taken`)."""
     if not (str(why).strip() and str(moved_to).strip() and str(row).strip() and by and on):
         raise AssignmentRefused("a row move names the row, the successor cluster, who moved "
                                 "it, the date and a reason")
@@ -613,7 +679,11 @@ def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: st
                                 f"board (the ruling's own route) first - the board owns membership")
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
+    ctext = _issuing_clusters_text(root, live_clusters)
     with pair_lock(str(p)):
+        taken = number_taken(_rows(p), moved_to, clusters_text=ctext)
+        if taken:
+            raise AssignmentRefused(f"{moved_to}: {taken}")
         cur = current(cluster, root)
         if cur is None:
             raise AssignmentRefused(f"{cluster} has no assignment to move {row} out of")
@@ -629,7 +699,7 @@ def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: st
 
 
 def correct_move(cluster: str, row: str, *, recorded_to: str, moved_to: str, by: str, on: str, why: str,
-                 root=None, board_rows: Optional[Iterable[str]] = None) -> dict:
+                 root=None, board_rows: Optional[Iterable[str]] = None, live_clusters=None) -> dict:
     """CL-826: re-point a RECORDED row move (`row_moved`) whose successor was wrong or collided.
     `move_row` refuses a row already moved out, so before this the only route was a raw `_append`
     (addendum 1294): no holds-check and no record that it was a correction.
@@ -654,7 +724,11 @@ def correct_move(cluster: str, row: str, *, recorded_to: str, moved_to: str, by:
                                 f"first - the board owns membership")
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
+    ctext = _issuing_clusters_text(root, live_clusters)
     with pair_lock(str(p)):
+        taken = number_taken(_rows(p), moved_to, clusters_text=ctext)      # CL-939
+        if taken:
+            raise AssignmentRefused(f"{moved_to}: {taken}")
         cur = current(cluster, root)
         if cur is None:
             raise AssignmentRefused(f"{cluster} has no assignment")
