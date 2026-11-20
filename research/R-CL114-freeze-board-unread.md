@@ -582,3 +582,39 @@ must test it. The chance of n clean nights at a true rate p is (1 - p)^n.
    name.
 4. For a cheap, reversible stop, practitioner text conditions authority on
    design and scope. That is grade B and unmeasured.
+
+## STEP 3a — the refined set (2026-11-20; no recommendation yet)
+
+Steps 1 and 2 split the ask in two. The first layer is what Hussain was asked.
+The second is what step 1 found under it, logged as CL-914 and moved to its own
+cluster, F245-AUTHORITY-LADDER-NEVER-STEPS.
+
+**Layer 1 — R-CL114-1: enrol the two checkers?**
+
+- **(C) neither.** Kept as it was.
+- **(A') both, (B') ARCHITECTURE only, each WITH its record carried in.** (A)
+  and (B) as first written started a suite at zero runs. Step 1 (A1) and step
+  2.3 say that sheds a record, so they are restated with the record carried:
+  each suite's runs counted from its checker's first receipt, and its false
+  alarms from the false-alarm ledger.
+- **(E) NEW: both enrolled for the count and the drills, record carried in,
+  and declared NOT ELIGIBLE for RED** until the ladder's stepping is ruled
+  (CL-914). The false alarms are charged and the drills run. No path to a
+  freeze opens whatever is later built.
+- **(D) dropped into (E).** (D) asked for a DOUBLE_LOOP RED that tells and
+  never freezes. Step 1 found there is no RED to tell (D1) and that it needs an
+  exception in the freeze board (D2). (E) puts the one exception at
+  eligibility, for both suites.
+
+**Layer 2 — CL-914: how does a rung ever move?** Named here so layer 1 can be
+judged against each; NOT recommended on in this note beyond what layer 1
+needs. It is its own ask.
+
+- **(S0)** never step, and say so: the board is inert, with no "until".
+- **(S1)** step every night.
+- **(S2)** step on a documented change to the checker (step 2.1: a condition,
+  not a date; step 2.3: a restart for a change, not a label).
+
+(E), (A') and (B') with the record carried, and (S0), (S1), (S2), are new or
+changed since step 1. Each is broken on the stores in the next commit, before
+any recommendation.
