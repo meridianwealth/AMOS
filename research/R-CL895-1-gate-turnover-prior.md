@@ -159,3 +159,54 @@ The earlier notes (`research/R-CL37-38-pilot-trade-unit.md`, `research/R-F198-pi
 - An a-priori value verified later is the standard design (S9, S10), which matches R-CL-22 as ruled. B and D lose their support.
 - The bar-size transfer is open (E). C and A both carry it, and step 4 measures it.
 - The constant cell reading is a question about the choice of planning value, separate from the unit. Step 3 states whether it belongs to this ruling.
+
+**Four-step: step 3 of 4** (step 2 committed 9cb6a49e)
+
+## 3. Step 3: the options refined, and the recommendation
+
+**No option is added here.** Every option weighed below was broken on our stores in step 1. One possibility was raised and deliberately not taken: recording the cells per family instead of at the cross-family minimum. That would answer F2, not the unit question. It is set out of scope below, and would need its own step 1 if it were ever proposed.
+
+### 3.1 The options after steps 1 and 2
+
+| | Unit (S1) | Basis (S9, S10, R-CL-22) | Breaks that stand | New number? |
+|---|---|---|---|---|
+| SQ | wrong: flips against a minimum in completed trips (x1.55 to x2.32, F4) | a-priori value, verified by the pilot | unit; the drill tests 0.0176 while the loop uses 0.0024 (F1) | no |
+| A0 | right | a-priori, measured | reads 0.0, so every cell is cannot-test (F6) | yes, a table |
+| A | right | a-priori, measured | equals C to 0.2% (F4); needs a scope rule on which families count; stale over time (F5); daily rate on intraday bars (E) | yes, a table and a scope rule |
+| B | right | measured at the gate: binds rules there, which R-CL-22 forbids; loses the support of S9 and S10 | reads 0.0; spans mixed; 24+ passes per record | yes, a changed basis |
+| C | right | a-priori, verified by the pilot, as ruled | inherits staleness (F5) and the daily-rate-on-intraday question (E) | a unit conversion of a figure already there, by a ratio measured on our stores (F198, 2.00) |
+| D | none | re-opens R-CL-22; the readers' count reads a silent 0 | settled ruling | no |
+| M | wrong (flips) | not the minimum, so the record's stated basis becomes false | contrast only | no |
+
+### 3.2 Recommendation: C, with three parts that make it honest
+
+**Recommended: C.** The gate's prior is `min(TURNOVER.values()) / 2` in completed round trips per bar, the one figure for the loop, the drill and every caller. Three reasons:
+
+1. It fixes exactly the break the unit source decides (S1, grade A). The estimate becomes the count the pilot verifies, in the pilot's own unit.
+2. It keeps R-CL-22's division of labour, which S9 and S10 support (an a-priori value at the gate, verified later), and adds no rule pass at the gate.
+3. It adds no new measured table. A would add one and buy nothing, because A equals C to 0.2% (F4).
+
+**Three parts the build owes, or C is not honest:**
+
+1. **One figure, no mirrors.** `drill_real.TURNOVER_FLOOR` reads the loop's figure from where it is computed, not a literal copy. Step 1 F1 found the literal had been wrong since it landed (0.0176 against 0.0024). `loop_first_pass.TRIPS_PER_BAR` and `loop_kk_queue.TURNOVER` are per-family priors on the same table and are halved by the same conversion, named once.
+2. **The conversion is pinned to its own condition.** The factor 2 is exact only for a long-or-flat rule, where one completed trip takes two flips. A family that reverses long-to-short makes one flip per completed trip, so for it C would be wrong by x2 the other way. Every family measured is 2.00 to 2.05 (F4), but nothing stops a reversing family being added. The build owes a test that fails when a family in `TURNOVER` is not long-or-flat. Step 4's simulation plants such a family to show the test catches it.
+3. **The record says what it is.** The record's text becomes "completed round trips (the flips table halved, unit ratio measured at 2.00 on F198's cells)", replacing *"estimated trades (bars x a-priori turnover)"*, which currently claims trades while counting flips.
+
+**What C moves (measured, step 1).** No verdict moves (F3). On daily records the cannot-test cells go from 2,990 to 2,991 of 2,991. The intraday records (3,212) are not yet measured; step 4 measures them.
+
+**Fallback if C is refused: SQ with its record text corrected to say "flips".** Nothing numerical moves under it. But it leaves a minimum in trades compared with an estimate in flips, which S1 decides against, so it is only a fallback.
+
+### 3.3 Not in this ruling, and routed instead
+
+- **F2, the near-constant cell reading.** The cross-family minimum on daily bars leaves 1 of 2,991 cells testable under SQ and none under C. That is a property of the choice of planning value (S9, S10: conservative, but never to the point of a constant), not of the unit. It is a check that cannot answer its own question, which is the open register cluster CR-CHECK-CAN-ANSWER's shape (CL-20). It goes to amos-assistant as a candidate fault row for the door. It is not decided here, and no option above depends on it.
+- **F5, the stale table** (four families re-measure at 1.6 to 1.8 times their recorded flips). It does not bind today, because the minimum (`log_corridor`) re-measures unchanged. A re-measure is a separate act on a separate figure.
+
+### 3.4 The seven-item break-test, run on C before step 4
+
+- **Reused holdout:** none. The ratio is F198's whole-span unit, and no returns are read.
+- **Hindsight labels:** none. The gate still counts FILTERED labels only.
+- **Small N per cell:** the ratio rests on 237 cells (median 2.00) and on 22 families at 2.00 to 2.05. That holds.
+- **Uncounted trials:** none. No rule is selected on this figure.
+- **Cost differences:** none. The prior carries no cost.
+- **A settled ruling it re-opens:** none. It implements R-CL-22's *"bars x family a-priori turnover"* in R-CL-22's own unit. The F198 and L01 records (*"Rulings: none"* for the unit correction) are not re-asked.
+- **An existing module it duplicates:** none. It reuses `TURNOVER` and F198's measured ratio; no new table is built.
