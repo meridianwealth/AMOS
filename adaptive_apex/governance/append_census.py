@@ -124,6 +124,9 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
         ("SINK", "stdout of the detached plant run for this seed: run_<seed>.log"),
     ("adaptive_apex/health/release_promotion.py", "start_daily_attempt", 'fh = open(log, "a", encoding="utf-8")'):
         ("SINK", "stdout of the day's promotion run: promotion_runs/<day>.log"),
+    ("adaptive_apex/health/ruled_behaviour.py", "start_due_rerun", 'fh = open(log, "a", encoding="utf-8")'):
+        ("SINK", "stdout of the night's detached ruled-behaviour renewal (F256 / CL-944): "
+                 "data/health/ruled_behaviour/rerun.log, a log (L); its record goes through append_line"),
     ("scripts/daemon_manager.py", "start", 'fh = open(logpath, "a", encoding="utf-8")'):
         ("SINK", "the started daemon's stdout/stderr; the child owns the handle"),
     ("tools/close_queue.py", "start", 'with open(out, "ab") as sink:'):
