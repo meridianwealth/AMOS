@@ -410,6 +410,60 @@ end if the queue stays overloaded (section 7, H5). Not testable honestly before 
 and the capacity's cost on this machine is the unmeasured figure every option depends on. Step 2 for cycle 2 (sources
 on CPU contention in parallel test runs) and step 3 come next, in their own commits.
 
+## 9. Step 2, cycle 2 — graded sources on contention between concurrent jobs on one machine
+
+Fetched 2026-11-20 by a research leg, re-fetched by this session as raw text, and every quote below checked
+verbatim (all found; markup such as emphasis dropped, whitespace normalised). **The gap first:** no source read
+measures per-job wall time against the number of concurrent independent test or build jobs on one workstation,
+and none covers a step from two jobs to three. Any slowdown factor for D is therefore unsourced as well as
+unmeasured (section 8).
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A, single study (ICPE 2020; replication not checked) | Bulej et al., "Duet Benchmarking: Improving Measurement Accuracy in the Cloud", arXiv 2001.05811 | full text | trial design; co-run slowdown |
+| B (unreviewed preprint; academic, sells nothing; the scale has no closer slot) | Ranjan et al., "The Cost of Downgrading Build Systems: A Case Study of Kubernetes", arXiv 2510.20041v1, 2025 | full text | contrary: diminishing returns |
+| B (as above; venue unconfirmed) | Kalibera and Jones, "Quantifying Performance Changes with Effect Size Confidence Intervals", arXiv 2007.10899 | full text | trial analysis |
+| B (as above; venue unconfirmed) | Leitner and Cito, "Patterns in the Chaos", arXiv 1411.2429 | full text | contrary: blocking by hour |
+| B (Gunther sells capacity-planning books, training and USL tools) | Gunther, "A General Theory of Computational Scalability Based on Rational Functions", arXiv 0808.1431v2 | full text | fitting a curve |
+| B (as above) | Gunther, "How to Quantify Scalability", perfdynamics.com | full text | fitting a curve |
+| B (Microsoft sells Windows) | Microsoft Learn, "Dev Drive" | full text | Windows file-scan cost |
+| C (measured anecdote; sells nothing) | Dawson, "24-core CPU and I can't move my mouse", 2017 | full text | contrary: more parallel processes on Windows |
+| C (measured anecdote; sells nothing) | Szorc, "Surprisingly Slow", 2021 | full text | Windows per-process and per-file cost |
+
+**NOT USED** (not read in full text): Candido et al. ASE 2017; Kalibera and Jones ISMM 2013; Laaber et al. EMSE
+2019 (search summary only); Gunther et al., "Hadoop Superlinear Scalability" (403); Mytkowicz et al. ASPLOS 2009.
+
+**At D's contention: our workload is the kind that contends on Windows.** A close is many short Python processes
+and fresh worktree checkouts. Szorc: "On Windows, assume a new process will take 10-30ms to spawn", and of file
+closes, "These calls were often taking 1-10+ milliseconds to complete", because the close callback "triggers
+scanning of written data". Microsoft: "Antivirus filters, including both Microsoft Defender and 3rd-party
+antivirus filters, are attached to a Dev Drive by default." Dawson, against the expectation that more parallel processes run faster: "adding
+more cores to my workstation makes the UI less responsive. That is because Chrome's build system is smart enough to
+spawn more processes if you have more cores", and of the serialised step, "more cores can't help with that".
+Scope: these are per-operation costs and one large build, not a curve; they say a third close may slow the other
+two, and do not say by how much.
+
+**Contrary, diminishing returns.** Ranjan et al., one 16-core host: "the median build durations for Bazel are
+60.40, 24.19, 13.00, 9.46, and 9.13 minutes" across rising parallelism, and "a parallelism setting of 32 is likely
+to be excessive for both tools". Scope: parallelism inside one build, not independent jobs.
+
+**Co-running slows each job, and is also the best way to measure.** Duet: "the same workloads take longer when
+executed as A/A duet measurement" — two jobs together are each slower than alone — and co-running both arms means
+"any external interference on the virtual machine impacts both workloads simultaneously", though it "can introduce
+competition on the resources between the paired workloads". Scope: small cloud VMs; and our two arms are two
+concurrency LEVELS, which cannot run at once, so the duet design does not apply directly.
+
+**How small a trial can say anything.** Gunther's model is for "nonlinear statistical regression of performance
+data", and beyond its peak "the throughput becomes retrograde"; his own page wants "a sparse set of load
+measurements—at least half a dozen data points". A trial at two and three slots gives two points: a RATIO, not a
+curve. Kalibera and Jones give that ratio's form: "We propose to construct a confidence interval for the ratio of
+mean execution times", warning that "Such a wide interval would not be useful in practice, but this example has
+used only very small repetition counts", and "We do not address paired comparisons in this work". Leitner and Cito,
+contrary to blocking by hour: they were "not able to observe any strong indication that would support an impact of
+the time of the day or the day of the week", in public clouds and over "a relatively short period of time"; our
+host's load (standing loops, sessions' suites) is a different process, so blocking is kept as a precaution, not
+dropped on their evidence.
+
 ## Sources
 
 | Grade | Source | Used for |
