@@ -2632,6 +2632,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the claim route honours a waiting ALONE reservation and the commit route
     # does not: two owners of one rule disagree
     "CL-985": "K05",
+    # an ALONE cluster's door-only record claim is ALONE too: it waits on
+    # unrelated holders and reserves against every claim (found by A3 landing
+    # CL-981)
+    "CL-986": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
