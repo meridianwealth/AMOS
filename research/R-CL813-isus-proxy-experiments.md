@@ -218,8 +218,105 @@ lines are a priori (E), stated above.
 own index to about 0.1-0.3 points a year) and R-F57's bootstrap (D) agree
 that ISUS's gap to SPY is index-level. Whether the substitute experiments and
 the held-book measurement agree with them is unknown until the scored run,
-and is written in section 8.
+and is written in section 8. *Added after the run (2026-11-20):* they AGREE
+that the gap is the index (E1': the methodology leg carries 95%) and that a
+US-close series is right for co-movement (E4, the F47 sim and the asynchrony
+literature). They DISAGREE on the route as a SCORING series: R-F57 treated
+its own price noise as truth for P&L, and E2' measures that noise at about
+half of SPY-GBP's error.
 
-## 8. Results
+## 8. Step 1 results — each option broken on the stores (the scored run)
 
-(Written after the gate's scored run, in a separate commit.)
+*Run 2026-11-20 by `scripts/mc_cl813_isus_proxy_experiments.py` at blob
+`7f5d3d9d` (commit 2dac6365), `--run-on 2026-11-20 --live <live root>`. Record:
+`artifacts/mc_cl813_isus_proxy_experiments/run_2026-11-20.json`. Planted run
+GREEN: 9 of 9 plants alarmed, 0 of 9 twins. Seeds 7, 11 and 20261120; every
+figure below agrees across the three seeds within the spread shown. Joint
+days: 2,343 from 2016, 1,692 from 2020. Derived from data, the caches named
+in section 1.*
+
+**E1', which breaks (D), a US-listed Islamic proxy. BROKEN: (D) is not a live
+option.** Weekly, 2020 onward, 360 weeks. The MSCI-against-S&P methodology
+leg (ISUS − SPUS) carries **95.4%** of the tracking variance against SPY in
+GBP; the Shariah screen as such (SPUS − SPY) carries **4.6%**. Weekly TE to
+the route: SPY USD **13.7%**, SPY GBP **10.0%**, SPUS GBP **10.8%**, HLAL GBP
+**9.6%**. The line was under half of SPY-GBP's (5.0%); no candidate is near
+it. Calendar-year GBP return, route against SPY GBP, SPUS GBP and HLAL GBP:
+2020 **2.4%** against 12.7%, 19.2% and 18.8%; 2024 **11.2%** against 27.1%,
+28.7% and 18.7%; 2025 8.4% against 9.3%, 11.2% and 9.9%. The gap is MSCI's
+index itself. The issuer's own factsheet (section 7, B) agrees: the fund
+tracks that index to within 0.1-0.3 points.
+
+**E2', which breaks (C), the route. OVER ITS LINE: the route carries
+material transient noise of its own.** Transient noise sd of ISUS.LSE against
+SPY in GBP: **0.638%** a day (identical across seeds, as a deterministic
+fit). That is above the estimator's measured resolution floor of about 0.3%.
+Noise of that size moves the route's own score by a median of **0.70 / 0.37
+/ 0.26 / 0.21** at 20 / 60 / 120 / 250 bars (seed 7; the others within
+0.03). SPY GBP's median error against the route at 60 bars, re-measured, is
+**0.64-0.71** (block, both periods). The line was a third of that, about
+0.22. The route's noise error is **0.37, more than half**. The line is
+crossed at every horizon (at 250 bars, 0.21 against 0.33).
+
+**What this does and does not say** — it is the pre-registered line, and it
+is read as written. It does NOT say SPY is closer to what the account earns:
+the account earns the route's price, transient noise included, and E2'
+cannot separate the premium from the London-New York clock (section 6 calls
+it an upper bound). What it does say: a daily Sharpe on the route, over a
+T1-length window, is roughly half noise relative to its own fair-value path.
+A switch to the route alone therefore swaps one error of about 0.65 for a
+smaller one of about 0.37. It does not remove the error. A refined option
+must be broken in its own right (section 9).
+
+**E3, which breaks (E), a coarser scorer standing in for the switch. BROKEN,
+and structurally.** At 120 and 250 days, SPY-GBP's sign disagreement with the
+route is **the same** under daily, weekly and monthly sampling (block, seed
+7: 12.7% / 12.7% / 12.75% at 120 and 9.75% / 9.75% / 9.5% at 250; contiguous
+calendar windows: 11.95% / 11.95% / 11.95% and 6.3% / 6.3% / 6.3%). Every
+seed and both periods read the same. The reason is arithmetic, not sampling.
+The sign of a Sharpe ratio is the sign of the window's mean return, which
+is the window's total log return whatever the sampling. A coarser scorer
+cannot change a sign verdict. It can only change the magnitude, and it makes
+the magnitude WORSE: the median error at 60 days rises from 0.64 daily to
+0.71 weekly and 2.0 monthly. The line was "half or less"; the measured ratio
+is 1.0.
+
+**The re-measured break of (A) and (B)**, R-F57's bootstrap repeated, not
+carried. Sign disagreement with the route, daily, block, 2016 onward:
+SPY USD **19-22%** at 60 days, **13-15%** at 250; SPY GBP **12-15%** at 60,
+**9-10%** at 250. Contiguous calendar windows at 250 days: SPY USD 13-16%,
+SPY GBP **6.3-8.2%**. From 2020, HLAL GBP is the lowest at 250 contiguous
+days (4.4-5.4%), and SPY GBP reads 7.3-8.6%. R-F57's figures hold.
+
+**E4, which breaks (F) against (G), the held book's co-movement series. OVER
+ITS LINE for (F): the series choice matters, and the Epps signature is on
+the real members.** Lower-tail correlation, route minus SPY USD, per member:
+S-BG-0238 (AMD) **−0.327**, S-BG-0239 (AMD) −0.078, S-BG-7685 (CHFZAR) −0.062,
+S-BG-11265 (CHRW) +0.064, S-BG-14325 (MCK) **−0.177**. Two members are
+beyond the 0.10 line. The Epps signature: against the route, the daily
+Pearson sits BELOW the weekly for four of five members (0238 0.171 / 0.221,
+0239 0.239 / 0.305, 11265 0.151 / 0.267, 14325 0.130 / 0.205). Against SPY
+USD the daily sits at or above the weekly for the same four (0.244 / 0.250,
+0.390 / 0.359, 0.335 / 0.281, 0.288 / 0.244). AMD is 4.93% of ISUS, and
+still the AMD member reads 0.096 tail correlation on the route against 0.423
+on SPY: the London close hides a co-movement that is real. SPY USD against
+SPY GBP stays inside 0.06 for every member, so currency is not what moves
+the book's input; the clock is.
+**A second effect, found and not pre-registered:** the SHIPPED reporter
+(`tail_correlations`, R-CL-25) declares the pair UNMEASURED for 4 of 5
+members on the route, against 3 of 5 on SPY USD. S-BG-14325's pair is
+REPORTED at 0.786 on SPY USD and UNMEASURED on the route. Under (F), g4
+would lose measured pairs as well as read lower ones.
+So (G) holds on the real members: the book's co-movement input should stay
+on a US-close series whatever T1 scores on. That is F47's synthetic finding
+(ASYNC-MEMBER), now measured on the stores.
+
+**What is left standing after step 1:** (A) is broken by R-F57 and here
+(about one window in five has the wrong sign). (B) is the best of the US-close
+series on sign and still disagrees with the route 6-15% of the time. (C) is
+broken in part by E2', since its own daily score is about half transient
+noise. (D) and (E) are broken. For the held book, (G) stands and (F) is
+broken. Section 9 (step 2, research at each break) and section 10 (step 3,
+the refined options and the recommendation) follow in their own commits. Any
+option that step 3 adds goes back through step 1 on the stores, in its own
+commit, before step 4.

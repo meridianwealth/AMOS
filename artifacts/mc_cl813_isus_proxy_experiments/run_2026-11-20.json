@@ -1,0 +1,2744 @@
+{
+ "verdict": "MC CL813 ISUS-PROXY-EXPERIMENTS planted GREEN: 9 of 9 plants alarmed, 0 of 9 twins",
+ "ok": true,
+ "seeds": [
+  7,
+  11,
+  20261120
+ ],
+ "run_on": "2026-11-20",
+ "planted": [
+  {
+   "seed": 7,
+   "arm": "NOISY-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "noise_sd": 0.00773
+   }
+  },
+  {
+   "seed": 7,
+   "arm": "NOISY-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "noise_sd": 0.0
+   }
+  },
+  {
+   "seed": 7,
+   "arm": "ASYNC-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "daily": 0.552,
+    "weekly": 0.855
+   }
+  },
+  {
+   "seed": 7,
+   "arm": "ASYNC-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "daily": 0.875,
+    "weekly": 0.902
+   }
+  },
+  {
+   "seed": 7,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "weekly_te": 0.0879
+   }
+  },
+  {
+   "seed": 7,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "weekly_te": 0.0098
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "NOISY-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "noise_sd": 0.00817
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "NOISY-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "noise_sd": 0.00207
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "ASYNC-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "daily": 0.542,
+    "weekly": 0.793
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "ASYNC-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "daily": 0.859,
+    "weekly": 0.858
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "weekly_te": 0.0917
+   }
+  },
+  {
+   "seed": 11,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "weekly_te": 0.0102
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "NOISY-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "noise_sd": 0.0075
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "NOISY-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "noise_sd": 0.0
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "ASYNC-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "daily": 0.553,
+    "weekly": 0.794
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "ASYNC-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "daily": 0.868,
+    "weekly": 0.85
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "plant",
+   "alarmed": true,
+   "detail": {
+    "weekly_te": 0.0969
+   }
+  },
+  {
+   "seed": 20261120,
+   "arm": "OFF-INDEX-ROUTE",
+   "world": "twin",
+   "alarmed": false,
+   "detail": {
+    "weekly_te": 0.0108
+   }
+  }
+ ],
+ "E1p": {
+  "since": "2020-01-01",
+  "weeks": 360,
+  "share_methodology_isus_minus_spus": 0.954,
+  "share_screen_spus_minus_spy": 0.046,
+  "weekly_te_to_route": {
+   "SPY USD": 0.1371,
+   "SPY GBP": 0.1,
+   "SPUS GBP": 0.1077,
+   "HLAL GBP": 0.0955
+  },
+  "calendar_year_gbp": {
+   "2020": {
+    "route": 0.0236,
+    "SPY USD": 0.1724,
+    "SPY GBP": 0.1269,
+    "SPUS GBP": 0.1919,
+    "HLAL GBP": 0.1875
+   },
+   "2024": {
+    "route": 0.1117,
+    "SPY USD": 0.2489,
+    "SPY GBP": 0.2706,
+    "SPUS GBP": 0.2869,
+    "HLAL GBP": 0.1873
+   },
+   "2025": {
+    "route": 0.0835,
+    "SPY USD": 0.1772,
+    "SPY GBP": 0.0932,
+    "SPUS GBP": 0.1123,
+    "HLAL GBP": 0.0986
+   }
+  }
+ },
+ "E2p": {
+  "7": {
+   "since": "2016-01-01",
+   "n_days": 2343,
+   "noise_sd": 0.00638,
+   "intercept_a": 8.150215400324542e-05,
+   "slope_b": 1.3776901653009293e-05,
+   "windows": {
+    "20": {
+     "median_abs_err": 0.703,
+     "p90_abs_err": 2.054
+    },
+    "60": {
+     "median_abs_err": 0.371,
+     "p90_abs_err": 1.027
+    },
+    "120": {
+     "median_abs_err": 0.257,
+     "p90_abs_err": 0.73
+    },
+    "250": {
+     "median_abs_err": 0.227,
+     "p90_abs_err": 0.546
+    }
+   }
+  },
+  "11": {
+   "since": "2016-01-01",
+   "n_days": 2343,
+   "noise_sd": 0.00638,
+   "intercept_a": 8.150215400324542e-05,
+   "slope_b": 1.3776901653009293e-05,
+   "windows": {
+    "20": {
+     "median_abs_err": 0.688,
+     "p90_abs_err": 2.168
+    },
+    "60": {
+     "median_abs_err": 0.365,
+     "p90_abs_err": 1.087
+    },
+    "120": {
+     "median_abs_err": 0.286,
+     "p90_abs_err": 0.772
+    },
+    "250": {
+     "median_abs_err": 0.211,
+     "p90_abs_err": 0.526
+    }
+   }
+  },
+  "20261120": {
+   "since": "2016-01-01",
+   "n_days": 2343,
+   "noise_sd": 0.00638,
+   "intercept_a": 8.150215400324542e-05,
+   "slope_b": 1.3776901653009293e-05,
+   "windows": {
+    "20": {
+     "median_abs_err": 0.692,
+     "p90_abs_err": 2.257
+    },
+    "60": {
+     "median_abs_err": 0.366,
+     "p90_abs_err": 1.035
+    },
+    "120": {
+     "median_abs_err": 0.262,
+     "p90_abs_err": 0.738
+    },
+    "250": {
+     "median_abs_err": 0.208,
+     "p90_abs_err": 0.54
+    }
+   }
+  }
+ },
+ "E3": {
+  "7": [
+   {
+    "since": "2016-01-01",
+    "n_days": 2343,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.002,
+        "sign_disagrees": 0.191,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.637,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.141,
+        "sign_disagrees": 0.191,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.706,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 3.156,
+        "sign_disagrees": 0.2155,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.007,
+        "sign_disagrees": 0.1355,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.71,
+        "sign_disagrees": 0.1915,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.479,
+        "sign_disagrees": 0.127,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.798,
+        "sign_disagrees": 0.1915,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.532,
+        "sign_disagrees": 0.127,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.041,
+        "sign_disagrees": 0.1925,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.702,
+        "sign_disagrees": 0.1275,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.496,
+        "sign_disagrees": 0.1435,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.329,
+        "sign_disagrees": 0.0975,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.531,
+        "sign_disagrees": 0.1435,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.38,
+        "sign_disagrees": 0.0975,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.619,
+        "sign_disagrees": 0.1455,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.433,
+        "sign_disagrees": 0.095,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.087,
+        "sign_disagrees": 0.192,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.536,
+        "sign_disagrees": 0.1145,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.036,
+        "sign_disagrees": 0.192,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.53,
+        "sign_disagrees": 0.1145,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.036,
+        "sign_disagrees": 0.192,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.614,
+        "sign_disagrees": 0.1145,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.653,
+        "sign_disagrees": 0.164,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.422,
+        "sign_disagrees": 0.1195,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.661,
+        "sign_disagrees": 0.164,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.414,
+        "sign_disagrees": 0.1195,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.726,
+        "sign_disagrees": 0.164,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.481,
+        "sign_disagrees": 0.1195,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.508,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.348,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.483,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.36,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.53,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.379,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   },
+   {
+    "since": "2020-01-01",
+    "n_days": 1692,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.937,
+        "sign_disagrees": 0.184,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.684,
+        "sign_disagrees": 0.134,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.734,
+        "sign_disagrees": 0.142,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.611,
+        "sign_disagrees": 0.12,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.096,
+        "sign_disagrees": 0.184,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.804,
+        "sign_disagrees": 0.134,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.843,
+        "sign_disagrees": 0.142,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.726,
+        "sign_disagrees": 0.12,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 2.848,
+        "sign_disagrees": 0.218,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.118,
+        "sign_disagrees": 0.158,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 2.318,
+        "sign_disagrees": 0.1765,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 2.011,
+        "sign_disagrees": 0.1475,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.624,
+        "sign_disagrees": 0.189,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.465,
+        "sign_disagrees": 0.137,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.487,
+        "sign_disagrees": 0.1445,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.44,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.708,
+        "sign_disagrees": 0.189,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.536,
+        "sign_disagrees": 0.137,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.561,
+        "sign_disagrees": 0.1445,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.497,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.955,
+        "sign_disagrees": 0.2005,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.719,
+        "sign_disagrees": 0.158,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.763,
+        "sign_disagrees": 0.167,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.656,
+        "sign_disagrees": 0.143,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.471,
+        "sign_disagrees": 0.1535,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.337,
+        "sign_disagrees": 0.099,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.346,
+        "sign_disagrees": 0.1135,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.3,
+        "sign_disagrees": 0.0975,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.526,
+        "sign_disagrees": 0.1535,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.378,
+        "sign_disagrees": 0.099,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.404,
+        "sign_disagrees": 0.1135,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.335,
+        "sign_disagrees": 0.0975,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.585,
+        "sign_disagrees": 0.1555,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.439,
+        "sign_disagrees": 0.1055,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.486,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.397,
+        "sign_disagrees": 0.0945,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.016,
+        "sign_disagrees": 0.1875,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.58,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.64,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.488,
+        "sign_disagrees": 0.113,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.024,
+        "sign_disagrees": 0.1875,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.613,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.622,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.602,
+        "sign_disagrees": 0.113,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.063,
+        "sign_disagrees": 0.1875,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.724,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.715,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.672,
+        "sign_disagrees": 0.113,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.666,
+        "sign_disagrees": 0.1915,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.349,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.462,
+        "sign_disagrees": 0.1375,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.288,
+        "sign_disagrees": 0.108,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.685,
+        "sign_disagrees": 0.1915,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.409,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.494,
+        "sign_disagrees": 0.1375,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.355,
+        "sign_disagrees": 0.108,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.791,
+        "sign_disagrees": 0.1915,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.481,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.538,
+        "sign_disagrees": 0.1375,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.371,
+        "sign_disagrees": 0.108,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.577,
+        "sign_disagrees": 0.18,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.342,
+        "sign_disagrees": 0.073,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.293,
+        "sign_disagrees": 0.065,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.192,
+        "sign_disagrees": 0.0435,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.573,
+        "sign_disagrees": 0.18,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.374,
+        "sign_disagrees": 0.073,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.359,
+        "sign_disagrees": 0.065,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.241,
+        "sign_disagrees": 0.0435,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.658,
+        "sign_disagrees": 0.18,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.396,
+        "sign_disagrees": 0.073,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.36,
+        "sign_disagrees": 0.065,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.263,
+        "sign_disagrees": 0.0435,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   }
+  ],
+  "11": [
+   {
+    "since": "2016-01-01",
+    "n_days": 2343,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.057,
+        "sign_disagrees": 0.2205,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.662,
+        "sign_disagrees": 0.15,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.164,
+        "sign_disagrees": 0.2205,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.769,
+        "sign_disagrees": 0.15,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 2.897,
+        "sign_disagrees": 0.224,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.101,
+        "sign_disagrees": 0.1505,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.731,
+        "sign_disagrees": 0.183,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.47,
+        "sign_disagrees": 0.114,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.778,
+        "sign_disagrees": 0.183,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.529,
+        "sign_disagrees": 0.114,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.06,
+        "sign_disagrees": 0.1885,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.704,
+        "sign_disagrees": 0.1245,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.491,
+        "sign_disagrees": 0.1505,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.334,
+        "sign_disagrees": 0.099,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.529,
+        "sign_disagrees": 0.1505,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.39,
+        "sign_disagrees": 0.099,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.599,
+        "sign_disagrees": 0.145,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.431,
+        "sign_disagrees": 0.1,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.162,
+        "sign_disagrees": 0.2055,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.576,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.084,
+        "sign_disagrees": 0.2055,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.562,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.08,
+        "sign_disagrees": 0.2055,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.663,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.637,
+        "sign_disagrees": 0.1685,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.405,
+        "sign_disagrees": 0.11,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.634,
+        "sign_disagrees": 0.1685,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.369,
+        "sign_disagrees": 0.11,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.725,
+        "sign_disagrees": 0.1685,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.476,
+        "sign_disagrees": 0.11,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.522,
+        "sign_disagrees": 0.1645,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.349,
+        "sign_disagrees": 0.082,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.488,
+        "sign_disagrees": 0.1645,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.369,
+        "sign_disagrees": 0.082,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.558,
+        "sign_disagrees": 0.1645,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.386,
+        "sign_disagrees": 0.082,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   },
+   {
+    "since": "2020-01-01",
+    "n_days": 1692,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.946,
+        "sign_disagrees": 0.203,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.668,
+        "sign_disagrees": 0.138,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.746,
+        "sign_disagrees": 0.148,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.641,
+        "sign_disagrees": 0.125,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.096,
+        "sign_disagrees": 0.203,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.797,
+        "sign_disagrees": 0.138,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.866,
+        "sign_disagrees": 0.148,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.744,
+        "sign_disagrees": 0.125,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 2.894,
+        "sign_disagrees": 0.215,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.182,
+        "sign_disagrees": 0.162,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 2.401,
+        "sign_disagrees": 0.173,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 2.016,
+        "sign_disagrees": 0.1435,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.689,
+        "sign_disagrees": 0.186,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.487,
+        "sign_disagrees": 0.138,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.538,
+        "sign_disagrees": 0.146,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.461,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.769,
+        "sign_disagrees": 0.186,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.545,
+        "sign_disagrees": 0.138,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.597,
+        "sign_disagrees": 0.146,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.495,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.993,
+        "sign_disagrees": 0.187,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.729,
+        "sign_disagrees": 0.1365,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.818,
+        "sign_disagrees": 0.147,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.644,
+        "sign_disagrees": 0.123,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.462,
+        "sign_disagrees": 0.1535,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.322,
+        "sign_disagrees": 0.104,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.348,
+        "sign_disagrees": 0.112,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.304,
+        "sign_disagrees": 0.095,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.502,
+        "sign_disagrees": 0.1535,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.353,
+        "sign_disagrees": 0.104,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.393,
+        "sign_disagrees": 0.112,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.335,
+        "sign_disagrees": 0.095,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.585,
+        "sign_disagrees": 0.156,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.422,
+        "sign_disagrees": 0.104,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.45,
+        "sign_disagrees": 0.1165,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.39,
+        "sign_disagrees": 0.096,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.02,
+        "sign_disagrees": 0.181,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.548,
+        "sign_disagrees": 0.1205,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.615,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.485,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.988,
+        "sign_disagrees": 0.181,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.575,
+        "sign_disagrees": 0.1205,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.592,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.579,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.068,
+        "sign_disagrees": 0.181,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.693,
+        "sign_disagrees": 0.1205,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.702,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.672,
+        "sign_disagrees": 0.115,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.657,
+        "sign_disagrees": 0.183,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.348,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.472,
+        "sign_disagrees": 0.149,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.291,
+        "sign_disagrees": 0.1185,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.672,
+        "sign_disagrees": 0.183,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.413,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.526,
+        "sign_disagrees": 0.149,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.358,
+        "sign_disagrees": 0.1185,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.767,
+        "sign_disagrees": 0.183,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.481,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.554,
+        "sign_disagrees": 0.149,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.379,
+        "sign_disagrees": 0.1185,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.581,
+        "sign_disagrees": 0.194,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.327,
+        "sign_disagrees": 0.0855,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.292,
+        "sign_disagrees": 0.0735,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.201,
+        "sign_disagrees": 0.054,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.575,
+        "sign_disagrees": 0.194,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.363,
+        "sign_disagrees": 0.0855,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.358,
+        "sign_disagrees": 0.0735,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.259,
+        "sign_disagrees": 0.054,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.671,
+        "sign_disagrees": 0.194,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.38,
+        "sign_disagrees": 0.0855,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.372,
+        "sign_disagrees": 0.0735,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.276,
+        "sign_disagrees": 0.054,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   }
+  ],
+  "20261120": [
+   {
+    "since": "2016-01-01",
+    "n_days": 2343,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.027,
+        "sign_disagrees": 0.194,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.653,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.177,
+        "sign_disagrees": 0.194,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.749,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 3.188,
+        "sign_disagrees": 0.222,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.128,
+        "sign_disagrees": 0.143,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.714,
+        "sign_disagrees": 0.2,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.459,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.784,
+        "sign_disagrees": 0.2,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.506,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.019,
+        "sign_disagrees": 0.1965,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.672,
+        "sign_disagrees": 0.1365,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.494,
+        "sign_disagrees": 0.1305,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.33,
+        "sign_disagrees": 0.0925,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.546,
+        "sign_disagrees": 0.1305,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.376,
+        "sign_disagrees": 0.0925,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.638,
+        "sign_disagrees": 0.144,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.437,
+        "sign_disagrees": 0.0925,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.128,
+        "sign_disagrees": 0.2,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.57,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.06,
+        "sign_disagrees": 0.2,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.57,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.102,
+        "sign_disagrees": 0.2,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.646,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.662,
+        "sign_disagrees": 0.168,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.403,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.64,
+        "sign_disagrees": 0.168,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.381,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.738,
+        "sign_disagrees": 0.168,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.486,
+        "sign_disagrees": 0.1255,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.507,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.344,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.482,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.361,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.539,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.387,
+        "sign_disagrees": 0.063,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   },
+   {
+    "since": "2020-01-01",
+    "n_days": 1692,
+    "draws": 2000,
+    "block": 10,
+    "block_bootstrap": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.991,
+        "sign_disagrees": 0.2105,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.712,
+        "sign_disagrees": 0.149,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.752,
+        "sign_disagrees": 0.1545,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.653,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 1.139,
+        "sign_disagrees": 0.2105,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.796,
+        "sign_disagrees": 0.149,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.878,
+        "sign_disagrees": 0.1545,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.744,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 2.846,
+        "sign_disagrees": 0.208,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 2.236,
+        "sign_disagrees": 0.146,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 2.318,
+        "sign_disagrees": 0.1535,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 2.093,
+        "sign_disagrees": 0.134,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.679,
+        "sign_disagrees": 0.186,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.499,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.516,
+        "sign_disagrees": 0.152,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.455,
+        "sign_disagrees": 0.127,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.768,
+        "sign_disagrees": 0.186,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.558,
+        "sign_disagrees": 0.14,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.588,
+        "sign_disagrees": 0.152,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.505,
+        "sign_disagrees": 0.127,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.963,
+        "sign_disagrees": 0.173,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.717,
+        "sign_disagrees": 0.131,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.739,
+        "sign_disagrees": 0.1425,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.607,
+        "sign_disagrees": 0.122,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.439,
+        "sign_disagrees": 0.172,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.329,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.346,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.297,
+        "sign_disagrees": 0.114,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.487,
+        "sign_disagrees": 0.172,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.372,
+        "sign_disagrees": 0.1215,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.392,
+        "sign_disagrees": 0.129,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.335,
+        "sign_disagrees": 0.114,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.567,
+        "sign_disagrees": 0.172,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.429,
+        "sign_disagrees": 0.13,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.448,
+        "sign_disagrees": 0.1365,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.386,
+        "sign_disagrees": 0.123,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    },
+    "contiguous_calendar": {
+     "60": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 1.02,
+        "sign_disagrees": 0.1935,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.527,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.62,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.467,
+        "sign_disagrees": 0.102,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.983,
+        "sign_disagrees": 0.1935,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.563,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.578,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.567,
+        "sign_disagrees": 0.102,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 1.059,
+        "sign_disagrees": 0.1935,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.675,
+        "sign_disagrees": 0.1175,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.678,
+        "sign_disagrees": 0.1285,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.639,
+        "sign_disagrees": 0.102,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "120": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.651,
+        "sign_disagrees": 0.1995,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.359,
+        "sign_disagrees": 0.1335,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.475,
+        "sign_disagrees": 0.156,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.299,
+        "sign_disagrees": 0.1165,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.676,
+        "sign_disagrees": 0.1995,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.42,
+        "sign_disagrees": 0.1335,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.503,
+        "sign_disagrees": 0.156,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.355,
+        "sign_disagrees": 0.1165,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.817,
+        "sign_disagrees": 0.1995,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.507,
+        "sign_disagrees": 0.1335,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.561,
+        "sign_disagrees": 0.156,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.388,
+        "sign_disagrees": 0.1165,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     },
+     "250": {
+      "daily": {
+       "SPY USD": {
+        "median_abs_err": 0.581,
+        "sign_disagrees": 0.203,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.326,
+        "sign_disagrees": 0.079,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.286,
+        "sign_disagrees": 0.0675,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.192,
+        "sign_disagrees": 0.045,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "weekly": {
+       "SPY USD": {
+        "median_abs_err": 0.575,
+        "sign_disagrees": 0.203,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.361,
+        "sign_disagrees": 0.079,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.353,
+        "sign_disagrees": 0.0675,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.238,
+        "sign_disagrees": 0.045,
+        "n": 2000,
+        "undefined": 0
+       }
+      },
+      "monthly": {
+       "SPY USD": {
+        "median_abs_err": 0.684,
+        "sign_disagrees": 0.203,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPY GBP": {
+        "median_abs_err": 0.377,
+        "sign_disagrees": 0.079,
+        "n": 2000,
+        "undefined": 0
+       },
+       "SPUS GBP": {
+        "median_abs_err": 0.36,
+        "sign_disagrees": 0.0675,
+        "n": 2000,
+        "undefined": 0
+       },
+       "HLAL GBP": {
+        "median_abs_err": 0.257,
+        "sign_disagrees": 0.045,
+        "n": 2000,
+        "undefined": 0
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "E4": {
+  "members": [
+   "S-BG-0238",
+   "S-BG-0239",
+   "S-BG-7685",
+   "S-BG-11265",
+   "S-BG-14325"
+  ],
+  "isus_excluded_because": "negative score is not a weight (judge.py)",
+  "per_member": {
+   "S-BG-0238": {
+    "weight": 0.6303883824846639,
+    "SPY USD": {
+     "n_days": 2343,
+     "daily_pearson": 0.244,
+     "weekly_pearson": 0.25,
+     "tail_corr": 0.423,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "SPY GBP": {
+     "n_days": 2343,
+     "daily_pearson": 0.203,
+     "weekly_pearson": 0.206,
+     "tail_corr": 0.381,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "route": {
+     "n_days": 2343,
+     "daily_pearson": 0.171,
+     "weekly_pearson": 0.221,
+     "tail_corr": 0.096,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "tail_gap_route_minus_spy_usd": -0.327
+   },
+   "S-BG-0239": {
+    "weight": 0.03016937130227089,
+    "SPY USD": {
+     "n_days": 2343,
+     "daily_pearson": 0.39,
+     "weekly_pearson": 0.359,
+     "tail_corr": 0.48,
+     "tail_reported": 0.4799829646131986,
+     "tail_unmeasured": false
+    },
+    "SPY GBP": {
+     "n_days": 2343,
+     "daily_pearson": 0.344,
+     "weekly_pearson": 0.271,
+     "tail_corr": 0.519,
+     "tail_reported": 0.5189628651674542,
+     "tail_unmeasured": false
+    },
+    "route": {
+     "n_days": 2343,
+     "daily_pearson": 0.239,
+     "weekly_pearson": 0.305,
+     "tail_corr": 0.402,
+     "tail_reported": 0.40190491006812373,
+     "tail_unmeasured": false
+    },
+    "tail_gap_route_minus_spy_usd": -0.078
+   },
+   "S-BG-7685": {
+    "weight": 1.7701737810235099,
+    "SPY USD": {
+     "n_days": 2343,
+     "daily_pearson": -0.043,
+     "weekly_pearson": -0.145,
+     "tail_corr": 0.168,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "SPY GBP": {
+     "n_days": 2343,
+     "daily_pearson": -0.039,
+     "weekly_pearson": -0.1,
+     "tail_corr": 0.212,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "route": {
+     "n_days": 2343,
+     "daily_pearson": -0.057,
+     "weekly_pearson": -0.143,
+     "tail_corr": 0.106,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "tail_gap_route_minus_spy_usd": -0.062
+   },
+   "S-BG-11265": {
+    "weight": 0.2475121899939941,
+    "SPY USD": {
+     "n_days": 2343,
+     "daily_pearson": 0.335,
+     "weekly_pearson": 0.281,
+     "tail_corr": 0.309,
+     "tail_reported": 0.3094302517074923,
+     "tail_unmeasured": false
+    },
+    "SPY GBP": {
+     "n_days": 2343,
+     "daily_pearson": 0.308,
+     "weekly_pearson": 0.272,
+     "tail_corr": 0.252,
+     "tail_reported": 0.25229654936606266,
+     "tail_unmeasured": false
+    },
+    "route": {
+     "n_days": 2343,
+     "daily_pearson": 0.151,
+     "weekly_pearson": 0.267,
+     "tail_corr": 0.373,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "tail_gap_route_minus_spy_usd": 0.064
+   },
+   "S-BG-14325": {
+    "weight": 2.672017420579881,
+    "SPY USD": {
+     "n_days": 2343,
+     "daily_pearson": 0.288,
+     "weekly_pearson": 0.244,
+     "tail_corr": 0.786,
+     "tail_reported": 0.7860987072129558,
+     "tail_unmeasured": false
+    },
+    "SPY GBP": {
+     "n_days": 2343,
+     "daily_pearson": 0.281,
+     "weekly_pearson": 0.244,
+     "tail_corr": 0.746,
+     "tail_reported": 0.7464959992469815,
+     "tail_unmeasured": false
+    },
+    "route": {
+     "n_days": 2343,
+     "daily_pearson": 0.13,
+     "weekly_pearson": 0.205,
+     "tail_corr": 0.609,
+     "tail_reported": null,
+     "tail_unmeasured": true
+    },
+    "tail_gap_route_minus_spy_usd": -0.177
+   }
+  }
+ }
+}
