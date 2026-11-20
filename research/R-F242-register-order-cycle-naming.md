@@ -133,3 +133,23 @@ The order test needs only one pair out of order to go red. The mechanism finds E
 ## Still open in CL-902
 
 The order rule. Measured earlier this day at tree 01dca984 and vault cf6447e (276 rows, 48 live; to be re-measured in the four-step note, since the register has moved): five live rows open with a not-blocked literal and name a live row (Y07, L04, L09, L14, L28). Three options go to Hussain, each to be broken on the live register in its own commit: A, a named live row holds a row whatever its literal says; B, a cell that opens with a not-blocked literal declares no blocker; C, a register-format rule for how a cell DECLARES a blocker as against mentioning a row.
+
+## CL-928, built the same day: a one-digit `Seq` handle
+
+**Route.** `tools/register_order.py`: *"_SEQ_RE = re.compile(r"\b([A-Z]{1,3}\d{2,3}[a-z]?)\b")"*. Step 1 (our data) answered: three rows of the live register carry a one-digit handle, D9 (live), H2 (live), Z3 (settled), and the pattern cannot read them.
+
+**Differential.** (a) The pattern is too narrow: widen it. (b) The register should not carry one-digit handles: renumber them. (b) is refused by the tool's own docstring, *"`Seq` never moves"*, because the handles are cited elsewhere. (a) is the gap.
+
+**Gap.** Missing: any way for a cell to declare a one-digit row as its blocker. Today a cell that waits on D9, H2 or Z3 by its handle declares nothing; the row is ordered as if free, `--freed` cannot report it, and a cycle through it is not named.
+
+**Classification.** Inside delegation. No new number in a decision path; the rule "a token counts only when it IS a row's Seq" is unchanged.
+
+**Pre-mortem.** A one-digit word that is not a row (R1, S6, G1) is read as a blocker. It is not: `blockers_of` keeps a token only when it is in `by_seq`, pinned by `test_TWIN_a_one_digit_word_that_is_NO_row_declares_nothing`. A one-digit row named in prose as a mention becomes an edge: true, and the same question as R-CL902-2.
+
+**Measured on this tree** (vault ba9643d3-era working copy, 276 rows), the pattern widened: 2 new declared edges, D9 and G39 to Z3, both to a SETTLED row, so 0 new live edges, 0 Order cells move, no cycle. `--check` reads OK on the built tool.
+
+**Simulation.** None: no figure, threshold or policy moves.
+
+**Proof.** `tests/test_register_order_seq_handles.py`, 9 tests: 5 failed on HEAD (the plants, including a row planted on a COPY of the live bytes to wait on a live one-digit row) and 4 passed (the twins, including the same live-bytes cell naming no row); all 9 pass on the fix. Focused set: 133 collected, 132 passed, 1 skipped.
+
+**Agreement:** the store (three rows the pattern cannot read) and the code (the pattern's two-digit floor) agree; nothing disagrees. The same pattern in `adaptive_apex/alerts/rulings.py` is a different mechanism (it never checks a token is a row) and is logged as CL-933, not fixed here.

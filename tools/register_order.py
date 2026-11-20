@@ -116,8 +116,13 @@ DEFAULT_REGISTER = vault_file("05-build", "open-items.md")   # F100: the one res
 ORDER_COL = "Order"
 DONE = "DONE"
 
-#: A Seq handle (`G09`, `I21`, `X18`) or a qualified id (`CP-FABRIC-COST`).
-_SEQ_RE = re.compile(r"\b([A-Z]{1,3}\d{2,3}[a-z]?)\b")
+#: A Seq handle (`G09`, `I21`, `X18`, and the one-digit `D9`, `H2`, `Z3`) or
+#: a qualified id (`CP-FABRIC-COST`). One to three digits (F242 / CL-928,
+#: 2026-11-20): the pattern read two or three, so a cell waiting on D9, H2 or
+#: Z3 by its handle declared nothing. A token counts only when it IS a row's
+#: Seq (`blockers_of` checks `by_seq`), so a one-digit word that names no row
+#: (R1, S6, G1) still declares nothing.
+_SEQ_RE = re.compile(r"\b([A-Z]{1,3}\d{1,3}[a-z]?)\b")
 _ID_RE = re.compile(r"\b([A-Z]{2,}-[A-Z0-9\-]+)\b")
 
 
