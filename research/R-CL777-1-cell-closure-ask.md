@@ -175,3 +175,53 @@ A plant reading GREEN: the gate has no power on that invariant, said in the resu
 cannot show that closing is better than leaving owed, which rests on steps 1 to 3. The figures inherit the provisional
 cost door (R-CL577-2) and each benched rule's own thin sample (6 to 12 trades a pair at fx 1h). A reopen line fires on
 the registry's figure for one reference instrument a market, so a cheaper tier on another instrument is not seen.
+
+## Results against the pre-registration at 3ae47044
+
+Order on the record: steps 1 to 3 at bf616cc9, 21e6150f and 171bd399; the pre-registration at 3ae47044; the gate alone
+at 1c28b7bd, unrun and not edited since; the reader built after it; this commit carries the reader, its tests, the
+register's figures and the results.
+
+**Simulation, `scripts/mc_cl777_closure_reopen.py`** (records `closure_reopen_gate_seed*.json` beside the census).
+GREEN, 5 of 5, on fixed seeds 20261120 and 777 and fresh 739940.
+- J1: 2,000 drawn rules, the reading at r / R is 1.0 to within 4.4e-16.
+- J2, measured on this tree from the committed bench records: crypto 4h figure 61.1 reads 0.9993 and 1.0010 a tenth of a
+  bp above; crypto 8h 74.5 reads 0.9995 and 1.0009; fx 1h and 15m 7.4 read 0.990 and 1.003; fx 4h 9.8 reads 0.995 and
+  1.005. Each figure is the flip point, floored.
+- J3: 2,000 drawn registries, 0 wrong. J4: at 12.4 and 180.0 nothing is due. J5: all five wave 4 cells carry a figure,
+  and `unread_closures` names exactly the four equity cells, whose closure reopens on a measured spread (CL-286).
+- Plants, all RED: `never` (J3), `always` (J3, J4), `wrongmarket` (J3, and J4 as well, which the pre-registration did
+  not predict: the fx round trip of 12.4 sits under both crypto figures), `sqrt` (J2), `nofigure` (J5, and J2).
+
+**Built as pre-registered.** `ClosedCell.reopen_under_bps`, `rule_programme.reopen_due` and `unread_closures`;
+`tools/rule_programme.py owed` reads the registry's round trip for each market's cost reference and prints a due closure
+as a REOPEN line, and an unpriced market as UNREAD; the register carries the figures (crypto 4h 61.1, 8h 74.5; fx 15m and
+1h 7.4; fx 4h 9.8; the older crypto closure's ruled 40.0). The prose figures 60, 74 and 7.5 were rounded by hand and are
+corrected beside themselves. Per the decision fixed in the pre-registration, each wave 4 reason gained a dated correction
+in the census's words: the cell is not empty of rules that pay, the passing families are named by count with their
+shortest hold and stay hunted, what is closed is the owed research line, and the door it stands on is provisional.
+
+**What the reader does today, read on this tree:** `tools/rule_programme.py owed` prints *"nothing owed: every cell is at
+its target or closed with a reason"* at the registered 12.4 and 180.0 bps; at a planted fx round trip of 7.39 it returns
+fx 15m, 1h and 4h (test `test_plant_a_cheaper_registry_reopens_exactly_the_cells_whose_figure_it_is_under`).
+
+**Tests.** `tests/test_cl777_closure_reopen.py` 13 collected, 13 passed; with the six other files that read the
+register, 148 collected, 147 passed, 1 deselected.
+
+**Break test before adopting.** Reused holdout: none, no return of a rule is read anywhere in this ask. Hindsight: the
+figures and the gate were fixed at 3ae47044 before the reader existed; the census of step 1 was read before the
+recommendation and is its evidence, not its test. Small N: four reference series a cell; the fx 1h reading rests on 6 to
+12 trades a pair. Uncounted trials: none spent. Cost differences: every figure is a registry round trip for one reference
+instrument. A settled ruling re-opened: none; R-CL577-2 and R-CL577-3 are read, not moved. An existing module duplicated:
+none; the reader extends `rule_programme` and the closure form is prod-53's.
+
+**Limits.** The gate proves the arithmetic and the reader, never that closing beats leaving owed. Nothing calls
+`owed` nightly yet, so a due REOPEN line is seen when a session or a person runs the tool; the line exists now, its
+schedule does not. The equity closure stays unread by design and is named as such.
+
+**Agreement:** the three legs agree. Our stores (the census: 0 of 70 family-cells pass the door holding under a day),
+the simulation (each figure is the round trip where its benched reading is exactly 1.0, and the reader returns a closure
+exactly under it) and the sources (the precedent closure's form; no costed sub-day source) all support the refined
+closure. They DISAGREED with wave 4's own wording, which said the cells hold no rule that pays: 17 family-cells of slow
+hunted rules do, and the register now says so. The recommendation of step 3 stands: (A') for the five cells, with (E)
+laid before Hussain as his alone.

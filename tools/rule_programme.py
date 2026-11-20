@@ -52,11 +52,31 @@ def cmd_coverage(a) -> int:
     return 0
 
 
+def _registered_round_trips(as_of: str):
+    """Each market's registered round trip in bps, for the bench's own cost reference instrument, and the markets
+    the registry would not price. Equity is not asked: its closure reopens on a measured spread, not a round trip."""
+    from adaptive_apex.research import cell_cost as cc
+    import scripts.run_rule_bench as bench
+    have, unpriced = {}, []
+    for market in ("crypto", "fx"):
+        got = cc.registry_cost(bench.COST_REFERENCE[market], as_of=as_of)
+        if got.priced:
+            have[market] = got.round_trip * 10_000.0
+        else:
+            unpriced.append((market, got.reason))
+    return have, unpriced
+
+
 def cmd_owed(a) -> int:
     prog = rp.load(REPO)
-    work = rp.owed(prog, _holds(a, prog))
+    work = list(rp.owed(prog, _holds(a, prog)))
+    registered, unpriced = _registered_round_trips(a.as_of)
+    work += list(rp.reopen_due(prog, registered))      # R-CL777-1: a closure whose condition came true is owed work
     for o in work:
         print(f"{o.act:8s} {o.interval:4s} {o.market:7s} {o.detail}")
+    for market, why in unpriced:
+        print(f"UNREAD   {market}: the registry gave no round trip, so its closures' reopen figures were not read "
+              f"({why})")
     if not work:
         print("nothing owed: every cell is at its target or closed with a reason")
     return 0

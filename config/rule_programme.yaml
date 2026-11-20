@@ -47,6 +47,8 @@ closed_cells:
       The hold such a bar would need is a daily rule's, and a day-span rule on these
       bars read phi 0.92 with its daily form at 4h.
     reopen_when: "a venue or tier whose registered crypto round trip is under 40 bps"
+    # R-CL777-1 (2026-11-20): the prose figure above carried as a number, so rule_programme.reopen_due reads it.
+    reopen_under_bps: {"15m": 40.0, "1h": 40.0}
   # ---- wave 4 closures (F216 / CL-777, session A3, 2026-11-20). Self-resolved under R-CL577-1 and PROVISIONAL
   # as R-CL777-1 until Hussain confirms. Each was fixed in the pre-registration (ba49f9b6) before any bench run.
   # The cost door is trades a year <= c x mean hold in bars, c = (vol / round trip)^2 / bars a year
@@ -60,7 +62,15 @@ closed_cells:
       Donchian ratchet read phi 0.92 with its daily form. Five structures are refused here and three graded
       research passes (waves 1, 3 and 4) found no sourced sub-day structure: the best break-even read is 30 to
       40 bps a transaction (Mroziewicz and Slepaczuk 2026, WP), against a registered 90.
+      Dated correction 2026-11-20 (R-CL777-1, census artifacts/rule_programme_wave4_2026-11-20/closure_ask_step1_census.json): the cell is NOT
+      empty of rules that pay. Of the 14 families hunted here, 1 passes the cost door at 4h (ma_crossover) and 5
+      at 8h, every one with a mean hold of 4.7 days or more, and they stay hunted. What is closed is the owed
+      research line: no rule holding under one day passes the door on either cell. The door is R-CL577-2, itself
+      provisional.
     reopen_when: "a registered crypto round trip under 60 bps (at 8h, under 74 bps): where wave 3's benched sub-day event rule reads 1.0"
+    # R-CL777-1 (2026-11-20, pre-registration 3ae47044): 180.0 over the record's reading, floored to a decimal:
+    # 180.0 / 2.944 and 180.0 / 2.415. The prose's 60 and 74 were rounded by hand; these are the read figures.
+    reopen_under_bps: {"4h": 61.1, "8h": 74.5}
   - market: fx
     intervals: ["15m", "1h"]
     dated: "2026-11-20"
@@ -71,7 +81,15 @@ closed_cells:
       Sharpe of 1.46 (1.66 corrected for the bench's dead span); three graded passes found no intraday FX rule
       tested net of 10 bps. Its hold is a span of hours, not of bars, so 15m reads the same; separately, a
       63-day window is 6,048 15m bars, over the bench's 6,000-bar tail. 15m keeps intraday_momentum (R-CL517-1).
+      Dated correction 2026-11-20 (R-CL777-1, census artifacts/rule_programme_wave4_2026-11-20/closure_ask_step1_census.json): the cells are NOT
+      empty of rules that pay. Of the 14 families hunted on each, 1 passes the cost door at 15m (log_corridor) and
+      2 at 1h, every one with a mean hold of 3.5 days or more, and they stay hunted. What is closed is the owed
+      research line: no rule holding under one day passes the door on either cell. The door is R-CL577-2, itself
+      provisional.
     reopen_when: "a registered fx round trip under 7.5 bps (12.4 over the corrected 1h reading of 1.66), or a sourced intraday structure holding a day or more"
+    # R-CL777-1 (2026-11-20, pre-registration 3ae47044): 12.4 / 1.659, floored to a decimal. The prose's 7.5 was
+    # rounded up by hand; 7.4 is the read figure.
+    reopen_under_bps: {"15m": 7.4, "1h": 7.4}
   - market: fx
     intervals: ["4h"]
     dated: "2026-11-20"
@@ -80,7 +98,13 @@ closed_cells:
       candidates read REFUSE_COST there
       (abnormal_rise_fx 1.32 at 34.6 trades a year, abnormal_day_momentum 1.26 at 8.0 trades and a 1.9-bar
       hold), as wave 3's abnormal fall did (1.37) and the filter read phi 0.80 with its daily form.
+      Dated correction 2026-11-20 (R-CL777-1, census artifacts/rule_programme_wave4_2026-11-20/closure_ask_step1_census.json): the cell is NOT
+      empty of rules that pay. Of the 14 families hunted here, 8 pass the cost door, every one with a mean hold of
+      2.2 days or more, and they stay hunted. What is closed is the owed research line: no rule holding under one
+      day passes the door on the cell. The door is R-CL577-2, itself provisional.
     reopen_when: "a registered fx round trip under 9.8 bps (12.4 over the smaller reading, 1.26)"
+    # R-CL777-1 (2026-11-20, pre-registration 3ae47044): 12.4 / 1.259, floored to a decimal.
+    reopen_under_bps: {"4h": 9.8}
 
 candidates:
   # ---- admitted before the programme existed, entered so the table reads them ----

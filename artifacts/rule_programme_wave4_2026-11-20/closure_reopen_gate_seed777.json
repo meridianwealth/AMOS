@@ -1,0 +1,72 @@
+{
+ "digest": "ec6d73d82ac6",
+ "ok": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true,
+  "J5": true
+ },
+ "preregistration": "3ae47044",
+ "result": {
+  "J1": {
+   "draws": 2000,
+   "worst_gap": 4.440892098500626e-16
+  },
+  "J2": {
+   "crypto|4h": {
+    "figure_bps": 61.1,
+    "reading_at_figure": 0.9993,
+    "reading_at_figure_plus_0.1": 1.001
+   },
+   "crypto|8h": {
+    "figure_bps": 74.5,
+    "reading_at_figure": 0.9995,
+    "reading_at_figure_plus_0.1": 1.0009
+   },
+   "fx|15m": {
+    "figure_bps": 7.4,
+    "reading_at_figure": 0.99,
+    "reading_at_figure_plus_0.1": 1.0034
+   },
+   "fx|1h": {
+    "figure_bps": 7.4,
+    "reading_at_figure": 0.99,
+    "reading_at_figure_plus_0.1": 1.0034
+   },
+   "fx|4h": {
+    "figure_bps": 9.8,
+    "reading_at_figure": 0.995,
+    "reading_at_figure_plus_0.1": 1.0052
+   }
+  },
+  "J3": {
+   "draws": 2000,
+   "wrong": 0
+  },
+  "J4": {
+   "due": [],
+   "registered": {
+    "crypto": 180.0,
+    "equity": 1000000000.0,
+    "fx": 12.4
+   }
+  },
+  "J5": {
+   "unread_expected": [
+    "equity 15m",
+    "equity 1h",
+    "equity 4h",
+    "equity 8h"
+   ],
+   "unread_named": [
+    "equity 15m",
+    "equity 1h",
+    "equity 4h",
+    "equity 8h"
+   ],
+   "wave4_without_a_figure": []
+  }
+ },
+ "verdict": "GREEN"
+}

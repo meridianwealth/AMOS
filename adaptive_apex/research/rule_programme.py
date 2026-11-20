@@ -74,6 +74,10 @@ class ClosedCell:
     reason: str
     reopen_when: str
     dated: str
+    #: R-CL777-1 (F216): the registered round trip, in bps, UNDER which the cell reopens, per interval. The
+    #: number beside `reopen_when`'s prose, so `reopen_due` can read it. Empty where a closure reopens on
+    #: something other than a round trip; `unread_closures` names those.
+    reopen_under_bps: Mapping[str, float] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -168,9 +172,19 @@ def programme_from(doc: Mapping) -> Programme:
             raise ProgrammeMisuse(f"{owner}: not a market")
         if not raw.get("reason") or not raw.get("reopen_when"):
             raise ProgrammeMisuse(f"{owner}: a closed cell carries its reason and what reopens it")
-        closed.append(ClosedCell(market=raw["market"], intervals=_strs(raw.get("intervals"), "intervals", owner),
+        ivs = _strs(raw.get("intervals"), "intervals", owner)
+        under = raw.get("reopen_under_bps") or {}
+        if not isinstance(under, Mapping):
+            raise ProgrammeMisuse(f"{owner}: reopen_under_bps is a mapping of interval to bps")
+        for iv, bps in under.items():
+            if iv not in ivs:
+                raise ProgrammeMisuse(f"{owner}: reopen_under_bps names {iv!r}, which the entry does not close")
+            if isinstance(bps, bool) or not isinstance(bps, (int, float)) or not bps > 0:
+                raise ProgrammeMisuse(f"{owner}: reopen_under_bps[{iv!r}] = {bps!r} is not a positive number")
+        closed.append(ClosedCell(market=raw["market"], intervals=ivs,
                                  reason=str(raw["reason"]), reopen_when=str(raw["reopen_when"]),
-                                 dated=_date(raw.get("dated"), owner)))
+                                 dated=_date(raw.get("dated"), owner),
+                                 reopen_under_bps={str(k): float(v) for k, v in under.items()}))
     return Programme(version=str(doc.get("version") or ""), ruling=str(doc.get("ruling") or ""),
                      target=target, target_basis=str(doc["target_basis"]), candidates=cands,
                      closed=tuple(closed))
@@ -293,6 +307,32 @@ def owed(prog: Programme, holds: Optional[Mapping[str, str]] = None) -> Tuple[Ow
     return tuple(out)
 
 
+def reopen_due(prog: Programme, registered_bps: Mapping[str, Optional[float]]) -> Tuple[Owed, ...]:
+    """The closed cells whose own reopen condition has come true (R-CL777-1, F216). `registered_bps` maps a market
+    to its registered round trip in bps; a closure is due where that figure is UNDER the closure's
+    `reopen_under_bps` for the interval. A market with no figure given (None or absent) is due nowhere and is the
+    caller's to name: an unpriced registry is not a reopened cell. Before this, `reopen_when` was prose a person
+    had to remember to read."""
+    out = []
+    for c in prog.closed:
+        have = registered_bps.get(c.market)
+        if have is None:
+            continue
+        for iv in INTERVALS:
+            under = c.reopen_under_bps.get(iv)
+            if iv in c.intervals and under is not None and float(have) < under:
+                out.append(Owed("REOPEN", iv, c.market,
+                                f"closed {c.dated}; the registered round trip {float(have):g} bps is under "
+                                f"{under:g}: research is owed here again ({c.reopen_when})"))
+    return tuple(out)
+
+
+def unread_closures(prog: Programme) -> Tuple[Tuple[str, str], ...]:
+    """Every closed (market, interval) that carries no reopen figure, so `reopen_due` can never return it. Named so
+    a closure nobody can read is listed, never silent."""
+    return tuple((c.market, iv) for c in prog.closed for iv in c.intervals if iv not in c.reopen_under_bps)
+
+
 def summary_line(prog: Programme, holds: Optional[Mapping[str, str]] = None,
                  as_of: Optional[str] = None) -> str:
     """The nightly's one line: the table's counts in words, never a score. It says which day the hunt state was
@@ -393,5 +433,5 @@ def wiring_gaps(family: str, root: str = ".") -> List[str]:
 
 
 __all__ = ["ADMITTED", "BLOCKED", "OPEN", "REFUSED", "Candidate", "Cell", "Owed", "Programme",
-           "ProgrammeMisuse", "coverage", "hunt_holds", "load", "owed", "programme_from", "summary_line",
-           "wiring_gaps"]
+           "ProgrammeMisuse", "coverage", "hunt_holds", "load", "owed", "programme_from", "reopen_due",
+           "summary_line", "unread_closures", "wiring_gaps"]
