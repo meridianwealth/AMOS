@@ -163,20 +163,31 @@ def route(records: Iterable) -> Dict[str, List]:
     return out
 
 
-def aggregate(records: Iterable, endpoint_of, window_days: int = 28
-              ) -> Dict[str, Observation]:
+def aggregate(records: Iterable, endpoint_of, window_days: int = 28,
+              *, bucket_of=None) -> Dict[str, Observation]:
     """Counts per (vendor, endpoint). **Never per series.**
 
     `endpoint_of` maps a record to its endpoint, threaded in rather than
     guessed from the symbol — the caller knows which call it made and this
     module does not.
+
+    `bucket_of` (F14 / CL-787, 2026-11-20) maps a record to its bucket where
+    the caller holds one already decided; the default is `classify`, as
+    before. It exists because two owners disagree on the no-status shapes:
+    measured on the creation loop's dated refusal rows, 4,329 EODHD rows read
+    FAULT by `classify` and REFUSAL by `fetch_memory.bucket_for` (the vendor
+    answered "nothing here" with no status). The live count reads the bucket
+    the estate ACTED on, and a success is a request that is no bucket of the
+    taxonomy at all.
     """
     counts: Dict[str, List[int]] = {}
     for record in records:
         key = sli_for(record.vendor, endpoint_of(record))
         row = counts.setdefault(str(key), [0, 0])
         row[0] += 1
-        if classify(record).bucket == FAULT:
+        bucket = (bucket_of(record) if bucket_of is not None
+                  else classify(record).bucket)
+        if bucket == FAULT:
             row[1] += 1
     return {name: Observation(SLIKey(*name.split("/", 1)), requests=r,
                               faults=f, window_days=window_days)

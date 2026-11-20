@@ -745,6 +745,24 @@ def main() -> int:
     except Exception as _exc748:                              # noqa: BLE001
         print(f"H45 GATE MEASUREMENT ({run_on}): could not run - {type(_exc748).__name__}: {_exc748}")
 
+    # 6zl-b. F14 / CL-787 (G36 HC-DQ-SLO-WIRE, ratified in addendum 570,
+    # built 2026-11-20): the vendor SLO COUNTING. `vendor_slo.aggregate` had
+    # no caller but a scenario, so the dated counts G04's threshold is to be
+    # derived from never accrued. One row per complete UTC day and per
+    # (vendor, endpoint), every missed day caught up; the line is printed.
+    # A count only: no threshold, no alarm and no receipt, per the ruling.
+    # The day is this run's own clock read above, in UTC, or --run-on.
+    try:
+        from adaptive_apex.health import vendor_slo_counts as _vsc
+        _vsc_as_of = args.run_on or _dt.datetime.fromtimestamp(
+            now, _dt.timezone.utc).date().isoformat()
+        _vsc_rec = _vsc.record(".", _vsc_as_of)
+        print(_vsc_rec["line"])
+        if _vsc_rec["reason"]:
+            print(f"VENDOR SLO COUNT ({run_on}): {_vsc_rec['reason']}")
+    except Exception as _exc787:                              # noqa: BLE001
+        print(f"VENDOR SLO COUNT ({run_on}): could not run - {type(_exc787).__name__}: {_exc787}")
+
     # 6zm. F193 / CL-781 (I57 HC-LENS-RECORD, 2026-11-19): the break-test
     # lens's skim and misclassification rates, each with its denominator,
     # beside the two thresholds X24 ratified (read from
