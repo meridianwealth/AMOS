@@ -2523,6 +2523,15 @@ CLUSTERS = (
         tier=2,
         note="handed to A14 by amos-assistant on 2026-11-20 on Hussain's word (ledger note 41ab5f85); four steps first, no build before he rules DECLINED PROPOSALS at intake — F91-SESSION-ACCOUNTABILITY: F91 is whether a handed session finishes and closes its assignment, verified after the fact; this is what prompts a session to act at all between messages, a mechanism F91 reads the lack of and does not supply.",
     ),
+    Cluster(
+        key="F251-COPY-ARTIFACTS-UNCOPIED",
+        mechanism="an estate copy takes part of the artifacts folder while its own repository indexes all of it, so a question that diffs the folder against the index reads every uncopied record as a loss in every copy",
+        rows=("931",),
+        founded_on=("931",),
+        files=("adaptive_apex/health/benchmark.py", "adaptive_apex/governance/git_env.py", "adaptive_apex/health/artifact_records.py"),
+        tier=3,
+        note="logged by A7 while profiling CL-909 (F118); its own cluster at the assistant's word (2026-11-20), so F20's close is not held; pooled by the assistant DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: same estate, but A8 closes F20 today and the assistant ruled an open row must not hold that close; the mechanism (what a copy takes against what its index holds) is copy-specific; F22-HARNESS-HYGIENE: shares git_env.py only; F22 is a harness's own git touching the live repository, this is a copy's index naming files the copy never took; F74-STANDING-REDS-UNOWNED: shares benchmark.py only; F74 is reds nobody owns, this raises no red (the question is in shadow).",
+    ),
 )
 
 

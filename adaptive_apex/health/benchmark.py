@@ -2462,6 +2462,10 @@ FAULT_CLASS: Dict[str, str] = {
     # records no override and reserves nothing unless ALONE (found on F245,
     # F250 and F25, 2026-11-20)
     "CL-930": "K04",
+    # an estate copy takes two artifact folders while its own repository
+    # indexes all of them, so the artifact-records question reads 2,524
+    # uncopied records as DELETED in every copy (found profiling CL-909)
+    "CL-931": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
