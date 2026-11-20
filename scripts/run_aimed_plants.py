@@ -3,8 +3,8 @@ estate copy, beside one unplanted CONTROL copy (the healthy twin), and score eac
 pre-registered at ba1ecb9f (research/R-CL812-aimed-plants.md, section "Pre-registration"):
 target flipped >= 1, other family ids flipped == 0, family ids alarming on the control == 0.
 
-    py -3.14 scripts/run_aimed_plants.py --seeds 20261119,20261120 [--families F,..] [--live PATH]
-                                          [--run-on DATE] [--no-record] [--keep]
+    py -3.14 scripts/run_aimed_plants.py --seeds 20261119,20261120 --prereg SHA [--families F,..]
+                                          [--live PATH] [--run-on DATE] [--no-record] [--keep]
 
 The copy is made from `--live` (default: this tree), read only (`benchmark.make_estate_copy`); each copy
 gets its own git history (`git_env.private_clone`, CL-358). One row per (family, seed) is appended to
@@ -81,6 +81,9 @@ def main(argv=None) -> int:
     a.add_argument("--run-on", default=_dt.datetime.now(_dt.timezone.utc).date().isoformat())
     a.add_argument("--no-record", action="store_true")
     a.add_argument("--keep", action="store_true")
+    # CL-896: the pre-registration a run is scored under is SAID, never assumed. The first two runs' rows
+    # read "ba1ecb9f" from a literal here, so run 2's rows named run 1's registration (results 649125e8).
+    a.add_argument("--prereg", required=True, help="the commit of the pre-registration this run is scored under")
     args = a.parse_args(argv)
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     fams = [f for f in args.families.split(",") if f.strip()]
@@ -100,7 +103,7 @@ def main(argv=None) -> int:
             for seed in seeds:
                 res = run_one(base, args.live, scratch, f"{fam.replace('.', '_')}_s{seed}", args.run_on, fam,
                               seed, keep=args.keep)
-                row = {"run_on": args.run_on, "family": fam, "seed": seed, "prereg": "ba1ecb9f"}
+                row = {"run_on": args.run_on, "family": fam, "seed": seed, "prereg": args.prereg}
                 if "void" in res:
                     row.update(verdict="VOID", reason=res["void"])
                 elif res.get("rc") != 0:

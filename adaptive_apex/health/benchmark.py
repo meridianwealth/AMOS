@@ -2473,6 +2473,7 @@ def make_estate_copy(live: str, dest: str) -> None:
         raise FileExistsError(dest)
     if os.path.commonpath([live, dest]) == live:
         raise ValueError("the copy must sit outside the estate it copies")
+    seed_tamper_baseline = _seed_tamper_baseline(live)     # CL-896: read BEFORE the stores are copied
     os.makedirs(dest)
     for d in COPY_DIRS + EXTRA_DIRS:
         src = os.path.join(live, d)
@@ -2489,6 +2490,55 @@ def make_estate_copy(live: str, dest: str) -> None:
     from adaptive_apex.runtime.money_path import scrub_copy
     scrub_copy(dest)
     _write_births(live, dest)
+    seed_tamper_baseline(dest)
+
+
+#: F20 / CL-896 (session A8, 2026-11-20; research/R-CL896-copy-baseline.md, pre-registered 9b6448c8). The live
+#: tree's append-only baseline left the tree on 2026-10-12 (F58 / CL-167: `<git common dir>/amos-live-stores/
+#: <tree>/append_only`), and a copy kept "its baseline in its own tree, as before": the one-time migration seed
+#: of FIVE stores. In every copy the nightly therefore read about 100 watched stores as first sight and
+#: snapshotted them as they stood, planted or not, so `ARCH.append_only` could not fail in any copy (measured:
+#: results 649125e8, two seeds, the target ASKED and not flipped). The copier now carries the live baseline
+#: into the copy's own tree, where the copy's nightly looks for it. The copy still never reads or writes the
+#: live baseline at run time; the live one is read here, once, and never written.
+def _seed_tamper_baseline(live: str) -> Callable[[str], None]:
+    """Read ``live``'s out-of-tree append-only baseline NOW and return the writer that seeds a copy with it.
+
+    Two steps on purpose: the read comes BEFORE the stores are copied, the write after. A live nightly that
+    lands during the copy moves the live baseline past bytes already copied; read afterwards, that baseline
+    is longer than the copy's store and the unplanted control reads RED on nothing. Read first, every entry
+    is a prefix of what is copied later (the stores only grow). A tree with no out-of-tree baseline (not a
+    git working tree, a fixture, a tree whose nightly never ran) seeds nothing: the copy is as it was."""
+    held: Optional[Tuple[bytes, Dict[str, bytes]]] = None
+    try:
+        from adaptive_apex.governance.live_tree import home, is_live_tree
+        from adaptive_apex.health.checkers.architecture import PREV_DIR, SNAPSHOT_BASENAME
+        if is_live_tree(live):
+            base = os.path.join(home(live), "append_only")
+            with open(os.path.join(base, SNAPSHOT_BASENAME), "rb") as fh:
+                snap = fh.read()
+            json.loads(snap)                       # a torn baseline seeds nothing, it is never half-carried
+            prev: Dict[str, bytes] = {}
+            prev_dir = os.path.join(base, PREV_DIR)
+            for n in sorted(os.listdir(prev_dir)) if os.path.isdir(prev_dir) else ():
+                with open(os.path.join(prev_dir, n), "rb") as fh:
+                    prev[n] = fh.read()
+            held = (snap, prev)
+    except (OSError, RuntimeError, ValueError):
+        held = None
+
+    def write(dest: str) -> None:
+        if held is None:
+            return
+        from adaptive_apex.health.checkers.architecture import PREV_DIR, SNAPSHOT_BASENAME
+        from adaptive_apex.runtime import durable_replace as DR
+        root = os.path.join(dest, "data", "health")
+        os.makedirs(os.path.join(root, PREV_DIR), exist_ok=True)
+        for n, data in held[1].items():
+            DR.write_bytes(os.path.join(root, PREV_DIR, n), data)
+        DR.write_bytes(os.path.join(root, SNAPSHOT_BASENAME), held[0])
+
+    return write
 
 
 #: F74 / CL-871 (session A6, 2026-11-19): a copy's files are all BORN on the copy's day (copytree creates them;
@@ -2610,9 +2660,13 @@ def _rebase_tamper_snapshot(root: Path, rel: str) -> None:
     table = json.loads(snap.read_text(encoding="utf-8"))
     if rel not in table:
         return
-    data = (root / rel).read_bytes()
+    # CL-896: the entry the monitor itself would write (line-ending-normalised, its format named). The entry
+    # written here before carried no format, which the monitor reads as "first sight in this format": SKIPPED
+    # on the planted copy against GREEN on the control, a visible difference made by the planting alone.
+    from adaptive_apex.health.checkers.architecture import SNAPSHOT_FORMAT, _norm as _eol_norm
+    data = _eol_norm((root / rel).read_bytes())
     table[rel] = {"length": len(data),
-                  "sha256": hashlib.sha256(data).hexdigest()}
+                  "sha256": hashlib.sha256(data).hexdigest(), "format": SNAPSHOT_FORMAT}
     _write_keeping_time(snap, json.dumps(table, sort_keys=True).encode("utf-8"))
 
 
@@ -3767,6 +3821,13 @@ def plant(klass: str, root: str, seed: int, run_on: str, now: float,
     planted = PLANTERS[klass](Path(root), rng, run_on, now, benign)
     if klass != "K13" and any(f.endswith(".py") for f in planted.files):
         _rebase_daemon_fingerprints(Path(root))
+    # CL-896: FOOTPRINTS, kept HERE for every planter. Nine planter sites re-based the tamper snapshot by
+    # hand and the rest did not, which cost nothing while a copy's baseline held five stores; on a copy
+    # seeded with the whole baseline each of the rest would read RED on its own planting. A file outside
+    # the baseline is left alone, and a second re-base of the same file writes the same entry.
+    for rel in planted.files:
+        if (Path(root) / rel).is_file():
+            _rebase_tamper_snapshot(Path(root), rel)
     return planted
 
 

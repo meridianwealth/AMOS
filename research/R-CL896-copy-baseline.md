@@ -207,3 +207,27 @@ this section and before the run.
 - The copy's nightly does not exit 0: nothing is scored (VOID).
 - The planter draws a store that is not in the live baseline (born today): the target reads SKIPPED.
   That is a FAIL with the reason named, not a re-draw.
+
+## Build (2026-11-20, session A8; claim at 684f238f, extended at 9b6448c8; pre-registration 3 = 9b6448c8)
+
+`adaptive_apex/health/benchmark.py`:
+- `_seed_tamper_baseline(live)` (new) reads the live out-of-tree baseline and the ledger's last-seen text
+  and returns the writer; `make_estate_copy` calls it BEFORE `os.makedirs(dest)` and runs the writer last.
+- `plant` re-bases the tamper snapshot for every file the planter lists (FOOTPRINTS, for all planters).
+- `_rebase_tamper_snapshot` writes the entry the monitor itself writes (line-ending-normalised, format 2).
+  **Found while building, by the plant
+  `test_plant_a_k_class_plant_that_rewrites_rows_is_never_credited_to_the_tamper_check`:** the entry it
+  wrote before carried no `format`, which the monitor reads as *"first sight in this format"*, so a
+  re-based store read SKIPPED on the planted copy. That was invisible while the control read SKIPPED too;
+  on a seeded copy the control reads GREEN and the difference would have been the planting's own.
+
+`scripts/run_aimed_plants.py`: `--prereg` is required and written to each row (the literal "ba1ecb9f" is
+gone; the four rows of run 2 keep it, as recorded in R-CL812's results).
+
+Plants and twins, `tests/test_cl896_copy_baseline.py`: on 20e09eec 8 RED, 2 GREEN; after the build 10 of
+10, with `tests/test_cl812_aimed_plants.py` and `tests/test_cl871_estate_births.py` 24 of 24 together.
+
+**Limits, stated.** (1) The K-class benchmark was not re-run on seeded copies in this act; a grade that
+moves on its next run is read against this change first. (2) A planter that writes a file it does not
+list in `Plant.files` is re-based only where it does so itself. (3) A copy of a tree whose live nightly
+has never run seeds nothing and is as blind as before.
