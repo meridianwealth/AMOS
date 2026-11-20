@@ -2363,6 +2363,12 @@ FAULT_CLASS: Dict[str, str] = {
     # block, a record left partial by its own gate (F24, found re-verifying
     # CL-60)
     "CL-898": "K10",
+    # K00:design: a launch limit of the platform, no benchmark planter class
+    # names it
+    "CL-899": "K00:design",
+    # K05: the test's planted world (no receipts) and the root it hands the
+    # run (the live estate) disagree
+    "CL-900": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

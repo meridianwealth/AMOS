@@ -2433,6 +2433,15 @@ CLUSTERS = (
         tier=3,
         note="moved out of F198 on 2026-11-19 under the standing split rule, at A1's F198 hand-off (addendum 1367): F198 closes on the live wiring and a fresh session builds this; none of these callers is a standing loop today; start from research/R-F198-pilot-trade-unit-wiring.md; the three run_*_rejudge scripts move judge verdicts and need their own measurement before any change; adaptive_apex/health/drill_real.py mirrors TURNOVER_FLOOR = 0.0176 and moves with the data-gate prior; split by amos-assistant, pooled",
     ),
+    Cluster(
+        key="F241-CLOSE-READS-ITS-ENVIRONMENT",
+        mechanism="a close's verdict turns on the environment the close runs in (the platform's command-line limit, the live stores joined into its linked tree) and not on the cluster's commits, so a close dies or reds with nothing in the cluster to fix",
+        rows=("899", "900"),
+        founded_on=("899",),
+        files=("adaptive_apex/governance/handoff_check.py", "tests/test_health_receipt_findings.py"),
+        tier=2,
+        note="asked for by amos-assistant 2026-11-20, handed to A13; tooling and health fixes, no ruling DECLINED PROPOSALS at intake — F139-SUITE-TIME-ONE-RUNNER: F139 is repeated proving work and its cost; this is a close that dies or reds on its environment; F140-CLOSE-COST: F140 is what a close costs and holds while it runs; this is a close that cannot give a verdict at all because of where it runs; F233-CLOSE-LOCALISATION-COST: F233 is the hours spent localising a red by bisection; this is the launch limit and the linked tree's stores, neither a localisation cost.",
+    ),
 )
 
 
