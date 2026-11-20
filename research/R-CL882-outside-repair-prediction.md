@@ -1,0 +1,123 @@
+# R-CL882 — the scenario-change record states its rule for changes outside repair two ways (F219-OUTSIDE-REPAIR-PREDICTION)
+
+Session A14, worktree wt-A14, 2026-11-20. Dispatched from batch B-8 (Hussain, 2026-11-20: "b-8 is approved"). Base d42d89b7; the live head 90966f23 was 17 commits ahead and touched none of the three surface files (`git diff --stat HEAD 90966f23 -- adaptive_apex/scenarios tests/test_scenario_changes.py`, empty).
+
+## Route (R4, drill step 2)
+
+**The defect claim, with its files and quotes.** Two owners state the admission rule for an entry outside repair, and they contradict:
+
+- `adaptive_apex/scenarios/change_ordering.py:224-233`, `ordering_verdict`: *"A change outside repair carries none by design — the module docstring is explicit that it needs "no verdict prediction" — so ordering does not apply to it."* It returns `NOT_APPLICABLE`.
+- `adaptive_apex/scenarios/scenario_changes.py`, module docstring: *"no length rule, no content check, no route, no verdict prediction, no ruling."* The `prediction` field's comment: *"Optional for `HARNESS_CHANGE_OUTSIDE_REPAIR`, which this module's own docstring says needs "no verdict prediction"."*
+- `tests/test_scenario_changes.py`, `test_every_declared_change_has_its_prediction_before_the_change`: `if verdict["status"] in ("ORDERED", "PENDING"): continue`, else `assert exception is not None`. `NOT_APPLICABLE` is not admitted, and `ORDERING_EXCEPTABLE = ("SAME_COMMIT",)` cannot except it.
+- A second statement of the test's reading sits in `scenario_changes.py` itself: the `ORDERING_EXCEPTABLE` comment, *"ORDERED and PENDING are the clean statuses"*, and the `ordering_exception` field comment, *"`change_ordering.ordering_verdict` enforces it and admits only ORDERED and PENDING as clean."*
+
+**Steps run, in order.**
+
+1. Our own cached data: the record. `SCENARIO_CHANGES` at d42d89b7 holds 4 entries (introducing commits: 6be4fda/4c15a546 2026-08-18/19, dc0344ef 2026-08-19, b64b4356 2026-10-14, 7d58d6fc 2026-11-19); 2 are REPAIR, 2 are outside repair, and all 4 name a prediction. So no entry has ever reached the `NOT_APPLICABLE` branch on the committed record. Derived from data.
+2. The failing thing's own docstring: the test's docstring (amended 2026-08-18) says *"ORDERED and PENDING remain the only clean statuses"*. It was written the same day the branch was added and never names `NOT_APPLICABLE`.
+3. The provenance and its scope: commit 4c15a546 (2026-08-19, "Operator commits; ruling of 2026-08-18") added the branch, in its own words *"optional for HARNESS_CHANGE_OUTSIDE_REPAIR which needs no verdict prediction and returns NOT_APPLICABLE - ruled by the operator."* `git log -S NOT_APPLICABLE` on the test file returns nothing: the test was edited in that same commit (107 lines) and was not given the status.
+4. Who consumes the value: `ordering_verdict` has exactly one consumer outside its own tests, the record test above (Grep of `ordering_verdict|change_ordering` across `adaptive_apex`, `scripts`, `tools`, `tests`). No health check, no gate. So the contradiction is felt only by a session landing an entry.
+5. The store of what happened: ledger addendum 1331 (A12, F72 / CL-798): *"The first focused run, before the prediction landed, had 1 failure, this build's own: `tests/test_scenario_changes.py::test_every_declared_change_has_its_prediction_before_the_change` refuses an entry outside repair with no prediction, although `change_ordering` calls that NOT_APPLICABLE. That was fixed by committing the prediction first; the test was not touched."*
+6. The ledger: the rule is RULED twice. Ledger "Ruling 1 — the escape hatch (Option 3)" (2026-08-12): *"`kind=HARNESS_CHANGE_OUTSIDE_REPAIR` with an **uncapped `why` that is not second-guessed** — no length rule, no content check, no route, no verdict, no ruling. The record is the control, not a bar."* And the 2026-08-18 ruling, option (b), carried in 4c15a546's message above.
+
+**The step that answered: 6, with 3.** The ruled owner is the code and its docstring; the test is the stale statement. R4 clause (a) holds: the contradiction is itself the finding, and the question it leaves is not which owner is right (the ledger says) but why two owners exist.
+
+## Check what exists (drill step 3)
+
+`tools/capability_inventory.py --check "scenario change"`: one hit, `scripts/mc_cl230_kill_switch_missing_file.py`, matched on a docstring word, unrelated. No module exports an admission rule for ordering statuses; the rule lives only as the literal tuple inside the test. `tests/test_change_ordering.py` tests the git timing helpers and never names `NOT_APPLICABLE` either.
+
+## Differential (drill step 4)
+
+- **G1 — the test is stale.** It lacks the `NOT_APPLICABLE` admission the 2026-08-18 ruling added. Evidence for: 4c15a546's message; the test never names the status; the branch went unexercised for 93 days because no record entry reached it (step 1). Evidence against: none found.
+- **G2 — the code and docstring are wrong, and an entry outside repair should need a prediction.** Evidence for: CL-798's session found the prediction cheap to write. Evidence against: two rulings say the opposite in terms; adopting G2 re-opens a settled ruling (drill step 14's sixth item), and it is not engineering's to make (S10).
+- **G3 — the gap is wider than one tuple: the admission rule has no owner, so every statement of it is a restatement.** Evidence for: the rule is stated in four places (the branch's comment, the module docstring, two field comments in `scenario_changes.py`, the test literal); three agree with the ruling, one does not, and nothing compares them. Fixing only the tuple (G1) leaves the same shape: the next status added to `ordering_verdict` needs a hand edit in a test that nothing reminds anyone to make.
+
+**Separating evidence:** G2 is excluded by the ledger. G1 versus G3 is separated by step 4: the only thing that binds the rule is a hand-restated literal, and the branch shipped without it on the day it was ruled. G3 contains G1.
+
+## Gap (R3, drill step 5)
+
+**What is missing:** an owner of the ADMISSION rule (which `ordering_verdict` statuses are clean for which kind of entry, and which may be excepted), and a check that compares that owner against the ruling.
+
+**What the system does today in its absence:** the record test carries its own copy, which lacks `NOT_APPLICABLE`; an entry outside repair written as the docstring and the ruling permit fails the suite, and the only way through is to author a prediction the ruling says is not needed (CL-798 did exactly that, addendum 1331). Nothing goes red when the code's rule and the test's copy diverge until a record entry happens to exercise the difference.
+
+**What the mechanism does that the check does not require:** the check (the record test) needs only `NOT_APPLICABLE` added to a tuple. The mechanism makes the rule a single function the record test calls, pins its whole table literally against the two rulings in one test that fails the day either moves, and refuses a status no ruling names (a REPAIR reading `NOT_APPLICABLE` from a duck-typed caller, `NO_PREDICTION` under any exception) at the function, not only in the test.
+
+## Classification (drill step 6)
+
+Not money, not a venue order, not the universe or compliance, not a §51 or §46.3 amendment (§46.3 governs REPAIR; this carries a ruled reading of entries OUTSIDE repair into the one test that disagreed with it), not an append-only rewrite, not an external send, and no new number in a decision path. **Not parked; no ruling asked.** One disclosure: a test that guards §46.3's record is edited. It is edited by function identity, toward the ruling, with its old text struck in place (S2, S6), and the count before and after is recorded.
+
+## Pre-mortem (drill step 7)
+
+"This fix failed in a month: why?"
+
+1. *The table pin was written from the code, not from the ruling, so it pins whatever the code says* (the tautology the C-grade source warns of). Guard: the pin's literal is written from the ledger text and cites both rulings; the simulation's `pin_reads_code` plant is exactly this failure and goes RED.
+2. *Someone widens the function to admit `NO_PREDICTION` for a REPAIR to get a red entry through.* Guard: the pin fails, and the function refuses `NO_PREDICTION` under any exception because `ORDERING_EXCEPTABLE` is unchanged.
+3. *A new status is added to `ordering_verdict` and the function does not know it.* Guard: the function refuses an unknown status (not clean, not exceptable), and a test asserts that every status `ordering_verdict` can return is classified.
+4. *The whole thing is slow and nobody runs it.* The record test already walks git per symbol; the new tests construct entries against fixed paths, as the file's other controls do. Measured below.
+
+## Sources, graded (drill step 8)
+
+Read by a research leg on 2026-11-20 at ABSTRACT depth for the peer-reviewed rows (full PDFs could not be rendered); quotes re-fetched from the abstract pages.
+
+| Grade | Source | Quote (verified unless marked) | Scope |
+|---|---|---|---|
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, "The Oracle Problem in Software Testing: A Survey", IEEE TSE 41(5):507-525, 2015, doi:10.1109/TSE.2014.2372785 | "the challenge of distinguishing the corresponding desired, correct behaviour from potentially incorrect behavior" | Defines the problem: the test must know the desired behaviour from somewhere other than the thing tested. A survey; gives no rate for test-code shared faults. Its oracle-independence sections were NOT read (UNVERIFIED, NOT USED). |
+| A | Tan, Yuan, Krishna, Zhou, "/\*iComment: Bugs or Bad Comments?\*/", SOSP 2007 | "detects 60 comment-code inconsistencies, 33 new bugs and 27 bad comments" | Four C codebases. The inconsistency ran BOTH ways (code wrong 33, comment wrong 27): which owner is right cannot be assumed, it has to be read from a third record. Comments, not tests. |
+| A | Wen, Nagy, Bavota, Lanza, "A Large-Scale Empirical Study on Code-Comment Inconsistencies", ICPC 2019, doi:10.1109/ICPC.2019.00019 | "comments that are not kept in sync with the code they document" | Java comment-code co-evolution at scale; shows restated statements drift as code changes. No rate for test-code drift. |
+| C | Oldwood, "Tautologies in Tests", blog, 2016-11-01 (sells nothing seen) | "We duplicate work in the test for a reason, as a cross-check that we've got it right." (fetched once, not re-fetched) | **Argues the other way:** a test that imports production logic cannot catch that logic being wrong. Argument, no measurement. Shapes the design (the pin stays independent text); not leaned on. |
+| E | The research leg's own proposal: plant a wrong policy in the code, and separately a stale table in the test, and see which design fails on each | — | Run below as the simulation leg. |
+
+Not found: any peer-reviewed measure of drift between a hand-restated policy in a test and the code (searched as above only).
+
+## Reconciliation (drill step 9)
+
+- **Code (what runs):** `ordering_verdict` returns `NOT_APPLICABLE`; the record test refuses it. Two runtime owners disagree.
+- **Vault and ledger (what was ruled):** both rulings say an entry outside repair needs no prediction. The vault row CL-882 states the contradiction and assigns it no side.
+- **Research (what is known):** restated statements drift, and the right owner is found from a third record, not assumed (Tan et al.; Wen et al.). A test that only re-reads the code cannot catch the code (Oldwood, C).
+- **Why they disagree:** an UNBUILT INTENT. The 2026-08-18 ruling was built into the code and the docstring and not into the test's literal, in the same commit, because no entry exercised it. Not a stale document and not an overturned assumption.
+- **Reconciled picture:** the code is right; the rule needs one owner the record test calls (Wen/Tan: restatements drift), and that owner needs an independent literal pin written from the ruling (Oldwood: do not let the check read only the thing it checks).
+
+## Own measurement (drill step 10)
+
+Measured on this tree (d42d89b7):
+
+- `SCENARIO_CHANGES`: 4 entries in 93 days, 2 outside repair, 4 of 4 naming a prediction (derived from data, each entry's introducing commit above).
+- CL-798's entry was written without a prediction and refused by the suite (addendum 1331): 1 of the 2 entries outside repair was first written the way the ruling permits, and the test forced the other way.
+- Each entry's `ordering_verdict` on this tree, measured 2026-11-20: `2026-08-18-declared-overrides` (outside repair, prediction named) SAME_COMMIT with its declared exception; `2026-08-19-e1-3-explicit-alpha` (REPAIR) ORDERED; `2026-10-14-f4-switch-leg` (REPAIR) ORDERED; `2026-11-19-e2-4-reads-the-record` (outside repair) ORDERED. The same last entry with its prediction removed (the CL-798 shape as first written) reads **NOT_APPLICABLE**, the status the record test refuses.
+- The two surface test files before any edit: `tests/test_scenario_changes.py` and `tests/test_change_ordering.py`, **33 collected, 33 passed** in 35.1 s; the record test itself 15.8 s.
+
+## Simulation leg (drill step 13)
+
+`scripts/mc_f219_admission_owners.py`, R24 literal in the script: 2,000 worlds per (Q, fault, design) cell over a 365-day Poisson stream of entries at the record's rate (4 in 93 days, 2 of 4 outside repair; Q, the share outside repair written without a prediction, derived from data at 1 of 2 and swept 0.1/0.5/1.0 because N=2 bounds nothing; R, the share of REPAIRs reaching the verdict with none, chosen a priori 0.1). Designs: D1 code only, D2 inline test copy (today), H hybrid (module owns, record test calls, one literal pin). Faults planted at day 0: TEST_STALE (CL-882 itself), CODE_ADMITS, CODE_DROPS, and SHARED (every owner wrong alike).
+
+One criterion was corrected before any run was recorded and is disclosed in the script: K3 was first written as "no design is red in a healthy world", which counted the healthy suite refusing an invalid prediction-less REPAIR as a false alarm. Its stated meaning is no valid entry refused and no invalid one admitted, and that is what it now checks.
+
+**Results** (records `artifacts/f219_admission/gate_*.json`): GREEN 5 of 5 on fixed seeds 20261120 and 882 and fresh seed 1171991446. Plants RED on their own criterion on both fixed seeds: `pin_reads_code` breaks K1, `record_inline` breaks K2. At Q = 0.5, seed 20261120:
+
+| Fault | D1 code only | D2 inline (today) | H hybrid |
+|---|---|---|---|
+| TEST_STALE (CL-882) | no fault exists in D1 | valid entry refused in 97.75% of worlds, median day 52.5 | red at day 0 in 100%; 0% refused |
+| CODE_ADMITS | invalid REPAIR admitted silently in 53.45%; never red | red at a REPAIR in 53.45%, median day 149.4 | red at day 0 in 100% |
+| CODE_DROPS | valid refused 98.1%, median day 55.4 | same as D1 | red at day 0 in 100%, naming the code |
+| SHARED | missed, 0% | missed, 0% | missed, 0% |
+
+What it says: D2, today's design, finds a test-side fault only by refusing a valid entry, which is CL-882's cost, and finds a code-side weakening only if a bad REPAIR happens to arrive. D1 never sees a code-side weakening. H goes red the day either owner moves, before any entry arrives. **Honest limit:** a misreading shared by every owner (SHARED) is caught by no design; only the ruling text catches it, which is why the pin cites the ledger and is written from it. H's 53% "admitted" under CODE_ADMITS is the record test alone; the day-0 pin red stops the landing.
+
+## Break-test before adopting (drill step 14)
+
+- **Reused holdout / hindsight labels:** the plants are faults of the rule, defined from the two rulings before any run; the only real-world label is CL-798's refusal, recorded by A12 before this row existed.
+- **Small N per cell:** 4 real entries. The simulation's rates rest on N=4 and N=2, and Q is swept for that reason; the design ranking holds at every Q (H day 0 everywhere).
+- **Uncounted trials:** one criterion corrected before recording (K3, disclosed); no design dropped after a run.
+- **Cost differences:** none; no cost figure is read.
+- **A settled ruling it re-opens:** none. It carries the 2026-08-12 and 2026-08-18 rulings into the one statement that missed them. G2 would re-open them and is not taken.
+- **An existing module it duplicates:** none (step 3); `ORDERING_EXCEPTABLE` stays the one statement of what may be excepted and is read, not copied.
+
+**Agreement:** the three legs agree that the code and docstring are the ruled owner and the test's copy is stale (ledger rulings, 4c15a546, addendum 1331's measured refusal), and that restated rules drift (Tan, Wen; the simulation's D2 row). They DISAGREE on how far to trust a single owner: the C-grade source says a test reading production logic cannot catch it, and the simulation agrees (D1 never sees CODE_ADMITS); the hybrid is the design that answers both, and no leg catches a misreading every owner shares.
+
+## Contract (drill step 11)
+
+This row is not a health work order (no `fix_loop.py` queue entry), so the contract is written here and recorded with `progress`:
+
+- **Goes quiet:** an entry outside repair with no prediction lands without a red (the CL-798 shape); by the build commit.
+- **Must not move:** a REPAIR with no prediction is still refused at construction and at the verdict; a SAME_COMMIT prediction still needs its declared exception; `ORDERING_EXCEPTABLE` unchanged; the four live entries read as they read today.
+- **By:** 2026-11-27.
