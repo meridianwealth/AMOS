@@ -387,3 +387,103 @@ seed:**
 * crypto listing practice;
 * the holdout-boundary argument of step 3, which is arithmetic, not a
   simulation.
+
+## 6. Step 4 — results
+
+**The run.**
+* Pre-registration: **48f446bd**.
+* Gate: `scripts/mc_cl941_first_bar.py`, committed alone at 48b09b3b. It
+  was not edited after; a smoke run at 300 worlds before that commit only
+  checked that it executes.
+* Run 2026-11-20 on the fixed seeds 941, 4132 and 20261120 and the fresh
+  seed 58117, at 20,000 planted worlds each, in 1.5 s.
+* It read 433 series through `live_root`. 6 were SCAN-flagged and set
+  aside, leaving a real set of 427, of which 409 are also MAD1-clean.
+
+**The real side** (deterministic, all 427 real first days):
+
+| Rule | False neutralisations | On the 409 MAD1-clean | Mean error |
+|---|---|---|---|
+| **SCAN** | **0 of 427** (Wilson 95% upper bound 0.0089) | 0 | 0.00000 |
+| MAD1 | 18 of 427 (0.042) | 0 | 0.02036 |
+| ALL | 427 of 427 | 409 | 0.05930 |
+| NONE | 0 | 0 | 0 |
+
+**The planted side** (ranges span the four seeds):
+
+| Rule | Recall, F >= 4 | Recall, F >= 2 | Mixture error at p = 6/433 |
+|---|---|---|---|
+| **SCAN** | **0.9843-0.9860** | 0.9752-0.9781 | **0.00098-0.00106** |
+| MAD1 | 0.9783-0.9794 | 0.9766-0.9786 | 0.02114-0.02123 |
+| ALL | 1.0000 | 1.0000 | 0.05848 |
+| NONE | 0.0000 | 0.0000 | 0.05046-0.05079 |
+
+**Against the pre-registered criteria, for SCAN:**
+* **C1 HOLDS** (recall on F >= 4 at least 0.984 on every seed, against
+  0.95).
+* **C2 HOLDS** (0 of 427, against at most 4).
+* **C3 HOLDS** (its mixture error is the lowest of the four on every seed,
+  about 50 times below NONE's and 20 below MAD1's).
+* MAD1 fails C2: it neutralises 18 real first days.
+
+**The plants:**
+* RED: NONE fails C1, as planted.
+* RED: ALL fails C2, as planted.
+* **The GREEN twin did NOT behave as pre-registered.** SCAN missed 66 to
+  75 of the 9,126 to 9,210 planted junk bars with F >= 50 on each seed
+  (about 0.8%).
+* **This is a finding about SCAN, not a gate fault, and nothing was
+  re-tuned.** A diagnostic after the run (scratchpad, not a gate) reads the
+  real series' moves on days 2 to 5. SCAN's second clause (*"more than 5x
+  each of the next four moves"*) makes it blind to junk up to
+  exp(5 x that move).
+* 5 of the 427 real series have such a move above ln 50:
+  * MRVL.US: 3.88x in days 2-5, blind up to about 876x;
+  * ARB-USD: 3.70x;
+  * DASH-USD: 3.55x;
+  * DOGE-USD: 3.21x;
+  * SU.PA: 2.28x.
+* **A move of 3.88x in a listing's days 2 to 5 is itself suspect.**
+  MRVL's may be a junk bar that is NOT bar 0, the case step 3 put out of
+  O2R's reach. The pre-registered expectation "every F >= 50 is caught"
+  was wrong exactly where the series' own early bars are wild.
+
+**By the pre-registered decision rule, O2R with SCAN stands as
+recommended.** It meets C1 to C3; MAD1 does not.
+
+**What goes into the record with it:**
+* the GREEN plant's failure and its cause: a blind band on series whose
+  days 2-5 move more than about 2.2x;
+* the stated assumption that the 427 are genuine;
+* that a junk bar after bar 0 (MRVL is a candidate) is not caught, and is a
+  separate row if pursued.
+
+**THE ASK, with Hussain's direction applied:** CL-941 falls under none of
+the three exceptions (step 3), so it is **built provisionally**:
+* O2R with SCAN, in the creation loop's series preparation;
+* an `outlier_policy.Exclusion` on the judged row;
+* no cache rewrite, and no paper, live or forward-registry change.
+* It is not buildable until the claim route admits it (A4's F247 fix); the
+  claim route refuses F03 while CL-941 reads needs-ruling.
+* The review he does afterwards has two things to look at:
+  * SCAN's two a-priori numbers (2x, and 5x the next four moves),
+    simulated here;
+  * whether the junk bar after bar 0 seen in MRVL should become a row.
+
+**Agreement:** the legs agree that the 6 SCAN-flagged first bars are not
+tradable prices and should not set the comparator.
+* **The code leg:** `trades_for` starts the comparator at bar 0.
+* **The stores:** for S-BG-11265, kc2's comparator reads +0.1845 against
+  +17.3259 on the same series.
+* **The research leg:** source 1's base rate, where 15 of 3,614 IPOs
+  doubled outside the bubble, and CHRW is about 20x and then reverses
+  15.8-fold. Source 2's ban covers valid data only.
+* **The simulation:** SCAN neutralises 0 of 427 real first days and finds
+  98.5% of material junk.
+
+They DISAGREE at the edges:
+* Source 1 says first days are real and large, which is why O3 is
+  rejected.
+* The simulation's GREEN failure shows that SCAN's guard against real
+  volatility also hides junk on 5 volatile listings.
+* The research leg has nothing on crypto, where 4 of those 5 sit.
