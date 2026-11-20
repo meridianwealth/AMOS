@@ -3207,6 +3207,10 @@ CL_DISPOSITION: dict = {
     # instead of deleting it; detect measures a newly confirmed regime from the regime it left (5f85c397).
     # Ledger addendum 1412; vault 42d81d8
     "924": FOLDED_DONE,
+    # F254 (2026-11-20, A14): CL-937 the data gate's a-priori turnover is in COMPLETED round trips, the
+    # flips table halved by data_gate.completed_trips_prior; the record states its intraday limit (363ca9e4).
+    # R-CL895-1 option C, PROVISIONAL under ledger 0766b79b. Ledger addendum 1413; vault bf04ec1e
+    "937": FOLDED_DONE,
 }
 
 
