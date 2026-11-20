@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit, and the ruling
 of 2026-11-11 stands as ruled.*
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## The question, and why it is open
 
@@ -337,3 +337,98 @@ LIMIT of the gate, not a substitute.
   the ask itself.
 
 No option is added and no break is changed, so this does not send the note back to step 1.
+
+## 105. Step 4 — pre-registration of the fee-counted time-in-force gate (R-CL803-2, leg 1 of the route)
+
+*Committed 2026-11-20 by session A7 before any gate code exists; the gate script gets its own commit,
+then the results. It measures; nothing is built on time in force, and the 2026-11-11 ruling (IOC) stands
+whatever it reads.*
+
+### The gate
+
+The gate is `scripts/mc_cl803_2_tif_fees.py`.
+- It imports `scripts/mc_cl521_tif.py` UNCHANGED, for the loader, the decisions, the resting-fill rule
+  and the day-block bootstrap.
+- It carries the step-1 fee and post-then-take arithmetic of `research/measure_cl803_2_tif_fees.py`,
+  moved into the gate unchanged in meaning.
+- It writes only through `gate_report` and carries an `R24` literal.
+
+### Arms (the counted trials)
+
+- The baseline is IOC.
+- The candidates are post-then-take with T = 1, 5 and 15 minutes: rest at the touch for T, then cancel
+  and cross.
+- Three candidates are counted. No other T, and no other option, is scored. DAY and DAY-cancelled are
+  not re-run: step 3 put them aside on their tails.
+
+### Fee rungs (taker, maker, bps per side), each with its basis
+
+- (80, 40) and (60, 30): `adaptive_apex/execution/cost_registry.py`, Kraken's first two rungs.
+- (38, 22) and (30, 15): Kraken's own spot table, read in full text in step 2.
+- (0, 0): the plant that must reproduce the 2026-11-11 gate.
+- **The fourth rung is NOT run.** Its figures were not read in step 2. Step 3 asked for every rung up to
+  the fifth, so this is stated as a gap, not filled by guessing.
+
+### Worlds
+
+- **R1.** The 2026-10-26 to 2026-10-31 week of BTC-USD 1-minute closes that `scripts/mc_cl521_tif.py`
+  reads.
+- **R2.** The 2026-10-01 window step 1 used. Each window is read as it stands at the run, and its days
+  are printed.
+- **S-twin, S-mom, S-rev.** `mc_cl521_tif`'s synthetic random-walk, momentum and mean-reverting worlds,
+  60 days each, unchanged.
+- **S-run, the runaway (new).** The momentum world with a drift per minute of 2 × (taker − maker) / T in
+  the signal's direction. That drift is chosen so that an unfilled post's move away exceeds the fee it
+  saved: resting MUST lose here.
+- **Latency arm (new), on every world.** A post sent at a minute close is "gone on arrival" with
+  probability q when the next minute's mid has traded through its level. A gone post crosses at that
+  minute's touch and pays the taker fee.
+  - q is 0, 0.5 or 1, chosen a priori as a bracket. Our minute closes cannot resolve the 2 s
+    publication lag addendum 476 measured, so q brackets it rather than estimating it.
+- **The decisions** are `mc_cl521_tif`'s reversal and momentum rules, 15-minute bars, H = 4. The
+  held-strategy world is unavailable (section 104).
+
+### Criteria and their directions (fixed now)
+
+- **C1.** Shortfall per decision, in bps, after fees, as `mc_cl521_tif` defines it, with every fill
+  charged its fee: a rested fill pays maker, a crossed one pays taker.
+  - A candidate BEATS IOC on a world, rule, rung and q when the CI of the mean difference
+    (candidate − IOC) lies BELOW 0.
+  - CIs are from a day-block bootstrap with 2,000 resamples, at 1 − 0.05/3 (Bonferroni over the three
+    T values). The basis is chosen a priori: three candidates are compared.
+- **C4.** The 1st percentile of round-trip returns. A candidate's tail is NOT WORSE when the CI of
+  (candidate − IOC) at the 1st percentile has its lower bound above −S, where S is that cell's mean C1
+  saving.
+  - The materiality is derived: a tail loss is accepted only up to the mean gain it buys.
+- **HOLDS.** A candidate HOLDS in a cell when it BEATS on C1 and is NOT WORSE on C4.
+- **Leg 1 PASSES for a T** when T HOLDS on R1 and R2, under both rules, at rung (80, 40) and at
+  q = 0.5, and all four plants pass. The other rungs and q values are reported and do not decide.
+  - Basis: rung 1 is the account's registered rung today, and q = 0.5 is the bracket's middle.
+- **No T is preferred** before the results. If more than one passes, the ask names all of them, with
+  their margins.
+
+### Plants (the gate's own invariants; any failing makes the run RED and void)
+
+- **G1. Zero-fee reproduction.** At (0, 0) with q = 0, IOC's rows equal `mc_cl521_tif.simulate`'s rows
+  exactly, on every world.
+- **G2. Must win.** On S-rev at rung (80, 40) with q = 0, T = 5 BEATS IOC. If not, the gate is biased
+  against resting.
+- **G3. Must lose.** On S-run at rung (80, 40), every T reads WORSE than IOC: the CI of
+  (candidate − IOC) lies above 0.
+- **G4. Fee omission is caught (red twin).** A twin that charges every candidate fill the maker fee,
+  forgetting the taker leg, must read better than the honest candidate on S-run, with a CI excluding 0.
+  If it does not, the gate cannot see the fee it exists to count.
+
+### Seeds and counts
+
+- Seeds 803, 1065 (the 2026-11-11 gate's) and 80302 (fresh, drawn now).
+- Bootstrap 2,000 resamples per cell.
+- Cells: 3 T × 5 fee sets × 3 q × 2 rules over 2 real and 4 synthetic worlds. Every cell is reported;
+  only the cells named under PASSES decide.
+
+### What the gate does not show
+
+- Whether Kraken charges this account's post-only fill as maker. That is leg 2, R-CL803-1's probe.
+- Any strategy we hold (section 104).
+- The fourth fee rung.
+- Queue position beyond `mc_cl521_tif`'s back-of-queue rule.
