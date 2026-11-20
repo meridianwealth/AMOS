@@ -5,7 +5,7 @@ logged from CL-962's step 1). The row needs no ruling, but its fix chooses how a
 scheduled, which this estate has treated as a reviewable choice before (R-CL858-1), so the four
 steps are run and the choice is brought, not assumed.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Step 1 — route, and each option broken alone on our stores
 
@@ -70,3 +70,26 @@ and is marked so.
   must hand the age to the reader in the value it reads, not in a log line.
 - **(a), (b), (c) need an owner and a bound** (row 2), and the bound is the reader's need, which
   does not exist yet: the store's first reader is CL-962's unbuilt build.
+
+## Step 3 — the recommendation
+
+**Build (d) now, as engineering, and leave the schedule to the store's first reader.**
+
+1. **(d), refined by row 4's contrary reading.** `series/fx_candle.read` keeps returning a list of
+   candles, so no caller changes, but the list it returns carries the store's newest candle day
+   and the file it was read from as attributes (`newest`, `source`). A reader that compares the
+   newest day with its own decision day is told the age in the value it reads, never in a log
+   line. No clock is read: the reader brings its own day, as every reader in this estate does.
+2. **No schedule is built now.** A daemon (a), a sweep-start feed (b) or a scheduled task (c) would
+   fetch for eight pairs that nothing reads. The bound a schedule must meet is its reader's (row
+   2), and the store's first reader is CL-962's unbuilt FX basket calendar. That build names the
+   cadence it needs and takes the runner with it; this row carries the gap to it as a LEFTOVER.
+   Choosing (c) would also be Hussain's act, so no ask is raised for a store nobody reads.
+
+**What the build does that the row's check does not require:** it states the age where it is
+read, so a reader written later cannot be silently a month stale; and it names, in the code, the
+runner that would refresh the store.
+
+**Step 4** is a planted run, not a Monte Carlo: no figure, threshold or policy moves. Stores of a
+known newest day are written through the shipped writer, and the reader must report that day
+exactly; the plant is today's reader, which reports nothing.
