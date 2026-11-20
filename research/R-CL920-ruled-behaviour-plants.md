@@ -260,3 +260,44 @@ healthy twin is. They DISAGREE on what a kill proves: the row for CL-920 reads a
 proof, the two A sources and the pilot (51 of 88 kills were exceptions only; R-EST-2 enforced yet not
 killed) say a kill shows reach and a survivor shows a candidate. Decided on the A rows: kills are graded
 by kind and never called enforced, and survivors are reported for a reader and not graded.
+
+## Build (2026-11-20, session A13; pre-registration 4b1e4cd8)
+
+`adaptive_apex/health/ruled_behaviour.py` (new): `test_links` and `code_sites` (whole-id links to test nodes
+and code functions), `gut`, `DECLARED` (two declared plants, each quoting its ruling), `refused`, `grade`
+(ASSERTED / CRASHED / SURVIVED against the untouched baseline), `status` (one state per binding ruling, from
+the record and the tree as it stands), `receipt_from`, `ruled_behaviour_receipt`. `scripts/run_ruled_behaviour.py`
+(new): exports one commit, runs the untouched citing nodes, then each plant with only its ruling's nodes, puts
+the file back after each, and appends one row per plant to `artifacts/ruled_behaviour/history.jsonl`.
+Wired at step 6t-c of `scripts/run_health_checker.py`, registered in `detector_changes.CHANGES` (born in
+SHADOW), named in `amos_health_checker_v10.yaml`'s closure section. CL-925: `enforcement_gaps` matches a whole id.
+
+**Result of the pre-registered plants (`tests/test_cl920_ruled_behaviour.py`, 15 nodes, 15 passed):**
+p1 ASSERTED, p2 CRASHED, p3 UNREACHED, p4 NO_NODE with no plant run, p5 UNCITED (and `enforcement_gaps` names
+it: that node was RED on HEAD before the CL-925 fix and GREEN after), p6 the gut SURVIVED and the declared plant
+ASSERTED, p7 STALE, REGRESSED, PLANT_UNAPPLICABLE and a false quote refused, each turning the receipt AMBER.
+Twins t1 to t4 silent. 7 of 7 and 4 of 4: PASS.
+
+**The live run, recorded (commit 4b1e4cd8 exported, `--prereg 4b1e4cd8`, 297 rows):** baseline 211 citing
+nodes, 209 passed, 0 not green. Plants: 38 ASSERTED, 51 CRASHED, 208 SURVIVED. Per binding ruling: ASSERTED 26,
+CRASHED 6, UNREACHED 14, NO_NODE 7, NO_SITE 21, UNCITED 35. The receipt reads GREEN (no recorded proof stale,
+regressed or unapplicable). R-EST-2 moved from UNREACHED (pilot) to ASSERTED through its declared plant, as p6
+predicted on the synthetic world.
+
+**R-ECON-1's declared plant SURVIVED, and that is a finding, not a plant error (CL-934).** Routed: on an export
+of 22f4b985 the 9 test files that touch the economics rule (210 nodes) read 1 failed / 209 passed untouched and
+the same under the plant (the one failure fails untouched too). With the owner's figures (2.0, haircut 0.5, net
+bar 25 bps) the four-times conjunct binds for any cost above about 17 bps, so the plant is not an equivalent
+mutant. Logged through the door as CL-934, K01, in this cluster. Its test, `tests/test_cl934_econ_four_times_cost.py`
+(7 nodes, every figure read through `econ_rule()`), passes untouched and fails 3 of 7 under the declared plant on
+an export with the file added; the driver is re-run for R-ECON-1 after the commit and the row recorded.
+
+**Limits, stated.** A kill shows reach, not enforcement (the A rows). The 14 UNREACHED and 6 CRASHED are
+candidates for a reader, one by one, as R-ECON-1 was; only R-ECON-1 is routed to a verdict here. The 21 NO_SITE
+and 7 NO_NODE rulings are not planted by this mechanism at all (a figure, a register disposition, a location
+rule, or prose); `ruled_figures` reads five of the figures. N per cell is 1: one run of one commit.
+
+**Agreement (build):** the pre-registered plants (7 of 7, 4 of 4), the live run (26 asserted, a declared plant
+converting the signature case as predicted) and the A rows agree that a recorded plant separates reach from
+citation. They disagree once, and usefully: the row for CL-920 expected a citing test to fail on a broken rule,
+and for R-ECON-1 no test in the estate does (CL-934).

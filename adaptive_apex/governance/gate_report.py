@@ -1139,6 +1139,17 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F246 / CL-920 (2026-11-20, A13): the ruled-behaviour driver plants into an EXPORT of one commit
+    # (governance/release.export, under a tempfile.mkdtemp scratch it removes); its record goes through
+    # locked_append.append_line to artifacts/ruled_behaviour/history.jsonl and is not among these sites
+    'scripts/run_ruled_behaviour.py': {
+        'fp.write_bytes(planted_bytes)':
+            "the plant: one source file of the scratch export rewritten for one run; never a live store, never under artifacts/",
+        'fp.write_bytes(orig)':
+            "the same file of the scratch export put back to its exported bytes after the run",
+        'shutil.copytree(work, w)':
+            "one more copy of the scratch export per extra worker, inside the same scratch folder",
+    },
     # F193 (2026-11-19, A11, CL-748): one world's sealed plants, written into a tempfile.TemporaryDirectory
     'scripts/mc_cl748_gate_measurement.py': {
         'with open(os.path.join(plants, f"truth_{seed}.json"), "w", encoding="utf-8") as fh:':

@@ -845,6 +845,37 @@ CHANGES: Tuple[Registered, ...] = (
                                     "caught"),
         can_shadow=True),
     Registered(
+        _c("CL-920", "ruled behaviour proven by a recorded plant",
+           "a binding ruling read as enforced once its id was spelled in a test "
+           "file: 75 of 109 passed so, and when every citing function was "
+           "gutted in an export of 31d02c64 only 25 of 46 plantable rulings had "
+           "a citing test fail by assertion (6 crashed only, 15 not at all)",
+           "HC.arch.ruled_behaviour: whole-id links from each ruling to test "
+           "nodes and code functions, and the recorded plants beside their "
+           "untouched baseline; AMBER when a recorded proof regressed, went "
+           "stale or a declared plant no longer applies"),
+        ("HC.arch.ruled_behaviour",), (), 25,
+        (True, "tests/test_cl920_ruled_behaviour.py, pre-registered 4b1e4cd8: "
+               "seven plants each named by its own state and no other "
+               "(asserted, crashed, unreached, no node, prefix-only id, a ruled "
+               "signature proven by its declared plant, a proof gone stale, "
+               "regressed or unapplicable)"),
+        (True, "the same file: the untouched copy is green and no node fails; "
+               "a proof whose bytes still match reads as recorded; a ruling no "
+               "longer binding drops out; a test file changed for another "
+               "ruling leaves the proof fresh"),
+        (True, "one receipt a night; it alarms on states of a recorded proof "
+               "only, and the unreached, crashed and unplanted are counted "
+               "with their ids, never graded"),
+        adjacent_by_hand=(True, "ARCH.gaps keeps its own question and now "
+                                "matches a whole id (CL-925); "
+                                "HC.arch.ruled_figures is untouched and shares "
+                                "no code"),
+        prospective_by_hand=(False, "every plant was written with the lens: no "
+                                    "unseen instance yet — shadow until one is "
+                                    "caught"),
+        can_shadow=True),
+    Registered(
         _c("L14", "question discrimination evidence",
            "CL-20: the checker never asks whether a check has ever come out the "
            "other way; door half built (HC.door.tally), its OWN questions never "

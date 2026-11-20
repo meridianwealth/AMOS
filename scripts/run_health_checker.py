@@ -561,6 +561,17 @@ def main() -> int:
     receipts.append(ruled_figures_receipt(
         run_on, ".", shadow="HC.arch.ruled_figures" in in_shadow)[0])
 
+    # 6t-c. F246 / CL-920 (2026-11-20): is a binding ruling's enforcement
+    # PROVEN by a recorded plant, or only spelled in a test file? Reads the
+    # whole-id links from each ruling to test nodes and code functions and
+    # the plants recorded by scripts/run_ruled_behaviour.py. AMBER when a
+    # recorded proof regressed, went stale, or a declared plant no longer
+    # applies; the unreached and unplanted are counted, never graded. It
+    # runs no test and breaks no code. Born in shadow.
+    from adaptive_apex.health.ruled_behaviour import ruled_behaviour_receipt
+    receipts.append(ruled_behaviour_receipt(
+        run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow)[0])
+
     # 6v. F24 / CL-99 (2026-10-08): `series/provenance.py` gets its first
     # reader on the creation path. Is each cached series the series its own
     # record describes, and is any of them loaded PAST the prefix R-TB-4

@@ -109,7 +109,14 @@ _RULING_CITE = re.compile(r"\bR-[A-Z]+-\d+\b")
 
 def enforcement_gaps(binding_ruling_ids: Iterable[str],
                      test_dir: str = "tests") -> List[str]:
-    """Binding rulings with no citation in any test file are GAPS."""
+    """Binding rulings with no citation in any test file are GAPS.
+
+    CL-925 (F246, 2026-11-20): a citation is the id as a WHOLE id. This was a
+    substring test (`r not in corpus`), so a ruling whose id is the prefix of
+    a later one in its family read as cited on every mention of the later one
+    (measured at 31d02c64: 34 gaps reported, 35 by whole id). The id is now
+    matched not inside a longer word and not followed by a digit; a suffixed
+    clause id still cites its parent, as the register rules."""
     corpus = ""
     if os.path.isdir(test_dir):
         for fn in os.listdir(test_dir):
@@ -120,7 +127,8 @@ def enforcement_gaps(binding_ruling_ids: Iterable[str],
                         corpus += fh.read()
                 except OSError:
                     continue
-    return sorted(r for r in binding_ruling_ids if r not in corpus)
+    return sorted(r for r in binding_ruling_ids
+                  if not re.search(r"(?<![A-Za-z0-9-])" + re.escape(r) + r"(?![0-9])", corpus))
 
 
 def orphan_citations(paths: Iterable[str],
