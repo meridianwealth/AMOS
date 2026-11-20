@@ -252,3 +252,66 @@ corrections and damage, and compares weekly against the other cadences on member
 Weekly is overturned if a planted world in which the page carries damage for longer than a week
 (step 2, row 6: *"an estimated 10% of all vandalism endures for months and even years"*) makes
 weekly WORSE than quarterly on member-days wrong, at rates our measurements support.
+
+## Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before `scripts/mc_cl858_1_roster_cadence.py` is written. The gate is then
+committed alone, run, and the results cite this commit. What is tested is the CADENCE of the
+re-read; the two refinements of step 3 move no figure.
+
+### Step 4a, the planted worlds (truth is known)
+
+A world is an index of 500 members over 3,650 days. Each day is a change day with probability
+247 / 5,478 (measured in step 1: 247 change days over 2011 to 2025). A change day carries 1, 2
+or 3 changes with probabilities 0.72, 0.23 and 0.05 (chosen a priori to match the measured
+1.33 changes a change day, 328 over 247). A change removes a random member and adds a new name.
+**Truth** is the roster in force each day.
+
+**The page** shows a change from its effective day plus an edit lag drawn uniformly from 0 to 3
+days (chosen a priori; step 2 found no measurement of the lag, graded E). The page can be
+damaged in two ways:
+
+- **mass deletion:** a read lands on a blanked or truncated table with probability 0.0037 a read
+  (step 2, row 4, Priedhorsky et al. via a secondary report, graded C), repaired before the next
+  read;
+- **quiet row damage:** in the BASE world none. In the STRESS world, once a year on average an
+  episode starts on a random day, swaps one member of the page's roster for a wrong name, and
+  lasts a number of days drawn uniformly from 90 to 365 (step 2, row 6: *"an estimated 10% of
+  all vandalism endures for months and even years"*, graded C, so the stress world takes the
+  long tail as given). Every read inside the episode sees it.
+
+**The acceptance check** is the producer's: a read is refused, and the held roster stands, if
+the page reaches less far back or ends earlier than the held one. In the worlds: a read landing
+on a mass deletion is refused; quiet row damage passes it.
+
+### Step 4a, the arms
+
+A reader starts holding the true roster at day 0 and re-reads on its cadence. Arms: DAILY,
+WEEKLY (the recommendation), MONTHLY (30 days), QUARTERLY (91 days), each with the acceptance
+check; NEVER (holds day 0's roster); and WEEKLY_NOCHECK, the plant: the same weekly read with
+no acceptance check.
+
+**Error** of an arm in a world: member-days wrong, the sum over days of the number of names in
+which the arm's roster and the true roster differ.
+
+### Step 4a, the criteria, fixed now
+
+| # | Criterion | If it fails |
+|---|---|---|
+| W1 | in the BASE world, WEEKLY's mean error is no greater than QUARTERLY's and MONTHLY's, every seed | weekly is overturned for the longer cadence that beats it |
+| W2 | in the STRESS world, WEEKLY's mean error is no greater than QUARTERLY's, every seed | the recommendation is OVERTURNED: long-lived damage makes reading less often better (step 3's stated overturn) |
+| W3 | WEEKLY's mean error is no greater than NEVER's, in both worlds, every seed | re-reading is worse than holding |
+| P, the plant | in the BASE world, WEEKLY_NOCHECK's mean error is GREATER than WEEKLY's, every seed | the gate cannot see the damage it plants: the gate is unsound and W1 to W3 are not read |
+
+No tolerance; each criterion is an ordering. Reported, not criteria: DAILY's error, and each
+arm's error in the stress world.
+
+### Step 4a, size and seeds
+
+300 worlds per world kind per seed. Fixed seeds 8581 and 85812; one fresh seed, 202611208, run
+once after the fixed seeds. None has been drawn.
+
+Outside the worlds, stated: past-row corrections (step 1 measured that they help a re-reader,
+so leaving them out can only flatter the cadences that read less); a page edit that lands
+before the effective day; damage that the acceptance check could see but our model of it does
+not.
