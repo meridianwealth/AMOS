@@ -312,3 +312,100 @@ It counts toll-gate decisions against the true cost: a FALSE PASS (charged
 below the gross, true cost above it) and a FALSE KILL (charged above the
 gross, true cost below it). The thresholds and the decision rule are fixed in
 the pre-registration, before the gate exists.
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_r_f94_1_witness.py`, committed alone after this section. It prints
+to stdout only and writes no file. Nothing in it may differ from this section;
+where it must, the results say so and why.
+
+**THE WORLD (grade E: a proxy of the two names' series and cells, not the
+estate).** Per world and seed, 40 simulated series of 7,800 15-minute closes
+(step 1: 7,797 and 7,700 in the window), each scored on 50 cells.
+
+* **The efficient price:** a log random walk, sd 40 bps a bar (A9's note §5.3,
+  chosen there to reproduce GMAB's rho1).
+* **The real quoted spread s** in {5, 15, 30, 87} bps. 5 and 15 bracket step
+  2's sources (9.1 bps Nordic large caps 2022, C; 12.6 bps one Danish share
+  2017, B); 30 is a world above every source; 87 is the world where Roll is
+  RIGHT (a genuine bounce of the size measured). Chosen a priori around step 2.
+* **The observed close:** efficient × (1 ± s/2), sign a fair coin each bar,
+  plus, in the error worlds, an iid per-bar vendor error of sd e. e in {0,
+  43.2} bps (43.2 is A9's §5.3 figure that reproduces 87 bps from s = 5).
+* **The witness:** w in {0, 1}. With w = 1, ten delayed in-session two-sided
+  samples exist, each s × exp(N(0, 0.3²)) (dispersion chosen a priori, no
+  non-US quote record exists to derive it from); with w = 0, none.
+* **The cells:** each cell's gross bps a trip is one of the 31 toll-gate gross
+  figures of step 1, drawn with replacement, plus N(0, 5²) (derived from
+  data, `data/loop_state/bg_progress.jsonl`, the 31 figures: −303.7, −296.9,
+  −264.9, −257.7, −211.6, −211.6, −96.9, −49.3, −25.8, −24.3, −16.6, −2.7,
+  4.2, 4.5, 7.1, 7.1, 19.7, 19.7, 28.7, 29.5, 29.6, 36.2, 41.8, 41.9, 53.2,
+  64.0, 66.7, 84.7, 92.5, 94.3, 95.7; the noise chosen a priori).
+* **Fees:** 10.00 bps a round trip (step 1, both names); the declared constant
+  11.02 bps (`DEFAULT_COST`).
+
+That is 4 × 2 × 2 = 16 worlds.
+
+**THE POLICIES, each on the shipped primitives:**
+* **TRUE:** the true cost, fees + s.
+* **C:** as built: `spread_estimate.roll_identification` on the series; if
+  identified, max(fees + spread + `ROLL_UPPER_Z` × se, 11.02); otherwise
+  max(fees, 11.02).
+* **B:** max(fees, 11.02) on every series.
+* **G:** with five or more samples (`MIN_QUOTE_SAMPLES`), fees + the p90 of
+  the samples by `spread_estimate.quote_statistics`; otherwise C.
+
+The toll gate passes a cell when gross ≥ 1.0 × the charge (step 1: every kill
+was at 1.0x).
+
+**SEEDS.** Fixed 94, 1094 and 20261120, plus one fresh seed through `--seed`,
+not equal to a fixed one.
+
+**THE MEASURES, per policy, world and seed, over its 2,000 cells:**
+* FP = the share of cells PASSED whose gross is below the true cost (a false
+  pass);
+* FK = the share of cells KILLED whose gross is at or above the true cost (a
+  false kill).
+
+**CRITERIA, for G. Each holds per world, in every world, on every fixed seed
+and on the fresh seed (never pooled across worlds):**
+* **M1: FP(G) ≤ 0.02.** Chosen a priori: one cell in fifty passed that the
+  real cost would kill; C's own FP is the comparison the results print.
+* **M2: in the worlds with w = 1, e = 43.2 and s in {5, 15, 30}, FK(G) ≤ 0.5
+  × FK(C).** Materiality chosen a priori: the witness must at least halve the
+  false kills it exists to remove. Not judged at s = 87, where Roll and the
+  witness both read the genuine spread and both over-charge by their upper
+  bound: there the question is M1, not M2.
+* **M3: in the worlds with w = 0, G's charge equals C's on every series.**
+  The fail-closed property: no witness, no change.
+
+**THE PLANTS (R24):**
+* **RED:** B fails M1 in every world with s = 30 or s = 87 (it charges 11.02
+  where the true cost is 40 or 97). And a planted G that reads the witness's
+  MEDIAN with no minimum sample count, given ONE sample drawn at s × 0.5, fails
+  M1 in the s = 87 worlds.
+* **GREEN twin:** G meets M1 in the s = 87, e = 0, w = 1 world (where Roll is
+  right and the quote agrees). Same `simulate()` path, same draws.
+
+**THE DECISION RULE, stated now:**
+* If G meets M1 to M3 in every world, the recommendation G stands.
+* If G fails M1 in a world where C meets it, the recommendation changes to C
+  (as built), and the results say so.
+* If G fails M2, the witness does not move the verdict: that is the finding;
+  the recommendation changes to C with A (the entitlement) as the ask, and
+  nothing is re-tuned.
+* B is recommended only if it meets M1 in every world, which the RED plant
+  predicts it cannot.
+
+**A PREDICTION, stated before the gate exists:** G meets M1 everywhere (the
+p90 of ten samples sits about 1.4–1.5 × s, above s); in the M2 worlds FK(C) is
+large (C charges about 100 bps, killing every cell between the true cost and
+that) and FK(G) is small but not zero at s = 30 (the p90 over-charge kills the
+cells between 40 and about 54 bps), so M2 holds; M3 holds by construction. B
+fails M1 at s = 30 and 87, as the RED plant states.
+
+**WHAT THIS DOES NOT TEST:** whether IBKR serves the delayed Copenhagen quote
+(a probe in session decides that, not a simulation); a quote whose dispersion
+differs from the chosen 0.3; error that is serially correlated rather than
+iid; cells whose gross depends on the series.
