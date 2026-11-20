@@ -24,7 +24,7 @@ What is not in question: the reconciliation check itself (CL-806, built and
 in force), R-CL806-2 (the IBKR edge, a separate ask), and XRP's Sharia
 standing, which this note reads and does not judge (S13).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -88,7 +88,7 @@ ed57429d, by `research/measure_r_cl806_1_options.py` (derived from data).
 
 | Option | What breaks it, measured |
 |---|---|
-| K | Its stated reason (*"G1 asks MORE, the conservative direction"*) moves nothing today: g1_ready is (True, []) with or without XRP. It will move on 2027-02-20, when XRP's record expires and G1 is asked about an instrument nothing can send. The P1 stale alarm has reached Hussain three times in five days about that instrument. A strategy on XRP can pass creation and then be refused at the edge, with nothing in between to say so (0 passes so far, 153 trials carrying a strategy id). |
+| K | Its stated reason (*"G1 asks MORE, the conservative direction"*) moves nothing today: g1_ready is (True, []) with or without XRP. ~~It will move on 2027-02-20, when XRP's record expires and G1 is asked about an instrument nothing can send.~~ *(Struck 2026-11-20 in step 3: `g1_ready()` takes no date and blocks only on a missing or unscreened record (`eligibility_registry.py`, the method body read in step 3), so the record's expiry does not move it; expiry is read by `resolve()`, per order. The scope moves G1 only if XRP's record is removed or loses its screening.)* The P1 stale alarm has reached Hussain three times in five days about that instrument. A strategy on XRP can pass creation and then be refused at the edge, with nothing in between to say so (0 passes so far, 153 trials carrying a strategy id). |
 | X | A universe act, and it re-opens the expansion ratified 2026-08-20. G1's verdict does not change (measured). The stale alarm on XRP stops, yet XRP still feeds 10% of the regime loop's calls and 341 KC4 trials, so its staleness would go unalarmed while research uses it. Milestone 8 does not re-block in code (the register rests on `universe_state`, not the key). |
 | R | A venue-order act on an instrument whose record is CONDITIONAL / S4 / SCREENED with no ruling authority (S13: screened, not compliant). The edge says it *"has not been validated for other symbols"*; BTC was validated by two live GBP10 probes and XRP by none. No strategy on XRP has passed (0 of 57 passes), so routing serves no present demand. |
 | S | Adds a list to a key whose defect is having two lists (R-002's shape, the F207 note's route). Three readers would each have to choose a list. It partly duplicates `traded_universe_check`, which already names the disagreement. |
@@ -200,3 +200,76 @@ does not exist is the FCA's poor-practice shape by analogy.
 **Worth pre-registering (E):** how often, and for how long, the declared list
 and each venue's edge have disagreed across this repository's history; no
 source measures one list against two on errors.
+
+## 3. Step 3 — refine, and the recommendation
+
+### A correction to step 1, found while refining
+
+Step 1 said K would move G1 on 2027-02-20, when XRP's record expires. It does
+not: `g1_ready()` takes no date and blocks only on a traded-universe
+instrument with no record, or a scoped record unscreened (read today in
+`adaptive_apex/compliance/eligibility_registry.py`). Expiry is read by
+`resolve()`, for an order. Struck in place in step 1 with this reason. K's
+break stands on its other legs: its stated reason moves nothing today, the
+alarm pages about the instrument, and a pass on XRP would meet the edge with
+nothing between.
+
+### Dropped, with the step that dropped them
+
+* **X (drop):** step 1, a universe act that re-opens the 2026-08-20 ratification and silences the stale alarm on a series 341 trials and 10% of regime calls use; step 2, no rule requires narrowing a scope, and the FCA cites wider control scope where an instrument is in real use (§2.8).
+* **R (route):** step 1, a venue-order act on a SCREENED record with no ruling authority, an edge never validated for XRP, and no pass to serve (0 of 57); step 2, enabling is its own decision with a controlled rollout (FCA §3.3, ESMA GL2), not a repair. It stays open to Hussain as a separate act whenever an XRP strategy passes.
+* **S (split):** step 1, a third list on a key whose defect was having two; step 2, two lists under automated reconciliation are accepted (BCBS 239 fn 16), and CL-806 built that reconciliation. Nothing supports a third.
+
+### Kept, and what refining them found
+
+* **K** is kept as the baseline and the standing provisional.
+* **T** is kept, and refining it fixes its closing events from what step 1 measured and step 2 named (a closing event and a re-check, NIST POA&M, FedRAMP). No new option is added; T's two events were named in step 1, and one is replaced below with its reason:
+  * **T-pass:** the first creation pass on an instrument declared but unroutable (`bg_passes.jsonl`, 0 on XRP today). From that moment a strategy exists that the edge would refuse, and routing (R) becomes a live decision for Hussain.
+  * **T-record:** the expiry event step 1 named is replaced by **the record's own status**: the carried entry is re-raised if XRP's record is removed, loses its screening, or passes `expires_on` (2027-02-20). Expiry alone does not move G1 (the correction above), but a declared instrument whose record has lapsed is one G1 should no longer be scoped to without a word; the re-check reads it at the date.
+  * Each re-raise is a REPORT to amos-assistant (the route ruled in addendum 1134), never a refusal and never an act on the universe or the edge.
+
+### The recommendation
+
+**Recommend T**: keep XRP-USD declared, as built, and bound the carried
+disagreement by two closing events, T-pass and T-record, each re-raised to
+Hussain through amos-assistant when it fires; nothing is dropped, routed or
+split.
+
+**The reason, from steps 1 and 2:**
+* No source treats declared-ahead-of-routing as a defect, and two regulator
+  texts expect the live set to be narrower than the approved one (step 2).
+  So keeping the declaration is sound, and X, R and S are not repairs.
+* What step 1 found wrong with K is that it carries the gap with no end: no
+  date, no event, no re-check. That is the shape the practice texts bound and
+  the C-grade critic names (step 2). T adds exactly the two events that would
+  change the decision: a strategy that cannot be sent, and a record that no
+  longer stands.
+* XRP is in heavy research use without reading the key (step 1), so the
+  question G1 is asked about it stays useful.
+
+**What it costs:** a build: `traded_universe_check` gains readers of
+`bg_passes.jsonl` and of each record's status and expiry, and the carried
+entry gains its two events. No number in a decision path, no universe or
+venue act.
+
+**What it does not fix:** the stale-series alarm paging Hussain about XRP
+(three P1 sends in five days) is the alarm's own design, unchanged by any
+option but X; it is named here, not decided.
+
+### The criteria's form, fixed now, before any prediction
+
+The step-4 simulation scores K and T over a year of estate events (X, R and S
+are reported as plants: each is an act on the universe or the edge without a
+ruling). Each criterion is read **per world, in every world, on every seed**,
+never pooled:
+* **M1, a pass is seen:** the days from the first pass on a declared,
+  unroutable instrument until Hussain is asked stay within a stated bound.
+* **M2, a lapsed record is seen:** the days from a record lapsing (removed,
+  unscreened or expired) until Hussain is asked stay within a stated bound.
+* **M3, no noise:** the number of asks with no event behind them stays within
+  a stated bound.
+* **M4, no act:** the policy makes no universe or venue change without a
+  ruling.
+
+The thresholds are set in the pre-registration with their reasons, before
+the gate is written.
