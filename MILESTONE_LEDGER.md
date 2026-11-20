@@ -111296,3 +111296,36 @@ LEFTOVERS: the forward record has no schedule; a new standing task is Hussain's 
 LEFTOVERS: intraday cells are not followed forward, daily only — `LIMIT — the cache read is daily, intraday clocks differ by venue`
 LEFTOVERS: the store's sample_sufficiency PASSED +230 bps a bar reading is unexplained — `LIMIT — read on the first forward record, the cause is open`
 LEFTOVERS: the reading measures separation of edge from null, never a door's false-negative rate alone — `LIMIT — at 97% base refusal f is not identified (research/R-CL880, simulation section)`
+
+## Addendum 1406 — F250 / CL-940 BUILT at 0f4cc3f4, as Hussain RULED R-CL926-3 (ledger note ee2fc766, "1.yes"): amos-assistant is woken to check the running builds 30 minutes (21:00Z-10:00Z) or 55 minutes (10:00Z-21:00Z) after its last turn ended; the waiter that wakes it is built and NOT WIRED (session A15, worktree wt-A15, 2026-11-20)
+
+Session A15, worktree wt-A15. Part (3) of CL-926, logged as CL-940 under addendum 1397. Research: `research/R-CL926-3-midbuild-check.md` (addendum 1395). That note recommended (K), a code check that wakes the assistant only on a named stall. Hussain declined (K) and ruled a timer: *"1.yes"* to "the timer, every 30 minutes at night (21:00Z-10:00Z) and every 55 minutes by day" (ledger note ee2fc766, recorded at vault 83e33cc9). This build implements the ruling as given, and adds no condition to it.
+
+**The gap (R3).** Nothing woke amos-assistant between messages. A build that stalled after Hussain's last word waited until something else prompted the assistant: overnight, that meant the morning. The stall reader exists, but it runs only when the coordinator acts (step 2.1 of the note).
+
+**Built.**
+- `adaptive_apex/governance/session_state.py`:
+  - `timer_interval_s(now)` gives 30 minutes from 21:00Z to 10:00Z and 55 minutes from 10:00Z to 21:00Z. The values are cited to the ruling at their constants. The interval is read at the moment of waking, so a turn ending at 20:40 is woken at 21:10.
+  - `timer_due(last_turn_end, now)` says whether the timer is due.
+  - `post_timer_if_due` posts a `timer` notice to amos-assistant, and never a second while one is pending. The notice text tells the assistant to read `tools/stall_reader.py` and then the board.
+  - **The 55-minute basis is recorded at `TIMER_DAY_S`, as the ruling's ask stated it.** Hussain asked for 60 minutes by day, for token use. 55 was proposed instead because the assistant's prompt cache lives one hour. A wake at or past 60 minutes pays the cold price: a median USD 4.588 a wake against USD 0.228 warm, derived from data on 997 of its own turns (R-CL926-3 step 1.5). The five minutes under the hour were chosen a priori, as room for the 30-second poll and turn latency.
+- `tools/hooks/notice_wait.py`:
+  - Each SessionStart or Stop of amos-assistant records the instant its turn ended (`record_turn_end`). Other sessions have no timer and write nothing.
+  - The assistant's waiter reads that instant at every poll and posts and delivers the timer notice when it is due. Delivery exits 2, which wakes the idle assistant.
+  - Because the latest turn end is read at every poll, any other wake resets the timer, so a busy assistant is never woken by it.
+  - Clocks are read only at the hook edge (S8).
+
+**What it does that the check does not require.** It counts from the assistant's last turn, not from a fixed grid, so the day's 55 minutes always fall inside the cache hour. Every timer wake is a row of the notices record, so its spend can be counted from the record. It never stacks a second wake on an undelivered one.
+
+**NOT WIRED.** The timer acts only once `notice_wait` is wired for amos-assistant (`notice_wait.HOOK_ENTRY`, on SessionStart and Stop). That settings write is Hussain's typed act. It is the same entry addendum 1397 sent, and this timer adds no line to it. The assistant has the word.
+
+**Limitation, stated.** A single turn of the assistant longer than the interval can be woken by the timer while it is still in that turn. The turn end is recorded at Stop, and no turn start is recorded. The cost is one extra wake, never a lost one.
+
+**Proof.** The plant `test_plant_an_idle_assistant_is_woken_by_the_timer_at_night` and its twin `test_twin_an_assistant_that_turned_recently_is_not_woken` are in `tests/test_cl940_assistant_timer.py`, 11 tests. All 11 were RED on HEAD 8d216e44, where the mechanism is absent, and all are GREEN at 0f4cc3f4. The tests pin both window edges, the interval read at waking, the reset by a later turn, and assistant-only.
+
+**Suite.** Focused (`tools/suite_time.py focused --paths` over the three changed paths, with the loop census added because `session_state.py` is in a standing loop's reach): 6 files, 88 collected, 88 passed. The F250 files alone: 34 collected, 34 passed.
+
+RULINGS: none yet. R-CL926-3 is RULED (ledger note ee2fc766) and is implemented here, not re-asked. Still open with Hussain, and not decided by this build: a daily dollar cap (asked, not ruled).
+FILES. `adaptive_apex/governance/session_state.py`, `tools/hooks/notice_wait.py`, `tests/test_cl940_assistant_timer.py` (new), all at 0f4cc3f4; `MILESTONE_LEDGER.md` (this addendum).
+LEFTOVERS: the waiter is built and not wired for amos-assistant — `LIMIT — the settings write is Hussain's typed act, the entry sent under addendum 1397`
+LEFTOVERS: no daily dollar cap on the timer's wakes — `LIMIT — Hussain asked what the cap is for, not ruled under ee2fc766, with amos-assistant`
