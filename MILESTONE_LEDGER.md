@@ -112604,3 +112604,44 @@ FILES. `adaptive_apex/governance/test_scanners.py`; `tests/test_cl980_scanner_pa
 LEFTOVERS:
 - F74's CL-958 and CL-961 stay OPEN and were not handed to A6; no F74 close is submitted. `LIMIT — not handed to A6, the assistant routes them`
 - Scans by `os.walk`, `os.listdir`, or over folders computed from data are still not read by the selector; the nightly full run remains their backstop. `LIMIT — outside a static AST rule; the nightly full run is the backstop`
+
+## Addendum 1430 — F14 / CL-963 and CL-966 BUILT: a 15m cache written before the clock cut is re-fetched and cut (00931386), and a weekend-stamped FX return is folded into the next weekday before a return join (1e488098); breadth_pit_feed.py enters the decline-staleness surface (0f7c8e37) (session A11, worktree wt-A11, 2026-11-20)
+
+**Asked for.** Both rows joined F14 by amos-assistant's word of 2026-11-20 and need no ruling.
+
+**CL-963, built at 00931386.**
+
+- **The route corrected the row.** The clock cut of CL-518 works. All 390 EODHD 15m caches fetched from 2026-11-16 carry the sidecar's `"cut": "clock-v1"`, and 96.5% of their stamps sit on the one phase the cut produces by design: a slot's last 5-minute bar keeps its own start stamp. So the row's "off the 15-minute grid" count included correctly cut files. The vault row was corrected to match (vault 4dcb3f15, amos-assistant).
+- **The residue is 287 files fetched 2026-11-10** by a loop on a release without the cut. They are positional, with stamps spread evenly over three phases, and only 12 of them have been visited at 15m since.
+- **What was built.** `market_data._precut_15m`: an EODHD intraday cache of a clock-cut interval whose sidecar carries no cut mark is read as a cache MISS, so it is re-fetched and cut by the clock and never served as if cut. The sidecar is read through `durable_replace.read_shared_text`.
+- **Research.** `research/R-CL963-uncut-15m-residue.md`; measurement `research/measure_cl963_15m_cut.py`, with its record. Sources: EODHD (B, it sells the data): *"Bar start time as a Unix timestamp (UTC)"*; the pandas documentation on resampling by clock (it sells nothing).
+- **Tests.** `tests/test_cl963_precut_15m.py`: 3 collected, 3 passed; on HEAD the plant failed and the twin held. Focused: 595 collected, 595 passed. Live lane: 5 collected, 5 passed.
+- **A fault of mine, caught by the first focused run before the commit.** The guard read the sidecar with a plain open, which CL-351's census refuses in a standing loop's reach.
+
+**CL-966, built at 1e48809.**
+
+- **The route.** Weekend-stamped bars are in 156 of 157 FX daily files, about tenfold more since 2025. `series_clock` (CL-410) already reads such a bar as Friday's close on the vendor's 00:00 UTC clock, and its join folds it. The raw-date return joins (`research/tail_correlation`, hence the held book and the judge's pair correlations; `compliance/shortlist`) took it as a trading day: up to 26% of a pair's shared dates.
+- **Four steps**, `tools/ask_readiness.py` READY (pre-registration 40ac4ddf, gate deefdad2, results 4e0f9df6). Each option was broken alone. Routing every reader through the clock drops an instrument with no anchor: gold has all 667 of its returns held. A sidecar declaration would refuse 156 of 157 files.
+- **Sources** (nothing graded A): spot FX is shut from Friday 17:00 to Sunday 17:00 New York (Cboe, B); EODHD labels FX by UTC day and contradicts itself on five days or seven (B, its own two pages). Contrary: weekend quotes exist only as a separate retail CFD market (IG, C); non-synchronous sampling lowers measured correlation (a preprint, C).
+- **The simulation.** The plant fired in all three seeds, and the fold cut the planted correlation error about sixfold.
+- **What was built.** `stats/alignment.fold_weekday_returns`: the clock's own weekend rule for returns, without its lag reading. The two return joins call it. `aligned_observations` is unchanged, and the basket's price calendar is left to CL-962.
+- **Tests.** `tests/test_cl966_weekend_fold.py`: 6 collected, 6 passed. Focused: 139 collected, 139 passed.
+- **A fault of mine, caught before the commit.** The first fold assumed date keys, and some callers key returns by index (44 reds). A series keyed by anything other than ISO dates is now returned unchanged, pinned by a test.
+
+**The decline-staleness entry, 0f7c8e37.** `data_vendors/breadth_pit_feed.py`, which arrived with a20cfd60, enters the verified surface: HARVEST NIL after a re-read of all 28 declines. C3-3's inputs do not move, and C6-4 waits on a decision.
+
+LEFTOVERS:
+- A cross's one-day clock lag is not corrected by the fold (CHFZAR/EURUSD 0.04 folded against 0.108 through the clock) `CL-410`
+- The FX basket's common PRICE calendar keeps weekend dates `CL-962`
+- CL-967 (nothing runs the FX candle builder) is the next build in this cluster `CL-967`
+- CL-979 (the live daily send stamps an FX decision price at 17:00 New York but reads the 00:00 UTC row) is on the live order path and goes to Hussain as a four-step ask; nothing is built in `scripts/t2_live_run.py` `RULING CL-979`
+
+RULINGS: none taken. CL-963 and CL-966 are engineering and need no ruling, as their rows say.
+
+FILES.
+
+- adaptive_apex/data_vendors/market_data.py (`_precut_15m` and the guard in `_eodhd_intraday`), tests/test_cl963_precut_15m.py (new), research/R-CL963-uncut-15m-residue.md (new), research/measure_cl963_15m_cut.py (new), artifacts/cl963_15m_cut/run1.json (new), in 00931386
+- adaptive_apex/stats/alignment.py (`fold_weekday_returns`), adaptive_apex/research/tail_correlation.py (`tail_correlations`), adaptive_apex/compliance/shortlist.py (`_aligned_pairs`), tests/test_cl966_weekend_fold.py (new), in 1e48809
+- research/R-CL966-fx-weekend-bars.md, research/measure_cl966_weekend_joins.py, scripts/mc_cl966_weekend_fold.py and their records, in 9b6566be through 4e0f9df6
+- adaptive_apex/scenarios/decline_staleness.py (one entry and its dated note), in 0f7c8e37
+- MILESTONE_LEDGER.md (this addendum)
