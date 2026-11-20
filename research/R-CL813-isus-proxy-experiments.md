@@ -108,7 +108,7 @@ series choice CAN move a reading by the F47 tolerance.
 
 ## 6. Step 1 — break each option on our stores: the pre-registration (committed BEFORE any code is written or run)
 
-**Four-step: step 3 of 4** *(section 11 is step 4; the gate's results commit
+**Four-step: steps 1-4 committed** *(section 11 is step 4; the gate's results commit
 closes it)*
 
 This note is the four-step note for R-F57-1, refreshed. The options before
@@ -622,3 +622,55 @@ passed every instrument):**
 **Unchanged:** the seeds (7, 11, the run day); 200 worlds of 2,343 days; S1,
 S2 and S3 and every line in section 11; and the rule that S3 can go against
 (G), with what is withdrawn if it does.
+
+### 11.3 Step 4 results on the amended world — the evidence for (H)
+
+*Gate blob `ded17b17` (commit ffaa491e), `--run-on 2026-11-20`. Record:
+`artifacts/mc_cl813_split_by_purpose/run_2026-11-20_amendment1.json`.
+Instruments GREEN on all three seeds, 5 of 5 plants and 0 of 5 twins each.
+WORLD-MATCHES-STORES: the amended clock reads route lag-1 autocorrelation
+−0.008, +0.001 and −0.001 (stores −0.017); the old clock reads +0.50.*
+
+| Arm | Line (section 11, unchanged) | φ = 0.5 (three seeds) | φ = 0.3 (sensitivity) | Verdict |
+|---|---|---|---|---|
+| S1 scoring | route error below SPY GBP's at 60 and 250 bars for σ_r ≤ 0.26% | at 60 bars: route **0.21-0.22** against SPY GBP 0.64-0.67 against SPY USD 0.85-0.89. At 250: **0.05-0.06** against 0.30-0.34 against 0.41-0.45. Sign disagreement: route **2-5%**, SPY GBP 13-17%, SPY USD 18-22%. At σ_r 0.64% the route still leads (0.30-0.31 against 0.66-0.67) | 60 bars: 0.24 against 0.65; 250: 0.06 against 0.31-0.34 | **MET** |
+| S2 attribution | flags at least 90% at 0.64%, at most 10% at 0 | **100%** at 0.64%; **2.5-6%** at 0. The tracking difference reads ac1 **−0.40 to −0.43** in every world, the clock alone (stores −0.49) | 100% / 1.5-5.5% | **MET** |
+| S3 co-movement | proxy error at least 0.05 below the route's | proxy **0.108-0.109** against route **0.174-0.182**; margin **0.065-0.074**; proxy better in 78-83% of worlds | margin 0.077-0.087 | **MET** |
+
+**What this establishes, and its limits.**
+* **S2 validates step 2's attribution.** On a world matched to the stores,
+  the clock alone drives the tracking difference's autocorrelation to about
+  −0.4, while the route's OWN returns stay near zero. That is the stores'
+  pattern (−0.49 and −0.017). E2's 0.64%/day was therefore the clock, as
+  step 2 said.
+* **S2's power at the 0.26% bound is about 30-40%** (it flags 29-42% of
+  worlds there). So "the stores do not flag" is consistent with the route's
+  own noise anywhere up to about 0.26%, and does not show it is near zero.
+  S1 holds across that whole range.
+* **S1 measures (H)'s scoring half against the fund's synchronous fair
+  value, NOT against the route itself.** Even by that stricter yardstick the
+  route's score errs about a third as much as SPY GBP's at 60 bars and a
+  sixth as much at 250, and has the wrong sign about a quarter as often.
+* **S3 supports (G).** For co-movement, the US-close proxy is nearer the
+  synchronous truth than the London-close route, even though it is a
+  different index.
+* **Limits.** φ is a priori, not measured; the 0.3 sensitivity changes no
+  verdict. FX enters as iid noise, and members as linear factor loadings. The
+  tail statistic is conditioned (caveat, section 11). None of these is
+  measured on the stores beyond the calibration instrument.
+
+**Steps 1-4 are complete for R-F57-1, and the recommendation stands: (H).**
+
+**Simulation leg (step 4):** scripts/mc_cl813_split_by_purpose.py
+
+**Agreement (step 4, final):** all three legs agree on (H). The code and the
+stores (E1'-E4, the Lo test) and the simulation on a stores-matched world
+(S1-S3) agree that the account's score belongs on the route and the book's
+co-movement on a US-close series. The full-text literature (A- and B: Engle
+& Sarkar, Levy & Lieberman, Lo, Raddant & Kenett, Burns) agrees on the
+co-movement half, and has the premium a buy-and-hold holder bears once per
+holding period. They still DISAGREE on one point: no full-text source
+measures TAIL correlation under asynchrony, so S3 and E4 carry that leg alone
+(D and E), together with the conditioned-statistic caveat. The step-4 world
+was itself wrong once (11.1) and was caught by the stores, not by its own
+instruments. That is why it now carries WORLD-MATCHES-STORES.
