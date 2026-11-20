@@ -197,22 +197,33 @@ def _src(fn) -> str:
     return textwrap.dedent(inspect.getsource(fn))
 
 
-def _module_helpers(tree) -> list:
+def home(rule_name: str):
+    """The module a rule is DEFINED in: six `TURNOVER` rules live in `adaptive_apex.research.rule_library`, not
+    in `run_specifications` (the re-run of 2026-11-20 died at E2 on `r_abnormal_day_momentum`); its helpers and
+    its globals are that module's."""
+    for fn in rs.SINGLE.values():
+        if fn.__name__ == rule_name:
+            return sys.modules[fn.__module__]
+    return rs
+
+
+def _module_helpers(tree, mod) -> list:
     names = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
-            obj = getattr(rs, node.id, None)
-            if inspect.isfunction(obj) and obj.__module__ == rs.__name__ and node.id not in names:
+            obj = getattr(mod, node.id, None)
+            if inspect.isfunction(obj) and obj.__module__ == mod.__name__ and node.id not in names:
                 names.append(node.id)
     return names
 
 
 def helper_closure(rule_name: str, sources: dict) -> list:
     """Transitive module helpers of the rule, read from the (possibly mutated) sources."""
+    mod = home(rule_name)
     seen, todo = [], [rule_name]
     while todo:
         cur = todo.pop()
-        for h in _module_helpers(ast.parse(sources.get(cur) or _src(getattr(rs, cur)))):
+        for h in _module_helpers(ast.parse(sources.get(cur) or _src(getattr(mod, cur))), mod):
             if h != rule_name and h not in seen:
                 seen.append(h)
                 todo.append(h)
@@ -220,8 +231,10 @@ def helper_closure(rule_name: str, sources: dict) -> list:
 
 
 def trace(kind: str, rule_name: str, sources: dict, cand) -> str:
+    mod = home(rule_name)
+
     def text(n):
-        return sources.get(n) or _src(getattr(rs, n))
+        return sources.get(n) or _src(getattr(mod, n))
     members = [rule_name] + ([] if kind == "TR" else helper_closure(rule_name, sources))
     if kind == "TS":
         parts = [text(n) for n in members]
@@ -270,12 +283,13 @@ def mutate_rename(src: str, rng) -> str | None:
 
 
 def build_rule(rule_name: str, sources: dict):
-    """Exec the rule (and any mutated helper) into a COPY of the module namespace."""
-    ns = dict(vars(rs))
+    """Exec the rule (and any mutated helper) into a COPY of its own module's namespace."""
+    mod = home(rule_name)
+    ns = dict(vars(mod))
     for name, src in sources.items():
         if name != rule_name:
             exec(compile(src, f"<cl955:{name}>", "exec"), ns)          # noqa: S102
-    exec(compile(sources.get(rule_name) or _src(getattr(rs, rule_name)), f"<cl955:{rule_name}>", "exec"), ns)
+    exec(compile(sources.get(rule_name) or _src(getattr(mod, rule_name)), f"<cl955:{rule_name}>", "exec"), ns)
     return ns[rule_name]
 
 
@@ -318,7 +332,7 @@ def _e2_worker(args):
         record("a", {rule: m}, cand0)
     if helpers:
         h = rng.choice(helpers)
-        mh = mutate_literal(_src(getattr(rs, h)), rng)
+        mh = mutate_literal(_src(getattr(home(rule), h)), rng)
         if mh:
             record("b", {h: mh}, cand0, note=h)
     nums = sorted(k for k, v in cand0.items() if type(v) in (int, float))
