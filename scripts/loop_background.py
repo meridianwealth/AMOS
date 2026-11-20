@@ -109,6 +109,7 @@ _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
 #: carries, like the four above; the slice itself happens at the loader and
 #: this is only its record, folded at sweep end into one line.
 _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
+_FIRST_BLOCK_READINGS = {}   # F03 / CL-941, CL-948: what `series/first_block` neutralised, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _HOURLY_ROWS = {}            # F02 / CL-409: the 1h rows a 4h/8h series was resampled from, per (symbol, interval) — read by `prepare_instrument`, split into hourly P&L for g4 by `judge_survivor`
 _SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity per (symbol, interval) — read from its sidecar by `prepare_instrument`, carried onto the judged row's `data.source` by `judge_survivor`
 #: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
@@ -3143,6 +3144,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # how many of this cell's prior reads stood on another vintage.
         # Recorded, never gating; the holdout discipline reads nothing here.
         "data": _data_block,
+        # F03 / CL-941, CL-948: what the series this verdict stood on had
+        # neutralised at its start (state, block, original values). Recorded,
+        # never gating. None: the series was not prepared here.
+        "first_block": _FIRST_BLOCK_READINGS.get((inst_key, interval)),
         # CL-476 (R-CL476-1, ledger addendum 1019): the fill this verdict was
         # PRICED at — the plan, bar counts executable and fallback with the
         # reasons — and its sensitivity to the paper twin's next close.
@@ -5127,6 +5132,23 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     _tr = tsx.trusted_reading(series, spec.get("symbol") or sym, hunt_iv)
     _TRUSTED_READINGS[iv_key] = _tr.as_dict()
     series = _tr.kept
+    # F03 / CL-941, CL-948 (session A2, 2026-11-20; BUILT PROVISIONALLY under
+    # ledger note 0766b79b, Hussain reviews after): a junk LEADING BLOCK of a
+    # daily series (CHRW's one print 15.8x the next session, MRVL's three bars on
+    # a 4x split basis) is neutralised IN PLACE before anything reads it: each
+    # flagged bar takes the first good bar's value, the dates stay, so the
+    # count-based holdout boundary does not move. Research and gates:
+    # research/R-CL941-junk-first-bar.md, research/R-CL948-leading-block.md.
+    # Above TRUNCATE on purpose: the rule reads the vendor's own first bars.
+    _FIRST_BLOCK_READINGS.pop((sym, hunt_iv), None)
+    if hunt_iv == "1d":
+        from adaptive_apex.series import first_block as _fblk
+        series, _fb_reading = _fblk.neutralise(series)
+        _FIRST_BLOCK_READINGS[(sym, hunt_iv)] = _fb_reading
+        if _fb_reading.get("state") == _fblk.NEUTRALISED:
+            log(f"  [{sym}|{hunt_iv}] first block: {_fb_reading['block_bars']} leading "
+                f"bar(s) neutralised, jump x{_fb_reading['jump_factor']:.2f} at "
+                f"{_fb_reading['jump_between'][1]} (CL-941, CL-948)")
     if sym in TRUNCATE:
         series = [(d, p) for d, p in series
                   if d >= TRUNCATE[sym]]
