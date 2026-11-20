@@ -250,3 +250,43 @@ how far this moves the NOW minus point-in-time figures F199 measured at bc727ede
 Sharpe on the four trend families); that is CL-917's second act and it bears on a ruled
 measurement, so it goes to amos-assistant with this count. The step skipped when I wrote "no
 figure moves" was R4 clause (c): one measured name explained one name, not the class.
+
+## 11. Dated addition, 2026-11-20: CL-917's second act, measured. The ruled figures do not move
+
+Asked by amos-assistant: how far do the reused series move F199's figures at bc727ede? Measured,
+read only, by `research/measure_cl917_effect_on_f199.py`, which runs F199's OWN measurement
+(`research/measure_f199_cl58_survivorship.py`: its loader, `measure`, `analyse`, seed 20261118,
+5,000 draws) twice over the live tree's frozen cache. Record: the CL-917 run file under the
+artifacts folder (`cl917_reused_tickers`, run1).
+
+- **AS_MEASURED reproduces F199's record exactly** (every family's NOW minus PIT equal to
+  `artifacts/f199_cl58_survivorship/run1.json` within 1e-12).
+- **28 of the 36 reused series are long enough to be loaded** (F199's loader needs more than the
+  warm-up). They enter a point-in-time roster in 7 name-windows only: 4 at 2014-01-02 (2 of them
+  counted ALIVE), 2 at 2016-01-04 (both ALIVE), 1 at 2018-01-02, none at 2020-01-02. Roster sizes
+  with them out: 472, 484, 496, 502 (476, 486, 497, 502 as measured).
+- **With the reused series taken out, at the decision delta of -0.30:**
+
+| Family | NOW minus PIT, as measured | reused out | move | ALIVE minus PIT, as measured | reused out | move | H1 |
+|---|---|---|---|---|---|---|---|
+| stretch_reversion | +0.0607 | +0.0583 | -0.0024 | +0.0149 | +0.0152 | +0.0003 | NOT MATERIAL, unchanged |
+| breakout | +0.1275 | +0.1261 | -0.0013 | +0.0413 | +0.0406 | -0.0008 | NOT MATERIAL, unchanged |
+| ma_cross | +0.1439 | +0.1444 | +0.0004 | +0.0520 | +0.0528 | +0.0008 | NOT MATERIAL, unchanged |
+| rsi_reversion | +0.0775 | +0.0749 | -0.0027 | +0.0225 | +0.0222 | -0.0003 | NOT MATERIAL, unchanged |
+| ma_crossover | +0.1390 | +0.1388 | -0.0002 | +0.0530 | +0.0517 | -0.0013 | NOT MATERIAL, unchanged |
+| ts_momentum | +0.1499 | +0.1476 | -0.0023 | +0.0519 | +0.0507 | -0.0012 | NOT MATERIAL, unchanged |
+
+**Reading.** The largest move is 0.0027 Sharpe against a pre-registered bar of 0.10, and no H1
+reading changes. The +0.13 to +0.15 on the four trend families stands as F199 measured it. So
+section 10's "may be moved by it" is now answered for the ruled measurement: it is not, at the
+third decimal.
+
+**What this does NOT show, stated so it cannot read as an all-clear.** Taking the wrong series
+out is not putting the right ones in. For all 36 tickers the departed company's own bars are
+still absent, so those members are missing from every point-in-time average (4 of 476 at
+2014-01-02, falling to none by 2020). Departed names are the ones a survivorship correction
+exists for; whether their true returns would move the figure cannot be measured from this
+cache, because the vendor does not serve them under these symbols. And the companion on a LIVE
+window (CL-858's producer) reads rosters from later dates than F199's four, where a reused series
+has more bars: not measured here. Both are CL-917's remaining scope, and the fix shape is an ask
+through amos-assistant, not a build taken here.
