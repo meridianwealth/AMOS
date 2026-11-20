@@ -1456,8 +1456,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "78e19e23b792656fb2a222bf0214845b7d7e425d"~~   # its pin, struck 2026-11-20 by the F160 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F249 / CL-922, CL-923, CL-938 fold below; was: 2026-11-20 by the F160 / CL-952 fold (A5, ledger addendum 1415; left since the pin 78e19e2: CL-952; arrived: CL-953, CL-956, CL-957, CL-958) MEASURED with tools/ratchet_pin.py at vault ff2adec
 #: ~~UNFOLDED_CL_VAULT = "ff2adeca44d3bab9a346a4222ac4979513893bac"~~   # its pin, struck 2026-11-20 by the F249 fold below
-UNFOLDED_CL_BASELINE = 101   # 2026-11-20 by the F249 / CL-922, CL-923, CL-938 fold (A6, ledger addendum 1416; left since the pin ff2adec: CL-922, CL-923, CL-938; arrived: CL-959, CL-960) MEASURED with tools/ratchet_pin.py at vault e8e3aef
-UNFOLDED_CL_VAULT = "e8e3aefa28a119918d62f7509bac681dbc39cd36"
+#: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-20 by the F03 / CL-941, CL-948 fold below; was: 2026-11-20 by the F249 / CL-922, CL-923, CL-938 fold (A6, ledger addendum 1416; left since the pin ff2adec: CL-922, CL-923, CL-938; arrived: CL-959, CL-960) MEASURED with tools/ratchet_pin.py at vault e8e3aef
+#: ~~UNFOLDED_CL_VAULT = "e8e3aefa28a119918d62f7509bac681dbc39cd36"~~   # its pin, struck 2026-11-20 by the F03 / CL-941, CL-948 fold below
+UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F03 / CL-941, CL-948 fold (A2, ledger addendum 1419; left since the pin e8e3aef: CL-941, CL-948; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9e7ea01
+UNFOLDED_CL_VAULT = "9e7ea017cf7c5f7cbff7dbe733fc8ae7e4feb3e8"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2827,6 +2829,8 @@ FOLDED_CL_IDS = frozenset({
     "924",    # FOLDED_DONE - EVT-013's persistence window delays a one-bar change, not deletes it (F248, 5f85c397, addendum 1412)
     "937",    # FOLDED_DONE - the data gate's prior is in completed round trips, PROVISIONAL (F254, 363ca9e4, addendum 1413)
     "952",    # FOLDED_DONE - a submitted hand's joined rows are read against the register when printed (F160, 439a3399, addendum 1415)
+    "941",    # FOLDED_DONE - a junk leading bar neutralised in place, PROVISIONAL (F03, e8931db2)
+    "948",    # FOLDED_DONE - a junk leading block neutralised in place, PROVISIONAL (F03, e8931db2)
     "922",    # FOLDED_DONE - a step is dated by the words it heads; a heading-only rename cures (F249, b0bf728c, addendum 1416)
     "923",    # FOLDED_DONE - levels 1 to 4, results outside parentheses, unread step heading printed at landing (F249, b0bf728c)
     "938",    # FOLDED_DONE - a note with no results is told IN PROGRESS or no step read (F249, b0bf728c, addendum 1416)

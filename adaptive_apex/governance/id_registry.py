@@ -3215,6 +3215,12 @@ CL_DISPOSITION: dict = {
     # register (dispatcher.start_lines open_rows, read by open_rows_now). R-CL897-1 amended to C7, PROVISIONAL
     # under ledger 0766b79b (439a3399). Ledger addendum 1415; vault ff2adeca
     "952": FOLDED_DONE,
+    # F03 (2026-11-20, A2): CL-941 and CL-948 a junk leading block of a daily series is neutralised in place
+    # before the creation loop's judge reads it (series/first_block, rule B1C; e8931db2). BUILT PROVISIONAL under
+    # ledger 0766b79b on research/R-CL941-junk-first-bar.md and research/R-CL948-leading-block.md. Ledger addendum
+    # 1419; vault 9e7ea01
+    "941": FOLDED_DONE,
+    "948": FOLDED_DONE,
     # F249 (2026-11-20, A6, ledger addendum 1416; vault e8e3aefa): the ask-readiness reader dates a step by the
     # words it heads, so a heading-only rename cures an unreadable step (CL-922); levels 1 to 4 and results
     # outside parentheses, with the unread step heading printed at landing (CL-923); IN PROGRESS named (CL-938)
