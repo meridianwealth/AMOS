@@ -53,8 +53,14 @@ def print_causes(v: dict, cur) -> None:
 
 def phase(word: str) -> None:
     """F233 / CL-878: one UTC stamp per phase of a close (verify, red cause), so the record shows where its hours
-    went. A plain indented line; the queue's readers (`close_queue.read_outcome`) ignore it."""
-    print(f"  phase: {word} {_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}", flush=True)
+    went. A plain indented line; the queue's readers (`close_queue.read_outcome`) ignore it.
+
+    F237 / CL-891: `verify` is told to call this for checks T and G apart and for the long parts inside them, and
+    the line is built by `close_phases.stamp_line`, the same function its reader is tested against. `word` is
+    "<phase name> started" or "<phase name> finished". The clock is read here, at the edge (S8)."""
+    from adaptive_apex.governance import close_phases as CP
+    name, _, edge = word.rpartition(" ")
+    print(CP.stamp_line(name, edge, _dt.datetime.now(_dt.timezone.utc)), flush=True)
 
 
 def main(argv=None) -> int:
@@ -96,7 +102,8 @@ def main(argv=None) -> int:
     if a.close and not a.json:
         phase("verify started")
     v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests,
-                  run_gates=bool(a.close) and not a.no_tests, gates_at=a.gates_at)
+                  run_gates=bool(a.close) and not a.no_tests, gates_at=a.gates_at,
+                  phase_f=phase if (a.close and not a.json) else None)     # CL-891: T and G stamped apart
     if a.close and not a.json:
         phase("verify finished")
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))

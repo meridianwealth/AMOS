@@ -59,6 +59,7 @@ read from the live estate. DETERMINISM: no clock. The date is threaded in.
 """
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import os
 import re
@@ -1380,10 +1381,22 @@ def _tests_static(files, sel, a, *, repo, at_head_f=None, exists_f=None, claims_
     return None, peer_files
 
 
+@contextlib.contextmanager
+def _phase(phase_f, name: str):
+    """F237 / CL-891: tell the caller a phase of the close started and, if it returns, finished. The caller
+    reads the clock (S8: nothing here does). A phase that RAISES is left started and unfinished, which is
+    what happened; `close_phases.read` keeps that reading apart from a finished one."""
+    if phase_f is not None:
+        phase_f(f"{name} started")
+    yield
+    if phase_f is not None:
+        phase_f(f"{name} finished")
+
+
 def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
                  head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
                  head_run_f=None, state=None, clusters=None, excused_out=None,
-                 reds_out=None) -> Tuple[bool, str]:
+                 reds_out=None, phase_f=None) -> Tuple[bool, str]:
     excused_out = excused_out if excused_out is not None else {}
     reds_out = reds_out if reds_out is not None else {}
     failed_static, peer_files = _tests_static(files, sel, a, repo=repo, at_head_f=at_head_f, exists_f=exists_f,
@@ -1446,7 +1459,8 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
     # CL-325: a red the live tree's OTHER uncommitted lines cause is not this
     # cluster's - re-run exactly the reds at HEAD and keep only those still red
     if head_rerun_f is not None or tests_f is None:
-        at_head = (head_rerun_f or (lambda ns: rerun_at_head(ns, repo)))(failed)
+        with _phase(phase_f, "T rerun at head"):                # CL-891: a second run, in its own worktree
+            at_head = (head_rerun_f or (lambda ns: rerun_at_head(ns, repo)))(failed)
         live_only = [f for f in failed if f not in at_head]
         failed = [f for f in failed if f in at_head]
         reds_out.update({n: "LIVE_ONLY" for n in live_only})
@@ -1862,7 +1876,8 @@ def _base_selection(selection: dict, head: Dict[str, dict]) -> dict:
     return {**selection, "gates": gates}
 
 
-def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tuple[dict, dict]:
+def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO, *, phase_f=None
+                   ) -> Tuple[dict, dict]:
     """Each side in its OWN hermetic export over its OWN estate copy, history
     carried (CL-425), never the live tree; the live repository is watched.
 
@@ -1899,20 +1914,23 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
     with repo_watch.watched("fold_close_gates", repo):
         for side in ("head", "base"):
             commit = rng[side]
-            sel = selection if side == "head" else _base_selection(selection, out["head"])
-            todo, reused = _gates_to_run(sel, commit, on, side, repo)
-            ran: dict = {}
-            if todo["gates"]:                               # all on record: not even an export
-                from adaptive_apex.governance import estate_copies as EC
-                # F137 / CL-537: each side's estate copy (about 2 GB, measured) is removed when its
-                # gates end, raised or not; a killed close's copy is swept by the next make
-                with EC.collected():
-                    where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
-                    SS.carry_history(repo, where, commit)
-                    guard, before = guards(commit, side)
-                    ran = RG.run_gates(where, todo, python=sys.executable, on=on,
-                                       on_result=recorder(commit, side), guard=guard, before=before)
-            out[side] = dict(sorted({**ran, **reused}.items()))
+            # F237 / CL-891: each side is stamped whole (its record read, its export, its history carry and
+            # its gate runs), because a side's gates run several at once and their own seconds do not add up
+            with _phase(phase_f, f"G {side}"):
+                sel = selection if side == "head" else _base_selection(selection, out["head"])
+                todo, reused = _gates_to_run(sel, commit, on, side, repo)
+                ran: dict = {}
+                if todo["gates"]:                               # all on record: not even an export
+                    from adaptive_apex.governance import estate_copies as EC
+                    # F137 / CL-537: each side's estate copy (about 2 GB, measured) is removed when its
+                    # gates end, raised or not; a killed close's copy is swept by the next make
+                    with EC.collected():
+                        where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+                        SS.carry_history(repo, where, commit)
+                        guard, before = guards(commit, side)
+                        ran = RG.run_gates(where, todo, python=sys.executable, on=on,
+                                           on_result=recorder(commit, side), guard=guard, before=before)
+                out[side] = dict(sorted({**ran, **reused}.items()))
     return out["head"], out["base"]
 
 
@@ -1983,7 +2001,7 @@ def _head_index(rng: dict, repo: Path = REPO) -> Dict[str, set]:
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
                 rows_f=None, range_f=None, index_f=None, accepted_f=None,
-                attr_f=None, at: Optional[str] = None) -> Tuple[bool, str, dict]:
+                attr_f=None, at: Optional[str] = None, phase_f=None) -> Tuple[bool, str, dict]:
     """Check G for the current assignment `a`. The CL-444 entries are resolved
     on the committed ledger only when a selected gate carries one. A gate the
     window reads as the fold's regression is attributed (CL-441) by `attr_f`,
@@ -2002,7 +2020,7 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
         return (True, f"no gate is selected by the fold's {len(rng['changed'])} changed "
                       "path(s): nothing to rerun", {"range": rng, "selection": sel})
     on = on or _dt.date.today().isoformat()
-    head, base = (gates_f or (lambda r, s, d: run_fold_gates(r, s, d, repo)))(rng, sel, on)
+    head, base = (gates_f or (lambda r, s, d: run_fold_gates(r, s, d, repo, phase_f=phase_f)))(rng, sel, on)
     if accepted_f is not None:
         accepted = accepted_f()
     else:
@@ -2016,7 +2034,10 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
                     and (g not in AR.ACCEPTED or AR.judge(g, head.get(g))[0]))]   # CL-474
     if attr_f is None and gates_f is None:
         attr_f = lambda r, gs, d: attribute_fold_gates(r, gs, d, repo, index=index)  # noqa: E731
-    attribution = attr_f(rng, bad, on) if (bad and attr_f) else {}
+    attribution: dict = {}
+    if bad and attr_f:
+        with _phase(phase_f, "G attribution"):                  # CL-891: re-runs along the fold, CL-441
+            attribution = attr_f(rng, bad, on)
     ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)(),
                                       accepted, attribution)
     if rng.get("set_aside"):                                    # CL-573: what this close did not read, named
@@ -2038,9 +2059,13 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
-           gates_at: Optional[str] = None, static_tests: bool = False) -> dict:
+           gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
-    {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
+    {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
+
+    F237 / CL-891: `phase_f(word)` is told when check T and check G each start and finish, and the long
+    parts inside them ("T rerun at head", "G head", "G base", "G attribution"), so a close's record says
+    which of them its hours went to. It only reports; no verdict reads it, and this module reads no clock."""
     state = state if state is not None else AS.load(root)
     a = AS.current(cluster, state=state)
     out = {"cluster": cluster, "passed": False, "missing": [], "checks": {},
@@ -2159,13 +2184,14 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
             print(f"  T static half not read ({type(exc).__name__}: {exc})", flush=True)
         checks["T"] = static or (False, f"{len(sel)} test file(s) selected, NOT RUN")
     else:
-        checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
-                                   tests_f=tests_f, exists_f=exists_f,
-                                   open_rows_f=open_rows_f, head_rerun_f=head_rerun_f,
-                                   claims_f=claims_f, head_text_f=head_text_f,
-                                   work_text_f=work_text_f, head_run_f=head_run_f,
-                                   state=state, clusters=clusters, excused_out=excused,
-                                   reds_out=reds)
+        with _phase(phase_f, "T"):
+            checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
+                                       tests_f=tests_f, exists_f=exists_f,
+                                       open_rows_f=open_rows_f, head_rerun_f=head_rerun_f,
+                                       claims_f=claims_f, head_text_f=head_text_f,
+                                       work_text_f=work_text_f, head_run_f=head_run_f,
+                                       state=state, clusters=clusters, excused_out=excused,
+                                       reds_out=reds, phase_f=phase_f)
     stores = [f for f in files if (repo / f).exists() and out_of_git_by_ruling(f, repo)]
     if stores and checks["T"][0] is not None:
         ok_t, why_t = checks["T"]
@@ -2181,7 +2207,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         checks["G"] = (False, f"NOT RUN: {', '.join(already)} already failed, so the close cannot pass; "
                               "G runs when every other check passes")
     elif run_gates:
-        g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f, at=gates_at)
+        with _phase(phase_f, "G"):
+            g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f, at=gates_at,
+                                                    phase_f=phase_f)
         checks["G"] = (g_ok, g_why)
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}
