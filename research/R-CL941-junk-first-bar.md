@@ -488,3 +488,20 @@ They DISAGREE at the edges:
 * The simulation's GREEN failure shows that SCAN's guard against real
   volatility also hides junk on 5 volatile listings.
 * The research leg has nothing on crypto, where 4 of those 5 sit.
+
+*Dated correction, 2026-11-20, same day (A2), found while pre-registering
+CL-948's gate:* **C2 above was VACUOUS for SCAN.**
+* The real set was defined as the series SCAN does not flag (step 4
+  pre-registration, *"REAL = every such series SCAN does not flag"*). So
+  ~~"C2 HOLDS (0 of 427, against at most 4)"~~ is true by construction: SCAN
+  could not neutralise a series that was excluded for being flagged.
+* C2 measured something only for MAD1 and ALL.
+* The pre-registration had no RED plant for SCAN on C2. That is the
+  four-step's pre-registration break-test, skipped: *"a criterion that
+  cannot fail is not a criterion"*.
+* **What stands:** C1, C3 and the plants.
+* **What does not:** any claim that SCAN neutralises no real first day.
+* The real-side test is re-done in `research/R-CL948-leading-block.md`
+  step 4, on genuine stretch starts cut from mid-history. SCAN is that
+  note's rule with a one-bar block, and the gate reports SCAN's rate
+  there. The CL-941 recommendation is unchanged until that result reads.
