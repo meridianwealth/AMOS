@@ -567,3 +567,40 @@ measured next, in its own commit, before any recommendation is revised.
 
 **I6 holds and R2 qualifies it.** The ratio orders passes only if edges scale with the SESOI. That is
 carried into the recommendation as a stated condition.
+
+## 18. Back to the stores after I1: step 1's reading is corrected
+
+*(Dated correction, 2026-11-20, session A15. Sections 1, 5, 6 and 12 say that no effect size on record
+makes a creation batch CONFIRMATORY. **That is wrong, and this section replaces it.** Those sections
+are left as written so the error can be read. What was checked: each measured strategy's power at its
+own SESOI over its own creation holdout, by `research/measure_cl910_own_holdout.py`, record
+`artifacts/cl910_options/own_holdout_run1.json`.)*
+
+**How the error was made.** Step 1 read power for T2's eleven strategies over T2's planned FORWARD
+years, 1.4 to 19, and for the recorded passes at addendum 665's class medians. Neither is the window a
+creation batch is registered with. That window is the instrument's reserved holdout, and it is long.
+The pre-registered gate paired the SESOIs with those windows, I1 failed, and the stores confirm it.
+
+**Measured, derived from data** (`data/trials/holdout_reservations.jsonl`, 203 daily reservations;
+`data/tester/t2_status.json`; `data/loop_state/bg_passes.jsonl`):
+
+- A reserved daily holdout runs 1.0 to 10.5 years, median 8.95.
+- For 0.80 power at one hypothesis the median instrument needs a SESOI of 0.83. At the count of 7,188 held-out batches it needs 1.73.
+- Only 4 of T2's 11 measured strategies have a reservation on record. Their power at their own SESOI:
+
+| Strategy | SESOI | Creation holdout | Power at one hypothesis | At the judge's count | At 7,188 batches | At 237,064 pool rows | T2's figure, forward plan |
+|---|---|---|---|---|---|---|---|
+| CHFSGD stretch_reversion | 2.16 | 7.06 y | 1.00 | 1.00 (k 5) | 0.92 | 0.75 | 0.72 |
+| CHFZAR stretch_reversion | 0.95 | 6.05 y | 0.76 | 0.65 (k 2) | 0.02 | 0.00 | 0.07 |
+| AMD breakout | 0.46 | 9.16 y | 0.40 | 0.29 (k 2) | 0.00 | 0.00 | 0.01 |
+| AMD ma_cross | 0.31 | 9.16 y | 0.24 | 0.16 (k 2) | 0.00 | 0.00 | 0.01 |
+
+- So **one of four is CONFIRMATORY** at one hypothesis, at the judge's count and at the batch count, and none at the pool's row count.
+- Across the 203 reserved instruments, a SESOI of 0.80 is confirmatory at one hypothesis on 7, a SESOI of 0.95 on 149, and 2.16 on 194. At the batch count only 2.16 is, on 161. The class medians (0.16, 0.46, 0.63) are confirmatory on none.
+
+**What this changes.**
+
+1. The label is not constant. Under 1c it reads CONFIRMATORY for a batch whose SESOI is high against its holdout, which in practice means an instrument that is costly to trade at our size, since the SESOI is the smallest edge worth funding. That is what the label is for, and it is information.
+2. **Which count the label's power uses decides almost everything**, and step 1 did not see it as a choice. One hypothesis, the judge's own count, the count at registration, or the pool's rows give 1, 1, 1 and 0 of 4 here, and 149, n/a, 0 and 0 of 203 instruments at a SESOI of 0.95. This is now part of R-CL99-1.
+3. Refusing every non-confirmatory batch (5b) does not close the book. It keeps the few high-SESOI batches and refuses the rest. The simulation puts it at 13% of true edges promoted, against 92% for the recommended route.
+4. Seven of the eleven measured strategies have no reservation on record, and 35 of T2's 46 have no SESOI. The correction rests on four strategies. That is stated, not hidden.
