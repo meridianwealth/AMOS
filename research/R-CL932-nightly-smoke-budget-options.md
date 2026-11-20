@@ -216,3 +216,70 @@ detect slowing.
    timeout ends the nightly's process tree is UNMEASURED here.
 6. **Scope.** Addendum 984's text does not reach this test's bound, and I carried it there. Whether the
    bound is governed by that rule at all is put in step 3 as a question, not assumed either way.
+
+## 3. Step 1, returned to after step 2 — O3 recomputed by its source's method, O6 broken alone, and the i.i.d. condition measured
+
+*Added 2026-11-20, its own commit, because step 2 found a method fault in step 1 (O3) and added an
+option (O6). Same store, same script (`research/measure_cl932_budget_options.py`, its new
+`return_to_step1`), same rule for post-fix rows (still 0). Step 1's own O3 lines are left as they were
+printed; this section supersedes them.*
+
+### The i.i.d. condition (Kalibera and Jones), measured
+
+- **Not independent.** The lag-1 autocorrelation of the 478 nightly estimates, in time order, is
+  **0.665**; a white series would sit inside about ±0.091.
+- **Not identically distributed.** Day medians move 366 to 904 s across 16 days:
+  771, 500, 590, 652, 549, 757, 762, 583, 518, 366, 409, 441, 471, 496, 851, 904.
+- **What follows.** Every distribution bound read in step 2 assumes i.i.d. runs, and this series fails
+  both halves, on unfixed code and with the layouts mixed. Kalibera's words apply: the estimates "will be
+  biased".
+
+### O3, recomputed by Tolhurst's finite-sample bound (Berndt et al. 2024, equation 1)
+
+| Sample | n | budget at p = 0.05 | budget at p = 0.01 |
+|---|---|---|---|
+| all days | 478 | 1,459 s (λ 4.44) | 2,712 s (λ 10.87) |
+| 11-19 and 11-20 | 40 | 1,900 s (λ 4.26) | unreachable |
+| 11-14, one quiet day | 48 | 479 s (λ 4.70) | unreachable |
+
+Step 1's asymptotic figures were close at large n (1,443 and 1,910 s at p = 0.05). The difference is at
+small n: the bound's floor is 1/(n+1). A tail of p = 0.01 is unreachable below 99 runs, and p = 0.05
+below 20.
+
+**Out of sample** (fit on one day's rows, score the next day's):
+- **Fit at all:** 7 of 14 day pairs only. The other seven have fewer than 20 rows (8 to 18).
+- **Where it fit and held:** six of the seven fits held, 0 over on the next day.
+- **Where it broke:** the fit on the quiet day 11-14 (479 s) had **22 of 48** of 11-15's rows over it.
+  This is the autocorrelation in practice: a budget fitted on a quiet stretch fails on the next busy one.
+
+**O3's break, completed.** Fitted on our series, the bound is either loose enough to be unremarkable
+(1,459 s from all days) or wrong the next day (479 s from a quiet one). Its own assumption fails, and a
+fit needs 20 runs or more before p = 0.05 even exists. It survives only as a check on a figure chosen
+otherwise, never as the source of the figure.
+
+### O6, new: Berndt's cap, twice the highest recorded run
+
+- **Out of sample**, using only the rows BEFORE each day: the cap ran 1,634 to 2,235 s, and **0 rows
+  of any later day exceeded it** (0 of 467).
+- **On the post-fix single runs:** 2 × 351 = 702 s unlinked; 2 × 606 = 1,212 s in the close's layout.
+- **The breaks:**
+  - (a) It only rises: one slow run sets it for good, so a slowed nightly widens its own bound (Daly's
+    and the row's point).
+  - (b) It is a max, so it rests on the one slowest run and not on a single typical one. That makes it
+    stable, but sensitive to one bad sample: 2,235 s comes from one 1,337 s whole-test row.
+  - (c) Taken on post-fix rows only, it would need its own history first, about 2 days (step 1).
+  - (d) Berndt used it as a SEARCH CAP for the optimiser. Adopting it as the bound itself is our
+    extension, untested in the source.
+
+### What the return to step 1 leaves for step 3
+
+The distribution-based options (O3 and O6) are not sound sources for a number on this series as it
+stands. One is broken by the i.i.d. failure, the other by ratcheting. That points step 3 toward bounds
+whose basis does not need a stable distribution: a hang guard set from purpose (O5), with the run time
+tracked apart. Whether the 3x rule governs this test at all (step 2, item 6) also stays open for step 3.
+The post-fix rows still decide the layout question.
+
+**Agreement:** the store and step 2's sources now agree that the series breaks the distribution
+methods' i.i.d. assumption (lag-1 0.665; day medians 366-904 s). The sources disagree with each other
+on tight against generous. The store shows a quiet-day fit failing 22 of 48 the next day, which is
+evidence against tight fitted bounds here.

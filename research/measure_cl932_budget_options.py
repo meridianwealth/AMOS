@@ -136,8 +136,78 @@ def main(path):
           " spec requirements 101 s, capability light pass ~110 s, all measured on the UNFIXED run)")
 
     # --- O5: one hang guard (the close's per-test deadline) and no subprocess budget
+    return_to_step1(pre)
     print("\n== O5 the subprocess bound becomes the hang guard only (R-CL720: the close's per-test DEADLINE_S 3600 s):"
           f" max pre-fix row {max(r['s'] for r in pre):.0f} s is {max(r['s'] for r in pre) / 3600:.2f} of it")
+
+
+def tolhurst_bound(n: int, lam: float) -> float:
+    """Berndt et al. 2024, equation 1 (Tolhurst's sample form of Cantelli): an upper bound on
+    P(T - mean >= lam * Qn) for the next run, given n past runs. Valid for integer n >= 2, lam > 1."""
+    k2 = n * lam * lam / (n - 1 + lam * lam)
+    return math.floor((n + 1) / (k2 + 1)) / (n + 1)
+
+
+def tolhurst_budget(sample, p):
+    """The smallest budget mean + lam*Qn whose Tolhurst bound is <= p, with Qn^2 = (n+1)/n * Sn^2.
+    Sn is the sample sd with n-1 (statistics.stdev); the paper does not say which, so this is stated."""
+    n = len(sample)
+    m, sd = statistics.mean(sample), statistics.stdev(sample)
+    qn = math.sqrt((n + 1) / n) * sd
+    lam = 1.0001
+    if p < 1.0 / (n + 1):           # the bound's floor is 1/(n+1): a tail rarer than that is unreachable
+        return float("nan"), float("nan")
+    while tolhurst_bound(n, lam) > p:
+        lam += 0.01
+    return m + lam * qn, lam
+
+
+def lag1(xs):
+    m = statistics.mean(xs)
+    num = sum((a - m) * (b - m) for a, b in zip(xs, xs[1:]))
+    den = sum((a - m) ** 2 for a in xs)
+    return num / den if den else float("nan")
+
+
+def return_to_step1(pre):
+    """Added 2026-11-20 by R-CL932's return to step 1 (step 2 found O3's method wrong, and O6)."""
+    print("\n== RETURN TO STEP 1 (after step 2)")
+    seq = [r["s"] - OVERHEAD_S for r in pre]                  # time order
+    n = len(seq)
+    print(f"  i.i.d. check, lag-1 autocorrelation of the nightly estimates in time order: {lag1(seq):.3f}"
+          f" (n {n}; about +-{2 / math.sqrt(n):.3f} is the 2-se band of a white series)")
+    by = defaultdict(list)
+    for r in pre:
+        by[day(r["t"])].append(r["s"] - OVERHEAD_S)
+    days = sorted(d for d in by if len(by[d]) >= 3)
+    meds = [statistics.median(by[d]) for d in days]
+    print(f"  day medians in order (n>=3 days): {[round(x) for x in meds]}")
+    print(f"  the day median moved {min(meds):.0f} to {max(meds):.0f} s across {len(days)} days")
+    print("  O3 (Tolhurst, Berndt eq. 1), by sample:")
+    for label, sample in (("all days", seq),
+                          ("11-19 and 11-20", by["2026-11-19"] + by["2026-11-20"]),
+                          ("11-14 (one quiet day)", by["2026-11-14"])):
+        for p_ in (0.05, 0.01):
+            b, lam = tolhurst_budget(sample, p_)
+            print(f"    {label}: n {len(sample)}, p {p_}: lam {lam:.2f} -> {b:.0f} s")
+    print("  O3 out of sample: fit on each day's rows, score the NEXT day's rows (p = 0.05):")
+    for d0, d1 in zip(days, days[1:]):
+        if len(by[d0]) >= 5:
+            b, _ = tolhurst_budget(by[d0], 0.05)
+            if math.isnan(b):
+                print(f"    fit {d0} (n {len(by[d0])}) -> unreachable at p 0.05 (needs n >= 20); {d1} not scored")
+                continue
+            over = sum(1 for x in by[d1] if x > b)
+            print(f"    fit {d0} (n {len(by[d0])}) -> {b:.0f} s; {d1}: {over} of {len(by[d1])} over")
+    print("  O6 (Berndt's cap, 2x the highest recorded run), out of sample, by the rows BEFORE each day:")
+    seen = []
+    for d in days:
+        if seen:
+            cap = 2 * max(seen)
+            over = sum(1 for x in by[d] if x > cap)
+            print(f"    {d}: cap {cap:.0f} s from {len(seen)} earlier rows; {over} of {len(by[d])} over")
+        seen.extend(by[d])
+    print("  O6 at the post-fix single runs (R-CL909): 2x 351 = 702 s unlinked; 2x 606 = 1212 s live layout")
 
 
 if __name__ == "__main__":
