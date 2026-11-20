@@ -5,8 +5,6 @@ research, so it needs no hand; log it through the door first, then the four step
 Logged as CL-946 (vault 6d4b0883, door lines a86051c7). Research only: nothing here is built. Ruled method: the
 four steps in strict order, each its own commit (Hussain, 2026-11-14, tightened 2026-11-17, -18 and -19).
 
-**Four-step: step 3 of 4**
-
 **Settled rulings this note does not re-open** (R2; carried from amos-assistant's list, 2026-11-20): 1116
 (R-CL607-1: every selected gate runs, no thinning); 1113 (R-CL604-1: a gate's GREEN is reused only the day it was
 earned); 1110 (one automatic re-run of a close whose every red is PEER or ENV); 1114 (seven F140 provisionals
@@ -333,6 +331,60 @@ the fixed seeds. **Worlds:** 1,000 per arm per seed, chosen a priori: the standa
 under 0.7 points. Every run is counted in the results, red ones included. The results commit cites this section's
 commit.
 
+## 7. Step 4 — results (pre-registration 65a5b1a9, gate c346f8c8, every run counted)
+
+Three runs, all with `--plant`, 1,000 worlds per arm, on the live record read 2026-11-20 ~15:30Z (325 trace jobs, a
+pool of 95 finished runs, 23 deaths, death rate 0.195 per run, 10 stamped verify shares). Seeds 946 and 20261120
+(fixed), then 2026112015 (fresh, the run's day and hour). All three: **FAIL**, the same way.
+
+| Seed | H1 (A halves lag) | H2 (A adds <= 2% hours) | H3 (A cause latency <= 1.5x) | H4 (A lag <= D's) | H5 (A keeps causes; plant RED) |
+|---|---|---|---|---|---|
+| 946 | 0.0 FAIL | 1.0 pass | 0.994 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+| 20261120 | 0.0 FAIL | 1.0 pass | 0.982 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+| 2026112015 | 0.0 FAIL | 1.0 pass | 0.986 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+
+Medians across worlds, seed 946 (the other two within 0.7 h on every lag):
+
+| Arm | M1 lag h | M2 cause h | M3 slot-h | M4 open at end | M5 causes by end |
+|---|---|---|---|---|---|
+| BASE | 76.9 | 77.5 | 505.3 | 180 | 0.59 |
+| A | 65.2 | 87.4 | 505.3 | 158 | 0.45 |
+| D | 31.6 | 32.4 | 728.8 | 117 | 0.86 |
+| PL (plant) | 27.8 | 162.1 | 477.1 | 111 | 0.00 |
+
+**Calibration:** BASE reproduces the record it was drawn from. It spent 505 slot-hours against the 502 measured in
+section 0, at a median lag of 77 h against the record's 74 h on finish day 11-20.
+
+**Reading.**
+- **A is not adopted.** It cuts the median lag by 15%, not the pre-registered half. The localisation jobs it frees
+  from the close still queue for the same two slots, total work is unchanged (H2 holds exactly), and in a queue with
+  no idle hour a freed slot is taken at once by the next job, often another close's localisation. A also loses
+  causes: 45% of red closes have a cause by the end against BASE's 59% (H5). H3 passes only because BASE's cause
+  latency is itself the whole lag.
+- **This is the finding, under R3:** verdict first moves the verdict only when the queue has slack. Step 1 part D
+  broke O3-fifo as "cuts the lag to a verdict, not the queue's length"; the simulation shows that under overload it
+  hardly cuts the lag either. Step 2's SafeRevert arrangement is Google's, where culprit finding runs on capacity
+  apart from the test cycle; it does not transfer to two shared slots, which is the scope limit section 3 named.
+- **H4 fails decisively** (A's lag is below D's in no world): a third slot cuts the median lag to 32 h, the cause
+  latency to 32 h and the open count to 117. It does that by doing more of the queued work (729 slot-hours against
+  505), not by wasting less. The simulation assumes a third slot runs as fast as two. Step 1 part B's break (a),
+  contention on this one machine, is NOT tested here; the record has no figure for it.
+- **The plant** (PL, localisation dropped) reads RED on H5 in every world, as required. It also shows what
+  localisation costs this queue: PL's lag of 28 h is the lag with that work gone. Dropping it would re-open ruling
+  1110's re-run and the relay's causes, so it is not an option, but it bounds what any localisation saving could buy.
+
+**What the pre-registration sends back.** H4's failure: "step 3 is restated with D in view." H1's failure: A is not
+presented. So no ask goes to amos-assistant on this cycle. Provisional R-CL946-1 (adopt A) is WITHDRAWN before
+it was sent. The next cycle starts at step 3 with D in view, and must also carry what this run did not measure:
+D's contention on this machine (step 1's open break), and a D-plus-A combination. Any new or combined option is
+broken on the stores in its own step-1 commit first, then re-registered and re-simulated.
+
+**Agreement:** the three legs agree that the queue is overloaded and that most of its hours do not produce a
+verdict a submitter can act on. They **disagree** on the remedy, and the disagreement is this cycle's result. The
+research leg (SafeRevert) supports separating culprit finding from the verdict. Our stores and the simulation say
+that separation buys about 15% when both share two saturated slots. What moves the lag on this record is capacity
+or less work per close, and capacity's cost on this machine is unmeasured.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -340,6 +392,9 @@ commit.
 | D | `data/governance/close_queue.jsonl` read by `research/measure_cl946_close_backlog.py`, 2026-11-20 | every figure in sections 0 and 1 |
 | D | `tools/close_phases.py --since 2026-11-10 --json` (F237 / CL-891) | the verify and red-cause split of the stamped runs |
 | D | `research/R-CL878-close-localisation-cost.md`, Results (F233, addendum 1353) | localisation 25 to 45% of long closes, before stamps |
+| D | `scripts/mc_cl946_verdict_first.py`, runs of 2026-11-20 (seeds 946, 20261120, 2026112015) | section 7 |
+| A | the eight sources graded in section 3 (Step 2) | sections 3 and 7 |
 
-**Agreement:** not yet stated. Step 1 is the stores' leg only; the research leg (step 2) and the reconciliation
-follow in their own commits.
+**Simulation leg:** scripts/mc_cl946_verdict_first.py
+
+**Agreement:** see section 7, the results.
