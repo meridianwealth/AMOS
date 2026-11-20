@@ -2490,7 +2490,7 @@ CLUSTERS = (
     Cluster(
         key="F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
         mechanism="the claim tool reads the rulings queue only for a cluster already in the cluster table, so a ruling-blocked row in a cluster that does not exist yet is granted the shared claim that the same row in a known cluster is refused",
-        rows=("921", "930"),
+        rows=("921", "930", "947"),
         founded_on=("921",),
         files=("tools/fold_claim.py",),
         tier=2,

@@ -2512,6 +2512,9 @@ FAULT_CLASS: Dict[str, str] = {
     # close queue service rate below its arrival rate, lag unmeasured and
     # unbounded
     "CL-946": "K00:design",
+    # a ruling-held cluster's provisional build has no claim or dispatch route
+    # (Hussain's direction, ledger 0766b79b)
+    "CL-947": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
