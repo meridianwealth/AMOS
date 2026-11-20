@@ -182,8 +182,6 @@ The options (S), (E), (L) and (D) are not changed by the refinement; their break
 
 ## 4. Step 3 — the recommendation, stated before any pre-registration (2026-11-20)
 
-**Four-step: step 3 of 4**
-
 **Recommended: confirm R-CL894-1 as built, (P), and complete it as (P+)**: a fidelity test of the planted pair
 against a real published pair, and a regime-stage plant, `regime-drop-instrument`, that drops one instrument from
 what the loop passes to `sweep_once`, which the gate must catch. Both are built as a CHECK repair in their own act,
@@ -222,3 +220,79 @@ on no change. (L): an input outside the tree that moves daily. (D): the RED that
 every seed; whether (S) catches it (predicted: no, its stub ignores what it is passed); that (E) reads RED on no
 change; and that (L) behaves as (P). If (P) misses the regime plant, the recommendation falls back to confirming (P)
 for the vendor reach alone and reports that its inputs bought no power on the stage.
+
+## 5. Step 4 — pre-registration (2026-11-20; committed before any gate code is written or run)
+
+**Four-step: step 3 of 4**
+
+(Kept until the results land, as the commit route admits a note before its step-4 legs exist; the gate is
+committed alone next, and the results add its **Simulation leg:** line.)
+
+**What is run.** The estate's own no-op gate, `scripts/mc_loop_stage_noop.py` at the commit this pre-registration
+lands on, under four options, each materialised by the new gate as a temporary copy beside it (removed after):
+(P) the gate unchanged; (S) `sweep_once` pinned to a stub, no plant, no re-point; (E) the re-point kept, nothing
+planted; (L) the live tree's ten daily pairs copied into the world. Each option's edit is the one in
+`research/cl894_1/variant_*.diff` (committed at e1f398b2), re-made in the new gate as literal find-and-replace so
+it refuses to run if the anchor has moved. Every copy also gains one entry in its `PLANTS` table:
+
+- **`regime-drop-instrument`**: in the AFTER source of `scripts/loop_background.py`, replace
+  `instruments=sorted(set(_RL_PAIRS.values())))` with `instruments=sorted(set(_RL_PAIRS.values()))[:-1])`. It drops
+  one instrument from what the loop passes to the regime stage. Chosen in step 3 (break P+2): it changes what the
+  stage is given whether or not the stage raises anything.
+
+**The gate.** `scripts/mc_cl894_world_inputs.py`, with an `R24` literal, committed ALONE after this section and
+before any scored run. Results are committed separately and cite this pre-registration's commit.
+
+**Seeds.** Fixed: 20261007 (the build's record seed) and 894. Fresh: one drawn at run time from the operating system,
+never run before, printed with the results. The no-op gate takes the seed by `--seed`.
+
+**Runs per seed.** (P) with `--all-plants` (the unplanted comparison, then the six existing plants and the new one);
+(S) with `--plant-regime-drop-instrument`; (E) unplanted; (L) with `--plant-regime-drop-instrument`.
+
+**Invariants, each with what a failure changes.**
+
+| | Invariant | Bar | If it fails |
+|---|---|---|---|
+| J1 | (P)'s unplanted comparison reads GREEN with I5 HOLDS | every seed | (P) is not a no-op world: R-CL894-1 cannot be confirmed; it goes to him as broken |
+| J2 | (P) catches `regime-drop-instrument` (its PLANT line reads RED (caught)) | every seed | the planted inputs bought no measured power on the stage: the recommendation falls back to confirming (P) for the vendor reach alone, and (P+)'s plant is not offered |
+| J3 | (P) catches the six existing plants | every seed | the change to the world cost power elsewhere: R-CL894-1 cannot be confirmed |
+| J4 | (E)'s unplanted comparison reads RED with a refused network reach | every seed | step 1's (E) finding does not reproduce: section 1.3 is corrected before the ask |
+| J5 | reported, NOT a bar: whether (S) catches the regime plant (predicted: no); whether (L) catches it (predicted: yes); (L)'s and (P)'s unplanted counts | none | none: it is the comparison the ask carries |
+
+**Plants of this gate (each must make it FAIL).** `--plant-null-regime`: the regime plant's replacement equals its
+anchor, so it changes nothing; J2 must fail. `--plant-no-repoint`: (P)'s copy loses the line that re-points
+`market_data.CACHE`; J1 must fail.
+
+**What is not tested, stated before the run.** Changes inside the regime stage's own module (the gate compares two
+versions of the loop, not of the stage). Native code and child processes outside the audit hook (the build note's
+stated limit). Whether the reading "a world is its fixture" is right: that is his ruling, not a measurement.
+
+**Break-test of this pre-registration (drill step 14).**
+- *Reused holdout:* step 1's runs used seed 20261007; it is kept as a fixed seed because it is the build's own record
+  seed, and seed 894 and a fresh seed carry the bars too.
+- *Hindsight labels:* none; the bars are verdict words the no-op gate prints.
+- *Small N per cell:* one run per option per seed; the gate is deterministic for a seed (B3 STABLE in step 1), so a
+  repeat adds nothing; three seeds vary the world.
+- *Uncounted trials:* step 1's runs were exploratory and are counted as such; the regime plant was chosen in step 3
+  before this section. A bar changed after a run is a new trial.
+- *Cost differences:* none.
+- *A settled ruling it re-opens:* none; CL-204 (a run never rewrites the committed artifact) is kept: no option run
+  passes `--record`.
+- *An existing module it duplicates:* none; it drives the existing gate and adds one plant to temporary copies.
+
+
+**The legs as declared before the run.** Sources by letter grade (restating step 2's grades, none regraded):
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| B | Fowler, "TestDouble" (sells consulting and books) | a planted store is a fake, a pinned stage is a stub |
+| B | *Software Engineering at Google*, ch. 13 (book sold by O'Reilly) | stubs leak; a fake owes a fidelity test |
+| B | Industrial Logic, "Characterization Testing" (sells coaching) | a characterization test's power is a property of its inputs |
+| spec | pytest, Jest and Gherkin documentation | fixture apart from oracle (pytest, Jest); the Given inside the specification (Gherkin, the other way) |
+
+**Agreement:** before the run, the code (the gate as built is GREEN, I5 HOLDS, 6 of 6), the record (R3 names
+scenario, threshold and criterion; the precedents CL-218 and CL-551 made this gate's world a check repair in its own
+act) and the research (fixture apart from oracle in the xUnit tradition) agree that (P) changed the gate's fixture
+and not its criterion. They DISAGREE in two places: 46.3 and Gherkin put a scenario's inputs inside its
+specification; and the research says the inputs bound the gate's power, which no plant has yet measured on the
+regime stage. The run is for the second.
