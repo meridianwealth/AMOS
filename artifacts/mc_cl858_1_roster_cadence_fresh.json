@@ -1,0 +1,50 @@
+{
+ "prereg": "research/R-CL858-1-roster-read.md Step 4a (5c30ca57)",
+ "r24": {
+  "green": [
+   "WEEKLY with the acceptance check: W1 no worse than MONTHLY and QUARTERLY in the base world, W2 no worse than QUARTERLY in the stress world, W3 no worse than NEVER, every seed."
+  ],
+  "red": [
+   "WEEKLY_NOCHECK: the weekly read with no acceptance check; a read landing on a mass deletion leaves a blank roster. P needs its mean error ABOVE WEEKLY's in every seed.",
+   "NEVER: the roster held from day 0; W3 needs WEEKLY no worse."
+  ],
+  "same_path": "One world, every arm: the same change events, edit lags and damage; the arms differ only in their read days and whether a read is checked.",
+  "seeds": {
+   "fixed": [
+    8581,
+    85812
+   ],
+   "fresh": "202611208, passed with --seed, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "GATE_SOUND": true,
+   "PASS": true,
+   "P_plant_red": true,
+   "W1": true,
+   "W2": true,
+   "W3": true,
+   "mean_member_days_wrong": {
+    "BASE": {
+     "DAILY": 657.0866666666667,
+     "MONTHLY": 7062.68,
+     "NEVER": 799531.3466666667,
+     "QUARTERLY": 20528.593333333334,
+     "WEEKLY": 1978.6,
+     "WEEKLY_NOCHECK": 8017.58
+    },
+    "STRESS": {
+     "DAILY": 4988.653333333334,
+     "MONTHLY": 11388.76,
+     "NEVER": 799553.4933333333,
+     "QUARTERLY": 24898.453333333335,
+     "WEEKLY": 6312.473333333333,
+     "WEEKLY_NOCHECK": 13381.026666666667
+    }
+   },
+   "seed": 202611208,
+   "worlds_per_kind": 300
+  }
+ ]
+}

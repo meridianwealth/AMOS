@@ -7,8 +7,6 @@ steps back for them (ledger 6d451fde); this one *"stays in force as built and ow
 before it is presented again"* (amos-assistant, 2026-11-20). This note runs them. Nothing here
 changes code until he rules.
 
-**Four-step: step 3 of 4**
-
 **The gap (R3).** The roster and its change log were read once, by hand, on 2026-08-24. A
 roster held for ever misses every index change after its read day; the cross-asset panel's
 breadth and the companion's point-in-time rosters both read it.
@@ -315,3 +313,66 @@ Outside the worlds, stated: past-row corrections (step 1 measured that they help
 so leaving them out can only flatter the cadences that read less); a page edit that lands
 before the effective day; damage that the acceptance check could see but our model of it does
 not.
+
+## Step 4b — results of the pre-registration (5c30ca57): the plant fires, and W1 to W3 hold in every seed
+
+Gate `scripts/mc_cl858_1_roster_cadence.py`, committed alone at df44285b (blob 1ec07d07), after
+the pre-registration at 5c30ca57 and before any run; the blob was the same when it ran. Records
+under the artifacts folder: `mc_cl858_1_roster_cadence_fixed` and `_fresh`. 300 worlds a kind a
+seed. Nothing was changed between the pre-registration and the run.
+
+Mean member-days wrong over a ten-year world (a member-day is one name wrong for one day):
+
+| Seed | World | DAILY | WEEKLY | MONTHLY | QUARTERLY | NEVER | WEEKLY_NOCHECK (plant) |
+|---|---|---|---|---|---|---|---|
+| 8581 | base | 652 | **1,967** | 7,008 | 20,370 | 793,220 | 8,549 |
+| 8581 | stress | 5,073 | **6,388** | 11,422 | 24,672 | 794,800 | 12,997 |
+| 85812 | base | 661 | **1,990** | 7,072 | 20,575 | 802,629 | 8,437 |
+| 85812 | stress | 5,243 | **6,556** | 11,574 | 24,970 | 796,378 | 13,258 |
+| 202611208, fresh | base | 657 | **1,979** | 7,063 | 20,529 | 799,531 | 8,018 |
+| 202611208, fresh | stress | 4,989 | **6,312** | 11,389 | 24,898 | 799,553 | 13,381 |
+
+- **P, the plant, FIRES in every seed:** a weekly read without the acceptance check is about four
+  times worse than with it (8,018 to 8,549 against 1,967 to 1,990), because a read that lands on
+  a blanked table leaves a blank roster. So the gate sees the damage it plants, and the criteria
+  are read.
+- **W1 holds:** in the base world weekly is about 3.5 times better than monthly and 10 times
+  better than quarterly.
+- **W2 holds, and it answers step 3's stated overturn:** with a year-long quiet damage episode
+  once a year, every cadence carries the damage for about as long, because it sits on the page
+  itself; reading less often does not avoid it, it only adds staleness. Weekly stays about four
+  times better than quarterly.
+- **W3 holds** by three orders of magnitude.
+- Reported, not a criterion: DAILY is about three times better than weekly in the base world
+  (652 against 1,980). A member-day here is one name of 500 for one day; weekly's 1,980 over ten
+  years is about 0.5 names wrong on an average day, and daily's 650 about 0.2.
+
+### Step 4b, what is established and what is not
+
+Established, on planted worlds at our measured change rate: the weekly re-read with the
+acceptance check beats every cadence that reads less often, in both worlds, and the acceptance
+check is what keeps a damaged read from costing four times as much. Against reading daily it
+costs about 0.3 names on an average day, for seven times fewer requests.
+
+Not established: the edit lag (0 to 3 days, a priori) and both damage rates rest on a secondary
+report and one editor's study (graded C); past-row corrections were left out (step 1 measured
+they favour a re-reader). And nothing here is evidence on the one question Hussain alone can
+answer: the contact the fetch should send.
+
+### Step 4b, the ask
+
+**R-CL858-1, recommended:** keep the weekly re-read at the creation loop's sweep start, as built
+at a20cfd60, and add the two refinements of step 3. One is a vintage row naming the past days and
+names a re-read moved. The other is a User-Agent that names the client and carries a contact,
+plus `maxlag`, as Wikimedia's policy asks. **And the question for Hussain:** which contact, an
+email address or a URL of his, may the fetch send to Wikimedia? Until he answers, none is sent,
+and the stated risk is that the read may be blocked without notice, which the producer survives
+on the held roster.
+
+**Agreement:** the code (the producer re-reads weekly and survives a failed read), the vault
+(CL-58 option (b): the companion itself never fetches) and the research (Wikimedia's policy
+allows the cadence by orders of magnitude and asks for a contact) agree that a weekly read from
+the loop's edge is sound, and our measurement and the planted worlds agree that weekly beats
+every slower cadence. They DISAGREE in two places. The companion's docstring reads as forbidding
+any loop fetch of a publisher, where the ruling it carries is about the reader. And the policy
+asks for contact information that our code does not send, which only Hussain can supply.

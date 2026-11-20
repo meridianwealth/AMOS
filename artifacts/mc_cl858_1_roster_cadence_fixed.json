@@ -1,0 +1,78 @@
+{
+ "prereg": "research/R-CL858-1-roster-read.md Step 4a (5c30ca57)",
+ "r24": {
+  "green": [
+   "WEEKLY with the acceptance check: W1 no worse than MONTHLY and QUARTERLY in the base world, W2 no worse than QUARTERLY in the stress world, W3 no worse than NEVER, every seed."
+  ],
+  "red": [
+   "WEEKLY_NOCHECK: the weekly read with no acceptance check; a read landing on a mass deletion leaves a blank roster. P needs its mean error ABOVE WEEKLY's in every seed.",
+   "NEVER: the roster held from day 0; W3 needs WEEKLY no worse."
+  ],
+  "same_path": "One world, every arm: the same change events, edit lags and damage; the arms differ only in their read days and whether a read is checked.",
+  "seeds": {
+   "fixed": [
+    8581,
+    85812
+   ],
+   "fresh": "202611208, passed with --seed, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "GATE_SOUND": true,
+   "PASS": true,
+   "P_plant_red": true,
+   "W1": true,
+   "W2": true,
+   "W3": true,
+   "mean_member_days_wrong": {
+    "BASE": {
+     "DAILY": 652.1333333333333,
+     "MONTHLY": 7008.013333333333,
+     "NEVER": 793220.08,
+     "QUARTERLY": 20370.433333333334,
+     "WEEKLY": 1966.92,
+     "WEEKLY_NOCHECK": 8548.973333333333
+    },
+    "STRESS": {
+     "DAILY": 5072.566666666667,
+     "MONTHLY": 11422.04,
+     "NEVER": 794800.1066666667,
+     "QUARTERLY": 24672.233333333334,
+     "WEEKLY": 6387.653333333334,
+     "WEEKLY_NOCHECK": 12996.786666666667
+    }
+   },
+   "seed": 8581,
+   "worlds_per_kind": 300
+  },
+  {
+   "GATE_SOUND": true,
+   "PASS": true,
+   "P_plant_red": true,
+   "W1": true,
+   "W2": true,
+   "W3": true,
+   "mean_member_days_wrong": {
+    "BASE": {
+     "DAILY": 661.4933333333333,
+     "MONTHLY": 7072.213333333333,
+     "NEVER": 802629.1466666666,
+     "QUARTERLY": 20574.786666666667,
+     "WEEKLY": 1990.1666666666667,
+     "WEEKLY_NOCHECK": 8436.873333333333
+    },
+    "STRESS": {
+     "DAILY": 5243.306666666666,
+     "MONTHLY": 11573.613333333333,
+     "NEVER": 796378.28,
+     "QUARTERLY": 24970.153333333332,
+     "WEEKLY": 6555.706666666667,
+     "WEEKLY_NOCHECK": 13258.006666666666
+    }
+   },
+   "seed": 85812,
+   "worlds_per_kind": 300
+  }
+ ]
+}
