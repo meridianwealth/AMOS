@@ -111746,3 +111746,51 @@ LEFTOVERS: R-CL895-1 option C, the gate's prior in completed round trips with th
 LEFTOVERS: the four stale TURNOVER families (rsi_reversion, stretch_reversion, breakout, seasonality, re-measured 1.6x to 1.8x their recorded flips, R-CL895-1 F5), a new number in a decision path, four steps owed by A5 under F260 — `RULING CL-955`
 LEFTOVERS: the near-constant can-test cell reading (R-CL895-1 F2), its own cluster F258 at amos-assistant's word — `RULING CL-949`
 LEFTOVERS: a per-bar-size prior, since the daily-measured figure is not conservative at 1h (R-CL895-1 E1), is a new measured table that no row asks for and is written on every intraday record by data_gate.turnover_basis — `LIMIT — measured, carried on the record by design`
+
+## Addendum 1414 — F251 / CL-931 and CL-950 BUILT: an estate copy declares what it took, and its own repository honours that, so a copy no longer reads 3,833 tracked paths as deleted, and a worktree's copy takes the worktree's HEAD (session A12, worktree wt-A12; 2026-11-20)
+
+**The rows (R3, with file and quote).** CL-931 (vault `05-build/open-items.md`): *"In every estate copy the nightly's artifact-records question reads every artifact record the copy did not take as DELETED."* The owners: `adaptive_apex/health/benchmark.py` `EXTRA_DIRS = ("artifacts/counterfactual", "artifacts/health_benchmark")`; `adaptive_apex/governance/git_env.py` `private_clone`, `_git(["read-tree", "HEAD"], work, env)`. Handed as F251-COPY-ARTIFACTS-UNCOPIED by amos-assistant, batch B-9 (Hussain, 2026-11-20: "2. update it because we've got 25 clusters opened up now"). CL-950 was found by this build's measurement: *"An estate copy made from a session's WORKTREE gets its own repository with the MAIN checkout's HEAD, not the worktree's."* It was logged through the door (vault f38d0d98, door lines abcd91b5) and joined to F251, owned by A12.
+
+**The gap, named.** Nothing declared what an estate copy took, so the copy's own repository, its index read whole from HEAD, claimed every tracked file. Measured on wt-A12 (HEAD a48124c7) with `research/measure_r_cl931_copy_scope.py`: **3,833** tracked paths read deleted in a fresh copy. Of those, **2,577** were committed artifact records that `artifact_records.working_changes` read as DELETED, so `HC.arch.artifact_records` read a loss in every copy, planted or not. The rest were research 766, BTC_DATA 212, governance 118, legend 76 and others. **0** tracked paths inside the copier's folders were missing. The copy's HEAD read 9b5b236a, the main checkout's, because a bare clone of the common git dir takes the main checkout's HEAD (CL-950).
+
+**Route and research** (`research/R-CL931-copy-scope.md`).
+- R4 answered at step 3, the provenance's SCOPE. `private_clone` was written for CL-358's isolation, where the index only had to exist. The index has the scope of the repository, and the copy has the scope of the copier. Cause: an unbuilt intent.
+- Differential: (G1) the question cannot tell designed absence from deletion; (G2) the copier takes too little; (G3) the copy's repository claims what the copy does not hold. Measured: the deletions span 15 top-level folders and none lies inside a copied one. G2 would cost 190 MB more per copy, about 75 copies per run, and still leave 1,256 paths. G3 is the gap.
+- Research, graded. Every git-doc source is B (the git project, sells nothing). git-update-index: *"The primary purpose of the skip-worktree bit is to enable sparse checkouts, i.e. to have working directories with only a subset of paths present."* The contrary source, the maintainer's 2022 patch: *"status, diff, grep, etc. all ignore it"*, so a marked path that comes back is hidden. That was measured here, and it happened. The gitfaq warning concerns hiding changes to PRESENT files, which is not this use. A (Gruber et al., ICST 2021): *"28 % were caused by test infrastructure problems"*, a verdict set by the environment, not the code.
+- The estate's own precedent: `sealed_suite.carry_history` already marks an export's excluded paths skip-worktree, *"so their absence is declared rather than read as a deletion"*.
+
+**Built (aa0f2359).**
+- `adaptive_apex/governance/git_env.py`:
+  - `COPY_SCOPE` (`.estate_scope.json`), `write_copy_scope` and `read_copy_scope`.
+  - `_declare_uncopied` marks skip-worktree each tracked path that is BOTH outside the copy's declared scope AND absent on disk. It turns sparse checkout on with an every-path pattern (non-cone `/*`), so git clears the bit from any marked path that is present when it reads the index.
+  - `private_clone` calls `_declare_uncopied` and records the count in its clone mark (`uncopied_declared`). It now takes the SOURCE's own HEAD: the branch when the source is on one and the clone's branch equals the commit read, else that commit, detached.
+- `adaptive_apex/health/benchmark.py` `make_estate_copy` declares the folders and root files it took.
+- `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the five new write sites (the clone mark, the scope file, the sparse pattern, the measurement's two plants); none is a record.
+
+**What it does that the check does not require.** It fixes every git reader of a copy, not only the artifact question, and research/, legend/, BTC_DATA/ and the rest read absent by design too. The scope is DECLARED, never inferred from absence, so a record the source itself lost inside a copied folder still reads deleted in the copy. A present file is never marked, so the release gate's wider copy is read as before. A copy declares and records how many paths it marked, so the number is seen, not assumed.
+
+**Proof.**
+- `tests/test_cl931_copy_scope.py`, 10 tests on scratch repositories.
+  - On HEAD before the build, 4 failed: `test_plant_an_unplanted_copy_reads_no_committed_record_as_deleted` (*"the copy's own repository reads what the copier never took as deleted"*), `test_the_copy_declares_its_scope_and_the_clone_records_what_it_marked`, `test_plant_a_copy_of_a_worktree_takes_the_worktree_head`, and `test_plant_a_detached_worktree_gives_a_detached_copy_at_its_commit` (each HEAD read the main checkout's commit).
+  - Twins passed on HEAD: a copied record rewritten or deleted after the clone still reads lost; a live deletion inside a copied folder still reads deleted; a present uncopied file is read; a folder with no declaration marks nothing; a copy of the main checkout keeps its branch.
+  - One twin was added after the research: `test_twin_an_uncopied_record_that_reappears_after_the_clone_is_read`. It FAILED on the first build, which had no sparse checkout, and passes with it.
+- Real copy of this tree after the build (`research/measure_r_cl931_copy_scope.py --scope-fix`): **0 deleted** (was 3,833), `working_changes` **0** (was 2,577), **3,837** paths declared, HEAD abcd91b5 = the worktree's. Plants made after the clone:
+  - a rewrite reads REWRITE;
+  - a deletion reads DELETED;
+  - an append reads APPEND;
+  - an uncopied record written after the clone reads REWRITE.
+- Simulation: no figure, threshold or policy moves. The leg is the planted run.
+- Break-test, the seven items: no fitted figure and no cost figure. CL-358's ruling stands (the copy keeps its own repository, the live one is only read). `carry_history` is unchanged. Nothing is duplicated.
+
+**Limits, stated.** `HC.arch.artifact_records` has no benchmark planter; it is now benchmarkable in a copy, but planting a loss is a separate build. A tracked path that `_ignore` drops inside a copied folder would still read deleted; 0 today. Which verdicts a worktree-sourced copy's history questions move, now that they read the worktree's branch, was not measured run by run. The sparse-checkout behaviour is measured on git 2.53.
+
+**Suite.** Focused set on this change (`tools/suite_time.py focused --scanners --run --paths` the three code paths, before the sync): **focused: 2,513 collected, 2,506 passed, 2 failed, 5 errors**, and **live lane: 4 collected, 4 passed**. Each of the seven reds is the environment, not this build: five read git *"unable to write file .git/objects/... Permission denied"* in a scratch repository under the parallel run, and `tests/test_f58_live_stores.py::test_the_stager_refuses_an_own_citation_without_a_holding_snapshot` read *"is not the live tree"*. Re-run alone, all seven pass (18 nodes, 18 passed). After the sync, the record-writer census tests (`tests/test_cl255_census_reach.py`, `test_cl303_census_keys.py`, `test_cl390_census_key.py`, `test_commit_guard.py`, `test_f66b_scratch_and_sites.py`) with the plants and `tests/test_git_env.py`: 133 collected, 133 passed.
+
+**Learn (step 23).** A human did not find CL-931: A7 found it profiling the nightly (CL-909). CL-950 was found by this build's own measurement. The step skipped at CL-358's build was R4 step 3, the provenance's scope: the clone was proved to isolate git writes, and no one asked what its index claimed about the copy.
+
+RULINGS: none yet. Nothing is asked: no number, threshold or ruled text moves, and no verdict changes in the live tree.
+
+LEFTOVERS: `HC.arch.artifact_records` has no planter in `adaptive_apex/health/benchmark.py`'s PLANTERS — `LIMIT — the question can now be benchmarked in a copy, and a planter is a separate build`
+LEFTOVERS: a worktree-sourced copy's history questions now read the worktree's branch, not the main checkout's — `LIMIT — which verdicts move was not measured run by run`
+
+FILES. Build commit aa0f2359. `adaptive_apex/governance/git_env.py` (`private_clone`, `COPY_SCOPE`, `write_copy_scope`, `read_copy_scope`, `_declare_uncopied`), `adaptive_apex/health/benchmark.py` (`make_estate_copy`), `tests/test_cl931_copy_scope.py` (new), `research/R-CL931-copy-scope.md` (new), `research/measure_r_cl931_copy_scope.py` (new), `adaptive_apex/governance/fold_notes/F251-COPY-ARTIFACTS-UNCOPIED.json` (new, the fold note). `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`: the five new write sites declared). Door lines abcd91b5, vault row f38d0d98.
