@@ -109114,3 +109114,32 @@ LEFTOVERS:
 - other modules strip a crypto symbol for a vendor fetch or a cost lookup and are not screens `LIMIT — census in research/R-CL804-gate-normalise.md, none issues a bucket`
 
 FILES. `adaptive_apex/prospecting/screening_gate.py`, `tests/test_cl804_gate_normalise.py`, `research/R-CL804-gate-normalise.md`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
+
+## Addendum 1370 — F72 / CL-904 FIXED at a9d4340b: the scenario declines RE-READ against `runtime/execution_record.py`, which CL-798's build added without the re-read it owed; harvest NIL (session A12, worktree wt-A12; 2026-11-20)
+
+**The row (R4, with file and quote).** CL-904 (vault `05-build/open-items.md`, logged through `tools/log_fault.py` on 2026-11-20, K04, cluster F72-FILL-CAPTURE-UNSCHEDULED). `tests/test_decline_staleness.py` `test_the_declines_have_been_verified_against_the_current_surface` read, at line 28: *"THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED. Verified against the surface as at 2026-11-11. Since then: ARRIVED (1): runtime/execution_record.py"*. The module arrived in 7d58d6fc (F72 / CL-798, this session, 2026-11-19, ledger addendum 1331). Reported by A4 on amos-assistant's word as a NEW failure in release r20261119-784e31a against r20261118-9af1181. Routing step 2 answered: the test's own docstring says what it guards and that the fix is the re-read. The defect claim stood; nothing explained it away.
+
+**The gap.** Nothing was missing in the system. A step was missing in the CL-798 build: a new module under a watched directory owes a re-read of every decline before it lands, and that build's focused set did not contain this test, so the red was first seen in the release comparison. In its absence the pin was red on every run from 7d58d6fc to a9d4340b and no decline had been read against the execution record.
+
+**The re-read** (measured on this tree at b42fee28, 2026-11-20, by importing both harnesses). 39 declines sit in eleven decline dictionaries: `_EF_BLOCKED` (6) in `adaptive_apex/scenarios/apex_harness.py`, and ten in `adaptive_apex/scenarios/apex_harness_m11.py` (6, 3, 1, 2, 2, 1, 12, 4, 1 and 1). An AST read of the two files finds 28 `DeclineEvidence` call sites, 2 and 26; the difference is the tranche dictionaries built in loops. Each decline's whole text, struck text excluded, was searched by word for execution, fill, quote, spread, slippage, probe, midpoint, price improvement and store, and every hit was read in context. Five declines touch the subject:
+
+  * J1-1: a SCENARIO_DEFECT on the harness's own `filled_qty` (#54, an order while the venue is shut). Not a capability Apex lacks.
+  * D1-4, G4-1, C3-1: order-gated. D1-4's oracle opens *"fills = [e for e in _filled(r) if e.order_size_gbp > 0]"*; all three wait on the HARNESS placing an order (#54). The module places, sizes and sends nothing.
+  * E1-4: waits on *"PRODUCERS AND MAPPING for `fee_tier` and `cumulative_volume_gbp`, **AND** an order path (#54)"*. A row of the execution record carries venue, symbol, order id, side, price, quantity, the fill's time and the quote it was judged against, and neither of those two fields. Neither escape opens.
+
+**HARVEST NIL. No decline changes.** One thing differs from the last five arrivals and is stated in the note: a scenario module DOES import this one. `apex_harness.e2_4` reads the store where it read a literal. E2-4 is a scored scenario (`classify` returns RUN for all twelve E ids but E1-4), so that is a change to what a scored scenario reads, which CL-798 built and addendum 1331 records, and not a decline become scoreable.
+
+**What was changed.** `adaptive_apex/scenarios/decline_staleness.py`: a dated note of the re-read appended above `VERIFIED_ON`, the old date struck and left, `VERIFIED_ON` set to 2026-11-20, and `runtime/execution_record.py` added to `VERIFIED_SURFACE` in its sorted place. Nothing about the test, the watched directories or any decline was changed (R3: the check is untouched).
+
+**What was NOT run, said plainly.** No research note and no simulation: no figure, threshold or policy moves, and the act is a reading of our own code against our own declines. The enumeration script lived in the session scratchpad and is not committed; the method is stated above so it can be re-run. The classify fall-throughs (the generic UNCLASSIFIED note and the register's shared unblocker) were read as text and name no execution or quote subject; their per-scenario ids were not enumerated.
+
+**Tests.** `tests/test_decline_staleness.py`: before, 8 collected, 7 passed, 1 failed; after, 8 collected, 8 passed. With `tests/test_c3_reclassification.py` and `tests/test_decline_evidence.py`: 64 collected, 63 passed, 1 skipped.
+
+**Learn (drill step 23).** The step skipped at CL-798 was the focused set's choice: a build that adds a module under `runtime/`, `execution/` or `data_vendors/` runs `tests/test_decline_staleness.py` before it lands, whatever the selector returns.
+
+RULINGS: none. A check repair by re-reading, within the delegation interval; no ruling is opened or re-opened.
+
+The CL-904 vault row landed at vault 32ebab69 (amos-assistant's blob of CL-901 to CL-908). The door lines (FAULT_CLASS K04, F72 rows gain 904) wait their turn behind A2's, by amos-assistant's landing order, and are not in this commit.
+
+FILES. Fix commit a9d4340b. `adaptive_apex/scenarios/decline_staleness.py`.
+LEFTOVERS: none
