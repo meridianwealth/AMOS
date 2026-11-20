@@ -112323,3 +112323,80 @@ FILES. Build commit f4af83ed. `adaptive_apex/research/cell_cost.py` (`quote_reco
 *Dated note, 2026-11-20 (session amos-assistant) — CL-910 R-CL99-2 RULED.* CL-910 R-CL99-2 RULED by Hussain, *"recommendation taken"* (his answer to ask 4 of 5, the only question in the message it answers): research/R-CL910-fresh-step4.md section 7's text as written (ask_readiness READY: prereg 57b7fb02, results 6e3edae2): **R-CL99-2 (dating). Recommendation: yes, unchanged.** Mark each family as recorded first, recorded after, or cannot be dated. "Cannot be dated" is its own mark, read as not recorded first, and refuses nothing. That reading misclassifies about 6 of 16 families against about 10 the other way, and it is the better bet with probability 0.80. Still open on CL-910: R-CL99-4. Owner A7 (F243).
 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-910 R-CL99-4 RULED; all five R-CL99 asks now answered.* Asked the checklist-items question alone (ask 5 of 5), Hussain replied *"recommendation taken"*, so CL-910 R-CL99-4 is RULED as written in section 7 of research/R-CL910-fresh-step4.md: **R-CL99-4 (the checklist items). Recommendation: yes, unchanged.** Correct the stale note now, and point both items at the new record after it is built, each as its own change. No simulation applies to this item. The five rulings on CL-910 sit at 5ab8e3db (R-CL99-3), 983df431 (R-CL99-1), ce4b50bb with its correction 86c85ee2 (R-CL99-5), 7ac0670a (R-CL99-2) and here (R-CL99-4); F243 is A7's to build.
+
+## Addendum 1425 — F255 / CL-936 BUILT: `runtime/attribution.py` RETIRED (it never imported: `trade_lifecycle.OpenPosition` never existed), and the gap it hid is closed: `landed_imports.census` reads, standing, that every module of the `adaptive_apex` package imports (session A8, worktree wt-A8, 2026-11-20)
+
+**The gap (R3), named before the build** (`research/R-CL936-dead-attribution-import.md`). The only import
+reader, the commit route's `landed_imports.check` (CL-533), reads what a landing touches and prints a HEAD
+failure as *"inherited (fails at HEAD too, not refused)"*. A package module no landing reaches can stay
+broken for good: `runtime/attribution.py` imported a class `trade_lifecycle` never defined (absent at
+49b3b1c1) and sat broken from the initial commit until A5 measured it by chance (F21 / CL-907).
+
+**Routed (R4), answered at step 5.** The module's record (expected against realised edge per closed trade)
+is written today by `runtime/paper_bot.py` (`record_realized_trade`, realised P&L by FIFO lot from
+`paper_portfolio.on_sell_fill`). So the module is a dead DUPLICATE, not an unbuilt seam (S5): repairing it
+would make a second writer of that record (break-test item 7). The row's grep missed the repository root:
+`throwaway_phase_eight.py` was its only importer, itself broken on `build_open_position_from_intent`, the
+one of thirteen root throwaways that does not resolve.
+
+**Measured** (derived from data: this tree at d8509846, every module `landed_imports.is_library` accepts,
+through `run_importer` in batches of 120): 1,685 modules (833 package, 725 scripts, 127 tools), 112.8 s,
+5 failing: `runtime/attribution.py`; three `research/design_sims/` modules printing into a cp1252 pipe
+(CL-907's residue); `scripts/mc_cl65_sesoi_v2.py` on an untracked cache (CL-907's own case). The
+`design_sims/` modules run simulations at import: two batches of ten took 43.5 s and 19.4 s, every other
+batch of 120 about 1 s.
+
+**What is built (e7d35815).**
+- `adaptive_apex/governance/landed_imports.py`: `census(root, prefix="adaptive_apex/", budget_s)` reuses
+  `_library_texts`, `is_library` and `run_importer` (no importer of its own); `CENSUS_BATCH = 120`, chosen a
+  priori (CL-907's batch; one command line of 1,685 paths fails with WinError 206, measured);
+  `CENSUS_EXCLUDED`, one path prefix (`research/design_sims/`) with its measured reason. A batch with no
+  reading names every module in it with `TIMED_OUT` or `NO_READING`, never clean. Files are enumerated from
+  disk, never by `pkgutil.walk_packages`, which by its own documentation ignores a package's ImportError.
+- `adaptive_apex/runtime/attribution.py` and `throwaway_phase_eight.py`: RETIRED (`git rm`), each one
+  `git show 49b3b1c1:<path>` away.
+- `adaptive_apex/scenarios/decline_staleness.py`: the DEPARTURE recorded in `VERIFIED_SURFACE` with its
+  re-read (every decline of both harnesses searched for the module's subject and names; none cites it;
+  HARVEST NIL).
+
+**What the mechanism does that the check does not require.** The check needs only this one file gone. The
+census names the NEXT dead package module the first suite run after it breaks, whoever broke it, with its
+exception, so a missing name is told apart from an environment read; and its single exclusion is declared
+in code with its reason, where the census is read.
+
+**Research, graded** (in the note): the import-every-module test is ordinary practice, B, in pytest's own
+`testing/test_meta.py` (*"Test importing of all internal packages and modules."*, one subprocess per module)
+and pyca/cryptography's; argued the other way by CPython's `test___all__` (*"Silent fail here seems the best
+route"*, environment-dependent stdlib) and Stinner on import side effects. The census imports in a separate
+`-I` interpreter, never pytest's, and fails loudly because this package's environment is pinned. Dead-code
+studies (Romano et al., *IEEE TSE* 2020; Haas et al., *TOSEM* 2020) were read as abstracts only and decide
+nothing.
+
+**Break-test before adopting** (in the note): no statistical claim (holdout, labels, N, trials: n/a); cost
+none; settled ruling re-opened: none (`decline_staleness`'s *"Re-record this only after re-reading the
+declines"* honoured); module duplicated: none added, one removed.
+
+**Tests.** `tests/test_cl936_package_imports.py` (new, 8): plants
+`test_plant_a_module_importing_a_name_its_source_never_defined_is_named`,
+`test_plant_a_module_that_raises_at_import_is_named_with_its_exception`,
+`test_plant_a_batch_that_gives_no_reading_is_never_read_as_clean`; twin
+`test_twin_the_same_module_with_the_name_defined_reads_clean`; the standing reading
+`test_every_package_module_imports_on_this_tree` (14.4 s). 8 RED at d8509846, 8 GREEN with the build.
+Focused (`tools/suite_time.py focused --paths`, the five paths): 46 collected, 45 passed, 1 failed =
+`tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`, RED at
+dcb80424 WITHOUT this build: *"ARRIVED (2): data_vendors/breadth_pit_feed.py,
+execution/postonly_probe_runner.py"* (5e2e8a5d, A11; 4b6212a2, A7), re-reads owed by those landings, routed
+to amos-assistant. `fix_loop.py take` is not run: CL-936 is not in the checker's queue (logged by the door
+into a handed cluster). `scripts/fix_blast.py --base f5a24271`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (record `artifacts/fix_blast/cl936_2026-11-20.json`).
+
+RULINGS: none yet. None asked: retiring a module that never imported, and a test-side census, are
+engineering; the register's needs-ruling cell reads no.
+
+FILES. `adaptive_apex/governance/landed_imports.py`, `adaptive_apex/scenarios/decline_staleness.py`,
+`adaptive_apex/runtime/attribution.py` (deleted), `throwaway_phase_eight.py` (deleted),
+`tests/test_cl936_package_imports.py` (new), `research/R-CL936-dead-attribution-import.md` (new),
+`artifacts/fix_blast/cl936_2026-11-20.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: scripts/ and tools/ are not in the standing census (852 guarded modules, about 30 s more) — `LIMIT — the commit route's check imports the ones a landing touches (research/R-CL936, Build residue)`
+LEFTOVERS: research/design_sims/ is excluded and three of its modules fail into a cp1252 pipe — `LIMIT — CL-907's residue, named in CENSUS_EXCLUDED`
+LEFTOVERS: a static read of a name missing from its module (pylint E0611) is not built — `LIMIT — the census catches the same class by importing (research/R-CL936, Build residue)`
