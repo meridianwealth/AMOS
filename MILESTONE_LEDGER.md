@@ -109698,6 +109698,10 @@ FILES.
 
 RULINGS: none taken by this note. FILES. MILESTONE_LEDGER.md (this note only).
 
+*Dated note, 2026-11-20, later the same day (session A11, worktree wt-A11), under addendum 1378 — the question the retraction above left open is MEASURED: F199's ruled figures do not move.* `research/measure_cl917_effect_on_f199.py` (commit 8a8edf80) runs F199's own survivorship measurement twice over the frozen cache, as measured and with the reused-ticker series taken out. As measured it reproduces F199's record exactly. The reused series enter 7 name-windows (4 at 2014-01-02, 2 at 2016-01-04, 1 at 2018-01-02, none at 2020-01-02). Taken out, NOW minus point-in-time at the decision delta moves by at most 0.0027 Sharpe against the pre-registered bar of 0.10, and no H1 reading changes; the +0.13 to +0.15 on the four trend families stands. Not shown, and CL-917 stays OPEN for it: the 36 departed companies' own bars are missing from the cache, and the companion on live windows is not measured (`research/R-CL858-breadth-pit-refresh.md` section 11).
+
+RULINGS: none taken by this note. FILES. MILESTONE_LEDGER.md (this note only).
+
 ## Addendum 1379 — F216 / CL-777 wave 4 BUILT at 016c6e5f: the rule programme owes nothing. Two long-side FX rules benched as pre-registered and admitted on three cells (fx 1d and 8h FULL), five cells CLOSED on a measured cost frontier (crypto 4h, 8h; fx 15m, 1h, 4h; self-resolved, R-CL777-1), and CL-912 found and fixed: the bench admitted a sub-day-only rule past a duplicate door it never read (session A3, worktree wt-A3; 2026-11-20)
 
 **Asked for.** F216-RULE-PROGRAMME, row CL-777, handed to A3 by amos-assistant on 2026-11-19 (Hussain's "yes" to the re-cluster, 81b9739c). On 2026-11-20 `tools/rule_programme.py owed` printed seven RESEARCH lines with no candidate: fx 15m, 1h, 4h, 8h, 1d and crypto 4h, 8h. Research note: `research/R-CL777-rule-programme-wave4.md`. The route is R-CL577-1 (addendum 1091): rule entry and cell closure are engineering's, through FIX_DRILL and the admission bar.
