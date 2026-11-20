@@ -1467,9 +1467,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F176 / CL-976 fold below; was: 2026-11-20 by the F255 / CL-936 fold (A8, ledger addendum 1425; left since the pin 71910e9: CL-936; arrived: CL-968, CL-969) MEASURED with tools/ratchet_pin.py at vault 859fd16
 #: ~~UNFOLDED_CL_VAULT = "859fd16ff20bdbe8c4c968d2b8430662cc26b9c1"~~   # its pin, struck 2026-11-20 by the F176 fold below
 #: ~~UNFOLDED_CL_BASELINE = 115~~   # struck 2026-11-20 by the F74 / CL-980 fold below; was: 2026-11-20 by the F176 / CL-976 fold (A3, ledger addendum 1428; left since the pin 859fd16: none; arrived: CL-970 to CL-983, peers' door rows, CL-976 folded here) MEASURED with tools/ratchet_pin.py at vault 0d856aa
-UNFOLDED_CL_BASELINE = 114   # 2026-11-20 by the F74 / CL-980 fold (A6, ledger addendum 1429; left since the pin 0d856aa: CL-980; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2dc3e32
+#: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-20 by the F03 / CL-814 fold below; was: 2026-11-20 by the F74 / CL-980 fold (A6, ledger addendum 1429; left since the pin 0d856aa: CL-980; arrived: none) MEASURED with tools/ratchet_pin.py at vault 2dc3e32
 #: ~~UNFOLDED_CL_VAULT = "0d856aa3c93b9dc57c1ebab9350c34eaa9425edf"~~   # its pin, struck 2026-11-20 by the F74 fold below
-UNFOLDED_CL_VAULT = "2dc3e32e772ef49157a8298ea15713fd85561436"
+#: ~~UNFOLDED_CL_VAULT = "2dc3e32e772ef49157a8298ea15713fd85561436"~~   # its pin, struck 2026-11-20 by the F03 / CL-814 fold below
+UNFOLDED_CL_BASELINE = 115   # 2026-11-20 by the F03 / CL-814 fold (A2, ledger addendum 1431; left since the pin 2dc3e32: CL-814; arrived: CL-984, CL-985) MEASURED with tools/ratchet_pin.py at vault b140984
+UNFOLDED_CL_VAULT = "b140984ffbd85ed8f232c7fed91e0b1e8c2e9f1f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2844,6 +2846,7 @@ FOLDED_CL_IDS = frozenset({
     "952",    # FOLDED_DONE - a submitted hand's joined rows are read against the register when printed (F160, 439a3399, addendum 1415)
     "941",    # FOLDED_DONE - a junk leading bar neutralised in place, PROVISIONAL (F03, e8931db2)
     "948",    # FOLDED_DONE - a junk leading block neutralised in place, PROVISIONAL (F03, e8931db2)
+    "814",    # FOLDED_DONE - the T2 gate reads (h) and (i); the counted re-check ran (F03, 8988307f)
     "922",    # FOLDED_DONE - a step is dated by the words it heads; a heading-only rename cures (F249, b0bf728c, addendum 1416)
     "923",    # FOLDED_DONE - levels 1 to 4, results outside parentheses, unread step heading printed at landing (F249, b0bf728c)
     "938",    # FOLDED_DONE - a note with no results is told IN PROGRESS or no step read (F249, b0bf728c, addendum 1416)
