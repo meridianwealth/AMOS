@@ -462,3 +462,91 @@ the fresh seed:**
   criterion, not to the option;
 * the cost of the second look, which is computed in step 3
   (expected_bar_change 1.0000041).
+
+## Step 4 — results
+
+**The run.**
+* Pre-registration: **fd123bbd**.
+* Gate: `scripts/mc_cl814_2_attributable_pair.py`, committed alone at
+  a704d549. It was not edited after; a smoke run at 2,000 rows before that
+  commit only checked that it executes.
+* Run 2026-11-20 at 50,000 candidates per cell, on the fixed seeds 8142,
+  1120 and 20261120 and the fresh seed 74219: 16 cells, 4.3 s.
+* Each cell holds 8,160 to 8,428 legacy passes, of which 31.0% to 32.9% are
+  addendum 665's case (T665).
+* The ranges below span the four seeds.
+
+| Policy | D = 0 recall / false holds | D = 0.3 | D = 0.6 | D = 1.0 |
+|---|---|---|---|---|
+| P0, as built | 1.000 / 0.000 | 1.000 / 0.514-0.526 | 1.000 / 0.729-0.750 | 1.000 / 0.902-0.908 |
+| P1, the pair | 1.000 / 0.000 | 0.342-0.366 / 0.088-0.097 | 0.161-0.171 / 0.073-0.078 | 0.041-0.047 / 0.035-0.036 |
+| P3 | 1.000 / 0.000 | 0.764-0.780 / 0.147-0.150 | 0.672-0.708 / 0.186-0.194 | 0.610-0.623 / 0.195-0.207 |
+| **P3L (A)** | **1.000 / 0.000** | **0.746-0.769 / 0.112-0.119** | **0.651-0.687 / 0.160-0.166** | **0.587-0.602 / 0.173-0.188** |
+| P2, k = 0.5 | 0.491-0.522 / 0.044-0.048 | 0.501-0.529 / 0.047-0.053 | 0.511-0.541 / 0.044-0.050 | 0.497-0.515 / 0.039-0.052 |
+| P2, k = 1 | 0.257-0.280 / 0.007-0.010 | 0.256-0.289 / 0.008-0.011 | 0.257-0.282 / 0.007-0.011 | 0.261-0.268 / 0.007-0.012 |
+| P2, k = 2 | 0.012-0.020 / 0.000 | 0.016-0.017 / 0.000 | 0.014-0.019 / 0.000 | 0.012-0.017 / 0.000 |
+| ALL (plant) | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+
+**Against the pre-registered criteria, for P3L:**
+* **C1 FAILS** at every D >= 0.3. Recall is 0.587 to 0.769, against 0.90.
+* **C2 FAILS** at every D >= 0.3. False holds are 0.112 to 0.188, against
+  0.10.
+* **C3 HOLDS.** P3L's recall minus false holds is at least P1's and P0's at
+  every D >= 0.3, on every seed.
+* **C4 HOLDS.** The share of nulls among unheld passes is at most the base
+  share plus 0.01 everywhere (for example, at D = 0.6: 0.1405 against a base
+  of 0.1461). A hold-only pair leaves no worse set behind.
+
+**Plants:** all behave.
+* RED: hold-all fails C2 at D = 0.
+* RED: P0 fails C2 at D = 0.6 (false holds 0.729 to 0.750).
+* GREEN: P3L at D = 0 is exact (recall 1.000, false holds 0.000).
+
+**No option meets C1, C2 and C4 everywhere.** The gate prints *"options
+meeting C1, C2 and C4 everywhere"* as False for every one. So by the
+pre-registered decision rule, **A (P3L) stands as provisional**, and C1 and
+C2's failures at D >= 0.3 go into the ask. Nothing was re-tuned.
+
+**What the results say** (grade E, a proxy; the real judge was not run):
+
+1. **Once the judge has drifted, no option built on today's judge
+   reproduces addendum 665's own verdict.** The trade is between catching
+   the ruled cases and holding drift:
+   * P0 catches all of them and holds most drifters: false holds 0.51 at
+     D = 0.3, up to 0.91.
+   * P1 holds few drifters, but its recall collapses with drift (0.04 at
+     D = 1).
+   * P3L is the best balance (C3) and still misses a quarter to two fifths
+     of the ruled cases, while holding a tenth to a fifth of the rest.
+2. **P3L's misses are what step 3 predicted.** A legacy door that today's
+   judge fails at both prices hides the fill's effect on that door. On the
+   real 12, that is KC4 on the six passes whose KC4 p has crossed 0.05 at the
+   decision close since their legacy reading. For example, S-BG-10924:
+   legacy 0.0474, today 0.1713.
+3. **P2 is not a remedy.** At any k its recall is 0.54 or below, at every D.
+4. **The only exact row in the table is D = 0: a judge with the legacy
+   thresholds.**
+   * This points to an option the four steps did not break: re-check
+     through the judge AS IT WAS on the pass's date. That means the loop
+     code at the pass's commit, the KC4 pool filtered to rows dated before
+     it, and the cost registry resolved at that date (it is bitemporal).
+   * That is Harvey, Liu & Zhu's *"at each point in time"* reading.
+   * It is NOT recommended here. It is unbuilt and unbroken, and a new
+     option needs its own four steps.
+   * It goes to Hussain as a named possibility, not as an option.
+
+**THE ASK, as it now stands (R-CL814-2):**
+* **Option A (recommended, provisional):** P3L.
+  * Holds 8 of the 12 today.
+  * In simulation, under drift, it catches 59% to 77% of addendum 665's
+    cases and holds 11% to 19% of the rest. It fails the pre-registered 90%
+    and 10% bars and is the best of the four.
+  * Two counted looks (bar change 1.0000041).
+* **Option B:** P1, the whole-verdict pair. Holds 2. Recall 4% to 37%
+  under drift.
+* **Option C:** P0, as built. Holds 11. Catches every case and holds 51% to
+  91% of the rest under drift. One look.
+* **Option D:** P2 at a ruled k. Holds 0 today. Recall 54% or below at any
+  k.
+* **Named, not an option:** the judge of the pass's date, the only exact
+  route in the simulation. A new four-step if he wants it.
