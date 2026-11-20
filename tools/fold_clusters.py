@@ -2469,6 +2469,15 @@ CLUSTERS = (
         tier=3,
         note="split from CL-92 (F20) by amos-assistant 2026-11-20 so CL-92 folds on its constant half; sized by the 75 in-force rulings a test cites; the aimed-plant runner of CL-812 is the mechanism to reuse DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: that mechanism is which code wrote a receipt; this is whether a test asserts a ruled behaviour; F20-HEALTH-ESTATE: its hand closes on the built rows; this is a new build sized by 75 rulings, moved out on amos-assistant's word; F66-ARTIFACT-RECORDS-UNGUARDED: that mechanism is unguarded records under artifacts/; this is a ruling's enforcement test.",
     ),
+    Cluster(
+        key="F249-ASK-READINESS-UNREADABLE-NO-CURE",
+        mechanism="the ask-readiness check dates a step heading by the commit that introduced it and says a rename cures an unreadable one, so a note whose steps are in order in git but whose headings it cannot read has no route to READY once its results have landed",
+        rows=("922",),
+        founded_on=("922",),
+        files=("adaptive_apex/governance/ask_readiness.py",),
+        tier=2,
+        note="logged 2026-11-20 by A9 from F85 / CL-741 (research/R-F85-entitlement-and-what-waits-on-it.md section 17); the door first joined it to F197 and amos-assistant moved it to a cluster of its own the same day, pooled, so F197's queued close is not held open; CL-923 (A15) joins it DECLINED PROPOSALS at intake — F197-ASK-FOUR-STEP-UNCHECKED: that mechanism is that no check existed before an ask reached Hussain, and it is built; this is a defect in the check it built",
+    ),
 )
 
 

@@ -2421,6 +2421,9 @@ FAULT_CLASS: Dict[str, str] = {
     # enforcement_gaps passes a ruling on a citation in any test; no plant
     # shows the citing test can fail on the ruled behaviour
     "CL-920": "K01",
+    # ask_readiness says a heading rename cures UNREADABLE; after results a
+    # rename lands late
+    "CL-922": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
