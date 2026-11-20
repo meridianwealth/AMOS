@@ -124,3 +124,64 @@ Bars per cell: daily basket 249 to 6,844 (median 1,398), daily sample 11 to 7,03
 - WK duplicates the loop's own per-family refusals (F198). NONE removes the reading.
 - A text defect stands whatever is ruled: `failure_learning.data_gate_line` says the gate refuses the cell, and it does not (F7). That is a candidate door row, offered not logged.
 - Step 2 owes sources on: per-group against pooled or worst-case planning values; how conservative a planning value should be; and event-driven designs, where the event count is fixed and each group's rate sets its duration.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2: sources, graded, on the planning value a per-group feasibility reading should use
+
+A research leg read the sources below on 2026-11-20. Grades are on addendum 411's scale. "A-" means peer-reviewed but one study, so short of "replicated". A quote marked NOT VERIFIED was not read verbatim by the leg, and **no verdict below stands on such a quote**. Clinical sources are the only primary literature on planning values. None tests a feasibility screen over trading-rule families, so every row carries its scope.
+
+| # | Source | Read | Grade | Verbatim | Scope |
+|---|---|---|---|---|---|
+| S1 | Whitehead, Julious, Cooper & Campbell 2016, *Stat Methods Med Res* 25(3) | full text to char 100,000 of 127,185 | A- | *"The UCL approach uses an 100X% UCL for the estimated value of the variance from the pilot trial to plan the main trial."*; *"the inflation factors for the UCL approach when X is 80 or 95% are much higher"*; *"Conversely, if the sample size is too large, resources may be wasted"* | a variance in a two-arm continuous RCT, one population; no multi-group planning |
+| S2 | Sim & Lewis 2012, *J Clin Epidemiol* 65(3):301-308 | abstract | A- | *"an "efficient" pilot size can be determined to minimize the combined size of the pilot and main RCT."* | one pilot SD |
+| S3 | Brinton, Ringham & Glueck 2015, *Trials* 16:458 | full text | A- | *"The sample size for the trial proposed by Lingen et al. depended on the prevalence of disease in the population."*; *"if the prevalence of lesions was 0.2 %"* ... *"116,100 participants, a 47-fold increase."*; *"One critical step for designing an internal pilot study is choosing Nmin and Nmax."* | one population, prevalence uncertain |
+| S4 | ICH E9 (1998), 63 FR 49583, §3.5 | Federal Register HTML to char 100,000 of 141,576 | A (multi-agency guidance) | *"assumptions should normally be based on published data or on the results of earlier trials."*; *"the sensitivity of the sample size estimate to a variety of deviations from these assumptions"* (fragment) | confirmatory trials; silent on pooling across groups |
+| S5 | Friede, Häring & Schmidli 2019, *Pharm Stat* 18(1):54-64 | full text to char 100,000 | A- | *"event numbers are commonly monitored in event driven trials with time-to-event endpoint."*; *"the trials tend to stop earlier with higher relapse rates."* | recurrent-event RCTs, pooled over arms of one population |
+| S6 | Schoenfeld 1983, *Biometrics* 39:499-503 | SECONDARY (CBU statistics wiki); the paper was not read | carrier C; the paper itself is not graded here | wiki: *"In particular from Schoenfeld (1983) the total number of events, d, required is"* d = (z + z_b)^2 / [p(1-p)(log hr)^2] | events-driven size; shapes only |
+| S7 | Tavernier & Giraudeau 2015, *PLoS ONE* 10(7):e0132578 | full text | A- | *"a substantial number of trials are underpowered or overpowered because of imprecise knowledge of nuisance parameters."*; *"the planned sample size was 25% greater than would be necessary."* | published RCTs |
+| S8 | Charles, Giraudeau, Dechartres, Baron & Ravaud 2009, *BMJ* 338:b1732 | full text | A- | *"Assumed values were fixed at a higher or lower level than corresponding data in the results sections"*; *"we could not directly assess whether assumptions had been manipulated to obtain feasible sample sizes."* | two-arm RCTs, five journals, 2005-06 |
+| S9 | **Argues the other way.** Vickers 2003, *J Clin Epidemiol* 56(8):717-720 | abstract | A- (direction disputed by S8) | *"Sample SD was greater than predicted SD for 80% of endpoints."*; *"About one quarter of trials required five times as many patients as specified in the sample size calculation."* | continuous endpoints, SD only |
+| S10 | Cunanan et al. 2017, *Stat Med* 36(10):1568-1579 | abstract; full text refused | A- | NOT USED. The per-basket quote came from a search snippet (NOT VERIFIED); only the abstract's paraphrase was read: pooling across baskets follows an interim test of homogeneity | phase II oncology baskets |
+| S11 | Schmitt & Baumann 2024, arXiv:2409.10318 | full text, preprint | E at most | *"If all groups are heterogeneous, separate analysis is appropriate; if they are homogeneous, pooling is the optimal strategy."* | analysis-stage pooling, not planning |
+
+NOT USED, not read: Browne 1995, Kieser & Wassmer 1996, Julious 2005, Freedman 1982, Kirby, Gebski & Keech 2002. Also NOT USED: S1's inflation factors (1.400 at 80%, 1.917 at 95%), which the leg read only in a search summary, and ICH E9 §4.4, which came back as a paraphrase.
+
+**A scope correction to an earlier note of this session's.** R-CL895-1 section 2's row S9 quotes Brinton 2015, *"for prospective cancer screening trials, being conservative is reasonable"*, beside the word "conservative". The leg read the full text. The sentence follows *"the method may be overly conservative, and result in a Type I error rate lower than nominal"*, so the conservatism it calls reasonable is the **Type I error rate**, not a planning value. R-CL895-1 did not decide on it. But CL-949's own register row cites *"Whitehead et al. 2016, Brinton et al. 2015"* for conservatism in the planning value, and Brinton supports the other reading: S3 above, a 47-fold oversizing from planning on the low end, answered by an internal pilot rather than the worst case. **Whitehead (S1) stands for that row; Brinton does not.** The vault cell is corrected by dated note when the ask is recorded, not here.
+
+### 2.1 What the sources settle, and what they leave open
+
+**(a) Per group against one pooled or worst-case value. Settled, on A-grade sources only by convergence; no single A source states it as a rule for a feasibility screen.**
+- Planning values are taken from the population being planned: *"based on published data or on the results of earlier trials"* (S4, grade A); *"depended on the prevalence of disease in the population"* (S3).
+- Pooling across groups is conditioned on their being alike (S10's abstract; S11, E). Step 1 F1 measured that our groups are not alike: the families split on 144 of 150 cells.
+- No source read uses one group's extreme rate as every group's planning value, and the leg's searches for one found none. That is an absence over the searches named, not proof that none exists.
+- **Bears on:** PF over SQ, ANY and MED.
+
+**(b) How conservative. Settled in shape, open in degree.**
+- Conservatism in the sources is a confidence level on a pilot estimate of the SAME group's parameter (S1, S2), traded against total size. Over-sizing is a named cost (S1, S3, S7).
+- The remedy for an uncertain planning value is re-estimation inside the study (S3's internal pilot, S7, S4's sensitivity range), not a more extreme value.
+- S9 argues for conservatism because planning values ran optimistic in 80% of endpoints. S8 found the errors two-sided, at *"roughly even proportions"*.
+- None states where conservatism stops being useful, beyond minimising total size (S1, S2) and a cap (S3's Nmax).
+- **Bears on:** SQ's stated basis. Conservatism pushed to a value that reads every daily cell cannot-test is conservatism with no cost counted. Within PF, a family's prior could itself be read conservatively, say a lower bound of its own rate; that would be a new number, and step 3 must say whether it is in scope.
+
+**(c) Event-driven designs. Settled in shape (S5 full text; S6 second-hand).**
+- The required EVENT count is fixed, here the 30 completed trips. Each group's rate sets how long it needs (S5: *"the trials tend to stop earlier with higher relapse rates"*), not whether it can be planned at all.
+- **Bears on:** a reading that states, per family, the bars needed (30 / the family's prior) against the cell's bars, rather than a yes/no from one figure.
+- And on the 1h problem (F5): a rate measured on daily bars is not *"the results of earlier trials"* for an hourly design (S4).
+
+### 2.2 Options the sources add, each broken on step 1's record before step 3
+
+Neither added option needs a new measurement. Each is a reading of quantities step 1 already scored, so its break cites step 1's numbers.
+
+**PF-S, PF scoped to where its table was measured (S4).** On daily bars, the reading is PF's. At any other bar size, the record says "no a-priori figure at this bar size" and marks no cell either way.
+1. Daily accuracy is PF's: 0.865 and 0.892, with false-testable at 15% and 8.2% (F4).
+2. At 1h it gives no answer on 720 of 720 rows. That removes PF's 177 false-testable rows (F5) and SQ's 18 (F3), and it also drops PF's 376 correct "testable" rows.
+3. It still inherits CL-965 for six families (PF, point 4).
+4. It writes nothing that is false at any bar size. The 1h answer waits on a per-bar-size table, which is CL-955's question or a successor's.
+
+**PF-D, PF stated as a duration (S5, S6).** Per family, the record carries the bars needed (30 / prior) beside each cell's bars. The yes/no is derived from that and no longer stored as the primary field.
+1. Every can-test it implies is PF's, so its error rates are F4's and F5's. This changes the presentation, not the accuracy.
+2. A reader sees how far short a cell is: the 47-fold reading of S3, in our units. A bare boolean hides that.
+3. The record is larger again (24 numbers per instrument, plus 3 cell counts).
+
+**Not added:** a conservative lower bound on each family's prior (from (b)). It is a new number per family. Its basis would be the spread of each family's rate across instruments, which step 1 did not measure. It is left as a named possibility, not an option weighed here.
