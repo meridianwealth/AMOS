@@ -385,3 +385,84 @@ The clauses, scored on the references (HEAD's functions as plants):
 **After the build** (not part of this gate, which is not edited again): tests hold the shipped
 `_fault_rows`, `misshaped_fault_rows` and `register_shape(…, daemon_alive=…)` EQUAL to the two
 references on the gate's own worlds, plus the flood bound and the writer pin of section 7.
+
+## 9. Step 4 — Results of the gate as pre-registered (run 1, 2026-11-20): FAIL on the reference
+
+Run at e1fef80b (the gate as committed, unedited), live vault `C:\Users\info\Documents\AMOS-vault`.
+Fixed seeds 788 and 789, 300 worlds each; fresh seed 20261120, 300 worlds. Printed verbatim:
+
+```
+seeds [788, 789], 300 worlds each; damaged rows 1436
+  REPORTED d1 unpadded: {'yielded right': 0, 'named': 0, 'lost': 482}
+  REPORTED d2 bare ' | ': {'yielded right': 0, 'named': 489, 'lost': 0}
+  REPORTED d3 bare |x|: {'yielded right': 0, 'named': 465, 'lost': 0}
+REF  G1 mis-routes 0, G2 lost 482, G3 undamaged diffs 0, live: 963 rows, 0 named, 1 diffs
+REF  G4 violations 0, malformed worlds 0, G5 worlds 112, not one page 0
+P-A  mis-routes 489, lost 971
+P-B  G4 violations 95, two pages 72 of 72 not-SOUND loss worlds
+PLANTS RED (as they must)
+FAIL: G2 482 lost; G3 0 + 1 live difference(s)
+```
+```
+seeds [20261120], 300 worlds each; damaged rows 784
+  REPORTED d1 unpadded: {'yielded right': 0, 'named': 0, 'lost': 262}
+  REPORTED d2 bare ' | ': {'yielded right': 0, 'named': 256, 'lost': 0}
+  REPORTED d3 bare |x|: {'yielded right': 0, 'named': 266, 'lost': 0}
+REF  G1 mis-routes 0, G2 lost 262, G3 undamaged diffs 0, live: 963 rows, 0 named, 1 diffs
+REF  G4 violations 0, malformed worlds 0, G5 worlds 43, not one page 0
+P-A  mis-routes 256, lost 518
+P-B  G4 violations 42, two pages 25 of 25 not-SOUND loss worlds
+PLANTS RED (as they must)
+FAIL: G2 262 lost; G3 0 + 1 live difference(s)
+```
+
+**The alarm half (R-F46-1's 1c) PASSES** on all three seeds: G4 0 violations, 0 malformed worlds,
+G5 one page in every alive-with-loss world; P-B RED on both clauses. **The reader half (part (c),
+c1 as section 6 wrote it) FAILS G2 and G3.** By R3 that is the finding, and the gate is not
+changed to meet it. The two causes, each read off the code, not inferred:
+
+1. **G2 — c1 inherited HEAD's row SELECTOR.** `ref_reader` keeps a line only if
+   `line.startswith("| **CL-")` — the same test as `rulings._fault_rows` (rulings.py:247). A d1
+   re-render (`|**CL-n**|…|`, no padding anywhere, the gate's d1) is skipped before it is split,
+   so it is neither yielded nor named: every d1 row lost (482 and 262). Section 6 named the WIDTH
+   check as the cure and never looked at the selector in front of it. Station 1's d1 plant kept the
+   padded prefix, which is why step 1 read d1 as "10 cells, right" under `_cells` and did not see
+   this. **Step skipped: step 1 broke c1 on a plant whose prefix was not damaged.**
+2. **G3 live — `_cells` UNESCAPES.** One live row moves: CL-306, whose Status cell carries
+   `\|first fill - touch\|`. HEAD's space-split keeps the written bytes `\|`; `_cells` returns `|`
+   (id_registry.py:3391, *"if s[k] == "\\" and k + 1 < len(s) and s[k + 1] == "|": cur.append("|")"*).
+   The routing CLASS is the same (NOT_OWED both); the Status TEXT differs, and G3 scores the text.
+   The synthetic worlds escape only cells 1 to 6, which route never reads, so only the live leg
+   could see this. A consumer that rejoins or displays a cell would see different bytes — the
+   hazard section 6 named for the writer (pre-mortem (i)) applies to every consumer of
+   `_fault_rows`, not only `ruling_record.row_cells`.
+
+**Agreement, restated against run 1:** code, measurement and research still agree on the alarm
+(1c) and on the escape being the spec's form (S1). They now DISAGREE on the reader: the research
+(S1) says `\|` renders as `|`, so unescaping is the spec's reading; the gate's "nothing else moves"
+says the bytes consumers see today must not change. Section 10 resolves it for the bytes.
+
+## 10. Step 4 — Pre-registration AMENDED a second time, before the gate is edited or run again (2026-11-20, same session)
+
+**This is the reader policy's SECOND trial, declared (uncounted trials, step 14).** Run 1 stands
+in section 9 as recorded. The clauses G1 to G5, the worlds, the damage kinds, seeds 788 and 789,
+300 worlds, plants P-A and P-B and REF-alarm are ALL unchanged. Only REF-reader changes, in two
+places, each answering one cause of section 9:
+
+* **Selector:** a line is a fault row iff it matches `^\|\s*\*\*(CL-\d+)\*\*` (the gate's own
+  `_ID`), not `startswith("| **CL-")`. Then, as before, at `FAULT_LOG_HEADER`'s width it is
+  yielded, otherwise NAMED.
+* **Bytes:** cells are split by `id_registry._cells` (the register's parser, unescape-aware, so a
+  `\|` never splits a cell) and each cell is then RE-ESCAPED to its written form
+  (`cell.replace("|", "\|")`), so a consumer reads the same bytes HEAD gives it for every row
+  HEAD reads at width. Why bytes and not the rendered text: no consumer of `_fault_rows` reads a
+  pipe's meaning, `routing` and the queue display the text, and the writer rejoins it; keeping
+  bytes moves nothing a consumer can see (G3), and the spec's rendering stays a renderer's job.
+
+The gate script is edited in `ref_reader` ONLY, committed alone after this section and before
+run 2. Run 2: fixed seeds 788 and 789, then ONE fresh seed fixed here, **1788**, 300 worlds. The
+verdict is run 2's, both legs; if run 2 fails, the reader part goes to the hand-off as a finding
+and is not amended a third time in this note.
+
+The build's tests (section 8, last paragraph) then hold the shipped `_fault_rows` and
+`misshaped_fault_rows` equal to THIS REF-reader.
