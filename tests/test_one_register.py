@@ -1412,8 +1412,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "dc09be57d08eceb00fd2beeda6560b54b8d7c820"~~   # its pin, struck 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold below
 #: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-20 by the F24 / CL-916 fold below; was: 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold (A11, ledger addenda 1374 and 1378; left since the pin dc09be5: CL-787, CL-811, CL-858; arrived: CL-917) MEASURED with tools/ratchet_pin.py at vault 8f3b16c
 #: ~~UNFOLDED_CL_VAULT = "8f3b16c1c21de401840992a4b5f2fcc938c71053"~~   # its pin, struck 2026-11-20 by the F24 / CL-916 fold below
-UNFOLDED_CL_BASELINE = 98   # 2026-11-20 by the F24 / CL-916 fold (A5, ledger addendum 1373; left since the pin 8f3b16c: CL-916; arrived: CL-918 to CL-921, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 595809c
-UNFOLDED_CL_VAULT = "595809c2adb43a510d5384c158c2f457643e1ab0"
+#: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-20 by the F216 / CL-777, CL-912 fold below; was: 2026-11-20 by the F24 / CL-916 fold (A5, ledger addendum 1373; left since the pin 8f3b16c: CL-916; arrived: CL-918 to CL-921, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 595809c
+#: ~~UNFOLDED_CL_VAULT = "595809c2adb43a510d5384c158c2f457643e1ab0"~~   # its pin, struck 2026-11-20 by the F216 fold below
+UNFOLDED_CL_BASELINE = 96   # 2026-11-20 by the F216 / CL-777, CL-912 fold (A3, ledger addendum 1379; left since the pin 595809c: CL-777, CL-912; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3eeb7d5
+UNFOLDED_CL_VAULT = "3eeb7d5ab0360a9331c3e107c1aa4f2834cef8e4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2750,6 +2752,8 @@ FOLDED_CL_IDS = frozenset({
     "811",    # FOLDED_DONE - the cross-asset panel reads the roster the aux feed keeps current (F14, a20cfd60, addendum 1378)
     "858",    # FOLDED_DONE - the point-in-time breadth cache has a producer (F14, a20cfd60, addendum 1378)
     "916",    # FOLDED_DONE - the journal decorator back on the judge, the registration row dated by the run day (F24, d7b752fa, 385e4066)
+    "777",    # FOLDED_DONE - the rule programme owes nothing: two FX rules admitted, five cells closed (F216, 016c6e5f, addendum 1379)
+    "912",    # FOLDED_DONE - the rule bench reads its duplicate door for a sub-day-only rule (F216, 016c6e5f, addendum 1379)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -3119,6 +3119,12 @@ CL_DISPOSITION: dict = {
     # F24 (2026-11-20, A5): CL-916 the judge's journal decorator is back on judge_survivor and the registration row is
     # dated by the run's own day (d7b752fa, 385e4066; notes under ledger addendum 1373; vault 595809c2)
     "916": FOLDED_DONE,
+    # F216 (2026-11-20, A3): CL-777 the rule programme owes nothing: two FX rules admitted on fx 1d and 8h, five
+    # cells closed on a measured cost frontier, R-CL777-1 self-resolved (016c6e5f; ledger addendum 1379; vault 8f3b16c1)
+    "777": FOLDED_DONE,
+    # F216 (2026-11-20, A3): CL-912 the rule bench reads its duplicate door for a sub-day-only rule and refuses an
+    # unread one (016c6e5f; ledger addendum 1379)
+    "912": FOLDED_DONE,
 }
 
 
