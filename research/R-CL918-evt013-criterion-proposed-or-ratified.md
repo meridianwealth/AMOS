@@ -6,7 +6,7 @@ Research only until ruled. Logged by A8 while binding R-COV-12's 0.10 in
 strict order, one commit each. **This commit is STEP 1 only**: every option
 broken alone, on our own stores. No recommendation is made here.
 
-**Four-step: step 3 of 4**
+All four steps are in this note, each added by its own commit: step 1 cecdf2f4, step 2 ac23d0e0, step 3 a34bef13, the pre-registration 10b00211, the gate script 26207875, then the results.
 
 ## Route (R4)
 
@@ -531,3 +531,106 @@ sweep it; they do not measure it. Independent Gaussian noise is a
 simplification: real inputs are serially correlated, which would make false
 fires rarer per day and longer when they come. And it is one estimator, the
 cross-asset one.
+
+## STEP 4b — RESULTS
+
+Added 2026-11-20, its own commit, after the gate script was committed alone.
+
+**The gate as run.** `scripts/mc_cl918_evt013_noise.py` at commit 26207875,
+blob b33100ddedaa50e6ddfac19ed71e8f7287d9c470 (checked with `git rev-parse`
+against the working file before the runs). **A correction of my own:** that
+commit's message names blob 3770410a and "two" smoke runs. Both are wrong.
+3770410a was the script before its write was routed through
+`gate_report.write_record`, which the commit route required; the committed
+blob is b33100dd. Three unscored smoke runs were made, not two, all on seed 1
+with one replication, to scratch. No scored run preceded the commit.
+
+**Seeds.** Fixed 918 and 20261120; fresh 121652 (the run's UTC start time).
+Records: `artifacts/mc_cl918/gate_seed918.json`, `gate_seed20261120.json`,
+`gate_seed121652.json`. Each: 18 worlds, 100 replications, 500 days, 49,900
+pairs per world, six arms on the same draws. Live PANEL-I2 at 3,984 rows
+through 2026-11-18, fit on its first 2,351. Noise unit d, derived from data:
+vix 1.133, term_ratio 0.0263, participation 0.0235, rho_proxy 0.0450. No call
+was refused by `RegimeCall`.
+
+**H1, the claim behind option A: FAILS on all three seeds.** Fire rate at
+0.10 with no window, while the true regime never changes (seed 918; the other
+two seeds agree to the second decimal):
+
+| World | m = 0.25 | m = 0.5 | m = 1.0 |
+|---|---|---|---|
+| N1 deep, all low | 0 | 0 | 0 |
+| N2 deep, vix and participation high | 0 | 0 | 0 |
+| N3 deep, all high | 0 | 0 | 0.24% |
+| N4 on every threshold | 58.2% | 86.1% | 93.9% |
+| N5 vix on its threshold | 15.2% | 46.7% | 68.8% |
+
+The claim is true deep inside a regime: even if all daily movement were
+noise, 0.10 is never reached in N1 and N2 and almost never in N3. It is false
+at a boundary: with a quarter of daily movement as noise, the event fires on
+15% to 58% of days with nothing changed. The smallest m at which the rate
+passes 1% is below 0.25 for N4 and N5, and above 1.0 for N1, N2 and N3.
+
+**H2, the floor: PASSES.** 0 events below their arm's threshold and 0 changed
+support sets, in every world, arm and seed. Plants: P1 fires at threshold 0
+and not under the shipped `detect`; P2, a label trigger, would have fired
+below 0.10 on 11,053 pairs across the three N4 worlds (seed 918), and the shipped `detect` fired on
+none of them.
+
+**H3, is a threshold derivable today: FAILS for all three.** Largest
+no-change rate at m of 0.25 and 0.5: 96.3% at 0.05, 86.1% at 0.10, 56.0% at
+0.20. Detection of the true change within 5 days is 100% at all three. No
+threshold in the grid separates boundary noise from a change. The number
+cannot come from the threshold alone.
+
+**H4, what persistence buys, as measured (seed 918).**
+
+- In N4 the window cuts the rate from 58.2% to 10.2% (m = 0.25).
+- In N5 it does nothing: 15.2% to 15.0%. The label does not change there, so
+  the count of observations agreeing with the new label is always enough.
+- **In the change worlds, detection falls from 100% to 0% with the window on,
+  on every seed and every m.** A change that completes in one bar is refused
+  on its first day for having one supporting observation, and on the second
+  day the prior call is already in the new regime, so the distance is small
+  and nothing fires. The change is never reported. The one caller that passes
+  a window, `build_rg2_1`, calls `detect` the same way (the prior call, and
+  the calls up to the new one).
+
+**The decision rule, applied.** H2 passed, so the run stands. H1 failed on
+every seed, so **the recommendation stays C, refined.**
+
+**Did the simulation miss a scenario the research covered?** The sources'
+case of short-lived label switches is N4. Hamilton's two-sided band and Bulla's
+median filter are persistence devices, tested here as the shipped window. A
+serially correlated noise world is not covered and is named as a limit in the
+pre-registration.
+
+**The seven checks, after the run.** Nothing is adopted from this run but a
+recommendation to correct a record, so none of the seven is engaged beyond
+what the pre-registration stated. Uncounted trials: all six arms are reported.
+
+**Agreement:** the three legs agree that the criterion's logic is sound and
+its figure is unsupported. The code and the ledger say PROPOSED. Our store
+shows the floor working (24 label changes below 0.10 not fired) and the
+figure doing nothing special (no gap in the fire counts; 95 bars moved past
+0.10 by an input change alone). The simulation shows 0.10 is out of reach of
+noise only away from a threshold. The research supplies no figure and points
+to persistence. They DISAGREE in one place: the research treats persistence
+as the remedy, and the simulation shows the shipped persistence window, used
+as its one caller uses it, loses a one-bar change altogether.
+
+## What goes to Hussain (one ask)
+
+Whether EVT-013's criterion is ratified. Recommended: it is not, and the
+record is corrected (C, refined, section 3.2). The alternatives are A,
+refined (ratify it as a floor, with the unsupported sentence struck) and B
+(re-derive, not buildable today).
+
+## Found on the way, not part of the ask
+
+- The persistence window loses a one-bar change (H4). Logged through the door
+  as its own row; see the ledger addendum for the id.
+- R-COV-12's `text_provenance` label (step 1). Part of the recommended
+  correction.
+- The support-set limb cannot fire on the shipped cross-asset estimator
+  (section 3.1). A fact for whoever ratifies the criterion later.
