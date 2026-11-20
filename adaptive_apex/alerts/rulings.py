@@ -238,17 +238,46 @@ def ruling_cell(cell: str) -> Tuple[str, str]:
     return UNREADABLE, clean(lead, 200)
 
 
-def _fault_rows(vault: str):
-    """(cells) for every readable fault-log row; one owner of the split, shared by the queue and the watch."""
+def _fault_rows(vault: str, _misshaped: Optional[list] = None):
+    """(cells) for every readable fault-log row; one owner of the split, shared by the queue and the watch.
+
+    F46 / CL-788 (PROVISIONAL under ledger 0766b79b; research/R-CL788-register-shape-confirm.md
+    sections 10 and 11, gate scripts/mc_cl788_fault_rows_and_loss_page.py PASS): ~~`line.split(" | ")`
+    on lines starting `"| **CL-"`, yielding any row of 10 cells or more~~ — struck. That split needed
+    spaces, so an editor's unpadded re-render (`|**CL-n**|a|b|`) was skipped or read as one cell and
+    DROPPED in silence, and a bare `|x|` inside a cell routed by a SHIFTED index (Needs and Status read
+    from the wrong columns). Now a fault row is any line matching `^\\|\\s*\\*\\*CL-n\\*\\*`; its cells
+    are split by `id_registry._cells` (the register's own parser: an escaped `\\|` never splits) and
+    each is re-escaped to its WRITTEN bytes, so a consumer reads what the row says, as before; a row at
+    `FAULT_LOG_HEADER`'s width is yielded, any other is NAMED (appended to `_misshaped` as
+    `(id, line_no, cells)`; read it through `misshaped_fault_rows`), never routed and never silent."""
+    from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER, _cells
     path = os.path.join(vault, OPEN_ITEMS_REL)
     if not os.path.exists(path):
         return
-    for line in open(path, encoding="utf-8"):
-        if not line.startswith("| **CL-"):
-            continue
-        c = [x.strip() for x in line.split(" | ")]
-        if len(c) >= 10:
-            yield c
+    width = len(FAULT_LOG_HEADER)
+    row_id = re.compile(r"^\|\s*\*\*(CL-\d+)\*\*")
+    with open(path, encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            m = row_id.match(line)
+            if not m:
+                continue
+            c = [x.replace("|", "\\|") for x in _cells(line.rstrip("\r\n"))]
+            if len(c) == width:
+                yield c
+            elif _misshaped is not None:
+                _misshaped.append((m.group(1), n, c))
+
+
+def misshaped_fault_rows(vault: Optional[str] = None) -> List[Tuple[str, int, List[str]]]:
+    """F46 / CL-788: every fault-log row NOT at `FAULT_LOG_HEADER`'s width, as `(id, line_no, cells)` —
+    the rows `_fault_rows` will not route. A bare `|` inside a cell (absolute-value notation, a pasted
+    pipe) cannot be told from a separator, so the row is named for a person, never guessed at (RFC 9413
+    §4.1: refuse loudly rather than tolerate in silence)."""
+    out: list = []
+    for _ in _fault_rows(vault or DEFAULT_VAULT, _misshaped=out):
+        pass
+    return out
 
 
 def routing(vault: Optional[str] = None) -> List[dict]:
@@ -438,7 +467,8 @@ def _fault_log_items(vault: str, unblocks: Dict[str, int], repo: Optional[str] =
     out: List[Item] = []
     seqs = None
     held = _ledger_addenda(repo)
-    for c in _fault_rows(vault):
+    misshaped: list = []
+    for c in _fault_rows(vault, _misshaped=misshaped):
         cid = c[0].strip("| *")
         needs, status, reg = c[7], c[9].strip(" |"), c[8]
         cls, clause = ruling_cell(needs)
@@ -473,6 +503,17 @@ def _fault_log_items(vault: str, unblocks: Dict[str, int], repo: Optional[str] =
         out.append(Item(id=cid, source="fault_log", title=c[1][:200], waits_on=waits[:300],
                         proposed=_proposal_from(c[5])[:300], frees=frees, tier=9,
                         one_way=bool(ONE_WAY.search(c[1] + needs)), links=links))
+    if misshaped:
+        # F46 / CL-788: rows the reader cannot route are ASKED, by id, as ONE item for the register however
+        # many there are (the flood bound) — never dropped in silence, never routed by a shifted index
+        ids = [m[0] for m in misshaped]
+        out.append(Item(
+            id="UNREADABLE-fault-log", source="fault_log",
+            title=f"{len(ids)} fault-log row(s) cannot be read at the header's width"[:200],
+            waits_on=("each row's cells do not split into the fault log's columns (a bare | inside a cell, "
+                      "or a re-render), so whether it needs a ruling cannot be read; repair the rows: "
+                      + ", ".join(f"{i} (line {n})" for i, n, _ in misshaped)),
+            tier=9))
     return out
 
 

@@ -252,7 +252,10 @@ def test_the_alarm_fires_once_per_damaged_content_and_never_on_sound(vault_copy)
 
 def test_the_alarm_is_wired_into_evaluate():
     from adaptive_apex.alerts import rules
-    assert "register_shape(root)" in inspect.getsource(rules.evaluate)
+    # F46 / CL-788 (2026-11-20, A4): the call now also passes the liveness evaluate holds
+    # (`register_shape(root, daemon_alive=daemon_alive)`); the pin is the wiring, not the argument list.
+    # That the liveness reaches it is pinned in tests/test_cl788_fault_rows_and_loss_page.py.
+    assert "register_shape(root" in inspect.getsource(rules.evaluate)
 
 
 # ---------------------------------------------------------------- snapshot --

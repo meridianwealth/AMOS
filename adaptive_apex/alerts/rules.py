@@ -715,7 +715,8 @@ def executor_faults(root: str, *, now: float) -> Tuple[List[Candidate], List[str
     return out, []
 
 
-def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]]:
+def register_shape(root: str, *, vault=None,
+                   daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """F46 (CL-146): a vault register an editor RE-RENDERED, or one whose
     declared sites no longer parse. The verdict is
     `governance/register_shape.diagnose`'s; this attaches a tier and a key.
@@ -726,15 +727,32 @@ def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]
     register tooling had failed. Keyed on the register and the damaged
     content's hash, so one re-render is one alert, however long it stands
     (an alarm that repeats on a condition already seen is the desensitising
-    kind — Cvach 2012). A register that is SOUND is never a candidate."""
+    kind — Cvach 2012). A register that is SOUND is never a candidate.
+
+    F46 / CL-788 (PROVISIONAL under ledger 0766b79b, R-F46-1 refinement 1c; research/R-CL788-register-
+    shape-confirm.md, gate PASS): a LOSS is not a re-render. An EMPTIED register keys every incident on
+    the empty hash (two incidents under one key), and since F150 a loss is `shared_file_loss`'s page,
+    keyed on the copy before it — so one loss paged twice. With the shared-file watcher ALIVE in
+    `daemon_alive` (the liveness `daemons_down` reads), a register that is EMPTY or carries an open
+    `shared_watch` loss event yields no shape page: the loss page stands alone (inhibition, keyed on the
+    same register only). With the watcher dead, unknown, or its events unreadable, nothing is inhibited."""
     try:
         from adaptive_apex.governance import register_shape as RS
         reps, diags = RS.watch(vault)
     except Exception as e:
         return [], [f"register shape unreadable: {e!r}"]
+    lost: Optional[set] = None
+    if (daemon_alive or {}).get("shared_watch") is True:
+        try:
+            from adaptive_apex.governance import shared_watch as SW
+            lost = {str(e.get("file")) for e in SW.open_events(root)}
+        except Exception as e:
+            diags = list(diags) + [f"register shape: shared_watch events unreadable, nothing inhibited: {e!r}"]
     out = []
     for r in reps:
         if r.verdict == RS.SOUND:
+            continue
+        if lost is not None and (r.chars == 0 or f"register-{os.path.splitext(r.register)[0]}" in lost):
             continue
         out.append(Candidate(
             P1, f"register_shape:{r.register}:{r.sha256[:12]}", r.register,
@@ -1095,7 +1113,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
                  stale_traded_series(root, day=day), ruling_raised(root),
-                 executor_faults(root, now=now), register_shape(root), shared_file_loss(root),
+                 executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), disk_space(root, now=now)):
