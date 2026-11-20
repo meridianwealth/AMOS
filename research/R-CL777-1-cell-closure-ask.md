@@ -125,3 +125,53 @@ what the coverage table counts.
 **What step 4 must show before this is presented.** That the reopen figure in each closure is the round trip at which its
 benched reading is exactly 1.0, and that the reader returns a closure when, and only when, the registered round trip is
 under that figure. If either fails, (A') is not ready and the figures are recomputed.
+
+## Step 4: pre-registration (written before the reader, the gate or any run of either)
+
+No code for the reader exists when this is committed, and the gate `scripts/mc_cl777_closure_reopen.py` is committed
+alone after it. Nothing below has been run. This changes no door, threshold, target or bench constant.
+
+**What is built after this commit.**
+- `config/rule_programme.yaml`: each wave 4 `closed_cells` entry gains `reopen_under_bps`, a number per interval, beside
+  its prose. The two older closures (equity sub-day, crypto 15m and 1h) are not given one by this ask: the equity one
+  reopens on a measured spread (CL-286), not a round trip, and the crypto one keeps its ruled prose of 40 bps as a number.
+- `adaptive_apex/research/rule_programme.py`: `ClosedCell.reopen_under_bps`; `reopen_due(prog, registered_bps)`, which
+  returns one REOPEN line per closed (market, interval) whose market's registered round trip is UNDER its figure;
+  `unread_closures(prog)`, which names every closed cell carrying no figure, so a closure nobody can read is listed and
+  not silent; `owed` takes the registered round trips and appends the due lines.
+- `tools/rule_programme.py` `owed` passes the registry's round trip for each market's cost reference, as the bench reads it.
+
+**The figures, each derived from a committed bench record (R1: derived from data), floored to one decimal.** A cost
+reading is linear in the round trip, so the round trip at which a benched reading R (taken at round trip r) is exactly
+1.0 is r / R.
+- crypto 4h: 180.0 / 2.944 = 61.1 (wave 3, `abnormal_fall_subday`, the record's own three decimals). crypto 8h:
+  180.0 / 2.415 = 74.5.
+- fx 1h and fx 15m: 12.4 / 1.659 = 7.4 (wave 4, `abnormal_day_momentum` at 1h: the record's 1.462 times
+  sqrt(5,748 / 4,464), the dead-span correction wave 4 pre-registered).
+- fx 4h: 12.4 / 1.259 = 9.8 (the smaller of wave 4's two readings).
+- crypto 15m and 1h: 40.0, the ruled prose of 2026-11-06, carried as written.
+The register's prose says 60 and 74 for crypto 4h and 8h; the number field carries the derived figure and the prose is
+corrected by dated edit to match.
+
+**The gate, `scripts/mc_cl777_closure_reopen.py` (R24 literal; seeded draws plus the shipped register and records).**
+- J1: on drawn rules (trades, exposure, vol, round trip), `rule_bench.cost_sharpe` at round trip r / R reads 1.0.
+- J2: for each wave 4 closure, the record's reading scaled to the register's figure is at or under 1.0, and scaled to the
+  figure plus 0.1 bps is over 1.0: the figure is the flip point, floored.
+- J3: on 2,000 drawn registries a market (round trips from 0.2 to 1.5 times each figure), `reopen_due` lists a
+  (market, interval) exactly when the drawn round trip is under its figure.
+- J4: at the round trips the wave 4 records carry (12.4 and 180.0), nothing is due.
+- J5: every wave 4 closure carries a figure, and `unread_closures` names exactly the closures that carry none.
+- Plants, each RED on its own invariant: `never` (a reader that returns nothing, J3), `always` (J3 and J4),
+  `wrongmarket` (crypto figures read against the fx round trip, J3), `sqrt` (the figure taken as r over the square root
+  of R, J2), `nofigure` (a wave 4 closure stripped of its number, J5).
+- Seeds: fixed 20261120 and 777, fresh 739940 (the run day's ordinal).
+
+**Decision fixed now.** GREEN on the three seeds with all five plants RED: (A') is presented as recommended, and the
+register's wave 4 reasons are corrected by dated edit to the census's wording. Any J failing on the shipped register:
+the ask is NOT presented, the failing figure is recomputed from its record and the gate re-run, and the note says so.
+A plant reading GREEN: the gate has no power on that invariant, said in the results, and the ask is not presented on it.
+
+**What would make this wrong, written first.** The gate proves the reader and the arithmetic, not the judgement: it
+cannot show that closing is better than leaving owed, which rests on steps 1 to 3. The figures inherit the provisional
+cost door (R-CL577-2) and each benched rule's own thin sample (6 to 12 trades a pair at fx 1h). A reopen line fires on
+the registry's figure for one reference instrument a market, so a cheaper tier on another instrument is not seen.
