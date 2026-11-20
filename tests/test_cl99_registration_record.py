@@ -192,3 +192,56 @@ def test_the_hypothesis_registry_has_a_reader_that_the_loop_reaches():
     assert mod.hr is hr
     assert math.isfinite(rr.detectable_effect(1.0, 1))
     assert json.dumps(_row())          # the row is plain JSON
+
+
+# ---- the dated correction of 2026-11-20: the seam under an ARMED run record --
+# The first build (35a9a676) inserted `_registration_record` between the
+# journaling decorator and `judge_survivor`. The decorator then wrapped the
+# seam and the judge ran unjournaled. Every test above passed, because an
+# unarmed record passes straight through. Found by A15. These plant the armed
+# record the standing loop runs with.
+@pytest.fixture
+def armed_record(planted_pool, tmp_path, monkeypatch):
+    from adaptive_apex.research import loop_record as lr
+    rec = lr.RunRecord(lambda: tmp_path / "events.jsonl", run_id="r-armed")
+    rec.armed = True
+    monkeypatch.setattr(lb, "_RECORD", rec)
+    assert lb._record() is rec and lb._record().armed
+    return tmp_path / "events.jsonl"
+
+
+def test_the_judge_is_the_function_the_journal_wraps():
+    """THE PLANT: on 35a9a676 the judge carries no wrapper and the seam does."""
+    assert hasattr(lb.judge_survivor, "__wrapped__")
+    assert not hasattr(lb._registration_record, "__wrapped__")
+
+
+def test_the_seam_writes_its_row_under_an_armed_record(armed_record, planted_pool):
+    """THE PLANT, behavioural: on 35a9a676 this raised out of the seam's wrapper."""
+    row = lb._registration_record("BG-S-20", "2026-11-20", "trend", "AMD.US",
+                                  "1d", _dates(1000), 252, 7)
+    assert row is not None and row["trial_id"] == "BG-S-20"
+    assert list(rr.rows(rr.beside_pool(planted_pool))) == [row]
+
+
+def test_the_seam_journals_nothing_of_its_own(armed_record):
+    """THE TWIN: the seam is not a judgement, so an armed record gains no row from it."""
+    lb._registration_record("BG-S-21", "2026-11-20", "trend", "AMD.US", "1d",
+                            _dates(1000), 252, 7)
+    assert not armed_record.exists() or armed_record.read_text(encoding="utf-8") == ""
+
+
+def test_the_decorator_sits_directly_on_the_judge_in_the_source():
+    import inspect
+    src = inspect.getsource(lb)
+    at = src.index("def judge_survivor(")
+    before = src[:at].rstrip().splitlines()[-1]
+    assert before.startswith("@_lr.journaled_judge(")
+    seam = src.index("def _registration_record(")
+    assert not src[:seam].rstrip().splitlines()[-1].startswith("@")
+
+
+def test_registered_on_says_which_date_it_is():
+    row = _row()
+    assert row["registered_on_basis"] == rr.REGISTERED_ON_BASIS
+    assert "not the wall-clock day" in row["registered_on_basis"]

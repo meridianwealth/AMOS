@@ -2158,7 +2158,6 @@ def holdout_note_for(sel_record) -> str:
 JUDGED_OBJECT = "station"
 
 
-@_lr.journaled_judge(lambda: _record())
 def _registration_record(batch_id, run_on, family, inst_key, interval,
                          window_dates, bars_per_year, pool_trials_before):
     """F24 / CL-99: write the batch's §18 registration row beside the pool.
@@ -2193,6 +2192,7 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
         return None
 
 
+@_lr.journaled_judge(lambda: _record())
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,

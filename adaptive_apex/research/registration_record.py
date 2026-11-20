@@ -80,6 +80,11 @@ from adaptive_apex.research import sesoi
 RECORD_VERSION = 1
 DEFAULT_BASENAME = "registration_record.jsonl"
 
+#: What `registered_on` is, said on every row so it is never read as a clock.
+REGISTERED_ON_BASIS = (
+    "the date on the batch's pool row; in the loop's continuous mode that is "
+    "the cell's data date, not the wall-clock day of registration")
+
 _NO_EFFECT_SIZE = (
     "no effect size is registered for a creation batch: the ratified SESOI "
     "(research/sesoi.py) needs an all-in cost at a deployed size, which exists "
@@ -158,6 +163,10 @@ def build(*, trial_id: str, registered_on: str, family: str,
         "version": RECORD_VERSION,
         "trial_id": trial_id,
         "registered_on": registered_on,
+        # The caller's date is the one the batch's POOL row carries. In the
+        # loop's continuous mode that is the cell's data date, not the
+        # wall-clock day, and the pool row has no wall-clock field (CL-910).
+        "registered_on_basis": REGISTERED_ON_BASIS,
         "family": family,
         "instrument_bar_size": instrument_bar_size,
         "mechanism": {"value": mechanism, "version": mechanism_version,
