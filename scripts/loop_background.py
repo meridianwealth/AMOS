@@ -4826,18 +4826,26 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # F198 / CL-37: a fold's turnover is ITS training span's, in completed
         # round trips; ~~`_tb=trips_bar`~~ handed every fold the whole series'
         # flips, holdout bars included.
+        # F176 / CL-976 (K11, 2026-11-20, session A3): the fold's window need is
+        # ITS training span's too. ~~`_need=need`~~ bound the DEVELOPMENT span's
+        # need, read off a turnover that holds every fold's test window, so a
+        # fold's "infeasible window" verdict read the bars it is tested on. The
+        # need is now `window_bars_for` at the same minimum trades, on the
+        # fold's own completed round trips; a span with none is refused first.
         def _fold_select(train_dates, _pm=posmap, _ix=iidx,
-                         _need=need, _band=_cost_band, _mult=toll_multiple,
+                         _mt=min_trades, _band=_cost_band, _mult=toll_multiple,
                          _cost=cost):
-            if _need > len(train_dates):
-                return False, (f"infeasible window: {_need} bars needed, "
-                               f"{len(train_dates)} in the training span")
             _tu = _trade_unit([_pm.get(_ix[d], 0) for d in train_dates],
                               prior=(_pm.get(_ix[train_dates[0]] - 1, 0)
                                      if train_dates else 0))
             if not _tu.completed:
                 return False, ("no completed round trip on the training span: "
                                "no per-trip capture to gate")
+            _need = window_bars_for(minimum_trades=_mt,
+                                    trips_per_bar=_tu.trips_per_bar)
+            if _need > len(train_dates):
+                return False, (f"infeasible window: {_need} bars needed, "
+                               f"{len(train_dates)} in the training span")
             _cap = _fr.capture_per_trip(series, _pm, _ix, train_dates,
                                         warmup=rs.WARMUP,
                                         trips_per_bar=_tu.trips_per_bar)
