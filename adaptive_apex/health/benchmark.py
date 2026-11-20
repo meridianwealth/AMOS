@@ -2490,6 +2490,9 @@ FAULT_CLASS: Dict[str, str] = {
     # level-1 step headings it never reads, the same finding a correct note
     # gets before step 4 (found on F206's two notes)
     "CL-938": "K05",
+    # a row move takes a cluster number the board already holds; only the door
+    # checks the one number space
+    "CL-939": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
