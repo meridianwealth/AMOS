@@ -117,4 +117,38 @@ def test_the_script_has_no_live_arm():
     assert "--live" not in flags and not any("live" in f for f in flags)
     # every order request the file builds is built by `order`, which stamps validate True
     assert src.count('"validate": True') == 1
-    assert "cancel_order(" not in src and "account_lock" not in src.replace("its own account lock", "")
+    assert "cancel_order(" not in src
+
+
+def test_the_script_is_gated_as_an_order_sender_before_its_adapter_exists():
+    # F105 / CL-919: validate-only is not an exemption. The registered live root, then the venue account's
+    # anchored lock, then (in another function) the adapter; and the lock is released on every exit.
+    tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
+    fns = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    main = ast.unparse(fns["main"])
+    assert main.index("require_live_root(") < main.index("AccountLock(") < main.index("_probe(args)")
+    assert "lock_dir=str(money_path.paths('live').lock_dir)" in main
+    assert "LiveKrakenAdapter" not in main and "LiveKrakenAdapter(" in ast.unparse(fns["_probe"])
+    tries = [n for n in ast.walk(fns["main"]) if isinstance(n, ast.Try)]
+    assert tries and "lock.release()" in ast.unparse(tries[0].finalbody[0])
+
+
+def test_the_money_path_census_reads_the_script_gated_and_locked():
+    import sys
+    sys.path.insert(0, str(SCRIPT.parent))
+    import mc_f105_money_path_root as g
+    found = g.sender_census(g._read_now)
+    assert found["scripts/postonly_probe_run.py"] == {"gated": True, "anchored_lock": True}
+
+
+def test_off_the_registered_root_the_script_stops_before_any_lock_or_adapter(monkeypatch):
+    from adaptive_apex.runtime import account_lock, money_path
+
+    def refuse(entry_point, *a, **k):
+        raise money_path.NotLiveRoot(f"{entry_point}: planted copy")
+    monkeypatch.setattr(money_path, "require_live_root", refuse)
+    monkeypatch.setattr(account_lock, "AccountLock",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("lock reached")))
+    with pytest.raises(money_path.NotLiveRoot, match="planted copy"):
+        P.main(["--as-of", "2026-11-20", "--notional-gbp", "7", "--far-pct", "5", "--expire-s", "300",
+                "--rest-s", "300", "--touch-timeout-s", "300"])

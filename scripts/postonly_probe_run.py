@@ -8,8 +8,12 @@ Kraken documents as "the order will be validated only, it will not trade in the 
 
 THERE IS NO LIVE ARM, AND THAT IS DELIBERATE. A live resting order is a venue order and spends money: it is
 Hussain's to allow (R-CL803-1, not yet put to him). `plan_acts` stamps `validate: True` on every request,
-`main` refuses any request without it, and this file has no flag that removes it. The live arm is a later
-build with its own ruling, its own account lock and its own record.
+`validate_acts` refuses any request without it, and this file has no flag that removes it. The live arm is
+a later build with its own ruling and its own record.
+
+IT IS STILL AN ORDER SENDER, AND IS GATED AS ONE (F105; CL-919). It builds a venue adapter and calls its
+submit, so `main` requires the machine's registered live root and holds the venue account's lock before the
+adapter exists, exactly as the live senders do. It therefore does not run from a worktree or a copy.
 
 EVERY FIGURE IS AN ARGUMENT, NONE IS A DEFAULT. How far "far" is, how long an order rests and how long the
 at-touch order waits are parameters R-CL803-1's third step fixes with their basis. Nothing here chooses one.
@@ -118,6 +122,22 @@ def main(argv=None) -> int:
     ap.add_argument("--touch-timeout-s", type=int, required=True)
     args = ap.parse_args(argv)
 
+    # F105 (CL-374, CL-122), and CL-919: this file builds a venue adapter and calls its submit, so it is an
+    # order sender in the money path's census and carries what every sender carries. It runs only from the
+    # machine's REGISTERED live root, and it holds the venue account's lock for its whole run, so it never
+    # talks to the venue beside a live runner. Both come before the adapter exists. That its sends are
+    # validate-only is not an exemption: the gate and the lock are the sender's, not the order's.
+    from adaptive_apex.runtime import account_lock, money_path
+    print({"live_root": money_path.require_live_root("postonly_probe_run")})
+    lock = account_lock.AccountLock("kraken", lock_dir=str(money_path.paths("live").lock_dir))
+    print({"account_lock": lock.acquire(started=args.as_of, entry_point="postonly_probe_run")})
+    try:
+        return _probe(args)
+    finally:
+        lock.release()
+
+
+def _probe(args) -> int:
     from adaptive_apex.execution.live_kraken_adapter import LiveKrakenAdapter
     from adaptive_apex.runtime import money_path
     from adaptive_apex.runtime.kill_switch import KillSwitch
