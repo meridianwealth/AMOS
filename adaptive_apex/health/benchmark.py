@@ -2486,6 +2486,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-936": "K03",
     # data gate turnover prior in flips (CL-895 split, F240)
     "CL-937": "K05",
+    # the ask-readiness check reports "no results heading" for a note whose
+    # level-1 step headings it never reads, the same finding a correct note
+    # gets before step 4 (found on F206's two notes)
+    "CL-938": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
