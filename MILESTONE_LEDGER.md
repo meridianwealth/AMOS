@@ -112324,24 +112324,24 @@ FILES. Build commit f4af83ed. `adaptive_apex/research/cell_cost.py` (`quote_reco
 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-910 R-CL99-4 RULED; all five R-CL99 asks now answered.* Asked the checklist-items question alone (ask 5 of 5), Hussain replied *"recommendation taken"*, so CL-910 R-CL99-4 is RULED as written in section 7 of research/R-CL910-fresh-step4.md: **R-CL99-4 (the checklist items). Recommendation: yes, unchanged.** Correct the stale note now, and point both items at the new record after it is built, each as its own change. No simulation applies to this item. The five rulings on CL-910 sit at 5ab8e3db (R-CL99-3), 983df431 (R-CL99-1), ce4b50bb with its correction 86c85ee2 (R-CL99-5), 7ac0670a (R-CL99-2) and here (R-CL99-4); F243 is A7's to build.
 
-## Addendum 1425 — F255 / CL-936 BUILT: `runtime/attribution.py` RETIRED (it never imported: `trade_lifecycle.OpenPosition` never existed), and the gap it hid is closed: `landed_imports.census` reads, standing, that every module of the `adaptive_apex` package imports (session A8, worktree wt-A8, 2026-11-20)
+## Addendum 1425 — F255 / CL-936 BUILT: ~~runtime/attribution.py~~ RETIRED (it never imported: `trade_lifecycle.OpenPosition` never existed), and the gap it hid is closed: `landed_imports.census` reads, standing, that every module of the `adaptive_apex` package imports (session A8, worktree wt-A8, 2026-11-20)
 
 **The gap (R3), named before the build** (`research/R-CL936-dead-attribution-import.md`). The only import
 reader, the commit route's `landed_imports.check` (CL-533), reads what a landing touches and prints a HEAD
 failure as *"inherited (fails at HEAD too, not refused)"*. A package module no landing reaches can stay
-broken for good: `runtime/attribution.py` imported a class `trade_lifecycle` never defined (absent at
+broken for good: ~~runtime/attribution.py~~ imported a class `trade_lifecycle` never defined (absent at
 49b3b1c1) and sat broken from the initial commit until A5 measured it by chance (F21 / CL-907).
 
 **Routed (R4), answered at step 5.** The module's record (expected against realised edge per closed trade)
 is written today by `runtime/paper_bot.py` (`record_realized_trade`, realised P&L by FIFO lot from
 `paper_portfolio.on_sell_fill`). So the module is a dead DUPLICATE, not an unbuilt seam (S5): repairing it
 would make a second writer of that record (break-test item 7). The row's grep missed the repository root:
-`throwaway_phase_eight.py` was its only importer, itself broken on `build_open_position_from_intent`, the
+~~throwaway_phase_eight.py~~ was its only importer, itself broken on `build_open_position_from_intent`, the
 one of thirteen root throwaways that does not resolve.
 
 **Measured** (derived from data: this tree at d8509846, every module `landed_imports.is_library` accepts,
 through `run_importer` in batches of 120): 1,685 modules (833 package, 725 scripts, 127 tools), 112.8 s,
-5 failing: `runtime/attribution.py`; three `research/design_sims/` modules printing into a cp1252 pipe
+5 failing: ~~runtime/attribution.py~~; three `research/design_sims/` modules printing into a cp1252 pipe
 (CL-907's residue); `scripts/mc_cl65_sesoi_v2.py` on an untracked cache (CL-907's own case). The
 `design_sims/` modules run simulations at import: two batches of ten took 43.5 s and 19.4 s, every other
 batch of 120 about 1 s.
@@ -112353,7 +112353,7 @@ batch of 120 about 1 s.
   `CENSUS_EXCLUDED`, one path prefix (`research/design_sims/`) with its measured reason. A batch with no
   reading names every module in it with `TIMED_OUT` or `NO_READING`, never clean. Files are enumerated from
   disk, never by `pkgutil.walk_packages`, which by its own documentation ignores a package's ImportError.
-- `adaptive_apex/runtime/attribution.py` and `throwaway_phase_eight.py`: RETIRED (`git rm`), each one
+- ~~adaptive_apex/runtime/attribution.py~~ and ~~throwaway_phase_eight.py~~: RETIRED (`git rm`), each one
   `git show 49b3b1c1:<path>` away.
 - `adaptive_apex/scenarios/decline_staleness.py`: the DEPARTURE recorded in `VERIFIED_SURFACE` with its
   re-read (every decline of both harnesses searched for the module's subject and names; none cites it;
@@ -112365,7 +112365,7 @@ exception, so a missing name is told apart from an environment read; and its sin
 in code with its reason, where the census is read.
 
 **Research, graded** (in the note): the import-every-module test is ordinary practice, B, in pytest's own
-`testing/test_meta.py` (*"Test importing of all internal packages and modules."*, one subprocess per module)
+~~testing/test_meta.py~~ (*"Test importing of all internal packages and modules."*, one subprocess per module)
 and pyca/cryptography's; argued the other way by CPython's `test___all__` (*"Silent fail here seems the best
 route"*, environment-dependent stdlib) and Stinner on import side effects. The census imports in a separate
 `-I` interpreter, never pytest's, and fails loudly because this package's environment is pinned. Dead-code
@@ -112393,7 +112393,7 @@ RULINGS: none yet. None asked: retiring a module that never imported, and a test
 engineering; the register's needs-ruling cell reads no.
 
 FILES. `adaptive_apex/governance/landed_imports.py`, `adaptive_apex/scenarios/decline_staleness.py`,
-`adaptive_apex/runtime/attribution.py` (deleted), `throwaway_phase_eight.py` (deleted),
+~~adaptive_apex/runtime/attribution.py~~ (deleted), ~~throwaway_phase_eight.py~~ (deleted),
 `tests/test_cl936_package_imports.py` (new), `research/R-CL936-dead-attribution-import.md` (new),
 `artifacts/fix_blast/cl936_2026-11-20.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
@@ -112415,3 +112415,5 @@ LEFTOVERS: a static read of a name missing from its module (pylint E0611) is not
 8. **Windows Update's restart window.** *Recommend active hours of 02:00–11:00 UTC,* so the nightly promotion can finish. This is your machine setting, not code. (all)
 
 What this does NOT rule: anything beyond each recommendation's own words. Decision 6 is a QUARTERLY scratch-restore drill (not 30-day); decision 7 is the A/B, not retirement of LF20's conviction questions; decision 8 is Hussain's machine setting, and no record yet shows the active hours changed. Routing (amos-assistant): decision 2 to the release owner when an attempt completes; decisions 3, 5, 6 and 7 owe builds and are routed as register rows; decision 1 retires M1/M2 as Stage-1 edge claims (live-review's batch 6 D brief already replaces them); decision 4 carries unchanged.
+
+*Dated note, 2026-11-20 (A8, same day): the backticks on the four spans struck above are removed and the words kept, because tests/test_addendum_citations_are_quote_verified.py reads a backticked .py path as a citation that must resolve, and these name files this addendum RETIRED (runtime/attribution.py, throwaway_phase_eight.py, both one git show 49b3b1c1 away) or a file of another project (pytest's testing/test_meta.py). What they say is unchanged.*

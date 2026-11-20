@@ -3240,6 +3240,10 @@ CL_DISPOSITION: dict = {
     "943": FOLDED_DONE,
     "944": FOLDED_DONE,
     "959": FOLDED_DONE,
+    # F255 (2026-11-20, A8, ledger addendum 1425; vault 859fd16f): runtime/attribution.py RETIRED (it never imported:
+    # trade_lifecycle.OpenPosition never existed) with its only importer; landed_imports.census reads standing that
+    # every adaptive_apex module imports (e7d35815)
+    "936": FOLDED_DONE,
 }
 
 
