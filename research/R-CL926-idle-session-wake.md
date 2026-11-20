@@ -7,8 +7,6 @@ a wake for a session that ended a turn with its next step known and nobody
 prompting it. **Nothing is built before he rules.** One ask goes to the
 assistant at the end.
 
-**Four-step: step 3 of 4**
-
 **The gap (R3).** Nothing in the estate wakes a session between messages. A
 session ends its turn and stays ended until Hussain, the assistant or a peer
 messages it. What the estate does today in its absence is measured in step 1.
@@ -947,3 +945,131 @@ simulated at all.
   change the recommendation asks for is named in step 3b.1.
 - *An existing module it duplicates:* none; the gate imports nothing of the
   estate's but the row reader for leg L.
+
+## Step 4 results (2026-11-20; these results answer the pre-registration committed at 6c0d94b7)
+
+Order: pre-registration 6c0d94b7, gate alone 1b9b495e, these results. Gate
+`scripts/mc_cl926_idle_wake.py`, blob `ccae75b4dbc048d5e22b7d44ef182eab955ce442`,
+unchanged since its commit; compiled and not run before it. Run by A14 on
+2026-11-20, `--projects` the Claude projects folder, read-only. Fixed seeds 926
+and 20261120; fresh seed 25290644, drawn at run time from the operating system
+and never run before. No bar was changed.
+
+| | Invariant | Bar | seed 926 | seed 20261120 | fresh 25290644 | Holds |
+|---|---|---|---|---|---|---|
+| I1 | at m = 0, R's wakes of a session truly CLEAR or HUSSAIN | 0 | 0 | 0 | 0 | yes |
+| I2 | at m = 0, R against A: hours back a world-week; dollars | more; fewer | 184.8 v 130.4; 108 v 1,294 | 204.6 v 150.5; 108 v 1,357 | 204.7 v 150.0; 108 v 1,282 | yes |
+| I3 | at m = 0, R against F: hours back a world-week | more | 184.8 v 130.4 | 204.6 v 150.5 | 204.7 v 150.0 | yes |
+| I4 | R's re-prompts in one episode, any m | at most 2 | 2 | 2 | 2 | yes |
+| I5 | leg L twice | identical | identical | identical | identical | yes |
+
+**Verdict: PASS on all three seeds.**
+
+**The plants, each on both fixed seeds, each FAILS.**
+
+- `--plant-no-declare`: I1 fails, 357,258 and 356,450 wakes of blocked
+  sessions over the 1,000 worlds.
+- `--plant-no-cap`: I4 fails, 23,482 and 600,501 re-prompts in one episode.
+- `--plant-w2-waits`: I3 fails (R equals F to the decimal). I2 fails with it,
+  which was not named in advance: R's hours then equal A's.
+
+**I6, reported, not a bar** (per world-week of 15 sessions; seed 926, the
+other two seeds within 12%):
+
+| m, the share of wrong declarations | A: hours back, USD, USD an hour, blocked wakes | F | R |
+|---|---|---|---|
+| 0 | 130, 1,294, 9.93, 480 | 130, 121, 0.93, 0 | 185, 108, 0.59, 0 |
+| 0.1 | 143, 1,360, 9.49, 506 | 130, 145, 1.11, 11 | 180, 112, 0.62, 9 |
+| 0.2 | 144, 1,337, 9.30, 497 | 114, 174, 1.53, 24 | 158, 115, 0.73, 18 |
+| 0.3 | 140, 1,305, 9.30, 481 | 100, 198, 1.98, 35 | 138, 118, 0.85, 26 |
+| 0.5 | 142, 1,317, 9.29, 489 | 72, 240, 3.33, 55 | 100, 124, 1.25, 44 |
+
+R's dollars per hour taken back never pass A's on this grid: at half the
+declarations wrong it is USD 1.25 against USD 9.29.
+
+**Leg L**, policy R on the live episodes that ended by 2026-11-20T12:00Z:
+72 NEXT episodes, 183.74 hours taken back, USD 98.32 (72 warm re-prompts and 6
+assistant wakes a day over the window), the same on both runs.
+
+### Step 4.1 What the results say
+
+1. **The timer as handed spends most of its money on sessions that cannot
+   act.** About 480 to 505 wakes of a blocked session a week, about USD 1,300
+   a week, for 130 to 150 hours back. This is break a1 at scale.
+2. **Declared states are what makes any wake affordable.** F spends a tenth of
+   A for the same hours when declarations are true.
+3. **The no-stop rule is the part that earns its place.** R takes back about
+   40% more than F for fewer dollars at m = 0, and its lead holds across the
+   grid. Reason 2 of step 3b.1 stands.
+4. **Wrong declarations cost hours, not much money.** From m = 0 to 0.5, R's
+   hours back fall by about half and its spend rises by about USD 16 a week.
+   The cap of two is why.
+
+### Step 4.2 What the results do NOT show, and one flaw found in the gate after the run
+
+- **Every dollar rests on a cached price table and per-token billing** (step
+  2.2), and every hour rests on the assumption that a woken runnable session
+  works. Both favour every policy alike; neither is measured.
+- **Flaw, found reading the plant's output and NOT fixed:** episode lengths are
+  drawn from a lognormal with no upper limit, so a few drawn episodes run far
+  longer than the week they sit in (one took 600,501 re-prompts at ten minutes
+  each under the no-cap plant). The invariants do not depend on it: I1, I4 and
+  I5 are counts and identities, and I2 and I3 compare policies on the same
+  draws. The hours and dollars of I6 are inflated for all three policies by
+  the same tail. They are a comparison between policies, not a forecast of a
+  week. Truncating the draw and re-running would be a new trial; it is not
+  done here, and leg L is the figure to quote for a real week.
+- **m is a grid, not a measurement.** Nothing here says how truly sessions
+  would declare.
+- **Layer 1 is not simulated.** The 442 hours of waiting for a clear stand as
+  step 1 measured them.
+
+### Step 4.3 Sources by letter grade, and where the three legs agree
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | Mogul and Ramakrishnan 1996, "Eliminating receive livelock in an interrupt-driven kernel"; its design shipped as Linux NAPI (step 2.3) | events when work is rare, a poll once work exists |
+| B | Claude Code hooks reference, the vendor documenting its own product, as quoted in `tools/hooks/close_rearm.py` (step 2.2) | a session can be woken by its own hook |
+| B | `research/R-CLEAR-PER-CLUSTER.md` section 11, A10's measurement on a cached vendor price table (step 2.2) | USD 2.1 an assistant wake |
+| spec | Kubernetes, Slurm, Airflow, ZooKeeper, POSIX, epoll (step 2.3) | a slow timer behind events; a declared waiting state |
+| E | how truly a session declares its state; what it does on a blind wake | ours to measure, after a build |
+
+**Agreement:** the code, the record and the research agree that a wake needs
+to know which sessions can act: the board cannot say (step 1.2, 17%), CL-692's
+own design routed submits to his phone and not to a model for the same reason
+(step 2.2), and the systems read keep a declared waiting state (step 2.3). The
+simulation agrees on direction and size: declared states cut the timer's spend
+tenfold, and the no-stop rule adds about 40% more hours. **They disagree with
+the row as it was handed in one place:** the row asks for a wake, and the
+record says the largest idle (31%) is a wait no wake can end. That
+disagreement is step 1's first finding and is why the ask below has two parts.
+
+### Step 4.4 The ask as it now stands (for the assistant to present; nothing is built)
+
+**R-CL926-1. A wake for idle sessions.** Plain terms: sessions sit idle 59% of
+the time; a wake can reach about a quarter of that.
+
+- **(R), recommended:** every session declares its state when a turn ends; a
+  session declaring itself runnable is sent straight back by its own Stop
+  hook, at most twice; a timer wakes the assistant every 4 hours to read the
+  states and message only the runnable or the event-missed; a claim's release
+  tells its recorded waiters. For him to rule: who is woken (as written), the
+  interval (4 hours), and a daily dollar ceiling he names. It adds one thing to
+  CL-692's ruling: a third cause that may wake the assistant, 6 times a day,
+  about USD 13 a day at A10's figure.
+- **(F):** the same without the Stop-hook rule. About 30% fewer hours back.
+- **(A):** the timer as handed. Not recommended: about ten times the spend,
+  most of it on sessions that cannot act.
+- **(d):** nothing.
+
+Break-test: each option broken alone on the record, twice (steps 1 and 1
+again); gate PASS on three seeds, three plants RED; one flaw in the gate's
+draw stated above.
+
+**R-CL926-2. The larger idle, as a separate decision.** 442 session-hours in
+6.69 days were sessions waiting to be cleared, 243 of them between 23:00Z and
+10:00Z. `research/R-HANDSOFF-LAUNCHER.md` section 7 said to build its variant A
+*"If overnight or long-absence idle is material"*. This note recommends only
+that the measurement be put to him as meeting that condition. It recommends
+nothing between leaving CL-692 as ruled, flipping its switch, and the
+launcher.
