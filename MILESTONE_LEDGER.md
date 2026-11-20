@@ -111832,3 +111832,97 @@ LEFTOVERS: a row folded into another register's row reads closed on the start li
 REFUSAL EXPLAINED: 681d2b256942-0
 
 An R-LAW-2 `write_before_read` refusal of a scratchpad helper of mine (the vault Status-cell writer for CL-952), whose last line opened the vault working copy for writing with the read inside the same expression. It was refused before the file existed, so nothing ran and no bytes were lost. The helper was rewritten to read the working copy into a variable first and then write, and the cell landed at vault ff2adeca. The hook was right; the step skipped was the memory note "Build bytes before open", read before writing a shared file.
+
+## Addendum 1416 — F249 / CL-922, CL-923, CL-938 BUILT at b0bf728c: the ask-readiness reader reads the step headings builders write, a rename made in a commit that changes only headings cures an unreadable step at any time, and the commit route names an unread step heading at the commit that lands it
+
+Session A6, worktree wt-A6, 2026-11-20. Dispatched from batch B-9 (Hussain, 2026-11-20: "2. update it because
+we've got 25 clusters opened up now"). The module is my own (F197 / CL-769, 8078a5a5, addendum 1361). Research
+note `research/R-CL922-ask-readiness-cure.md`.
+
+**The gap (R3).** `adaptive_apex/governance/ask_readiness.py` said *"a false NOT READY costs the builder a heading
+rename"*. Its `introductions` dated each heading by the commit that first carried the heading's WORDS. So a rename
+moved the step's date to the rename, which after the results is too late. Two cases were held this way:
+- A9's R-F85 (R-CL741-1). Its steps landed in order, headed *"CL-741, step 1 of the four steps"*. The reader did
+  not read them, because it read "step k" only at the start of a heading.
+- A15's R-CL910. Its first step-1 section carried no step heading.
+
+The reader also had three narrower faults:
+- it read only levels 2 to 4, so A7's *"# STEP 2 —"* headings were skipped without a word;
+- it took any level-2 heading holding the word *result* as the results (R-CL910 at 871ab5ee: *"Sources for ...
+  (... what an underpowered result may do)"*);
+- with no results it said only *"has not reached step 4"*, whether or not any step was read.
+
+**What was built (b0bf728c).**
+- `ask_readiness.py`:
+  - A step is dated by the words it heads. In `_renames`, a run of heading lines replaced one for one by heading
+    lines, with nothing else in the run, keeps the landing of the heading it replaces.
+  - A heading moved unchanged keeps its own landing, as before.
+  - A rename never dates a step before its words. A rename that also changes the words lands as new words.
+  - The verdict names every re-dating (fact `renamed`).
+  - A row or ask id may stand before "step k".
+  - Levels 1 to 4 are read, and fenced code is skipped.
+  - Without "Step 4", a level-2 pre-registration or results heading is read only where the word stands outside
+    its parentheses. A level-1 heading is read only where it begins with the word, because a title is level 1.
+  - With no results, the verdict reads either *"IN PROGRESS: read so far ..."* or *"UNREADABLE: no heading opens
+    any step"*. It names each heading that names a step but is not read as one (`near_misses`), and the cure
+    that works.
+  - `reading(text)` is the reading of one text with no history.
+- `tools/safe_commit.py` (`_land` only): at a commit that changes a research note's headings, it prints each
+  heading that names a step but is not read as one. It is silent otherwise, and it refuses nothing.
+- `tests/test_cl922_ask_readiness_cure.py` (new); `research/measure_cl922_heading_reading.py` (new);
+  `artifacts/cl922_heading_reading/replay_2026-11-20.json` (new).
+
+**What the mechanism does that the check does not require:**
+- it dates a step by its words, so the reader no longer turns on a label;
+- every re-dating is visible to the assistant;
+- the builder hears of an unread heading at the commit that lands it, while a heading costs nothing to fix.
+
+**Proof.**
+- **Plants:** `tests/test_cl922_ask_readiness_cure.py` went from 0 to 17 collected.
+  - On the shipped module, 11 failed (every plant, and the twins of the new behaviour) and 6 passed.
+  - With the build, 17 passed.
+  - With CL-769's own 19 tests, CL-863's and CL-888's note-landing tests, and the commit-route tests: 82 passed.
+- **Focused set** (`tools/suite_time.py select --base a48124c7 --run`): 1044 passed, 0 failed. It ran before the
+  print was made silent on a healthy note. That one-condition change was re-run in the 82 above.
+- **Real history (derived from data):** every committed `research/R-*.md` note was replayed, shipped against
+  built, by `research/measure_cl922_heading_reading.py --shipped a48124c7 --json`. The run was repeated and gave
+  the same counts and rows.
+  - 565 notes; 0 went READY to NOT READY; 1 went NOT READY to READY, R-F85, CL-922's own case, with no finding left.
+  - Of the 465 findings that said only "no results heading", 369 now say "no heading opens any step" and 96 say
+    "IN PROGRESS".
+  - 33 notes have headings classed differently. Each one is listed in the record; none of them changes a verdict.
+- **An uncounted trial, counted:** a "begins with the word" rule for level 2 was tried first. It gave the same
+  verdicts but dropped 97 headings the shipped reader was right on, and was replaced.
+
+**Research, graded** (each quote matched by script against the PDF downloaded again):
+- B: Distefano et al., CACM 2019 (Facebook, on its own Infer). *"the fix rate rocketed to over 70%"* once findings
+  were shown at diff time, against near zero for about 25 batch-assigned issues.
+- B: Sadowski et al., CACM 2018 (Google, on its own tools). It shaped printing through the route every commit
+  takes. Its counter-finding, *"not a warning, which the Clang team found Google developers ignored"*, is why
+  the print is silent on a healthy note.
+- Against: Menzies et al., EMSE 2017, *"We found no evidence for the delayed issue effect"*. So the build rests
+  on the late fix being IMPOSSIBLE, not dearer, and gives a cure at any time as well as the early print.
+- git's own documentation dates moved lines, never edited ones. The rename rule is a deliberate departure,
+  confined to heading lines, and always shown.
+
+**Kept, not re-opened.** R-CL769-1 (PROVISIONAL, addendum 1361): a step whose heading does not name it is still
+UNREADABLE and NOT READY. The verdict still refuses nothing.
+
+**For every session from now on.**
+- A step heading may carry a row id before "Step k" and may sit at level 1.
+- An unread step heading is named by the commit route when it lands.
+- An unread heading found after the results is cured by renaming it in a commit that changes ONLY heading lines.
+
+**Limits.**
+- It reads form and order, never substance: a section renamed "Step 1" after the fact is dated by its own words,
+  whatever they say. The `renamed` fact is what lets the assistant see it.
+- Whether this estate's sessions act on the commit-time line is grade E, not shown. The measure is the next asks'
+  `assignments.py report` readings.
+- R-CL910 stays NOT READY on one true finding: its first step-1 section has no step heading. That is now curable
+  by a rename.
+
+RULINGS: none owed. The three rows carry "Needs a ruling: no"; no provisional is taken.
+
+FILES. `adaptive_apex/governance/ask_readiness.py`, `tools/safe_commit.py`, `tests/test_cl922_ask_readiness_cure.py`, `research/R-CL922-ask-readiness-cure.md`, `research/measure_cl922_heading_reading.py`, `artifacts/cl922_heading_reading/replay_2026-11-20.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none.
