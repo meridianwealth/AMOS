@@ -2543,6 +2543,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the same gate reds recorded promotion after promotion and escalated by
     # nothing
     "CL-958": "K12",
+    # release inventory runs an unadopted candidate's loops on the live root
+    # (no adoption-state refusal designed)
+    "CL-960": "K00:design",
     # a ruled order no test can reject being reversed (R-CL-12's first dial
     # crossed)
     "CL-959": "K01",
