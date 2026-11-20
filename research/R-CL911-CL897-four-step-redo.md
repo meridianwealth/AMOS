@@ -1,0 +1,202 @@
+# R-CL911-CL897 four-step redo — the pooling's form and writer, who it refuses, and what the start lines say (R-CL911-1, R-CL911-2, R-CL897-1), SENT BACK
+
+Session A5, worktree wt-A5, 2026-11-20. F160-LIVE-DISPATCHER, rows CL-911 and CL-897. Build aa236f89, addendum
+1383, first note `research/R-CL911-CL897-pooled-and-stale-holds.md` (da081ba3). Hussain sent the three
+self-resolved provisionals back for the four steps (ledger note 6d451fde, verbatim *"ones which are not please
+send them back to finish the four step method."*); they stay in force as built meanwhile (addendum 718).
+
+The three asks, as addendum 1383 put them:
+
+- **R-CL911-1** the pooling's form and writer: a board event citing `addendum N` or a ledger-note commit, with his
+  word quoted, written by amos-assistant or his terminal only.
+- **R-CL911-2** the hand writer refuses a pooled cluster to EVERYONE, the assistant's typed hand included, so ending
+  a pooling always takes an `unpool` that cites his word. The dispatcher never hands a pooled cluster on its own
+  reading, even when it is the only work left: it names it.
+- **R-CL897-1** a hand whose close is submitted is no longer printed as a cluster to begin, and a hold is printed as
+  released on the board's own record (`ruled` events, the holder's state), with the claim at build start still
+  deciding.
+
+The method, each step its own commit: (1) break EVERY option alone on our stores; (2) the sources, fetched and
+quoted from full text, graded; (3) refine, and state the recommendation with its reason; (4) a pre-registration
+committed before any gate code, the gate committed alone, then the results citing the pre-registration.
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — break EVERY option alone, on our stores
+
+Measured on this tree at 4ea93d67 against the live root `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`,
+2026-11-20 ~15:45Z, by `research/measure_cl911_897_options.py` (read-only, prints only): the board
+(`assignments.LEDGER_NAME`, 1,706 rows, 207 clusters), the close queue (339 jobs), the batch store
+(`dispatcher.BATCH_REL`, 14 rows) and `id_registry.CL_DISPOSITION` at HEAD. Sections M1 to M8 of that script are
+cited below by name. The first note's measurements (da081ba3, its section "Measured on our stores") are carried by
+section where used, not restated.
+
+### 1.1 R-CL911-1 — the pooling's form and writer: the options
+
+- **A1 (as built)** a `pooled` board event, refused without a ruling reference (`addendum N` or a ledger-note
+  commit that exists and touches the ledger) and his word quoted, written only by amos-assistant or from his
+  terminal (no observed Claude Code session); `unpooled` the same.
+- **A2** no record of its own: the release's free text says it (the state before the build), read by a pattern.
+- **A3** the batch store loses the cluster (a withdrawal of the cluster from its approved batch).
+- **A4** the rulings seam: a ruling on the cluster's rows deferred to a named occasion (CL-703, `deferred_clusters`).
+- **A5** A1's event, written by ANY session that cites the ruling.
+- **A6** A1's event and writer, with no ruling reference and no quote required.
+
+**A2 broken (M1).** Nine releases on the board match the pooling pattern ("POOLED by" or "back to the pool"),
+across five clusters. Read one by one, only F19's are his pooling. The other four use the same words for the
+opposite: F34 and F38 (A2, 2026-11-16) were given back under the one-cluster-per-session rule *"back to the pool per
+amos-assistant"*, to be offered again; F183 (A8) *"back to the pool for whoever takes it after his ruling"*, to be
+offered again; F195 (amos-assistant, 2026-11-19) *"F195 not started, back to the pool"*. And F19's FIRST release,
+the one that carried his word, says *"back to the pool"* and not "POOLED by". So the pattern, made strict, misses
+the pooling it was for; made loose, it pools four clusters that must be offered. Four false readings in five
+clusters. **A2 cannot be made honest: the words do not carry the difference.**
+
+**A6 broken (M1, M2).** With no reference, the event says only that someone said so. Every release above already
+says "Hussain" or "per amos-assistant" in free text; what tells his ruling from a coordinator's give-back is the
+place it is on the record. The live pooling (M2: one event, F19, by amos-assistant, ruling `60393503`) is
+checkable only because the reference is there. Without it the event is A2 with a field name.
+
+**A3 broken (M3).** A pooled cluster recurs across batches: F38 is listed in five approved batches (B-1 to B-3c),
+F34 in three. A withdrawal from one batch is undone by the next batch that lists it, which is the re-add after a
+removal. And the batch store is his approval verbatim and *"never rewritten"*: a cluster cannot leave a batch
+without rewriting it or withdrawing the whole batch. His pooling of F19 also does not say "not approved": it keeps
+F19 in the order *"to run later"*. A3 breaks on the store and on the meaning.
+
+**A4 broken (M4).** The rulings seam is keyed on ROWS with a ruling. F19's one row, CL-19, carries no `ruled`
+event; nor do F195's, F34's or F38's. The pooling is a fact about the cluster's place in the hand, given to a
+question about the hand ("Pull F19 back to the pool?"), not about any row's question. To use A4 the assistant would
+have to invent a ruling on CL-19 that he never gave. A4 cannot carry it without a false record.
+
+**A5 broken (M2).** Releases are written mostly by amos-assistant (309), by Hussain twice, and by sessions about
+thirty times (A9 14, A10 4, A2 3, A7 2, A6 2, A8 2, A1 1). Under A5 any of those sessions could take a cluster out
+of the hand by citing a ruling it read, which is the reading a session makes for itself; R-CL658-1 (ratified)
+kept the analogous act, writing a batch, to the assistant alone (`dispatcher.BATCH_WRITER`) for that reason. A
+wrong pooling hides work silently, where a wrong release only offers it again. The break is the asymmetry: A5 makes
+the costlier error writable by more hands.
+
+**A1 broken alone.** Three breaks, measured or read in the code:
+
+1. **The single writer can be absent.** amos-assistant was not in the agent list at 13:30Z on 2026-11-17 (this
+   session's F182 hand-off failed on it). Under A1 a pooling Hussain gives while it is down is recorded only from
+   his own terminal; until then the dispatcher hands the cluster as before. Bounded: the cost of that window is
+   today's state, never worse.
+2. **"His terminal" is read as "no observed Claude Code session"** (`tools/assignments.py` `_pool_actor`,
+   `session_identity.live_reading`). Any process run outside a Claude Code session also reads as his terminal.
+   `dispatch.py`'s batch writer has the same reading. No such process writes the board today (M2: every pooling
+   writer is amos-assistant); it is a reading, not an observed fault.
+3. **The reference must be on the ledger.** A word he gives by phone (`alerts/rulings.py`) or in a vault decision
+   record is not citable until a session writes it into the ledger. That is S13's rule (the dated ledger entry is
+   the record), so this is the cost of the rule, not a defect of A1; it is named so the step-3 choice carries it.
+
+A1 survives step 1 with breaks 1 and 2 as stated limits; no option above it survives at all.
+
+### 1.2 R-CL911-2 — whom the pooling refuses, and the only-work-left edge: the options
+
+- **B1 (as built)** the board's one hand writer (`assignments.hand`) refuses a pooled cluster to everyone: the
+  dispatcher, the assistant's typed hand, the fault door, `ruling_record.assign`, and Hussain's own terminal. Only
+  an `unpooled` event, citing his word, ends it. When nothing else is left to hand, the dispatcher names the pooled
+  clusters and hands none.
+- **B2** only the dispatcher refuses (`pick_next` skips it); a typed hand passes.
+- **B3** B1, but the dispatcher hands a pooled cluster itself when it is the only work left.
+- **B4** a pooling that lapses after a fixed time.
+
+**B2 broken (M5).** Every hand of a pooled-word cluster after its pooling words was the dispatcher's (F19 6, F195
+2, F183 1, F38 1), except one typed hand of F34 by A2 (a give-back, not his pooling). So on the record B2 would
+have stopped all six F19 re-hands, exactly as B1 does. The break is not in the past rows but in the routes: 400 of
+518 hands on the board are NOT the dispatcher's (amos-assistant 237, Hussain 71, sessions and the fault door the
+rest). Under B2 a pooled cluster is handed by the majority route the moment anyone types it, with nothing on the
+board to say it was pooled. B2 holds for the route that failed and leaves the larger one open.
+
+**B3 broken (M6).** Read now, the dispatcher's pick for a free session is F248 (tier 3, wave 8; *"no tier-1/2
+cluster is left to hand, so tier 3 is handed to build"*): the batch is not empty, so the edge B3 acts on is not
+reached today and B3 changes nothing measurable today. Its break is in the meaning: his word is *"it runs alone
+later (overnight or when it is the only work left)"*. "Overnight" is not a state the dispatcher reads, and "the
+only work left" is a reading of the batch, which is the dispatcher's, not his. And a pooled ALONE cluster handed
+by the dispatcher puts every other build to research only at the next submit, which is the harm he pooled it to
+stop. How often the batch has run dry is UNMEASURED: no store records a `NEXT: nothing handed` (it is printed by
+`hand_on_submit` and not kept). Clause (b): that silence is a gap in the record, not evidence the edge is rare.
+
+**B4 broken.** A lapse time is a new number in a decision path (drill step 6: STOP, his sitting), and it has no
+basis: F19's pooling names its own end (an occasion), not a duration. Dropped at step 1; not carried to step 3.
+
+**B1 broken alone.** Two breaks:
+
+1. **It refuses Hussain himself.** He typed 71 hands on the board (M5). Under B1 a hand he types of a pooled
+   cluster is refused until an `unpooled` event, citing his own word, is written first. That is one more command
+   for him, and the refusal words say which (`assignments.pooled_words`). The cost is friction on the one person
+   whose word the pooling is.
+2. **The only-work-left edge is a stall, not an act.** When nothing else is left, B1 names the pooled clusters in
+   the why and hands nothing; the free session idles until the assistant relays an `unpool`. Bounded by the
+   assistant's response, unmeasured (as B3 above).
+
+### 1.3 R-CL897-1 — what the start lines say about a submitted hand and a hold: the options
+
+- **C1 (as built)** a hand whose close is QUEUED, RUNNING or CLOSED goes on one closing line, UNLESS a row joined
+  it after (or on the day of) the submit, when it is printed as a cluster to begin with those rows; every hold is
+  re-read (`hold_reading`): build-order against the holder's state, tier-gate never standing, ruling holds against
+  the board's `ruled` events.
+- **C2** replay the hand row's words (the state before the build).
+- **C3** write-side: an event on the board when a hold ends.
+- **C4** print no hold words at all; the claim at build start decides.
+- **C5** re-read build-order holds only (CL-822's scope).
+- **C6** never print a submitted hand as work, joined rows or not.
+
+**C1 broken (M7) — a real break, found on the stores today.** Fourteen YOUR NEXT CLUSTER lines are printed for a
+hand whose close is already submitted, because rows joined it. Of their 31 joined rows, 21 are folded DONE in
+`id_registry.CL_DISPOSITION` at HEAD, and 4 more are folded into a row of another register (CL-864, CL-873 and CL-62
+of F43; CL-114 of F201). Nine of the fourteen lines name ONLY rows that are built and folded (A10 F119, A12 F168,
+A12 F72, A15 F192, A15 F200, A4 F205, A5 F160, A5 F21, A6 F184); this session's own start lines are two of them.
+Each tells its session *"It begins with the /build-method skill"* for work that is done. Two lines are partly done
+(A7 F118: CL-932 open; A8 F10: CL-913 open), and three name only open rows (A9 F204, and F43, F201 whose rows were
+carried elsewhere). C1 replaced a write-time copy (the hold) with a read, and then made a new write-time copy: a
+row that joined after the submit is read as work at the moment it joined, and never again.
+
+**C2 broken (first note, section "Measured on our stores", carried).** 14 lines carry hold words; 13 of the 14
+holds no longer stand (6 build-order, 3 tier gate, 4 ruling) and 1 stands. Re-run today (M8 and
+`research/measure_cl911_897_board.py`): the same 13 released and 1 standing; 83 lines at HEAD's reading against 23
+next and 15 closing lines now.
+
+**C3 broken (first note, section "Differential", H2, carried).** The 13 stale holds ended by four routes (a
+release, a close, a close submit that makes `building` false, a `ruled` event), and the tier gate ended by a ruling
+that touched no hand. A write-side event must be hooked on every route, including routes not yet written; the
+first route missed is today's stale line again.
+
+**C4 broken (M8).** One hold stands today: A2's F183, *"RESEARCH ONLY to station 3 (ruling-blocked)"*, CL-729
+with no ruling on the board. Under C4 its line loses the words, and a session that reads the line before claiming
+plans a build. The claim would refuse it (`fold_claims.decide` reads the rulings queue), so the cost is one refused
+claim; but the line would say less than the record knows. (F183's close is submitted, so today the line is on the
+closing line under C1 and C4 alike; the break is the next standing hold on an open hand.)
+
+**C5 broken (M8 with the first note).** Re-reading build-order holds alone leaves the 3 tier-gate and 4 ruling holds
+printed as written: 7 of the 13 stale holds stay stale.
+
+**C6 broken (M7).** Never printing a submitted hand as work hides the rows that really are open: CL-932 (F118),
+CL-913 (F10), CL-885, CL-886, CL-887 and CL-889 (F204), and the rows F43 and F201 carry into other registers if
+those are still open. Six rows at least would be on no session's YOUR NEXT CLUSTER line, and a joined row is how
+the assistant hands a session new work in a hand it already holds (F160 and F21 on 2026-11-20).
+
+### 1.4 Step-1 summary (no recommendation here; that is step 3)
+
+| ask | option | survives step 1? | the break that decides |
+|---|---|---|---|
+| R-CL911-1 | A1 event, cited, one writer | yes, with limits | writer may be absent; "terminal" = no Claude session |
+| R-CL911-1 | A2 free text | no | 4 false readings in 5 clusters; F19's own first release misses the strict form |
+| R-CL911-1 | A3 batch store | no | re-listed across batches (F38 in 5); store never rewritten |
+| R-CL911-1 | A4 rulings seam | no | F19's row has no ruling; would need a false record |
+| R-CL911-1 | A5 any session writes | no | costlier error writable by ~30 more release writers |
+| R-CL911-1 | A6 no reference | no | the event becomes A2 with a field name |
+| R-CL911-2 | B1 refuse everyone | yes, with limits | refuses Hussain's own typed hand; dry batch stalls |
+| R-CL911-2 | B2 dispatcher only | no | 400 of 518 hands are typed, not the dispatcher's |
+| R-CL911-2 | B3 auto-hand at dry batch | no | the occasion is his; an ALONE hand re-creates the harm |
+| R-CL911-2 | B4 lapse time | dropped | a new number with no basis (drill step 6) |
+| R-CL897-1 | C1 as built | **no, a real break** | 9 of 14 joined-row lines name only folded rows |
+| R-CL897-1 | C2 replay | no | 13 of 14 holds stale |
+| R-CL897-1 | C3 write-side | no | four end routes, one never touches a hand |
+| R-CL897-1 | C4 no hold words | no | the standing hold (CL-729) goes unsaid |
+| R-CL897-1 | C5 build-order only | no | 7 of 13 stale holds stay |
+| R-CL897-1 | C6 hide submitted | no | 6+ open joined rows on no line |
+
+What step 2 must look for: sources on recording a removal so a later add cannot undo it (A1 against A2, A3); on
+who may write an exclusion (A1 against A5); on work-conserving dispatch and when withholding ready work is right
+(B1 against B3); and on derived views that go stale unless recomputed from the system of record (C1's own new
+copy, against C3).
