@@ -7,7 +7,7 @@ steps back for them (ledger 6d451fde); this one *"stays in force as built and ow
 before it is presented again"* (amos-assistant, 2026-11-20). This note runs them. Nothing here
 changes code until he rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **The gap (R3).** The roster and its change log were read once, by hand, on 2026-08-24. A
 roster held for ever misses every index change after its read day; the cross-asset panel's
@@ -196,3 +196,59 @@ price cache. Records: the CL-858-1 refined and coverage run files under the arti
   again.
 
 Both are broken. (f) is refused by its own measurement, and (e') reads coding noise as alarms.
+
+## Step 3 — the options refined, and the recommendation
+
+### Step 3, what steps 1 and 2 leave of each option
+
+| Option | Stands? | Why |
+|---|---|---|
+| (a) weekly, at the sweep start, as built | yes, refined | mean 0.11 changes missed; its restatement (a-1) turned out to be CORRECTIONS that help (f-1); a-4, the missing contact, is fixable and is Hussain's to give |
+| (b) the same as its own scheduled job | no | the same reading as (a) plus a scheduler entry and no recorded attempts (b-1, b-2): nothing gained |
+| (c) never re-read | no | 7 changes unread after 88 days and growing by about 20 to 30 a year (c-1) |
+| (d) by hand, quarterly | no | 1.93 missed on average, 11 at worst, and Hussain's time four times a year (d-1, d-2) |
+| (e) the vendor's components as the roster | no | its history drops the departed members (e-1) |
+| (f) append-only roster | no | keeps a roster the cache can serve worse (f-1) |
+| (e') the vendor's components as a check | no | fires on every change day on ticker coding (e'-1) |
+
+### Step 3, the refinement of (a)
+
+Two additions, both from the breaks, neither a new decision input:
+
+1. **Say what a re-read moved.** When an accepted page changes the roster of any day before the
+   held page's read day, the producer writes one row to its vintage record naming the days and
+   the names moved (measured: 187 month-ends, at most 9 names, on the one re-read we have). The
+   reader still reads the newest roster, which step 1 measured to be the better one; the row is
+   so that a figure computed on the older roster can be found and recomputed. It fixes break
+   a-1's silence, not its direction. a-3 (the acceptance check cannot see a restated past row)
+   becomes a recorded fact rather than an unseen one.
+2. **Send what the publisher's policy asks.** The fetch's User-Agent names the client and
+   carries a contact, and the request sends `maxlag`, as Wikimedia's own pages ask of a
+   non-interactive client. The CONTACT itself is an address or a URL of Hussain's, sent to
+   Wikimedia with every read: a session may not choose it or send it. Until he gives one, the
+   read goes on as it does today, and the risk is stated: *"may be blocked without notice"*;
+   a block reads as a failed roster read, which the producer already survives with the held
+   roster.
+
+### Step 3, the recommendation
+
+**R-CL858-1, recommended: keep (a), the weekly re-read at the creation loop's sweep start, with
+the two additions above.** And one question that only Hussain can answer: **which contact (an
+email address or a URL) may the fetch send to Wikimedia in its User-Agent?** Until he answers,
+no contact is sent.
+
+**The reason, from steps 1 and 2.** Weekly misses a mean of 0.11 index changes, against 1.93 for
+quarterly and an unbounded number for never. Its one real cost, restating the past, measured as
+correcting it (the re-read roster leaves 60 member-months without a price series where the held
+one leaves 89). Every alternative that avoids the publisher either drops departed members
+(the vendor's record) or goes stale. The cadence is inside Wikimedia's stated policy by orders of
+magnitude (two requests a week against a 10-a-minute floor); the contact is what the policy asks
+and what we do not send.
+
+**What step 4 must test, and what would overturn this.** The refinement's first addition is a
+record and the second is a header, so neither moves a figure; the CADENCE is the policy under
+test. Step 4 pre-registers planted worlds of an index's change log with announcement, edit lag,
+corrections and damage, and compares weekly against the other cadences on member-days wrong.
+Weekly is overturned if a planted world in which the page carries damage for longer than a week
+(step 2, row 6: *"an estimated 10% of all vandalism endures for months and even years"*) makes
+weekly WORSE than quarterly on member-days wrong, at rates our measurements support.
