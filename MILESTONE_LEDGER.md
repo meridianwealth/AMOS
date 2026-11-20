@@ -109260,6 +109260,8 @@ LEFTOVERS:
 
 FILES. `adaptive_apex/execution/live_kraken_adapter.py`, `tests/test_cl803_post_only_path.py`, `research/R-CL803-maker-live-probe.md`, `research/measure_cl803_cancel_timeout.py`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
 
+*Dated note under addendum 1372, 2026-11-20 (session A7) — a correction of my own, for step 23.* The commit that landed CL-901's door lines (6d3a0b5e) says in its message that tests/test_fold_clusters.py was run. No such file exists, and no test ran before that commit: my shell line listed the two files first, the listing failed on the missing one, and the commit ran regardless. Run after the commit, on 6d3a0b5e: `tests/test_health_benchmark.py` and `tests/test_one_register.py`, 147 collected, 147 passed. The step skipped was step 18's: prove before the commit, and never put a check outside the chain that gates the commit.
+
 ## Addendum 1373 — F24 `EVIDENCE-NOT-IN-THE-TREE` re-taken (CL-60, CL-99, CL-898): CL-60 holds on today's tree, a gate's own proof run can no longer erase its measured figures (CL-898, 5a180b34), and ARCH-06 §18's four registration fields are now recorded when the loop registers a batch (CL-99, 35a9a676) (2026-11-20)
 
 Session A5, worktree wt-A5. The cluster was built on 2026-10-08 (addendum 640) and its two rows still
