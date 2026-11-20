@@ -95,6 +95,9 @@ EXEMPT = {
     "pool_ids": "the trial-pool ids already registered: registrations only, "
                 "no door reads it",
     "screening_note": "row screening_note",
+    "registered_day": "the run's own day, written to the section 18 registration "
+                      "row only (research/registration_record.py, F24 / "
+                      "CL-916): no door reads it",
 }
 
 

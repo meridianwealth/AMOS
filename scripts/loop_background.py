@@ -2198,13 +2198,19 @@ JUDGED_OBJECT = "station"
 
 
 def _registration_record(batch_id, run_on, family, inst_key, interval,
-                         window_dates, bars_per_year, pool_trials_before):
+                         window_dates, bars_per_year, pool_trials_before,
+                         registered_day=None):
     """F24 / CL-99: write the batch's §18 registration row beside the pool.
 
     `window_dates` is the batch's labelled window, the same dates the judge
     cuts. The held-out count is read from the cut of those dates alone, so no
     return is looked at. A window the boundary cannot cut writes nothing here
     and the caller raises where it always did. Returns the row, or None.
+
+    `run_on` is the date on the batch's pool row, which in continuous mode is
+    the cell's DATA date. `registered_day` is the run's own day, threaded from
+    the loop's edge (CL-916). A caller that has none (a re-judge, a planted
+    world) leaves it None, and the row says the day was not given.
     """
     try:
         from adaptive_apex.research import family_mechanism as _fm
@@ -2216,7 +2222,8 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
         except _fm.MechanismMisuse as exc:
             mech, mech_version, mech_note = None, _fm.MECHANISM_VERSION, str(exc)
         row = _rr.build(
-            trial_id=batch_id, registered_on=run_on, family=family,
+            trial_id=batch_id, registered_on=registered_day,
+            pool_date=run_on, family=family,
             instrument_bar_size=f"{inst_key} {interval}",
             planned_holdout_bars=len(window_dates) - cut,
             bars_per_year=int(bars_per_year),
@@ -2238,8 +2245,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
                    prior_rows=None, judged_object="candidate", fill_plan=None,
-                   fold_select=None, order_charge=None):
+                   fold_select=None, order_charge=None, registered_day=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `registered_day` (F24 / CL-916): the run's own day, for the §18
+    registration row only. No verdict reads it. `run_on` may be the cell's
+    data date (continuous mode), which cannot date a registration.
 
     `order_charge` (F12 / CL-361 (a+), RATIFIED 2026-11-17, ledger
     3070381a): what the STATION charges each change of p-bar, one order at
@@ -2367,7 +2378,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # records and never refuses: a failure is logged and the batch is
         # judged exactly as before. The count is the pool BEFORE this batch.
         _registration_record(batch_id, run_on, family, inst_key, interval,
-                             _win, bars_per_year, len(pool_ids))
+                             _win, bars_per_year, len(pool_ids),
+                             registered_day=registered_day)
         pool_ids.add(batch_id)
 
     # CL-671 (F17): the version in force WITH this cell's scope, never a ruled
@@ -4807,6 +4819,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             strategy.strategy_id, family, sym, series, labels,
             cost, trips, candidate, use_run_on, pool_ids,
             screening_note, interval=hunt_iv, cross_rule=_xr_pool,
+            registered_day=run_on,          # CL-916: the run's day, not the data's
             fold_select=_fold_select,
             bars_per_year=BARS_PER_YEAR[hunt_iv],
             capture_per_trip_bps=capture_per_trip * 1e4,

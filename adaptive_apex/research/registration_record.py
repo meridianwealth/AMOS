@@ -80,10 +80,16 @@ from adaptive_apex.research import sesoi
 RECORD_VERSION = 1
 DEFAULT_BASENAME = "registration_record.jsonl"
 
-#: What `registered_on` is, said on every row so it is never read as a clock.
-REGISTERED_ON_BASIS = (
+#: What the two dates are, said on every row (CL-916). `pool_date` is the date
+#: on the batch's pool row. `registered_on` is the run's own day, threaded from
+#: the loop's edge, and None when the caller had none to give.
+POOL_DATE_BASIS = (
     "the date on the batch's pool row; in the loop's continuous mode that is "
     "the cell's data date, not the wall-clock day of registration")
+REGISTERED_ON_GIVEN = "the run's own day, threaded from the loop's edge"
+REGISTERED_ON_ABSENT = (
+    "NOT GIVEN: the caller had no run day to thread (a re-judge or a planted "
+    "world), so this row cannot date its registration")
 
 _NO_EFFECT_SIZE = (
     "no effect size is registered for a creation batch: the ratified SESOI "
@@ -124,7 +130,8 @@ def _field(f: hr.Field) -> dict:
             "reason": f.reason}
 
 
-def build(*, trial_id: str, registered_on: str, family: str,
+def build(*, trial_id: str, registered_on: Optional[str], pool_date: str,
+          family: str,
           instrument_bar_size: str, planned_holdout_bars: int,
           bars_per_year: int, pool_trials_before: int,
           mechanism: Optional[str] = None,
@@ -135,8 +142,12 @@ def build(*, trial_id: str, registered_on: str, family: str,
     Raises `RegistrationRecordMisuse` on a count that cannot be a count, and
     `hypothesis_registry.HypothesisMalformed` if a field is left unsaid.
     """
-    if not str(trial_id or "").strip() or not str(registered_on or "").strip():
-        raise RegistrationRecordMisuse("a registration needs its trial id and its date")
+    if not str(trial_id or "").strip() or not str(pool_date or "").strip():
+        raise RegistrationRecordMisuse(
+            "a registration needs its trial id and its pool row's date")
+    if registered_on is not None and not str(registered_on).strip():
+        raise RegistrationRecordMisuse(
+            "registered_on is blank: give the run's day, or None to say there is none")
     for name, value in (("planned_holdout_bars", planned_holdout_bars),
                         ("bars_per_year", bars_per_year),
                         ("pool_trials_before", pool_trials_before)):
@@ -163,10 +174,10 @@ def build(*, trial_id: str, registered_on: str, family: str,
         "version": RECORD_VERSION,
         "trial_id": trial_id,
         "registered_on": registered_on,
-        # The caller's date is the one the batch's POOL row carries. In the
-        # loop's continuous mode that is the cell's data date, not the
-        # wall-clock day, and the pool row has no wall-clock field (CL-910).
-        "registered_on_basis": REGISTERED_ON_BASIS,
+        "registered_on_basis": (REGISTERED_ON_GIVEN if registered_on is not None
+                                else REGISTERED_ON_ABSENT),
+        "pool_date": pool_date,
+        "pool_date_basis": POOL_DATE_BASIS,
         "family": family,
         "instrument_bar_size": instrument_bar_size,
         "mechanism": {"value": mechanism, "version": mechanism_version,

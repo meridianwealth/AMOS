@@ -29,7 +29,8 @@ FOUR = hr.REQUIRED_FIELDS
 
 
 def _row(**over):
-    base = dict(trial_id="BG-S-1", registered_on="2026-11-20", family="trend",
+    base = dict(trial_id="BG-S-1", registered_on="2026-11-20",
+                pool_date="2026-11-18", family="trend",
                 instrument_bar_size="AMD.US 1d", planned_holdout_bars=504,
                 bars_per_year=252, pool_trials_before=1000,
                 mechanism="time_series", mechanism_version="mech-v8")
@@ -96,7 +97,7 @@ def test_build_is_pure():
 @pytest.mark.parametrize("over", [
     {"planned_holdout_bars": -1}, {"pool_trials_before": 1.5},
     {"bars_per_year": 0}, {"planned_holdout_bars": True},
-    {"trial_id": " "}, {"registered_on": ""}])
+    {"trial_id": " "}, {"registered_on": ""}, {"pool_date": ""}])
 def test_a_figure_that_cannot_be_a_count_is_refused_not_guessed(over):
     with pytest.raises(rr.RegistrationRecordMisuse):
         _row(**over)
@@ -142,12 +143,14 @@ def planted_pool(tmp_path, monkeypatch):
 def test_the_loop_writes_the_registration_row_for_a_batch(planted_pool):
     """THE PLANT: on the tree before this build the loop has no such seam."""
     dates = _dates(1000)
-    row = lb._registration_record("BG-S-9", "2026-11-20", "trend", "AMD.US",
-                                  "1d", dates, 252, 4321)
+    row = lb._registration_record("BG-S-9", "2026-11-18", "trend", "AMD.US",
+                                  "1d", dates, 252, 4321,
+                                  registered_day="2026-11-20")
     cut = lb.boundary_for_dated([(d, 0.0) for d in dates]).index
     on_disk = list(rr.rows(rr.beside_pool(planted_pool)))
     assert on_disk == [row]
     assert row["trial_id"] == "BG-S-9" and row["registered_on"] == "2026-11-20"
+    assert row["pool_date"] == "2026-11-18"
     assert row["effective_n_planned"]["value"] == float(1000 - cut)
     assert row["k_eff_at_registration"]["value"] == 4321.0
     assert row["mechanism"]["value"] == "time_series"
@@ -241,7 +244,29 @@ def test_the_decorator_sits_directly_on_the_judge_in_the_source():
     assert not src[:seam].rstrip().splitlines()[-1].startswith("@")
 
 
-def test_registered_on_says_which_date_it_is():
-    row = _row()
-    assert row["registered_on_basis"] == rr.REGISTERED_ON_BASIS
-    assert "not the wall-clock day" in row["registered_on_basis"]
+def test_the_row_carries_the_runs_day_and_the_pool_rows_date_apart():
+    """CL-916: in continuous mode the pool row's date is the data's, not the day."""
+    row = _row(registered_on="2026-11-20", pool_date="2026-11-18")
+    assert row["registered_on"] == "2026-11-20" and row["pool_date"] == "2026-11-18"
+    assert row["registered_on_basis"] == rr.REGISTERED_ON_GIVEN
+    assert "not the wall-clock day" in row["pool_date_basis"]
+
+
+def test_a_caller_with_no_run_day_is_recorded_as_such_never_dated_by_the_data(
+        planted_pool):
+    row = lb._registration_record("BG-S-30", "2026-11-18", "trend", "AMD.US",
+                                  "1d", _dates(1000), 252, 7)
+    assert row["registered_on"] is None
+    assert row["registered_on_basis"] == rr.REGISTERED_ON_ABSENT
+    assert row["pool_date"] == "2026-11-18"
+
+
+def test_the_loop_hands_the_judge_the_runs_day_not_the_cells_date():
+    import inspect
+    src = inspect.getsource(lb.run_cell_pipeline)
+    call = src[src.index("final, row = judge_survivor("):][:900]
+    assert "use_run_on, pool_ids" in call          # the pool row's date, as before
+    assert "registered_day=run_on" in call         # the run's own day
+    judge = inspect.getsource(lb.judge_survivor)
+    assert "registered_day=registered_day" in judge
+    assert inspect.signature(lb.judge_survivor).parameters["registered_day"].default is None
