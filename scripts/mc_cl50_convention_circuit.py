@@ -39,6 +39,15 @@ THE GATE'S OWN DEFECT ON ITS FIRST RUN, KEPT: I8 read RED because the planted se
 ended in 2026, so the second year's read had no complete window and read SHORT. The series
 was lengthened; the invariant did not change.
 
+THE PLANT'S CHANNEL, CHANGED 2026-11-20 (CL-906, session A1); NO INVARIANT MOVED. The
+planted member was a rule that read `series[i + 1]`. Since F199 / CL-851 the shipped
+`family_convention` steps every member through the stepping view, which hides bar i+1, so
+the planted branch never ran and the gate read RED I4,I8 on a healthy tree. The same
+edge is now planted IN THE DATA: each planted bar carries a third field, the signal "the
+next bar closes higher", written when the series is built, and the member reads it at
+its own bar. The closes, the seeds, the member's positions and every invariant are what
+they were; only the way the member learns the planted answer changed.
+
 Determinism: seeded series; nothing reads a clock.
 """
 from __future__ import annotations
@@ -154,15 +163,26 @@ def _series(seed, n=2650):
     return out
 
 
+def _with_signal(series):
+    """The planted series: each bar gains the signal "the next bar closes higher" (None on
+    the last bar, which has no next). It is DATA, on the bar it is known at: a member reads
+    it at its own bar, under the stepping view, with no future read (CL-906)."""
+    n = len(series)
+    return [(d, px, (series[i + 1][1] > px) if i + 1 < n else None)
+            for i, (d, px) in enumerate(series)]
+
+
 def _edge_rule(series, i, params, pos):
     """Member "edge" is long before an up bar on a planted share of bars, else flat; the
-    flat member is long always. A rule that sees the next bar, which only a plant may."""
+    flat member is long always. The planted answer is the bar's own signal field
+    (`_with_signal`), read at bar i: before CL-906 this rule read `series[i + 1]`, which
+    the stepping view hides."""
     if params["k"] == "book":
         return 1
-    if not params.get("planted") or i + 1 >= len(series):
+    signal = series[i][2] if len(series[i]) > 2 else None
+    if not params.get("planted") or signal is None:
         return (i // 40) % 2
-    up = series[i + 1][1] > series[i][1]
-    return 1 if up or (i % 3 == 0) else 0
+    return 1 if signal or (i % 3 == 0) else 0
 
 
 def shipped_leg(planted: bool) -> dict:
@@ -184,7 +204,7 @@ def shipped_leg(planted: bool) -> dict:
                              family=fam, instrument_bar_size=f"{s} 1d",
                              basis="a planted sweep member for the gate's family"))
         resolve(pool, tid, date="2026-01-01", result_summary="dev Sharpe 0.01 over 2000 bars")
-    data = {s: _series(SEED + i) for i, s in enumerate(syms)}
+    data = {s: _with_signal(_series(SEED + i)) for i, s in enumerate(syms)}
     record = scratch / "data" / "loop_state" / fc.RECORD_NAME
     kw = dict(repo=scratch, grids=grids, single={fam: _edge_rule}, warmup=60, pool_path=pool,
               record_path=record, load=lambda s: data.get(s), versions={})
