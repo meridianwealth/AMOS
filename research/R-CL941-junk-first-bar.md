@@ -299,3 +299,91 @@ step 4): O2R.**
 
 **Step 4 measures** SCAN's recall on planted junk and its false neutralisations
 on our own real first days, against the alternatives.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_cl941_first_bar.py`, committed alone after this section.
+* It reads the cached daily series, read-only, through `live_root`, because
+  a worktree's `data/` is empty.
+* It prints to stdout only and writes no file.
+* An absent cache is UNMEASURED (exit 2), never green.
+
+**Simulation leg:** scripts/mc_cl941_first_bar.py
+
+**THE BASE (derived from data):**
+* The first 60 bars of every daily series under the live
+  `data/cache/` (`*_ohlcv.csv` and `*_daily.csv`), on the adjusted close
+  where the file has one. A series is used if it has at least 52 positive
+  bars.
+* **REAL** = every such series SCAN does not flag: 427 of 433 on
+  2026-11-20.
+* **ASSUMPTION, a limit:** the real set is taken as genuine first days. 22
+  of them are flagged by the one-sided policy band (O4), and their truth is
+  unknown. C2 is therefore also reported on the 405 that neither rule
+  flags.
+
+**THE PLANTED JUNK (grade E; chosen a priori):**
+* In each world, a REAL series is drawn uniformly. Its bar 0 is replaced
+  by c1 x F, or c1 / F, at even odds.
+* F = exp(U(ln 1.5, ln 1000)). The span covers step 1's observed 2x to
+  696x and reaches below SCAN's 2x bar, so the rule's blind band is seen.
+* Bars 1 onward are the series' own, real.
+
+**THE RULES:**
+* **SCAN:** |ln(c1/c0)| > ln 2 AND > 5 x max |ln move| over moves 1 to 4.
+* **MAD1:** |r0 - median(r1..r50)| > 10 x MAD(r1..r50), on log moves.
+* **ALL:** neutralise every bar 0.
+* **NONE:** neutralise nothing.
+
+**THE METRICS:**
+* recall on planted junk with F >= 4 (material: a comparator off 4-fold or
+  more);
+* recall with F >= 2;
+* false neutralisation: flagged real series over all real series. This is
+  deterministic and needs no seed.
+* Comparator error per series, as |ln| of the comparator's factor against
+  the truth:
+  * planted and not flagged: |ln F|;
+  * planted and flagged: 0 (neutralising starts it at the first tradable
+    price);
+  * real and flagged: |ln(c1/c0)| (a real first day lost);
+  * real and not flagged: 0.
+* **Mixture error** = p x (mean error on planted) + (1 - p) x (mean error
+  on real), at p = 6/433. That is the prevalence SCAN measured in step 1:
+  derived from data, and a lower bound, since SCAN itself found it.
+
+**SEEDS AND SIZE.** Fixed seeds 941, 4132 and 20261120, plus one fresh seed
+through `--seed`, not equal to a fixed one. 20,000 planted worlds per seed.
+Rates carry Wilson 95% intervals.
+
+**CRITERIA, for SCAN. Each must hold on every fixed seed and on the fresh
+seed:**
+* **C1:** recall on F >= 4 is at least 0.95. Chosen a priori: a rule that
+  misses one material junk bar in twenty does not fix the defect.
+* **C2:** false neutralisation on the real set is at most 0.01, that is at
+  most 4 of 427. Chosen a priori: each one costs a real first day, and
+  source 1 says those are real and large.
+* **C3:** SCAN's mixture error is at most NONE's, ALL's and MAD1's.
+
+**THE PLANTS (R24):**
+* **RED:** NONE fails C1 (recall 0). ALL fails C2 (false neutralisation
+  1.0).
+* **GREEN:** SCAN's recall on planted F >= 50 is 1.0, on the same
+  `simulate()` path.
+
+**THE DECISION RULE, stated now:**
+* If SCAN meets C1 to C3, O2R stands as recommended.
+* If SCAN fails and MAD1 meets all three, the recommendation becomes O2R
+  with MAD1's rule, and the results say so.
+* If neither does, O2R stands as provisional with the failing criterion in
+  the record, and nothing is re-tuned.
+
+**WHAT THIS DOES NOT TEST:**
+* whether the real set is genuine (the stated assumption);
+* a junk bar anywhere but bar 0;
+* crypto listing practice;
+* the holdout-boundary argument of step 3, which is arithmetic, not a
+  simulation.
