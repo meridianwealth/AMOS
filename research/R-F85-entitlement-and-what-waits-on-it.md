@@ -7,7 +7,7 @@ and not redone.
 
 **Four-step: step 4 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and sections 14 and 15 its step 4. Section 16 is the ask.)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and sections 14 and 15 its step 4. Section 16 is the ask. Section 17 says why the ask-readiness check cannot read these headings.)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -626,3 +626,54 @@ force as built (addendum 718).
 **What a yes costs:** a build in `venue_fee_measure.drift_vs_registry` and the two consumers, with its
 own plants, and a change to behaviour two test files pin. **What it does not settle:** the 56 points
 stay undeclared; declaring them is 56 dated claims and is not proposed.
+
+## 17. Dated addition, 2026-11-20 — why the ask-readiness check reads this note NOT READY, and what it cannot be made to read
+
+`py -3.14 tools/ask_readiness.py research/R-F85-entitlement-and-what-waits-on-it.md` reads **NOT
+READY**, with three findings of one kind: *"O1: no 'Step 1' heading landed before the pre-registration
+b842dca5 (UNREADABLE: name the step in its heading)"*, and the same for Step 2 and Step 3. This
+section puts the reason on the record. It changes no heading above and rewrites no history.
+
+**The cause is mine: the headings do not name their steps the way the checker reads them.**
+`adaptive_apex/governance/ask_readiness.py` `classify`: *"Step k" opens step k only where the heading
+BEGINS with it (after any section number)*. Sections 7, 11, 12 and 13 begin "CL-741, step 1 of the
+four steps", "CL-741, step 2 ...", "CL-741, step 3, first part" and "CL-741, step 3, second part".
+The step is named in each, after the row id, so none is read. The two step-4 headings are read
+because the checker also reads "pre-registration" and "result" at level 2. The step skipped was
+running the checker on the note before the first step was committed.
+
+**Where each step landed, for a reader with `git log -p` on this file.**
+
+| Step | Section | Commit that introduced the section | Before the pre-registration b842dca5? |
+|---|---|---|---|
+| 1, each option broken alone on the stores | 7 | 684f238f | yes |
+| 2, sources at each break, full text | 11 | ceca0209 | yes |
+| 3, the added options broken alone | 12 | b22a8918 | yes |
+| 3, the refined set and the recommendation | 13 | 17eba877 | yes |
+| 4, the gate alone | the script, not this note | cc29f8c0 | after it, before the run |
+
+**A rename now cannot make it read READY, and I have not tried to force it.** The checker dates a
+heading by the commit that INTRODUCED it (`introductions`). Measured on this tree 2026-11-20 by an
+in-memory replay of the checker's own `judge` on this note's real history, nothing written and no
+commit made:
+
+- as the note stands: the three findings above;
+- with the four headings renamed in one further commit: still NOT READY, each finding now reading
+  *"(it landed after)"*, because a renamed heading is a heading introduced after the results;
+- with the same six commits and the headings readable in the commits that introduced them: **READY**,
+  no finding. So the order, the quotes, the stated recommendation, the gate committed alone and the
+  citation of the pre-registration all pass; the wording of four headings is the only thing that
+  does not.
+
+**What would make it read READY, and why none of it is done here.** Only a NEW pre-registration and a
+new run after readable step headings exist. A pre-registration written after its own results are
+known is not one, and a re-run at the same seeds returns the same record. Doing that would satisfy
+the checker and prove nothing. It is not done.
+
+**What the checker's own text says, and where that is not true.** Its docstring: *"a false NOT READY
+costs the builder a heading rename"*. Once the results have landed a rename does not cure it (the
+second replay above). That is logged as a fault through the door and is not fixed here.
+
+**So the reading on record is:** NOT READY by the tool, for a cause the tool cannot be shown, with the
+order verifiable by hand in five commits. Whether the ask is presented on that basis is
+amos-assistant's and Hussain's call, not this note's.
