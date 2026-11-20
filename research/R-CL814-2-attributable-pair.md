@@ -1,0 +1,175 @@
+# R-CL814-2 — how the one re-check of a legacy pass attributes a fail to the fill
+
+F03-DATA-GATE-GATES-NOTHING, row CL-814. Session A2, worktree wt-A2,
+2026-11-20. Four steps, one commit each (amos-assistant, 2026-11-20: *"run the
+four steps for R-CL814-2 now in the new note, one commit a step"*).
+
+## The question
+
+R-CL814-1 is RULED (A) by Hussain, verbatim *"A"* (ledger note fbdf37fe under
+addendum 1348). It says the live legacy single-rule passes are re-checked
+**once**, **hold-only**, through the loop's own judge, at the worst executable
+convention, counted in the KC4 pool, and a failing pass WAITS ON FINER DATA.
+That rests on addendum 665: *"a strategy that passes at the decision price but
+fails at the first price we could really have traded is never passed on bars
+and never refused for it. It WAITS on finer data"*.
+
+The re-check is built (d4fa5470, ledger addendum 1368) and has not been run
+counted. The build found that the legacy pass rows carry no consumed identity,
+no charged cost, no judged object and no f28. So the re-check can only use
+**today's** judge (the legacy configuration, provisional R-CL814-2), and
+today's judge is not the judge that passed them. A fail at the fill can then
+come from the fill, or from the judge having changed, or both.
+
+**The question for Hussain:** how should the re-check tell a fail caused by
+the fill (addendum 665's case) from a fail caused by the judge having changed
+since the pass?
+
+This note does not re-open R-CL814-1. Its "once, hold-only, counted" stands
+for every option below, except where an option is marked as departing from it.
+
+**Four-step: step 1 of 4**
+
+## Step 1 — each option broken alone on the stores
+
+**The measurement (derived from data; session A2, 2026-11-20).** This was an
+UNCOUNTED dry run of `scripts/run_convention_recheck.py`'s own `run()`:
+* the live tree's loop code (`scripts/loop_background.py`);
+* `as_of` 2026-11-20;
+* all 12 owed passes (`convention_recheck.owed_at` on the live root);
+* each arm in its own process, writing only to scratch copies of the KC4
+  pool, the creation passes ledger and the re-check store.
+
+Its two arms:
+* **FILL:** the plan as built, the worst executable convention fixed before
+  the look (`choose_plan`);
+* **CLOSE:** the same judge on the same series, with the plan replaced by the
+  decision close (`same_close`, the legacy fill).
+
+The harness is in the session scratchpad and is not committed. The live
+stores were checked after both arms:
+* no row in the live pool `data/trials/kc4_pool.jsonl` carries a `-CR` id;
+* no live re-check store exists;
+* `bg_passes.jsonl` is byte-identical (sha256 a4759651543b1045) before and
+  after.
+
+Yesterday's two-arm run (211b036b) gave the same verdict on every strategy.
+This run also keeps each door's verdict and value, which yesterday's did not.
+
+| strategy | instrument | close | fill (convention) | doors failing at the close | doors failing at the fill | KC4 p close / fill | holdout bar Sharpe close / fill | fill shift (SE) |
+|---|---|---|---|---|---|---|---|---|
+| S-BG-0238 | AMD.US | FAIL | FAIL (next_open) | XR | XR | 0.0134 / 0.0175 | 0.0552 / 0.0509 | -0.20 |
+| S-BG-0239 | AMD.US | FAIL | FAIL (next_open) | XR | KC4, XR | 0.0122 / 0.0517 | 0.0359 / 0.0387 | +0.13 |
+| S-BG-7669 | CHFSGD.FOREX | FAIL | FAIL (next_close) | sample_sufficiency, cost_speed_limit, KC4, XR | the same + kc3_fragility | 0.0639 / 0.0630 | 0.0169 / -0.0043 | -0.89 |
+| **S-BG-7685** | CHFZAR.FOREX | **PASS** | **FAIL** (next_close) | none | kc3_fragility | 0.0011 / 0.0200 | 0.0578 / 0.0547 | -0.12 |
+| S-BG-8878 | ABBN.SW | FAIL | FAIL (next_close) | sample_sufficiency, KC4, XR | the same | 0.0553 / 0.0848 | 0.0354 / 0.0270 | -0.36 |
+| S-BG-10385 | 009150.KO | FAIL | FAIL (next_close) | cost_speed_limit, KC4, XR | the same | 0.1095 / 0.1206 | 0.0460 / 0.0409 | -0.22 |
+| **S-BG-10696** | AIQUY.US | **PASS** | **FAIL** (next_close) | none | kc1_risk_gate, kc2_return_floor, kc3_fragility, XR | 0.0001 / 0.0002 | 0.0434 / 0.0481 | +0.18 |
+| S-BG-10924 | ATEYY.US | FAIL | FAIL (next_open) | sample_sufficiency, cost_speed_limit, kc1_risk_gate, kc3_fragility, KC4, XR | cost_speed_limit, kc1_risk_gate, kc2_return_floor, kc3_fragility, KC4, XR | 0.1713 / 0.3802 | 0.0151 / 0.0443 | +1.13 |
+| S-BG-11265 | CHRW.US | PASS | PASS (next_open) | none | none | 0.0009 / 0.0010 | 0.0447 / 0.0476 | +0.12 |
+| S-BG-12567 | DPLM.LSE | FAIL | FAIL (next_close) | sample_sufficiency | sample_sufficiency, kc3_fragility | 0.0014 / 0.0020 | 0.0335 / 0.0311 | -0.11 |
+| S-BG-14325 | MCK.US | FAIL | FAIL (next_open) | cost_speed_limit, KC4, XR | the same + kc3_fragility | 0.0848 / 0.1228 | 0.0606 / 0.0627 | +0.10 |
+| S-BG-15164 | PSO.US | FAIL | FAIL (next_close) | KC4, XR | sample_sufficiency, kc3_fragility, KC4, XR | 0.0621 / 0.0703 | 0.0386 / 0.0162 | -0.96 |
+
+How to read the table:
+* "XR" is the cross-rule KC4 door (`kc4_cross_rule`, state FAILED). "KC4"
+  is the candidate's own SPA test at p < 0.05.
+* The Sharpe columns are the FILL arm's judged row `fill_convention` readings
+  (`same_close` and the judged convention, on the same holdout).
+* "Fill shift" is their difference over that row's `se_bar`.
+* Effective trials on every row are 16,954 to 16,960. The legacy rows read 2
+  to 5.
+
+**What changed in the judge, read from the table:**
+* The doors that fail at the decision close itself are the ones added or
+  changed since the passes were judged (August and September):
+  * XR, on 8 of 12;
+  * KC4 at today's trial count, on 6;
+  * sample_sufficiency, on 4;
+  * cost_speed_limit, on 4.
+* Nothing about the fill causes those fails.
+
+**Options, each broken alone:**
+
+* **P0, as built:** one look at the worst executable fill; hold if today's
+  judge fails it.
+  * Holds **11 of 12**.
+  * **Breaks on:** 9 of the 11 also fail at the decision close itself, so
+    the hold is the judge's drift, not addendum 665's case.
+  * The only way out of the wait (build plan seam 7: a moved series or a
+    measured delay) cures neither the drift nor any of those doors. A hold
+    that cannot lift is a refusal, and addendum 665 says *"never refused for
+    it"*. That is R-CL814-1 step 1's O2 again, which step 3 there ruled out.
+* **P1, the attributable pair:** two counted looks on the same day, through
+  the same judge and series, at the decision close and at the fill. Hold
+  only when the close PASSES and the fill FAILS.
+  * Holds **2**: S-BG-7685 and S-BG-10696.
+  * **Breaks on:**
+    * (i) It departs from "once": two reads of the holdout and 24 counted
+      trials, not 12.
+    * (ii) **S-BG-7685's flip is a knife edge.** At the fill it fails one
+      door: kc3_fragility *"return-per-maxDD 6.4412 against the
+      comparator's 6.4641"*, 0.35% short. Its holdout Sharpe moves -0.12
+      standard errors.
+    * (iii) A pass that fails at both prices is never checked for the fill:
+      9 of 12 today.
+    * (iv) The verdict compares two threshold crossings. It does not compare
+      the size of the change.
+* **P2, hold on the measured fill shift (found while breaking P1):** read
+  the judged row's own `fill_convention` readings, the holdout bar Sharpe at
+  the decision close and at the fill on the same holdout. Hold when the fill
+  is lower by at least k standard errors.
+  * It costs ONE look, because the FILL arm already computes the close
+    reading.
+  * On today's stores it holds **0** at any k >= 1. The largest fall is
+    -0.96 SE (S-BG-15164).
+  * **Breaks on:**
+    * (i) k is a new number in a decision path (drill step 6). It must be
+      pre-registered and ruled, not chosen here.
+    * (ii) **It cannot see what moved S-BG-10696:** its Sharpe RISES
+      (+0.18 SE) while the fill takes its total return from +4.43 to +1.69,
+      kc1 from 1.61 to 0.60 (gate 1.0) and kc2 from 1.07 to 0.40 (floor
+      0.5). The fill costs it return and drawdown against buy-and-hold, not
+      Sharpe.
+    * (iii) It is not the ruled criterion, which is *"fails at the first
+      price"*, a verdict, not a Sharpe shift.
+* **P3, attribute door by door:** the pair's two looks as in P1. Hold when
+  the fill makes ANY door fail that passes at the decision close, whether or
+  not the close passes overall.
+  * Holds **8**: S-BG-0239, 7669, 7685, 10696, 10924, 12567, 14325 and 15164.
+  * It answers P1's break (iii): a pass that fails both is still checked for
+    what the fill alone breaks.
+  * **Breaks on:**
+    * (i) As P1 (i), two looks.
+    * (ii) Six of the eight hold on kc3_fragility alone or with others, and
+      kc3 reads close to its bar on several. The knife-edge break (P1 ii) is
+      multiplied.
+    * (iii) The question becomes whether the fill breaks a door, not whether
+      the strategy fails. A strategy that already fails today's judge is
+      held "on the fill" for a door it would fail anyway at T2. Since every
+      hold is a wait, not a pass, this costs only time.
+* **Excluded: release the 12 (no re-check).** It re-opens R-CL814-1, which is
+  settled (the pre-adoption checklist's "a settled ruling it re-opens"). It is
+  named so that it is not mistaken for P0's opposite.
+
+**Found while measuring, outside the options (logged CL-941, F03, a
+ruling):**
+* S-BG-11265 is the only strategy that passes at both prices. It stands on
+  CHRW.US, whose cached first bar is a junk print 15.8x the next session
+  (`data/cache/CHRW_US_ohlcv.csv`: *"1997-10-15,348.0,364.0,336.0,360.0,53.7001"*).
+* The kill criteria's buy-and-hold comparator reads *"+0.1845"* at the
+  decision close and *"+17.3259"* at the next open, on the same series.
+* Its decision-close kc2 ratio is 150.37. That pass stands on a crushed
+  comparator.
+* Six of the 433 cached daily series carry such a first bar.
+* None of P0 to P3 sees it, because each compares two readings of the same
+  series.
+
+**What step 1 settles:**
+* The holds range from 0 (P2) to 11 (P0), and the options disagree on the
+  only two strategies that pass at the close and fail at the fill.
+* S-BG-10696 is held by P1 and P3, and missed by P2: its fill effect is
+  real and large, but not in Sharpe.
+* S-BG-7685 is held by P1 and P3 on a 0.35% kc3 margin.
+* Step 2 reads the sources at these breaks: a second look, a changed
+  instrument, and a flip between two verdicts.
