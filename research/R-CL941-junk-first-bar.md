@@ -154,6 +154,14 @@ Two rules were run over the first bars:
 | 2 | Arnott, Harvey & Markowitz, "A Backtesting Protocol in the Era of Machine Learning", SSRN 3275654 (2018; J. Financial Data Science 1(1), 2019). Read from a third-party mirror of the SSRN preprint (smallake.kr), since researchaffiliates.com returned 403 | B (a protocol from experience, no measurement; Research Affiliates sells index and smart-beta licensing) | *"Ideally, a solid economic case should be made for exclusion"*, *"before the model is estimated. In general, no influential observations should be deleted"*. And: *"Assuming the observation is based on valid data, the model should explain all data, not just a select number of observations"* (item 3(d), p.11). *"The training sample needs to be justified in advance. The sample should never change after the research begins"* (item 3(a), p.10). | No figures and no threshold. Not about listing days or vendor errors. Its ban on deletion is conditional on the data being VALID. |
 | 3 | Rossi, "U.K. cross-sectional equity data: do not trust the dataset! The case for robust investability filters", MPRA 38303 (2011, unrefereed). mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf | C (measured but unrefereed, and sells nothing, so B does not fit. The estate's record grades it C in R-CL243 and B in R-CL308; that disagreement stays open) | Its own finding, on Datastream: *"where at times spurious zeros were added (or missed) to the figures; gaps in the volume series; incorrect start and end dates"* (p.11). Second-hand, of Ince & Porter (2006): *"They document several issues with total returns calculation, with the time markers for beginning and ending points of price data"* (p.11), and others *"implementing a filter for return reversals that could be caused by incorrect stock prices, combining a 300% limit with a reversal alert"* (p.10). And: *"Unfortunately, we show that this likely to be impossible unless one can avail of a second data source to cross-check Datastream information"* (p.5). | Datastream UK, monthly, 1990-2009. Not EODHD, not daily, not crypto. Its figures for others' screens are second-hand. Under the scale it shapes nothing and is cited only as a pointer. |
 
+The same three sources, by grade:
+
+| Grade | Source | Used for |
+|---|---|---|
+| A | Ritter & Welch (2002) | deciding: a first close is buy-and-hold's base and large first days are real; and the base rate that marks CHRW's bar as not a real first day |
+| B | Arnott, Harvey & Markowitz (2019) | shaping: the rule is written before the model reads the data, and deletion is of invalid data only |
+| C | Rossi (2011) | a pointer only, leaned on for nothing |
+
 **NOT USED (no verifiable full text this run; nothing is leaned on):**
 * Ince & Porter (2006), J. Financial Research: abstract only, since Wiley
   returned 403. Their screen's wording and thresholds were NOT read.
