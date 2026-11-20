@@ -2481,7 +2481,7 @@ CLUSTERS = (
     Cluster(
         key="F246-RULED-BEHAVIOUR-UNPLANTED",
         mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
-        rows=("920", "925", "934", "943", "944"),
+        rows=("920", "925", "934"),
         founded_on=("920",),
         files=("adaptive_apex/health/checkers/architecture.py", "adaptive_apex/health/aimed_plants.py"),
         tier=3,
@@ -2567,6 +2567,15 @@ CLUSTERS = (
         files=("adaptive_apex/runtime/attribution.py", "adaptive_apex/runtime/trade_lifecycle.py"),
         tier=3,
         note="Found 2026-11-20 by A5 measuring CL-907 (F21). Not joined to F11-REGIME-MODULES-UNREACHED: F11 is ruling-blocked by CL-52 and is A5's hand, and amos-assistant holds this row as placeholder owner for the next batch; the mechanism (a module unreached) is F11's kind, so a fold may merge them later. Logged as F253-RUNTIME-ATTRIBUTION-DEAD-IMPORT; renumbered F255 before landing because A10's fa4805f8 took F253 first (the board records the move)",
+    ),
+    Cluster(
+        key="F256-RULED-BEHAVIOUR-RESIDUE",
+        mechanism="the residue of CL-920's build: binding rulings that a recorded plant leaves with no assertion proof (UNREACHED or CRASHED), each a candidate for a reader, and a ruled-behaviour driver nothing re-runs, so a recorded proof can only go stale",
+        rows=("943", "944"),
+        founded_on=("943",),
+        files=("adaptive_apex/governance/declared_plants.py", "scripts/run_ruled_behaviour.py"),
+        tier=3,
+        note="moved out of F246-RULED-BEHAVIOUR-UNPLANTED on 2026-11-20 by A13 at amos-assistant's word, so F246 can close on CL-920, CL-925 and CL-934 while its two residue rows are pooled (ledger addendum 1399, research/R-CL920-ruled-behaviour-plants.md); placeholder owner amos-assistant",
     ),
 )
 
