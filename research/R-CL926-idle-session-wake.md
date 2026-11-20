@@ -613,3 +613,43 @@ print(json.dumps({
                                     "median_context": int(statistics.median(short_ctx)) if short_ctx else None},
 }, indent=1))
 ```
+
+## Step 3a — the refined set (2026-11-20; no recommendation yet)
+
+Steps 1 and 2 split the ask in two layers.
+
+**Layer 1 — the clear wait (31% of idle). Not a wake.** No session can clear
+itself and no wake can do it for it (step 2.1). The exits are already his, by
+CL-692, and are named here so the measurement reaches him, not to be designed:
+
+- **(L0)** as ruled: he clears, 12 to 24 times a day.
+- **(L1)** CL-692's switch flipped to record-only, by his ruling naming it.
+- **(L2)** the launcher: a fresh session per cluster.
+  `research/R-HANDSOFF-LAUNCHER.md` (read today: sections 4, 7, 8 and 9)
+  recommended to *"Measure the residual notice delay for a week"* and then
+  *"If overnight or long-absence idle is material, build variant A first"*.
+  Step 1 is that measurement.
+
+**Layer 2 — the wake proper, for the idle a wake can reach** (NEXT, 13%; the
+tail of PEER, 11%; and whatever NONE hides). The handed options, refined by
+steps 1 and 2:
+
+- **(W1) DECLARE. New, and a precondition of every option below.** At the end
+  of a turn a session writes its state to a record a waker can read: RUNNABLE
+  (a next step of its own), WAITING on Hussain (the id), WAITING on an event
+  (which), WAITING to be cleared, or DONE. Step 1 found the board cannot tell
+  these apart; step 2.3 found the declared waiting state is standard practice.
+- **(W2) NO STOP WHILE RUNNABLE.** Refines (b). A session that declares
+  RUNNABLE is sent straight back to work by its own Stop hook, while its cache
+  is warm, at most K times in a row. After K it is named to the assistant.
+- **(W3) EVENTS TO THE DECLARED WAITER.** Refines (c). When a claim is
+  released, a door-line turn comes, a ruling is recorded or a close finishes,
+  the sessions whose declared wait names that event are told, and nobody else.
+- **(W4) A SLOW TIMER BEHIND.** Refines (a). Every N hours the assistant is
+  woken, reads the declared states, and messages only sessions that are
+  RUNNABLE and idle, or whose awaited event has happened and was missed. It
+  never messages a session waiting on Hussain or on a clear.
+- **(d)** nothing.
+
+(W1) to (W4), and (L1) and (L2) as they bear on this row, are new since step
+1. Each is broken on the stores in the next commit, before any recommendation.
