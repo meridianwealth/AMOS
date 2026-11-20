@@ -157,3 +157,78 @@ Not leaned on: OpenShrike data-027 (C, a rule text with no evidence).
 7. **Sculley's undeclared consumers (C) are F5's four research fallbacks and `loop_first_pass`'s mislabelled 0.0176.** Not leaned on; it names, and the measurement in §1.1 shows.
 
 **What step 2 leaves for step 3.** The sources favour: the unit and basis carried as data the converters read (VIM, Huang against comment-only); a recompute keyed on the rule's source and candidate (Mokhov), with the data leg the only periodic part (Mokhov's volatile, Breck's curve); and no re-measure for its own sake while no running decision reads the four (SR 26-2 p.4). None of them supports O1's date-only re-measure. None measures how often a calendar re-estimate catches a move an input trigger missed; across a regime change our own F1 does not speak either (E, worth pre-registering).
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.0 Sources that arrived after step 2's commit (8eb4d56a)
+
+A third research leg on Q2 reported after step 2 was committed. Nothing in §2 is changed; what it adds is recorded here. Its quotes are HTML pages the agent read and were not re-checked in this session.
+
+| Grade | Source | Quote | What it does NOT show |
+|---|---|---|---|
+| A (peer-reviewed; position paper, no error rate) — **the other way** | McKeever, Paçaci, Bennich-Björkman, "Quantity Checking through Unit of Measurement Libraries", MODELSWARD 2019 | §1: *"scientific developers have been able to manage their code without tool or static checking support"* | Argues burden and low adoption; measures no error rate. |
+| A (peer-reviewed) — **the other way** | McKeever, "Discerning Quantities from Units of Measurement", MODELSWARD 2022 | §5: *"annotating all unit variables in a programme is costly."* and *"an average of 136 seconds to make a single correct annotation."* | The 136 s's task conditions were not read. |
+| A (peer-reviewed) | Danish, Orchard, Rice, "Incremental units-of-measure verification", arXiv 2406.02174 | §5: *"Some files have comments describing the units-of-measure for many variables."*; a case study found *"an inconsistency in one equation where the program was attempting to convert a value from grams to micro-grams."* | Fortran models; comments carried units and the conversion bug got through anyway. |
+| C (practitioner essay; the author sold FogBugz) — **the other way** | Spolsky, "Making Wrong Code Look Wrong", 2005 | *"it makes wrong code look wrong."* | Anecdote. |
+
+**What it adds.** Both of our units are events per bar, so a dimensional checker (Pint, F# units, Ore et al.) cannot tell flips from run starts. The leg said this as its own reading; it is ours too: the distinction is a KIND of count (Spolsky's word), which only a per-entry tag that the converter dispatches on can carry. McKeever's measured burden, 136 s per annotation, is about 55 minutes for 24 entries once, so the burden argument does not bind at this size. Danish et al. are a second case where a comment carried the unit and a conversion bug still got through, the same as Huang et al.
+
+### 3.1 Two measurements step 3 needed
+
+**M1. The gate's direction, and what the halving does to the six run-start entries.** `adaptive_apex/research/data_gate.py` `evaluate`: *"`ok = estimated >= minimum_trades_per_cell`"* with *"`estimated = bars * family_trips_per_bar`"*. So an OVERstated prior calls a cell testable too readily, and an UNDERstated one is the conservative side. Against true completed trips (flips/2, step 1's record `artifacts/cl955_turnover/step1_run1.json`, `phase1_leg`):
+
+| family | `TURNOVER` (run starts, ETFs) | halved ÷ true trips, ETFs | halved ÷ true, six names | passed through ÷ true, ETFs | passed through ÷ true, six names |
+|---|---|---|---|---|---|
+| `breakout` | 0.0271 | 0.57 | 0.61 | 1.13 | 1.23 |
+| `ma_cross` | 0.0221 | 0.65 | 0.85 | 1.30 | 1.70 |
+| `rsi_reversion` | 0.0125 | 0.61 | 0.58 | 1.22 | 1.17 |
+| `seasonality` | 0.0483 | 0.51 | 0.54 | 1.01 | 1.08 |
+| `stretch_reversion` | 0.0207 | 0.54 | 0.58 | 1.08 | 1.16 |
+| `ts_momentum` | 0.0176 | 0.71 | 0.87 | 1.41 | 1.73 |
+
+**F6. CL-965's double conversion is on the conservative side for every entry on both baskets measured (0.51 to 0.87 of true trips).** The defect is a false label, not a permissive gate. **And step 1's O4 (pass a run-start entry through as round trips) is broken by this measurement:** it overstates by 1.01x to 1.73x, the permissive side, worse than the code today. Halving a run-start figure is conservative exactly when run starts per bar do not exceed flips per bar. Here the ratio is at most 0.87, but nothing guarantees it: a series with many zero-change held bars (F3's cause) raises it.
+
+**M2. Can every entry's code inputs be traced?** `inspect.getsource` of `run_specifications.SINGLE[family]` and the GRID candidate `GRIDS[family][1]` resolve for **24 of 24** `TURNOVER` families. **Four call module helpers that a hash of the rule alone would miss:** `bollinger_squeeze` and `divergence` (`_sd`), `macd` (`_ema`), `rsi2_trend` (`_wilder_rsi`, `_trend_ok`). Mokhov's untracked dependency is in our tree: the trace must cover the rule's helpers transitively, or it is blind for 4 of 24 (17%).
+
+### 3.2 The refined options, each broken alone
+
+| | What is done |
+|---|---|
+| **S1** | No new number. Each `TURNOVER` entry carries its unit (`flips` or `phase1_run_starts`), basket, bar size, measured date and the script that reproduces it, **as data beside the value** (VIM 1.19; Huang and Danish against comment-only). `completed_trips_prior` reads the entry's unit. A flips entry is halved exactly; a run-start entry is halved and labelled a CONSERVATIVE BOUND measured at 0.51 to 0.87 of true trips, never exact (M1). A **verifying trace** (Mokhov §4.2.2) sits beside each entry: a hash of the rule's source, its transitive helpers (M2) and its GRID candidate. A sealed test fails when the code moves under an entry that was not re-measured. The six run-start entries are also reproduced exactly in a sealed test from the frozen ETF artefacts (leg P). The data leg (series cut) is the untracked input; it gets no schedule (F1: under 0.8% in 2.5 months; Breck's curve; SR 26-2 p.4's immaterial-model watch). |
+| **S2** | S1, plus re-measure the six run-start entries in flips **on their own ETF basket** (unit corrected, basis kept), so that every entry halves exactly. |
+| **S3** | O1 as the row asks: re-measure the four on the six names and date them. |
+| **S4** | Step 1's O4: state the unit, pass run starts through unhalved. |
+| **SQ** | Nothing. |
+
+**S1.**
+1. It makes the unit claim true for every entry without moving a figure (F2), and it turns CL-965 from a silent double conversion into a stated, measured conservative bound (F6).
+2. **Break: the conservatism is measured on two baskets, not guaranteed.** On a series whose held bars often show zero change (a stale-quoted or illiquid name), run starts can reach flips and the halving stops being conservative. Step 4 must measure the ratio over the whole daily cache, not two baskets.
+3. **Break: the trace raises a false alarm on a formatting-only edit of a rule or helper.** Its remedy is a re-measure at about 3 s per family per pass (§1.2 O3.2) and a re-pinned hash: a known cost in minimality, which Mokhov accepts for an untracked input. It must be counted (step 4).
+4. **Break: the trace sees code, not data.** A vendor revision of a cached series is untracked by design. F1 is one 2.5-month window; across a regime change it does not speak (E, step 2 §2.3).
+5. It edits `scripts/loop_background.py` (the standing loop's module: constants, no decision changes; the minimum `log_corridor` stays a flips entry halved exactly), `adaptive_apex/research/data_gate.py` and the two dormant callers. It reaches the standing loop only through a release adoption.
+6. Pre-adoption checklist (addendum 411): reused holdout, none (positions only, no returns); hindsight labels, none; small N per cell, the bound rests on 2 baskets until step 4 widens it; uncounted trials, the trace's false alarms must be counted; cost differences, none read; a settled ruling it re-opens, none (F254's R-CL895-1 option C halving stays, now per unit); an existing module it duplicates: `tests/test_cl937_gate_round_trip_prior.py` already holds every family long-or-flat, and S1 extends that file's unit check, not a new module.
+
+**S2.**
+1. Every entry halves exactly, and F3's over-count is gone from the table.
+2. **Break:** six new numbers in a decision path (the delegation interval) for readers no loop runs (F5). Today it changes no decision, and F6 shows the present figures already err on the safe side.
+3. It keeps addendum 99's basket, so unlike S3 it moves no basis.
+4. **What survives:** it is the right act on the day a reader of the six becomes material again. That day is observable: a standing loop invokes `loop_kk_queue` or `loop_first_pass`, or a new caller reads `TURNOVER[family]` other than through `min()`.
+
+**S3.** Broken in step 1 (O1) and not repaired by the sources. It re-measures four entries of six, moves their basket silently, and dates figures whose drift F1 measured at under 0.8%. It is Gama's blind strategy, with a date in place of a trigger.
+
+**S4.** **Broken by M1.** Passing run starts through as trips overstates the gate's prior by up to 1.73x, the permissive side. It is worse than the code it would fix.
+
+**SQ.** Broken in step 1: the unit claim is false (F2) and nothing checks it. M1 lowers its cost: the false claim errs conservative today.
+
+### 3.3 Recommendation
+
+**Adopt S1. Do not re-measure the four figures now (the row's ask, S3: no). Hold S2 for its trigger.**
+
+- **For Hussain, one ask, R-CL955-1:** *re-measure `TURNOVER` and date its figures?* Recommendation **no**. Carry each entry's unit and basis as data, convert per unit, and guard the code inputs with a verifying trace (S1). Re-measure the six run-start entries in flips on their own basket (S2) only when a standing loop reads them per family again. Basis: F1 (rule effect zero, period effect under 0.8%), F5 (no running decision reads the four), F6 (the present double conversion is conservative, 0.51 to 0.87), Mokhov (A), Gama (A−), SR 26-2 (C, in force), VIM 1.19 (A).
+- **S1 adds no number to a decision path.** Its labels are measured facts; its hashes are not thresholds.
+- **What step 4 must test before S1 is adopted:**
+  - (i) the conservatism of halving a run-start figure across the whole daily cache, not two baskets (S1.2);
+  - (ii) the trace's detection rate and false-alarm cost on mutations of a rule, a helper and a candidate (S1.3, M2);
+  - (iii) as a scenario-coverage check, whether S1 misses a case the sources name: the untracked data leg (S1.4).
