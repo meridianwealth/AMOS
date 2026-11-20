@@ -24,7 +24,6 @@ What is not in question: the reconciliation check itself (CL-806, built and
 in force), R-CL806-2 (the IBKR edge, a separate ask), and XRP's Sharia
 standing, which this note reads and does not judge (S13).
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -355,3 +354,80 @@ the third clause T would stand with those failures named.
 **WHAT THIS DOES NOT TEST:** whether a pass on XRP should then be routed
 (R stays Hussain's act); the stale-series alarm; the real reader's error
 modes beyond "unreadable".
+
+## 5. Step 4 — results, against the pre-registration cff43a94
+
+**The run.**
+* Pre-registration: **cff43a94**.
+* Gate: `scripts/mc_r_cl806_1_bounded_carry.py`, committed alone at
+  **b8ec0c35**, run once, unchanged.
+* Seeds: fixed 806, 1806 and 20261120, fresh **60231**. Each world's draws use
+  seed x 1000 + the world's index; the pre-registration did not state this
+  derivation, and it changes no rule. One reading it left open is fixed in the
+  gate's docstring: a renewal recurs at each expiry inside the year.
+* 72 worlds x 4 seeds = 288 world-seeds, 2,000 years each. About 4 s.
+
+**The plants behave.** RED: K fails M1 in every world-seed (it never asks;
+its 95th-percentile wait is 357-359 days, the year's end). RED: X, R and S
+each fail M4 everywhere. GREEN: T at q = 0.17, f = 0 meets M1 to M4 (M1 and M2
+1 day, no noise).
+
+**The criteria for T, per world and seed:**
+
+| Criterion | Holds in | Fails in | K also fails there |
+|---|---|---|---|
+| M1 pass seen within 3 days | 149 of 288 | 139 | 139 (all) |
+| M2 lapse seen within 3 days | 146 of 288 | 142 | 142 (all) |
+| M3 at most 4 asks a year with no event | 216 of 288 | **72** | **0** |
+| M4 no act without a ruling | 288 of 288 | 0 | 0 |
+
+* **M1 and M2** fail only in the q = 0.5 worlds (every one), where T's 95th
+  percentile is 4 days against the bound of 3; at q = 0.17 it is 1 day. K
+  waits 273-359 days in the same worlds. As predicted.
+* **M3** fails in EVERY world with q = 0.17 and f = 0.01 (18 worlds, all four
+  seeds): T's 95th percentile is 6 unreadable-night asks a year against the
+  bound of 4. It holds at q = 0.5, f = 0.01 (4 asks), because fewer nights
+  run. K never asks, so it meets M3 everywhere. **The prediction was wrong
+  here:** it said "some" f = 0.01 world-seeds and the third clause; it is
+  every such world at the measured cadence, and T fails it alone.
+
+**The decision rule, applied as written.** T fails M3 in 72 world-seeds where
+K meets it. By the second clause, **the recommendation changes from T to K**.
+Where both fail (M1 and M2 at q = 0.5), the third clause would have kept T;
+the second clause governs because M3 is T's alone. Nothing is re-tuned.
+
+### The recommendation after the results
+
+**K, as built (R-CL806-1 as it stands):** XRP-USD stays declared; the
+disagreement stays carried in `KNOWN` with its basis.
+
+What the ask carries with it:
+* **What K costs, measured:** it never re-raises. A pass on XRP or a lapse of
+  its record would wait until someone happens on it: 273 to 359 days at the
+  95th percentile in the simulation, and in the estate nothing between a pass
+  and the Kraken edge reads routability (step 1).
+* **Why T lost:** its fail-closed rule asks once per unreadable night, and at
+  the measured nightly cadence a 1% unreadable rate gives 6 asks a year at the
+  95th percentile. The unreadable rate f = 0.01 is chosen a priori and
+  unmeasured.
+* **Named, not an option here:** a T that asks once per run of unreadable
+  nights, or that reports an unreadable store through the existing health
+  route rather than as an ask, would not carry this noise. It was not broken
+  in step 1 and is not recommended here; it needs its own four steps.
+* **R stays open to Hussain** as a separate venue-order act on a SCREENED
+  record (S13) once an XRP strategy passes.
+* **Step 1's struck claim:** XRP's record expiry does not move G1 (step 3's
+  correction), so K's stated reason, "G1 asks MORE", holds only while XRP's
+  record stands screened.
+
+**Simulation leg:** scripts/mc_r_cl806_1_bounded_carry.py
+
+**Agreement:** the three legs agree that the declaration may stand ahead of
+routing (step 1: no order path, creation stage or Milestone 8 scorer reads the
+key; step 2: no source treats it as a defect, and FCA §3.3 and ESMA GL2 expect
+a narrower live set) and that X, R and S are not repairs. They DISAGREE on
+bounding it. The research favours a closing event and a re-check (NIST POA&M,
+FedRAMP, BCBS para 82, all B); the measurement shows K's gap has no end; but
+the simulation, by its pre-registered rule, rejects T as specified, because
+its fail-closed asking adds noise K does not. The noise rests on an unmeasured
+unreadable rate.
