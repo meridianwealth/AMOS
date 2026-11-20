@@ -1,0 +1,43 @@
+{
+ "plant": null,
+ "additions": [
+  "CL-44",
+  "CL-58",
+  "CL-89",
+  "CL-97",
+  "CL-191",
+  "CL-305",
+  "CL-615",
+  "CL-616",
+  "CL-620",
+  "CL-621",
+  "CL-717",
+  "CL-749",
+  "CL-825",
+  "CL-826"
+ ],
+ "N1_refused": [
+  "CL-305",
+  "CL-615",
+  "CL-616",
+  "CL-620",
+  "CL-621",
+  "CL-717",
+  "CL-749",
+  "CL-825",
+  "CL-826"
+ ],
+ "N1": true,
+ "N2_admitted": [
+  "CL-191",
+  "CL-44",
+  "CL-58",
+  "CL-89",
+  "CL-97"
+ ],
+ "N2": true,
+ "N3_refused_now": [],
+ "other_refused": [],
+ "N3": true,
+ "verdict": "GREEN"
+}

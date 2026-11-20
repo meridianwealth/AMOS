@@ -147,8 +147,10 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     # CL-363: proposed ONCE - validated and printed from the same answer
     props = FI.propose_clusters(d.where)
     # CL-657: a PREVIEW of the numbers other trees issued; re-read inside the lock
+    # CL-834: the preview id for the K17 check; the issued id is checked again inside the lock
+    preview_id = f"CL-{FI.next_id(vault.read_text(encoding='utf-8'))}"
     probs = FI.validate(d, cluster_keys=list(keys), proposals=props,
-                        taken_numbers=_taken(clusters, assign_root))
+                        taken_numbers=_taken(clusters, assign_root), cl_id=preview_id)
     probs += owner_problems(d, assign_root=assign_root)
     # CL-642: the tree the door's hand will record, resolved BEFORE any write
     hand_tree, tree_why = "", ""
@@ -180,6 +182,7 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         text = originals[vault].decode("utf-8")
         n = FI.next_id(text)
         local, cl_id = str(n), f"CL-{n}"
+        FI.check_k17_issued(d.fault_class, cl_id)        # CL-834: on the ISSUED id, inside the lock
         row = FI.compose_row(n, d)
         new_vault, at = FI.insert_row(text, row)
         FI.prove_only_inserted(text, new_vault, at)

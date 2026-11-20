@@ -397,7 +397,7 @@ def replay(first: int = 100) -> dict:
                           why=i.cell("Why it matters"), owner=i.cell("Owner"),
                           needs_ruling=i.cell("Needs a ruling"),
                           fault_class=bm.FAULT_CLASS.get(i.qualified, ""), cluster="_")
-        out[i.qualified] = [p.code for p in FI.validate(d, cluster_keys=["_"])
+        out[i.qualified] = [p.code for p in FI.validate(d, cluster_keys=["_"], cl_id=i.qualified)
                             if p.fatal and p.code != "ROUND_TRIP"]
     return out
 

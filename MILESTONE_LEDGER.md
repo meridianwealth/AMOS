@@ -112417,3 +112417,76 @@ LEFTOVERS: a static read of a name missing from its module (pylint E0611) is not
 What this does NOT rule: anything beyond each recommendation's own words. Decision 6 is a QUARTERLY scratch-restore drill (not 30-day); decision 7 is the A/B, not retirement of LF20's conviction questions; decision 8 is Hussain's machine setting, and no record yet shows the active hours changed. Routing (amos-assistant): decision 2 to the release owner when an attempt completes; decisions 3, 5, 6 and 7 owe builds and are routed as register rows; decision 1 retires M1/M2 as Stage-1 edge claims (live-review's batch 6 D brief already replaces them); decision 4 carries unchanged.
 
 *Dated note, 2026-11-20 (A8, same day): the backticks on the four spans struck above are removed and the words kept, because tests/test_addendum_citations_are_quote_verified.py reads a backticked .py path as a citation that must resolve, and these name files this addendum RETIRED (runtime/attribution.py, throwaway_phase_eight.py, both one git show 49b3b1c1 away) or a file of another project (pytest's testing/test_meta.py). What they say is unchanged.*
+
+## Addendum 1426 — F27 / CL-834 BUILT: the fault door refuses K17 for a row the protocol reference's mapping does not name, at validate on the preview id and inside its lock on the issued id; and CL-159's Status cell, still OPEN on a fold recorded in addendum 654, is closed with its dated disposition (2026-11-20, session A9, worktree wt-A9)
+
+**The gap (R3), named before the build** (`research/R-CL834-k17-at-the-door.md`). The door's class check
+refused an unknown class and a K00 without a reason, and nothing else; `tests/test_protocol_lens.py` pins K17
+to the rows `config/protocol_reference.yaml`'s `faults:` mapping names. A K17 the door admitted landed and
+redded that pin for every session until a reclass commit. R4 step 2 answered: `validate`'s own docstring
+promises *"Every reason the row would land unreadable by one of its consumers"*, and the pin is one.
+
+**Measured** (derived from data: git history of `adaptive_apex/health/benchmark.py` to 07956b4a): 14 lines
+ever added `"CL-n": "K17"`; the reference names 5 (CL-44, 58, 89, 97, 191); the other 9 (CL-305, 615, 616,
+620, 621, 717, 749, 825, 826) were all reclassed by hand and none is K17 now. FAULT_CLASS holds 11 rows as
+K17, every one named. The audit of existing rows gains 0 refusals.
+
+**Simulated** (`scripts/mc_cl834_k17_door.py`, a deterministic replay of that history, pre-registered in the
+note before its first run, R24 literal; records `artifacts/mc_cl834_k17_door/`). **GREEN:** N1 9 of 9
+unnamed additions refused, N2 5 of 5 named admitted, N3 all 11 current K17 rows admitted. Plants RED:
+`--plant none` (the door before) breaks N1; `--plant all` breaks N2 and N3.
+
+**What is built.**
+- `adaptive_apex/governance/protocol_class.py` (new): `k17_named` (the mapping the pin reads; unreadable
+  reads as none, so K17 is refused), `k17_admitted`, `k17_words` (names the way out: K00:design, or extend
+  the mapping in the same commit).
+- `adaptive_apex/governance/fault_intake.py`: `validate` takes `cl_id` and refuses K17 on an unnamed row
+  (CLASS_K17_UNREFERENCED); `check_k17_issued` for the issued id; `audit_existing` reads each row by its own
+  id. The K17 names are re-exported from `protocol_class`.
+- `tools/log_fault.py` `run`: validates on the preview id, and checks the ISSUED id inside the door's lock.
+- `scripts/mc_fault_intake.py` `replay`: reads each existing row by its own id (unchanged verdicts).
+
+**What the mechanism does that the check does not require.** One mapping read by the door, its gate and the
+pin; the issued id re-checked inside the lock; the refusal names the alternatives; fail-safe on an
+unreadable reference; existing K17 rows stay clean.
+
+**A finding made while building.** The gate first imported `fault_intake` from `scripts/`, and the focused
+set's `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door` (HC-39d) went red; the
+membership reader moved to the neutral `protocol_class`, which the door re-exports (the same move CL-939
+made for the number readers, addendum 1423).
+
+**Break-test before adopting** (in the note): reused holdout (the 9 reclasses are the defect's own evidence;
+N2/N3 are the twins), hindsight labels (the mapping, not a judgement), small N per cell (14 additions;
+stated), uncounted trials (one design), cost (none), a settled ruling re-opened (none: the pin's rule is
+enforced earlier, not changed), an existing module duplicated (none: one mapping file, one reader).
+
+**Tests.** `tests/test_cl834_k17_at_the_door.py` (new, 10 nodes): plants
+`test_cl834_plant_k17_on_a_row_the_reference_does_not_name_is_refused`,
+`test_cl834_plant_the_door_checks_the_issued_id_inside_its_lock`, twin
+`test_cl834_twin_k17_on_a_row_the_reference_names_passes`; 9 RED on 07956b4a (the twins as well, because the
+`cl_id` argument and `k17_named` are new; their assertions are the green ones), 10 of 10 with the build.
+Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 22 files for 6 paths): 528 collected, 528
+passed. `scripts/fix_blast.py --base 9c8a78f0`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (record `artifacts/fix_blast/cl834_2026-11-20.json`).
+
+**CL-159, a record correction (R2).** Its Status cell still read OPEN although its fold was recorded as L34
+`CR-CLUSTER-STATUS` in addendum 654 (2026-10-08; `adaptive_apex/governance/id_registry.py` CL_DISPOSITION
+"159"), and the row's own dated note re-verified both halves that day. Re-checked now: `tools/fold_clusters.py`
+`open_in` (*"CL-159. Every display printed `len(c.rows)`, which counts the rows a cluster has ALREADY
+folded"*) and `folded_in` stand at HEAD, and the F27 close of 2026-11-17 counted CL-159 open on the Status
+cell alone (`open_rows`: *"a row is open when either says so"*, CL-770). Its cell now reads FOLDED with this
+addendum's date.
+
+**The fold.** `adaptive_apex/governance/fold_notes/F27-FAULT-INTAKE.json` records CL-834, CL-939 and CL-942
+DONE (addenda 1426, 1423 and 1420), for the close to fold.
+
+RULINGS: none yet. None asked: the door's class check and the record correction are engineering, and each
+row's needs-ruling cell reads no.
+
+FILES. `adaptive_apex/governance/protocol_class.py` (new), `adaptive_apex/governance/fault_intake.py`,
+`tools/log_fault.py`, `scripts/mc_fault_intake.py`, `tests/test_cl834_k17_at_the_door.py` (new),
+`scripts/mc_cl834_k17_door.py` (new), `research/R-CL834-k17-at-the-door.md` (new),
+`artifacts/mc_cl834_k17_door/` (three records, new), `artifacts/fix_blast/cl834_2026-11-20.json` (new),
+`adaptive_apex/governance/fold_notes/F27-FAULT-INTAKE.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: a row the reference is extended to name while it is being logged must be classed K00 and moved to K17 in the commit that extends the mapping — `LIMIT — the id is unknown until the door's lock`
+LEFTOVERS: the replay reads today's reference, which on the day of an addition may have named fewer rows — `LIMIT — CL-191 joined the reference the day it was classed`

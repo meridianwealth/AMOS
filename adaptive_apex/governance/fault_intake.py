@@ -74,6 +74,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import cluster_numbers as _CN  # CL-939
+from adaptive_apex.governance import protocol_class as _PC  # CL-834
 from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER, _cells
 
 REPO = Path(__file__).resolve().parents[2]
@@ -291,8 +292,11 @@ NOT_JOINED_MIN_CHARS = 20
 def validate(d: FaultDraft, *, repo: Path = REPO,
              cluster_keys: Optional[Sequence[str]] = None,
              proposals: Optional[Sequence[tuple]] = None,
-             taken_numbers: Iterable[int] = ()) -> List[Problem]:
+             taken_numbers: Iterable[int] = (), cl_id: Optional[str] = None) -> List[Problem]:
     """Every reason the row would land unreadable by one of its consumers.
+
+    `cl_id` (CL-834): the row's id, for the K17 check - the door's preview id, or an existing row's own id
+    when an existing row is audited; None reads as an id no reference names.
 
     `proposals` is the door's cluster proposals for this Where cell; when not
     given they are computed with `propose_clusters` (tests inject them).
@@ -385,6 +389,10 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
         out.append(Problem("CLASS_UNKNOWN",
                            f"{k!r} is not in benchmark.CLASSES "
                            f"({', '.join(sorted(bm.CLASSES))}) nor K00:<reason>"))
+    elif k == K17 and (cl_id or "") not in k17_named(repo):
+        # CL-834: `tests/test_protocol_lens.py` pins K17 to the rows the reference's mapping names; a K17 the
+        # door let through redded that pin for every session until reclassed (five rows in one week)
+        out.append(Problem("CLASS_K17_UNREFERENCED", k17_words(cl_id)))
 
     # the cluster: `fold_clusters --check` fails while an open row is unmapped
     keys = set(cluster_keys if cluster_keys is not None else _cluster_keys())
@@ -452,6 +460,21 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
                 "rows is NOT a reason (CL-166: a late sibling joins its "
                 "mechanism's cluster as an open row)"))
     return out
+
+
+#: CL-834: K17 membership is read by `protocol_class` (the door's replay gate may not import the door, HC-39d);
+#: the names are the door's own for every caller
+K17 = _PC.K17
+PROTOCOL_REFERENCE_REL = _PC.PROTOCOL_REFERENCE_REL
+k17_named = _PC.k17_named
+k17_words = _PC.k17_words
+
+
+def check_k17_issued(klass: str, cl_id: str, repo: Path = REPO) -> None:
+    """CL-834: inside the door's lock, on the ISSUED id (the preview validate read can move): raise when
+    `klass` is K17 and the reference does not name `cl_id`."""
+    if not _PC.k17_admitted(klass, cl_id, repo, named=k17_named(repo)):
+        raise IntakeRefused(k17_words(cl_id))
 
 
 def note_with_declines(nc: dict, not_joined: Optional[dict]) -> dict:
@@ -827,7 +850,7 @@ def audit_existing(index=None) -> Dict[str, List[str]]:
                        # it carry no owner label, and the audit measures rows
                        # against the rules a ROW can satisfy, never a new one
                        owner_module=(where_paths(i.cell("Where")) or [""])[0])
-        probs = [p.code for p in validate(d, cluster_keys=["_"], proposals=[])
+        probs = [p.code for p in validate(d, cluster_keys=["_"], proposals=[], cl_id=i.qualified)
                  if p.fatal and p.code not in ("ROUND_TRIP", "OWNER_MODULE",
                                                "OWNER_MODULE_NOT_FIRST")]
         if probs:
