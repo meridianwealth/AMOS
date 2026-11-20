@@ -3109,6 +3109,13 @@ CL_DISPOSITION: dict = {
     # carried in the data, read at its own bar (d8ab1b8c; R-CL906-1 provisional). Ledger addendum 1376; vault dc09be57
     "905": FOLDED_DONE,
     "906": FOLDED_DONE,
+    # F14 (2026-11-20, A11): CL-787 the vendor SLO counting runs nightly, one row per complete UTC day and per
+    # (vendor, endpoint), no threshold and no alarm (056cc7f1, ledger addendum 1374); CL-811 and CL-858 the
+    # point-in-time breadth cache has a producer, the aux feed breadth_pit, and both readers open the resolved
+    # folder (a20cfd60, ledger addendum 1378; R-CL858-1 provisional). Vault 23a4f7cd. F14 stays open for CL-856, CL-917
+    "787": FOLDED_DONE,
+    "811": FOLDED_DONE,
+    "858": FOLDED_DONE,
 }
 
 

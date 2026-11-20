@@ -1408,8 +1408,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5c7d9f4b9fe8a0232b2938500af90c742757c4bd"~~   # its pin, struck 2026-11-20 by the F206 fold below
 #: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-20 by the F199 / CL-905, CL-906 fold below; was: 2026-11-20 by the F206 / CL-901 fold (A7, ledger addendum 1372; left since the pin 5c7d9f4: CL-901; arrived: CL-914, CL-915, CL-916) MEASURED with tools/ratchet_pin.py at vault e470682
 #: ~~UNFOLDED_CL_VAULT = "e470682319aed8478632c3979a8aafecdd592759"~~   # its pin, struck 2026-11-20 by the F199 / CL-905, CL-906 fold below
-UNFOLDED_CL_BASELINE = 97   # 2026-11-20 by the F199 / CL-905, CL-906 fold (A1, ledger addendum 1376; left since the pin e470682: CL-905, CL-906; arrived: none) MEASURED with tools/ratchet_pin.py at vault dc09be5
-UNFOLDED_CL_VAULT = "dc09be57d08eceb00fd2beeda6560b54b8d7c820"
+#: ~~UNFOLDED_CL_BASELINE = 97~~   # struck 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold below; was: 2026-11-20 by the F199 / CL-905, CL-906 fold (A1, ledger addendum 1376; left since the pin e470682: CL-905, CL-906; arrived: none) MEASURED with tools/ratchet_pin.py at vault dc09be5
+#: ~~UNFOLDED_CL_VAULT = "dc09be57d08eceb00fd2beeda6560b54b8d7c820"~~   # its pin, struck 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold below
+UNFOLDED_CL_BASELINE = 95   # 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold (A11, ledger addenda 1374 and 1378; left since the pin dc09be5: CL-787, CL-811, CL-858; arrived: CL-917) MEASURED with tools/ratchet_pin.py at vault 8f3b16c
+UNFOLDED_CL_VAULT = "8f3b16c1c21de401840992a4b5f2fcc938c71053"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2742,6 +2744,9 @@ FOLDED_CL_IDS = frozenset({
     "901",    # FOLDED_DONE - the Kraken adapter refuses an unknown order type, a LIMIT carries its price (F206, 4b25b213, addendum 1372)
     "905",    # FOLDED_DONE - a stepped intraday rule asks role_at for one decision (F199, f72139a5, addendum 1376)
     "906",    # FOLDED_DONE - mc_cl50 plants its edge in the data, read at its own bar (F199, d8ab1b8c, addendum 1376)
+    "787",    # FOLDED_DONE - the vendor SLO counting runs nightly, a count only (F14, 056cc7f1, addendum 1374)
+    "811",    # FOLDED_DONE - the cross-asset panel reads the roster the aux feed keeps current (F14, a20cfd60, addendum 1378)
+    "858",    # FOLDED_DONE - the point-in-time breadth cache has a producer (F14, a20cfd60, addendum 1378)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
