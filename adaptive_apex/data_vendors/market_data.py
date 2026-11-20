@@ -683,6 +683,11 @@ def _record_vintage(path, text: str, sidecar: dict, replaced: Optional[str] = No
                "change": change}
         if kept is not None:
             row["kept"] = kept
+        # F14 / R-F14L-2 (PROVISIONAL, ledger 0766b79b): the newest bar's FULL stamp.
+        # The fingerprint keeps it as a date only, which cannot bound when an
+        # intraday bar arrived; `series.vintage_arrival` reads this field.
+        body = _fp.csv_body_lines(text)
+        row["last_stamp"] = body[-1].split(",", 1)[0] if body else None
         append_line(vintage_path(path), json.dumps(row, ensure_ascii=False))
     except Exception:                                  # noqa: BLE001
         pass
