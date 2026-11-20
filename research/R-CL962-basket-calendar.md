@@ -284,3 +284,75 @@ file.
 * the own candle's own accuracy against the vendor, which is L77's
   `fx_vendor_compare`;
 * any basket rule's P&L.
+
+## 6. Step 4 — results
+
+**The run.**
+* Pre-registration: **c67e71f6**.
+* Gate: `scripts/mc_cl962_basket_calendar.py`, committed alone at 48a53573.
+  It was not edited after; a smoke run at 3 worlds before that commit only
+  checked that it executes.
+* Run 2026-11-20 on the fixed seeds 962, 7311 and 20261120 and the fresh
+  seed 40517, at 200 worlds per (rho, seed).
+* The ranges below span the four seeds.
+
+| Policy | mean abs bias, rho 0.3 | mean abs bias, rho 0.6 | common days kept (of 2,600 weekdays) |
+|---|---|---|---|
+| K0, as built | 0.1667-0.1705 | 0.3370-0.3380 | 2,390 |
+| K1, `series_clock.align` | 0.4391-0.4781 | 0.4732-0.5364 | 99-113 |
+| K2, weekend dropped | 0.1568-0.1593 | 0.3145-0.3164 | 2,236 |
+| **K3R, own candle** | **0.0170-0.0181** | **0.0111-0.0143** | **1,613** |
+
+**Against the pre-registered criteria, for K3R:**
+* **C1 HOLDS** (at most 0.0181, against 0.05).
+* **C2 HOLDS** (1,613 days, against at most 113 for K1).
+* **C3 HOLDS** (its bias is below K0's and K2's by a factor of about ten to
+  twenty).
+
+**Plants:** all behave.
+* RED: K0 fails C1, since the offset understates correlation by about half
+  of rho, as source 2 predicts.
+* RED: K2 fails C1 (dropping the weekend leaves the offset).
+* GREEN: with no offset and no weekend bars, K0's bias is 0.0113.
+
+**By the pre-registered decision rule, K3R is built.**
+
+**What the simulation says that step 1 could not:**
+* A plain date join's error is not small. With one member offset by a day
+  for 70% of history, the joined correlation is about half the true one
+  (bias 0.17 at rho 0.3 and 0.34 at rho 0.6).
+* K2 removes only a tenth of it.
+
+**A limit, stated:**
+* The simulated K1 measures each member's quarters independently, so it
+  keeps about 4% of the days, where step 1's real K1 kept 20% (1,193 of
+  6,058). K1's loss is OVERSTATED here.
+* C2 holds at the real rate too: K3R keeps 62% of the planted history
+  against 20%.
+* K1's bias in the sim comes from its tiny sample, not its clock, and it is
+  not used to argue against K1. Step 1's measured 80% loss is.
+
+**Agreement:** the legs agree that the FX basket's members must be joined on
+one day boundary with no weekend days.
+* **The code leg:** `basket_lane.align` intersects vendor stamps.
+* **The stores:** 64 weekend dates and an OFFSET clock on CHFZAR in all 23
+  of its measured quarters.
+* **The research leg:** source 1 removes the weekend and fixes the day;
+  source 2 shows that mis-pairing understates correlation.
+* **The simulation:** K0's bias is 0.17 to 0.34, and K3R's 0.01 to 0.02.
+
+They DISAGREE on the cost of being right.
+* Source 2's own horizon clause says a weekly-holding rule loses little to
+  the mis-pairing, so K3R's shorter history (from 2010) may cost more than
+  the error it removes for such a rule.
+* The basket has no decision caller today, so the trade is named for the
+  first caller to make, not made here.
+
+**The build, as recommended (K3R):**
+* `basket_lane` reads an FX basket's members through `series/fx_candle`,
+  and joins them on the dates every member has a complete own candle.
+* A non-FX basket is unchanged.
+* The basket's record names the store's last candle date (CL-967's
+  staleness, until it is scheduled).
+* Plants first: a basket of an aligned and an offset member, plus weekend
+  bars, joins on true days; a twin with no offset is unchanged.
