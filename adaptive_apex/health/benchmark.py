@@ -2359,6 +2359,10 @@ FAULT_CLASS: Dict[str, str] = {
     # start_lines echoes the hand row's stored hold words after the holder is
     # released (found on F82, 2026-11-20)
     "CL-897": "K05",
+    # K10: the plant proof rewrites the tracked artifact without its measured
+    # block, a record left partial by its own gate (F24, found re-verifying
+    # CL-60)
+    "CL-898": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
