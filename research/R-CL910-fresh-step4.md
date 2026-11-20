@@ -184,3 +184,37 @@ shipped `trial_registry.read` and `pool_deflation.read_pool`.
 **What this step finds for the count.** Four counts are known at registration: c1, c3, c4 and c6. Of
 these, c6 alone is the count of the test the judge actually applies. At today's size it labels only the
 costliest SESOI CONFIRMATORY, as c3 and c4 do. c1 labels five SESOIs.
+
+### 3.2 Which test DECIDED each recorded pass, and what that breaks
+
+Writing 3.1 raised a question it did not answer: the creation score is applied, but does it decide?
+Measured by `research/measure_cl910_applied_test.py`, read-only, record
+`artifacts/cl910_fresh/step1_applied_test_run1.json`, **derived from data**
+(`data/loop_state/bg_passes.jsonl`, 57 rows).
+
+- **34 passes (October 2026, route `hold-premium`, `premium-stage-1`)** were nominated by `psr-dev`: a
+  dev PSR(0) against **0.95**, a one-hypothesis bar, on all 34. Each `judgement_reason` says the creation
+  score *"is a RANKING score and gated nothing"*. Each `kc4_spa` reads *"not run: the SPA needs the
+  instrument's swept timing pool"*.
+- **23 passes (August to October)** carry no route, no nominator and no `kc4_spa`. The row does not
+  say what decided them.
+
+So on the record the statistic that decided a pass is a one-hypothesis bar for 34 of 57, and unknown
+for 23. The SPA at R-KILL-2's level, and the creation score at the programme's count, each decided
+none. This note does not claim that is a defect: the pass row declares the SPA's absence and its
+reason, and whether the premium stage's nomination meets R-KILL-1 is outside these five asks.
+Routed by R4: step 2 (the row's own words) gives the reason, and step 5 (the store) gives the count.
+
+**What it breaks.**
+
+| Option | The break, on this record |
+|---|---|
+| **3c**, the ruled SPA level as `deflated_threshold` (and 3d's first half) | Section 3 of the first note said it *"is the bar the judge really applies"*. On the record it decided no recorded pass. It is still the ruled level for the test R-KILL-1 names, so a row may carry it, but as the RULED bar, not as the applied one. |
+| **c6**, the programme's clustered count | It is the count the creation score uses, and the creation score gated nothing (addendum 621, and the row's own words). So c6 is the count of a test that is applied and does not decide. |
+| **c1**, one hypothesis | The decisive bar on 34 of 57 passes is a one-hypothesis bar. So c1 is the count of the test that decides today, which is the weakness section 2.2 names: a pass the count does not deflate. |
+
+**What this step finds.** No count is both "the test that decides" and "a test that corrects for the
+programme". Today's deciding test does not correct, and today's correcting test does not decide. A
+label read at c1 describes the deciding test truthfully. A label read at c6 describes the deflation
+§18 asks for (*"after multiple-testing deflation for k_eff"*), which on the record decides nothing.
+Step 3 must choose, and say which it describes.

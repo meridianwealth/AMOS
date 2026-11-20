@@ -1,0 +1,26 @@
+{
+ "by_month_and_route": {
+  "2026-08 None": 6,
+  "2026-09 None": 14,
+  "2026-10 None": 3,
+  "2026-10 hold-premium": 34
+ },
+ "by_route": {
+  "None": {
+   "kc4_spa: None": 23,
+   "nominator: None": 23,
+   "passes": 23
+  },
+  "hold-premium": {
+   "kc4_spa: not run: the SPA needs the instrument's swept timing pool": 34,
+   "nominator: psr-dev": 34,
+   "passes": 34
+  }
+ },
+ "judgement_reason_says_creation_score_gated_nothing": 34,
+ "passes": 57,
+ "psr_nomination_bars": {
+  "0.95": 34
+ },
+ "what": "F243 / CL-910: the test that decided each recorded pass"
+}
