@@ -1,0 +1,90 @@
+{
+ "by_seed": {
+  "803": {
+   "candidate": {
+    "named_misses": {},
+    "violations": {},
+    "worlds": 1800
+   },
+   "candidate_passes": true,
+   "every_twin_rejected": true,
+   "twins": {
+    "T1": {
+     "escaped": [],
+     "rejected": 1684,
+     "required": 1684
+    },
+    "T2": {
+     "escaped": [],
+     "rejected": 200,
+     "required": 200
+    },
+    "T3": {
+     "escaped": [],
+     "rejected": 815,
+     "required": 815
+    },
+    "T4": {
+     "escaped": [],
+     "rejected": 177,
+     "required": 177
+    }
+   }
+  },
+  "80301": {
+   "candidate": {
+    "named_misses": {},
+    "violations": {},
+    "worlds": 1800
+   },
+   "candidate_passes": true,
+   "every_twin_rejected": true,
+   "twins": {
+    "T1": {
+     "escaped": [],
+     "rejected": 1689,
+     "required": 1689
+    },
+    "T2": {
+     "escaped": [],
+     "rejected": 200,
+     "required": 200
+    },
+    "T3": {
+     "escaped": [],
+     "rejected": 830,
+     "required": 830
+    },
+    "T4": {
+     "escaped": [],
+     "rejected": 164,
+     "required": 164
+    }
+   }
+  }
+ },
+ "params": {
+  "deadman_s": 60,
+  "expire_s": 300,
+  "far_pct": 5.0,
+  "max_at_risk_gbp": 14.0,
+  "max_orders": 6,
+  "notional_gbp": 7.0,
+  "poll_s": 15,
+  "price_decimals": 1,
+  "qty_decimals": 8,
+  "renew_s": 30,
+  "rest_s": 300,
+  "symbol": "BTC-GBP",
+  "touch_timeout_s": 300,
+  "unwind_post_s": 300
+ },
+ "pre_registration": "f51b764c",
+ "runner_commit": "4b6212a2",
+ "seeds": [
+  803,
+  80301
+ ],
+ "verdict": "PASS",
+ "worlds_per_class": 200
+}

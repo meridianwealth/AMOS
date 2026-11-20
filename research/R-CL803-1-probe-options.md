@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit. The earlier
 note is `research/R-CL803-maker-live-probe.md`; the build is 4b25b213; the record is ledger addendum 1372.*
 
-**Four-step: step 3 of 4** (step 4 is begun, not done: its pre-registration is committed at f51b764c, and its gate and results are not built yet. This marker stays until the results commit, at A6's word of 2026-11-20.)
+**Four-step: step 4 of 4** (done 2026-11-20: pre-registration f51b764c, gate 5be7ff2a with harness fixes 90d93d46 and be14db76, results in section 105. The step-3 marker stood here until this commit, at A6's word.)
 
 ## The question
 
@@ -422,3 +422,48 @@ answers the venue could give, so the runner is tested against every answer and n
   to read the real ones.
 - It does not show latency or partial fills beyond a single fill per order. A partial fill is drawn
   only in H0's act 4, as either none or all.
+
+## 105. Step 4 — results of the probe runner's gate (R-CL803-1)
+
+*Added 2026-11-20 by session A7, in the same commit as the run-3 record. Nothing below is a ruling, and no order was placed: the live arm is not built, and it runs only on Hussain's word.*
+
+**Simulation leg:** scripts/mc_cl803_probe_runner.py
+
+### What ran, in order
+
+Every run is named here, the void ones included. The candidate was not re-tuned on a scored seed.
+
+| # | What | Code | Seeds | Verdict |
+|---|---|---|---|---|
+| d1 | development run | runner 690b0b60, gate uncommitted | 7 (not pre-registered), 10 worlds/class | FAIL, I3 ×6 (P4, P8): a cancel the venue answers before it lands left an order resting after the runner disarmed the timer |
+| — | runner fix | 4b6212a2 (`_cancel_confirmed`; never disarm while an order may rest; plant RED on 690b0b60) | — | — |
+| d2, d3 | development runs | runner 4b6212a2 | 7, 10 and 20 worlds/class | PASS |
+| 1 | gate committed alone | 5be7ff2a | 803, 80301, 200 worlds/class | **VOID** (record 2e881035): T1 escaped P4#66 (803) and P4#181 (80301); candidate missed P4#163 (803), "the kill did not land". Both causes in the harness |
+| — | harness fix 1 | 90d93d46: the kill checked on every exit of a submit; T1 judged on its own run | — | — |
+| 2 | re-run | 90d93d46 | 803, 80301 | **VOID** (record af30ed1e): candidate clean on both seeds; T1 escaped P4#66 (803), which counted 26 s of the twin's dead time as resting |
+| — | harness fix 2 | be14db76: T1's coverage counts only time the twin was alive | — | — |
+| 3 | re-run | be14db76 | 803, 80301 | **PASS** (record `artifacts/mc_cl803_probe_runner/run3_seeds_803_80301.json`) |
+
+### Run 3, measured
+
+| Seed | Candidate violations I1-I7 | Named-state misses | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|---|---|
+| 803 | 0 | 0 | 1684/1684 | 200/200 | 815/815 | 177/177 |
+| 80301 | 0 | 0 | 1689/1689 | 200/200 | 830/830 | 164/164 |
+
+Each seed ran 1,800 worlds (9 classes × 200).
+
+### What the three fixes were, and what they were not
+
+- The runner fix (4b6212a2) came before any scored run, on a seed that was not pre-registered. It is a mechanism the pre-registration's I3 requires and the first runner lacked. The trial count is unchanged: one candidate, four twins.
+- The two harness fixes changed only how the gate decides whether a TWIN was required to fail. Neither touched the runner, the draws, I1-I7, the named states or the seeds. **The candidate was clean in runs 2 and 3, on both seeds.** In run 1 its one miss was a kill the harness never delivered.
+- **Break, stated rather than hidden:** three runs on the same two seeds, two of them after a harness change, is a reused holdout for the GATE's own validity. It is not one for the candidate, which never changed between scored runs. A fresh seed would test this. That run is not done here, because the pre-registration names no third seed: drawing one now would be an uncounted trial. It is named for the asks.
+
+### What it does not show (from section 104, unchanged)
+
+- What Kraken actually answers.
+- Latency.
+- Partial fills.
+- The planted answers are guesses; the probe exists to read the real ones.
+
+**Agreement:** the simulation leg (run 3, 0 violations on 3,600 worlds, every twin rejected where required) agrees with step 3's design: the runner can walk the four acts inside the 6-order, GBP 14 and dead-man bounds against every answer the venue could plausibly give. The legs DISAGREE in one place step 2's sources did not reach. The venue's own pages say nothing about a cancel answered before it lands, and the gate found that our first runner mishandled exactly that answer (fixed at 4b6212a2). Neither leg measures the real venue; that remains the probe's job, and it is Hussain's word.
