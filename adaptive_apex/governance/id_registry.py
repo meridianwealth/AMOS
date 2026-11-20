@@ -3036,6 +3036,9 @@ CL_DISPOSITION: dict = {
     # F156 (2026-11-20, A6, ledger addendum 1369; vault 059ed252): CL-804 the prospecting gate reduces a crypto
     # spelling through the one declared normaliser (crypto_screener_v1, 31bddadd; register row G35)
     "804": FOLDED_DONE,
+    # F82 (2026-11-20, A14, ledger addendum 1371; vault 5f2711ef): CL-805 the IBKR cost preview sizes from the
+    # venue's own price per share, keeps the quote's prefix, and checks the unit and the size (c2043837; register row G38)
+    "805": FOLDED_DONE,
     # F195 (2026-11-19, A5): CL-761 the paper book's fault words and its trade rate read by the nightly as
     # HC.paper_book.faults and HC.paper_book.drought, born in shadow (f8da6017; ledger addendum 1357; vault f3865ddf)
     "761": FOLDED_DONE,
