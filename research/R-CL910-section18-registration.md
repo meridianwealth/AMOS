@@ -286,3 +286,34 @@ Options added by the research, each owed a break on the stores before step 3 may
 **2g** (a third label, UNDATED, that carries the retrospective class's consequences until resolved), and
 **5g** (an exploratory result may promote only to a forward stage, where the forward block is the
 confirmatory test).
+
+---
+
+# Step 1 again, for the options added after it
+
+## 12. Options 1f, 2g, 5g and 5h, each broken alone on the stores
+
+The method sends any option that first appears after step 1 back to the stores, in its own commit,
+before step 3 may use it. Section 11 added 1f, 2g and 5g. Writing this section added 5h, from the
+sources' pooling remedy (Button: *"Combining data increases the total sample size (and therefore
+power)"*) and FIX4's own section 1, which separates the power of one test from the count of tests.
+
+Measured by `research/measure_cl910_options_b.py`, read-only, on the same live stores, over the step-1
+record. The record is `artifacts/cl910_options/step1b_run1.json`. **Derived from data** throughout: the
+SESOIs are T2's own (`data/tester/t2_status.json`, as of 2026-11-20), the class medians are addendum
+665's (cited), the correlations are `g4_correlation_to_book` on the pass rows.
+
+| Option | What it is | Broken on the stores |
+|---|---|---|
+| **1f. The detectable effect read against the SESOI** | The row states the ratio of the Sharpe its window can detect to the SESOI, and the years the window is short of 0.80 power. | It does separate one batch from another, which 1a, 1c and 1d do not. On T2's 11 measured strategies the ratio runs 1.07 to 8.06 (median 3.28), eleven distinct values, and the shortfall runs 0.4 to 331 years. On the 34 dated passes at the class medians it runs 2.0 to 8.0 (median 5.2). No ratio is at or below 1, so the label is still never CONFIRMATORY. **Its break is 1c's:** it needs a SESOI, and 35 of 46 T2 strategies have none because their family has no trade profile. For those it falls back to 1d's bare detectable effect. It is information, and it populates `detection_power` only where a SESOI exists. |
+| **2g. A third label, UNDATED** | A family whose first trial and ruling cannot be ordered is marked UNDATED and carries the retrospective class's consequences until resolved. | It touches almost everything. Families: 5 RULED_BEFORE, 8 RULED_AFTER, 16 UNDATED, 6 with no trial. **None of the 57 recorded passes is in a RULED_BEFORE family:** 47 are UNDATED and 10 RULED_AFTER. T2's book: 41 UNDATED, 5 RULED_AFTER, 0 RULED_BEFORE. Held-out batches: 3,575 UNDATED, 3,236 RULED_AFTER, 368 RULED_BEFORE. So if the mark carried any refusal it would refuse the whole passed book, and as a label it reads the same on every pass today. It separates only batches registered from now on, in the five families ruled first and in any family ruled before its first trial in future. |
+| **5g. An exploratory result may promote only to a forward stage, whose block is the confirmatory test** | Creation passes stay exploratory. The forward block, fixed before it is observed, confirms. | The forward block is underpowered too. At T2's own count of 46, the years needed for 0.80 power at each strategy's SESOI are 3.3, 6.3, 14.9, 16.8, 23.7, 32.2, 62.3, 71.8, 154, 173 and 337. One of 11 is confirmable within 5 years and two within 10. At one hypothesis: two within 5 years, five within 10. So 5g names the right test and that test cannot finish for most strategies. Taken alone it moves the refusal from creation to the forward stage. |
+| **5h. The confirmatory test is the pooled forward book** | The registered hypothesis that can reach 0.80 is "the book earns its pooled SESOI", one test, not each strategy. | Computable and reachable, with a wide dependence on correlation. Eleven strategies each earning its own SESOI, equal risk: at the measured median correlation to the book (0.416, nine pass rows, range 0.18 to 0.70) the book's Sharpe is 1.19 and 0.80 power takes 4.4 years (0.66 at 3 years, 0.84 at 5). At the highest measured correlation it takes 6.8 years. With independence it would take 0.85, which the stores rule out. **Its breaks:** two strategies carry it (SESOIs 2.16 and 1.55); the weaker five alone need 26 years. Nine correlations is a small sample. And a book-level pass says nothing about which member has an edge, so it cannot promote a single strategy by name. FIX4's own ceiling applies: effective count tends to 1/rho, about 2.4 at 0.416. |
+
+**What step 1b shows.** Per strategy, nothing on record can be confirmed at 0.80 inside a usable
+horizon, at creation or forward. One hypothesis can: the pooled book's. That is a different unit from
+the one §18 names, and choosing it is Hussain's.
+
+Limits. The pooled figures assume every member earns exactly its SESOI and equal risk weights; they
+size a test and predict nothing. 35 of T2's 46 strategies have no SESOI and are outside every figure
+in this section. The dating classes rest on step 1's reading, with its limits.
