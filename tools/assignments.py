@@ -6,6 +6,8 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py scoreboard
     py -3.14 tools/assignments.py orphans    # reports recorded under a key the close can never find (CL-452)
     py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2" [--no-note WHY]   # a deliberate re-hand
+    py -3.14 tools/assignments.py pool F19-... --ruling 60393503 --quote "yes" --by amos-assistant --why "an ALONE wave held every other build"   # CL-911
+    py -3.14 tools/assignments.py unpool F19-... --ruling "addendum 1400" --quote "run it tonight" --by amos-assistant --why "the only work left"
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
     py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
     py -3.14 tools/assignments.py move F35-OLD --row CL-384 --to F111-NEW --by S --why "addendum 873, option a"   # CL-388
@@ -40,6 +42,16 @@ research carry first (F167 / CL-682, `fix_loop.carry_refusal`): a hand a
 working session holds with no COMMITTED research note on record is refused,
 unless `--no-note WHY` says why there is nothing to carry, and the WHY is
 written into the board row's reason.
+
+`pool` (CL-911) records that HUSSAIN took a cluster out of the hand: the
+dispatcher never hands a pooled cluster and `hand` refuses it to everyone,
+until `unpool` records his word that it may be handed again. A `release`
+only ends a hand, and the cluster is offered again at the next close submit;
+a pooling is the record that it must not be. Both verbs are the assistant's
+(or his own terminal's), name where his word is on the record with
+`--ruling` (`addendum N`, or the commit of the dated ledger note, which
+must exist in this repository) and quote it. `pool` ends no hand: release
+the open one after it.
 
 The date is read once, here at the edge, unless `--on` gives it.
 """
@@ -139,6 +151,41 @@ def _ask_readiness(body: dict) -> int:
     return bad
 
 
+def _pool_actor():
+    """(refusal words or None, the observed Claude Code session's name or None), as `tools/dispatch.py` reads it
+    for a batch: a pooling is written by the assistant or from Hussain's own terminal (CL-911)."""
+    from adaptive_apex.governance import session_identity as SI
+    r = SI.live_reading(None)
+    return r.refusal, (r.observed.name if r.observed is not None else None)
+
+
+def _ruling_missing(ruling: str):
+    """CL-911: None when `ruling` is on the record HERE, else the words. An addendum must be a heading of the
+    ledger; a commit must exist and must touch the ledger (a dated note is a ledger commit). Read-only git,
+    through the estate's scrubbed environment."""
+    import re
+    import subprocess
+    ref = AS.ruling_ref(ruling)
+    if ref is None:
+        return None                      # the form is refused by `pool_refusal`, with its own words
+    from adaptive_apex.governance.live_root import live_root
+    live = Path(live_root(REPO))
+    if ref.startswith("addendum "):
+        n = ref.split()[1]
+        text = (live / "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
+        if not re.search(rf"(?m)^## Addendum {n}\b", text):
+            return f"--ruling {ref}: MILESTONE_LEDGER.md has no heading `## Addendum {n}`"
+        return None
+    from adaptive_apex.governance import git_env as GE
+    out = subprocess.run(["git", "-C", str(live), "show", "--name-only", "--format=", ref + "^{commit}"],
+                         capture_output=True, text=True, env=GE.scrubbed(), timeout=60)
+    if out.returncode != 0:
+        return f"--ruling {ref}: no such commit in {live}"
+    if "MILESTONE_LEDGER.md" not in out.stdout.split():
+        return f"--ruling {ref}: that commit does not touch MILESTONE_LEDGER.md, so it is not a ledger note"
+    return None
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -197,6 +244,14 @@ def main(argv=None) -> int:
                     help="the target the board records now (refused if it is not)")
     cm.add_argument("--to", required=True); cm.add_argument("--by", required=True)
     cm.add_argument("--why", required=True); cm.add_argument("--on")
+    for verb, text in (("pool", "record that Hussain took a cluster OUT of the hand (CL-911)"),
+                       ("unpool", "record his word that a pooled cluster may be handed again (CL-911)")):
+        pl = sub.add_parser(verb, help=text)
+        pl.add_argument("cluster"); pl.add_argument("--by", required=True)
+        pl.add_argument("--ruling", required=True,
+                        help="where his word is on the record: `addendum N`, or the commit of the ledger note")
+        pl.add_argument("--quote", required=True, help="his word, verbatim")
+        pl.add_argument("--why", required=True); pl.add_argument("--on")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
@@ -246,6 +301,24 @@ def main(argv=None) -> int:
             # F140 / CL-756: a release is its own act, pooled and never reopened onto the releaser
             AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix)
             print(f"RELEASED {a.cluster} unverified ({a.why}); it is pooled and may now be handed again")
+        elif a.cmd in ("pool", "unpool"):
+            refusal, actor = _pool_actor()
+            if refusal:
+                raise AS.AssignmentRefused(refusal)
+            missing = _ruling_missing(a.ruling)
+            if missing:
+                raise AS.AssignmentRefused(missing)
+            row = (AS.pool if a.cmd == "pool" else AS.unpool)(
+                a.cluster, ruling=a.ruling, quote=a.quote, by=a.by, on=on, why=a.why, actor=actor,
+                known=AS._board_keys())
+            owner = AS.open_owner(a.cluster)
+            if a.cmd == "pool":
+                print(f"POOLED {a.cluster} ({row['ruling']}, {on}: \"{row['quote']}\"): the dispatcher never "
+                      "hands it and `hand` refuses it, until `unpool`"
+                      + (f". Its hand is still OPEN to {owner}: release it now" if owner else ""))
+            else:
+                print(f"UNPOOLED {a.cluster} ({row['ruling']}, {on}: \"{row['quote']}\"): it may be handed "
+                      "again; nothing was handed by this act")
         elif a.cmd == "withdraw":
             refused, suffix = _carry_gate(a.cluster, a.no_note)
             if refused:
@@ -300,6 +373,10 @@ def main(argv=None) -> int:
                   "read from the board now, as safe_commit and fold_claim read it")
         elif a.cmd == "status":
             st = AS.load()
+            _pooled = AS.load_pooled()          # CL-911
+            for c in sorted(_pooled):
+                if c not in st and (not a.cluster or c == a.cluster):
+                    print(f"{c:40s} POOLED    never handed; {AS.pooled_words(c, _pooled[c])}")
             try:                # F140 / CL-572: a close on the queue; the record is a reading, never a stop
                 from adaptive_apex.governance import close_queue as _CQ
                 _jobs = _CQ.fold(_CQ.read(_CQ.record_path(REPO)))
@@ -316,6 +393,7 @@ def main(argv=None) -> int:
                       f"{'; CLOSE ' + _q.state if _q else ''}"
                       f"{'; reopened x' + str(x.reopened) if x.reopened else ''}"
                       f"{'; moved to ' + x.moved_to if x.moved_to else ''}"
+                      f"{'; POOLED by ruling ' + str(_pooled[c].get('ruling')) + ' (' + str(_pooled[c].get('on')) + ')' if c in _pooled else ''}"
                       + "".join(f"; CL-{r} moved to {m.get('moved_to')}" for r, m in x.moved_out.items()))
         elif a.cmd == "orphans":
             rows = AS.orphan_handoffs()

@@ -25,6 +25,19 @@ written through the locked append (CL-100). Its events:
     ruled      cluster, row, addendum, by, on   (CL-314, addendum 792)
     withdrawn  cluster, session, moved_to, rows, by, why, on   (CL-343)
     row_moved  cluster, row, moved_to, session, by, why, on   (CL-388)
+    pooled     cluster, ruling, quote, by, why, on   (CL-911)
+    unpooled   cluster, ruling, quote, by, why, on   (CL-911)
+
+`pooled` records that HUSSAIN took a cluster out of the hand (F160 / CL-911).
+Before it, his word lived only in the free text of a release row, and a
+release reads as "free to hand": F19-LOOP-MAIN-REFACTOR, pooled by his "yes"
+on 2026-11-19 (ledger note 60393503), was handed again by the dispatcher at
+six close submits over the next day. The event is a property of the CLUSTER,
+not of an assignment, so it stands whether or not a hand is open and across
+every later release; `fold_pooled` reads it, `hand` (the one writer) refuses
+a pooled cluster to everyone, and only `unpooled`, which cites his word
+again, ends it. Both events name the ruling where his word is on the record
+(a ledger addendum or the commit of a dated ledger note) and quote it.
 
 `withdrawn` RETIRES A KEY, never work (CL-343, R-F91-8 provisional). A key
 the door issued wrongly, or a cluster renamed, moves its OPEN assignment to a
@@ -101,7 +114,12 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound", "unbound")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound", "unbound",
+          "pooled", "unpooled")
+#: CL-911: who may write `pooled` and `unpooled`. A pooling is Hussain's word, relayed by the one session he gives
+#: it to (addendum 1134), exactly as a batch is (`dispatcher.BATCH_WRITER`); his own terminal (no observed Claude
+#: Code session) is allowed.
+POOL_WRITER = "amos-assistant"
 #: F140 / CL-756 (2026-11-17, session A9): the words every release before this build wrote as its `closed`
 #: verdict. A `closed` row carrying them is READ as a release (`is_release`), so no ledger row is rewritten.
 #: A release is still written as a `closed` row (now also with `"release": true`) so that code built before
@@ -197,9 +215,10 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
     by: Dict[str, List[Assignment]] = {}
     for e in events:
         ev = e["event"]
-        if ev in ("ruled", "bound", "unbound"):
+        if ev in ("ruled", "bound", "unbound", "pooled", "unpooled"):
             # `ruled` is the assistant's record (`fold_ruled` reads it); `bound`
-            # binds a SESSION to a tree, not a cluster (`session_binding` reads it)
+            # binds a SESSION to a tree, not a cluster (`session_binding` reads it);
+            # `pooled` is a property of the CLUSTER, not of a hand (`fold_pooled`)
             continue
         c = e["cluster"]
         hist = by.setdefault(c, [])
@@ -367,6 +386,9 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
     p.parent.mkdir(parents=True, exist_ok=True)
     with pair_lock(str(p)):
         cur = current(cluster, root)
+        pl = fold_pooled(_rows(p)).get(cluster)
+        if pl is not None:               # CL-911: the one writer, so no route hands around his pooling
+            raise AssignmentRefused(pooled_words(cluster, pl))
         if cur is not None and cur.state == "WITHDRAWN":
             raise AssignmentRefused(f"{cluster} was withdrawn on "
                                     f"{cur.events[-1].get('on')} and moved to "
@@ -664,6 +686,100 @@ def release(cluster: str, *, by: str, on: str, why: str, root=None) -> dict:
         return _append(root, {"event": "closed", "release": True, "cluster": cluster, "session": cur.session,
                               "by": by, "on": on, "why": why,
                               "verdict": {"passed": False, "missing": [RELEASE_MARK]}})
+
+
+# --------------------------------------------------------------------------
+# CL-911: a cluster POOLED by ruling
+# --------------------------------------------------------------------------
+
+def fold_pooled(events: Iterable[dict]) -> Dict[str, dict]:
+    """Pure (CL-911). cluster -> its STANDING `pooled` event: the newest one no later `unpooled` ended. A
+    release, a close and a hand do not end it; only `unpooled` does."""
+    out: Dict[str, dict] = {}
+    for e in events:
+        if e.get("event") == "pooled" and e.get("cluster"):
+            out[e["cluster"]] = e
+        elif e.get("event") == "unpooled":
+            out.pop(e.get("cluster"), None)
+    return out
+
+
+def load_pooled(root=None) -> Dict[str, dict]:
+    return fold_pooled(_rows(ledger_path(root)))
+
+
+def pooled_words(cluster: str, e: dict) -> str:
+    """The one sentence every reader of a pooling prints (the hand's refusal, the pick's skip, `status`)."""
+    return (f"{cluster} is POOLED by Hussain's ruling ({e.get('ruling')}, {e.get('on')}: \"{e.get('quote')}\"): "
+            f"handed to nobody until {POOL_WRITER} records `unpool` with his word (CL-911)")
+
+
+def ruling_ref(text) -> Optional[str]:
+    """Pure (CL-911). The canonical form of where his word is on the record, or None: `addendum N`, or the
+    commit of a dated ledger note (7 to 40 hex digits). Free text is refused: the whole fault was a ruling that
+    lived in a sentence."""
+    import re
+    t = str(text or "").strip()
+    m = re.fullmatch(r"(?i)addendum\s+(\d+)", t)
+    if m:
+        return f"addendum {int(m.group(1))}"
+    if re.fullmatch(r"[0-9a-fA-F]{7,40}", t):
+        return t.lower()
+    return None
+
+
+def pool_refusal(*, cluster: str, ruling, quote: str, by: str, on: str, why: str, actor: Optional[str],
+                 known: Optional[Iterable[str]], standing: Optional[dict], want: str) -> Optional[str]:
+    """Pure (CL-911): why a `pooled` (`want="pooled"`) or `unpooled` row may not be written, or None. `actor`
+    is the OBSERVED Claude Code session running the act (None from Hussain's own terminal); `known` the board's
+    cluster keys (None: not checked); `standing` the cluster's standing `pooled` event or None."""
+    if actor is not None and actor != POOL_WRITER:
+        return (f"a pooling is recorded by {POOL_WRITER} alone, on Hussain's word (CL-911); this act runs in "
+                f"the session named {actor!r}: send it the ruling")
+    if not (str(cluster).strip() and by and on and str(why).strip()):
+        return "a pooling names the cluster, who records it, the date and a reason"
+    if ruling_ref(ruling) is None:
+        return ("--ruling names where his word is on the record: `addendum N`, or the commit of the dated "
+                f"ledger note; got {ruling!r}")
+    if not str(quote or "").strip():
+        return "--quote carries Hussain's word VERBATIM"
+    if known is not None and cluster not in set(known):
+        return f"no cluster {cluster!r} on the board (tools/fold_clusters.py)"
+    if want == "pooled" and standing is not None:
+        return (f"{cluster} is already POOLED ({standing.get('ruling')}, {standing.get('on')}): "
+                "nothing to record")
+    if want == "unpooled" and standing is None:
+        return f"{cluster} is not pooled: nothing to end"
+    return None
+
+
+def _pool_event(want: str, cluster: str, *, ruling, quote: str, by: str, on: str, why: str,
+                actor: Optional[str], known: Optional[Iterable[str]], root=None) -> dict:
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        why_not = pool_refusal(cluster=cluster, ruling=ruling, quote=quote, by=by, on=on, why=why,
+                               actor=actor, known=known, standing=fold_pooled(_rows(p)).get(cluster),
+                               want=want)
+        if why_not:
+            raise AssignmentRefused(why_not)
+        return _append(root, {"event": want, "cluster": cluster, "ruling": ruling_ref(ruling),
+                              "quote": str(quote).strip(), "by": by, "on": on, "why": why})
+
+
+def pool(cluster: str, *, ruling, quote: str, by: str, on: str, why: str, actor: Optional[str],
+         known: Optional[Iterable[str]] = None, root=None) -> dict:
+    """`pooled` (CL-911): record that Hussain took `cluster` out of the hand. It does NOT end an open hand:
+    `release` does, and may come after, so there is no moment at which the cluster is free and unpooled."""
+    return _pool_event("pooled", cluster, ruling=ruling, quote=quote, by=by, on=on, why=why, actor=actor,
+                       known=known, root=root)
+
+
+def unpool(cluster: str, *, ruling, quote: str, by: str, on: str, why: str, actor: Optional[str],
+           known: Optional[Iterable[str]] = None, root=None) -> dict:
+    """`unpooled` (CL-911): his word that the cluster may be handed again. It hands nothing."""
+    return _pool_event("unpooled", cluster, ruling=ruling, quote=quote, by=by, on=on, why=why, actor=actor,
+                       known=known, root=root)
 
 
 def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:

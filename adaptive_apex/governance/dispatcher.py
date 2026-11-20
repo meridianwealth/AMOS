@@ -44,8 +44,15 @@ session already on its next cluster stays on its start text
 
 What it does NOT do, stated: it never writes the claims ledger (the session
 claims at build start), never decides a conflict, never hands a cluster that
-is OPEN to anyone, never folds anything (stage c, "the close does the fold",
-is not built), and never forecasts touch sets (stage d).
+is OPEN to anyone, never hands a cluster POOLED by his ruling (CL-911: the
+board's `pooled` event, `assignments.fold_pooled`), never folds anything
+(stage c, "the close does the fold", is not built), and never forecasts
+touch sets (stage d).
+
+CL-897: the start text is RE-READ, not replayed. `start_lines` reads each hold
+a hand row was written with against the board, the close queue and the ruled
+record as they stand now (`hold_reading`), and a hand whose own close is
+already submitted is no longer printed as a cluster to begin.
 
 Determinism: no clock is read in here; every date is a parameter.
 """
@@ -391,7 +398,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               tiers: Optional[Dict[str, int]] = None, alone: Iterable[str] = (),
               building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None,
               deferred: Optional[Dict[str, List[str]]] = None, trading=None,
-              researched: Optional[Dict[str, List[str]]] = None) -> Pick:
+              researched: Optional[Dict[str, List[str]]] = None,
+              pooled: Optional[Dict[str, str]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -429,17 +437,26 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     the ALONE hand closes, where a ruling-blocked one stops at station 3; and its why names the ALONE cluster.
 
     OUTSIDE (CL-751): every READY cluster outside the batch, not held, not finished, is named on `Pick.outside`
-    in build order, and in the why when nothing is handed. Named, never handed (R-CL658-1, ratified)."""
+    in build order, and in the why when nothing is handed. Named, never handed (R-CL658-1, ratified).
+
+    POOLED (F160 / CL-911): a cluster in `pooled` (key -> where his word is on the record, from the board's
+    `pooled` event, `assignments.fold_pooled`) is one HUSSAIN took out of the hand. It is skipped for build AND
+    for research, held or not, in the batch or outside it, until an `unpooled` event ends it: a release is not a
+    pooling and a pooling is not a release. While it is pooled it holds nothing else back either: a pooled ALONE
+    cluster whose last hand is still OPEN (its release owed) is not read as building. When nothing is left to
+    hand, the why names the pooled clusters, so the occasion he pooled them for is in front of the coordinator.
+    None (a caller with no board) pools nothing."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
     alone, building = set(alone), set(building)
     deferred = dict(deferred or {})
     researched = dict(researched or {})
+    pooled = dict(pooled or {})
     in_batch = set(batch.clusters)
     outside = [k for w in waves for k in w
                if k not in in_batch and k not in held and k not in finished and k not in deferred
-               and k not in blocked]
+               and k not in blocked and k not in pooled]
     gate = {} if tiers is None else dict(gate if gate is not None else {3: (1, 2)})
     tiers = tiers or {}
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
@@ -451,6 +468,11 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
             skipped.append((key, "not on the board"))
         elif key in finished:
             skipped.append((key, "done"))
+        elif key in pooled:                             # CL-911: before `held`, so a hand still OPEN is named
+            skipped.append((key, f"POOLED by his ruling ({pooled[key]}): never handed by the dispatcher, "
+                                 f"{BATCH_WRITER} hands it after an `unpool` with his word (CL-911)"
+                                 + (f"; its hand is still OPEN to {held[key]} and its release is owed"
+                                    if key in held else "")))
         elif key in held:
             skipped.append((key, f"OPEN to {held[key]}"))
         elif key in deferred:
@@ -466,7 +488,7 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         else:
             skipped.append((key, "not in the build waves (no open row)"))
     held_back: Dict[str, List[str]] = {}
-    alone_building = sorted(k for k in building if k in alone)
+    alone_building = sorted(k for k in building if k in alone and k not in pooled)   # CL-911
     # THE TIER ORDER IS A PRIORITY, NOT A BLOCK - RULED by Hussain 2026-11-12 (dated note under addendum 1169):
     # "it shouldnt block tier 3 till tier 1 and 2 are built ... tier 3 doesnt have to wait for 1 and 2 to finish
     # building but tier 1 and 2 should be delegated first". Every approved tier-1/2 cluster free to hand goes before
@@ -504,10 +526,13 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                     why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
                         f"{', '.join(blocked[key])}" + trading_why(key))
     n_res = sum(1 for k in batch.clusters if k in researched and k in blocked and k in known
-                and k not in finished and k not in held and k not in deferred)
+                and k not in finished and k not in held and k not in deferred and k not in pooled)
+    left = [k for k in batch.clusters if k in pooled and k in known and k not in finished]   # CL-911
     return Pick(None, skipped=skipped, outside=outside,
                 why=f"batch {batch.batch_id} has nothing left to hand"
                     + (f"; {n_res} ruling-blocked cluster(s) researched and waiting only on rulings" if n_res else "")
+                    + (f"; POOLED by his ruling and waiting on his word, for {BATCH_WRITER} to put to him: "
+                       f"{', '.join(left)}" if left else "")
                     + (f"; READY OUTSIDE the batch, never handed (R-CL658-1, ratified), for amos-assistant to put "
                        f"to Hussain: {', '.join(outside)}" if outside else ""))
 
@@ -585,25 +610,137 @@ def dispatched_hands(events: Iterable[dict], session: str) -> List[dict]:
     return out
 
 
+#: CL-897: the words a hand row's `why` names its ALONE holder with (`pick_next`'s build-order hold).
+_ALONE_HOLDER = r"([A-Za-z0-9-]+(?:, [A-Za-z0-9-]+)*) is ALONE and building"
+#: CL-897: the tier gate's hold was written with the RULING words before CL-681, and the gate itself was made a
+#: priority, not a block, by Hussain on 2026-11-12 (dated note under addendum 1169): no such hold stands.
+TIER_GATE_WORDS = "by the tier gate"
+
+
+def hold_reading(row: dict, state: dict, jobs: dict, ruled: Dict[str, dict]) -> Tuple[str, str]:
+    """Pure (CL-897). (the hold words that STAND now, a note saying what was re-read) for a `handed` row.
+
+    The row's `why` is what was true at the hand. Read against the record as it stands:
+      * a BUILD-ORDER hold names the ALONE cluster(s) that were building; it stands while any of them is still
+        `building` (an OPEN hand with no close of its own submitted), and is RELEASED when none is;
+      * a hold by the TIER GATE never stands: the gate was made a priority (2026-11-12);
+      * a RULING hold names its rows; it is released when the board carries a `ruled` event, dated on or after
+        the hand, for every one of them (`assignments.fold_ruled`, the assistant's record of his ruling);
+      * a hold that names nothing readable stands as written, and the note says it was not re-read.
+    Released is a reading for the session's first minute, never the grant: the claim taken at build start
+    (`fold_claims.decide`, with the rulings queue) is still what decides."""
+    import re
+    from adaptive_apex.governance import assignments as AS
+    why = row.get("why") or ""
+    if ORDER_HOLD in why:
+        m = re.search(_ALONE_HOLDER, why)
+        if m is None:
+            return ORDER_HOLD, "the hold is as written at the hand: it names no holder to read again"
+        names = m.group(1).split(", ")
+        live = [k for k in names if k in building(state, jobs)]
+        if live:
+            return ORDER_HOLD, f"read now: {', '.join(live)} is ALONE and still building"
+        return "", (f"the build-order hold written at the hand NO LONGER STANDS: {', '.join(names)} is not "
+                    "building now (released, closed or its close submitted), so this hand may be BUILT")
+    if RESEARCH_ONLY in why:
+        m = re.search(re.escape(RESEARCH_ONLY) + r" by ([^;]+)", why)
+        by = m.group(1) if m else ""
+        if TIER_GATE_WORDS in "by " + by:
+            return "", ("the tier-gate hold written at the hand NO LONGER STANDS: the tier order is a priority, "
+                        "not a block (Hussain 2026-11-12, dated note under addendum 1169)")
+        rows = re.findall(r"CL-\d+", by)
+        if not rows:
+            return RESEARCH_ONLY, "the hold is as written at the hand: it names no row to read again"
+        on = row.get("on") or ""
+        done = {r: ruled[AS._norm(r)] for r in rows
+                if AS._norm(r) in ruled and (ruled[AS._norm(r)].get("on") or "") >= on}
+        if len(done) == len(rows):
+            return "", ("the ruling hold written at the hand NO LONGER STANDS on the board's record: "
+                        + ", ".join(f"{r} RULED (addendum {e.get('addendum')}, {e.get('on')})"
+                                    for r, e in done.items())
+                        + "; the claim at build start reads the rulings queue itself")
+        return RESEARCH_ONLY, "read now: no ruling on the board's record for " + ", ".join(
+            r for r in rows if r not in done)
+    return "", ""
+
+
+def close_standing(a, hist, jobs: dict):
+    """Pure (CL-897). (the close that hands OPEN hand `a` back, rows added after its submit day, rows added ON
+    its submit day), or (None, [], []) when `hand_busy` reads the hand as still the session's work.
+
+    The board's rows carry a date and no time (`closes_of`), so a row added on the submit's own day cannot be
+    ordered against the submit: it is returned apart, and the caller says so, never guesses."""
+    from adaptive_apex.governance import close_queue as CQ
+    if hand_busy(a, hist, jobs) is not None:
+        return None, [], []
+    mine, _unplaced = closes_of(a, jobs, hist)
+    active = [j for j in mine if j.state in CQ.ACTIVE]
+    j = (max(active, key=lambda x: x.submitted or "") if active
+         else max(mine, key=lambda x: x.submitted or "", default=None))
+    if j is None:
+        return None, [], []
+    day = (j.submitted or "")[:10]
+    keep = set(a.all_rows)
+    later, same = [], []
+    for e in a.events:
+        if e.get("event") != "row_added" or e.get("row") not in keep:
+            continue
+        (later if (e.get("on") or "") > day else same if (e.get("on") or "") == day else []).append(e["row"])
+    return j, list(dict.fromkeys(later)), list(dict.fromkeys(same))
+
+
 def start_lines(events: Iterable[dict], session: Optional[str],
-                batch_rows: Iterable[dict] = ()) -> List[str]:
-    """`YOUR NEXT CLUSTER` lines for every dispatched OPEN hand of `session`,
+                batch_rows: Iterable[dict] = (), jobs: Optional[dict] = None) -> List[str]:
+    """`YOUR NEXT CLUSTER` lines for the dispatched OPEN hands of `session`,
     else nothing: a session typed its hand in by the assistant reads its hands
-    on the OPEN HANDS line, as before. Clauses, not commands (addendum 940)."""
+    on the OPEN HANDS line, as before. Clauses, not commands (addendum 940).
+
+    CL-897: with `jobs` (`close_queue.fold`'s, which both callers give), the lines are READ NOW:
+      * a hand whose own close is QUEUED, RUNNING or CLOSED is not a cluster to begin; all of them go on ONE
+        closing line, unless a row joined the hand after the submit, when the hand is printed with those rows;
+      * the hold words are `hold_reading`'s, not the hand row's: a hold that no longer stands is said to be
+        released, with what was read.
+    Without `jobs` (the queue could not be read) every dispatched hand is printed with the words it was handed
+    with, as before CL-897: unread is never read as released."""
     if not session:
         return []
+    from adaptive_apex.governance import assignments as AS
     live = batches(batch_rows)
-    out = []
-    for row in dispatched_hands(events, session):
+    evs = list(events)
+    state = AS.fold(evs) if jobs is not None else {}
+    ruled = AS.fold_ruled(evs) if jobs is not None else {}
+    out, submitted = [], []
+    for row in dispatched_hands(evs, session):
         why = row.get("why") or ""
         bid = why.split(DISPATCH_TAG, 1)[1].strip().split(",")[0].strip() if DISPATCH_TAG in why else ""
         b = live.get(bid)
         word = f' (Hussain, {b.on}: "{b.quote}")' if b else ""
-        out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(row.get('rows') or []) or 'none open'}"
+        rows, tail = list(row.get("rows") or []), ""
+        if jobs is None:
+            hold = next((f"; {w}; {CARRY_WORDS}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
+        else:
+            hist = state.get(row["cluster"]) or []
+            j, later, same = close_standing(hist[-1], hist, jobs) if hist else (None, [], [])
+            if j is not None and not later and not same:
+                submitted.append(f"{row['cluster']} ({j.id} {j.outcome or j.state})")
+                continue
+            if j is not None:
+                rows = later + same
+                tail = (f"; its close {j.id} is {j.outcome or j.state}, and rows joined the hand "
+                        + (f"after that submit: {', '.join(later)}" if later else "")
+                        + (" and " if later and same else "")
+                        + (f"on the submit's own day, which the board (a date, no time) cannot order: "
+                           f"{', '.join(same)}" if same else ""))
+            words, note = hold_reading(row, state, jobs, ruled)
+            hold = (f"; {words}; {CARRY_WORDS}" if words else "") + (f"; {note}" if note else "")
+        out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(rows) or 'none open'}"
                    f", dispatched {row.get('on')} {DISPATCH_TAG} {bid}{word}"
-                   + next((f"; {w}; {CARRY_WORDS}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
+                   + hold + tail
                    + f"; tree {row.get('tree') or 'NOT RECORDED'}. It begins with the /build-method skill; "
                      "the claim taken at build start decides any wait, and research runs while it waits.")
+    if submitted:
+        out.append("CLOSE SUBMITTED, nothing to begin there (OPEN on the board until the close finishes; a red "
+                   "comes back as RED BACK): " + ", ".join(submitted))
     return out
 
 
@@ -710,6 +847,8 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Read
             deferred = {}
             unread.append(f"the deferred rulings ({type(exc).__name__}: {exc}): a deferred cluster may be handed")
     held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
+    # CL-911: the clusters his ruling took out of the hand, read from the same board rows as `held`
+    pooled = {k: f"{e.get('ruling')}, {e.get('on')}" for k, e in AS.fold_pooled(events).items()}
     table = {c.key: c for c in fc.CLUSTERS}
     # F168 / CL-683 (R-CL683-1): the constraint and the floor, read from the weekly trading record; none yet, the
     # present order stands (its part 4), and an unreadable record is named and leaves the order as it was
@@ -743,7 +882,7 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Read
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
-                     deferred=deferred, trading=trading, researched=researched)
+                     deferred=deferred, trading=trading, researched=researched, pooled=pooled)
     out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note)
     if pick.cluster:
         c = table[pick.cluster]

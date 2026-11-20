@@ -140,8 +140,14 @@ def dispatch_block(root=None, session=None) -> str:
         from adaptive_apex.governance import dispatcher as DSP
         from adaptive_apex.governance.live_root import live_root
         session = session or _session_name()
+        live = live_root(root)
+        try:        # CL-897: the close queue, so the lines are read NOW; unreadable, they print as handed
+            from adaptive_apex.governance import close_queue as CQ
+            jobs = CQ.fold(CQ.read(CQ.record_path(live)))
+        except Exception:  # noqa: BLE001 - start_lines then prints every hand with its stored words
+            jobs = None
         lines = DSP.start_lines(AS._rows(AS.ledger_path()), session,
-                                DSP.read_rows(DSP.batch_path(live_root(root))))
+                                DSP.read_rows(DSP.batch_path(live)), jobs=jobs)
     except Exception as e:  # noqa: BLE001 - the method above stands; this is named, never silent
         return f"\n=== YOUR NEXT CLUSTER — could not read the dispatcher ({type(e).__name__}: {e}) ===\n"
     if not lines:
