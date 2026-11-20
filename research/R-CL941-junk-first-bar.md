@@ -135,3 +135,75 @@ Two rules were run over the first bars:
   * whether a forward-pool strategy is held (O5).
 * Step 2 reads the sources on listing-day prices and on edge-of-series
   cleaning.
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+**How the sources were read.**
+* A research leg (session A2's `research-leg` agent) fetched them on
+  2026-11-20.
+* Session A2 then checked every quote below against the saved PDF's own
+  text (pypdf, letters and digits compared). The page given is the PDF's
+  page. A quote that did not match was dropped.
+* Grades are on addendum 411's scale.
+
+| # | Source (URL read) | Grade | Finding, verbatim, and where | Scope: what it does NOT cover |
+|---|---|---|---|---|
+| 1 | Ritter & Welch, "A Review of IPO Activity, Pricing, and Allocations", NBER WP 8805 (2002; J. Finance 57(4)). nber.org/papers/w8805.pdf | A (peer-reviewed; the underpricing it reviews is measured across many samples) | **Argues against dropping a first close:** *"At the end of the first day of trading, their shares traded on average at 18.8 percent above the price at which the company sold them"* (p.3). The convention: first-day return *"is measured from the offer price to the first CRSP-listed closing price"*, and buy-and-hold returns *"are calculated from the first closing market price to the earlier of the 3-year anniversary price"* (Table 1 note, p.5). The base rate of a large first day: *"From 1980-1994, only 15 out of 3,614 IPOs doubled in value on their first day of trading"*. But *"In the internet bubble years of 1999-2000, 182 out of 803 offerings doubled in price on the first day"* (p.11). | US IPOs 1980-2001, offer price to first close. That leg is not in a vendor's daily series, whose bar 0 already IS a first close. It has no evidence on a first close followed by a 15-fold reversal the next day. ADRs (TSM) and crypto are excluded. |
+| 2 | Arnott, Harvey & Markowitz, "A Backtesting Protocol in the Era of Machine Learning", SSRN 3275654 (2018; J. Financial Data Science 1(1), 2019). Read from a third-party mirror of the SSRN preprint (smallake.kr), since researchaffiliates.com returned 403 | B (a protocol from experience, no measurement; Research Affiliates sells index and smart-beta licensing) | *"Ideally, a solid economic case should be made for exclusion"*, *"before the model is estimated. In general, no influential observations should be deleted"*. And: *"Assuming the observation is based on valid data, the model should explain all data, not just a select number of observations"* (item 3(d), p.11). *"The training sample needs to be justified in advance. The sample should never change after the research begins"* (item 3(a), p.10). | No figures and no threshold. Not about listing days or vendor errors. Its ban on deletion is conditional on the data being VALID. |
+| 3 | Rossi, "U.K. cross-sectional equity data: do not trust the dataset! The case for robust investability filters", MPRA 38303 (2011, unrefereed). mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf | C (measured but unrefereed, and sells nothing, so B does not fit. The estate's record grades it C in R-CL243 and B in R-CL308; that disagreement stays open) | Its own finding, on Datastream: *"where at times spurious zeros were added (or missed) to the figures; gaps in the volume series; incorrect start and end dates"* (p.11). Second-hand, of Ince & Porter (2006): *"They document several issues with total returns calculation, with the time markers for beginning and ending points of price data"* (p.11), and others *"implementing a filter for return reversals that could be caused by incorrect stock prices, combining a 300% limit with a reversal alert"* (p.10). And: *"Unfortunately, we show that this likely to be impossible unless one can avail of a second data source to cross-check Datastream information"* (p.5). | Datastream UK, monthly, 1990-2009. Not EODHD, not daily, not crypto. Its figures for others' screens are second-hand. Under the scale it shapes nothing and is cited only as a pointer. |
+
+**NOT USED (no verifiable full text this run; nothing is leaned on):**
+* Ince & Porter (2006), J. Financial Research: abstract only, since Wiley
+  returned 403. Their screen's wording and thresholds were NOT read.
+* Barndorff-Nielsen, Hansen, Lunde & Shephard (2009), "trades and quotes":
+  not reachable. The 2007 Econometrica working paper the leg read instead
+  did not match its quotes in the PDF's text layer, so it is dropped.
+* The R package highfrequency's `rmOutliersQuotes` page: there is no saved
+  copy to check, and its text was joined from fragments.
+* Ritter (1991), Loughran & Ritter (1995) and the CRSP documentation:
+  paywalled or 404.
+* No source on crypto listing days was found.
+
+**THE SOURCE THAT ARGUES THE OTHER WAY: source 1.** Large first days are
+real: 18.8% on average, and in 1999-2000, 182 of 803 IPOs doubled. The
+standard convention starts buy-and-hold FROM the first close, so dropping
+first closes (O3) departs from the literature's own practice.
+
+**What the sources say at each break of step 1:**
+
+* **O1, status quo.** Source 1 is also the evidence that CHRW's bar is not a
+  real first close.
+  * Outside the bubble, only 15 of 3,614 IPOs even doubled on their first
+    day.
+  * CHRW's first close sits about 20 times its offer price. That is derived
+    from step 1's figures with an offer of about $18, the price the leg
+    reports, which is not sourced here.
+  * It is then followed by a 15.8-fold fall the next day.
+  * Source 2's ban on deletion applies to *"valid data"*, which this is not.
+  * Source 3 (C) points the same way: start dates are where vendor errors
+    cluster.
+* **O2 and O5, a rule with thresholds.**
+  * Source 2 (B) shapes the form: the case for exclusion must be made
+    BEFORE the model reads the data. So the rule must be written and
+    pre-registered first, and each exclusion recorded.
+  * Source 1 bounds the threshold. A first-day DOUBLING, offer to close, is
+    rare but real (bubble years: 182 of 803).
+  * SCAN reads close to close, bar 0 to bar 1, which is the day AFTER the
+    listing day. A day-2 move of 2x is rarer than a day-1 doubling, but
+    source 1 does not measure it.
+  * EXPE's 2.01 sits on SCAN's bar. Step 4 measures the false drops on our
+    own real first days.
+* **O3, drop every first bar.** Source 1 argues against it directly, and
+  source 2 item 3(a) too: the sample *"should never change after the
+  research begins"*, and 433 series' samples would change for a defect on a
+  handful.
+* **O4, the policy's band run one-sided.** No usable source (see NOT USED).
+  The estate's own policy says a one-sided window cannot tell a spike from a
+  jump, and step 1 found it flags 28 first days, among them ETH's and ETC's.
+* **O6, the comparator from WARMUP.** Source 2 item 3(a) argues against
+  changing the window after rows have been judged, and it is §51's route.
+* **O5's second source.** Source 3 (C) is the only one that names a second
+  source as the remedy. The tree holds no second source for these prints, so
+  O5 has no way out.
