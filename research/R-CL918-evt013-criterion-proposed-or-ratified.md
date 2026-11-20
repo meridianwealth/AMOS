@@ -6,7 +6,7 @@ Research only until ruled. Logged by A8 while binding R-COV-12's 0.10 in
 strict order, one commit each. **This commit is STEP 1 only**: every option
 broken alone, on our own stores. No recommendation is made here.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4)
 
@@ -195,3 +195,155 @@ three states.
   between calls, and a different cadence gives different counts.
 - No emitted EVT-013 event exists in any store; every figure here is the
   criterion applied after the fact by the measurement script.
+
+## STEP 2 — research at each break
+
+Added 2026-11-20, its own commit. Two legs: more measurement on our store at
+break A1 and A2, and outside sources. No recommendation yet.
+
+### 2.1 Our store, at breaks A1 and A2
+
+`research/measure_cl918_noise.py` (read-only, no random draw), output
+`artifacts/measure_cl918_noise.json`, same store, run 2026-11-20. Derived
+from data.
+
+**The same bar, called by two versions.** The market did not move between the
+two calls, so the distance is what the estimator's own definition contributes.
+This is a proxy for estimator noise, not a measurement of it: a version change
+is deliberate.
+
+| Pair of versions, same bar | Bars | Median | 90th pct | 99th pct | At or over 0.10 | Label differs |
+|---|---|---|---|---|---|---|
+| CROSS-2: PANEL-I1 against PANEL-I2 (inputs changed only) | 1,303 | 0.0012 | 0.053 | 0.390 | 95 (7.3%) | 18 |
+| PANEL-I1: unversioned against CROSS-2 (estimator changed) | 1,302 | 0.122 | 0.311 | 0.462 | 833 (64%) | 177 |
+
+So a change of panel definition alone, under one estimator, moves one bar's
+distribution past 0.10 on 95 bars. The docstring's "estimator jitter ...
+cannot reach it" does not hold for that kind of movement.
+
+**Fires that are undone.** On CROSS-2 / PANEL-I2, 84 of the 370 fires (22.7%)
+are followed by a bar that is back within 0.10 of the bar before the fire. The
+370 fires form 185 runs of consecutive firing days; 89 runs are a single day.
+
+### 2.2 Outside sources, graded
+
+Read in full text by this session from the saved PDFs (text extracted with
+pdftotext) unless marked. A research leg found the sources; it could not
+open PDFs, so what it reported from web pages is marked "via the leg" and
+its quotes are short extracts.
+
+| # | Source | Read | Grade | Why that grade |
+|---|---|---|---|---|
+| 1 | Bulla, Mergner, Bulla, Sesboüé, Chesneau, "Markov-switching Asset Allocation: Do Profitable Strategies Exist?", MPRA Paper 21154 (2010; later Journal of Asset Management 12, 2011) | full text, this session | B | Peer-reviewed in its journal form, not replicated that I found. The authors sell nothing I could identify. Five indices, one filter setting |
+| 2 | Ang and Timmermann, "Regime Changes and Financial Markets", NBER Working Paper 17182 (2011; later Annual Review of Financial Economics 2012) | sections 3 to 4 in full text, this session | B | A survey by two academics. Its illustration is a simulated path, not a measurement |
+| 3 | Kuhn, Mandjes, Taimre, "Practical Aspects of False Alarm Control for Change Point Detection: Beyond Average Run Length", Methodology and Computing in Applied Probability 21 (2019) | abstract and introduction in full text, this session | B | Peer-reviewed theory. Not an empirical result, so "replicated" does not apply |
+| 4 | Polunchenko and Tartakovsky, "State-of-the-Art in Sequential Change-Point Detection" (arXiv 1109.2938) | via the leg, web page, first 100k characters | B | Peer-reviewed review of theorems |
+| 5 | NIST/SEMATECH e-Handbook of Statistical Methods, section 6.3.2 | via the leg, web page | B | Government handbook, standard normal-theory figures |
+| 6 | Shu, Yu, Mulvey, "Regime-Aware Asset Allocation: a Statistical Jump Model Approach" (arXiv 2402.05272) | via the leg, web page | B | Preprint, one split. The authors propose the competing method (the jump model); that is their interest |
+| 7 | Hamilton, the Econbrowser Recession Indicator Index, his own description | via the leg, web page | B | Practitioner rule, self-published, a public real-time record. He sells nothing |
+| 8 | Poenaru-Olaru, Cruz, van Deursen, Rellermeyer, "Are Concept Drift Detectors Reliable Alarming Systems?" (arXiv 2211.13098) | via the leg, web page | B | Empirical comparison, not replicated |
+| 9 | Wheeler, "Why Three-Sigma Limits?" (Quality Digest, 1996) | via the leg, web page | C | Argument without measurement. He sells SPC books and training |
+
+No source is graded A. NOT USED, because not read in full text: Basseville and
+Nikiforov (1993), Lorden (1971), Page (1954), Hamilton (1989), Nystrup et al.
+(2015, 2020), Canonne's note on total variation, Lu et al.'s concept-drift
+review.
+
+### 2.3 What the sources say at each break
+
+**At A1 (the reason given for 0.10 is a false-alarm claim nobody measured).**
+
+- Source 3, abstract: "It is desirable to choose the threshold such that the
+  number of false alarms is kept to a specified level."
+- Source 4, via the leg: "the detection threshold should be set so as to
+  guarantee that the PFA is exactly equal to the selected level", which it
+  adds is "rarely possible".
+- Source 2, section 3: "The updated regime probabilities track the underlying
+  regime quite accurately, but at times miss an important regime change (as in
+  the case of the third regime change) and at other times issue false alarms.
+  This emphasizes the difficulty associated with real-time tracking of the
+  underlying regime."
+- Scope: sources 3 and 4 are about a statistic that accumulates evidence, with
+  known before and after distributions. Our rule compares two successive
+  model outputs and has no memory. Source 2's path is simulated, two states.
+- What they do not show: that 0.10 is wrong, or what false-alarm rate it
+  gives. No source gives the day-to-day movement of regime probabilities when
+  the regime has not changed. That number has to come from us.
+
+**At A2 (the event fires on 27.8% of days; 22.7% of fires are undone).**
+
+- Source 1, section 1: "an important point with regard to the practical
+  applicability of regime-switching models is the number of state changes,
+  because frequent rebalancing of the portfolio is likely to eat up much of
+  the potential excess returns".
+- Source 1, section 3.2: "the sequence of predicted states is smoothed to
+  further reduce the number of state shifts and thus transaction costs. Many
+  alternative filtering procedures exist, but here we apply a simple median
+  filter of lag k." Its Table 4, k = 6: DAX 188 changes before and 84 after,
+  DJIA 190 and 60, NASDAQ 100 59 and 31, Nikkei 225 207 and 89, S&P 500 134
+  and 46. "The number of state changes reduces by about 50-65%".
+- Source 1 on how k was set: "A too high value delays the reaction to regime
+  changes too much, whereas a too low value increases the number of
+  transactions and therefore produces costs. The choice of six trading days
+  produces good results for all indices, although further numerical
+  optimization of k per index would improve the results. However, the primary
+  goal is to develop a simple and robust strategy which simultaneously works
+  for all markets".
+- Source 6, via the leg: "HMM exhibits a notable frequency of regime shifts,
+  totaling 115 times compared to JM's 14." Its remedy's constant is tuned on a
+  validation period.
+- Source 7, via the leg: a two-sided band. "When the index rises above 67%, we
+  declare the economy to have been in a recession the preceding quarter", and
+  the call "remains in effect until the index falls below 33%".
+- Scope: all are two-state, one series, and act on a label or one probability.
+  None uses a distance between distributions.
+- Bearing: the known remedy for short-lived changes is persistence. EVT-013
+  already has one: `detect`'s `observations` window and
+  `MIN_SUPPORTING_OBSERVATIONS = 2` (2026-08-21). It is off unless a caller
+  passes the window, and the measurement above passed none.
+
+**At B1 and B3 (the data names no threshold; a fitted one is hindsight).**
+
+- Source 1 chose one constant for all markets and declined to optimise it per
+  index, for robustness. That argues for a simple fixed constant.
+- Source 6 tunes its constant on a validation period. That argues for
+  deriving it.
+- Source 3: the usual criterion for a derived threshold, the average run
+  length, "does not in general allow one to control the number of false alarms
+  at every particular time instance", and "The ARL criterion is, however, not
+  always informative". Deriving is not a settled recipe either.
+
+**At A3 (the support-set limb never fires).** No source found addresses a
+support-set trigger. On our store every call has three states, and ARCH-06
+§21 caps the support at three, so the limb can only fire when a state's mass
+is exactly zero.
+
+**At C (the wording of a ruling).** This is the estate's own record and no
+outside source bears on it. The evidence is in the Differential above.
+
+### 2.4 The source that argues the other way
+
+- Source 9 (grade C): "Three-sigma limits filter out nearly all probable noise
+  and isolate the potential signals." A fixed constant, defended without a
+  false-alarm calculation. Its limit: three sigma is a multiple of the
+  process's own measured spread. A raw 0.10 is not, unless the spread is known.
+- Source 7 (grade B): fixed cuts of 67 and 33 on one probability, no distance
+  between distributions, run in public for years and called by its author "a
+  historically reliable indicator".
+- Source 8 (grade B), against distance triggers as alarms: "One major
+  limitation of these detectors was the high false positive rate." Scope:
+  machine-learning feature drift, not regime probabilities.
+- Source 1's own choice, above: one simple constant for all markets.
+
+### 2.5 Where step 2 leaves each option
+
+- **A.** The floor's logic stands and fixed constants have respectable
+  company. But the stated reason for 0.10, out of reach of estimator noise,
+  is contradicted on our store in one measured case (95 bars) and supported
+  by no source. The event as built fires often and is often undone; the
+  literature's answer to that is persistence, which the detector has and no
+  caller uses.
+- **B.** No source supplies the number. A derivation needs our own
+  measurement of movement under an unchanged regime, which does not exist,
+  and the usual derivation criterion is itself contested.
+- **C.** Unchanged by outside research.

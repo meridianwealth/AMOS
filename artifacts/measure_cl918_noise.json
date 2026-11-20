@@ -1,0 +1,77 @@
+{
+ "store": "data/loop_state/cross_asset_regime_calls.jsonl",
+ "threshold": 0.1,
+ "same_bar_across_versions": {
+  "CROSS-2|PANEL-I1 vs CROSS-2|PANEL-I2": {
+   "bars": 1303,
+   "tv_p50": 0.001241957828434236,
+   "tv_p90": 0.052924809834092555,
+   "tv_p99": 0.38967535317417895,
+   "tv_max": 0.8224022848495203,
+   "at_or_over_threshold": 95,
+   "label_differs": 18
+  },
+  "CROSS-2|PANEL-I1 vs unversioned|PANEL-I1": {
+   "bars": 1302,
+   "tv_p50": 0.12223539089459555,
+   "tv_p90": 0.31092905738613674,
+   "tv_p99": 0.4621432319150425,
+   "tv_max": 0.548375420704274,
+   "at_or_over_threshold": 833,
+   "label_differs": 177
+  },
+  "CROSS-2|PANEL-I1 vs unversioned|unversioned": {
+   "bars": 1270,
+   "tv_p50": 0.4893599606350518,
+   "tv_p90": 0.8944831333949563,
+   "tv_p99": 0.9967092887051432,
+   "tv_max": 0.996791467640868,
+   "at_or_over_threshold": 1198,
+   "label_differs": 777
+  },
+  "CROSS-2|PANEL-I2 vs unversioned|PANEL-I1": {
+   "bars": 1302,
+   "tv_p50": 0.12304013518475297,
+   "tv_p90": 0.3210981826822356,
+   "tv_p99": 0.4885300488038766,
+   "tv_max": 0.715594059071513,
+   "at_or_over_threshold": 810,
+   "label_differs": 181
+  },
+  "CROSS-2|PANEL-I2 vs unversioned|unversioned": {
+   "bars": 1270,
+   "tv_p50": 0.485145222261102,
+   "tv_p90": 0.8688761420228048,
+   "tv_p99": 0.9948336479482442,
+   "tv_max": 0.9965844568220723,
+   "at_or_over_threshold": 1197,
+   "label_differs": 773
+  },
+  "unversioned|PANEL-I1 vs unversioned|unversioned": {
+   "bars": 1270,
+   "tv_p50": 0.43650565305706074,
+   "tv_p90": 0.801181867156864,
+   "tv_p99": 0.9346612290486793,
+   "tv_max": 0.9752501383769276,
+   "at_or_over_threshold": 1239,
+   "label_differs": 753
+  }
+ },
+ "current_version": {
+  "fires": 370,
+  "fires_undone_next_bar": 84,
+  "note": "undone = the bar after the fire is back within the threshold of the bar before it",
+  "consecutive_fire_runs": {
+   "1": 89,
+   "2": 52,
+   "3": 22,
+   "4": 13,
+   "5": 3,
+   "6": 3,
+   "7": 1,
+   "9": 1,
+   "10": 1
+  },
+  "fire_episodes": 185
+ }
+}
