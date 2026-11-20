@@ -111373,3 +111373,71 @@ FILES. `tools/register_order.py`, `tests/test_register_order_cycles.py`, `script
 *Dated note, 2026-11-20, close (session A1, worktree wt-A1), under addendum 1407:* R-CL902-1 is BUILT as a PROVISIONAL at 620e6303 under ledger 0766b79b's direction, and the hand-off goes to amos-assistant with the ask text. CL-902's rows were folded at fa9d52ad, and this build adds no row. What this cluster leaves, and who owns it:
 
 LEFTOVERS: R-CL902-1 option ii, that --check exits only on a stale column and prints a declared cycle, is built provisionally and waits on Hussain's review through amos-assistant; to reverse it, restore the cycle clause in check_column and the two pins — `RULING CL-902`
+
+## Addendum 1408 — F247 / CL-921, CL-930, CL-947 BUILT: the claim route refuses what its ruling check cannot read, serves its waits, and admits a PROVISIONAL build of a ruling-held cluster only on a READY four-step note, outside the three kinds Hussain kept; the dispatcher hands such a cluster (session A4, worktree wt-A4, 2026-11-20)
+
+**Asked for.** F247-CLAIM-RULING-CHECK-NEW-CLUSTER, rows CL-921 and CL-930, dispatched from batch B-9 (Hussain, 2026-11-20: *"2. update it because we've got 25 clusters opened up now"*). CL-947 was logged by A4 through the door (vault 799b912, door lines 984423df) to carry Hussain's direction of the same day, ledger note 0766b79b: *"the ones waiting on a ruling by me. they should get built on with provisional rulings using four step methods and then i will be looking at them once done"*, and, to the stated form, *"yes for 1"*. amos-assistant asked for the dispatcher's skip to go in the same row. The note is `research/R-F247-claim-ruling-check.md` (ed63c6c9).
+
+**The rows (R4, file and quote).**
+- **CL-921.** `tools/fold_claim.py` `main`: *"if not a.no_ruling_check and c is not None:"*. The tool's own header says *"a cluster with an open row in the rulings queue holds no claim"*, with no exception. Step 2 answered: the code and its docstring disagree (clause (a)).
+- **CL-930.** `adaptive_apex/governance/fold_claims.py` `fold` stored a wait's *"holders"* as they were at the wait, and a release popped only the releaser's own key. Step 5 answered, on the live claims ledger at 15:10Z: 4 of the 5 waits on the board named only holders that held nothing.
+- **CL-947.** Step 6 answered (ledger 0766b79b): the claim tool refused every ruling-held cluster unless he typed `--no-ruling-check`; `dispatcher.pick_next` skipped a researched one (*"waits only on {...}, nothing to hand until he rules"*); and `tools/ask_readiness.py` *"refuses nothing"*.
+
+**What was built (commit 8f43de27; the note's results 3b4c9c65).**
+- **CL-921.** A key that the cluster table of the claiming tree does not carry is REFUSED. Its rows cannot be read, and a guard that cannot read what it guards refuses (Saltzer & Schroeder 1975, fail-safe defaults). `--no-ruling-check` still admits it, and is now written on the row.
+- **CL-930.**
+  - `fold` re-reads every wait at a release or yield. The released key leaves each waiter's holders, and `status` says a waiter whose holders have all gone keeps its place and should re-run its claim.
+  - An ORDINARY wait now reserves the units it WANTS against a newer claimant whose request overlaps them (a FIFO lock queue, Gray & Reuter 1993 ch. 7-8). An ALONE wait still reserves everything (CL-701).
+  - `--no-ruling-check` is written on the claim or wait row as `ruling_check: "overridden"`, and an override on a wait is carried to the same session's re-claim of the same cluster.
+- **CL-947.**
+  - **New module:** `adaptive_apex/governance/provisional_build.py`, whose `admit` is one decision with three tests:
+    - every blocking row is cited by an offered note;
+    - every note reads READY on `ask_readiness.check`;
+    - `kept_kinds` finds none of the three kinds he kept: Sharia screening or its claims; live orders or money; F203.
+  - **The claim.** `tools/fold_claim.py claim --provisional NOTE` builds past the blocking rows only on that admission, and records it on the claim row (`provisional`: rows, notes, ruling 0766b79b).
+  - **The dispatcher.** `dispatcher.pick_next` hands an ADMITTED researched cluster for a PROVISIONAL build after every READY cluster, held behind an ALONE build like any other, and its why carries the words.
+  - **The dispatcher's reader.** `provisional_build.dispatch_reader` is given to `read_world` by `tools/dispatch.py` and `tools/close_queue.py`, as the research record is, so the dispatcher imports nothing new (CL-731).
+
+**What the build does that the check does not require (R3).**
+- The provisional admission is RECORDED on the claim row, so his review can list every provisional build from the claims ledger.
+- The override is recorded too, so a skipped check is never silent.
+- An unreadable register row keeps its cluster (fails toward him).
+- The dispatcher re-uses the same `admit` as the claim, so a hand can never promise a build the claim would refuse.
+
+**The kept kinds are read by words (grade D), wide on purpose.** The reading covers:
+- register tags COMPLIANCE, SHARIA, LIVE and LIVE PATH;
+- a Sharia word or a live-money word in any open row of the cluster or in a blocking row's ruling cell;
+- the F203 key.
+
+On the live sitting it keeps **12 of 32** ruling-held clusters: F08, F11, F115, F174, F203, F212, F218, F23, F25, F26, F71 and F95. *(The note's "Own measurement" says 10. That was the first reading. After `withdraw*` and `sized` were dropped as noise, two clusters joined: F11 on "sizing" in CL-04, and F25 on "sharia" in CL-918.)* `earned_authority.HALT_KEYWORDS` classes 1-3 would keep 17.
+
+Live check through the real route: `tools/dispatch.py next` still skips F115 (a Sharia word in CL-401) and F243. F243 is not admitted because `research/R-CL910-section18-registration.md` reads NOT READY: *"C1: the results (89a25e86) cite no pre-registration commit"*.
+
+**Simulation** (`scripts/mc_f247_wait_reserves.py`, R24 literal, pre-registered in the note before the gate was written, through the shipped `fold_claims.claim` / `release`):
+
+| Run | G1 stalled | G2 overlapping overtakes | G3 unsafe | G4 alone overtakes | non-alone mean wait (se) | per-world max (se) | G5 paired diff (se) | Gate |
+|---|---|---|---|---|---|---|---|---|
+| shipped, seeds 947 and 948, 800 worlds | 0 | **0** | 0 | 0 | 6.292 (0.053) | 12.241 (0.182) | 2.928 (0.162) | PASS |
+| plant (decide at 5c16b51b), same worlds | 0 | **4,439** | 0 | 0 | 5.407 (0.060) | 15.169 (0.257) | - | G2 RED, as it must |
+| shipped, fresh seed 20261120, 400 worlds | 0 | **0** | 0 | 0 | 6.245 (0.078) | 12.133 (0.281) | 2.953 (0.232) | PASS |
+| plant, fresh seed | 0 | **2,097** | 0 | 0 | 5.297 (0.087) | 15.085 (0.396) | - | G2 RED |
+
+All gated clauses hold on both seeds; the plant reads RED.
+
+**Tests.**
+- **Plants:** `tests/test_f247_claim_route.py` has 23 nodes. 17 fail on the code at 5c16b51b; all 23 pass after.
+- **Focused set** (19 claim and dispatcher test files plus `tests/test_cl940_assistant_timer.py`), after sync to 4ea93d67: 548 collected, 548 passed.
+- **Two fixtures changed** (S2, by function identity): `tests/test_cl692_clear_rule.py` `_tool` and `tests/test_cl639_cl640_claims.py` `test_cl640_the_tool_records_the_canonical_form`. Both stubbed `_cluster` to None, which sidestepped the ruling check. They now name a known cluster with an empty sitting. Their assertions are unchanged: 52 collected and 52 passed, before and after.
+
+**Agreement.** Code, record and research agree on all three gaps. The one disagreement in the research is the cost of reserving every wait (Courtois et al. 1971 against Gray & Reuter 1993): the gate reports a non-alone mean wait of 6.29 against 5.41 under the plant (+0.9 ticks), while the per-world worst wait falls from 15.17 to 12.24, and the reservation binds only an overlapping newer claimant.
+
+**Limits.**
+- The kept-kind reading is a keyword reading, not a classification by a person.
+- An ordinary wait whose claimant never returns reserves its units until that session releases it. On the live ledger, wait episodes ended by claim 212, release 154 and yield 3, with 5 open.
+- Admission reads FORM and ORDER through `ask_readiness`, never the substance of the note.
+
+RULINGS: none outstanding. The build follows Hussain's direction (ledger 0766b79b), so it is not a self-resolved provisional. Every build it admits from now on is PROVISIONAL and is his to review.
+
+FILES. `adaptive_apex/governance/provisional_build.py` (new), `adaptive_apex/governance/fold_claims.py`, `adaptive_apex/governance/dispatcher.py`, `tools/fold_claim.py`, `tools/dispatch.py`, `tools/close_queue.py`, `tests/test_f247_claim_route.py` (new), `tests/test_cl692_clear_rule.py`, `tests/test_cl639_cl640_claims.py`, `research/R-F247-claim-ruling-check.md`, `scripts/mc_f247_wait_reserves.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-947 door lines), vault `05-build/open-items.md` (799b912), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none.
