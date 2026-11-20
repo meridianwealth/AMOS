@@ -3104,6 +3104,10 @@ CL_DISPOSITION: dict = {
     # F206 (2026-11-20, A7): CL-901 the Kraken adapter refuses an order type it does not send, and a
     # LIMIT carries its price or is refused (4b25b213; ledger addendum 1372; vault ebefb656)
     "901": FOLDED_DONE,
+    # F206 (2026-11-20, A7): CL-919 the post-only probe script is gated as an order sender: the live
+    # root, then the anchored account lock, before its adapter (328a7494; the dated note under ledger
+    # addendum 1372; vault 3eeb7d5a)
+    "919": FOLDED_DONE,
     # F199 (2026-11-20, A1): CL-905 a stepped intraday rule asks intraday_session.role_at for ONE decision,
     # where the stepping view had made intraday_momentum quadratic (f72139a5); CL-906 mc_cl50's planted edge is
     # carried in the data, read at its own bar (d8ab1b8c; R-CL906-1 provisional). Ledger addendum 1376; vault dc09be57

@@ -1414,7 +1414,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8f3b16c1c21de401840992a4b5f2fcc938c71053"~~   # its pin, struck 2026-11-20 by the F24 / CL-916 fold below
 #: ~~UNFOLDED_CL_BASELINE = 98~~   # struck 2026-11-20 by the F216 / CL-777, CL-912 fold below; was: 2026-11-20 by the F24 / CL-916 fold (A5, ledger addendum 1373; left since the pin 8f3b16c: CL-916; arrived: CL-918 to CL-921, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 595809c
 #: ~~UNFOLDED_CL_VAULT = "595809c2adb43a510d5384c158c2f457643e1ab0"~~   # its pin, struck 2026-11-20 by the F216 fold below
-UNFOLDED_CL_BASELINE = 96   # 2026-11-20 by the F216 / CL-777, CL-912 fold (A3, ledger addendum 1379; left since the pin 595809c: CL-777, CL-912; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3eeb7d5
+#: ~~UNFOLDED_CL_BASELINE = 96~~   # struck 2026-11-20 by the F206 / CL-919 fold below; was: 2026-11-20 by the F216 / CL-777, CL-912 fold (A3, ledger addendum 1379; left since the pin 595809c: CL-777, CL-912; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3eeb7d5
+#: ~~UNFOLDED_CL_VAULT = "3eeb7d5ab0360a9331c3e107c1aa4f2834cef8e4"~~   # its pin, struck 2026-11-20 by the F206 / CL-919 fold below
+UNFOLDED_CL_BASELINE = 95   # 2026-11-20 by the F206 / CL-919 fold (A7, the note under ledger addendum 1372; left since the pin 3eeb7d5: CL-919; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3eeb7d5
 UNFOLDED_CL_VAULT = "3eeb7d5ab0360a9331c3e107c1aa4f2834cef8e4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2746,6 +2748,7 @@ FOLDED_CL_IDS = frozenset({
     "898",    # FOLDED_DONE - a gate's proof run keeps its artifact's measured block (F24, 5a180b34, addendum 1373)
     "904",    # FOLDED_DONE - the scenario declines re-read against the execution record, harvest NIL (F72, a9d4340b, addendum 1370)
     "901",    # FOLDED_DONE - the Kraken adapter refuses an unknown order type, a LIMIT carries its price (F206, 4b25b213, addendum 1372)
+    "919",    # FOLDED_DONE - the post-only probe script is gated and locked as an order sender (F206, 328a7494, the note under addendum 1372)
     "905",    # FOLDED_DONE - a stepped intraday rule asks role_at for one decision (F199, f72139a5, addendum 1376)
     "906",    # FOLDED_DONE - mc_cl50 plants its edge in the data, read at its own bar (F199, d8ab1b8c, addendum 1376)
     "787",    # FOLDED_DONE - the vendor SLO counting runs nightly, a count only (F14, 056cc7f1, addendum 1374)
