@@ -196,6 +196,58 @@ the assistant hands a session new work in a hand it already holds (F160 and F21 
 | R-CL897-1 | C5 build-order only | no | 7 of 13 stale holds stay |
 | R-CL897-1 | C6 hide submitted | no | 6+ open joined rows on no line |
 
+## 2. Step 1b — three more options, each broken alone, before any source is read
+
+The breaks of section 1 point at three options that were not on the first list. By the method, an option is broken
+on the stores before step 3 may weigh it, so they are broken here, in their own commit, before step 2. Measured by
+the same script, sections M9 and M10, same tree and live root, 2026-11-20 ~16:00Z.
+
+- **C7** C1, but a row that joined a submitted hand is printed as work only while it is OPEN in the register
+  (`fold_clusters.open_rows()`, the reading `read_world` already takes for `finished`); a hand whose joined rows are
+  all closed goes on the closing line.
+- **B5** B1, but a hand typed from Hussain's own terminal of a pooled cluster also ends the pooling, recorded as
+  his word.
+- **B6** B1, but when the batch has nothing left but pooled clusters, the dispatcher also puts a line in front of
+  the coordinator, not only in the submitting session's `NEXT: nothing handed`.
+
+**C7 broken alone (M9).** On today's 14 lines, C7 keeps 3 as work (A7 F118: CL-932; A8 F10: CL-913; A9 F204: CL-885,
+CL-886, CL-887, CL-889) and moves 11 to the closing line, which is exactly the split M7 found by
+`CL_DISPOSITION`: it removes every line that names only finished rows and keeps every open row on a line. Three
+breaks:
+
+1. **The register is read at session start.** `open_rows` took 0.92 s on this machine with 116 open rows; the
+   start hook would pay it on every start. Bounded and measured, not free.
+2. **A row folded into ANOTHER register's row** (F43's CL-864, CL-873, CL-62; F201's CL-114) reads closed here,
+   while the row that carries it may be open; C7 prints nothing for it. It is no worse than C1, which printed those
+   rows as this cluster's work when they are not.
+3. **The register's two copies may disagree** (CL-890): a row open at the vault's HEAD and closed in the working
+   copy. `read_world` unions the two; a start-line reading must do the same, or a disputed row drops off the line.
+   And `dispatcher.py` is in the loops' import closure (CL-731), so the open rows must come in as a parameter
+   from the two callers, never by an import inside `start_lines`.
+
+**B5 broken alone (M10).** Hussain typed 71 hands, the first on 2026-10-23 and the last on 2026-11-13; none since
+(the ruling that every ask goes through amos-assistant, addendum 1134). So B5 removes friction from a route he has
+not used for a week. Its break is the same reading as A1's second break, made worse: "his terminal" is "no
+observed Claude Code session", and the board's writers include non-session processes (`tools/log_fault.py` 419
+rows, the dispatcher 94, and old session names). Under A1 such a process can at worst WRITE a pooling, which is
+cited and visible; under B5 a hand from such a process would END one silently, with no quote and no reference.
+The refusal B1 gives him today names the one command (`unpool`) that ends it. **B5 trades a cited end for an
+uncited one to save a command on a route idle since 2026-11-13: dropped.**
+
+**B6 broken alone.** The frequency of a dry batch is unmeasured (section 1.2: `NEXT: nothing handed` is printed and
+not kept), and today's batch is not dry (M6: F248 and F255 are READY). Sent to Hussain's phone, the line is an
+external send, outside the delegation interval (drill step 6). Sent to amos-assistant, it duplicates what already
+reaches it: the submitting session's `NEXT: nothing handed` names the pooled clusters, and every session reports its
+hand-off to amos-assistant (W6). B6 adds a writer for a case whose rate is unknown and whose words already arrive.
+Not dropped on harm, but nothing on the record says it is needed: carried to step 3 as a stated limit of B1, not
+as an option.
+
+| ask | option | survives? | the break that decides |
+|---|---|---|---|
+| R-CL897-1 | C7 C1 + joined rows read against the register | yes, with limits | 0.92 s at start; cross-register folds unshown; two copies must be unioned |
+| R-CL911-2 | B5 his typed hand ends the pooling | no | an uncited end, by any non-session process; route idle since 11-13 |
+| R-CL911-2 | B6 dry-batch line to the coordinator | not needed on the record | rate unmeasured; the words already reach the assistant |
+
 What step 2 must look for: sources on recording a removal so a later add cannot undo it (A1 against A2, A3); on
 who may write an exclusion (A1 against A5); on work-conserving dispatch and when withholding ready work is right
 (B1 against B3); and on derived views that go stale unless recomputed from the system of record (C1's own new

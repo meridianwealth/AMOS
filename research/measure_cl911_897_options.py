@@ -125,6 +125,37 @@ def main() -> int:
                 hist = state.get(row["cluster"]) or []
                 j, later, same = DSP.close_standing(hist[-1], hist, jobs) if hist else (None, [], [])
                 print(f"  {s} {row['cluster']} ({row.get('on')}): {words!r}; {note}; close {j.id if j else None}")
+
+    print("\nM9. option C7: joined rows read against the register's open rows (fold_clusters.open_rows)")
+    import time
+    fc = DSP._tools_module("fold_clusters")
+    t0 = time.perf_counter()
+    with fc.one_read():
+        open_now = set(fc.open_rows())
+    t1 = time.perf_counter()
+    print(f"  open_rows read in {t1 - t0:.2f}s; {len(open_now)} open row(s)")
+    n_lines = n_kept = 0
+    for s in sessions:
+        for row in DSP.dispatched_hands(events, s):
+            hist = state.get(row["cluster"]) or []
+            j, later, same = DSP.close_standing(hist[-1], hist, jobs) if hist else (None, [], [])
+            if j is None or not (later or same):
+                continue
+            n_lines += 1
+            still = [r for r in later + same if AS._norm(r) in open_now or r in open_now]
+            n_kept += bool(still)
+            print(f"  {s} {row['cluster']}: joined {later + same} -> open in the register: {still or 'none'}")
+    print(f"  TOTAL: {n_lines} line(s) now; under C7 {n_kept} stay as work, {n_lines - n_kept} go to the closing line")
+
+    print("\nM10. option B5: hands typed from Hussain's terminal, by date")
+    hh = sorted(e.get("on") or "" for e in events if e.get("event") == "handed"
+                and (e.get("by") or "").split(" ")[0] == "Hussain")
+    print(f"  {len(hh)} hand(s) by 'Hussain'; first {hh[:1]}, last {hh[-1:]}; "
+          f"since 2026-11-01: {sum(1 for d in hh if d >= '2026-11-01')}")
+    other = Counter((e.get("by") or "?").split(" ")[0] for e in events
+                    if e.get("event") in ("handed", "closed", "row_added")
+                    and not re.fullmatch(r"A\d+|amos-assistant,?|Hussain|live-review", (e.get("by") or "?").split(" ")[0]))
+    print(f"  board writers that are neither a named session, the assistant nor Hussain: {dict(other.most_common(8))}")
     return 0
 
 
