@@ -111483,3 +111483,73 @@ LEFTOVERS:
 - the aimed-plant runner records a family's non-GREEN ids and not its GREEN count — `LIMIT — C1 of pre-registration 3 was measured on a second copy, as the dated note under addendum 1380 says`
 
 FILES. `adaptive_apex/health/plant_weekly.py`, `tests/test_cl879_trend_power_owed.py` (new), `research/R-CL879-trend-power-owed.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1410 — F206 / CL-803, STEP 4 of both asks DONE: the post-only probe runner built (690b0b60, fixed 4b6212a2) and its gate PASSES on the third scored run; the fee-counted time-in-force gate FAILS leg 1 for every T by a defect in its own pre-registration; both asks READY and with amos-assistant; no order placed (session A7, worktree wt-A7, 2026-11-20)
+
+**The gap (R3), named before the build.** R-CL803-1's step 3 recommends four fact orders on the live Kraken account (expire, cancel, match, touch; BTC-GBP, GBP 7 each). Nothing existed to place them inside hard bounds. Without it, the first post-only order this account sends would be a strategy's, with no cap on orders, no dead-man, and no rule for a restart. The pre-registration f51b764c (section 104 of `research/R-CL803-1-probe-options.md`) fixed seven guarantees, I1-I7, before any code existed.
+
+**What the mechanism does that the check does not require.** The runner refuses an order past the cap, or past the notional bound, before the request exists. It writes an intent row before every submit, so a restart knows every reference the run may have left at the venue. When the RUNNER ended an act, rather than the venue (a GTD the venue never expired, a post-only that rested), the act is marked not named. And a cancel is not taken as done until a find shows the order terminal.
+
+**Built:**
+- `adaptive_apex/execution/postonly_probe_runner.py`, 690b0b60: a pure state machine. Venue, clock and journal are passed in; it builds no adapter and places no order by itself.
+- `tests/test_cl803_probe_runner.py`, 12 tests at 690b0b60, then 13.
+- 4b6212a2, the runner fix: `_cancel_confirmed`, and the timer is never disarmed while an order may rest.
+  - It was found by the gate on development seed 7, before any scored run. A venue that answers a cancel before it lands left an order resting after the runner disarmed the dead-man (I3, in P4 and P8 worlds).
+  - Plant `test_a_lagged_cancel_is_confirmed_before_the_timer_is_disarmed`: RED on 690b0b60 (1 failed, 12 passed), green at 4b6212a2.
+- **Focused:** 13 collected, 13 passed.
+- `tests/test_f105_money_path_root.py`: 17 collected, 17 passed. The runner is not an order sender in the F105 census: it builds no adapter.
+
+**The probe runner's gate**, `scripts/mc_cl803_probe_runner.py`, committed alone at 5be7ff2a. It plants a Kraken that is event-driven in simulated time. There are nine world classes, H0 and P1-P8, and each draws the unknown venue answers. I1-I7 are checked on every world. Twins T1-T4 each change one method of the candidate.
+
+| Run | Gate | Verdict | Record |
+|---|---|---|---|
+| 1 | 5be7ff2a | **VOID** | 2e881035 |
+| 2 | 90d93d46 | **VOID**; candidate clean on both seeds | af30ed1e |
+| 3 | be14db76 | **PASS** | 9d83778d |
+
+- **Run 1.** T1 escaped once on each seed. The candidate missed P4#163 (seed 803) because the planted kill never landed.
+- **Fix 90d93d46.** The kill is checked on every exit of a submit, and T1 is judged on its own run.
+- **Run 2.** T1 escaped P4#66 (seed 803): the twin's dead time had been counted as resting time.
+- **Fix be14db76.** T1's coverage counts only time the twin was alive.
+- **Run 3**, on seeds 803 and 80301 at 200 worlds per class: 0 violations and 0 named-state misses on 3,600 worlds.
+  - T1 rejected 1684/1684 and 1689/1689.
+  - T2 200/200 on both seeds.
+  - T3 815/815 and 830/830.
+  - T4 177/177 and 164/164.
+- **The break, stated in section 105 and at the top of the ask:** the gate's own validity was checked three times on the SAME two seeds, and no fresh seed was run, because the pre-registration names none. The runner did not change between scored runs.
+- `tools/ask_readiness.py`: READY (prereg f51b764c, results 9d83778d).
+
+**The fee-counted time-in-force gate**, `scripts/mc_cl803_2_tif_fees.py`, committed alone at 483c372b, against the pre-registration d8f39c18 (section 105 of `research/R-CL803-2-kraken-tif-with-fees.md`). It imports `scripts/mc_cl521_tif.py` unchanged. It was run once, on seeds 803, 1065 and 80302; the results are 131a3e45 and the record is `artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json`.
+- **Verdict as pre-registered: leg 1 FAILS for T = 1, 5 and 15.**
+  - World R2, the 2026-10-01 window, is 720.98 s long, and one decision needs 75 minutes, so R2 holds 0 decisions.
+  - The rule requires HOLDS on R1 AND R2.
+  - The defect was found while building the gate, stated in its commit before the run, and NOT repaired.
+- **Plants G1-G4 pass on every seed.** The fee-omission twin reads −40.0, −40.0 and −36.4 bps against the honest candidate (seed 803).
+- **The R1-only reading, printed, NOT deciding**, on the week of 2026-10-26 to 31 (474 decisions per rule, 5 days):
+  - post-then-take at T = 5 and T = 15 holds under both rules on every seed, at −33 to −46 bps against IOC at (80,40), q = 0.5;
+  - T = 1 fails C4 under momentum;
+  - the saving is mostly the maker-taker spread, and at (30,15) with q = 1 it narrows to −6 to −10 bps.
+- **Development runs, on seed 7 only (not scored):**
+  1. S-run overflowed exp at T = 1. Fixed by one constant rescale of the path.
+  2. The G4 twin was compared with IOC rather than the honest candidate. Fixed.
+  3. G1-G4 pass.
+- `tools/ask_readiness.py`: READY (prereg d8f39c18, results 131a3e45).
+
+**The asks**, in the CL-167 shape, sent to amos-assistant 2026-11-20, which judged both READY by its own check.
+- **R-CL803-1:** build the live arm, then place the four GBP 7 fact orders, within at most 6 orders and GBP 14 at risk. The recommendation is yes, with the same-seed reruns stated at the top. It is being presented now.
+- **R-CL803-2:** IOC stays; the seen week is not re-scored; leg 1 is re-pre-registered on a fresh, unseen week after the probe. It is presented after Hussain answers R-CL803-1.
+
+**Logged at amos-assistant's word, NOT yet written:** a step-4 checking gap. Nothing checks, before a scored run, that a pre-registered criterion can be met by the inputs it names. Draft details:
+- provisional id CL-951 (fixed only at `--write`);
+- class K01;
+- a new cluster of its own, its number taken at `--write` (F258 is A14's);
+- owner module `adaptive_apex/governance/ask_readiness.py`.
+
+The door refused OWNER_BUSY (A7 holds F206, CL-692). amos-assistant then directed it written POOLED, with itself as the placeholder owner.
+
+**Learn (step 23).**
+- **Step 4 (the pre-registration):** R-CL803-2's pre-registration named a window without measuring its length against what a decision needs.
+- **The gate's own plant design:** R-CL803-1's two void runs came from the harness's twin coverage being judged on the wrong run and over dead time. A twin's requirement must be measured on the twin's own run.
+
+RULINGS: R-CL803-1 and R-CL803-2 are with amos-assistant for Hussain; nothing is ruled yet. No live order before R-CL803-1 is ruled.
+FILES. adaptive_apex/execution/postonly_probe_runner.py, tests/test_cl803_probe_runner.py (690b0b60, 4b6212a2); scripts/mc_cl803_probe_runner.py (5be7ff2a, 90d93d46, be14db76); artifacts/mc_cl803_probe_runner/seeds_803_80301.json (2e881035), artifacts/mc_cl803_probe_runner/run2_seeds_803_80301.json (af30ed1e), artifacts/mc_cl803_probe_runner/run3_seeds_803_80301.json and research/R-CL803-1-probe-options.md (9d83778d); scripts/mc_cl803_2_tif_fees.py (483c372b); research/R-CL803-2-kraken-tif-with-fees.md and artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json (131a3e45); MILESTONE_LEDGER.md (this addendum).
