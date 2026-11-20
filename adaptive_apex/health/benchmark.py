@@ -2504,6 +2504,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-943": "K00:measured",
     # no schedule re-runs the ruled-behaviour driver; proofs only go stale
     "CL-944": "K00:design",
+    # register cell and ledger disagree on which record holds a ruling given
+    # in a dated note
+    "CL-945": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
