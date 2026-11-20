@@ -1561,14 +1561,15 @@ def r_intraday_momentum(s, i, p, pos):
     sym, iv = p.get("symbol"), p.get("interval")
     if not sym or not iv:
         return 0
-    roles = _isn.roles_for(sym, iv, s, open_min=p["open_min"],
-                           hold_min=p["hold_min"])
-    r = roles.role.get(i)
+    # CL-905: ONE decision, read from this bar's own trading day and the one
+    # before it. `roles_for` built the whole prefix's roles and memoised them on
+    # its length, which a stepping view changes at every bar (quadratic).
+    r, ref = _isn.role_at(sym, iv, s, i, open_min=p["open_min"],
+                          hold_min=p["hold_min"])
     if r == _isn.HOLD:
         return pos
     if r != _isn.ENTRY:
         return 0
-    ref = roles.entries[i]
     if ref.held:
         return 0
     if not s[ref.open_end][1] > s[ref.prev_close][1]:

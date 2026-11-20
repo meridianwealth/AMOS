@@ -1,0 +1,111 @@
+{
+ "answers_that_differ_between_the_paths": 0,
+ "hold_min": 60,
+ "interval": "15m",
+ "new_stamps_read_per_bar": [
+  45.09,
+  48.56,
+  49.16,
+  50.05,
+  50.19,
+  50.35,
+  50.43
+ ],
+ "old_close_instants_per_bar_at_2000": 1000.5,
+ "open_min": 30,
+ "rows": [
+  {
+   "new": {
+    "bars": 250,
+    "close_instants_computed": 250,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.008,
+    "stamps_read": 11273
+   },
+   "old": {
+    "bars": 250,
+    "close_instants_computed": 31375,
+    "prefix_role_builds": 250,
+    "seconds_information_only": 0.172,
+    "stamps_read": 32125
+   }
+  },
+  {
+   "new": {
+    "bars": 500,
+    "close_instants_computed": 500,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.014,
+    "stamps_read": 24281
+   },
+   "old": {
+    "bars": 500,
+    "close_instants_computed": 125250,
+    "prefix_role_builds": 500,
+    "seconds_information_only": 0.585,
+    "stamps_read": 126750
+   }
+  },
+  {
+   "new": {
+    "bars": 1000,
+    "close_instants_computed": 1000,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.053,
+    "stamps_read": 49156
+   },
+   "old": {
+    "bars": 1000,
+    "close_instants_computed": 500500,
+    "prefix_role_builds": 1000,
+    "seconds_information_only": 2.464,
+    "stamps_read": 503500
+   }
+  },
+  {
+   "new": {
+    "bars": 2000,
+    "close_instants_computed": 2000,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.096,
+    "stamps_read": 100106
+   },
+   "old": {
+    "bars": 2000,
+    "close_instants_computed": 2001000,
+    "prefix_role_builds": 2000,
+    "seconds_information_only": 15.717,
+    "stamps_read": 2007000
+   }
+  },
+  {
+   "new": {
+    "bars": 4000,
+    "close_instants_computed": 4000,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.217,
+    "stamps_read": 200759
+   }
+  },
+  {
+   "new": {
+    "bars": 8000,
+    "close_instants_computed": 8000,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.394,
+    "stamps_read": 402833
+   }
+  },
+  {
+   "new": {
+    "bars": 16000,
+    "close_instants_computed": 16000,
+    "prefix_role_builds": 0,
+    "seconds_information_only": 0.835,
+    "stamps_read": 806884
+   }
+  }
+ ],
+ "symbol": "BTC-USD.CC",
+ "what": "CL-905: cost of one stepped intraday decision, old memo path against role_at"
+}

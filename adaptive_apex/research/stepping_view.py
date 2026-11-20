@@ -8,6 +8,13 @@ bc40ad9a ran on the pinned blob):
   * 0 position differences over 258 family x grid x series checks per seed;
   * cost at most 2.98x a whole-series loop, linear.
 
+*Dated note, 2026-11-20 (CL-905, session A1):* that cost line was measured on the families the
+gate walks, and `intraday_momentum` was not one of them. Its role memo was keyed on the series'
+length, which this view changes at every bar, so it cost time QUADRATIC in bars (2,000 bars:
+16.7 s viewed against 0.018 s whole, measured at b42fee28). The rule now asks
+`intraday_session.role_at` for one decision; `tests/test_cl905_intraday_step_role.py` holds the
+cost linear by count and the answer equal to the prefix's roles at every bar.
+
 THE GAP (R3). Before this, every engine called `fn(series, i, params, pos)` with the WHOLE series. A
 rule that read `s[i+1]`, `s[-1]` or `max(s)` saw the future in every backtest, holdout and replay,
 and nothing structural stopped it. `rule_bench.causal` ran only at a family's admission.

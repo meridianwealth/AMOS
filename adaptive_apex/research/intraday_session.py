@@ -306,39 +306,19 @@ def decision_roles(symbol: str, interval: str, stamps: Sequence[str], *,
     held: Dict[str, int] = {}
     prev_day: Optional[_dt.date] = None
 
-    def _last_within(idx, lo, hi):
-        got = None
-        for i in idx:
-            t = close_at[i]
-            if lo < t <= hi:
-                got = i
-            elif t > hi:
-                break
-        return got
-
     for d in sorted(by_day):
         idx = by_day[d]
-        o, c = clock.bounds(d)
-        e = _last_within(idx, c - hold - step, c - hold)
+        e, ref = _day_entry(d, idx, prev_day, by_day.get(prev_day, ()), close_at,
+                            clock, step, hold, opn, conf)
         if e is None:
             held[HELD_NO_ENTRY_BAR] = held.get(HELD_NO_ENTRY_BAR, 0) + 1
             prev_day = d
             continue
-        j = _last_within([i for i in idx if i <= e], o + opn - step, o + opn)
-        k = None
-        if prev_day is not None:
-            po, pc = clock.bounds(prev_day)
-            k = _last_within(by_day[prev_day], pc - step, pc)
-        m = _last_within([i for i in idx if i <= e],
-                         c - hold - conf - step, c - hold - conf)
-        why = ("" if j is not None and k is not None else
-               HELD_NO_OPEN_BAR if j is None else HELD_NO_PREV_CLOSE)
-        if why:
-            held[why] = held.get(why, 0) + 1
-        entries[e] = EntryRefs(day=d, open_end=j, prev_close=k,
-                               confirm_start=m, held=why)
+        if ref.held:
+            held[ref.held] = held.get(ref.held, 0) + 1
+        entries[e] = ref
         role[e] = ENTRY
-        reach = c - (2 * step if clock.kind == SESSION else step)
+        reach = _hold_reach(clock, d, step)
         for i in idx:
             if i > e and close_at[i] <= reach:
                 role[i] = HOLD
@@ -346,10 +326,188 @@ def decision_roles(symbol: str, interval: str, stamps: Sequence[str], *,
     return Roles(role, entries, tuple(close_at), tuple(days), held)
 
 
+def _last_within(idx, close_at, lo, hi):
+    """The last bar of `idx` (ascending) closing in ``(lo, hi]``, or None."""
+    got = None
+    for i in idx:
+        t = close_at[i]
+        if lo < t <= hi:
+            got = i
+        elif t > hi:
+            break
+    return got
+
+
+def _day_entry(d, idx, prev_day, prev_idx, close_at, clock, step, hold, opn, conf):
+    """ONE trading day's entry bar and what its signal reads: ``(e, EntryRefs)``,
+    or ``(None, None)`` when no bar of the day closes within one bar before the
+    hold starts. `idx` is the day's bars and `prev_idx` the previous trading
+    day's, both ascending; `close_at` is indexable by bar. The ONE statement of
+    the day's rule: `decision_roles` (a whole series) and `role_at` (one
+    decision) both read it, so the two cannot drift (CL-905)."""
+    o, c = clock.bounds(d)
+    e = _entry_bar(d, idx, close_at, clock, step, hold)
+    if e is None:
+        return None, None
+    upto = [i for i in idx if i <= e]
+    j = _last_within(upto, close_at, o + opn - step, o + opn)
+    k = None
+    if prev_day is not None:
+        _po, pc = clock.bounds(prev_day)
+        k = _last_within(prev_idx, close_at, pc - step, pc)
+    m = _last_within(upto, close_at, c - hold - conf - step, c - hold - conf)
+    why = ("" if j is not None and k is not None else
+           HELD_NO_OPEN_BAR if j is None else HELD_NO_PREV_CLOSE)
+    return e, EntryRefs(day=d, open_end=j, prev_close=k, confirm_start=m, held=why)
+
+
+def _entry_bar(d, idx, close_at, clock, step, hold):
+    """The day's ENTRY bar: the last bar of `idx` closing within one bar before
+    the hold starts, or None."""
+    _o, c = clock.bounds(d)
+    return _last_within(idx, close_at, c - hold - step, c - hold)
+
+
+def _hold_reach(clock, d, step):
+    """The latest close instant a HOLD bar of day `d` may have (see `decision_roles`)."""
+    _o, c = clock.bounds(d)
+    return c - (2 * step if clock.kind == SESSION else step)
+
+
+# ---------------------------------------------------------------------------
+# ONE DECISION AT A TIME (CL-905). A stepped rule asks about ONE bar, the last
+# of the prefix it is handed (`stepping_view.StepView`: `len(view)` is i+1).
+# `roles_for` answers by building the roles of the whole prefix, and its memo
+# is keyed on the prefix's length, so a stepping engine paid for the whole
+# prefix again at every bar: quadratic. `role_at` reads back only as far as the
+# previous trading day and memoises the one thing that is a pure function of a
+# single stamp. Its answer is `decision_roles(prefix)` at bar i, by the same
+# `_day_entry`, and `tests/test_cl905_intraday_step_role.py` holds the two
+# equal at every bar.
+#
+# R1: `STAMP_ROWS_MAX` 4096 is chosen a priori. One decision reads at most two
+# trading days of bars; the finest hunted interval is 15m, 96 bars a continuous
+# day, so 192 rows serve one series and 4096 serve about twenty stepped side by
+# side. It bounds memory only: a miss recomputes the same value.
+_CLOCKS: Dict[str, SessionClock] = {}
+_STAMP_ROWS: Dict[tuple, tuple] = {}
+STAMP_ROWS_MAX = 4096
+
+
+def _clock_of(symbol: str) -> SessionClock:
+    """The symbol's clock on the default calendar, built once (the calendar
+    itself is one process-wide object, `_default_calendar`)."""
+    got = _CLOCKS.get(symbol)
+    if got is None:
+        if len(_CLOCKS) >= STAMP_ROWS_MAX:
+            _CLOCKS.clear()
+        got = _CLOCKS[symbol] = SessionClock(symbol)
+    return got
+
+
+def _stamp_row(symbol: str, interval: str, stamp: str, clock: SessionClock):
+    """``(close instant, trading day)`` of one stamp: a pure function of the
+    symbol, the interval, the stamp and the calendar, so it is keyed on exactly
+    those and never on a series' identity or length (CL-297)."""
+    key = (symbol, interval, stamp)
+    got = _STAMP_ROWS.get(key)
+    if got is None:
+        t = close_instant(symbol, interval, stamp, clock)
+        got = (t, clock.day_of(t))
+        if len(_STAMP_ROWS) >= STAMP_ROWS_MAX:
+            _STAMP_ROWS.pop(next(iter(_STAMP_ROWS)))
+        _STAMP_ROWS[key] = got
+    return got
+
+
+def role_at(symbol: str, interval: str, series: Sequence[Tuple[str, float]], i: int, *,
+            open_min: int, hold_min: int, confirm_min: int = 30
+            ) -> Tuple[Optional[str], Optional[EntryRefs]]:
+    """The role of bar `i` as it stood AT bar i: ``(ENTRY, refs)``, ``(HOLD,
+    None)`` or ``(None, None)``.
+
+    Equal to ``decision_roles(symbol, interval, stamps[:i + 1], ...)`` read at
+    bar i, and it reads no stamp after bar i, so it is the same on a whole
+    series and on a stepping view. It walks back from bar i through the bar's
+    own trading day and, for an entry only, the most recent earlier day with
+    bars, and stops there.
+
+    A series whose close instants do not ascend over that walk cannot be read
+    by a backward walk (a bar of the day could sit anywhere), so it is handed
+    to `decision_roles` on the prefix: slower, and the same answer. LIMIT: a
+    descent OUTSIDE the walk (older than the previous trading day) is not seen;
+    `decision_roles` itself stops a day's search at the first later bar, so no
+    reader here is defined on a series that is not ascending."""
+    if interval not in BAR_STEP:
+        raise IntradaySessionMisuse(f"not an intraday interval: {interval!r}")
+    step = BAR_STEP[interval]
+    hold = _dt.timedelta(minutes=int(hold_min))
+    opn = _dt.timedelta(minutes=int(open_min))
+    conf = _dt.timedelta(minutes=int(confirm_min))
+    if hold < 2 * step:
+        raise IntradaySessionMisuse(
+            f"a {hold_min}-minute hold is shorter than two {interval} bars")
+    clock = _clock_of(symbol)
+    if clock.kind is None:
+        return None, None
+    t_i, d = _stamp_row(symbol, interval, series[i][0], clock)
+    if d is None:
+        return None, None
+    close_at = {i: t_i}
+    idx, prev_idx, prev_day, later = [i], [], None, t_i
+    k = i - 1
+    # The bar's own day first. Only an ENTRY reads the previous day (its close),
+    # so the walk goes on into it only when bar i turns out to be the entry.
+    while k >= 0:
+        t, dk = _stamp_row(symbol, interval, series[k][0], clock)
+        if t > later or (dk is not None and dk > d):
+            return _role_at_by_prefix(symbol, interval, series, i, open_min=open_min,
+                                      hold_min=hold_min, confirm_min=confirm_min)
+        if dk is not None and dk != d:
+            break
+        later = t
+        if dk is not None:
+            idx.append(k)
+            close_at[k] = t
+        k -= 1
+    idx.reverse()
+    e = _entry_bar(d, idx, close_at, clock, step, hold)
+    if e is None:
+        return None, None
+    if e != i:
+        return (HOLD, None) if t_i <= _hold_reach(clock, d, step) else (None, None)
+    while k >= 0:
+        t, dk = _stamp_row(symbol, interval, series[k][0], clock)
+        if t > later or (dk is not None and dk > d):
+            return _role_at_by_prefix(symbol, interval, series, i, open_min=open_min,
+                                      hold_min=hold_min, confirm_min=confirm_min)
+        later = t
+        if dk is not None:
+            if prev_day is None:
+                prev_day = dk
+            elif dk != prev_day:
+                break
+            prev_idx.append(k)
+            close_at[k] = t
+        k -= 1
+    prev_idx.reverse()
+    _e, ref = _day_entry(d, idx, prev_day, prev_idx, close_at, clock, step, hold, opn, conf)
+    return ENTRY, ref
+
+
+def _role_at_by_prefix(symbol, interval, series, i, *, open_min, hold_min, confirm_min):
+    roles = decision_roles(symbol, interval, [series[k][0] for k in range(i + 1)],
+                           open_min=open_min, hold_min=hold_min, confirm_min=confirm_min)
+    r = roles.role.get(i)
+    return r, (roles.entries[i] if r == ENTRY else None)
+
+
 # A small memo of the TIME structure only (roles depend on stamps and the
 # calendar, never on prices). Keyed on the symbol, the interval, the windows,
 # the length and three stamps, so a prefix of a series (a causality check, a
 # warm-up cut) is a different key: never `id()` (fault CL-297).
+# For a WHOLE-series reader (a gate, a measurement). A stepped rule asks
+# `role_at`: this key changes at every bar of a stepping view (CL-905).
 _ROLES: Dict[tuple, Roles] = {}
 _ROLES_MAX = 16
 
