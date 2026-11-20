@@ -3,7 +3,7 @@
 Session A15, worktree wt-A15, 2026-11-20. Cluster F243-SECTION18-REGISTRATION-UNENFORCED (CL-910).
 Research only: CL-910's ruling cell is YES, so nothing a ruling gates is built.
 
-**Four-step: step 3 of 4**
+**Simulation leg:** scripts/mc_cl910_fresh_step4.py
 
 **Why this note exists.** Hussain sent the five asks back on 2026-11-20 (ledger note 6d451fde, *"ones
 which are not please send them back to finish the four step method"*). The first note,
@@ -413,3 +413,76 @@ after the fixed seeds, by `--seed`. An invariant holds only if it holds on all t
 p0 and a true edge's size are chosen, not measured. The simulation can show that a recommendation
 fails under these worlds. It cannot show that these worlds are ours. The 203 reservations pair with
 the eleven SESOIs by draw, not by the strategy that would trade them.
+
+## 6. Step 4 — Results, against the pre-registration at 57b7fb02
+
+Gate `scripts/mc_cl910_fresh_step4.py`, committed alone at 8e1e13db (blob dcd89eed) after the
+pre-registration 57b7fb02 and before any world was drawn, and not edited since. Run 2026-11-20 on the
+fixed seeds 1243 and 1910 and the fresh seed 1471675138 (= int("57b7fb02", 16)). Records, each
+published once through `gate_report.write_record`, under `artifacts/cl910_fresh/`:
+`gate_fixed_seeds.json` (30797d38), `gate_fresh_seed_1471675138.json` (77836a13),
+`gate_plant_independence.json` (08e716d5), `gate_plant_hindsight.json` (7f8e9606),
+`gate_plant_shuffle.json` (77714b95) and `gate_plant_level_as_z.json` (24fcd001).
+
+**A dated correction of this note (2026-11-20), found when the gate checked its inputs.** Sections
+1.2, 4.6, 5.1 and 5.6 say "203" reserved holdouts. The record they cite, and that the pre-registration
+pins by blob (18f35e66), holds **210**: the grid of 2,310 cells is 11 × 210. "203" was the first note's
+count, from before the store grew, carried over unchecked. The gate ran on the 210, as the pinned blob
+says, and its docstring states the discrepancy. Nothing in sections 1 to 5 is rewritten.
+
+**Five invariants hold on all three seeds, J3 fails on one, and J4 is not evidence.**
+
+| Id | Invariant | Bar | 1243 | 1910 | Fresh | Verdict |
+|---|---|---|---|---|---|---|
+| J1 | 5i+5h minus 5b-c6, of true edges past creation (TIED 0.10; 0.30; INDEPENDENT 0.10; 0.30) | ≥ 0.30 | 0.82; 0.90; 0.60; 0.86 | 0.82; 0.90; 0.58; 0.85 | 0.83; 0.90; 0.58; 0.86 | holds |
+| J2 | the pooled test's level with no true edge, worst cell minus its bound | ≤ 0 | −0.015 | −0.003 | −0.010 | holds |
+| J3 | share true, c6-CONFIRMATORY passes minus c6-EXPLORATORY passes | ≥ 0.10 | 0.1037 | **0.0988** | 0.1002 | **FAILS** (on 1910) |
+| J4 | null candidates, CONFIRMATORY share among passes minus among non-passes | ≤ 0.02 | 0.0004 | 0.0014 | 0.0008 | holds, **but its plant failed: not evidence** |
+| J5 | 5g, true edges of 1 × SESOI, horizon 5 | < 0.50 | 0.326 | 0.317 | 0.319 | holds |
+| J6 | 1f, lowest ratio third minus highest | ≥ 0.10 | 0.229 | 0.230 | 0.227 | holds |
+| J7 | true edges past the level that also clear the z at 237,064 (TIED; INDEPENDENT) | 0.10 to 0.90 | 0.286; 0.152 | 0.286; 0.155 | 0.283; 0.153 | holds |
+
+**The plants.**
+
+- `--plant-independence` turns J2 RED on both fixed seeds (worst cell 0.28 above its bound). J2 sees its fault.
+- `--plant-shuffle` turns J3 and J6 RED on both (J3 0.001 and −0.008; J6 0.003 and −0.002). Both see their fault.
+- `--plant-level-as-z` turns J7 RED on both (1.00 in TIED and INDEPENDENT). J7 sees its fault.
+- `--plant-hindsight` **does not turn J4 red** (0.000 on both seeds). Read at a null's observed Sharpe, the power at c6 = 16,972 never reaches 0.80, so no null is labelled CONFIRMATORY whether it passed or not, and J4's difference is zero. **J4 was the wrong invariant for this fault, and the gate is not evidence that the label is fixed before the data.** The fault does show elsewhere: J3 jumps from 0.10 to 0.48 and 5b-c6 from 0.10 to 0.27 of true edges past creation. That is a reading after the run, not a pre-registered test. The claim that the label is fixed before the data rests on its construction, not on this gate: the label is computed from the SESOI, the holdout's length and the count, none of them a result.
+
+**Reported whichever way they went** (seed 1243; the other two seeds agree to the second decimal unless shown):
+
+- **R1, nulls inside a book 5i+5h promotes** (TIED, ρ 0.416, horizon 5): 0.57 at p0 0.05, 0.40 at 0.10, 0.15 at 0.30. As in the first note: at a tenth true, four in ten members of a promoted book have no edge.
+- **R2, INDEPENDENT worlds.** J3's gap is 0.01 to 0.04, and J6's is 0.02 to 0.04. Neither the c6 label nor 1f orders passes when edges do not scale with the SESOI.
+- **R3, the c1 label.** J3's gap read at c1 is **0.14** (TIED, all three seeds, against c6's 0.10) and 0.03 in INDEPENDENT. Refusing at c1 keeps 0.44 of true edges past creation, and refusing at c6 keeps 0.10.
+- **R4, every cell.** 5i+5h promotes 0.80, 0.92 and 0.99 of true edges at horizons 3, 5 and 10 (ρ 0.416), and 0.62, 0.80 and 0.96 at ρ 0.704. 5g promotes 0.20, 0.33 and 0.50 of 1 × SESOI edges at horizons 3, 5 and 10: at ten years it sits on J5's bar (0.505, 0.495, 0.494).
+- **R5, the label as the programme grows.** At c6 = 8,239, 16,972 and 33,944 the share of passes labelled CONFIRMATORY is 0.091, 0.086 and 0.085, and J3's gap is 0.106, 0.104 and 0.103. Doubling the count barely moves the label, because only the costliest SESOI is ever CONFIRMATORY at any of these counts.
+- **R6, the z at other counts** (TIED, 0.10): 0.37 at 7,188, 0.35 at 16,972 and 0.29 at 237,064. INDEPENDENT: 0.22, 0.20 and 0.15.
+- **R7, dating (arithmetic).** At q = 5/13, reading UNDATED as not ex ante misclassifies 6.15 of 16 families against 9.85 for reading it as ex ante. Under a Jeffreys Beta(5.5, 8.5), the probability that q < 0.5 is 0.80. So the reading is the better bet, and one in five times it is not.
+
+### 6.1 What the results do, as pre-registered
+
+- **J3 fails, so R-CL99-1 changes, as pre-registered:** *"the c6 label is decoration, and the row records the c1 power and the ratio only."* The miss is narrow, 0.0988 against 0.10, but the rule was set before the run, so it stands. R3 and R5 show why: at every programme count measured, c6 labels only the single costliest SESOI, so it says little that the SESOI itself does not. **What this leaves in conflict:** step 2's three A sources compute power at the corrected level, and the recommended row now reads power at no count. The row must therefore name the c1 power as *"the power of a one-hypothesis bar"*, which is the bar that decided 34 of the 57 recorded passes (section 3.2), and must not present it as power after deflation. The deflation is carried by the row's other fields: `k_eff_at_registration` and R-CL99-3's z.
+- **J1, J2 and J5 hold, so R-CL99-5 stands** at the reserved holdouts and against refusal at c6, with the measured cost R1.
+- **J6 holds, so 1f stays**, under the condition R2 states: it orders passes only if edges scale with the SESOI.
+- **J7 holds, so R-CL99-3's revised 3d stands.** The z at the nominal count passes about three in ten true edges the level passes (TIED) and one and a half in ten (INDEPENDENT). It is neither vacuous nor a copy of the level.
+- **J4 is not evidence** (its plant failed). This changes no recommendation, because no recommendation rested on J4 alone.
+
+**Agreement:** code, vault and research agree that §18's four fields are owed at registration, that the
+level of the judge's test is fixed before the result and its critical value is not, and that a date
+the author records is weaker than one a third party attests. The pre-registered simulation agrees with
+R-CL99-5, R-CL99-3 and R-CL99-2 as recommended. They **DISAGREE** in three places, each carried through:
+the A sources want power at the corrected count, while the simulation finds the label at the
+programme's count adds too little to keep (J3), so the row reads power at one hypothesis and says so; the
+store shows the bar that decides a pass today is a one-hypothesis bar while R-KILL-1 names the SPA
+(section 3.2; not asked here); and the pre-registration's J4 could not see the fault it was written for.
+
+## 7. The five asks after this step 4
+
+Each is stated as it would be put, in the order they depend on each other. The first note's section 19
+is superseded where it differs.
+
+- **R-CL99-3 (the pass-mark box). Recommendation: yes, as revised.** The box records the 5% level, named as the RULED bar of the test R-KILL-1 names, with the count at registration. Beside it the row records FIX4's stricter count-based figure, named as the deflation that count implies. Neither decides anything. In simulation the stricter figure passes about three in ten of the real edges the 5% level passes (J7). The first note's words "never applied" and "the bar the judge really applies" are both withdrawn. The SPA decided none of the 57 recorded passes.
+- **R-CL99-1 (the effect size). Recommendation: yes, changed by step 4.** At a strategy's first test, record the smallest edge worth funding (the ratified SESOI), the power to detect it at **one hypothesis**, named as the power of a one-hypothesis bar, and how far short the window falls (the ratio). Do not record a label at the programme count. In simulation that label separated real edges from null ones by just under the 10-point bar set in advance (J3). The one-hypothesis label separated them by 14 points, but only if real edges are larger where the fundable edge is larger. Where the figure cannot be worked out, name the missing input.
+- **R-CL99-5 (what an exploratory label may stop). Recommendation: yes, unchanged.** The label applies to every strategy. An exploratory strategy may enter forward testing, but may not move to a full allocation without a test fixed before its data. Where no strategy can supply that alone, the test is the pooled forward book. The label is permanent. In simulation, on our reserved holdouts, this keeps 0.92 of real edges within five years, against 0.10 for refusing at the label. It promotes a book with no real edge at about the 5% level. The cost: at one candidate in ten real, four in ten members of a promoted book have no edge.
+- **R-CL99-2 (dating). Recommendation: yes, unchanged.** Mark each family as recorded first, recorded after, or cannot be dated. "Cannot be dated" is its own mark, read as not recorded first, and refuses nothing. That reading misclassifies about 6 of 16 families against about 10 the other way, and it is the better bet with probability 0.80.
+- **R-CL99-4 (the checklist items). Recommendation: yes, unchanged.** Correct the stale note now, and point both items at the new record after it is built, each as its own change.
