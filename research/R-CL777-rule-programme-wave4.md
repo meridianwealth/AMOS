@@ -249,3 +249,39 @@ refusal or a closure. They DISAGREE in one place, on purpose: the literature sho
 admits three cells, which is an admission of a distinct look and nothing more. The bench disagreed with ITSELF once: an
 ADMIT beside an unread door, found, pre-registered around, and logged.
 
+## R-CL777-1 (self-resolved, PROVISIONAL): what to do with a short cell no sourced rule can fill — the four steps
+
+**Step 1, the options.** (A) Close the cell with its measured reason and a `reopen_when` naming the registry figure.
+(B) Leave it owed as RESEARCH, as waves 1 and 3 did. (C) Keep benching structures with no source until one passes.
+(D) Move the cost door or the two-a-cell target for these cells.
+
+**Step 2, the sources, quoted.** The ruling: *"there have to be multiple rules and they have to be well, researched,tested,
+break tested, simulated and added"* (R-CL577-1, addendum 1091, in `config/rule_programme.yaml`'s header). The register's
+own rule: *"A change to a gate, a threshold or a bar stays Hussain's, and nothing in this file is one."* The precedent:
+`closed_cells`, crypto 15m and 1h, 2026-11-06, *"At the registered 180 bps round trip a day-length hold cannot pay"*, with
+*"reopen_when: a venue or tier whose registered crypto round trip is under 40 bps"* (addendum 1100). The reader:
+*"A closed cell owes nothing until the fact named in its `reopen_when` is true"* (`rule_programme.owed`). Against closing:
+addendum 1100's own note that short cells *"stay short, and that is on the record as owed work, not hidden"*.
+
+**Step 3, each option broken on our stores, and the recommendation.**
+- **(B) leave owed** breaks on the record: the same RESEARCH lines were printed on 2026-11-06, 2026-11-18 and 2026-11-20,
+  the row was handed three times, and each graded pass returned no sourced structure for crypto 4h/8h or fx 15m/1h. With
+  the row OPEN its cluster could not close, and CL-777 was re-clustered out of F142 into F216 for that reason
+  (81b9739c, 2026-11-18). It hides nothing, and it produces a hand with no new fact in it.
+- **(C) bench without a source** breaks on the ruling's own words (*"well, researched"*) and on break-test item 4: the
+  frontier leaves a window of 3 to 6 trades a year on an hours-long hold, and a rule shaped to land there is fitted to
+  the door. Measured: the one sourced structure that aims at that window reads 1.46 at 1h.
+- **(D) move the door or the target** is not engineering's (the register's header, quoted). Not taken, not proposed.
+- **(A) close** breaks if a passing rule exists that no pass found, or if the registered cost is wrong. Both are met in
+  the entry itself: each `reopen_when` is a registry round trip a nightly or a person can read, and addendum 1100's
+  objection is answered because a closure is on the record with its reason, which is the opposite of hidden. It does
+  not break on fx 8h or 1d, which this wave did NOT close: their frontier is wide and they were filled by the bench.
+- **Recommended and taken provisionally: (A)**, for the five cells the pre-registration named, on the readings it named.
+
+**Step 4, the simulation, pre-registered before the code that depends on it.** The closure inequality is gate I7 (4,000
+drawn rules, 0 disagreements with the shipped door, the plant RED) and it was tested out of sample by the bench: six
+verdicts predicted before the run (ba49f9b6), six read. The closure rules themselves are in that pre-registration.
+
+**What Hussain is asked:** confirm (A) for these five cells, or send any of them back to owed RESEARCH. Until then the
+closures stand as built and are named PROVISIONAL in the register's own comment.
+
