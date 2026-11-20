@@ -19,6 +19,16 @@ What it does NOT see, stated: a scan by `os.walk`, `os.listdir` or `git ls-files
 at run time; a scanning function reached through another module. Each is a miss in the safe direction for the
 selection (the census still runs nightly), never a wrong selection.
 
+*(Dated addition, 2026-11-20, F74 / CL-980, session A6; research/R-CL980-scanner-package-folders.md:)* ONE run-time
+folder is now read: a PACKAGE subfolder. When a scan's own statement names no top-level folder, the strings of its
+enclosing top-level function (and the module constants that function reads) are read too, and a string naming a
+folder of `adaptive_apex/` that holds a `.py` file (`runtime`, `data_vendors`, `health/x`) counts as that folder.
+`decline_staleness.surface()` globs `PACKAGE / sub` for `sub in WATCHED`, which the statement rule could not read, so
+a module arriving in `runtime/`, `execution/` or `data_vendors/` never met `tests/test_decline_staleness.py` at its
+own close: the red landed in the next session's suite with no owner (CL-980; the re-read was done by a later session
+at least eight times). Measured on the 25 package folders: 10 tests added, none lost. `PACKAGE_FOLDER_RULE = False`
+reverts it in one word. Still not read: `os.walk`, `os.listdir`, and folders computed from data.
+
 Pure apart from reading source files; no clock, no git.
 """
 from __future__ import annotations
@@ -31,6 +41,29 @@ from typing import Dict, Iterable, List, Set, Tuple
 #: (folders, pattern, recursive)
 Spec = Tuple[Tuple[str, ...], str, bool]
 MODULE = "<module>"
+
+#: F74 / CL-980: the one package whose subfolders a run-time folder (`PACKAGE / sub`) is read against.
+PACKAGE = "adaptive_apex"
+#: F74 / CL-980: read a package subfolder named in a scan's enclosing function; False reverts it in one word.
+PACKAGE_FOLDER_RULE = True
+
+
+def package_folders(root) -> frozenset:
+    """Every folder of `PACKAGE`, relative to it, that holds a `.py` file at any depth (`runtime`, `health/x`).
+
+    Derived from the `.py` paths alone, which `test_index_cache.universe` digests, so a cached scan is never read
+    against a different set of folders."""
+    pkg = Path(root) / PACKAGE
+    if not PACKAGE_FOLDER_RULE or not pkg.is_dir():
+        return frozenset()
+    out: Set[str] = set()
+    for p in pkg.rglob("*.py"):
+        parts = p.relative_to(pkg).parts[:-1]
+        if "__pycache__" in parts:
+            continue
+        for i in range(1, len(parts) + 1):
+            out.add("/".join(parts[:i]))
+    return frozenset(out)
 
 
 def _module_constants(tree: ast.Module) -> Dict[str, Set[str]]:
@@ -53,8 +86,11 @@ def _strings(node: ast.AST, consts: Dict[str, Set[str]]) -> Set[str]:
     return out
 
 
-def function_scans(src: str, tops: Set[str]) -> Dict[str, Set[Spec]]:
-    """{top-level function name, or MODULE: the scans it makes}, same-module calls followed to a fixed point."""
+def function_scans(src: str, tops: Set[str], subs: frozenset = frozenset()) -> Dict[str, Set[Spec]]:
+    """{top-level function name, or MODULE: the scans it makes}, same-module calls followed to a fixed point.
+
+    `subs` (CL-980): `package_folders` of the root. A scan whose statement names no top-level folder takes, from
+    its enclosing top-level function's strings, each one that IS a package subfolder, as `PACKAGE/<sub>`."""
     try:
         tree = ast.parse(src)
     except SyntaxError:
@@ -62,22 +98,26 @@ def function_scans(src: str, tops: Set[str]) -> Dict[str, Set[Spec]]:
     consts = _module_constants(tree)
     out: Dict[str, Set[Spec]] = {}
 
-    def visit(body, owner: str) -> None:
+    def visit(body, owner: str, scope) -> None:
         for st in body:
             if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                visit(st.body, st.name if owner == MODULE else owner)
+                top = owner == MODULE
+                visit(st.body, st.name if top else owner, st if top else scope)
                 continue
             if isinstance(st, ast.ClassDef):
-                visit(st.body, owner)
+                visit(st.body, owner, scope)
                 continue
             for c in ast.walk(st):
                 if (isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr in ("glob", "rglob")
                         and c.args and isinstance(c.args[0], ast.Constant) and isinstance(c.args[0].value, str)):
                     folders = {s.strip("/").split("/")[0] for s in _strings(st, consts)} & tops
+                    if not folders and subs:
+                        folders = {f"{PACKAGE}/{s}" for s in _strings(scope if scope is not None else st, consts)
+                                   if s in subs}
                     if folders:
                         out.setdefault(owner, set()).add((tuple(sorted(folders)), c.args[0].value,
                                                           c.func.attr == "rglob"))
-    visit(tree.body, MODULE)
+    visit(tree.body, MODULE, None)
     calls = {st.name: {n.func.id for n in ast.walk(st) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
              for st in tree.body if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef))}
     changed = True
@@ -93,9 +133,12 @@ def function_scans(src: str, tops: Set[str]) -> Dict[str, Set[Spec]]:
 
 def matches(spec: Spec, rel: str) -> bool:
     folders, pattern, recursive = spec
-    top, _, rest = rel.partition("/")
-    return top in folders and bool(rest) and fnmatch.fnmatch(rel.rsplit("/", 1)[-1], pattern) \
-        and (recursive or "/" not in rest)
+    for folder in folders:                      # a top-level folder, or `PACKAGE/<sub>` (CL-980)
+        if rel.startswith(folder + "/"):
+            rest = rel[len(folder) + 1:]
+            if rest and fnmatch.fnmatch(rel.rsplit("/", 1)[-1], pattern) and (recursive or "/" not in rest):
+                return True
+    return False
 
 
 def _used_names(tree: ast.AST) -> Set[str]:
@@ -132,6 +175,7 @@ def scanners(changed: Iterable[str], root, cache=None) -> Dict[str, List[str]]:
         return {}
     disk = cache if cache is not None else TIC.Cache(root)
     tops = {p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    subs = package_folders(root)
     tools, scripts = TS._names(root, "tools"), TS._names(root, "scripts")
     tdir = root / "tests"
     helpers = {p.stem for p in tdir.glob("*.py") if not p.name.startswith("test_")} if tdir.is_dir() else set()
@@ -148,7 +192,7 @@ def scanners(changed: Iterable[str], root, cache=None) -> Dict[str, List[str]]:
             if got is not None:
                 cache[rel] = _scans_back(got)
             else:
-                cache[rel] = function_scans(src, tops)
+                cache[rel] = function_scans(src, tops, subs)
                 disk.put(rel, src, "scans", _scans_json(cache[rel]))
         return cache[rel]
 
