@@ -271,3 +271,37 @@ The options, refined:
 
 (K), (K+S) and (T30o) are new since step 1, and each is broken on the stores in the next commit before any
 recommendation.
+
+## 4. Step 1 again — the options step 3a added, each broken on our records (2026-11-20)
+
+**One more measurement for this step**, derived from data by `research/measure_cl926_3_step1b.py` (the same 87
+builds, the same records): gaps INSIDE a turn of at least 30 minutes (a hung tool or model call, which part (2)'s
+Stop hook never sees): **0 in 87 builds**. A foreground tool call is capped at 10 minutes by the harness, so a hung
+call ends its own turn. Builds with no F-numbered commit by the record's p90 time to first commit (205.8 min):
+**27 of 87, 21 of them with no such commit at all** (door lines, notes and ledger commits name rows, not
+clusters). **At least one build was open for 100% of the window; 5.07 open at once on average.**
+
+### 4.1 (K) a code check on a short timer, a model only on a named signal
+
+- *Break: two of its four signals have little to fire on.* DEAD by a hung turn: 0 in 87 builds. A session that is
+  gone is `stall_reader`'s STOPPED_HOLDER already (6 on today's reading, all prod-* names from before the A1..A15
+  renaming). LOOP is named by part (2) itself, with no reader needed.
+- *Break: SLOW by commits is wrong a quarter of the time.* 27 of 87 builds pass the p90, and 21 of those simply
+  name no F-number in any commit. SLOW must read the transcript's activity and the declared state, not commits.
+- *Break: it needs a process that runs between turns.* The waiter pattern exists (`tools/hooks/close_rearm.py`),
+  and an `asyncRewake` Stop hook now wakes an idle session (step 1.8). A waiter dies with its session or at its
+  12-hour deadline and re-arms at the next Stop, so an assistant idle more than 12 hours has no check: CL-599's
+  hourly page is the backstop the close waiter already relies on.
+- *What it costs:* nothing per check; per signal, one assistant wake, warm (about USD 0.17 to 0.23) by day and
+  cold (about USD 4.6) at night unless another wake came within the hour (step 1.5).
+
+### 4.2 (K+S) (K) plus a model sweep under the cache's hour while builds are open
+
+- *Break: "while builds are open" is always.* A build was open 100% of the window, so the sweep is (T30) or (T45)
+  always on: 48 warm wakes a day at 30 minutes, about USD 8 to 19 a day.
+- *Break: the sweep's soundness reading has nothing to read against* (step 1.6 (W): 432 progress rows ever; no
+  pre-registration for most builds; no source checks soundness mid-task, step 2.3). Its value is unmeasured (E).
+
+### 4.3 (T30o) a model check every 30 minutes, only while a build is open
+
+- *Break: it equals (T30).* A build is always open, so the condition saves nothing.
