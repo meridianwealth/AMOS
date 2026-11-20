@@ -243,3 +243,31 @@ pace only (step 1.6 (W) found the same in our records).
    sure (12%); silence plus a declared RUNNABLE state (part 1) is the candidate for sure.
 3. Pace is the checkable thing; soundness mid-build has neither a record nor a source.
 4. Any model wake must fall inside the cache's hour, or it pays the cold price (step 1.5).
+
+## 3. Step 3a — the refined set (2026-11-20; no recommendation yet)
+
+Steps 1 and 2 change what part (3) is for. **Parts (1) and (2), ruled, change the problem part (3) faces:** once a
+session declares its state at every turn's end and a RUNNABLE session is sent straight back by its own Stop hook,
+the NEXT stall of step 1.3 (median 32 minutes) is ended at its source, while the cache is warm, for about USD 0.20
+(A14's step 2.2). What is left for a mid-build check is what a session's own hook cannot see: **a session that is
+not ending turns at all** (killed, crashed, a tool call hung), **a loop part (2) has already named**, a **build
+running slow against the record's own pace**, and a **declared wait whose event has passed**.
+
+The options, refined:
+
+- **(K) a code check on a short timer, a model only on a named signal.** `stall_reader` gains a mid-build reading
+  and is run every few minutes by a waiter process (the `close_rearm` pattern: an `asyncRewake` hook on
+  amos-assistant's own Stop, now confirmed to wake an idle session, step 1.8). It reads, for free: the declared
+  states (part 1's record), each session's transcript activity time, commits, progress rows and claims. It wakes
+  the assistant ONLY when it names one of: DEAD (an open hand, a RUNNABLE or mid-turn session, no transcript
+  activity past a threshold), LOOP (part 2's cap reached), SLOW (no commit past the record's p90 time to first
+  commit, while declared RUNNABLE), EVENT_PASSED (a declared wait whose named event has happened). The assistant
+  then decides whom to message, as it does now (addendum 1134's routing unchanged).
+- **(K+S) (K), plus a model sweep at an interval under the cache's hour while any build is open.** The sweep is
+  the assistant reading the open builds against their plans (progress `next`, the hand) for soundness.
+- **(T30o) a model check every 30 minutes, only while a build is open,** reading what (K) reads, by itself.
+- The baselines of step 1: **(T15), (T30), (T60)** always on; **(E)** events with a slow timer; **(d)** nothing,
+  that is, parts (1), (2) and (4) alone.
+
+(K), (K+S) and (T30o) are new since step 1, and each is broken on the stores in the next commit before any
+recommendation.
