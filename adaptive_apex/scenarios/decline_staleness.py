@@ -1219,7 +1219,31 @@ def surface() -> tuple:
 #: own order size (#54, the oracle opening on `order_size_gbp <= 0`), which this module does not change; no
 #: scenario module or `runtime/pipeline.py` imports it, and the registered loop that calls it runs in
 #: shadow. No decline changes.
-VERIFIED_ON = "2026-11-11"
+#: ~~VERIFIED_ON = "2026-11-11"~~ (struck 2026-11-20 by the note below)
+#:
+#: **2026-11-20 — `runtime/execution_record.py` arrived (F72 / CL-798, session A12, commit 7d58d6fc,
+#: 2026-11-19; the re-read was owed by that build and not done, logged as CL-904). HARVEST NIL,
+#: re-read:** every decline dictionary of both harnesses was enumerated from the imported modules (39
+#: declines in eleven dictionaries: `_EF_BLOCKED` in `apex_harness`, ten in `apex_harness_m11`; an AST
+#: read finds 28 `DeclineEvidence` call sites, 2 and 26, the tranche dictionaries being built in loops),
+#: and each decline's whole text (struck text excluded) was searched by word for execution, fill, quote,
+#: spread, slippage, probe, midpoint, price improvement and store; every hit was read in context. Five
+#: declines touch the subject and none moves. J1-1 names `filled_qty` on the harness's own record and is
+#: a SCENARIO_DEFECT (#54, an order while the venue is shut). D1-4 opens on
+#: `fills = [e for e in _filled(r) if e.order_size_gbp > 0]`, G4-1's oracle is wholly inside
+#: `if e.order_size_gbp > 0`, and C3-1 sits in the same order-blocked tranche: all three wait on the
+#: HARNESS placing an order (#54), and this module places, sizes and sends nothing. E1-4 is the nearest:
+#: it waits on PRODUCERS AND MAPPING for `fee_tier` and `cumulative_volume_gbp` AND an order path; a row
+#: of this store carries venue, symbol, order id, side, price, quantity, the fill's time and the quote it
+#: was judged against, and neither of those two fields, so neither escape opens. **This arrival differs
+#: from the last five in one way worth stating:** a scenario module DOES import it. `apex_harness.e2_4`
+#: reads the store, where it used to read a literal. E2-4 is a SCORED scenario (`classify` returns RUN
+#: for every E2 and E3 id), so that is a change to what a scored scenario reads, not a decline become
+#: scoreable; the module is otherwise a pure append-only record written by the execution probe's
+#: script, reads no clock, and `runtime/pipeline.py` does not import it. The fall-through declines in
+#: `classify` (the generic UNCLASSIFIED note and the register's shared unblocker) name no execution or
+#: quote subject. No decline changes.
+VERIFIED_ON = "2026-11-20"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1415,6 +1439,7 @@ VERIFIED_SURFACE = (
     "runtime/execution_delay.py",  # arrived 2026-10-09 (F63), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/execution_probe.py",
     "runtime/execution_quality.py",
+    "runtime/execution_record.py",  # arrived 2026-11-19 (F72 / CL-798), re-read 2026-11-20 (CL-904), harvest NIL
     "runtime/execution_token.py",
     "runtime/executor_record.py",      # arrived 2026-10-08 (F52), harvest NIL: A5-3 needs a trading ORDER, not a command nonce
     "runtime/exposure_ladder.py",
