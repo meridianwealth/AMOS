@@ -210,3 +210,52 @@ The earlier notes (`research/R-CL37-38-pilot-trade-unit.md`, `research/R-F198-pi
 - **Cost differences:** none. The prior carries no cost.
 - **A settled ruling it re-opens:** none. It implements R-CL-22's *"bars x family a-priori turnover"* in R-CL-22's own unit. The F198 and L01 records (*"Rulings: none"* for the unit correction) are not re-asked.
 - **An existing module it duplicates:** none. It reuses `TURNOVER` and F198's measured ratio; no new table is built.
+
+**Four-step: step 4 of 4** (step 3 committed f2c4206b)
+
+## 4. Step 4a: pre-registration (committed before the gate script exists)
+
+The gate is `scripts/mc_cl895_1_gate_prior.py`. It will be written after this commit and committed ALONE before any scored run, and its blob is pinned in the results. Seeds: fixed 8951 and 89512, and fresh 202611209. Record: `artifacts/cl895_1_gate_prior/step4_run1.json`, through `gate_report.write_record`. Every number in this section is chosen a priori, with its reason, before any run (R1).
+
+### Leg S: simulated cells, where the true count is known
+
+**Worlds.** In each seed, 400 cells. A cell's length in bars is drawn log-uniform on [200, 30000], which spans step 1's daily p05 of 85 up to the intraday depths. A cell's positions come from a two-state chain (flat, in):
+- the chance of entering per bar is drawn log-uniform on [0.0005, 0.02];
+- the chance of exiting per bar is drawn uniform on [0.01, 0.2].
+
+That puts completed trips per bar around the range step 1 measured (0.00015 to 0.31). The family's prior is measured on a separate calibration run of 20,000 bars of the same chain:
+- SQ: flips per bar;
+- C: SQ / 2;
+- A: completed per bar.
+
+**Truth.** The cell's own completed round trips (`pilot_test.trade_unit`), against the minimum of 30. The gate's arithmetic is applied as written: `can_test = bars x prior >= 30`.
+
+**The base world is long-or-flat.** Two plant worlds:
+- **P-REV:** the family REVERSES (long to short to long, never flat). One flip opens one trip and completes another, so flips per completed trip is about 1.
+- **P-ZERO:** the table carries one family that completes no trip (exit chance 0), and the gate reads the minimum over families, as A0 does.
+
+**Clauses (each with its materiality, chosen a priori):**
+
+- **W1, the unit.** In the base world, in every seed: the median of C's `estimated / true completed` lies in [0.8, 1.25], and the median of SQ's is at least 1.8.
+  - Basis: S1 makes the true completed count the target. A median within 25% is an estimate with no unit error.
+  - Materiality: 1.8 is step 1's lowest measured instrument (XOM, 1.55) rounded up to the theory's 2. SQ must show the unit error for C's fix to mean anything.
+- **W2, false testability.** In the base world, in every seed: the share of cells C calls testable whose true count is under 30 is at most SQ's share, and lower than SQ's by at least 2 percentage points.
+  - Basis: false testability is the error the gate guards against (section 2.1). Two points is chosen a priori as the smallest difference worth a ruling at 400 cells.
+- **P1, the reversal plant.** In P-REV, in every seed: the long-or-flat guard flags the family, and C's median `estimated / true` is at most 0.6.
+  - The guard is the test section 3.2 part 2 owes. It flags a family whose flips per completed trip on its calibration run lies outside [1.9, 2.1].
+  - If the guard does not flag, the guard is unsound. If C's median ratio is above 0.6, the plant did not plant anything. Either way the gate is unsound.
+- **P2, the zero plant.** In P-ZERO, in every seed: A0 calls 0 cells testable while at least 10% of the cells truly hold 30 trips or more. This reproduces step 1's break of A0 inside the worlds. If it fails, the world does not carry the break.
+
+### Leg E: our own stores, the bar-size question graded E in step 2
+
+**What it measures.** On the 10 F198 instruments, it reads each `<SYM>_1h.csv` cache file from the live tree (`date,value`; the 1h file, not resampled). It runs each family in `TURNOVER` that is also in `run_specifications.GRIDS`, with its GRID candidate (`GRIDS[f][1]`), its `SINGLE` function and `WARMUP`, exactly as F198 ran them on daily. It counts completed round trips per bar with `pilot_test.trade_unit` over the whole series. It reads no returns and no holdout boundary, and the counts are positions only.
+
+**Clauses:**
+
+- **E1, is C conservative at 1h?** For each instrument, take the least NONZERO completed-trips-per-bar over the families at 1h. E1 holds where that is at least 0.0012 (C's figure) on at least 8 of the 10 instruments.
+  - Basis: C is a lowest plausible rate. If a family's 1h rate falls below it, C claims more trades at 1h than that family yields.
+  - Materiality: 8 of 10, chosen a priori, allows one or two thin series.
+  - If E1 fails, C is NOT conservative at intraday bar sizes. The finding goes to the ask as a limit on C (a per-bar-size figure would be needed), not as a reason to build again.
+- **E2, recorded and not judged.** Per family, the ratio of its 1h completed-per-bar to its daily completed-per-bar (from F198's cells), as a median over instruments. This answers step 2's open question with a number. No threshold, because no source gives one.
+
+**What the result does to the ask.** All of W1, W2, P1 and P2 holding is required for leg S to support C. A failed plant makes the gate unsound, and that is reported as such. Leg E bounds where C is honest, whichever way it reads. Nothing about these clauses changes after the gate is written (R3).
