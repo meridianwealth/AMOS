@@ -70,8 +70,14 @@ five such names were mentions, and they held Order positions 1 to 5.
 **It NAMES a declared cycle and does not resolve one** (F242 / CL-902,
 2026-11-20). Rows whose `Blocked on` cells name each other cannot each come
 after their blocker. `declared_cycles` finds every such knot among the live
-rows; the plan and `--write` print it and `--check` reads 1 on it, column
-current or not. The order the knotted rows carry is unchanged and arbitrary.
+rows; the plan, `--write` and `--check` print it. `--check`'s EXIT answers
+only whether the column is current (R-CL902-1 option ii, PROVISIONAL
+2026-11-20, built under Hussain's direction of ledger 0766b79b and awaiting
+his review; `research/R-CL902-1-check-on-cycle-ask.md`): a cycle reads red in
+the order test and in `test_the_LIVE_register_declares_no_cycle`, rows named.
+Until then `--check` read 1 on any cycle, and the anti-drift pin, which reads
+that exit, then prescribed a `--write` that cannot cure a cycle. The order the
+knotted rows carry is unchanged and arbitrary.
 The fix is a reworded cell, which is the register's, never this tool's.
 
 HOW `--write` TOUCHES THE SHARED REGISTER (CL-151, addendum of 2026-10-08)
@@ -606,8 +612,9 @@ def write_column(path: pathlib.Path = DEFAULT_REGISTER, *,
 def _say_cycles(text: str) -> None:
     """Print the declared cycles of a register's text. `--write` is NOT
     refused on one: the column it writes is still the computed order, and a
-    refusal would leave the register stale as well as knotted. `--check` is
-    where a cycle reads red."""
+    refusal would leave the register stale as well as knotted. A cycle reads
+    red in the order test and the live no-cycle test, never in a command's
+    exit (R-CL902-1, PROVISIONAL)."""
     rows = _parse_lines([b for b, _e in split_lines(text)])[2]
     for line in cycle_lines(declared_cycles(rows)):
         print(line)
@@ -627,17 +634,23 @@ def check_column(path: pathlib.Path = DEFAULT_REGISTER) -> int:
         for seq, got, exp in bad[:12]:
             print(f"   {seq:6s} written {got!r}  computed {exp!r}")
         print("\nThe column is GENERATED. Re-run --write; never hand-edit it.")
-    # F242 / CL-902: a declared cycle reads RED here even when the column is
-    # current. The order test is already red on one (some row of a cycle must
-    # precede its blocker), and before this it was the only signal, with a
-    # message that named a symptom. Now the two owners agree and this one
-    # names the rows.
+    # F242 / CL-902: a declared cycle is PRINTED here, rows named. The EXIT
+    # answers one question, is the column current (R-CL902-1 option ii,
+    # PROVISIONAL 2026-11-20, ledger 0766b79b's direction; research note
+    # `research/R-CL902-1-check-on-cycle-ask.md`, gate
+    # `scripts/mc_cl902_1_check_on_cycle.py`). It read 1 on any cycle from
+    # 89ef7ccc: the anti-drift pin, which asserts this exit is 0, then told
+    # its reader to re-run `--write`, which cannot cure a cycle, and
+    # `tools/fold_pending/F46_fix_order_cell.py` refused correct fixes. A
+    # cycle reads red in the order test and the live no-cycle test.
     knots = cycle_lines(declared_cycles(rows))
     if knots:
         print(("\n" if bad else "") + "\n".join(knots))
-    if bad or knots:
+    if bad:
         return 1
-    print(f"OK: all {len(rows)} rows match the computed order")
+    print(f"OK: all {len(rows)} rows match the computed order"
+          + (" (a declared cycle is printed above: reword a cell)" if knots
+             else ""))
     return 0
 
 

@@ -12,7 +12,14 @@ What is pinned here:
 
   * `declared_cycles` names every knot of live rows that wait on each other,
     whatever the cells' opening literal says;
-  * `--check` reads 1 and prints the cycle, and the plan prints it;
+  * `--check` PRINTS the cycle, and the plan prints it. Its EXIT answers only
+    whether the column is current: 0 on a cycle with a current column, 1 on a
+    stale one (R-CL902-1 option ii, PROVISIONAL 2026-11-20, built under
+    Hussain's direction of ledger 0766b79b and awaiting his review;
+    `research/R-CL902-1-check-on-cycle-ask.md`). Until then it read 1 on any
+    cycle, which made the anti-drift pin prescribe a `--write` that cannot cure
+    it. A cycle reads red in the order test and in
+    `test_the_LIVE_register_declares_no_cycle`, rows named;
   * the ORDER ITSELF DOES NOT MOVE: this build names, it does not re-order.
     Which row a named blocker holds is CL-902's other half and is Hussain's.
 
@@ -157,12 +164,37 @@ def _file(tmp_path, *specs):
     return p
 
 
-def test_check_reads_RED_on_a_cycle_and_prints_it(tmp_path, capsys):
+def test_check_reads_OK_on_a_cycle_with_a_current_column_and_prints_it(
+        tmp_path, capsys):
+    """R-CL902-1 option ii (PROVISIONAL 2026-11-20). The exit answers one
+    question, is the column current; the cycle is SAID, and reads red in the
+    order test and the live no-cycle test. Read 1 before: the anti-drift pin
+    then told its reader to re-run `--write`, which cures nothing."""
     p = _file(tmp_path, ("A01", "OPEN", "A02"), ("A02", "OPEN", "A01"))
-    assert RO.check_column(p) == 1
+    assert RO.check_column(p) == 0
     out = capsys.readouterr().out
     assert "CYCLE" in out and "A01 -> A02 -> A01" in out
     assert "STALE" not in out, "the column is current; only the cycle is wrong"
+
+
+def test_TWIN_check_reads_STALE_on_a_cycle_with_a_stale_column(
+        tmp_path, capsys):
+    """The twin: a cycle does not HIDE a stale column. Same knot, one Order
+    cell wrong: the exit is 1 and both the stale row and the cycle are said."""
+    p = _file(tmp_path, ("A01", "OPEN", "A02"), ("A02", "OPEN", "A01"),
+              ("A03", "OPEN", "nothing"))
+    text = p.read_bytes().decode("utf-8")
+    pairs = RO.split_lines(text)
+    lines = [b for b, _e in pairs]
+    _s, header, rows, idx = RO._parse_lines(lines)
+    (i,) = [i for i, r in zip(idx, rows) if r.seq == "A03"]
+    lines[i] = RO._replace_cell(lines[i], header.index(RO.ORDER_COL), "99")
+    p.write_bytes("".join(b + e for b, (_o, e) in zip(lines, pairs))
+                  .encode("utf-8"))
+    assert RO.check_column(p) == 1
+    out = capsys.readouterr().out
+    assert "STALE" in out and "A03" in out
+    assert "A01 -> A02 -> A01" in out
 
 
 def test_TWIN_check_reads_OK_with_no_cycle(tmp_path, capsys):
@@ -219,8 +251,11 @@ def _two_free_live_rows(text):
 
 
 @live
-def test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_reads_red(
+def test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_check_reads_ok(
         tmp_path, capsys):
+    """On live bytes: the planted knot is named, the order test's own reading
+    is red on it, and `--check` (column regenerated, so current) reads 0 while
+    printing it (R-CL902-1 option ii, PROVISIONAL)."""
     text = REGISTER.read_bytes().decode("utf-8")
     a, b = _two_free_live_rows(text)
     planted = _append_to_blocked_cell(
@@ -231,8 +266,14 @@ def test_LIVE_BYTES_a_planted_two_row_cycle_is_named_and_reads_red(
     rows = RO.parse(p)[2]
     assert [a, b] in _paths(rows)
     assert RO.write_column(p, lock=tmp_path / "door.md.lock") == 0
+    rows = RO.parse(p)[2]
+    order, _u, live_blockers = RO.plan(rows)
+    pos = {r.seq: i for i, r in enumerate(order)}
+    assert any(not pos[x] < pos[r.seq] for r in order
+               for x in live_blockers[r.seq] if x in pos), (
+        "the order test must read red on the knot: that is where a cycle fails")
     capsys.readouterr()
-    assert RO.check_column(p) == 1
+    assert RO.check_column(p) == 0
     assert f"{a} -> {b} -> {a}" in capsys.readouterr().out
 
 
@@ -249,8 +290,7 @@ def test_LIVE_BYTES_TWIN_one_planted_name_is_no_cycle_and_reads_ok(
     assert _paths(RO.parse(p)[2]) == before, "one name must add no cycle"
     assert RO.write_column(p, lock=tmp_path / "door.md.lock") == 0
     capsys.readouterr()
-    want = 1 if before else 0
-    assert RO.check_column(p) == want
+    assert RO.check_column(p) == 0   # a current column, cycle or not (R-CL902-1)
     assert f"{a} -> {b}" not in capsys.readouterr().out
 
 

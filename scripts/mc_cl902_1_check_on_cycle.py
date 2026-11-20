@@ -4,8 +4,10 @@
 
 Seeded worlds of registers whose truth is known by construction (is a cycle declared, is the stored column current).
 Every check runs on the SHIPPED path: the register is written to a scratch file, its column by `RO.plan_write`, and
-`RO.check_column` is run on it with its printed lines captured. The as-built exit IS option i; ii to vi are derived from
-the same run's printed `STALE:` and `CYCLE:` lines. Pre-registration: `research/R-CL902-1-check-on-cycle-ask.md`,
+`RO.check_column` is run on it with its printed lines captured. Every option, i included, is derived from that run's
+printed `STALE:` and `CYCLE:` lines. (As committed at 4acb0d5f, i was the shipped exit, which was i's until ii was
+built as a PROVISIONAL on 2026-11-20; i is now FROZEN here as "1 if STALE or CYCLE", so a rerun after the build still
+scores i. The records of 2026-11-20 stand on the first form, and the frozen form reproduces their digests.) Pre-registration: `research/R-CL902-1-check-on-cycle-ask.md`,
 "5. Step 4: pre-registration" (95fbd116). Reads no store and writes nothing but its own record under `--write`.
 
 DETERMINISM: every draw is seeded by argument (`--fresh` draws the seed from the operating system once, prints it and
@@ -137,9 +139,9 @@ def read_options(code, out, order_red, plant):
     if not (stale or cyc or "OK:" in out):
         raise SystemExit(f"REFUSED: the shipped check printed none of STALE:, CYCLE:, OK: -- {out[:200]!r}")
     ex = {
-        "i": code,
+        "i": 1 if (stale or cyc) else 0,      # FROZEN: as built at 89ef7ccc, before ii
         "ii": 1 if stale else 0,
-        "iii": code,
+        "iii": 1 if (stale or cyc) else 0,
         "iv": 1 if (stale or (cyc and order_red)) else 0,
         "v": 1 if stale else (2 if cyc else 0),
         "vi": 1 if stale else 0,
@@ -147,7 +149,7 @@ def read_options(code, out, order_red, plant):
     refused = {o: False for o in OPTIONS}
     refused["iii"] = cyc
     if plant == "ii_reads_cycle":
-        ex["ii"] = code
+        ex["ii"] = ex["i"]
     if plant == "ii_refuses_write":
         refused["ii"] = cyc
     return ex, refused
