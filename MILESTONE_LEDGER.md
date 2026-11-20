@@ -111657,3 +111657,50 @@ FILES:
 - `scripts/mc_cl946_verdict_first.py`
 - `scripts/mc_cl946_slot_trial.py`
 - `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 1412 — F248 / CL-924 BUILT at 5f85c397: EVT-013's persistence window DELAYS a change that completes in one bar instead of deleting it; `detect` measures a newly confirmed regime from the regime it left (session A1, worktree wt-A1, 2026-11-20)
+
+Session A1, worktree wt-A1. Cluster F248-EVT013-PERSISTENCE-LOSES-CHANGE, row CL-924 (logged by A10 from CL-918's step-4 simulation), dispatched from batch B-9 (Hussain, 2026-11-20: *"2. update it because we've got 25 clusters opened up now"*). Tier 3; needs no ruling. Note `research/R-CL924-evt013-persistence-delays.md`.
+
+**The defect, with its file and quote.** `adaptive_apex/runtime/regime_events.py` `detect` at 131a3e45: "if supporting < min_supporting: return None", applied to the previous call and the new one only. A step from one regime to another in one bar was refused on its first bar (one supporting observation), and on the next the previous call was already in the new regime, so nothing moved between the pair. CL-918's records (`artifacts/mc_cl918/gate_seed*.json`, H4): detection within 5 days 100% with the window off, 0% with it on, every seed and noise level. Reproduced on 131a3e45 with five RISK_ON_TREND calls then five RISK_OFF_TREND: no window, one event; window on, none.
+
+**The gap (R3).** A confirmation step was missing: nothing measured a newly persisted regime against the regime it left. Route step 2 answered it, because the docstring's purpose (wait for persistence) and the code's effect (delete what persists) disagree. The research found the same shape in every confirmation device it read (median filter, Hamilton's 67/33 band, on-delay alarms, CUSUM): a sustained change is reported LATE and a short one never. None drops a sustained change (all grade B; the note's table).
+
+**Built (5f85c397).**
+- `_confirmed_before(observations, run, min_supporting)` returns the last call of the most recent run of at least `min_supporting` before the trailing run. It steps over unconfirmed runs (a refused spike), and returns `None` where the window shows none, or where that entry is a bare label.
+- `_criterion` is the module's one firing test, decided on the distributions.
+- `detect`: on the bar the trailing run first EQUALS `min_supporting`, the new call is also measured from that confirmed call. Where the criterion holds there, the event fires with it as `prior`. Otherwise the successive pair is decided exactly as before. No number changes: 0.10 and `MIN_SUPPORTING_OBSERVATIONS = 2` stand, and `observations=None` callers are untouched.
+
+**What it does that the check does not require.** The check (H4) asks only that a one-bar change be detected. The mechanism also:
+- reports a change made in several small steps with its whole distance (0.25 then 0.45 reports 0.70);
+- keeps a reversion from a refused spike silent;
+- fires once per confirmed change, not again while the change holds;
+- never loses a bar the old rule fired. This is pinned by a property test over 300 random sequences against the old rule, frozen in the test.
+
+**Proof.**
+- `tests/test_cl924_evt013_persistence_change.py`, 12 tests. RED plant `test_a_one_bar_change_is_reported_once_confirmed`; GREEN twin `test_a_one_bar_spike_that_reverts_is_never_reported`.
+- On 131a3e45's `adaptive_apex/` (scratch copy) the plant and five other mechanism tests fail and the twin passes. A seventh, the RG2-1 builder test, errored there for want of the data directory in the copy; in the tree it passes.
+- **Re-score (R3, the stage).** CL-918's own gate, `scripts/mc_cl918_evt013_noise.py` (unchanged), was run on the fix. Seeds 918, 20261120 and fresh 155104; records `artifacts/mc_cl924/rescore_cl918_seed*.json`.
+  - Window-on detection went from 0% to 100% in every change world, seed and threshold, with one event per replication.
+  - H2 passes and the plants are OK.
+  - Window-off arms are identical to the PRE-FIX `detect` on the same panel (`research/measure_cl924_ab_pre_fix.py`, record `artifacts/mc_cl924/ab_pre_fix_seed918.json`). CL-918's own records cannot be compared byte for byte, because PANEL-I2 gained a row (2026-11-19) and the noise unit moved with it.
+- **The price, reported.** Seed 918, 0.10 with the window, fires in 49,900 pairs:
+  - N4 (on every threshold): 5,073 to 7,445 at m 0.25, 11,624 to 13,048 at m 0.5, 14,364 to 15,162 at m 1.0.
+  - N5: 7,473 to 7,473, 17,964 to 18,242, 18,180 to 19,561.
+  - N1 to N3: unchanged.
+  - At a boundary the window now reports each confirmed switch it used to lose. N4 with the window, 15.0% of days at m 0.25, stays far under 58.3% without it.
+
+**Limits, named.**
+- A window too short to show the regime left fires nothing new (pinned: window 2 none, window 4 fires). `mc_cl918` passes 5; `build_rg2_1` passes all history.
+- Persistence is counted on the LABEL, so a distribution change with no label change is not delayed (N5). That bears on CL-918's open criterion ask and is not built here.
+- The event is reported `min_supporting - 1` bars late and is not dated back; its `prior` carries the regime left's own time.
+
+**Suite.**
+- Focused (`tools/suite_time.py focused --paths` over the two changed code paths): 34 collected, 34 passed.
+- The regime scenario files (`tests/test_cl924_evt013_persistence_change.py`, `test_family_regime_scoring.py`, `test_m11_negative_controls.py`, `test_scenario_results_m11.py`): 292 collected, 292 passed, so no scored scenario moved.
+
+RULINGS: none yet. None asked; no provisional.
+
+FILES. `adaptive_apex/runtime/regime_events.py`, `tests/test_cl924_evt013_persistence_change.py`, `research/R-CL924-evt013-persistence-delays.md`, `research/measure_cl924_ab_pre_fix.py`, `artifacts/mc_cl924/` (5f85c397); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
