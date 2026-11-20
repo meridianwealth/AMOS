@@ -2229,7 +2229,7 @@ CLUSTERS = (
     Cluster(
         key="F206-MAKER-LIVE-PROBE",
         mechanism="post-only cancel and timeout are measured only by a live resting order, and no post-only order path exists",
-        rows=("803", "901", "919"),
+        rows=("803", "901", "919", "954"),
         founded_on=("803",),
         files=("adaptive_apex/execution/live_kraken_adapter.py",),
         tier=3,
@@ -2585,6 +2585,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=1,
         note="logged by A13 2026-11-20 at amos-assistant's word (take the close-queue backlog, research first, the four steps on what would cut the lag); placeholder owner amos-assistant, pooled DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what ONE close costs and holds (the session it ties up, the gates it selects, how often it runs them); this is the QUEUE's aggregate: arrivals above the service rate and a lag nothing measures or bounds, which stands even at a fixed per-close cost. F140's close is also queued (A9), and an open row added there would fail it, as with F233 and F234; F149-AGENT-ROLE-REGISTRY: F149 is a vendor-neutral role registry; it shares close_queue.py only as one route a role uses, not the queue's service rate; F151-HOOK-UPKEEP: F151 is session-hook upkeep (the finish notice re-armed by memory, hook-ran records); it touches the close's notice, not how fast closes are served.",
+    ),
+    Cluster(
+        key="F259-PREREG-CRITERION-INFEASIBLE",
+        mechanism="a pre-registration's deciding criterion is not checked, before the scored run, to be satisfiable by the inputs it names (a deciding world or window with no decisions, or a cell that cannot fill), so a gate can be committed and run whose verdict was fixed in advance",
+        rows=("951",),
+        founded_on=("951",),
+        files=("adaptive_apex/governance/ask_readiness.py",),
+        tier=3,
+        note="logged 2026-11-20 by A7 from F206 / R-CL803-2 (research/R-CL803-2-kraken-tif-with-fees.md section 106), at amos-assistant's word, as its own row; written POOLED with amos-assistant as placeholder owner at its word (A7 holds F206, CL-692); F258 is A14's (CL-949) DECLINED PROPOSALS at intake — F197-ASK-FOUR-STEP-UNCHECKED: F197 is whether the four steps ran in order before an ask; that check is built and passed here. This row is whether a pre-registered criterion can be met at all, a property of the pre-registration's content, not of the step order.; F247-CLAIM-RULING-CHECK-NEW-CLUSTER: F247 is the claim tool's ruling check for a new cluster; no claim or ruling check is involved here.; F249-ASK-READINESS-UNREADABLE-NO-CURE: F249 is ask_readiness misreading a note's headings or misnaming a cause; here it read the headings correctly, and the gap is a check it was never given..",
     ),
 )
 

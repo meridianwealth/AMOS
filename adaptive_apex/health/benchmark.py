@@ -2524,6 +2524,13 @@ FAULT_CLASS: Dict[str, str] = {
     # a derived reading printed at session start computed once and never
     # recomputed from the register
     "CL-952": "K05",
+    # a pre-registered gate that cannot come out PASS: a deciding input holds
+    # no decisions (F206 / R-CL803-2, found by the builder; ask_readiness read
+    # READY)
+    "CL-951": "K01",
+    # a live sender's journal writer stubbed in every test, so the real append
+    # path was never called before a live run (F206, 536447d0)
+    "CL-954": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
