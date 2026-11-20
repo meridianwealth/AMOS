@@ -356,3 +356,24 @@ They DISAGREE on the cost of being right.
   staleness, until it is scheduled).
 * Plants first: a basket of an aligned and an offset member, plus weekend
   bars, joins on true days; a twin with no offset is unchanged.
+
+*Dated correction, 2026-11-20, same day (A2), found by the build's focused
+run:* step 3's ~~"No ruling is needed: the row's own cell reads "no""~~ is
+WRONG for K3R.
+* `tests/test_fx_candle.py::test_nothing_outside_the_build_reads_the_store`
+  pins that a module importing the own-candle store *"is a reader of the own
+  store, and a reader needs a ruling (addendum 797)"*. Addendum 797 records
+  the FX candle brief approved, *"yes for both"*.
+* `basket_lane` reading `series/fx_candle` is exactly such a reader. The
+  row's own cell ("no") answers whether the DEFECT needs a ruling. It does
+  not answer whether K3R's MECHANISM does.
+* The step skipped was R4 step 6, the ledger, at step 3.
+* The build was written and proven: 4 plants RED and the twin GREEN on HEAD;
+  with the build, 18 passed. It was NOT landed, and is kept outside the tree.
+* Admitting a new reader means changing that census's allowed list, which
+  R3 forbids in the same act as a build.
+* **So K3R goes to Hussain as a reader ruling** (through amos-assistant),
+  and is built only on his word. Under the direction of ledger note
+  0766b79b it falls under none of the three exceptions (Sharia, live orders
+  or money, ARCH-06 ratification). Whether the census's own rule may be
+  passed provisionally is his, not this build's.
