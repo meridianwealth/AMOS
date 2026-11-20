@@ -466,3 +466,53 @@ and is not amended a third time in this note.
 
 The build's tests (section 8, last paragraph) then hold the shipped `_fault_rows` and
 `misshaped_fault_rows` equal to THIS REF-reader.
+
+## 11. Step 4 — Results of run 2 (the gate as amended in section 10, ed8fd8c3): PASS
+
+Run at ed8fd8c3, live vault `C:\Users\info\Documents\AMOS-vault`. Printed verbatim:
+
+```
+seeds [788, 789], 300 worlds each; damaged rows 1436
+  REPORTED d1 unpadded: {'yielded right': 482, 'named': 0, 'lost': 0}
+  REPORTED d2 bare ' | ': {'yielded right': 0, 'named': 489, 'lost': 0}
+  REPORTED d3 bare |x|: {'yielded right': 0, 'named': 465, 'lost': 0}
+REF  G1 mis-routes 0, G2 lost 0, G3 undamaged diffs 0, live: 965 rows, 0 named, 0 diffs
+REF  G4 violations 0, malformed worlds 0, G5 worlds 112, not one page 0
+P-A  mis-routes 489, lost 971
+P-B  G4 violations 95, two pages 72 of 72 not-SOUND loss worlds
+PLANTS RED (as they must)
+PASS
+```
+```
+seeds [1788], 300 worlds each; damaged rows 719
+  REPORTED d1 unpadded: {'yielded right': 244, 'named': 0, 'lost': 0}
+  REPORTED d2 bare ' | ': {'yielded right': 0, 'named': 251, 'lost': 0}
+  REPORTED d3 bare |x|: {'yielded right': 0, 'named': 224, 'lost': 0}
+REF  G1 mis-routes 0, G2 lost 0, G3 undamaged diffs 0, live: 965 rows, 0 named, 0 diffs
+REF  G4 violations 0, malformed worlds 0, G5 worlds 50, not one page 0
+P-A  mis-routes 251, lost 495
+P-B  G4 violations 49, two pages 35 of 35 not-SOUND loss worlds
+PLANTS RED (as they must)
+PASS
+```
+
+Every gated clause holds on both fixed seeds and the pre-registered fresh seed; both plants bite.
+Unpadded re-renders are now READ RIGHT (not merely named); bare-pipe rows are NAMED, never routed
+by shifted index; the live log (965 rows) routes identically, bytes included. **Counted trials,
+stated:** the alarm policy ran once and passed; the reader policy ran twice (section 9 failed,
+recorded), and passed on its second, pre-registered before the run.
+
+**Agreement, restated against the gate:** code, our measurement and the research now agree on
+both halves. The one disagreement section 9 opened (spec rendering vs bytes consumers see) is
+resolved for the bytes: the spec (S1) governs the SPLIT, and the written bytes are what a consumer
+reads. The disagreement of section 7 stands as the ruling's: R-F46-1 as worded makes a loss a
+re-render; the recommendation (1c) inhibits the shape page for a loss the shared-file alarm owns,
+and the gate shows one page per loss with the watcher alive, two without the refinement. Nothing
+read covers a dead suppressor; the fallback keeps today's page there.
+
+**The build this admits** (provisional under ledger 0766b79b, R-F46-1 and R-F46-2 still to be
+confirmed by Hussain): `rulings._fault_rows` and a new `rulings.misshaped_fault_rows` equal to the
+section 10 REF-reader; `_fault_log_items` raising ONE `UNREADABLE` item per register naming the
+mis-shaped rows; `rules.register_shape(…, daemon_alive=…)` equal to REF-alarm, its caller passing
+the liveness `daemons_down` already reads. Tests hold each equal to its reference on the gate's
+worlds, plus the flood bound and the writer pin.
