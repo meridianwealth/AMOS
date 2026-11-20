@@ -92,3 +92,36 @@ Abstract-only, NOT USED for this ask (listed so no reader takes their absence fo
 own comment marks PROVISIONAL: a closure built on it inherits that, and (A) must say so. And the target a short cell
 misses is, in its own words, *"A coverage target, gating nothing."*: an owed line costs a hand, never a trade, which makes (B) cheaper than step 1 made it sound
 and puts the weight on whether a hand with no new fact in it is a cost worth removing.
+
+## Step 3: the options refined, and the recommendation
+
+Steps 1 and 2 broke (A) in three places, and each break has a repair that keeps it honest:
+1. **Its reason overclaimed.** Refined: a closure states only what the census holds, that no rule holding under one day
+   passes the cost door on the cell, and names the hunted families that do pass with their multi-day holds and stay hunted.
+2. **Its reopen fact is read by nobody.** Refined: each closure carries its reopen round trip as a NUMBER beside the
+   prose, and `rule_programme.owed` reads it against the registered round trip, so a closure whose condition has come
+   true prints as owed work the same way a short cell does. A closure that cannot reopen itself is option (B)'s hand
+   problem turned into silence, which is worse.
+3. **It stands on a provisional door.** Refined: the closure says so in its own entry, so a ruling on R-CL577-2 that
+   moves the door is seen to reach these five cells.
+
+(B) refined is (A') without the closure: it could carry the same census and print the same lines forever. It still hands
+a session the row each wave with no new fact, and it leaves CL-777 and L98 unable to close on any evidence.
+(C) has no honest refinement: a source is what it lacks. (D) and (E) are not engineering's, and are laid out for Hussain
+below because fx 4h and crypto 8h are where (E) would change the table.
+
+**Recommendation: (A'), the refined closure, for all five cells.** The reason: on our stores no rule holding under a day
+pays at the registered cost on any of them (0 of 70 family-cells, and the one sourced sub-day structure benched reads
+1.26 to 1.46); three graded research passes found no costed source; an owed line there produces hands and no rules;
+and with the reopen figure machine-read, closing loses nothing that leaving open keeps, because the day the registry
+makes a sub-day rule payable the cell prints as owed again. It is not recommended as a statement that these cells
+cannot be traded: 17 family-cells of slow hunted rules pass the door there and keep running.
+
+**What Hussain is asked.** Confirm (A') for crypto 4h and 8h and fx 15m, 1h and 4h; or send any cell back to owed
+RESEARCH (B). And, his alone and not recommended either way: whether the hunted families that pass the door on a cell
+should count toward its two designed rules (E), which would read fx 4h and crypto 8h as FULL today and is a change to
+what the coverage table counts.
+
+**What step 4 must show before this is presented.** That the reopen figure in each closure is the round trip at which its
+benched reading is exactly 1.0, and that the reader returns a closure when, and only when, the registered round trip is
+under that figure. If either fails, (A') is not ready and the figures are recomputed.
