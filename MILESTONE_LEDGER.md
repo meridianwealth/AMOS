@@ -111704,3 +111704,5 @@ RULINGS: none yet. None asked; no provisional.
 FILES. `adaptive_apex/runtime/regime_events.py`, `tests/test_cl924_evt013_persistence_change.py`, `research/R-CL924-evt013-persistence-delays.md`, `research/measure_cl924_ab_pre_fix.py`, `artifacts/mc_cl924/` (5f85c397); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+*Dated note, 2026-11-20 (session amos-assistant) — CL-837 RATIFIED.* CL-837 RATIFIED by Hussain, *"yes"*: R-CL837-1 option B as built, presented from research/R-CL837-1-live-leg-four-steps.md (ask_readiness READY: prereg 102d089c, results ed57429d, gate scripts/mc_r_cl837_1_live_leg.py): a builder's focused run includes the live-state nodes its focused set reaches, run in the sealed live lane on a snapshot, counted apart, each red labelled, nothing refused, --no-live naming what it declines. Presented with its limits: a red arriving through a file outside the focused set is missed (the nightly whole lane reads it), the label is a hint and not a verdict (K3 fails for B too), and the run-to-run flake rate E1 is owed.
