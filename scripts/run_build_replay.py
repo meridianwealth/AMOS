@@ -29,6 +29,7 @@ if str(REPO) not in sys.path:                                  # pragma: no cove
     sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance.git_env import scrubbed          # noqa: E402
+from adaptive_apex.governance import pytest_launch as PL       # noqa: E402
 
 OUT_DIR = REPO / "artifacts" / "cl616_build_replay"
 CASES_FILE = OUT_DIR / "RP-BUILD-1_cases.json"
@@ -70,10 +71,11 @@ def run_tests(tree: Path, files) -> dict:
     present = [f for f in files if (tree / f).exists()]
     if not present:
         return {"rc": None, "tail": "no test file present"}
-    r = subprocess.run([sys.executable, "-m", "pytest", *present, "-q", "-p", "no:cacheprovider", "-x",
-                        "--basetemp", str(tree / ".pt")], cwd=str(tree), capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", timeout=900,
-                       env=dict(scrubbed(), AMOS_NO_LIVE_CLAUDE="1"))
+    with PL.by_file(present) as sel:           # F241 / CL-899: by file, any selection size
+        r = subprocess.run([sys.executable, "-m", "pytest", *sel, "-q", "-p", "no:cacheprovider", "-x",
+                            "--basetemp", str(tree / ".pt")], cwd=str(tree), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=900,
+                           env=dict(scrubbed(), AMOS_NO_LIVE_CLAUDE="1"))
     return {"rc": r.returncode, "tail": (r.stdout or r.stderr).strip().splitlines()[-1:] or [""]}
 
 

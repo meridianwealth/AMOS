@@ -20,6 +20,17 @@ from adaptive_apex.health.receipt_findings import (
     AMBER_PERSISTENCE_DAYS, defect_key, finding_id_for, mechanical_findings)
 
 
+def _estate(tmp_path):
+    """F241 / CL-900: the estate these runs read is the test's OWN, and empty.
+    They passed `root="."`, so a tree whose `data/` is joined onto the live
+    stores (every close's linked tree) handed the run the live proposals record
+    and the live T2 status; since 52cb439c both report under CORRECT, and
+    "no receipts" read `fine`. The health root stays `tmp_path`, as before."""
+    d = tmp_path / "_estate"
+    d.mkdir(exist_ok=True)
+    return str(d)
+
+
 def _r(checker, outcome, qid="Q34.C1", no=34, label="T0 parity runner",
        run_on="2026-09-17", detail="4/43 parity rows not PARITY_OK"):
     return CheckReceipt(run_on=run_on, checker=checker, component_no=no,
@@ -114,7 +125,7 @@ def test_words_grade_the_nights_receipts_and_the_page_says_so(tmp_path):
                                       label="Spawn (single-first)"),
              _r("PRODUCTIVE", "AMBER", qid="Q14.P1", no=14,
                 detail="c14.targeting_rows: 64 outside 3-sigma")]
-    report = run_full_assurance("2026-09-17", root=".",
+    report = run_full_assurance("2026-09-17", root=_estate(tmp_path),
                                 health_root=str(tmp_path),
                                 night_receipts=night)
     words = report["checker_words"]
@@ -137,7 +148,7 @@ def test_words_grade_the_nights_receipts_and_the_page_says_so(tmp_path):
 
 
 def test_no_receipts_reads_not_graded_and_says_nothing_ran(tmp_path):
-    report = run_full_assurance("2026-09-17", root=".",
+    report = run_full_assurance("2026-09-17", root=_estate(tmp_path),
                                 health_root=str(tmp_path))
     assert report["checker_words"]["CORRECT"] == "not graded"
     assert report["mechanical_receipts"] == 0
@@ -151,7 +162,7 @@ def test_standalone_run_reads_the_ledger_for_that_day_only(tmp_path):
     ledger = HarnessLedger(root=str(tmp_path))
     ledger.append(_r("CORRECT", "RED", run_on="2026-09-05"))   # history
     ledger.append(_r("CORRECT", "GREEN", run_on="2026-09-17"))
-    report = run_full_assurance("2026-09-17", root=".",
+    report = run_full_assurance("2026-09-17", root=_estate(tmp_path),
                                 health_root=str(tmp_path))
     # The old RED must not floor today's word (the crew page's defect).
     assert report["checker_words"]["CORRECT"] == "fine"
@@ -162,7 +173,7 @@ def test_standalone_run_reads_the_ledger_for_that_day_only(tmp_path):
 def test_a_standing_red_cuts_one_order_and_a_rerun_adds_nothing(tmp_path):
     _earn_red(tmp_path)
     night = [_r("CORRECT", "RED")]
-    first = run_full_assurance("2026-09-17", root=".",
+    first = run_full_assurance("2026-09-17", root=_estate(tmp_path),
                                health_root=str(tmp_path),
                                night_receipts=night)
     fid = finding_id_for(night[0])
@@ -179,7 +190,7 @@ def test_a_standing_red_cuts_one_order_and_a_rerun_adds_nothing(tmp_path):
     assert owned[0]["status"] == "OPEN"
     n_orders = len(orders)
     # Next night, same RED: nothing new.
-    again = run_full_assurance("2026-09-18", root=".",
+    again = run_full_assurance("2026-09-18", root=_estate(tmp_path),
                                health_root=str(tmp_path),
                                night_receipts=[_r("CORRECT", "RED",
                                                   run_on="2026-09-18")])

@@ -278,11 +278,16 @@ def test_the_test_that_only_runs_serially_is_deselected_and_run_after(monkeypatc
         stdout = "1 passed in 1s"
         stderr = ""
 
-    monkeypatch.setattr(HC.subprocess, "run", lambda argv, **k: calls.append(argv) or R())
+    # F241 / CL-899: the selection reaches pytest by file, which lives only while the run does,
+    # so the stand-in reads it at the launch; the options are still read off the launch line
+    from adaptive_apex.governance import pytest_launch as PL
+    monkeypatch.setattr(HC.subprocess, "run",
+                        lambda argv, **k: calls.append((argv, PL.selection_of(argv))) or R())
     ok, tail, failed = HC.run_pytest([node.split("::")[0], "tests/b.py"], REPO, workers=8)
     assert ok and failed == [] and "then serially" in tail
-    assert "--deselect" in calls[0] and "-n" in calls[0]
-    assert "-n" not in calls[1] and node in calls[1]
+    assert "--deselect" in calls[0][0] and "-n" in calls[0][0]
+    assert calls[0][1] == [node.split("::")[0], "tests/b.py"]
+    assert "-n" not in calls[1][0] and calls[1][1] == [node]
 
 
 def test_a_parallel_run_that_dies_names_what_it_last_finished():

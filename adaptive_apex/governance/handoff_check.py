@@ -393,8 +393,13 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
         # F140 (session A9, 2026-11-16): every test runs under `test_deadline`'s per-test limit, so a
         # test that never returns is named and ends its worker instead of holding a close slot for days
         from adaptive_apex.governance import test_deadline as TDL
+        # F241 / CL-899: the selection goes to pytest by FILE. As arguments, a selection near the
+        # whole suite is longer than one Windows command line (32,767 characters) and the launch
+        # died with WinError 206 before pytest started: F161's close, three runs, no verdict.
+        from adaptive_apex.governance import pytest_launch as PL
         r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
-                            *TDL.PLUGIN_ARGS, *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
+                            *TDL.PLUGIN_ARGS, *(par or []), *PL.selection_args(tests, lane_dir)],
+                           cwd=str(repo), capture_output=True, text=True,
                            # CL-358: never a repository-locating git variable,
                            # inherited or given (the run is in a live worktree)
                            encoding="utf-8", errors="replace",

@@ -37,6 +37,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance import git_env  # noqa: E402
+from adaptive_apex.governance import pytest_launch as PL  # noqa: E402
 from adaptive_apex.governance import test_durations as TD  # noqa: E402
 from adaptive_apex.governance import test_select as TS  # noqa: E402
 
@@ -104,9 +105,10 @@ def run_focused(paths, *, scanners: bool, run: bool, n: int) -> int:
     if not r["tests"]:
         print("  nothing to run")
         return 0
-    argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-n", str(n),
-            "--dist", "worksteal", "-rfE", *r["tests"]]
-    rc = subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
+    with PL.by_file(r["tests"]) as sel:        # F241 / CL-899: by file, any selection size
+        argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-n", str(n),
+                "--dist", "worksteal", "-rfE", *sel]
+        rc = subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
     print(f"the counts above are {r['label']}: report them as \"{r['label']}: N collected, M passed\", "
           "never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)")
     return rc
@@ -132,8 +134,9 @@ def run_baseline(commit: str, nodes, *, run: bool, rows=None) -> int:
         return 2
     # whole FILES: a node-id run is partial and could only ever vouch for its reds (`whole_files`)
     files = sorted({n.split("::", 1)[0] for n in want})
-    argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfE", *files]
-    return subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
+    with PL.by_file(files) as sel:             # F241 / CL-899: by file, any selection size
+        argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfE", *sel]
+        return subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
 
 
 def main() -> int:
@@ -188,9 +191,10 @@ def main() -> int:
     if not r["tests"]:
         print("  nothing to run")
         return 0
-    argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-n", str(a.n),
-            "--dist", "worksteal", "-rfE", *r["tests"]]
-    return subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
+    with PL.by_file(r["tests"]) as sel:        # F241 / CL-899: by file, any selection size
+        argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-n", str(a.n),
+                "--dist", "worksteal", "-rfE", *sel]
+        return subprocess.run(argv, cwd=str(REPO), env=git_env.scrubbed()).returncode
 
 
 if __name__ == "__main__":

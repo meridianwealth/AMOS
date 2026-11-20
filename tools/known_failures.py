@@ -212,8 +212,12 @@ def _run_once(nodeids, root: Path, timeout: int):
         {nodeid: failure message}) for one run."""
     with tempfile.TemporaryDirectory() as td:
         xml = Path(td) / "r.xml"
+        # F241 / CL-899: the node ids go to pytest by file, whatever their number
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from adaptive_apex.governance import pytest_launch as PL
         cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-               "--no-header", f"--junitxml={xml}", *nodeids]
+               "--no-header", f"--junitxml={xml}", *PL.selection_args(nodeids, td)]
         try:
             subprocess.run(cmd, cwd=str(root), capture_output=True,
                            timeout=timeout)
