@@ -1422,8 +1422,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a1f6383991875bd9333fbdadf95fc655e3bcab37"~~   # its pin, struck 2026-11-20 by the F160 / CL-911, CL-897 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F237 / CL-891 fold below; was: 2026-11-20 by the F160 / CL-911, CL-897 fold (A5, ledger addendum 1383; left since the pin a1f6383: CL-897, CL-911; arrived: CL-927, CL-928, CL-929) MEASURED with tools/ratchet_pin.py at vault 3afcd77
 #: ~~UNFOLDED_CL_VAULT = "3afcd77aee6db2b23216c1b25df2a2829d595272"~~   # its pin, struck 2026-11-20 by the F237 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-20 by the F237 / CL-891 fold (A10, ledger addendum 1385; left since the pin 3afcd77: CL-891; arrived: CL-930) MEASURED with tools/ratchet_pin.py at vault b00cf1b
-UNFOLDED_CL_VAULT = "b00cf1bd2ccc99ee33fe5a66e42e8ab6c971acbd"
+#: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F205 / CL-800, CL-927, CL-929 fold below; was: 2026-11-20 by the F237 / CL-891 fold (A10, ledger addendum 1385; left since the pin 3afcd77: CL-891; arrived: CL-930) MEASURED with tools/ratchet_pin.py at vault b00cf1b
+#: ~~UNFOLDED_CL_VAULT = "b00cf1bd2ccc99ee33fe5a66e42e8ab6c971acbd"~~   # its pin, struck 2026-11-20 by the F205 fold below
+UNFOLDED_CL_BASELINE = 97   # 2026-11-20 by the F205 / CL-800, CL-927, CL-929 fold (A4, ledger addendum 1386; left since the pin b00cf1b: CL-800, CL-927, CL-929; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4d1b17f
+UNFOLDED_CL_VAULT = "4d1b17ff91c3e4b075523637ca8477f65e6d1aab"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2767,6 +2769,9 @@ FOLDED_CL_IDS = frozenset({
     "911",    # FOLDED_DONE - a pooling is a board event the dispatcher and the hand writer read (F160, aa236f89, addendum 1383)
     "897",    # FOLDED_DONE - the start lines are read against the board when printed (F160, aa236f89, addendum 1383)
     "891",    # FOLDED_DONE - a close stamps check T and check G apart, and a reader reads them back (F237, 9879c1c9, addendum 1385)
+    "800",    # FOLDED_DONE - a venue disagreement is refused at VENUE_IDENTITY, naming both (F205, 5609de93, addendum 1386)
+    "927",    # FOLDED_DONE - a symbol disagreement is refused at SYMBOL_IDENTITY (F205, 205e11db, addendum 1386)
+    "929",    # FOLDED_DONE - run_replay.py hands the pipeline an agreeing pair (F205, 205e11db, addendum 1386)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

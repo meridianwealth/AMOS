@@ -3139,6 +3139,13 @@ CL_DISPOSITION: dict = {
     # F237 (2026-11-20, A10): CL-891 a close stamps check T and check G apart and a reader keeps finished,
     # ended-inside and unstamped phases apart (9879c1c9; ledger addendum 1385 at 8993fb67; vault e4379b0e)
     "891": FOLDED_DONE,
+    # F205 (2026-11-20, A4): CL-800 a disagreement between the instrument's venue and the market event's is
+    # refused at stage VENUE_IDENTITY (5609de93); CL-927 the same for the symbol, stage SYMBOL_IDENTITY, and
+    # CL-929 run_replay.py hands the pipeline an agreeing pair (205e11db); ledger addendum 1386 at 2e19d129;
+    # vault 01b6f5b
+    "800": FOLDED_DONE,
+    "927": FOLDED_DONE,
+    "929": FOLDED_DONE,
 }
 
 
