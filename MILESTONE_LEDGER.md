@@ -110566,3 +110566,35 @@ LEARN (drill step 23). The rule was ruled, built into the code, and left out of 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-902 RATIFIED.* CL-902 RATIFIED by Hussain, *"the ones which are ready are ratified"*: R-CL902-2 option D, as recommended in research/R-F242-order-rule-ask.md and addendum 1390: a "Blocked on" cell that opens with a not-blocked literal declares no blocker by its prose; a real blocker is declared with the fixed token BLOCKED-BY:. Put to him with the finding against it (today's rule scores lower harm, 2,992 against 4,892, unless the token is typed for most real blockers). Not ruled here: changing the order test instead (a separate route the note named), and R-CL902-1.
 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-917 RATIFIED.* CL-917 RATIFIED by Hussain, *"the ones which are ready are ratified"*: R-CL917-1 as recommended in research/R-CL917-reused-symbols.md, an engineering correction of the point-in-time breadth cache in the producer only: a held series that begins after its ticker's last removal is moved aside and kept, the member a named vendor gap; the departed company's series is asked once under the vendor's delisted code and held under the member's name only if it has a bar in the 30 days up to the removal day. It changes an input of the measurement behind CL-58 option (b); third simulation round on F199's statistic passed its plant.
+
+## Addendum 1394 — F118 / CL-909 FIXED at 27ace47f: the nightly's artifact-records question reads its blobs through one git process, and the nightly in a close's layout drops from 1,135 s to 606 s; CL-931 and CL-932 logged (session A7, worktree wt-A7, 2026-11-20)
+
+**The gap (R3), named before the build.** `HC.arch.artifact_records` (`adaptive_apex/health/artifact_records.py`) started one `git show` per blob. What the estate did in its absence: the health nightly spent about half its time starting git, and its run time followed the machine's load. So the nightly smoke test (`tests/test_health_nightly_smoke.py`) timed out in closes. F120's close -214 run 2 read `subprocess.TimeoutExpired`, labelled ENV, and the excuse was refused "CL-909 NO_HOLDER". What the build does that the check does not require: a reader whose git dies now raises, and the receipt reads ERROR. The per-blob read had turned every failure into an empty record, and against an empty old record any new one reads as an APPEND.
+
+**Measured (2026-11-20, session A7; the note is `research/R-CL909-nightly-smoke-budget.md`, e2790f0a):**
+- **The cause.** A profiled nightly in an estate copy of wt-A7 took 1,092 s. `artifact_records_receipt` took 551 s of it and started 4,973 of the run's 5,072 processes.
+- **The fix.** One `git cat-file --batch` per pass.
+  - Every committed change in this repository's history (2,406) gets an equal verdict to the old reader's: 2.6 s against 199.5 s.
+  - In the close's layout (a copy of the live tree, copied before the build landed), the nightly took 1,135.0 s before and 605.6 s after.
+  - Unlinked, it took 782.7 s before and 351 s after.
+  - So the close's ENV label was right that the layout adds time (606 s against 351 s), and the per-blob reader was the larger part.
+- **The base.** `NIGHTLY_BUDGET_S = 1105` was derived as 3x a 368 s run. In the live durations store that run is 2026-11-16's fastest row (that day: 368, 531 and 771 s fastest, median and slowest). Medians over the two weeks before ran 456-862 s.
+
+**Built (27ace47f):**
+- `adaptive_apex/health/artifact_records.py`: `_Blobs` replaces `_blob`.
+- `tests/test_cl909_artifact_blob_reads.py` (4 tests). The plant was RED on HEAD: "14 git processes for 8 changes and 41 for 26".
+- `tests/test_health_nightly_smoke.py`: comments only. Its stale "~50 s" figure is struck with a dated note, and a dated note at the budget records the base. 1 test function before and after.
+- **Focused:** 28 collected, 28 passed.
+- `NIGHTLY_BUDGET_S` is NOT changed. In the close's layout 1,105 s is 1.8x the fixed nightly, so it does not hold addendum 984's 3x there. A new figure is CL-932's, through the four steps; never a widening to pass a run (addendum 984).
+
+**Logged through the door, at amos-assistant's word:**
+- **CL-931**, K05, the new cluster F251-COPY-ARTIFACTS-UNCOPIED, held by amos-assistant to pool. Vault a7feb807, door 1360c663. An estate copy takes two artifact folders, while its own repository indexes all of them. So the question reads 2,524 uncopied records as DELETED in every copy.
+- **CL-932**, K04, F118, mine. Vault fc2c7b5e, door de73cbb7. A declared test budget rests on one measurement, and nothing re-reads it against the suite's recorded durations.
+
+**Learn (step 23).** The 368 s base was taken by me under CL-597 (addendum 1255) from one run. The durations store already held 455-907 s runs of the same test. The step skipped was step 10's own measurement: a single run was taken as the base without reading the store that records the distribution.
+
+LEFTOVERS: the nightly's remaining time — `LIMIT — import_closure 175 s, spec requirements 101 s and the capability light pass about 110 s of a profiled run remain, untouched by this build`
+LEFTOVERS: the budget does not hold addendum 984's 3x in a close's layout (1,105 s against a 606 s nightly) — `CL-932`
+
+RULINGS: none yet. CL-932's budget figure goes through the four steps before any ask.
+FILES. adaptive_apex/health/artifact_records.py, tests/test_cl909_artifact_blob_reads.py, tests/test_health_nightly_smoke.py (27ace47f); research/R-CL909-nightly-smoke-budget.md (e2790f0a); MILESTONE_LEDGER.md (this addendum).
