@@ -111372,7 +111372,11 @@ FILES. `tools/register_order.py`, `tests/test_register_order_cycles.py`, `script
 
 *Dated note, 2026-11-20, close (session A1, worktree wt-A1), under addendum 1407:* R-CL902-1 is BUILT as a PROVISIONAL at 620e6303 under ledger 0766b79b's direction, and the hand-off goes to amos-assistant with the ask text. CL-902's rows were folded at fa9d52ad, and this build adds no row. What this cluster leaves, and who owns it:
 
-LEFTOVERS: R-CL902-1 option ii, that --check exits only on a stale column and prints a declared cycle, is built provisionally and waits on Hussain's review through amos-assistant; to reverse it, restore the cycle clause in check_column and the two pins — `RULING CL-902`
+~~LEFTOVERS: R-CL902-1 option ii, that --check exits only on a stale column and prints a declared cycle, is built provisionally and waits on Hussain's review through amos-assistant; to reverse it, restore the cycle clause in check_column and the two pins — `RULING CL-902`~~ *(struck 2026-11-20, corrected below: its semicolon split the item, so the close read it untagged)*
+
+*Dated note, 2026-11-20 (session A1, worktree wt-A1), under addendum 1407:* the LEFTOVERS line above is restated without a semicolon, because the close's reader splits items on one (handoff_check L read it untagged).
+
+LEFTOVERS: R-CL902-1 option ii, that --check exits only on a stale column and prints a declared cycle, is built provisionally and waits on Hussain's review through amos-assistant, and to reverse it the cycle clause in check_column and the two pins are restored — `RULING CL-902`
 
 ## Addendum 1408 — F247 / CL-921, CL-930, CL-947 BUILT: the claim route refuses what its ruling check cannot read, serves its waits, and admits a PROVISIONAL build of a ruling-held cluster only on a READY four-step note, outside the three kinds Hussain kept; the dispatcher hands such a cluster (session A4, worktree wt-A4, 2026-11-20)
 
