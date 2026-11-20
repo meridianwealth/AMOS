@@ -2369,6 +2369,9 @@ FAULT_CLASS: Dict[str, str] = {
     # K05: the test's planted world (no receipts) and the root it hands the
     # run (the live estate) disagree
     "CL-900": "K05",
+    # the Kraken adapter's order-type map cannot reject: an unknown type
+    # becomes a market order (found under F206 / CL-803)
+    "CL-901": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

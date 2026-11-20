@@ -2229,7 +2229,7 @@ CLUSTERS = (
     Cluster(
         key="F206-MAKER-LIVE-PROBE",
         mechanism="post-only cancel and timeout are measured only by a live resting order, and no post-only order path exists",
-        rows=("803",),
+        rows=("803", "901"),
         founded_on=("803",),
         files=("adaptive_apex/execution/live_kraken_adapter.py",),
         tier=3,
