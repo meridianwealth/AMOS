@@ -22,7 +22,7 @@ What is not in question: §28.F (a worktree carries no link onto the live
 stores), CL-378 (the live-state tests are kept and run in their own lane), and
 the nightly promotion's whole live lane, which stays under every option.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -207,3 +207,42 @@ builder does not own) is the first; B's risk is the second.
 * **E1:** the run-to-run flake rate of the 137 live-state ids on an unchanged commit. Every source's advice is conditioned on "reliable".
 * **E2:** the misattribution rate of the parent re-reading when a store moves between the two readings.
 * **E3:** on our own history, the reds the focused set misses and the closure with the manifest catches, and at what cost.
+
+## 3. Step 3 — refine, and the recommendation
+
+### Dropped, with the step that dropped them
+
+* **C (whole lane at every landing):** step 1, 360 s on 210-300 landings a day (21-30 machine-hours); step 2, *"only fast, reliable ones"* (SWE book, B). A red found at someone else's landing reaches no owner.
+* **D (refuse on a red):** step 1, a refusal on stores the builder does not own, and an INCOMPLETE lane would stop landings; it turns a ruled check into a gate. Step 2, blocking on reds a change did not cause is measured costly (Parry 2021, A: 11x merge slowdown, 26% of builds), and the label it would refuse on is unmeasured (E2). No source supports it.
+* **E (at the close):** step 1, a median 10 h after landing and in one case never; step 2, late finding and ambiguous attribution (Memon 2017, B). It is A with a delay.
+* **F (fixtures):** step 1, re-opens CL-378 and hides the very mismatch cost_coverage caught. Not a source question.
+
+### Kept, and what refining them found
+
+* **A** stays as the baseline every option is measured against.
+* **B** (as built) is kept as the standing provisional.
+* **G** is kept unchanged. Refining it found one fact, measured on this tree today (derived from data): the closure of a change to `tests/live_state_tests.json` is the whole suite (`test_select.select(["tests/live_state_tests.json"])` = 1,068 files, 67 live-state files), so under G a manifest change runs the whole live lane, ~360 s. That happened in **1 of 1,512** landings since 2026-11-13 (`git log -- tests/live_state_tests.json`). f132's nodes were declared at 117b3378 (20 lines naming it) and are not declared today (0), so G reads the manifest of the tree being landed, not today's. No new option was added in this step, so none is owed a step-1 break.
+
+### The recommendation
+
+**Recommend G**: the live leg reads the live-state nodes of the change's CLOSURE set (which includes a manifest change), on a snapshot, in the sealed live lane; the hermetic count stays the focused set; a red is read again at the unchanged commit and labelled as this change's or carried; a skip is named; an unfinished lane reads INCOMPLETE; it **blocks nothing**; `--no-live` declines and names every node.
+
+**The reason, from steps 1 and 2:**
+* Reach on our own record: G reaches 2 of the 3 windowed red episodes, B 1 of 3 (step 1). The one B misses came through a non-code file.
+* The safe selection in the literature is the transitive closure with files (Gligoric 2015, A; Legunsen 2016, B). The focused set is a one-hop selection no source studies.
+* Cost: ~90 s at the median, on ~50% of landings, against B's ~80-90 s on 33% (step 1). The fixed ~80 s export dominates both, so the closure's extra files cost seconds, not minutes, except on the rare manifest change.
+* It blocks nothing because the evidence on blocking for reds a change did not cause is against it (Parry 2021, A), and because the evidence on ignoring reds is also against dropping them (Luo 2014, A; Rahman & Rigby via Parry, A): a read, labelled count is between the two.
+
+**What it costs that B does not:** about 50% of landings pay the leg instead of 33%; and G ADDS tests to what a builder runs beyond the focused set ruled on 2026-11-13 ("RECOMMENDATION TAKEN"), where B adds none. So G touches that ruling and is Hussain's to rule; B stays in force as built until he does.
+
+**What it does not fix:** a store red (availability) is prevented by no option; the label's error is unmeasured (E2); a subset run can itself redden (Parry 2021, A).
+
+### The criteria's form, fixed now, before any prediction
+
+The step-4 simulation scores A, B and G (D is reported as a plant). Each criterion is read **per world, in every world, on every seed**: none is pooled across worlds, so a world where G fails cannot be averaged away.
+* **K1, reach:** the share of code-caused reds caught before landing is at least B's, in every world.
+* **K2, cost:** the mean added wall time per landing stays within a stated budget, in every world.
+* **K3, attribution:** the share of labelled reds that are labelled as this change's when a store caused them stays within a stated bound, in every world.
+* **K4, no block:** no landing is refused (true by construction for A, B, G; D is the plant that fails it).
+
+The thresholds are set in the pre-registration with their reasons, before the gate is written.
