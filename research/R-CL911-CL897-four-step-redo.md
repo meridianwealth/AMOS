@@ -287,3 +287,65 @@ the two pieces are joined with "..." and the middle was not seen.
 4. **Gupta and Mumick names C1's break.** A view computed at one moment and never maintained is dirty from the next
    change of its base. C7 is recomputation at read time from the base, which the source calls wasteful only where
    maintenance is cheaper; the measured 0.92 s says it is not dear here.
+
+## 4. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+**Four-step: step 3 of 4**
+
+### 4.1 Refinements considered
+
+- **A1, refined by nothing.** Its three breaks are bounded: the absent-writer window costs today's state and no
+  worse; the terminal reading is the batch writer's, already in force under R-CL658-1; the ledger reference is
+  S13's rule. The CRDT text confirms the shape (a removal that is an element of its own, ended by a new element)
+  and corrects the first note's wording (it is the OR-Set's shape, not the 2P-Set's tombstone).
+- **B1, refined by words, not code.** Saltzer and Schroeder weigh complete mediation (refuse at the one writer)
+  against psychological acceptability (easy for the authority). The refusal already names the one command that
+  ends a pooling (`assignments.pooled_words`). B5, the only code refinement that would ease it, was dropped in
+  step 1b. Iyer and Druschel bound every wait by a timeout; the only bound available without a new number is the
+  occasion his word names, which B1 already puts in front of the coordinator when nothing else is left. B1's stall
+  is therefore stated as a LIMIT, unbounded in code and bounded by the coordinator, and the timeout is offered to
+  him as a question he may answer, not as a recommendation (no basis exists for a figure; drill step 6).
+- **C1 refined to C7.** Step 1 found C1 broken on the stores (9 of 14 joined-row lines name only finished rows);
+  step 1b broke C7 alone (11 of 14 move to the closing line, all open rows stay); Gupta and Mumick name the cause
+  (a view never maintained after its base changed). C7 carries its three limits: 0.92 s at start, a row folded
+  into another register reads closed here, and the two register copies must be unioned as `read_world` does. Two
+  design rules follow from the breaks: the open rows come in as a PARAMETER from the two callers (the hook and
+  `build_method`), never an import in `start_lines` (CL-731); and an unreadable register leaves the line as C1
+  prints it (unread is never read as closed, the rule `start_lines` already keeps for the close queue).
+
+### 4.2 The recommendation, each with its reason
+
+- **R-CL911-1: I recommend A1 as built, unchanged.** Reason: it is the only option that survives step 1 (A2 misreads
+  4 of 5 clusters on the real release words; A3 is undone by re-listing, F38 in five batches; A4 needs a false
+  ruling on CL-19; A5 makes the costlier error writable by ~30 more release writers; A6 is A2 with a field name),
+  and the A-graded sources (Shapiro et al.; Saltzer and Schroeder, least privilege) support its shape and its single
+  writer. Its limits are stated, not cured: the writer may be absent, "his terminal" is "no observed session", and
+  a word he gives off the ledger must be written to it first.
+- **R-CL911-2: I recommend B1 as built, unchanged in code, with the stall stated as a LIMIT.** Reason: B2 leaves 400
+  of 518 hands on unchecked routes (complete mediation, A), B3 makes the dispatcher decide an occasion that is his
+  and re-creates the ALONE harm, B4 is a number with no basis, B5 trades a cited end for an uncited one. Against it
+  stands Iyer and Druschel (A): idling is right only with a bounded wait, and B1's is bounded only by the
+  coordinator. Whether he wants a timeout is his to say; I do not recommend one, as no figure has a basis.
+- **R-CL897-1: I recommend AMENDING the provisional to C7** (C1 as built, plus: a row that joined a submitted hand is
+  printed as work only while it is open in the register, both copies unioned, read by the callers and passed in;
+  an unreadable register prints as now). Reason: C1 as built is broken on today's stores (step 1, M7), C7 removes
+  every false "begin" line and keeps every open row on a line (M9), and every other option breaks harder (C2 13 of
+  14 holds stale, C3 four routes to hook, C4 the standing hold unsaid, C5 7 holds stale, C6 at least six open rows
+  hidden). The defect in C1 is mine (build aa236f89) and is logged through the door as its own row; C7 is built
+  under that row after step 4, not in this note.
+
+### 4.3 What step 4 must be able to overturn
+
+Step 4's gate runs each option on simulated boards through the SHIPPED functions (`assignments.hand`,
+`assignments.pool`, `assignments.pool_refusal`, `dispatcher.pick_next`, `dispatcher.start_lines`), with the
+unbuilt options (A2, A5, B2, B5, C2, C6, C7) as thin wrappers stated in the gate. It overturns:
+
+- R-CL911-1 if A1 admits a pooling written by a session, or refuses one written by the assistant with a reference
+  and a quote; or if A2, fed the board's nine real release texts, misreads none.
+- R-CL911-2 if B1 lets any route hand a pooled cluster, or if B2 lets none through when typed routes are drawn.
+- R-CL897-1 if C7 prints any line as work that names only closed rows, hides any open joined row, or differs from
+  C1 in any world step where every joined row is open; or if C1 prints no false line (then C1's break was a
+  reading of today's board and not of the mechanism).
+
+Criteria are POOLED over all worlds of a policy (fixed here, before any prediction is written), and are counts of a
+forbidden event: any non-zero count where zero is required, or zero where a plant must be above zero, fails.
