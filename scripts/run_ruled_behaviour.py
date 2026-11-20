@@ -93,30 +93,17 @@ def run_nodes(work: str, nodes, scratch: str, tag: str, timeout: int = 1800) -> 
 
 
 def plants_of(work: str, texts: dict, only=None, declared=None) -> list:
-    """Every (ruling, kind, path, target, declared plant or None, nodes) to run, read from the export."""
-    ids = [r for r in texts if not only or r in only]
-    links = rb.test_links(work, ids)
-    sites = rb.code_sites(work, ids)
-    by_ruling = {}
-    for d in rb.standing(rb.DECLARED if declared is None else declared, texts):
-        by_ruling.setdefault(d.ruling_id, []).append(d)
-    jobs = []
-    for rid in ids:
-        mine = by_ruling.get(rid, [])
-        nodes = sorted(set(links[rid].nodes) | {n for d in mine for n in d.nodes})
-        if not nodes:
-            continue
-        for path, fn in sites[rid]:
-            jobs.append((rid, "gut", path, fn, None, tuple(links[rid].nodes)))
-        for d in mine:
-            jobs.append((rid, "edit", d.path, rb.declared_key(d).split("::", 1)[1], d, tuple(nodes)))
-    return jobs
+    """Every (ruling, kind, path, target, declared plant or None, nodes) to run, read from the export. The one
+    owner of what a plant is, is `ruled_behaviour.plants` (F256 / CL-944: `due` reads the same list)."""
+    return [(p.ruling_id, p.kind, p.path, p.target, p.declared, p.nodes)
+            for p in rb.plants(work, texts, only, rb.DECLARED if declared is None else declared)]
 
 
 def run_job(work: str, scratch: str, baseline: dict, job, tag: str) -> dict:
     rid, kind, path, target, d, nodes = job
     row = {"ruling": rid, "kind": kind, "path": path, "plant": rb.plant_key(kind, path, target),
-           "nodes": len(nodes), "fp_site": rb.fingerprint(work, path)}
+           "nodes": len(nodes), "fp_site": rb.fingerprint(work, path),
+           "fp_nodes": rb.nodes_fingerprint(work, nodes)}
     fp = Path(work, path)
     green = [n for n in nodes if baseline.get(n, ("", ""))[0] == "passed"]
     if not fp.is_file():
@@ -137,15 +124,35 @@ def run_job(work: str, scratch: str, baseline: dict, job, tag: str) -> dict:
     finally:
         fp.write_bytes(orig)
     outcome, failed = rb.grade({n: s for n, (s, _m) in baseline.items()}, planted, green)
+    flaky = []
+    if failed:
+        # F256 / CL-944 (Shi, Bell & Marinov 2019): a node that fails AGAIN on the untouched file put back is a
+        # flake, not a kill; it is graded as if it had passed under the plant
+        again = run_nodes(work, failed, scratch, tag + "_untouched")
+        flaky = [n for n in failed if again.get(n, ("absent", ""))[0] != "passed"]
+        if flaky:
+            planted = dict(planted, **{n: ("passed", "") for n in flaky})
+            outcome, failed = rb.grade({n: s for n, (s, _m) in baseline.items()}, planted, green)
+            if not failed:
+                outcome = rb.FLAKY
     files = sorted({n.split("::")[0] for n in failed})
-    return dict(row, outcome=outcome, green_nodes=len(green), failed=failed[:12],
+    return dict(row, outcome=outcome, green_nodes=len(green), failed=failed[:12], flaky=flaky[:12],
                 fp_tests={f: rb.fingerprint(work, f) for f in files})
 
 
-def run(work: str, scratch: str, texts: dict, only=None, workers: int = 1, say=print, declared=None) -> tuple:
+def run(work: str, scratch: str, texts: dict, only=None, workers: int = 1, say=print, declared=None,
+        due_rows=None, run_on=None) -> tuple:
     """(rows, baseline, the nodes not green untouched). `work` is an export this function may write in; with `workers` > 1 it is copied
-    once per extra worker so no two runs share a file."""
+    once per extra worker so no two runs share a file. With `due_rows` (the record, in recorded order), only
+    the plants `ruled_behaviour.due` names against it on `run_on` are run (F256 / CL-944)."""
     jobs = plants_of(work, texts, only, declared)
+    if due_rows is not None:
+        keep = {(d.ruling_id, d.plant) for d in rb.due(
+            work, texts, due_rows, run_on, rb.DECLARED if declared is None else declared, only=only)}
+        jobs = [j for j in jobs if (j[0], rb.plant_key(j[1], j[2], j[3])) in keep]
+        say(f"due: {len(jobs)} plant(s)")
+        if not jobs:
+            return [], {}, []
     nodes = sorted({n for j in jobs for n in j[5]})
     baseline = run_nodes(work, nodes, scratch, "baseline", timeout=7200)
     red = sorted(n for n in nodes if baseline.get(n, ("absent", ""))[0] not in ("passed", "skipped"))
@@ -170,6 +177,13 @@ def run(work: str, scratch: str, texts: dict, only=None, workers: int = 1, say=p
     return [row for _k, row in sorted(done, key=lambda x: x[0])], baseline, red
 
 
+def _put_state(path: str, doc: dict) -> None:
+    """The renewal's state file (a live store, M): which pid holds the run. Its one write site."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh)
+
+
 def _remove(path: str) -> None:
     def retry(func, target, _exc):
         try:
@@ -189,6 +203,12 @@ def main(argv=None) -> int:
     a.add_argument("--run-on", default=_dt.datetime.now(_dt.timezone.utc).date().isoformat())
     a.add_argument("--no-record", action="store_true")
     a.add_argument("--keep", action="store_true")
+    a.add_argument("--due", action="store_true",
+                   help="F256 / CL-944: run only the plants ruled_behaviour.due names against both records")
+    a.add_argument("--record", default=rb.HISTORY,
+                   help="the record to append to, repo-relative (the nightly passes ruled_behaviour.RERUNS)")
+    a.add_argument("--state", default="",
+                   help="a state file naming this run's pid while it runs (the nightly passes RERUN_STATE)")
     args = a.parse_args(argv)
     from adaptive_apex.governance import release as R
     commit = subprocess.run(["git", "rev-parse", args.commit], cwd=REPO, capture_output=True, text=True,
@@ -196,26 +216,42 @@ def main(argv=None) -> int:
     if not commit:
         print(f"REFUSED: {args.commit} is not a commit of this repository")
         return 2
+    state = os.path.join(REPO, args.state) if args.state else None
+    if state:
+        cur = rb.running_rerun(REPO) if os.path.normpath(args.state) == os.path.normpath(rb.RERUN_STATE) else None
+        if cur is not None and int(cur.get("pid") or 0) != os.getpid():
+            print(f"REFUSED: a renewal is running (pid {cur.get('pid')})")
+            return 3
+        _put_state(state, {"pid": os.getpid(), "commit": commit, "on": args.run_on})
     scratch = tempfile.mkdtemp(prefix="rb_", dir=os.environ.get("AMOS_RB_SCRATCH") or None)
     work = os.path.join(scratch, "x")
+    rows = []
     try:
         R.export(REPO, commit, Path(work), on=_dt.date.fromisoformat(args.run_on), junctions=(), exclude=("legend",))
         texts = rb.binding_texts()
         only = {r for r in args.only.split(",") if r.strip()} or None
-        rows, _baseline, red = run(work, scratch, texts, only, args.workers)
+        due_rows = rb.records(REPO) if args.due else None
+        rows, _baseline, red = run(work, scratch, texts, only, args.workers, due_rows=due_rows, run_on=args.run_on)
         for n in red:
             print(f"NOT GREEN UNTOUCHED (cannot kill, left out): {n}")
     finally:
         if not args.keep:
             _remove(scratch)
+        if state:
+            try:
+                os.remove(state)
+            except OSError:
+                pass
+    # the edge clock (S8): when the rows were recorded, read once here and never inside the grading
+    recorded_at = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for row in rows:
-        row.update(run_on=args.run_on, commit=commit, prereg=args.prereg)
+        row.update(run_on=args.run_on, commit=commit, prereg=args.prereg, recorded_at=recorded_at)
     if not args.no_record:
-        hist = os.path.join(REPO, rb.HISTORY)
+        hist = os.path.join(REPO, args.record)
         os.makedirs(os.path.dirname(hist), exist_ok=True)
         for row in rows:
             append_line(hist, json.dumps(row, sort_keys=True))
-        print(f"recorded {len(rows)} row(s): {rb.HISTORY}")
+        print(f"recorded {len(rows)} row(s): {args.record}")
     by = {}
     for row in rows:
         by[row["outcome"]] = by.get(row["outcome"], 0) + 1

@@ -1166,6 +1166,12 @@ NON_RECORD_SITES = {
             "the same file of the scratch export put back to its exported bytes after the run",
         'shutil.copytree(work, w)':
             "one more copy of the scratch export per extra worker, inside the same scratch folder",
+        # F256 / CL-944 (2026-11-20, A1): the renewal's state file, its one write site (_put_state)
+        'with open(path, "w", encoding="utf-8") as fh:':
+            "the renewal's state file data/health/ruled_behaviour/rerun_state.json (a live store, M): the pid "
+            "holding the run, written whole at start and removed at the end; never under artifacts/",
+        'json.dump(doc, fh)':
+            "the same state file's one document, inside the open above",
     },
     # F193 (2026-11-19, A11, CL-748): one world's sealed plants, written into a tempfile.TemporaryDirectory
     'scripts/mc_cl748_gate_measurement.py': {

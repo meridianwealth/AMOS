@@ -30,6 +30,28 @@ longer applies); UNREACHED, CRASHED, UNPLANTED, NO_NODE and NO_SITE are counted 
 PROVISIONAL R-CL920-1 (self-resolved; health-checker upgrades need no ruling, Hussain 2026-10-05):
 engineering declares plants, each quoting the ruling's own words; born in shadow.
 
+F256 / CL-944, THE RENEWAL (research/R-F256-ruled-behaviour-residue.md, pre-registered 80a380f5). A hand-run
+record decays within a day (about ten commits a day touch the planted and fingerprinted files), and the lens
+read staleness on KILLS only: a survivor on moved bytes and a citation that arrived after the run were
+invisible. So:
+  * `plants`: every plant that exists now (the driver's job list; one owner of what a plant is).
+  * `due`: a plant is DUE to run again when it was never recorded (`new`), its newest row was a flake
+    (`flaky`), its site's bytes moved (`site`), its citing node set or any of their test files moved
+    (`nodes`, from `nodes_fingerprint`, carried on EVERY row, survivors too), or its newest row is
+    `MAX_AGE_DAYS` old (`age`: the bound on a change outside the fingerprinted files, which the research says
+    is where most change effects lie). Survivors are compared too.
+  * `merged_rows`: the session record (tracked, `HISTORY`) and the nightly record (`RERUNS`, a live store:
+    CL-167, a daemon never writes a tracked file) read in recorded order.
+  * FLAKY: a node that fails under the plant and AGAIN on the untouched file put back is no kill (Shi, Bell &
+    Marinov 2019: scores move by about 5 points run to run); the plant stays due.
+  * `start_due_rerun`: the nightly starts ONE detached `scripts/run_ruled_behaviour.py --due` of HEAD, only on
+    the live tree, only when something is due and no run holds `RERUN_STATE`, at below-normal priority (the
+    promotion attempt's pattern, `health/release_promotion.start_daily_attempt`).
+  * The receipt reports DUE with ids, and reads AMBER when plants are due and the nightly renewed nothing in
+    the last `RENEWAL_WINDOW_DAYS` run days: a renewal that stopped is the decay CL-944 names.
+PROVISIONAL R-F256-1 (self-resolved, the same 2026-10-05 word): the due rule, the 7-day age and the nightly
+start, each chosen a priori in the note.
+
 DETERMINISM: no clock, no randomness; `run_on` is threaded in.
 """
 from __future__ import annotations
@@ -59,8 +81,23 @@ PLANT_UNAPPLICABLE = "PLANT_UNAPPLICABLE"
 NO_NODE = "NO_NODE"
 NO_SITE = "NO_SITE"
 UNCITED = "UNCITED"
+FLAKY = "FLAKY"
 KILLS = (ASSERTED, CRASHED)
 ALARMS = (REGRESSED, STALE, PLANT_UNAPPLICABLE)
+
+#: F256 / CL-944: the nightly renewal's live stores, never `HISTORY`. One directory one writer owns, registered in
+#: `governance/live_stores.AFTER_CENSUS_PREFIX` so each file is ignored by git at birth (CL-636).
+RERUN_DIR = os.path.join("data", "health", "ruled_behaviour")
+RERUNS = os.path.join(RERUN_DIR, "reruns.jsonl")
+RERUN_STATE = os.path.join(RERUN_DIR, "rerun_state.json")
+RERUN_LOG = os.path.join(RERUN_DIR, "rerun.log")
+#: the pre-registration the nightly's rows are recorded under (research/R-F256-ruled-behaviour-residue.md)
+RERUN_PREREG = "80a380f5"
+#: chosen a priori (R-F256-1): a week bounds how long a change outside the fingerprinted files can go unseen;
+#: no source gives a cadence (the note's research section), the research says most change effects lie there
+MAX_AGE_DAYS = 7
+#: chosen a priori on `release_promotion.ATTEMPT_WINDOW_DAYS`'s basis: tonight's run starts after tonight's receipt
+RENEWAL_WINDOW_DAYS = 2
 
 #: Where code may cite a ruling as its own. The register and this module are not sites.
 SITE_GLOBS: Tuple[str, ...] = ("adaptive_apex/**/*.py", "scripts/**/*.py", "tools/**/*.py")
@@ -212,7 +249,10 @@ def gut(src: str, qual: str) -> Optional[str]:
     return out
 
 
-from ..governance.declared_plants import DECLARED, DeclaredPlant  # noqa: E402  (no cycle: that module imports nothing of health)
+from ..governance.declared_plants import DECLARED, READINGS, DeclaredPlant, Reading  # noqa: E402,F401  (no cycle: that module imports nothing of health)
+
+#: F256 / CL-943: a survivor whose standing reading says its ruling governs no code behaviour
+READ_NO_BEHAVIOUR = "READ_NO_BEHAVIOUR"
 
 
 #: The declared plants live in `adaptive_apex/governance/declared_plants.py`, NOT here: each one names its
@@ -226,10 +266,12 @@ def _flat(text: str) -> str:
     return " ".join(text.split())
 
 
-def refused(declared: Sequence[DeclaredPlant], ruling_texts: Mapping[str, str]) -> List[str]:
-    """Why each declared plant that may NOT stand is refused: its ruling is not binding, or its quote is not
-    in the ruling's text. A refused plant is never run and never counted as a plant."""
-    return [why for why in (_refusal(d, ruling_texts) for d in declared) if why]
+def refused(declared: Sequence[DeclaredPlant], ruling_texts: Mapping[str, str],
+            readings: Sequence[Reading] = ()) -> List[str]:
+    """Why each declared plant (or reading, CL-943) that may NOT stand is refused: its ruling is not binding,
+    or its quote is not in the ruling's text. A refused plant is never run and never counted as a plant; a
+    refused reading is never honoured."""
+    return [why for why in (_refusal(d, ruling_texts) for d in tuple(declared) + tuple(readings)) if why]
 
 
 def _refusal(d: DeclaredPlant, ruling_texts: Mapping[str, str]) -> Optional[str]:
@@ -268,6 +310,114 @@ def fingerprint(repo: str, path: str) -> Optional[str]:
             return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()[:16]
     except OSError:
         return None
+
+
+def nodes_fingerprint(repo: str, nodes: Iterable[str]) -> str:
+    """One digest of a plant's citing node SET and of every test file a node lives in (CL-944): a node added,
+    removed or edited moves it. Line endings normalised, as `fingerprint`."""
+    ns = sorted(set(nodes))
+    files = sorted({n.split("::")[0] for n in ns})
+    text = "\n".join(ns) + "\n--\n" + "\n".join(f"{f}={fingerprint(repo, f)}" for f in files)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------ what a plant is, and which are due
+
+@dataclass(frozen=True)
+class Plant:
+    ruling_id: str
+    kind: str                          #: "gut" or "edit"
+    path: str
+    target: str                        #: the dotted function, or the declared plant's digest
+    declared: Optional[DeclaredPlant]
+    nodes: Tuple[str, ...]
+
+    @property
+    def key(self) -> str:
+        return plant_key(self.kind, self.path, self.target)
+
+
+def plants(repo: str, ruling_texts: Mapping[str, str], only: Optional[Iterable[str]] = None,
+           declared: Sequence[DeclaredPlant] = DECLARED, test_dir: str = "tests",
+           globs: Sequence[str] = SITE_GLOBS) -> List[Plant]:
+    """Every plant that exists in `repo` now, for the binding rulings with a citing node: each citing function
+    gutted (run against the citing nodes), each standing declared plant (run against those and its own)."""
+    keep = set(only) if only else None
+    ids = [r for r in ruling_texts if keep is None or r in keep]
+    links = test_links(repo, ids, test_dir)
+    sites = code_sites(repo, ids, globs)
+    by_ruling: Dict[str, List[DeclaredPlant]] = {}
+    for d in standing(declared, ruling_texts):
+        by_ruling.setdefault(d.ruling_id, []).append(d)
+    out: List[Plant] = []
+    for rid in ids:
+        mine = by_ruling.get(rid, [])
+        allnodes = tuple(sorted(set(links[rid].nodes) | {n for d in mine for n in d.nodes}))
+        if not allnodes:
+            continue
+        for path, fn in sites[rid]:
+            out.append(Plant(rid, "gut", path, fn, None, tuple(links[rid].nodes)))
+        for d in mine:
+            out.append(Plant(rid, "edit", d.path, declared_key(d).split("::", 1)[1], d, allnodes))
+    return out
+
+
+@dataclass(frozen=True)
+class Due:
+    ruling_id: str
+    plant: str
+    reason: str                        #: new | flaky | site | nodes | age
+
+
+def _days(a: str, b: str) -> Optional[int]:
+    """Whole days from date `a` to date `b` (ISO dates, the date part of a timestamp); None when unreadable."""
+    import datetime as _dt
+    try:
+        return (_dt.date.fromisoformat(str(b)[:10]) - _dt.date.fromisoformat(str(a)[:10])).days
+    except ValueError:
+        return None
+
+
+def _order_key(row: Mapping) -> Tuple[str, str]:
+    return (str(row.get("run_on") or ""), str(row.get("recorded_at") or ""))
+
+
+def merged_rows(paths: Iterable[str]) -> List[dict]:
+    """The records at `paths`, read in RECORDED order (run day, then the driver's `recorded_at`), the file
+    order kept for ties: a newer nightly row supersedes an older session row whichever file is read first."""
+    rows: List[dict] = []
+    for p in paths:
+        rows.extend(read_history(p))
+    return sorted(rows, key=_order_key)
+
+
+def due(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping], run_on: str,
+        declared: Sequence[DeclaredPlant] = DECLARED, test_dir: str = "tests",
+        globs: Sequence[str] = SITE_GLOBS, max_age: int = MAX_AGE_DAYS,
+        only: Optional[Iterable[str]] = None) -> List[Due]:
+    """The plants of `repo` that are due to run again against the record `rows` (in recorded order), one reason
+    each, in this precedence: new, flaky, site, nodes, age. A ruling that no longer binds is never due."""
+    newest: Dict[Tuple[str, str], Mapping] = {}
+    for r in rows:
+        if r.get("ruling") in ruling_texts and r.get("plant") and r.get("outcome"):
+            newest[(r["ruling"], r["plant"])] = r
+    out: List[Due] = []
+    for p in plants(repo, ruling_texts, only, declared, test_dir, globs):
+        r = newest.get((p.ruling_id, p.key))
+        if r is None:
+            why = "new"
+        elif r["outcome"] == FLAKY:
+            why = "flaky"
+        elif fingerprint(repo, p.path) != r.get("fp_site"):
+            why = "site"
+        elif r.get("fp_nodes") != nodes_fingerprint(repo, p.nodes):
+            why = "nodes"
+        else:
+            age = _days(r.get("run_on") or "", run_on)
+            why = "age" if age is None or age >= max_age else ""
+        if why:
+            out.append(Due(p.ruling_id, p.key, why))
+    return out
 
 
 # ------------------------------------------------------------------ grading one run
@@ -333,9 +483,14 @@ def _fresh(repo: str, row: Mapping) -> bool:
     return all(fingerprint(repo, f) == fp for f, fp in (row.get("fp_tests") or {}).items())
 
 
+def _read_stands(r: Reading, sites: Sequence[Tuple[str, str]], nodes: Sequence[str]) -> bool:
+    """A reading stands only on the links it was made on (CL-943; the note's pre-mortem item 6)."""
+    return set(r.sites) == set(sites) and set(r.nodes) == set(nodes)
+
+
 def status(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping],
            declared: Sequence[DeclaredPlant] = DECLARED, test_dir: str = "tests",
-           globs: Sequence[str] = SITE_GLOBS) -> List[Status]:
+           globs: Sequence[str] = SITE_GLOBS, readings: Sequence[Reading] = ()) -> List[Status]:
     """One state per BINDING ruling (`ruling_texts`: id -> register text), in the register's order. Rows for
     a ruling that no longer binds are ignored. Precedence: PLANT_UNAPPLICABLE, REGRESSED, a fresh ASSERTED,
     STALE, a fresh CRASHED, UNREACHED, UNPLANTED; before any of them UNCITED, NO_NODE, NO_SITE."""
@@ -347,12 +502,18 @@ def status(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping],
         by_ruling.setdefault(d.ruling_id, []).append(d)
     hist: Dict[str, Dict[str, List[Mapping]]] = {}
     for row in rows:
-        if row.get("ruling") in ruling_texts and row.get("plant") and row.get("outcome"):
+        if (row.get("ruling") in ruling_texts and row.get("plant") and row.get("outcome")
+                and row["outcome"] != FLAKY):              # CL-944: a flake is no measurement
             hist.setdefault(row["ruling"], {}).setdefault(row["plant"], []).append(row)
+    read_by: Dict[str, List[Reading]] = {}
+    for r in readings:
+        if _refusal(r, ruling_texts) is None:
+            read_by.setdefault(r.ruling_id, []).append(r)
     out = []
     for rid in ids:
         mine = by_ruling.get(rid, [])
         lk = links[rid]
+        reading = next((r for r in read_by.get(rid, []) if _read_stands(r, sites[rid], lk.nodes)), None)
         if not lk.files and not any(d.nodes for d in mine):
             out.append(Status(rid, UNCITED, "no test file holds the id as a whole id"))
             continue
@@ -373,6 +534,9 @@ def status(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping],
             continue
         runs = hist.get(rid, {})
         if not runs:
+            if reading is not None:
+                out.append(Status(rid, READ_NO_BEHAVIOUR, reading.why))
+                continue
             out.append(Status(rid, UNPLANTED, f"{len(sites[rid]) + len(mine)} plant(s) available, none recorded"))
             continue
         regressed = [k for k, rs in runs.items()
@@ -391,30 +555,58 @@ def status(repo: str, ruling_texts: Mapping[str, str], rows: Sequence[Mapping],
             out.append(Status(rid, STALE, "the site or a failing test changed since the proof: " + ", ".join(stale[:3])))
         elif fresh:
             out.append(Status(rid, CRASHED, f"{len(fresh)} plant(s) killed by an exception only, none by assertion"))
+        elif reading is not None:
+            out.append(Status(rid, READ_NO_BEHAVIOUR, reading.why))
         else:
             out.append(Status(rid, UNREACHED, f"{len(newest)} plant(s) recorded, no citing node failed under any"))
     return out
 
 
+def renewal_stopped(run_on: str, due_now: Sequence[Due], last_renewal: Optional[str]) -> bool:
+    """CL-944: plants are due and the nightly renewed nothing in the last `RENEWAL_WINDOW_DAYS` run days."""
+    if not due_now:
+        return False
+    gap = _days(last_renewal, run_on) if last_renewal else None
+    return gap is None or gap >= RENEWAL_WINDOW_DAYS
+
+
 def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str] = (),
-                 shadow: bool = False) -> CheckReceipt:
+                 shadow: bool = False, due: Sequence[Due] = (), last_renewal: Optional[str] = None) -> CheckReceipt:
     by: Dict[str, List[Status]] = {}
     for s in statuses:
         by.setdefault(s.state, []).append(s)
     alarms = [s for s in statuses if s.state in ALARMS]
+    stopped = renewal_stopped(run_on, due, last_renewal)
+    due_ids = sorted({d.ruling_id for d in due})
+    reasons: Dict[str, int] = {}
+    for d in due:
+        reasons[d.reason] = reasons.get(d.reason, 0) + 1
+    due_note = (f"; DUE {len(due)} plant(s) of {len(due_ids)} ruling(s)"
+                + (f" ({', '.join(f'{k} {v}' for k, v in sorted(reasons.items()))}: "
+                   + ", ".join(due_ids[:20]) + ("..." if len(due_ids) > 20 else "") + ")" if due else "")
+                + f", last nightly renewal {last_renewal or 'never'}")
 
     def ids(state: str, cap: int = 40) -> str:
         got = [s.ruling_id for s in by.get(state, [])]
         return f"{state} {len(got)}" + (f" ({', '.join(got[:cap])}{'...' if len(got) > cap else ''})" if got else "")
     tail = (f"of {len(statuses)} binding ruling(s): {ids(ASSERTED, 0)}; "
-            + "; ".join(ids(s) for s in (CRASHED, UNREACHED, UNPLANTED, NO_NODE, NO_SITE, UNCITED))
+            + "; ".join(ids(s) for s in (CRASHED, UNREACHED, READ_NO_BEHAVIOUR, UNPLANTED, NO_NODE, NO_SITE,
+                                         UNCITED))
             + " (reported, not graded; ASSERTED means a citing test fails by assertion under a recorded plant, "
               "never that the ruling is enforced)"
+            + due_note
             + (f"; {len(refusals)} declared plant(s) REFUSED: " + " | ".join(refusals[:4]) if refusals else ""))
-    if alarms or refusals:
-        head = (f"{len(alarms)} ruling(s) whose recorded proof no longer stands: "
-                + "; ".join(f"[{s.state}] {s.ruling_id}: {s.detail}" for s in alarms[:12])) if alarms else \
-            "a declared plant is refused"
+    if alarms or refusals or stopped:
+        heads = []
+        if stopped:
+            heads.append(f"renewal stopped: {len(due)} plant(s) due and the nightly renewed nothing since "
+                         f"{last_renewal or 'it began'} (window {RENEWAL_WINDOW_DAYS} run days)")
+        if alarms:
+            heads.append(f"{len(alarms)} ruling(s) whose recorded proof no longer stands: "
+                         + "; ".join(f"[{s.state}] {s.ruling_id}: {s.detail}" for s in alarms[:12]))
+        if refusals:
+            heads.append("a declared plant is refused")
+        head = " | ".join(heads)
         outcome = "AMBER"
     else:
         head, outcome = "every recorded proof stands on the bytes it was run on", "GREEN"
@@ -425,7 +617,8 @@ def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str
     return CheckReceipt(run_on=run_on, checker="ARCHITECTURE", component_no=48,
                         component_label="Shared truth layer", question_id=QUESTION, outcome=outcome, seed=None,
                         inputs_note="the ruling register; tests/*.py and the code that cite a ruling by whole "
-                                    "id; the recorded plants (artifacts/ruled_behaviour/history.jsonl)",
+                                    "id; the recorded plants (artifacts/ruled_behaviour/history.jsonl, and the "
+                                    "nightly renewal's data/health/ruled_behaviour_reruns.jsonl)",
                         detail=detail)
 
 
@@ -435,9 +628,82 @@ def binding_texts(rulings: Optional[Iterable] = None) -> Dict[str, str]:
     return {r.ruling_id: r.text for r in rulings if r.binds}
 
 
+def records(repo: str = ".", history: Optional[str] = None, reruns: Optional[str] = None) -> List[dict]:
+    """Both records of `repo`, in recorded order."""
+    return merged_rows((history or os.path.join(repo, HISTORY), reruns or os.path.join(repo, RERUNS)))
+
+
+def last_renewal(repo: str = ".", reruns: Optional[str] = None) -> Optional[str]:
+    """The newest run day the nightly renewal recorded, or None."""
+    days = [str(r.get("run_on")) for r in read_history(reruns or os.path.join(repo, RERUNS)) if r.get("run_on")]
+    return max(days) if days else None
+
+
+def due_now(repo: str, run_on: str) -> List[Due]:
+    return due(repo, binding_texts(), records(repo), run_on)
+
+
 def ruled_behaviour_receipt(run_on: str, repo: str = ".", shadow: bool = False,
                             history: Optional[str] = None) -> Tuple[CheckReceipt, List[Status]]:
     texts = binding_texts()
-    rows = read_history(history or os.path.join(repo, HISTORY))
-    st = status(repo, texts, rows)
-    return receipt_from(run_on, st, refused(DECLARED, texts), shadow), st
+    rows = records(repo, history)
+    st = status(repo, texts, rows, readings=READINGS)
+    dn = due(repo, texts, rows, run_on)
+    return receipt_from(run_on, st, refused(DECLARED, texts, READINGS), shadow, due=dn,
+                        last_renewal=last_renewal(repo)), st
+
+
+# ------------------------------------------------------------------ the nightly start (CL-944)
+
+#: DETACHED_PROCESS | NEW_PROCESS_GROUP | BREAKAWAY_FROM_JOB, as the promotion attempt; plus BELOW_NORMAL
+_DETACHED = 0x00000008 | 0x00000200 | 0x01000000
+_BELOW_NORMAL = 0x00004000
+
+
+def running_rerun(repo: str) -> Optional[dict]:
+    """The renewal now running (its state file names a live pid), or None."""
+    from adaptive_apex.governance.promotion import _pid_alive
+    try:
+        with open(os.path.join(repo, RERUN_STATE), encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return doc if _pid_alive(int(doc.get("pid") or 0)) else None
+
+
+def start_due_rerun(repo: str, *, run_on: str, n_due: int, spawn=None, live: Optional[bool] = None,
+                    python: Optional[str] = None) -> Tuple[bool, str]:
+    """Start ONE detached renewal of HEAD's due plants, or say why not: never off the live tree (an estate copy,
+    a worktree or a benchmark), never with nothing due, never beside a running one. `spawn(argv, log)` is the
+    seam tests use."""
+    import subprocess
+    import sys
+    if live is None:
+        from adaptive_apex.governance import live_tree as LT
+        live = LT.is_live_tree(str(repo))
+    if not live:
+        return False, "not the live tree (an estate copy, a worktree or a benchmark): no renewal is started"
+    if n_due <= 0:
+        return False, "nothing is due"
+    cur = running_rerun(repo)
+    if cur is not None:
+        return False, f"a renewal is running (pid {cur.get('pid')}, {str(cur.get('commit'))[:12]})"
+    argv = [python or sys.executable, os.path.join(str(repo), "scripts", "run_ruled_behaviour.py"), "--due",
+            "--commit", "HEAD", "--prereg", RERUN_PREREG, "--record", RERUNS, "--state", RERUN_STATE,
+            "--workers", "2", "--run-on", run_on]
+    log = os.path.join(str(repo), RERUN_LOG)
+    if spawn is not None:
+        spawn(argv, log)
+        return True, f"{n_due} plant(s) due"
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    fh = open(log, "a", encoding="utf-8")
+    kw = {"cwd": str(repo), "stdout": fh, "stderr": subprocess.STDOUT, "stdin": subprocess.DEVNULL,
+          "env": dict(os.environ, PYTHONIOENCODING="utf-8")}
+    if os.name == "nt":
+        try:
+            subprocess.Popen(argv, creationflags=_DETACHED | _BELOW_NORMAL, **kw)
+        except OSError:            # the job forbids breakaway: start it detached inside the job
+            subprocess.Popen(argv, creationflags=(_DETACHED & ~0x01000000) | _BELOW_NORMAL, **kw)
+    else:
+        subprocess.Popen(argv, start_new_session=True, **kw)
+    return True, f"{n_due} plant(s) due; started detached, log {log}"

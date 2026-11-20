@@ -154,6 +154,13 @@ def census_class(p: str) -> str:
 #: sweep from that sweep's own readings, so losing it loses nothing the next
 #: sweep does not write again, and its one reader is a gate script.
 AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
+    "data/health/ruled_behaviour/rerun_state.json": (M, (
+        "F256 / CL-944: written whole by `scripts/run_ruled_behaviour.py` (_put_state) when a renewal "
+        "starts and removed when it ends; read by `health/ruled_behaviour.running_rerun` so the nightly "
+        "never starts a second beside a live one - a memory")),
+    "data/health/ruled_behaviour/rerun.log": (L, (
+        "F256 / CL-944: the detached renewal's own output, appended by the process "
+        "`health/ruled_behaviour.start_due_rerun` starts; the record is reruns.jsonl, this is the log")),
     "data/alerts/ask_plants.jsonl": (E, (
         "census W, contradicted by its writer: `alerts/ask.py` record_plant APPENDS one row "
         "per plant result (called by `alerts/ask_plants.py` sweep from `scripts/loop_alerts.py`, "
@@ -303,6 +310,13 @@ AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
      "the path inventory's raw event lines and loop logs, one folder per release run "
      "(`tools/release.py inventory`, CL-244); the summary is the write-once record under "
      "`artifacts/release_inventory/` - these are the log it was folded from"),
+    ("data/health/ruled_behaviour/", E,
+     "F256 / CL-944 (2026-11-20, A1): the nightly RENEWAL of the ruled-behaviour plants. "
+     "`reruns.jsonl` is APPENDED one row per plant re-run by the detached "
+     "`scripts/run_ruled_behaviour.py --due` that `health/ruled_behaviour.start_due_rerun` starts from "
+     "`scripts/run_health_checker.py`, and read by `ruled_behaviour.records` beside the session record "
+     "`artifacts/ruled_behaviour/history.jsonl` - evidence; its state file and log are classed apart "
+     "by exact entries"),
 )
 
 

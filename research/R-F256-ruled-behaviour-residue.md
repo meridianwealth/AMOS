@@ -253,3 +253,82 @@ made on. Plants for `tests/test_f256_ruled_behaviour_rerun.py`:
 - twin s1: a reading never hides a kill: a ruling with a fresh ASSERTED proof reads ASSERTED whatever.
 
 Pass: 4 of 4.
+
+## Own measurement, part 2: the 19 read by hand (drill step 10) — measured on an export of 363ca9e4
+
+Four readers (each read-only, one per group of about five rulings) read every ruling's text, its citing
+functions and its citing nodes, then searched `tests/` beyond the citing nodes. Each proposed plant was then
+run by me through the driver's own `run_job` on an export of 363ca9e4, untouched baseline first (a scratch
+runner calling `scripts/run_ruled_behaviour.py` with the candidate plants; nothing recorded). **22 of 22
+proposed plants were killed by ASSERTION; none was refused** (every quote is the ruling's own words).
+
+| Ruling | Was | Verdict | Where the ruled behaviour really lives | Enforcing node (cites the id?) |
+|---|---|---|---|---|
+| R-OM-4 | UNREACHED | V1 | `RegimeCall.declared_regime` (no citation) | test_regime_assess_seam empty-window node (no) |
+| R-VOC-4 | UNREACHED | V1 | literals inside `regime_estimator._distribute` | test_regime_estimator single-asset node (section comment only) |
+| R-EST-5 | UNREACHED | V1, 2 plants | the 250-bar floor in `parameter_store` and `regime_estimator` | test_parameter_store (names it `r_est_5s`), test_f60_regime_window (module prose) |
+| R-EST-14 | UNREACHED | V1 | `regime_recorder` `live_eligible` | test_regime_wiring_stage_one, 2 nodes (section comment) |
+| R-KILL-1 | UNREACHED | V1 | `hansen_spa.spa_test` (no citation) | test_hansen_spa noise node (no) |
+| R-CL-12 | UNREACHED | V1 + a HOLE (CL-959) | `forward_feedback.attribute`'s crossing test; the ORDER pinned by nothing | test_forward_feedback, 3 nodes (no); new node for the order |
+| R-CL-15 | UNREACHED | V1 | `robustness_gate.assemble` (module-level citations only) | test_robustness_gate F28 node (yes) |
+| R-CL-22 | UNREACHED | V1, 2 plants | `data_gate.evaluate`'s estimate; `pilot_test.run_pilot`'s outcome | test_cl937 twin (yes); test_pilot_test (yes and no) |
+| R-CL-30 | UNREACHED | V1 | the judge modules' SOURCE (no stamp import) | test_overlay_adoption judge node (yes) |
+| R-ECON-2 | UNREACHED | V1 | `config/system.yaml` `edge_realization_haircut: 0.5` | test_cl115 and test_cited_values (yes) |
+| R-GIT-4 | UNREACHED | V1 | `session_binding.check` (no citation) | test_session_binding, 5 nodes (module prose) |
+| R-CER-1 | CRASHED | V4 | the retired branch of `apex_harness_m11.classify` | test_decline_evidence (yes), test_domain_c_rulings (no) |
+| R-TB-3 | CRASHED | V4, 2 plants | the admissibility moment in `bar_completeness`; staleness in `aligned_series_replay` | test_bar_completeness, test_aligned_series_replay (no) |
+| R-EST-1 | CRASHED | V4 | the window handed over in `RegimeAssess.assess` | test_regime_assess_seam, test_regime_wiring_stage_one (no) |
+| R-EST-9 | CRASHED | V4 | the forward recursion in `regime_filter.filtered_probabilities` | test_regime_filter second-step node (no); the statsmodels oracle node is SKIPPED here |
+| R-CL-17 | CRASHED | V4, 2 plants | the embargo in `selection_overfit` and `holdout_discipline` | test_f01, test_cl140 (yes) |
+| R-CL-19 | CRASHED | V4, 2 plants | worse-of in `drawdown_limit.calculate`; the wiring in `stopout_distance` | test_regime_lag_and_drawdown_limit, test_stopout_distance (yes) |
+| R-GOV-1 | UNREACHED | V3 | the ruled thing IS a test (the conformance check and its own negative control) | n/a: recorded as a reading |
+| R-COV-14 | UNREACHED | V3 | a rule for how tests are WRITTEN | n/a: recorded as a reading |
+
+So of 19 survivors: **15 were enforced all along by a test the lens could not link or a break it did not
+make** (Vera-Perez's finding, here 15 of 19), 2 govern no code behaviour, and **1 held a real hole: R-CL-12's
+order (CL-959, logged through the door, vault 9d885574)**, replayed by me: `DIAL_ORDER` reversed, 27 of 27
+nodes passed. Together with A13's two (R-EST-2 enforced, R-ECON-1 a hole), 2 of 21 survivors read were holes.
+
+**Stated limits of the reading.** (1) A ruling now ASSERTED by one plant may hold other clauses no plant
+breaks: R-CL-17's rolling held-out window and downside correlation, R-CL-19's shadow status and per-class
+estimator config, R-CL-22's known-knowns wording, R-EST-5's out-of-sample selection, R-EST-14's
+decision-boundary clause (stage two, not built). The lens grades per ruling, not per clause. (2) R-EST-9's own
+validation, the statsmodels oracle, is SKIPPED where statsmodels is absent; the plant is killed by the
+non-citing second-step node instead. (3) R-EST-9's id also names an unregistered "calibration haircut" in
+`runtime/regime_forecast.py`; `testing/cited_values.py` already records it ("One id, two rulings; the haircut
+is absent from the register"), so it is not re-logged. (4) R-EST-14: `pipeline.py` writes a field named
+`regime_live_eligible` from call uncertainty, not the diagnostic; its own comment says it is "NOT a claim that
+the regime is tradeable", so on R4's step 2 (its own docstring) it is not routed as a defect here.
+
+## Reconciliation (drill step 9)
+
+- **Code:** the lens reads staleness on kills only and nothing renews the record; the generic gut misses a
+  behaviour held in an uncited function, a constant, a config value or a signature.
+- **Vault:** CL-943 asks for the 19 to be read; CL-944 says a proof can only go stale. R-CL920's pre-mortem
+  item 4 named the decay and left its answer to a hand.
+- **Research:** renew on change (Google, B; ReMT, E), reuse only against a sound selection, most change effects
+  lie outside the change (Ojdanic, E), flaky runs move scores (Shi, E); survivors are mostly not holes
+  (Vera-Perez, A, via R-CL920).
+
+**Where they disagree, and why.** The vault row reads the 19 as possible holes; the reading found 1 of 19, as
+the A row predicts (a survivor is a candidate). An unbuilt intent: the citation was meant to point at the
+enforcing test and in 15 of 19 it points beside it; the declared plant is the link the citation failed to be.
+The research selects on the change; our own data says the change selection alone sees 2 of 32 changes the
+lens cares about (the kill fingerprints) unless survivors and node sets are fingerprinted too.
+
+## Build (2026-11-20, session A1; pre-registrations 80a380f5 and 1fcee00b)
+
+- `adaptive_apex/health/ruled_behaviour.py`: `plants` (the one owner of what a plant is; the driver's
+  `plants_of` reads it), `nodes_fingerprint`, `due` (new, flaky, site, nodes, age), `merged_rows` and `records`
+  (the two records in recorded order), FLAKY ignored by `status`, `Reading` honoured by `status` as
+  READ_NO_BEHAVIOUR only on its own links and never over a kill, `refused` checks readings, the receipt reports
+  DUE and turns AMBER on a stopped renewal, `start_due_rerun` and `running_rerun`.
+- `scripts/run_ruled_behaviour.py`: `fp_nodes` on every row, the flaky re-check on the untouched file,
+  `--due`, `--record`, `--state`, `recorded_at` at the edge.
+- `scripts/run_health_checker.py` step 6t-c: the detached nightly start after the receipt.
+- `adaptive_apex/governance/live_stores.py`: `data/health/ruled_behaviour/` a writer-owned prefix (E), its state
+  file (M) and log (L) by exact entries, so the nightly's exclude ignores them at birth.
+- `adaptive_apex/governance/declared_plants.py`: 23 new declared plants (the 22 verified and CL-959's order
+  plant) and 2 readings.
+- CL-959: `tests/test_forward_feedback.py::test_when_two_causal_dials_are_crossed_the_earlier_in_f28_order_names_the_cause`
+  (RED under the reversed order, green as built; file 13 collected before, 14 after).

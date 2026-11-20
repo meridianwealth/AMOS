@@ -265,3 +265,46 @@ def test_the_nightly_stores_are_live_stores_and_never_the_tracked_record():
     assert rb.RERUNS != rb.HISTORY
     for p in (rb.RERUNS, rb.RERUN_STATE, rb.RERUN_LOG):
         assert L.leaves_git(p.replace("\\", "/")), p
+
+
+# ------------------------------------------------------------------ CL-943: a recorded reading (amended prereg 1fcee00b)
+
+READ3 = rb.Reading("R-ZY-3", "three is ruled", "the ruling governs no code behaviour a test can reach",
+                   sites=(("scripts/world.py", "three"),), nodes=("tests/test_world.py::test_three_is_spelled",))
+
+
+def _st(root, rows, readings, rid):
+    return {s.ruling_id: s.state for s in rb.status(str(root), TEXTS, rows, (), readings=readings)}[rid]
+
+
+def test_r1_a_survivor_with_a_standing_reading_reads_read_no_behaviour(world):
+    assert _st(world["root"], world["rows"], (), "R-ZY-3") == rb.UNREACHED
+    assert _st(world["root"], world["rows"], (READ3,), "R-ZY-3") == rb.READ_NO_BEHAVIOUR
+    st = rb.status(str(world["root"]), TEXTS, world["rows"], (), readings=(READ3,))
+    r = rb.receipt_from(ON, st)
+    assert r.outcome == "GREEN" and "READ_NO_BEHAVIOUR 1 (R-ZY-3)" in r.detail
+
+
+def test_r2_a_reading_lapses_when_a_new_citing_node_or_site_appears(world, tmp_path):
+    root = _copy(world, tmp_path)
+    t = root / "tests" / "test_world.py"
+    t.write_bytes(t.read_bytes() + b"\n\ndef test_three_again():\n    # R-ZY-3\n    assert True\n")
+    assert _st(root, world["rows"], (READ3,), "R-ZY-3") == rb.UNREACHED
+    root2 = _copy(world, tmp_path / "b")
+    site = root2 / "scripts" / "world.py"
+    site.write_bytes(site.read_bytes() + b"\n\ndef three_more():\n    # R-ZY-3\n    return 3\n")
+    assert _st(root2, world["rows"], (READ3,), "R-ZY-3") == rb.UNREACHED
+
+
+def test_r3_a_reading_whose_quote_is_not_the_rulings_words_is_refused(world):
+    lie = rb.Reading("R-ZY-3", "three must be seven", "x", sites=READ3.sites, nodes=READ3.nodes)
+    assert rb.refused((), TEXTS, readings=(lie,))
+    assert _st(world["root"], world["rows"], (lie,), "R-ZY-3") == rb.UNREACHED
+    st = rb.status(str(world["root"]), TEXTS, world["rows"], (), readings=(lie,))
+    assert rb.receipt_from(ON, st, rb.refused((), TEXTS, readings=(lie,))).outcome == "AMBER"
+
+
+def test_s1_a_reading_never_hides_a_kill(world):
+    read1 = rb.Reading("R-ZY-1", "one returns four", "x", sites=(("scripts/world.py", "one"),),
+                       nodes=("tests/test_world.py::test_one_returns_four",))
+    assert _st(world["root"], world["rows"], (read1,), "R-ZY-1") == rb.ASSERTED

@@ -43,6 +43,22 @@ def test_each_route_matches_the_specs_table():
         assert route_fragment in result.route
 
 
+def test_when_two_causal_dials_are_crossed_the_earlier_in_f28_order_names_the_cause():
+    """R-CL-12: "Live failures are attributed to the FIRST dial crossed". F256 / CL-959: every other router test
+    crosses ONE causal dial, so the order that resolves "first" (cost, delay, parameter, regime_lag, the spec's
+    F28 listing) was pinned by nothing: reversed, every test passed. Each pair, and all four at once."""
+    crossed = {"cost": dict(observed_cost_bps=150.0), "delay": dict(observed_delay_bars=9.0),
+               "parameter": dict(observed_parameter_drift_steps=2.0),
+               "regime_lag": dict(observed_regime_lag_bars=20.0)}
+    order = ["cost", "delay", "parameter", "regime_lag"]
+    for i, first in enumerate(order):
+        for later in order[i + 1:]:
+            t = Telemetry(strategy_id="S", **crossed[first], **crossed[later])
+            assert attribute(t, _profile()).cause == f"{first} crossed", (first, later)
+    every = {k: v for kw in crossed.values() for k, v in kw.items()}
+    assert attribute(Telemetry(strategy_id="S", **every), _profile()).cause == "cost crossed"
+
+
 def test_drawdown_outside_the_envelope_with_nothing_crossed_is_decay_not_luck():
     """The conflation the pipeline check caught on its first run: beyond the
     p95 envelope with no causal dial crossed is FALSIFIED, not unlucky."""

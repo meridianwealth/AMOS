@@ -571,6 +571,18 @@ def main() -> int:
     from adaptive_apex.health.ruled_behaviour import ruled_behaviour_receipt
     receipts.append(ruled_behaviour_receipt(
         run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow)[0])
+    # F256 / CL-944: the record is RENEWED here. The plants due tonight (new,
+    # a moved site or node set, a flake, or a week old) are run by ONE
+    # detached scripts/run_ruled_behaviour.py --due of HEAD, only on the live
+    # tree and never beside a running one; its rows go to the live store
+    # data/health/ruled_behaviour_reruns.jsonl and tomorrow's receipt reads
+    # them. The nightly never waits on it and never goes down with it.
+    try:
+        from adaptive_apex.health.ruled_behaviour import due_now, start_due_rerun
+        _rb_started, _rb_why = start_due_rerun(".", run_on=run_on, n_due=len(due_now(".", run_on)))
+        print(f"RULED-BEHAVIOUR RENEWAL ({run_on}): {'STARTED' if _rb_started else 'not started'} — {_rb_why}")
+    except Exception as _rb_exc:
+        print(f"RULED-BEHAVIOUR RENEWAL ({run_on}): could not be started — {type(_rb_exc).__name__}: {_rb_exc}")
 
     # 6v. F24 / CL-99 (2026-10-08): `series/provenance.py` gets its first
     # reader on the creation path. Is each cached series the series its own
