@@ -9,10 +9,11 @@ ruling gates is built. Five asks go to Hussain through amos-assistant: R-CL99-1 
 the four steps in strict order, one commit each. **Step 1 is every option, broken alone on
 our stores** (sections 0 to 6, commit d275dcca). Step 2, the research at each break, follows it
 (sections 7 to 11). The options the research and the refining added are broken on the stores in
-sections 12 and 13. Step 3, the refined set and the recommendation, is sections 14 and 15. Step 4 is
-appended in later commits.
+sections 12 and 13. Step 3, the refined set and the recommendation, is sections 14 and 15. Step 4 is the
+pre-registration (section 16), the gate committed alone, and its results (section 17).
 
-**Four-step: step 3 of 4**
+All four steps are done. The recommendation after step 4, and each ask as it would be put, are in
+section 19. Section 18 corrects an error in step 1 that step 4 found.
 
 Measured by `research/measure_cl910_options.py`, read-only, on the live stores at
 `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`. The record is
@@ -604,3 +605,154 @@ The pre-registered gate paired the SESOIs with those windows, I1 failed, and the
 2. **Which count the label's power uses decides almost everything**, and step 1 did not see it as a choice. One hypothesis, the judge's own count, the count at registration, or the pool's rows give 1, 1, 1 and 0 of 4 here, and 149, n/a, 0 and 0 of 203 instruments at a SESOI of 0.95. This is now part of R-CL99-1.
 3. Refusing every non-confirmatory batch (5b) does not close the book. It keeps the few high-SESOI batches and refuses the rest. The simulation puts it at 13% of true edges promoted, against 92% for the recommended route.
 4. Seven of the eleven measured strategies have no reservation on record, and 35 of T2's 46 have no SESOI. The correction rests on four strategies. That is stated, not hidden.
+
+---
+
+# The recommendation after step 4, and each ask as it would be put
+
+## 19. What stands, what changed, and the five asks
+
+**Agreement:** code, vault and research agree that §18's four fields are owed at registration, that the
+level of the judge's test is fixed before the result and its critical value is not, and that a date
+recorded by the author is weaker than one a third party attests. The pre-registered simulation agrees
+with the recommendation on six of eight invariants. They **DISAGREE** in two places, both found by the
+simulation against this note's own earlier text and both carried through: refusing every
+non-confirmatory batch does not close the book (I1; corrected on the stores in section 18), and the
+Bonferroni z at the count is a usable hurdle, not a figure too strict to apply (I7). The vault also
+disagrees with itself: §18 says an exploratory result *"cannot promote an edge through section 19"*
+and addendum 665 says the label is *"never a pass mark"*. That one is Hussain's, as R-CL99-5.
+
+| Ask | Step 3's recommendation | After step 4 |
+|---|---|---|
+| R-CL99-3 | Record both scalars; the z is an upper bound, *"never applied"* | **Changed.** Record both scalars. The words *"never applied"* are withdrawn: the z would still pass about four in ten true edges the level passes. Whether to apply it is a new number in a decision path and is not asked here. |
+| R-CL99-1 | The ratified SESOI at the framework's size, with the ratio; it makes no batch confirmatory | **Changed.** The same effect size. It does make some batches confirmatory (section 18). A second question is added: which count the label's power uses. |
+| R-CL99-5 | The label stops one step, from forward testing to an exploitation allocation; the confirmatory test is the pooled forward book where no strategy reaches 0.80 alone | **Stands, on a different reason.** Not because refusal closes the book: because refusal keeps 13% of true edges and the recommended route 92% (I3, a gap of 0.73). Its cost is now measured: at a tenth of candidates true, four in ten members of a promoted book have no edge (R1). |
+| R-CL99-2 | The run's stamp, ruling dates as data, one dated table, UNDATED as its own label read as not ex ante | **Stands** (I8). A5's 385e4066 already dates new rows by the run's day. |
+| R-CL99-4 | Correct the stale note now; name the record with planted exercises after the builds | **Stands.** No simulation applies. |
+
+The five asks follow in the order they depend on each other. Each is written to be read alone.
+
+### Ask 1 of 5. R-CL99-3, in plain terms
+
+Before a strategy's held-back test is run, the architecture wants the pass mark written down. Today
+that box says "cannot be known", on the ground that our significance test has no pass mark until it
+has run. That ground is half right. The test's cut-off is worked out from the data. Its level, 5%, was
+ruled by you long ago and is fixed beforehand.
+
+**The harm of leaving it:**
+- **The record can never be complete**, because one of its four boxes is permanently empty for a reason the record contradicts.
+- A reader is told there is no pass mark when there is one.
+
+**Proposal:**
+1. The box records the pass mark in force: the 5% level, and how many strategies it is being compared against at that moment.
+2. Beside it, the record shows the stricter figure the count alone would imply, labelled as a second, stricter yardstick.
+3. Nothing about how a strategy is judged changes. Both figures are records.
+
+**Break-tested:** yes, on our stores and by a pre-registered simulation. Today: an empty box on every row. Under the proposal: two figures, each named. My first draft called the stricter figure too strict ever to use; the simulation showed it would still pass about four in ten real edges, so I withdrew that claim.
+
+**One known gap:** two figures in one place can be confused. Each carries its meaning in words on the row.
+
+**Separate issue (not part of this decision):** whether the stricter figure should ever be used to judge. That would change which strategies pass and is not proposed.
+
+**Recommendation: yes.** Shall the pass-mark box record the 5% level in force, with the stricter count-based figure shown beside it as a record only?
+
+### Ask 2 of 5. R-CL99-1, in plain terms
+
+To say whether a test could have found an edge, you must first say how big an edge you were looking
+for. You ratified that size in October: the smallest edge worth funding, worked out from costs, not
+from the strategy's own results. It is used once a strategy is in forward testing. It is not written
+down when a strategy is first tested, so every new test is recorded as "unmeasured".
+
+**The harm of leaving it:**
+- **Every result carries the same weight on the record**, whether the test could plainly have seen a fundable edge or had almost no chance.
+- One measured case: a currency-cross strategy whose test could detect its fundable edge with near certainty is recorded the same as an equity strategy whose test had a one-in-four chance.
+
+**Proposal:**
+1. When a strategy is first tested, record the smallest edge worth funding for it, by your ratified formula, and how likely the test was to detect an edge that size.
+2. Record how far short the test's length is, in years, where it falls short.
+3. Where the figure cannot be worked out, say which input is missing. Today that is a trading profile for 19 of 35 strategy families; measuring those is engineering work that follows a yes.
+4. The label's chance-of-detection is worked out against the number of tests on the record at that moment. The kinder figure, as if this were the only test, is shown beside it.
+5. Nothing is refused. This is a label.
+
+**Break-tested:** yes. On our stores, of four strategies that can be measured, one is clearly detectable and three are not, so the label does tell tests apart. In simulation, tests labelled as better able to see their edge were real edges 20 points more often.
+
+**One known gap:** that 20-point result holds only if real edges tend to be larger where the fundable edge is larger. Where they are unrelated, the label tells you about the test's reach and nothing about the strategy. It also rests on four measurable strategies today.
+
+**Separate issue (not part of this decision):** whether a low label may block anything. That is the next ask.
+
+**Recommendation: yes.** Shall the smallest edge worth funding be recorded at a strategy's first test, with its chance of detection worked out against the tests on the record so far?
+
+### Ask 3 of 5. R-CL99-5, in plain terms
+
+This is the question left open on 9 October. The architecture says a test too weak to detect its edge
+is "exploratory" and cannot promote a strategy. You also ruled that the label is never a pass mark.
+Both cannot be applied as written: almost every strategy we have is exploratory by that measure.
+
+**The harm of leaving it:**
+- **A weak test's pass is read exactly like a strong test's pass**, which is the fault the architecture's rule exists to stop.
+- If the rule were applied as written, nearly the whole book would be refused: no strategy in forward testing is labelled confirmatory today.
+
+**Proposal:**
+1. The label applies to every strategy, old and new alike.
+2. An exploratory strategy may still go into forward testing. What it may not do, on its own exploratory result, is move from forward testing to a full allocation.
+3. That step needs a test fixed before its data arrives. Where one strategy cannot supply enough evidence alone, the test is of the forward book taken together.
+4. A strategy's label is permanent and is never rewritten after a result.
+5. Nothing is built by a yes. The check at that step, and the exact terms of the pooled test, each come back to you with their own evidence.
+
+**Break-tested:** yes. In simulation, refusing at the first test keeps about 13% of real edges; this proposal keeps about 92% within five years, and promotes a book with no real edge about 5% of the time, as designed. Testing each strategy alone in forward keeps under a third in five years.
+
+**One known gap:** the pooled test cannot say which members are real. When one candidate in ten is real, about four in ten members of a book that passes have no edge. It is also carried by its strongest members: with only the two strongest real it passes less than a third of the time in five years. Position sizing and the existing retirement rules are what cover the passengers; the pooled test does not.
+
+**Separate issue (not part of this decision):** nothing on the system records the architecture's lifecycle stages by name. Mapping our stages to them is your reading to give.
+
+**Recommendation: yes.** Shall an exploratory strategy be allowed into forward testing but need a test fixed in advance, of the forward book where it cannot stand alone, before it moves to a full allocation?
+
+### Ask 4 of 5. R-CL99-2, in plain terms
+
+A strategy family should have its reason for working written down before it is first tested. A reason
+written afterwards may be a story fitted to the result. Our checklist asks that a reason added
+afterwards be marked. Nothing marks it, and our early records carry no clock.
+
+**The harm of leaving it:**
+- **Eight of 35 families provably had their reason recorded after their first test, and nothing says so.**
+- Sixteen more cannot be dated at all. They hold 47 of our 57 recorded passes.
+
+**Proposal:**
+1. From now on, each first test is stamped by the system's own clock, and each family's reason carries its date.
+2. For the past, one table marks each family: recorded first, recorded after, or cannot be dated.
+3. "Cannot be dated" is its own mark and is not read as "recorded first".
+4. The mark is shown on the strategy's record. It refuses nothing.
+
+**Break-tested:** yes. If the undated families resemble the dated ones, reading them as "recorded first" would be wrong for about ten of sixteen, and reading them as not so for about six. If the mark refused anything it would refuse every recorded pass, which is why it must stay a label.
+
+**One known gap:** both clocks are our own. Nobody outside attests them. The record says so.
+
+**Recommendation: yes.** Shall each family be marked as recorded first, recorded after or cannot be dated, as a label that refuses nothing?
+
+### Ask 5 of 5. R-CL99-4, in plain terms
+
+Our checklist of good practice names, for each item, the part of the system that satisfies it. Two
+items about having a reason before testing still name an old part that was never used, and one carries
+a note that will soon be untrue.
+
+**The harm of leaving it:**
+- **Those two items can never read as satisfied, whatever is built.**
+
+**Proposal:**
+1. Now: correct the one outdated note.
+2. After ask 4 is built: point both items at the new record, each with a planted test that fails if the record stops doing its job.
+3. Each edit is made on its own, never in the same change as the thing it checks.
+
+**Break-tested:** yes. Pointing the items at the new record today would mark them satisfied while the record is not yet read by the judge, which is what the order above avoids.
+
+**One known gap:** none beyond the order.
+
+**Recommendation: yes.** May the two checklist items be corrected now and re-pointed after the build, each as its own change?
+
+## 20. What is owed after the answers, and what is not asked
+
+- **Engineering, no ruling needed:** trade profiles for the 19 families without one, and for intraday bar sizes.
+- **Comes back with its own evidence if ask 3 is a yes:** the check at the step out of forward testing, and the pooled test's registration.
+- **Not asked:** applying the stricter count-based figure as a bar; any refusal on the ex-post mark.
+- **Two experiments for our own log, grade E:** whether families whose reason was recorded first hold up better out of sample; how the judge's test behaves on thousands of near-identical rule variants.
+- **Logged while doing this:** CL-916 (the judge's journal displaced by build 35a9a676), found here, fixed by A5 at d7b752fa and 385e4066, and re-checked.
