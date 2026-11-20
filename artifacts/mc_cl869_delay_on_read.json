@@ -1,0 +1,132 @@
+{
+ "R24": {
+  "red": [
+   "--plant-hand-run: the readers read the day-20 hand-run record, the shipped state before CL-869 - G1 fails (SHIPPED disagrees with TRUTH)",
+   "--plant-memo-on-day-only: the reading memoised on the day alone, so a row appended later that day is not seen - G1 fails"
+  ],
+  "green": [
+   "G1 SHIPPED's verdict and measured Kraken delay equal TRUTH's on every reader-day of every rep, both worlds (0 disagreements)",
+   "G2 in D_degrade, HAND is UNSAFE on at least one reader-day in every rep (the exposure the row names is real, not argued)",
+   "G3 SHIPPED is never UNSAFE"
+  ],
+  "same_path": "every reader reads the same journal file the same day; plants change only how SHIPPED reads it",
+  "seeds": {
+   "fixed": [
+    869,
+    870
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "seed": 869,
+ "plant": null,
+ "verdict": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "green": true
+ },
+ "by_world": {
+  "U_fast": {
+   "SHIPPED": {
+    "wrong_days_mean": 0.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 0
+   },
+   "HAND": {
+    "wrong_days_mean": 108.75,
+    "unsafe_days_mean": 7.45,
+    "reps_with_unsafe": 4,
+    "reps_with_wrong": 20
+   },
+   "LOOP": {
+    "wrong_days_mean": 42.55,
+    "unsafe_days_mean": 15.7,
+    "reps_with_unsafe": 12,
+    "reps_with_wrong": 20
+   },
+   "TTL1": {
+    "wrong_days_mean": 113.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 20
+   },
+   "TTL3": {
+    "wrong_days_mean": 112.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 20
+   },
+   "TTL7": {
+    "wrong_days_mean": 111.65,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 20
+   },
+   "TTL14": {
+    "wrong_days_mean": 110.1,
+    "unsafe_days_mean": 0.35,
+    "reps_with_unsafe": 2,
+    "reps_with_wrong": 20
+   },
+   "TTL30": {
+    "wrong_days_mean": 108.75,
+    "unsafe_days_mean": 4.5,
+    "reps_with_unsafe": 3,
+    "reps_with_wrong": 20
+   }
+  },
+  "D_degrade": {
+   "SHIPPED": {
+    "wrong_days_mean": 0.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 0
+   },
+   "HAND": {
+    "wrong_days_mean": 110.2,
+    "unsafe_days_mean": 59.85,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "LOOP": {
+    "wrong_days_mean": 42.6,
+    "unsafe_days_mean": 33.15,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "TTL1": {
+    "wrong_days_mean": 113.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 20
+   },
+   "TTL3": {
+    "wrong_days_mean": 112.05,
+    "unsafe_days_mean": 0.05,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL7": {
+    "wrong_days_mean": 111.35,
+    "unsafe_days_mean": 0.2,
+    "reps_with_unsafe": 2,
+    "reps_with_wrong": 20
+   },
+   "TTL14": {
+    "wrong_days_mean": 110.2,
+    "unsafe_days_mean": 9.85,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "TTL30": {
+    "wrong_days_mean": 110.2,
+    "unsafe_days_mean": 41.85,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   }
+  }
+ },
+ "reps": 20
+}

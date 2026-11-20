@@ -493,13 +493,13 @@ def _judge_fill_plan(sym, series, interval, run_on, *, continuous=False):
         venue = ("ibkr" if vc == fc.SESSION else
                  next((v for suf, v in fc.LATENCY_VENUE.items()
                        if sym.endswith(suf)), None))
-        rec = None
-        p = REPO / "data" / "live" / "execution_delay.json"
-        if p.exists():
-            from adaptive_apex.runtime.durable_replace import read_shared_text
-            rec = json.loads(read_shared_text(p))
+        # F235 / CL-869: the delay record derived from the order journal at
+        # this read, as of the run's own day; never the hand-run snapshot
+        from adaptive_apex.runtime import execution_delay as _ed
+        rec = _ed.reading(REPO / "data" / "live", as_of=run_on)
         lat, basis = fc.measured_latency_s(rec, venue or "?")
-        inputs = (("execution_delay", "data/live/execution_delay.json"),)
+        inputs = (("execution_delay", "data/live/order_events.jsonl "
+                                      "(execution_delay.reading, CL-869)"),)
         bounded = False
         if lat is None and interval != "1d":
             # R-CL517-2 (ledger addendum 1057): where the venue's delay is

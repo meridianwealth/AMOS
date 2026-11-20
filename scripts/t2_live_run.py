@@ -896,6 +896,12 @@ def _f28_breakeven_bps(sid: str) -> float | None:
     return float(v) if v is not None else None
 
 
+#: F235 / CL-869: the day the execution-delay reading is taken as of, set once
+#: by `main` from --as-of (the runner's clock carve-out, S8). None: the
+#: journal's own newest stamp dates it.
+READING_DAY = None
+
+
 def _pass_row_and_delay_record(sid: str):
     """The strategy's creation pass row (or its T1 re-entrant's, F153 / CL-520)
     and the venue execution-delay record, each None where absent: what
@@ -916,10 +922,12 @@ def _pass_row_and_delay_record(sid: str):
         from adaptive_apex.testing.reentry import reentrant_row
         row = reentrant_row(REPO, sid)
     rec = None
-    p = REPO / "data" / "live" / "execution_delay.json"
-    if row is not None and p.exists():
+    if row is not None:
+        # F235 / CL-869: derived from the order journal at this read, as of
+        # the run's --as-of (`READING_DAY`); never the hand-run snapshot
+        from adaptive_apex.runtime import execution_delay as _ed
         try:
-            rec = json.loads(p.read_text(encoding="utf-8"))
+            rec = _ed.reading(REPO / "data" / "live", as_of=READING_DAY)
         except (OSError, ValueError):
             rec = None
     return row, rec
@@ -1201,6 +1209,8 @@ def main() -> int:
                     help="require a wired transport; without one this "
                          "flag refuses rather than pretends")
     args = ap.parse_args()
+    global READING_DAY
+    READING_DAY = args.as_of
 
     envelope = json.loads(ENVELOPE.read_text(encoding="utf-8"))
     # CL-395: the registry through its one reader, the ruled void list
@@ -1369,7 +1379,7 @@ def main() -> int:
     _cr_owed = {o["strategy_id"]: o for o in _cr.owed_at(
         RECHECK_ROOT, passes=list(_cr_passes.values()),
         live_ids=[str(s.get("strategy_id")) for s in strategies],
-        rechecks=_cr_rows)}
+        rechecks=_cr_rows, as_of=args.as_of)}
     #: hypotheses tested together at T2 — every priceable strategy, a
     #: priori: each is its own forward test (Bonferroni, sesoi.power_at).
     _k = len(priceable)

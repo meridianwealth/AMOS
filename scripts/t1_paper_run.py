@@ -66,8 +66,13 @@ VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 
 _CONSUMED_INDEX = None
 #: The execution-delay record the creation judge reads (`runtime/execution_delay.py`).
+#: F235 / CL-869: a seam naming the LIVE FOLDER only. `sub_day_delay` reads
+#: `execution_delay.reading(DELAY_RECORD.parent)`, derived from the order
+#: journal there at each read; the stored file is a hand-run receipt.
 DELAY_RECORD = REPO / "data" / "live" / "execution_delay.json"
 _DELAY_REC = {}
+#: The day the reading is taken as of, set once by `main` from --fetched-on.
+READING_DAY = None
 
 
 def sub_day_delay(symbol, interval, series):
@@ -84,13 +89,9 @@ def sub_day_delay(symbol, interval, series):
     from adaptive_apex.research import fill_convention as fc
     from adaptive_apex.research import intraday_session as isn
     from adaptive_apex.testing.t1_paper import FillDelay
-    if "rec" not in _DELAY_REC:
-        rec = None
-        if DELAY_RECORD.exists():
-            from adaptive_apex.runtime.durable_replace import read_shared_text
-            rec = json.loads(read_shared_text(DELAY_RECORD))
-        _DELAY_REC["rec"] = rec
-    secs, basis, bounded = fc.decision_delay_s(symbol, interval, _DELAY_REC["rec"])
+    from adaptive_apex.runtime import execution_delay as _ed
+    rec = _ed.reading(DELAY_RECORD.parent, as_of=READING_DAY)   # memoised on the journal
+    secs, basis, bounded = fc.decision_delay_s(symbol, interval, rec)
     clock = isn.SessionClock(symbol)
     close_at = {d: isn.close_instant(symbol, interval, d, clock) for d, _ in series}
     priced = fc.pricing_delay_s(interval, secs)                   # R-CL568-1
@@ -172,6 +173,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
     args = ap.parse_args()
+    global READING_DAY
+    READING_DAY = args.fetched_on
 
     from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
 

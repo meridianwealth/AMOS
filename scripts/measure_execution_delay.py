@@ -16,15 +16,18 @@ clock is read; the date is the caller's.
 
 Writes `data/live/execution_delay.json` (the latest reading; the journal is
 the record) unless `--no-write`.
+
+F235 / CL-869 (2026-11-20): that file is a hand-run RECEIPT and decides
+nothing. Every decision reader derives the same record from the journal at
+read time through `runtime/execution_delay.reading`, which this script also
+calls, so the printed reading and the readers' reading are one computation.
 """
 from __future__ import annotations
 
 import argparse
-import calendar
 import json
 import os
 import sys
-import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -32,25 +35,12 @@ sys.path.insert(0, REPO)
 from adaptive_apex.runtime import execution_delay as ed      # noqa: E402
 from adaptive_apex.runtime import order_event_log as oel     # noqa: E402
 
-PROBES = ("data/tester/probe_sell_leg.json", "data/tester/probe2_sell_leg.json")
+PROBES = ed.PROBES
 
 
 def probe_venue_legs(repo: str = REPO) -> list:
-    """Kraken's own `opentm` (placed) and `closetm` (closed) for each probe
-    order on record: the VENUE's accept-to-fill time. Our send time is on no
-    record for these orders, so this is not our delay."""
-    out = []
-    for rel in PROBES:
-        p = os.path.join(repo, rel)
-        if not os.path.exists(p):
-            continue
-        with open(p, encoding="utf-8") as fh:
-            doc = json.load(fh)
-        for v in doc.values():
-            if isinstance(v, dict) and "opentm" in v and "closetm" in v:
-                out.append({"file": rel, "ordertype": (v.get("descr") or {}).get("ordertype"),
-                            "accept_to_fill_s": round(float(v["closetm"]) - float(v["opentm"]), 6)})
-    return out
+    """The venue side only: `execution_delay.venue_side_probes` (one owner)."""
+    return ed.venue_side_probes(repo)
 
 
 def main(argv=None) -> int:
@@ -61,14 +51,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=os.path.join(REPO, "data", "live", "execution_delay.json"))
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args(argv)
-    as_of_s = calendar.timegm(time.strptime(a.as_of, "%Y-%m-%d")) + 86400.0
-    read = oel.read(a.journal)
-    rep = ed.report(read.rows, as_of_s=as_of_s, window_days=a.window_days)
-    rep["as_of"] = a.as_of
-    rep["journal"] = {"path": os.path.relpath(a.journal, REPO),
-                      "exists": os.path.exists(a.journal), "rows": len(read.rows),
-                      "torn_tail": read.torn_tail, "corrupt_lines": read.corrupt_lines}
-    rep["venue_side_probes"] = probe_venue_legs()
+    rep = ed.reading(os.path.join(REPO, "data", "live"), as_of=a.as_of,
+                     window_days=a.window_days, journal=a.journal)
     print(f"EXECUTION DELAY (as of {a.as_of}, window {a.window_days:g} d): "
           f"journal {'present' if rep['journal']['exists'] else 'ABSENT'}, "
           f"{rep['journal']['rows']} rows, {rep['n_legs']} orders")

@@ -239,21 +239,23 @@ def series_moved(recheck: Mapping, cache_dir) -> bool:
     return v not in ("SAME", "EXTENDED")
 
 
-def delay_record_at(root) -> Optional[dict]:
-    import json
+def delay_record_at(root, as_of: Optional[str] = None) -> Optional[dict]:
+    """F235 / CL-869: the execution-delay record DERIVED from the order
+    journal under `root` at this read (`execution_delay.reading`), as of
+    `as_of` or, with none, the journal's newest stamp; never the hand-run
+    snapshot. None only where the journal cannot be read at all."""
     from pathlib import Path
-    p = Path(root) / "data" / "live" / "execution_delay.json"
-    if not p.exists():
-        return None
+    from adaptive_apex.runtime import execution_delay as _ed
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        return _ed.reading(Path(root) / "data" / "live", as_of=as_of)
     except (OSError, ValueError):
         return None
 
 
 def owed_at(root, *, passes: Optional[Sequence[Mapping]] = None,
             live_ids: Optional[Iterable[str]] = None,
-            rechecks: Optional[Sequence[Mapping]] = None) -> List[dict]:
+            rechecks: Optional[Sequence[Mapping]] = None,
+            as_of: Optional[str] = None) -> List[dict]:
     """`due(...)` over the stores under `root`: the creation passes ledger,
     the forward registry's LIVE rows (void split off), this store, the cache
     and the execution-delay record. Every keyword lets a caller that already
@@ -267,7 +269,7 @@ def owed_at(root, *, passes: Optional[Sequence[Mapping]] = None,
         live_ids = [str(r.get("strategy_id")) for r in _read(str(root)).live]
     if rechecks is None:
         rechecks = rechecks_at(root)
-    rec = delay_record_at(root)
+    rec = delay_record_at(root, as_of=as_of)
     cache = root / "data" / "cache"
     return due(passes, live_ids, rechecks,
                moved=lambda r: series_moved(r, cache),

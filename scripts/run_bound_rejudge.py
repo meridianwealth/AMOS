@@ -61,10 +61,12 @@ def _jsonl(p: Path) -> list:
     return jsonl_rows.rows(p)
 
 
-def listing(root: Path) -> dict:
+def listing(root: Path, as_of=None) -> dict:
     ls = root / "data" / "loop_state"
-    rec_p = root / "data" / "live" / "execution_delay.json"
-    rec = json.loads(rec_p.read_text(encoding="utf-8")) if rec_p.exists() else None
+    # F235 / CL-869: derived from the order journal at this read, never the
+    # hand-run snapshot; `as_of` None dates it by the journal's newest stamp
+    from adaptive_apex.runtime import execution_delay as _ed
+    rec = _ed.reading(root / "data" / "live", as_of=as_of)
     figures = {}
 
     def fig(v):

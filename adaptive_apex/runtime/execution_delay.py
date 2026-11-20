@@ -515,3 +515,122 @@ def report(rows: Iterable[Mapping], *, as_of_s: float,
                        "fast_quantile": FAST_QUANTILE, "slow_quantile": SLOW_QUANTILE,
                        "confidence": CONFIDENCE},
     }
+
+
+# --------------------------------------------------------- the reading, on read
+#
+# F235 / CL-869. THE GAP: `data/live/execution_delay.json` was written only by
+# `scripts/measure_execution_delay.py` run by hand, and every decision reader
+# (the creation judge, T2's (f) and (g), the paper twin, the convention
+# re-check, the bound re-judge) trusted it with no age check, so the first
+# measured delay would reach none of them until a session ran the script.
+#
+# WHAT THIS DOES: `reading` derives the record from the order-event journal AT
+# READ TIME, through `report`, the one computation the script also runs. No
+# stored snapshot is decided on, so there is nothing to go stale and no loop
+# whose death would freeze it (design B of research/R-CL869-delay-on-read.md;
+# a refresh loop, design A, fails silently when the loop stops, and a maximum
+# age, design C, would be a new number no source grounds). It is memoised on
+# the journal's (size, mtime_ns) and the reading day, so a new journal row is
+# seen at the next read and an unchanged journal costs one stat.
+#
+# WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE (R3): every reader agrees with
+# every other reader reading the same journal on the same day, because they
+# share one computation; the stored file stays a hand-run RECEIPT that decides
+# nothing; and a reader handed no day still reads the journal as it stands,
+# dated by the journal's own newest stamp, never by a clock.
+
+JOURNAL_NAME = "order_events.jsonl"
+#: The operator's Kraken probe records (venue side only), relative to the repo.
+PROBES = ("data/tester/probe_sell_leg.json", "data/tester/probe2_sell_leg.json")
+DERIVED_BASIS = ("derived on read from the order-event journal "
+                 "(runtime/execution_delay.reading, CL-869)")
+
+_READING_MEMO: Dict[tuple, dict] = {}
+
+
+def venue_side_probes(repo_root) -> list:
+    """Kraken's own `opentm` (placed) and `closetm` (closed) for each probe
+    order on record: the VENUE's accept-to-fill time. Our send time is on no
+    record for these orders, so this is not our delay."""
+    import json
+    import os
+    out = []
+    for rel in PROBES:
+        p = os.path.join(str(repo_root), rel)
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        for v in doc.values():
+            if isinstance(v, dict) and "opentm" in v and "closetm" in v:
+                out.append({"file": rel, "ordertype": (v.get("descr") or {}).get("ordertype"),
+                            "accept_to_fill_s": round(float(v["closetm"]) - float(v["opentm"]), 6)})
+    return out
+
+
+def day_end_s(day: str) -> float:
+    """The end of UTC day `day` ('YYYY-MM-DD'): the script's censoring instant."""
+    import calendar
+    import time
+    return calendar.timegm(time.strptime(str(day), "%Y-%m-%d")) + 86400.0
+
+
+def _newest_day(rows) -> Optional[str]:
+    import datetime as _dt
+    ts = [t for t in (_num(r.get("ts_observed")) for r in rows) if t is not None]
+    if not ts:
+        return None
+    return _dt.datetime.fromtimestamp(max(ts), _dt.timezone.utc).strftime("%Y-%m-%d")
+
+
+def _stat(path) -> Optional[tuple]:
+    import os
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (st.st_size, st.st_mtime_ns)
+
+
+def reading(live_dir, *, as_of: Optional[str] = None,
+            window_days: Optional[float] = WINDOW_DAYS, journal=None) -> dict:
+    """The execution-delay record as of `as_of` ('YYYY-MM-DD', the reader's
+    day, threaded: no clock is read), derived from the journal now.
+
+    `live_dir` is the folder holding the live stores (`<root>/data/live`); the
+    journal is `live_dir/order_events.jsonl` unless `journal` names another.
+    With `as_of` None the reading is dated by the journal's newest stamp, so a
+    reader that has no day still reads every row on the journal. The shape is
+    the script's record (`report` plus as_of, journal and venue_side_probes),
+    plus `source`. A fresh copy every call: a reader may not alter another's."""
+    import copy
+    import os
+    from adaptive_apex.runtime import order_event_log as oel
+    live_dir = os.path.abspath(str(live_dir))
+    jpath = os.path.abspath(str(journal)) if journal is not None else os.path.join(
+        live_dir, JOURNAL_NAME)
+    repo_root = os.path.dirname(os.path.dirname(live_dir))
+    probe_stats = tuple(_stat(os.path.join(repo_root, p)) for p in PROBES)
+    key = (jpath, _stat(jpath), as_of, window_days, repo_root, probe_stats)
+    hit = _READING_MEMO.get(key)
+    if hit is not None:
+        return copy.deepcopy(hit)
+    read = oel.read(jpath)
+    day = as_of if as_of is not None else _newest_day(read.rows)
+    if day is not None:
+        rep = report(read.rows, as_of_s=day_end_s(day), window_days=window_days)
+    else:
+        # no day and no stamped row: nothing to censor and no window to place
+        rep = report(read.rows, as_of_s=math.inf, window_days=None)
+    rep["as_of"] = day if day is not None else "journal holds no stamped row"
+    rep["journal"] = {"path": os.path.relpath(jpath, repo_root) if os.path.splitdrive(jpath)[0]
+                      == os.path.splitdrive(repo_root)[0] else jpath,
+                      "exists": os.path.exists(jpath), "rows": len(read.rows),
+                      "torn_tail": read.torn_tail, "corrupt_lines": read.corrupt_lines}
+    rep["venue_side_probes"] = venue_side_probes(repo_root)
+    rep["source"] = DERIVED_BASIS
+    if len(_READING_MEMO) > 256:
+        _READING_MEMO.clear()
+    _READING_MEMO[key] = rep
+    return copy.deepcopy(rep)
