@@ -674,3 +674,36 @@ measures TAIL correlation under asynchrony, so S3 and E4 carry that leg alone
 (D and E), together with the conditioned-statistic caveat. The step-4 world
 was itself wrong once (11.1) and was caught by the stores, not by its own
 instruments. That is why it now carries WORLD-MATCHES-STORES.
+
+## 12. Step 3 restated — the recommendation after step 1b (its own commit)
+
+*Why this section exists. `tools/ask_readiness.py`, run on 425a17b3, read the
+note NOT READY: step 1b (a1ea31d9, section 10.1) landed after step 3
+(cef5de65), so the recommendation predates a break; the amendment's
+pre-registration named no gate; and the results cited none. This section
+restates the recommendation after every break. Section 13 pre-registers a
+CONFIRMATORY replication on fresh seeds. The amendment-1 results (11.3) have
+been SEEN, so re-running them under a new pre-registration would prove
+nothing, and fresh seeds are the honest cure.*
+
+**The recommendation, restated after step 1b: (H), split by purpose.**
+* BH-ISUS-001's T1 running score, its strategy metrics and its T-R2 paper twin
+  are scored on the trade route, ISUS.LSE adjusted in GBP, re-based from
+  admission. That moves the held book's WEIGHT and MEMBERSHIP for
+  BH-ISUS-001, which read the score.
+* T0 parity keeps the research object, SPY.US.
+* The held book's CO-MOVEMENT input for BH-ISUS-001 stays on SPY.US, a
+  US-close series.
+
+**The reason, from steps 1, 1b and 2:**
+* Every non-route score has the wrong sign against the held instrument in
+  about one window in eight to one in five. That is arithmetic no scorer
+  fixes (E3).
+* The only measured argument against the route (E2') was located by Lo's
+  test in the London-New York clock, not in the route (9.1).
+* The same clock biases the route's co-movement with US-close members toward
+  zero (E4; A- and B full text), so co-movement must not move.
+* Step 1b refuted the feared incoherence of a weight and returns on two
+  series: g4 never forms weight × return (`judge.py:289`).
+
+Unchanged since step 3: R-F57-1 is HALT class 7, Hussain's.
