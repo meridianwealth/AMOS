@@ -495,7 +495,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453", "533", "755", "764", "820", "852", "853", "865", "907"),
         founded_on=("12", "93", "94", "101", "103", "111"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
@@ -1270,7 +1270,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773", "818", "826", "843"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "639", "640", "701", "750", "770", "772", "773", "818", "826", "843", "908"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,

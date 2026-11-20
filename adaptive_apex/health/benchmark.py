@@ -2387,6 +2387,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate plants its edge as a rule that reads the next bar while the
     # engine under test hides it: the plant never runs and the gate reds
     "CL-906": "K05",
+    # landed-imports export omits tests/, so a script reading a test file at
+    # import always reads inherited-broken (CL-533 follow-up)
+    "CL-907": "K01",
+    # assignments.py report: the file form is undeclared and a wrong form is a
+    # bare JSONDecodeError
+    "CL-908": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
