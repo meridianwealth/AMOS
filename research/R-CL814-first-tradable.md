@@ -440,6 +440,8 @@ The O4 rows, fixed seeds, rate [Wilson 95%]:
 which is a step-13 judgement error. The lesson: a twin's criterion names the
 direction it guards.
 
+*Dated note, 2026-11-20 (A2), a form gap corrected.* These results did not write the commit of the pre-registration they answer. It is **bf219c52** (the section "STEP 4 — pre-registration" above). The gate, `scripts/mc_cl814_first_tradable.py`, was committed alone after it at 05a32934, and these results at c2f2085b. Checked 2026-11-20 with `git log` on this note and on the gate. `tools/ask_readiness.py` read *"C1: the results (c2f2085b) cite no pre-registration commit"* before this note. Nothing in the results changes.
+
 ## RULED, and the build plan (for the session that builds it)
 
 **R-CL814-1 RULED (A) by Hussain, verbatim "A"** (ledger note fbdf37fe, under
