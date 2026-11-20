@@ -208,3 +208,269 @@ seed, 770114 (chosen at run time, never run before), was added. This is stated, 
 P1's drills, measured on the shipped checks (`tests/test_cl114_freeze_board_read.py`):
 `drill_architecture` 3/3, `drill_double_loop` 1/1, and a check that reds its own twin scores 0/3.
 **Switched off** until R-CL114-1.
+
+---
+
+# R-CL114-1 — THE FOUR STEPS (session A14, from 2026-11-20)
+
+The ask: give ARCHITECTURE and DOUBLE_LOOP drill suites, by moving
+`false_alarms.SUITES_PENDING_RULING` into `SUITE_OF_CHECKER` and running both
+drills in `self_test.run_self_test`? Asked of this session by amos-assistant on
+2026-11-20 as research. Strict order, one commit a step. Nothing is built here.
+
+The options as they stood before step 1:
+
+- **(A)** both suites.
+- **(B)** ARCHITECTURE only.
+- **(C)** neither (today's state).
+- **(D)** a DOUBLE_LOOP suite whose RED tells but never freezes.
+
+## STEP 1 — each option broken alone, on the live record (2026-11-20)
+
+**Method.** A read-only replay of `data/health/harness_ledger.jsonl` (76 run
+days, 2026-09-04 to 2026-11-20) and `data/health/false_alarms.jsonl` through the
+SHIPPED `authority.SuiteRecord`, for the two pending suites and, as a control,
+the four that exist. Each night records one run and charges the false alarms
+the ledger records for that checker on that day, as `apply_to_ladder` does.
+Mutation recall is taken as 1.0 for the pending suites, which is what their
+drills score (`drill_architecture` 3/3, `drill_double_loop` 1/1). Two cadences:
+
+- **shipped:** the code as it runs tonight;
+- **stepped:** `step_at_boundary` after every night, the most generous reading
+  of the ladder's *"one step per phase, at boundaries"*.
+
+The replay script is at the end of this section, verbatim.
+
+### 1.0 A finding that sits under all four options
+
+**No suite can reach RED_TRIGGER as the code is shipped, whatever is ruled.**
+`authority.py` moves a rung up in one place:
+
+> `def step_at_boundary(self) -> str:` *"One step per phase, at boundaries only
+> (M-R2/M-R3 pattern). Demotion is immediate via quarantine; promotion is
+> stepped."*
+
+`grep -rn step_at_boundary adaptive_apex scripts tools` finds it only in
+`authority.py` itself. Three test files call it; no nightly, no loop and no
+tool does. The ledger and the vault do not mention it (grep, 2026-11-20). The
+same function is the only way OUT of quarantine (*"Repair path: recall
+re-measured at 1.0 lifts to AMBER_ONLY"*).
+
+The store agrees. `data/health/authority_ladder.json` on 2026-11-20:
+`correct.mutation_drill` is QUARANTINED since 2026-10-23 with
+`mutation_recall` 1.0 and `consecutive_false_alarms` 0, which are exactly the
+repair path's conditions, and it has not lifted in 28 days. `productive.charts`
+is the same since 2026-11-03. The board's history holds 44 rows
+(`freeze_board_history.jsonl`) and the earlier count found every board empty
+(addendum 1356).
+
+R-7 rules the board *"inert until a suite earns RED under H12"* (addendum
+541). As shipped it is inert without an "until". This is logged as its own
+fault row (the id is in the dated note at the foot of this step) and is NOT
+decided here.
+
+### 1.1 The record, per checker
+
+| checker (suite) | raw REDs (nights) | where they sit | false alarms on record | rate vs floor 0.0027 |
+|---|---|---|---|---|
+| ARCHITECTURE (`architecture.append_only`, pending) | 14 (13) | component 48 x13, 50 x1: CROSS-CUTTING, freezes nothing | 2 (2026-10-04, 2026-10-10) | 0.0263, 9.7x over |
+| DOUBLE_LOOP (`double_loop.reask`, pending) | 7 (5) | component 23 x7: CREATION LOOP, `spawn_and_judge` | 3 (2026-10-26 x1, 2026-11-01 x2) | 0.0395, 14.6x over |
+| CORRECT | 267 (71) | all three loops | 5 | 0.0658 |
+| GROUNDED | 68 (47) | mostly TESTING LOOP | 5 | 0.0658 |
+| ALIVE | 0 | — | 4 | 0.0526 |
+| PRODUCTIVE | 0 | — | 28 | 0.3684 |
+
+All figures are derived from data: the two stores named above, replayed on
+2026-11-20. The replay counts 76 run days on the harness ledger; the persisted
+ladder counts 68 runs for each existing suite, because it is younger than
+the ledger. So the replayed rates are a little LOWER than the ladder's own
+(grounded: 5/76 here, 4/68 persisted), and every conclusion below holds
+on either count.
+
+DOUBLE_LOOP's seven REDs are ONE question, `H32.creation.forgets_correctly`,
+on five nights from 2026-09-07 to 2026-10-04. The order filed for it,
+WO-2026-09-07-0061, is on the false-alarm ledger as *"CLEARED (H10
+red-without-code-change: 3 GREEN run days, no remediation applied)"*.
+
+ARCHITECTURE's REDs are `ARCH.orphans` once and `ARCH.append_only.*` on twelve
+nights. One order for the ledger's append-only check (WO-2026-09-19-0051) and
+the orphans order are on the false-alarm ledger. The 2026-11-10 RED was a real
+loss of eleven ledger lines (addendum 1356).
+
+### 1.2 Each option, broken
+
+**(A) both suites.**
+
+- *Break A1: it changes no outcome for years.* Under either cadence neither
+  suite ever reaches RED_TRIGGER on the record: 0 nights at RED_TRIGGER, 0
+  effective REDs, 0 freezes. With k false alarms a suite needs more than 370k
+  runs before its rate is under the floor (`FALSE_ALARM_FLOOR` 1/370):
+  ARCHITECTURE more than 740 nights, DOUBLE_LOOP more than 1,110, each with no
+  further false alarm. Only a suite created NEW, with its history starting at
+  zero, could earn RED in 60 nights. `SuiteRecord` starts a new suite at zero
+  runs, so that is what the flip would do: **the five false alarms on record
+  would not count against the new suites**, because `record_false_alarms`
+  writes each order once and the old rows carry `suite: null`.
+- *Break A2: so the 60-night risk is real only if the past is forgotten.* A
+  DOUBLE_LOOP suite that starts clean and stays clean for 60 nights is
+  eligible, on a checker whose every RED on record (7 of 7) was later classed
+  a false alarm and whose every RED sits in the one component that freezes
+  `spawn_and_judge`.
+- *Break A3: and then nothing happens anyway,* because nothing calls
+  `step_at_boundary` (1.0). The risk the ruling was asked about is behind a
+  step nobody runs. If that step is ever built, (A)'s freeze path opens with
+  no further ruling.
+- *Break A4: quarantine is one-way.* Replayed with its own history,
+  DOUBLE_LOOP is QUARANTINED on 2026-11-01 (two false alarms in one night) and,
+  as shipped, never leaves.
+
+**(B) ARCHITECTURE only.**
+
+- *Break B1: the same inertness as A1 and A3.*
+- *Break B2: it can never freeze a loop at any rung.* Both its components are
+  CROSS-CUTTING, and `freeze_board.build_board` puts an effective RED with no
+  scoped loop on the `unscoped` list. So a suite buys it an effective RED that
+  files a work order at once and freezes nothing. Its real breach (2026-11-10)
+  is already paged by the zero-tolerance P0 (R-CL114-2, provisional).
+- *Break B3: its suite would be graded on the alarm it most needs.* One of its
+  two false alarms is the ledger's append-only check, the same question that
+  fired for the real loss. A quarantine earned on the false one silences
+  authority for the real one.
+
+**(C) neither.**
+
+- *Break C1: five false alarms are charged to nothing* (3 DOUBLE_LOOP, 2
+  ARCHITECTURE). H10 cannot count them and H12 cannot weigh them.
+- *Break C2, which is weaker than it looks:* a suiteless RED is already AMBER
+  (`authority_gate`: *"has no drill suite: no authority to raise RED (H12)"*),
+  so a quarantine would change nothing these checkers do. What (C) loses is
+  the count, not a control.
+- *Break C3: the drills never run,* so nobody learns if either check stops
+  catching its planted breaks.
+
+**(D) a DOUBLE_LOOP suite whose RED tells but never freezes.**
+
+- *Break D1: there is no RED to tell.* A tell needs an effective RED, which
+  needs RED_TRIGGER, which needs the step nobody calls and a rate under the
+  floor. On the record: 0.
+- *Break D2: a second meaning of RED.* Every reader of `effective_outcomes.json`
+  takes an effective RED in a scoped loop as a freeze (`build_board`). A RED
+  that must not freeze needs an exception in the board for one suite.
+- *Break D3: what it would have told was false,* 7 times of 7.
+
+### 1.3 What step 1 leaves for step 2
+
+Three breaks are shared and none is about the two checkers: the ladder cannot
+step (1.0), a new suite forgets the false alarms already on record (A1), and
+quarantine has no exit (A4). The options differ only in accounting until those
+are settled. Step 2 researches at these breaks: how an alarm earns and loses
+authority to act, what a "boundary" is for a nightly check, and whether a
+record may be forgotten when a unit is renamed.
+
+### 1.4 The replay, verbatim (`py -3.14 replay_cl114_1.py <repo> <live data/health>`)
+
+```python
+"""R-CL114-1 step 1: each option broken on the live record. Read-only; prints JSON to stdout.
+
+    py -3.14 replay_cl114_1.py <repo with the code> <live data/health dir>
+
+It replays every run day of the harness ledger through the SHIPPED `authority.SuiteRecord`
+for the two suites the ruling would create, charging each night the false alarms
+`false_alarms.jsonl` records for that checker on that day. Two cadences are replayed:
+  shipped : nothing calls `step_at_boundary` (the code as it runs tonight)
+  stepped : `step_at_boundary` after every night (the most generous reading of
+            "one step per phase, at boundaries")
+"""
+import collections, json, os, sys
+
+REPO, HEALTH = sys.argv[1], sys.argv[2]
+sys.path.insert(0, REPO)
+from adaptive_apex.health.authority import (MIN_RUNS_FOR_RED, FALSE_ALARM_FLOOR,  # noqa: E402
+                                            RED_TRIGGER, SuiteRecord)
+from adaptive_apex.health.false_alarms import SUITE_OF_CHECKER, SUITES_PENDING_RULING  # noqa: E402
+from adaptive_apex.health.freeze_board import SCOPE_OF_LOOP, loop_of  # noqa: E402
+
+CHECKERS = dict(SUITE_OF_CHECKER, **SUITES_PENDING_RULING)
+
+
+def rows(name):
+    with open(os.path.join(HEALTH, name), encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip().strip("\x00")
+            if line:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    pass
+
+
+days = set()
+red = collections.defaultdict(lambda: collections.defaultdict(list))     # checker -> day -> [(qid, comp)]
+for r in rows("harness_ledger.jsonl"):
+    d = str(r.get("run_on"))[:10]
+    days.add(d)
+    if r.get("outcome") == "RED" and r.get("checker") in CHECKERS:
+        red[r["checker"]][d].append((r.get("question_id"), r.get("component_no")))
+days = sorted(days)
+
+fa = collections.defaultdict(lambda: collections.defaultdict(list))      # checker -> day -> [order]
+fa_rows = collections.defaultdict(list)
+for r in rows("false_alarms.jsonl"):
+    c = r.get("checker")
+    fa[c][str(r.get("recorded_on"))[:10]].append(r.get("order_id"))
+    fa_rows[c].append({k: r.get(k) for k in ("recorded_on", "order_id", "question_ids", "basis", "suite")})
+
+
+def replay(checker, stepped):
+    s = SuiteRecord(suite=CHECKERS[checker], mutation_recall=1.0)
+    trigger_nights, effective, first_trigger, quarantined_on = 0, [], None, None
+    for d in days:
+        n = len(fa[checker].get(d, []))
+        s.record_run(false_alarm=n > 0, run_on=d)
+        for _ in range(n - 1):
+            s.record_false_alarm(d)
+        if s.rung == "QUARANTINED" and quarantined_on is None:
+            quarantined_on = d
+        if stepped:
+            s.step_at_boundary()
+        if s.rung == RED_TRIGGER:
+            trigger_nights += 1
+            first_trigger = first_trigger or d
+            for qid, comp in red[checker].get(d, []):
+                loop = loop_of(int(comp or 0))
+                effective.append({"day": d, "question": qid, "component": comp, "loop": loop,
+                                  "freezes": SCOPE_OF_LOOP.get(loop or "")})
+    ok, why = s.eligible_for_red()
+    return {"runs": s.runs, "false_alarms": s.false_alarms,
+            "rate": round(s.false_alarm_rate, 4) if s.runs else None,
+            "final_rung": s.rung, "eligible_now": ok, "why": why,
+            "first_quarantined_on": quarantined_on, "first_red_trigger_on": first_trigger,
+            "nights_at_red_trigger": trigger_nights, "effective_reds": effective,
+            "freezes": sum(1 for e in effective if e["freezes"])}
+
+
+out = {"run_days": len(days), "first_day": days[0], "last_day": days[-1],
+       "MIN_RUNS_FOR_RED": MIN_RUNS_FOR_RED, "FALSE_ALARM_FLOOR": round(FALSE_ALARM_FLOOR, 5),
+       "persisted_ladder": {k: {"rung": v["rung"], "runs": v["runs"], "false_alarms": v["false_alarms"],
+                                "consecutive_false_alarms": v["consecutive_false_alarms"],
+                                "mutation_recall": v["mutation_recall"]}
+                            for k, v in json.load(open(os.path.join(HEALTH, "authority_ladder.json"),
+                                                       encoding="utf-8")).items()},
+       "checkers": {}}
+for c in sorted(CHECKERS):
+    comps = collections.Counter(comp for d in red[c].values() for _, comp in d)
+    out["checkers"][c] = {
+        "suite": CHECKERS[c], "pending_ruling": c in SUITES_PENDING_RULING,
+        "raw_red_receipts": sum(len(v) for v in red[c].values()), "raw_red_nights": len(red[c]),
+        "raw_red_by_component": {str(k): {"n": n, "loop": loop_of(int(k or 0)),
+                                          "freezes": SCOPE_OF_LOOP.get(loop_of(int(k or 0)) or "")}
+                                 for k, n in comps.most_common()},
+        "false_alarm_days": {d: len(v) for d, v in sorted(fa[c].items())},
+        "shipped": replay(c, False), "stepped": replay(c, True)}
+    if c in SUITES_PENDING_RULING:
+        out["checkers"][c]["false_alarm_rows"] = fa_rows[c]
+        out["checkers"][c]["raw_red_days"] = {d: sorted({q for q, _ in v}) for d, v in sorted(red[c].items())}
+print(json.dumps(out, indent=1))
+```
+
+*Dated note, 2026-11-20 (session A14): the finding of 1.0 is logged as CL-914 (K03, F20-HEALTH-ESTATE, needs a ruling: what a boundary is for a nightly suite), vault row a87d7276. It is not decided in this note.*
