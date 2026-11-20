@@ -2507,6 +2507,9 @@ FAULT_CLASS: Dict[str, str] = {
     # register cell and ledger disagree on which record holds a ruling given
     # in a dated note
     "CL-945": "K05",
+    # close queue service rate below its arrival rate, lag unmeasured and
+    # unbounded
+    "CL-946": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

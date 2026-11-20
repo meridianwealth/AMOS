@@ -2577,6 +2577,15 @@ CLUSTERS = (
         tier=3,
         note="moved out of F246-RULED-BEHAVIOUR-UNPLANTED on 2026-11-20 by A13 at amos-assistant's word, so F246 can close on CL-920, CL-925 and CL-934 while its two residue rows are pooled (ledger addendum 1399, research/R-CL920-ruled-behaviour-plants.md); placeholder owner amos-assistant",
     ),
+    Cluster(
+        key="F257-CLOSE-QUEUE-BACKLOG",
+        mechanism="the close queue's service rate (two slots, runs of hours) is below its arrival rate and nothing measures, bounds or reports the lag, so the backlog and each verdict's delay grow without limit",
+        rows=("946",),
+        founded_on=("946",),
+        files=("adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
+        tier=1,
+        note="logged by A13 2026-11-20 at amos-assistant's word (take the close-queue backlog, research first, the four steps on what would cut the lag); placeholder owner amos-assistant, pooled DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what ONE close costs and holds (the session it ties up, the gates it selects, how often it runs them); this is the QUEUE's aggregate: arrivals above the service rate and a lag nothing measures or bounds, which stands even at a fixed per-close cost. F140's close is also queued (A9), and an open row added there would fail it, as with F233 and F234; F149-AGENT-ROLE-REGISTRY: F149 is a vendor-neutral role registry; it shares close_queue.py only as one route a role uses, not the queue's service rate; F151-HOOK-UPKEEP: F151 is session-hook upkeep (the finish notice re-armed by memory, hook-ran records); it touches the close's notice, not how fast closes are served.",
+    ),
 )
 
 
