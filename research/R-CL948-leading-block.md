@@ -122,3 +122,59 @@ from a gap. A gap belongs to the calendar, not to this rule.
 * The choice is between one generalised rule (B1), a split-specific repair
   (B2), and leaving the block (B0).
 * Step 2 reads the sources at these breaks.
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+**How the sources were read.**
+* These are the sources fetched for CL-941 (research leg, 2026-11-20).
+  Every quote was checked by session A2 against the saved PDF's own text
+  (pypdf, letters and digits compared); the page is the PDF's page.
+* No new source was fetched for this row.
+* The leg's searches for a source on blocks of mis-based early prints, or
+  on crypto listings, found none. The NOT USED list below carries what it
+  could not read.
+
+| Grade | Source | Finding, verbatim, and where | Scope: what it does NOT cover |
+|---|---|---|---|
+| A | Ritter & Welch, "A Review of IPO Activity, Pricing, and Allocations", NBER WP 8805 (2002; J. Finance 57(4)). nber.org/papers/w8805.pdf | **Argues the other way, on wild early prices:** *"In the internet bubble years of 1999-2000, 182 out of 803 offerings doubled in price on the first day"* (p.11). MRVL listed in June 2000, inside those years. The standard convention: buy-and-hold returns *"are calculated from the first closing market price to the earlier of the 3-year anniversary price"* (Table 1 note, p.5). | Offer price to first close. It says nothing about a block of three closes followed by a 74% fall that a divide-by-4 makes smooth. |
+| B | Arnott, Harvey & Markowitz, "A Backtesting Protocol in the Era of Machine Learning" (SSRN 3275654, 2018; JFDS 2019); a third-party mirror of the SSRN preprint; Research Affiliates sells index licensing | *"Ideally, a solid economic case should be made for exclusion"*, *"before the model is estimated. In general, no influential observations should be deleted"*; and *"Assuming the observation is based on valid data, the model should explain all data, not just a select number of observations"* (item 3(d), p.11). | No thresholds. Not about blocks or split bases. |
+| C | Rossi, "U.K. cross-sectional equity data: do not trust the dataset!", MPRA 38303 (2011, unrefereed; sells nothing) | Its own finding: *"incorrect start and end dates"* (p.11). Second-hand, of others' screens: *"implementing a filter for return reversals that could be caused by incorrect stock prices, combining a 300% limit with a reversal alert"* (p.10). | Datastream UK, monthly. A pointer only, leaned on for nothing. |
+
+**NOT USED:**
+* Ince & Porter (2006): NOT USED, abstract only (Wiley 403). Its reversal
+  screen is known here only second-hand, through Rossi.
+* No source was found on split-basis errors in a vendor's early history, or
+  on crypto listings.
+
+**THE SOURCE THAT ARGUES THE OTHER WAY: source 1.** MRVL listed in the
+bubble year in which 182 of 803 IPOs doubled on their first day. Wild early
+prices in 2000 were often REAL. Any rule must therefore rest on more than
+the size of the move.
+
+**What the sources say at each break of step 1:**
+
+* **B0, O2R alone.** Source 3 (C) says start dates are where vendor errors
+  sit, and it is a pointer only. The decisive evidence is our own store:
+  * the split record's product is 4;
+  * the block's ratio is 3.88;
+  * divided by 4, the block runs smoothly into the next session.
+  Source 2's ban covers *"valid data"*, which a block on the wrong basis is
+  not.
+* **B1, BLOCK.**
+  * Source 2 (B) shapes the form again: the rule is written before the
+    model reads the data, and each exclusion is recorded.
+  * Source 1 (A) argues for care: in 2000 a real early doubling was common.
+  * The block's signature is not size alone. A calm block ENDS in one jump
+    that the next four moves do not repeat. That is the reversal pattern
+    the screen relayed by source 3 keys on (*"a filter for return
+    reversals"*), at the start of a series.
+  * Break (iv), the gap: no source covers it. SU.PA's 19 months are a
+    calendar fact, readable from the dates themselves.
+* **B2, re-basing by the split product.** No source supports re-basing
+  prices on a guessed factor. Source 2's *"should explain all data"* argues
+  against inventing prices. Neutralising, which earns no return across the
+  block, invents none.
+* **B3, hold.** As CL-941 step 2: no second source exists in the tree, so a
+  hold cannot lift.
