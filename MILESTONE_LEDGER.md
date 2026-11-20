@@ -110752,3 +110752,91 @@ RULINGS: none yet. One provisional, R-CL859-1, goes to amos-assistant, self-reso
 FILES. `scripts/mc_cl655_vrp_path_key.py` (`run`, `_paired_overhead`, `median_interval`, `decide`), `tests/test_cl655_vrp_path_key.py`, `research/R-CL859-timing-verdict.md` and `research/R-CL859-gate/mc_cl859_run1_5febc1b1.json` are at 442dc8eb. `scripts/mc_cl859_timing_rule.py` is at 5febc1b1. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: R-CL859-1 waits on amos-assistant for the decision rule between P, I and I+, and the gate decides on the point ratio until then — `RULING CL-859`
+
+
+## Addendum 1399 — F246 / CL-920, CL-925 and CL-934 BUILT at 1f8a5816: a binding ruling's enforcement is read from RECORDED PLANTS, not from its id spelled in a test file; 27 of 109 rulings now carry an assertion proof, and the economics ruling's binding conjunct, unpinned by any test, is pinned (2026-11-20)
+
+Session A13, worktree wt-A13. Handed to A13 by amos-assistant (F246, from A8's split of CL-92). Pre-registration
+4b1e4cd8 (research note `research/R-CL920-ruled-behaviour-plants.md`, before any mechanism code). Two more faults
+found on the way and logged through `tools/log_fault.py` into this cluster: CL-925 (vault 42baa24b, door lines
+22f4b985) and CL-934 (vault a497c466, door lines ead87605). Build 1f8a5816; the CL-934 comment re-worded at 7682393a (it had turned a CL-115 test RED at ead87605); the CL-934 test linked to its ruling at 4b817d1d.
+
+THE GAP, NAMED (R3). Nothing recorded whether a test that cites a binding ruling would fail if the ruled
+behaviour broke. `checkers/architecture.enforcement_gaps` read a ruling as enforced when its id was a substring of
+any test file: 75 of 109 passed so (measured at 31d02c64, A8's figures reproduced). Of the 75, one passed only on a
+prefix collision (R-COV-1 on R-COV-10 and later: CL-925) and 7 only on module prose. When every code function citing
+a ruling was gutted in an export of 31d02c64 and only the citing nodes were run, 25 of 46 plantable rulings had a
+citing test fail by assertion, 6 only by a crash, 15 not at all.
+
+WHAT WAS BUILT.
+- `adaptive_apex/health/ruled_behaviour.py`: whole-id links from each binding ruling to the test NODES and code
+  FUNCTIONS that cite it; `gut` (a function's body replaced by `return None`, docstring kept); `DECLARED` (held in
+  `adaptive_apex/governance/declared_plants.py`, out of the health package, so the CL-115 scope measurement stands),
+  two hand-declared plants each quoting its ruling's own words (R-EST-2: the ruled signature, which a gut cannot
+  break; R-ECON-1: the four-times-cost conjunct); `grade` (ASSERTED, CRASHED or SURVIVED, beside the untouched
+  baseline); `status` (one state per binding ruling, read from the record and the tree as it stands); the receipt
+  `HC.arch.ruled_behaviour`, AMBER only when a recorded proof REGRESSED, went STALE (its site or a failing test's
+  file changed) or a declared plant no longer applies. The unreached, crashed, unplanted, no-node, no-site and
+  uncited rulings are reported by id and never graded. A kill is never called "enforced".
+- `scripts/run_ruled_behaviour.py`: exports one commit (`governance/release.export`, no link to any live store),
+  runs the untouched citing nodes, then each plant with only its ruling's nodes, puts the file back after each,
+  and appends one row per plant to `artifacts/ruled_behaviour/history.jsonl`. Its three scratch write sites are
+  declared in `governance/gate_report.NON_RECORD_SITES`.
+- Wired at step 6t-c of `scripts/run_health_checker.py`, registered in `detector_changes.CHANGES`, born in
+  SHADOW; one closure line in `amos_health_checker_v10.yaml` (the derived build MD regenerated, unchanged).
+- CL-925: `enforcement_gaps` matches the id as a whole id.
+- CL-934: `tests/test_cl934_econ_four_times_cost.py` pins R-ECON-1's binding conjunct in
+  `testing/capital_framework.economic`, every figure read through `econ_rule()`.
+
+WHAT THE MECHANISM DOES THAT THE CHECK DOES NOT REQUIRE. The check is "a plant shows the citing test fails". The
+mechanism also grades a kill by its kind (51 of 89 live kills were crashes only), keeps each proof against the
+bytes it ran on so it goes stale or regresses visibly (link decay), carries declared plants for a ruling whose
+generic break is the wrong one, reports its own coverage by id every night, and closes CL-925's miscount in the
+existing check.
+
+RESULTS. Pre-registered plants and twins (`tests/test_cl920_ruled_behaviour.py`): 7 of 7 plants each in its own
+state, 4 of 4 twins silent; the CL-925 plant was RED before the fix. Live run recorded (export of 4b1e4cd8, 297
+rows): baseline 211 nodes, 209 passed, 0 not green; per binding ruling ASSERTED 26, CRASHED 6, UNREACHED 14,
+NO_NODE 7, NO_SITE 21, UNCITED 35; receipt GREEN. R-ECON-1's declared plant SURVIVED and was routed to CL-934:
+on an export of 22f4b985 the 9 test files touching the economics rule (210 nodes) read the same untouched and
+planted. With the owner's figures (2.0, haircut 0.5, net bar 25 bps) that conjunct binds for any cost above about
+17 bps, so the plant is not an equivalent mutant. The new test passes untouched and fails 3 of 7 under the plant.
+After 4b817d1d the driver was re-run for R-ECON-1 on that commit (18 rows; baseline 16 nodes, 16 passed): the
+declared plant ASSERTED, killed by `test_r_econ_1_refuses_a_trade_earning_less_than_the_bar_times_its_cost`.
+The record now holds 333 rows; the lens reads ASSERTED 27, CRASHED 6, UNREACHED 13, NO_NODE 7, NO_SITE 21, UNCITED
+35; the receipt GREEN. The 18 rows of a re-run on 1f8a5816, before the test was linked, read SURVIVED and stay in
+the record as what that commit showed.
+
+LIMITS. A kill shows reach, not enforcement (Niedermayr 2016; Vera-Pérez 2019, both full text, grade A). The 14
+UNREACHED and 6 CRASHED rulings are candidates for a reader, one at a time; only R-ECON-1 is routed to a verdict
+here. The 28 NO_SITE and NO_NODE rulings are not planted by this mechanism. One run of one commit. The record is
+written by a session running the driver; nothing re-runs it on a schedule yet, so a proof can only go STALE, and
+STALE is the receipt's alarm.
+
+LEARN (step 23). CL-925 and CL-934 were found by the lens's own first runs, not by a human. Neither is a new
+benchmark planter class: both are K01. Two acts of mine to name. (1) A door-line comment in a health-package file spelled a ruling
+id and turned a test RED at HEAD for about an hour (ead87605 to 7682393a); the step skipped was step 18's
+focused run BEFORE a door-line commit, which I ran only for the class-table tests. (2) Releasing the cluster claim
+to free the hubs let a waiting ALONE claim queue ahead of the build files (CL-701, and CL-930's stale wait).
+
+TESTS. `tests/test_cl920_ruled_behaviour.py` 15 collected, 15 passed. `tests/test_cl934_econ_four_times_cost.py`
+7 collected, 7 passed. Focused (`tools/suite_time.py focused`, 55 files, before the final move): 926 collected, 923
+passed, 3 failed: two in `tests/test_cl115_cited_rulings.py`, both mine (a made-up id in the driver's usage line,
+and an economics id spelled inside the health package) and fixed before landing, and
+`tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file`, which passed re-run alone
+(1 of 1). Live lane: 5 collected, 5 passed. After the fixes: `tests/test_cl115_cited_rulings.py` with
+`tests/test_health_benchmark.py` 151 collected, 151 passed at 7682393a; `tests/test_gate_report.py` 5 collected,
+5 passed; the six nearest files 99 collected, 98 passed before the comment fix (the one red, mine, fixed at
+7682393a).
+
+RULINGS: none outstanding. Provisional R-CL920-1, self-resolved under Hussain's 2026-10-05 word on health-checker
+upgrades and routed to amos-assistant: engineering declares plants, each quoting the ruling's own words; a kill is
+recorded ASSERTED or CRASHED and never as enforced; the question stays in shadow until the detector gate adopts it.
+
+FILES. `adaptive_apex/health/ruled_behaviour.py` (new), `scripts/run_ruled_behaviour.py` (new),
+`tests/test_cl920_ruled_behaviour.py` (new), `tests/test_cl934_econ_four_times_cost.py` (new),
+`adaptive_apex/governance/declared_plants.py` (new), `adaptive_apex/governance/gate_report.py`,
+`adaptive_apex/health/checkers/architecture.py`, `scripts/run_health_checker.py`,
+`adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `adaptive_apex/health/benchmark.py`
+(the CL-925 and CL-934 door lines), `tools/fold_clusters.py`, `artifacts/ruled_behaviour/history.jsonl` (new), `research/R-CL920-ruled-behaviour-plants.md`,
+`MILESTONE_LEDGER.md` (this addendum).

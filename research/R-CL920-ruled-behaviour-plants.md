@@ -301,3 +301,11 @@ rule, or prose); `ruled_figures` reads five of the figures. N per cell is 1: one
 converting the signature case as predicted) and the A rows agree that a recorded plant separates reach from
 citation. They disagree once, and usefully: the row for CL-920 expected a citing test to fail on a broken rule,
 and for R-ECON-1 no test in the estate does (CL-934).
+
+*Dated addition, 2026-11-20 (A13, after the build landed at 1f8a5816):* (1) the declared plants moved to
+`adaptive_apex/governance/declared_plants.py` before landing: held in the health package they spelled an economics
+ruling id inside the scope `tests/test_cl115_cited_rulings.py` measures as blind to it (that test read RED). (2) The
+CL-934 test named its ruling only in its module docstring, so the lens did not link its nodes and a re-run on
+1f8a5816 recorded 18 SURVIVED rows. Each test now names the ruling in its own docstring (4b817d1d), and the re-run on
+that commit recorded the declared plant ASSERTED. The live reading is ASSERTED 27, CRASHED 6, UNREACHED 13, NO_NODE 7,
+NO_SITE 21, UNCITED 35, receipt GREEN, over 333 recorded rows. Ledger addendum 1399.
