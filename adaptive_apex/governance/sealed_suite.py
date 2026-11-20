@@ -276,8 +276,19 @@ def _pytest(root: Path, python: str, argv: Sequence[str], env: Mapping[str, str]
     return {"exit": rc, "seconds": round(time.monotonic() - t0, 1), "tail": tail, "deadline_dump": dump}
 
 
-def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = ()) -> List[str]:
-    a = [*BASE_ARGV, "tests/", "--basetemp", str(work / "tmp" / lane / "bt"),
+def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = (),
+              select: Sequence[str] = ()) -> List[str]:
+    """`select` (F234 / CL-837): the test files or node ids this lane is limited to, handed
+    to pytest by file (`pytest_launch.selection_args`); empty means the whole suite, as before.
+    The lane still deselects by declaration, so a live lane limited to a file runs exactly the
+    declared live-state tests in it."""
+    what = ["tests/"]
+    if select:
+        from adaptive_apex.governance import pytest_launch as PL
+        d = work / "tmp" / lane
+        d.mkdir(parents=True, exist_ok=True)
+        what = PL.selection_args([str(x).replace("\\", "/") for x in select], d)
+    a = [*BASE_ARGV, *what, "--basetemp", str(work / "tmp" / lane / "bt"),
          "--junitxml", str(work / f"junit_{lane}.xml")]
     if workers > 1:
         # F157 / CL-653: the serial-only tests stay out of the pool in EVERY
@@ -285,6 +296,15 @@ def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = ()) ->
         # collection) and the lane that keeps one runs it after (`serial_argv`)
         a += ["-n", str(workers), "--dist", "worksteal", *LN.parallel_deselect()]
     return a + list(extra)
+
+
+def selected(nodes: Sequence[str], select: Sequence[str]) -> List[str]:
+    """F234 / CL-837: the `nodes` a selection holds (by node id or by file); every node when
+    there is no selection. A limited lane owes its serial tail only for what it selected."""
+    if not select:
+        return list(nodes)
+    sel = {str(x).replace("\\", "/") for x in select}
+    return [n for n in nodes if n in sel or n.split("::", 1)[0] in sel]
 
 
 def serial_argv(work: Path, lane: str, nodes: Sequence[str]) -> List[str]:
@@ -361,8 +381,11 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
         lanes: Sequence[str] = (LN.HERMETIC, LN.LIVE), workers: int = 16,
         extra: Sequence[str] = (), timeout: Optional[float] = 3600,
         use_vault: bool = True, on: Optional[_dt.date] = None, keep: bool = False,
-        hermetic_data=None) -> dict:
+        hermetic_data=None, select: Sequence[str] = ()) -> dict:
     """Export `commit` and run the requested lanes. Returns the record.
+
+    `select` (F234 / CL-837): limit every requested lane to these test files or node ids
+    (`lane_argv`). The partition check compares two WHOLE lanes, so a limited run is one lane.
 
     `hermetic_data`: run the HERMETIC lane over that folder's `data/` and
     `artifacts/` (junctions onto a scrubbed COPY of the estate) instead of the
@@ -380,7 +403,9 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
         hd = os.path.normcase(os.path.realpath(str(hermetic_data)))
         if hd == os.path.normcase(os.path.realpath(str(live))):
             raise ValueError("hermetic_data names the live tree; the hermetic lane never reads it")
-    rec: Dict[str, object] = {"commit": full, "work": str(work), "lanes": {},
+    if select and len(lanes) != 1:
+        raise ValueError("a selection limits ONE lane; the partition check reads two whole lanes")
+    rec: Dict[str, object] = {"commit": full, "work": str(work), "lanes": {}, "select": list(select),
                               "hermetic_data": str(hermetic_data) if hermetic_data else "commit fixtures"}
     roots: Dict[str, Path] = {}
     try:
@@ -412,9 +437,9 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
                 fence_roots = (hermetic_data,) if (lane == LN.HERMETIC and hermetic_data is not None) else ()
                 (g / "sitecustomize.py").write_text(guard_source(root, work, fence_roots, lane), encoding="utf-8")
                 env = environment(work, root, vault, lane)
-                run_ = _pytest(root, python, lane_argv(work, lane, workers, extra), env, timeout)
+                run_ = _pytest(root, python, lane_argv(work, lane, workers, extra, select), env, timeout)
                 oc = outcomes(work / f"junit_{lane}.xml")
-                serial = (LN.serial_tail(lane, LN.load(root)) if workers > 1 else [])
+                serial = (selected(LN.serial_tail(lane, LN.load(root)), select) if workers > 1 else [])
                 if serial:
                     # its own lane report, so the pool's (which the partition
                     # check reads) is never overwritten by the tail's
