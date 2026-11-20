@@ -271,6 +271,21 @@ def _runner_reading(est_main, paths) -> Optional[str]:
     return runner_refusal(paths, stamp=stamp, chain=chain, creation=SI.creation_time)
 
 
+def in_estate(repo, estate_root=None) -> bool:
+    """Is `repo` a tree of THIS estate's repository: does its common git dir
+    equal the estate main tree's `.git`? `estate_root` is the tree that owns
+    the tool (default: this module's own). A worktree of the estate is in it;
+    another repository (a test's scratch, the vault) and a separate CLONE are
+    not. The ONE definition, read by `route_refusal` below and by the commit
+    route's choice of guards (F21 / CL-865: the route used to decide that by
+    whether `--repo` was typed, so `--repo` naming the estate, or an empty
+    `--repo`, landed here with the estate's guards off)."""
+    from adaptive_apex.governance import live_root as LR
+    est = Path(estate_root) if estate_root is not None else Path(__file__).resolve().parents[2]
+    top, common = where(repo)
+    return top is not None and canon(common) == canon(Path(LR.live_root(est)) / ".git")
+
+
 def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
                   events: Optional[Sequence[dict]] = None, identity=None) -> Optional[str]:
     """The commit route's and the claim route's one call: None when the act
@@ -287,8 +302,7 @@ def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
     from adaptive_apex.governance import live_root as LR
     est = Path(estate_root) if estate_root is not None else Path(__file__).resolve().parents[2]
     est_main = LR.live_root(est)
-    top, common = where(repo)
-    if top is None or canon(common) != canon(Path(est_main) / ".git"):
+    if not in_estate(repo, estate_root=est):
         return None
     from adaptive_apex.governance import fold_runner as _FR
     if session == _FR.RUNNER_NAME:                              # CL-676 step 4: the runner's one admission

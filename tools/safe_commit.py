@@ -40,6 +40,10 @@ F21 (2026-10-17; `adaptive_apex/governance/commit_guard.py`, research note
   * `--repo PATH` commits another repository through the same route — the
     vault (CL-241). Claims still come from this estate's claims ledger; the
     live-store classes (this tree's `data/`) do not apply there.
+  * which guards run is decided by the TARGET, not by `--repo` being typed:
+    `--repo` naming this estate or a worktree of it runs the estate's guards;
+    an empty or blank `--repo`, or one that is not a git repository, is
+    refused (F21 / CL-865).
 """
 from __future__ import annotations
 
@@ -152,8 +156,29 @@ def main(argv=None, repo: str = None) -> int:
                     "through this route")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args(argv)
-    estate = a.repo is None
-    repo = str(Path(a.repo).expanduser().resolve()) if a.repo else str(repo or REPO)
+    # F21 / CL-865: the TARGET decides which guards run, never whether --repo
+    # was typed. An empty or blank --repo (a shell variable lost in a broken
+    # chain) is refused: it used to land in THIS repository with the estate's
+    # guards off. --repo naming the estate, or a worktree of it, runs them.
+    if a.repo is not None and not a.repo.strip():
+        print("REFUSED: --repo is empty — name the repository to commit, or leave "
+              "--repo out to commit this estate (CL-865: an empty --repo is never "
+              "read as a default)")
+        print("Nothing committed.")
+        return 1
+    repo = str(Path(a.repo).expanduser().resolve()) if a.repo is not None else str(repo or REPO)
+    if a.repo is None:
+        estate = True
+    else:
+        from adaptive_apex.governance import session_binding as _SB
+        if _SB.where(repo)[0] is None:
+            print(f"REFUSED: --repo {a.repo!r} is not a git repository ({repo})")
+            print("Nothing committed.")
+            return 1
+        estate = _SB.in_estate(repo, estate_root=REPO)
+        if estate:
+            print(f"--repo {a.repo!r} is a tree of this estate's repository: "
+                  f"the estate's guards run (CL-865)")
     # ARCH-06 §28.F(ii) (v1.7, addendum 932; F119 / CL-428): a landing in THIS
     # estate's repository comes only from the declared session's own tree
     if estate:

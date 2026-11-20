@@ -266,3 +266,22 @@ The replay above stands in for a simulation on the shipped path, on real landing
   kept: nothing inherited becomes refused unless it is measurable now);
 - an existing module it duplicates: CL-865 REUSES `session_binding`'s estate definition rather
   than adding a third; CL-907 extends `landed_imports`, it adds no module.
+
+## Results of the pre-registered replay (run 2026-11-20 against the pre-registration at 8e0e58e5)
+
+`research/replay_cl907_landings.py 8e0e58e5 20`, old check = `landed_imports.py` at 8e0e58e5,
+new check = the build. The first run crashed in the harness before any landing was read
+(`load_old` did not register the module in `sys.modules`, which `dataclasses` reads); the
+harness was fixed in place, with a comment saying so, and **no criterion changed**.
+
+- N = 20 landings (the newest 20 commits touching a `.py` under the code roots, 8583d8cd back).
+- **R1 PASS.** Three landings (8583d8cd, 585d9643, 5edab15f) moved `scripts/mc_fault_intake.py`
+  out of `inherited`; each old reason is the `FileNotFoundError` on `tests/test_fault_intake.py`.
+  In the new reading the module is carried and IMPORTS: it is checked and clean, not merely
+  re-labelled.
+- **R2 PASS.** Every landing reads CLEAN under both checks; no landing moves to REFUSED.
+- **R3 (report only).** Median check time 16.3 s old, 15.8 s new; max 26.0 s old, 23.7 s new
+  (one process, sequential, a loaded machine): no cost measurable at this N.
+- Not exercised by the replay: the untracked-store reading (`unmeasured`) — none of the 20
+  landings reached `scripts/mc_cl65_sesoi_v2.py`. It is pinned by the plant
+  `test_plant_a_module_reading_an_untracked_file_is_not_measured_not_inherited` only.

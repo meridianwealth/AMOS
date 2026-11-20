@@ -30,8 +30,15 @@ imported, so it is never imported here.
 WHAT IT DOES NOT DO.
   * It sees what fails AT IMPORT. A failure only when a function is called is
     the suite's and the promotion gate's (ARCH-06 §28.D).
-  * It reads the code roots and `config/`; a module that reads another tracked
-    file at import reads it from the export only if it is under those roots.
+  * It exports the code roots and `config/`. ~~a module that reads another tracked
+    file at import reads it from the export only if it is under those roots.~~
+    *(struck 2026-11-20, F21 / CL-907: that limit was printed as `inherited`,
+    so a real break of such a module landed.)* A module that fails on a file
+    outside them is CARRIED: the file is exported when the tree tracks it and
+    the module is imported again (`_carry`); a file no commit carries (an
+    untracked store) makes the module NOT MEASURED (`Reading.unmeasured`),
+    never inherited and never refused. A module that reads a tracked
+    DIRECTORY, or fails without naming the file, is read as before.
   * A check that runs past BUDGET_S reads UNMEASURED and refuses nothing: a
     slow check must never block a landing (chosen a priori, research §10).
   * Its reverse set is ONE step of import-time edges. A module two steps away
@@ -71,15 +78,23 @@ _GUARD = re.compile(r"""^if\s+__name__\s*==\s*["']__main__["']\s*:""", re.M)
 #: `sys.stdout.buffer` at import; the second rebinding closed the buffer), and
 #: the importer then died writing its reading, read as a time-out. The file is
 #: opened only after every import, by a path no imported module knows.
+#: CL-907: an OSError's `filename` is written beside the failure (the key
+#: FILES_KEY, which no module name can be), so the path a module could not
+#: read is taken from the exception, never parsed from its text.
+FILES_KEY = " files"
 _IMPORTER = r"""
 import importlib, json, sys, traceback
 out = {}
+files = {}
 for m in sys.argv[2:]:
     try:
         importlib.import_module(m)
         out[m] = "OK"
     except BaseException as e:
         out[m] = (type(e).__name__ + ": " + str(e))[:240]
+        if isinstance(e, OSError) and isinstance(getattr(e, "filename", None), str):
+            files[m] = e.filename
+out[" files"] = files
 with open(sys.argv[1], "w", encoding="utf-8") as fh:
     fh.write(json.dumps(out))
 """
@@ -95,6 +110,9 @@ class Reading:
     state: str
     refused: List[Tuple[str, str]] = field(default_factory=list)    # (path, why)
     inherited: List[Tuple[str, str]] = field(default_factory=list)
+    #: CL-907: modules the check could NOT see — each reads at import a file
+    #: no commit carries (an untracked store). Never refused, never inherited.
+    unmeasured: List[Tuple[str, str]] = field(default_factory=list)
     checked: int = 0
     seconds: float = 0.0
     note: str = ""
@@ -171,6 +189,94 @@ def export(repo, treeish: str, dest: Path) -> Path:
     return dest
 
 
+def export_paths(repo, treeish: str, paths: Sequence[str], dest: Path) -> Path:
+    """CL-907: the named tracked FILES of `treeish` added to an export under
+    `dest`, by the same `git archive` with the paths as the pathspec."""
+    import tarfile
+    if not paths:
+        return dest
+    p = subprocess.Popen(["git", "-C", str(repo), "archive", "--format=tar", treeish, "--", *sorted(paths)],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=git_env.scrubbed())
+    try:
+        with tarfile.open(fileobj=p.stdout, mode="r|") as tar:
+            tar.extractall(dest, filter="data")
+        while p.stdout.read(1 << 16):
+            pass
+    finally:
+        p.stdout.close()
+    if p.wait() != 0:
+        raise RuntimeError(f"git archive {treeish} (carried paths) exited {p.returncode}")
+    return dest
+
+
+def tracked(repo, treeish: str, paths: Sequence[str]) -> set:
+    """The subset of `paths` that are files in `treeish`."""
+    if not paths:
+        return set()
+    out = _git(repo, "ls-tree", "-r", "--name-only", treeish, "--", *sorted(paths)).stdout
+    return set(out.split("\n")) & set(paths)
+
+
+def read_under(root: Path, filename: str) -> Optional[str]:
+    """The export-relative POSIX path of a file an OSError named, or None when
+    it lies outside the export (a path no commit could carry)."""
+    base = os.path.normpath(os.path.abspath(str(root)))
+    f = os.path.normpath(filename if os.path.isabs(filename) else os.path.join(base, filename))
+    if not os.path.normcase(f).startswith(os.path.normcase(base) + os.sep):
+        return None
+    return f[len(base) + 1:].replace(os.sep, "/")
+
+
+def _carry(repo, treeish: str, root: Path, status: Dict[str, str], files: Dict[str, str],
+           deadline: float, also: Sequence[str] = ()) -> Tuple[Optional[Dict[str, str]], str, Dict[str, str]]:
+    """CL-907: CARRY what a failing module reads. A module failing on a file
+    under the export that is TRACKED in `treeish` gets that file exported and
+    is imported again, until no new tracked path is named (each round adds at
+    least one, so it ends) or the budget is spent. `also` names paths to carry
+    first when `treeish` tracks them. Returns (status, why, {module: the
+    untracked export-relative path it still fails on})."""
+    carried = set()
+    first = [p for p in also if p]
+    if first:
+        have = tracked(repo, treeish, first)
+        if have:
+            export_paths(repo, treeish, sorted(have), root)
+            carried |= have
+            again = [r for r, w in status.items() if w != "OK"]
+            got, why = run_importer(root, again, deadline - time.monotonic(), files) if again else ({}, "")
+            if got is None:
+                return None, why, {}
+            status.update(got)
+    while True:
+        want = {}
+        for r, w in status.items():
+            if w == "OK" or r not in files:
+                continue
+            rel = read_under(root, files[r])
+            if rel is not None and rel not in carried:
+                want[r] = rel
+        have = tracked(repo, treeish, sorted(set(want.values()))) if want else set()
+        if not have:
+            break
+        export_paths(repo, treeish, sorted(have), root)
+        carried |= have
+        again = sorted(r for r, rel in want.items() if rel in have)
+        for r in again:
+            files.pop(r, None)
+        left = deadline - time.monotonic()
+        got, why = run_importer(root, again, left, files) if left > 0 else (None, TIMED_OUT)
+        if got is None:
+            return None, why, {}
+        status.update(got)
+    unseen = {}
+    for r, w in status.items():
+        if w != "OK" and r in files:
+            rel = read_under(root, files[r])
+            if rel is not None and rel not in carried and not (root / rel).exists():
+                unseen[r] = rel
+    return status, "", unseen
+
+
 def _library_texts(root: Path) -> Dict[str, str]:
     out = {}
     for sub in CODE_ROOTS:
@@ -217,10 +323,11 @@ def import_status(root: Path, rels: Sequence[str], budget_s: float) -> Optional[
     return run_importer(root, rels, budget_s)[0]
 
 
-def run_importer(root: Path, rels: Sequence[str],
-                 budget_s: float) -> Tuple[Optional[Dict[str, str]], str]:
+def run_importer(root: Path, rels: Sequence[str], budget_s: float,
+                 files: Optional[Dict[str, str]] = None) -> Tuple[Optional[Dict[str, str]], str]:
     """CL-764: (the reading, "") or (None, why): `TIMED_OUT`, or `NO_READING`
-    with the importer's exit code and the tail of its stderr."""
+    with the importer's exit code and the tail of its stderr. CL-907: when
+    `files` is given it is filled {path: the file an OSError named}."""
     if not rels:
         return {}, ""
     env = {k: v for k, v in git_env.scrubbed().items() if not k.upper().startswith("PYTHON")}
@@ -246,6 +353,9 @@ def run_importer(root: Path, rels: Sequence[str],
         if not isinstance(got, dict):
             tail = " ".join((r.stderr or "").strip().splitlines()[-2:])[:240]
             return None, f"{NO_READING}: the importer exited {r.returncode}" + (f" ({tail})" if tail else "")
+        named = got.get(FILES_KEY) or {}
+        if files is not None:
+            files.update({rel: named[module_name(rel)] for rel in rels if module_name(rel) in named})
         return {rel: got.get(module_name(rel), "no reading") for rel in rels}, ""
     finally:
         try:
@@ -280,8 +390,15 @@ def check(repo, expected: str, planned: Dict[str, Tuple[str, Optional[str]]], *,
         tree = would_be_tree(repo, expected, planned)
         new = export(repo, tree, work / "new")
         libs, comp = targets(new, [p for p in landed if planned[p][1] is not None])
-        left = budget_s - (time.monotonic() - t0)
-        now, why = run_importer(new, libs, left) if left > 0 else (None, TIMED_OUT)
+        deadline = t0 + budget_s
+        left = deadline - time.monotonic()
+        files_new: Dict[str, str] = {}
+        now, why = run_importer(new, libs, left, files_new) if left > 0 else (None, TIMED_OUT)
+        unseen: Dict[str, str] = {}
+        if now is not None and any(r in files_new for r, w in now.items() if w != "OK"):
+            # CL-907: a module failing on a file the export does not carry
+            # gets that file, when the tree tracks it, and is read again
+            now, why, unseen = _carry(repo, tree, new, now, files_new, deadline)
         if now is None:
             # CL-764: say WHICH: a dead importer is not a slow one
             return Reading(UNMEASURED, checked=len(libs), seconds=time.monotonic() - t0,
@@ -289,13 +406,28 @@ def check(repo, expected: str, planned: Dict[str, Tuple[str, Optional[str]]], *,
                                  if why == TIMED_OUT else
                                  f"the import check gave {why}; nothing refused"))
         now.update(compile_status(new, comp))
-        failing = {r: why for r, why in now.items() if why != "OK"}
         reading = Reading(CLEAN, checked=len(now))
+        # CL-907: a file untracked in the new tree but tracked at HEAD is one
+        # this commit DELETES: that module failing is a real break, compared at
+        # HEAD below; a file tracked in neither is one no commit carries, and
+        # the module is NOT MEASURED, never inherited
+        deleted = tracked(repo, expected, sorted(set(unseen.values()))) if unseen else set()
+        for r, rel in sorted(unseen.items()):
+            if rel not in deleted:
+                reading.unmeasured.append((r, f"reads {rel} at import, which no commit carries"))
+        skip = {r for r, _ in reading.unmeasured}
+        failing = {r: why for r, why in now.items() if why != "OK" and r not in skip}
         if failing:
             old = export(repo, expected, work / "old")
             fl = [r for r in failing if r not in comp and (old / r).is_file()]
-            left = budget_s - (time.monotonic() - t0)
-            before, why = run_importer(old, fl, left) if (fl and left > 0) else ({}, "")
+            left = deadline - time.monotonic()
+            files_old: Dict[str, str] = {}
+            before, why = run_importer(old, fl, left, files_old) if (fl and left > 0) else ({}, "")
+            unseen_old: Dict[str, str] = {}
+            if before and any(r in files_old for r, w in before.items() if w != "OK"):
+                carried_new = [read_under(new, f) for f in files_new.values()]
+                before, why, unseen_old = _carry(repo, expected, old, before, files_old, deadline,
+                                                 also=sorted(set(deleted) | {c for c in carried_new if c}))
             if before is None:
                 return Reading(UNMEASURED, checked=len(now), seconds=time.monotonic() - t0,
                                note=("the HEAD side of the import check ran past its budget; nothing refused"
@@ -303,7 +435,11 @@ def check(repo, expected: str, planned: Dict[str, Tuple[str, Optional[str]]], *,
                                      f"the HEAD side of the import check gave {why}; nothing refused"))
             before.update(compile_status(old, [r for r in failing if r in comp]))
             for r, why in sorted(failing.items()):
-                if before.get(r, "OK") != "OK":
+                if r in unseen_old:
+                    reading.unmeasured.append((r, f"fails in the tree this commit lands ({why[:120]}); "
+                                                  f"at HEAD it reads {unseen_old[r]} at import, which no "
+                                                  f"commit carries"))
+                elif before.get(r, "OK") != "OK":
                     reading.inherited.append((r, why))
                 else:
                     reading.refused.append((r, why))
@@ -331,4 +467,7 @@ def describe(reading: Reading) -> List[str]:
     head = f"  landed-tree imports (CL-533): {reading.state}, {reading.checked} module(s), {reading.seconds:.1f} s"
     out = [head + (f" — {reading.note}" if reading.note else "")]
     out += [f"    inherited (fails at HEAD too, not refused): {r} ({why[:120]})" for r, why in reading.inherited]
+    # CL-907: the check's blind spot is said as such, never as a HEAD failure
+    out += [f"    not measured (the check cannot see it, not refused): {r} ({why[:200]})"
+            for r, why in reading.unmeasured]
     return out

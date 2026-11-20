@@ -38,6 +38,9 @@ def load_old(commit: str):
     f.write_text(src, encoding="utf-8")
     spec = importlib.util.spec_from_file_location("landed_imports_old", f)
     mod = importlib.util.module_from_spec(spec)
+    # fixed after the first run crashed here (dataclasses reads sys.modules);
+    # the harness only, no criterion changed
+    sys.modules["landed_imports_old"] = mod
     spec.loader.exec_module(mod)
     return mod
 
