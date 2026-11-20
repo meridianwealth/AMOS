@@ -7,7 +7,7 @@ a wake for a session that ended a turn with its next step known and nobody
 prompting it. **Nothing is built before he rules.** One ask goes to the
 assistant at the end.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **The gap (R3).** Nothing in the estate wakes a session between messages. A
 session ends its turn and stays ended until Hussain, the assistant or a peer
@@ -376,5 +376,240 @@ print(json.dumps({
     "by_kind_and_woken": table(lambda e: f"{e['kind']} <- {e['woken_by']}"),
     "over_60_min_by_kind": {k: sum(1 for e in episodes if e["kind"] == k and e["minutes"] >= 60)
                             for k in ("CLEAR", "HUSSAIN", "PEER", "NEXT", "NONE")},
+}, indent=1))
+```
+
+## Step 2 — research at each break (2026-11-20)
+
+**How it was read, stated first.** Our own record was read by this session,
+directly: the ledger's two dated notes ruling CL-692, and
+`research/R-CLEAR-PER-CLUSTER.md` sections 1, 2, 6, 7, 10 and 11. The outside
+literature was read by one research leg through a fetch tool that extracts
+passages and caps a quote at about 125 characters. The sixteen outside quotes
+this step leans on were then re-fetched by a separate verbatim read:
+**fifteen were found word for word; one was not** (the Kubernetes node
+controller's five-minute wait, which sat in a part of the page the read did not
+reach) and is NOT USED. Every outside quote below is one of the fifteen.
+
+Grades: A peer-reviewed and replicated; B practitioner text by someone selling
+something (named); C anecdote or secondary; E not established, ours to measure.
+A maintainer's specification of its own tool is marked "spec": it says what
+the tool does, and measures nothing.
+
+### Step 2.1 Break: the largest idle waits for a clear. What did CL-692 rule?
+
+Read in the ledger (two dated notes under addendum 1166, 2026-11-13, session
+amos-assistant) and in `research/R-CLEAR-PER-CLUSTER.md`.
+
+- **What was ruled.** Option A: one context window may claim one cluster for
+  build, refused at the claim. His words when choosing: *"yes. but if its
+  refused. how wil the refusal route towards me? and can it be like a switch
+  as well so if i need to automate it and let the clusters build without
+  context clearing i should be able to"*. Then: *"A10's recommendation is
+  accepted"*, read by the assistant as all five decisions.
+- **A switch exists by that ruling.** Default ON (refuse). OFF records only,
+  with a nightly listing. It is *"flipped only by a token the committed ledger
+  records as his ruling and that names the switch and the state"*.
+- **A second exit was named and deferred.** Option B, a launcher: *"a fresh
+  process per cluster"*, for which he types nothing per cluster.
+  R-CLEAR-PER-CLUSTER section 6: *"The launcher is the real answer to 'enforce
+  clear', because it removes the typed act that enforcement otherwise
+  multiplies."* It was recommended *"once the launcher's own tests exist"*
+  (`research/R-HANDSOFF-LAUNCHER.md`, NOT READ by this session and not leaned
+  on).
+- **What a clear costs him, as that note measured it:** *"one `/clear` (plus
+  `/build-method`) per cluster, about 12 to 24 typed acts a day, each at a
+  moment a session is already waiting for him"*.
+- **No session can clear itself.** Section 1: *"No hook, flag or tool can type
+  `/clear`"* (the vendor's hooks and CLI reference were silent; grade B, the
+  vendor documenting its own product).
+
+**What this means for the row.** The 442 hours of step 1 are the price of
+option A as ruled: a typed act that waits for him, 12 to 24 times a day, and
+all night. No wake can pay it. The two things that can are both already his
+by ruling: the switch, and the launcher.
+
+### Step 2.2 Break: what may wake the assistant today, and what a wake costs
+
+- **Ruled in CL-692** (same dated note): finished closes and refusals wake
+  the assistant; *"SUBMITS go to his phone from the alerts layer ... not
+  waking amos-assistant"*; and *"a STANDING RULE that amos-assistant's own
+  context is cleared regularly, the largest lever on every wake's cost"*.
+- **The assistant's wake, as A10 measured it** (R-CLEAR-PER-CLUSTER 11.2, on
+  the assistant's transcript, 7 wake-like turns, which that note calls a small
+  sample): *"a median of 23 API calls per wake turn"*, *"a median context of
+  295,417 tokens per call"*, and *"total about $2.1 a wake"* at Opus 5.5 list
+  prices *"from the Claude API skill's model table, cached 2026-11-03; not
+  fetched live"*. The same note: *"Whether these sessions are billed per token
+  or against a plan's usage limit is not recorded in the estate."* So USD 2.1
+  is derived from a cached price table, on seven turns. It is used below as
+  that and no more.
+- **Waiting is free; only the wake costs.** Section 11.2: *"The waiter is an
+  operating-system process blocked on the record. No model runs while it
+  waits."*
+- **A session can be woken by its own hook.** `tools/hooks/close_rearm.py`
+  quotes the hooks reference (read 2026-11-11): *"an asyncRewake hook that
+  exits with code 2 wakes Claude immediately even when the session is idle"*.
+  That is the session running the hook. The same file states that whether the
+  Stop event accepts it *"is not documented either way"*.
+
+**An engineering session's wake, measured for this note** (derived from data:
+the `usage` block of 22,874 API calls in 1,324 turns of wt-A1 to wt-A15 since
+2026-11-13T20:09Z; script at the end of this step):
+
+- context carried per call: median 210,407 tokens (p75 280,316; p90 356,900),
+  99.5% of it read from cache;
+- calls per turn: median 6 (p25 3; p75 20; p90 49);
+- a third of turns (443 of 1,324) took at most 3 calls, at a median context of
+  282,340: the shape of a wake that finds nothing to do;
+- model: claude-opus-5-5 on 20,386 calls, claude-fable-5-2 on 2,488.
+
+Priced with R-CLEAR-PER-CLUSTER's own cached table (Opus 5.5: USD 0.20 a
+million tokens read from cache, USD 20 a million out, a one-hour cache write
+at twice the USD 4 input price), so with that table's limits:
+
+- **a wake that finds nothing, cache warm:** 3 calls x 282,340 x 0.20/M = USD
+  0.17 read, plus about USD 0.03 out: **about USD 0.20, before any new tokens
+  written**;
+- **a wake after more than an hour idle, cache expired:** the context is
+  written again, 282,340 x 8/M = USD 2.26, then read: **about USD 2.4**.
+
+The second is the common case for the idle that matters: 24 of the 73 NEXT
+episodes ran over an hour, and they hold most of NEXT's hours.
+
+### Step 2.3 Break: a timer, or events? What systems that wake workers do
+
+| Grade | Source | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| peer-reviewed (USENIX 1996); replication not fetched | Mogul and Ramakrishnan, "Eliminating receive livelock in an interrupt-driven kernel" (static.usenix.org, proceedings text) | "During low loads, packet arrivals are unpredictable and we use interrupts to avoid latency." "Simply polling at fixed intervals, however, adds unacceptable latency to packet reception and transmission." | One kernel, wakes that cost microseconds. FOR EVENTS at low load. The shape transfers; no number does |
+| peer-reviewed (OSDI 2006); replication not fetched | Burrows, "The Chubby lock service" (usenix.org) | "This suggests that an event notification mechanism would be useful to avoid polling." "Even if clients need not poll files periodically, many will; this is a consequence of supporting many developers." | Thousands of clients, cheap calls. Events were added to stop polling, and polling went on anyway |
+| spec | Kubernetes community, "Writing Controllers" (github.com/kubernetes/community) | "Level driven, not edge driven." "Watches, etc, are all merely optimizations of this logic." | THE OTHER WAY, for a timer behind the events: act on the state you can read now, not on having seen it change. Their reconcile is cheap; ours is not |
+| spec | controller-runtime, cache `SyncPeriod` (pkg.go.dev) | "Defaults to 10 hours if unset." | The one resync interval found. A maintainers' default with no measurement on the page, for cheap objects. It shows a resync kept far slower than the events |
+| spec | Slurm scheduling configuration guide (slurm.schedmd.com) | "At less frequent intervals, defined by sched_interval, the main scheduling loop will run, considering all jobs" "The default value is 60 seconds." | A shipped hybrid: a quick pass on events, a full pass on a timer. The 60 seconds prices CPU, not dollars |
+| spec | Apache Airflow, deferrable operators (airflow.apache.org) | "When it has nothing to do but wait, an operator can suspend itself and free up the worker for other processes by deferring." | The closest case to ours: a waiting task holds something costly, so it DECLARES that it waits and is resumed by a trigger |
+| spec | Apache ZooKeeper Programmer's Guide (zookeeper.apache.org) | "Watches will not be received while disconnected from a server." "you cannot reliably see every change that happens to a node in ZooKeeper." | AGAINST EVENTS ALONE: a notification system whose own guide says events are missed |
+| spec (standard) | POSIX.1-2017, `pthread_cond_wait` (pubs.opengroup.org) | "Spurious wakeups from the pthread_cond_timedwait() or pthread_cond_wait() functions may occur." | The standard accepts wasted wakes because re-checking is nearly free. For us the re-check IS the cost. What transfers: the woken party checks its own condition |
+| spec | Linux `epoll_ctl(2)` (man7.org) | "EPOLLEXCLUSIVE is thus useful for avoiding thundering herd problems in certain scenarios." | Waking one waiter and not all is worth a kernel flag |
+
+Read by the leg and NOT USED here: the Theory of Constraints' drum-buffer-rope
+(only an encyclopedia page was reachable, grade C); Thürer et al. 2017
+(abstract only); the Kubernetes node controller's intervals (not verified).
+
+**What it supports.** Systems that wake workers on events keep a slow timer
+behind them, because events are missed. Systems that polled moved to events
+where an idle check was costly. A waiting worker that says it is waiting, and
+is skipped until its trigger, is standard practice. **What it does not.** No
+source gives an interval that transfers: the defaults found run from seconds to
+ten hours and none is derived from a price per wake. No source prices waking a
+worker that cannot act; every one treats the re-check as nearly free. And no
+source says when a worker's own statement of its state may be trusted. That
+last is grade E and is ours to measure.
+
+### Step 2.4 Our own arithmetic at the breaks (derived, with what it rests on)
+
+- **A timer on the assistant.** At USD 2.1 a wake (A10's figure, limits as
+  above), an hourly timer is 24 wakes and about USD 50 a day, on top of the
+  about USD 42 a day that note measured for finished closes. Step 1's table
+  says an hourly timer takes back at most 145 NEXT hours in 6.69 days, about
+  22 a day, if every wake finds every such session and each then works. That
+  is about USD 2.3 a session-hour at best, before the price of waking the
+  session itself. A four-hour timer: about USD 13 a day for at most 16 hours a
+  day.
+- **A session waking itself.** About USD 0.20 while its cache is warm, about
+  USD 2.4 once it has been idle over an hour. A session that wakes itself every
+  50 minutes to stay warm pays about USD 5.8 a day to do nothing; fifteen of
+  them, about USD 86 a day. A session that wakes once, after hours, pays about
+  USD 2.4 once.
+- **Waking a session that waits on Hussain** costs the same and returns
+  nothing. On step 1's shares, a waker that cannot tell the kinds apart spends
+  52% of its wakes there.
+
+### Step 2.5 What step 2 hands to step 3
+
+1. The clear wait is not a wake's to solve and is already his to end, by the
+   switch or the launcher. The row should say so and not pretend otherwise.
+2. A wake needs each session's state DECLARED where a waker can read it:
+   runnable, waiting on him, waiting on a named event, waiting to be cleared.
+3. Events first, a slow timer behind them. No interval is on offer from any
+   source; ours must be chosen a priori or measured, and said to be.
+4. The price of a wake depends on whether the cache is warm. Any design that
+   wakes sessions rarely pays the cold price each time.
+
+### Step 2.6 The wake-cost script, verbatim
+
+`py -3.14 measure_cl926_wakecost.py <claude projects dir>`
+
+```python
+"""CL-926 step 2: what one wake of an ENGINEERING session costs in tokens. Read-only; prints JSON.
+
+    py -3.14 measure_cl926_wakecost.py <claude projects dir> [since ISO]
+
+Reads each assistant API call's own `usage` block in the transcripts of wt-A1 .. wt-A15: the context
+it carried (input + cache read + cache write tokens) and its output, the model it ran on, and how many
+calls each turn took (a turn runs from a prompt to the assistant message whose stop_reason is end_turn).
+A WAKE THAT FINDS NOTHING TO DO is taken as a turn of at most 3 calls; that bound is chosen a priori.
+"""
+import collections, datetime, glob, json, os, re, statistics, sys
+
+PROJECTS = sys.argv[1]
+SINCE = sys.argv[2] if len(sys.argv) > 2 else "2026-11-13T20:09:00Z"
+
+
+def ts(s):
+    return datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+
+
+since = ts(SINCE)
+ctx, out_tok, models, per_turn = [], [], collections.Counter(), []
+short_ctx, short_calls = [], []
+cache_read_share = []
+for d in sorted(glob.glob(os.path.join(PROJECTS, "C--dev-AdaptiveApex-wt-A*"))):
+    if not re.fullmatch(r"A\d{1,2}", os.path.basename(d).rsplit("-", 1)[-1]):
+        continue
+    for f in glob.glob(os.path.join(d, "*.jsonl")):
+        calls, seen = [], set()
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                msg = r.get("message") if isinstance(r.get("message"), dict) else None
+                if r.get("type") != "assistant" or not msg or r.get("isSidechain") or not r.get("timestamp"):
+                    continue
+                if ts(r["timestamp"]) < since:
+                    continue
+                u = msg.get("usage") or {}
+                mid = msg.get("id")
+                if mid and mid not in seen and u:
+                    seen.add(mid)
+                    c = (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0) \
+                        + (u.get("cache_creation_input_tokens") or 0)
+                    if c:
+                        ctx.append(c); out_tok.append(u.get("output_tokens") or 0)
+                        cache_read_share.append((u.get("cache_read_input_tokens") or 0) / c)
+                        models[msg.get("model")] += 1
+                        calls.append(c)
+                if msg.get("stop_reason") == "end_turn":
+                    if calls:
+                        per_turn.append(len(calls))
+                        if len(calls) <= 3:
+                            short_calls.append(len(calls)); short_ctx.extend(calls)
+                    calls = []
+
+
+def q(xs, p):
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(p * len(xs)))] if xs else None
+
+
+print(json.dumps({
+    "since": SINCE, "api_calls": len(ctx), "turns": len(per_turn), "models": models.most_common(4),
+    "context_tokens_per_call": {"median": int(statistics.median(ctx)), "p25": q(ctx, .25), "p75": q(ctx, .75), "p90": q(ctx, .9)},
+    "output_tokens_per_call": {"median": int(statistics.median(out_tok)), "p90": q(out_tok, .9)},
+    "cache_read_share_of_context_median": round(statistics.median(cache_read_share), 3),
+    "calls_per_turn": {"median": statistics.median(per_turn), "p25": q(per_turn, .25), "p75": q(per_turn, .75), "p90": q(per_turn, .9)},
+    "short_turns_at_most_3_calls": {"n": len(short_calls), "share_of_turns": round(len(short_calls) / len(per_turn), 3),
+                                    "median_context": int(statistics.median(short_ctx)) if short_ctx else None},
 }, indent=1))
 ```
