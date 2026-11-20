@@ -87,9 +87,63 @@ def _git(repo: str, *args: str, binary: bool = False):
     return r.stdout if binary else r.stdout.decode("utf-8", errors="replace")
 
 
-def _blob(repo: str, rev: str, path: str) -> Optional[bytes]:
-    r = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=repo, capture_output=True)
-    return r.stdout if r.returncode == 0 else None
+class _Blobs:
+    """Every blob one pass reads, through ONE `git cat-file --batch` (F118 / CL-909, 2026-11-20).
+
+    ~~One `git show` per blob.~~ Measured on this tree on 2026-11-20
+    (`research/R-CL909-nightly-smoke-budget.md`): the question started 4,973 of the nightly's 5,072
+    processes and took 551 of a profiled run's 1,092 s, and a process start costs more the busier the
+    machine is, so the nightly's run time moved with load. The process is started at the first read
+    and answers one request at a time, so no more than one blob is held at once, as before.
+
+    A blob that does not exist at `rev:path` reads None, as before. A reader whose git has gone
+    raises: the per-blob read turned every failure into None, which its callers read as an EMPTY
+    record, and an empty old record makes any new one an APPEND."""
+
+    def __init__(self, repo: str):
+        self.repo = repo
+        self._p: Optional[subprocess.Popen] = None
+
+    def __enter__(self) -> "_Blobs":
+        return self
+
+    def __exit__(self, *exc) -> None:
+        p, self._p = self._p, None
+        if p is None:
+            return
+        try:
+            p.stdin.close()
+        except OSError:
+            pass
+        try:
+            p.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+        p.stdout.close()
+
+    def read(self, rev: str, path: str) -> Optional[bytes]:
+        if self._p is None:
+            self._p = subprocess.Popen(["git", "cat-file", "--batch"], cwd=self.repo,
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL)
+        p = self._p
+        p.stdin.write(f"{rev}:{path}\n".encode("utf-8"))
+        p.stdin.flush()
+        head = p.stdout.readline()
+        if not head.endswith(b"\n"):
+            raise RuntimeError(f"git cat-file --batch ended while reading {rev[:12]}:{path}")
+        if head.endswith((b" missing\n", b" ambiguous\n")):
+            return None
+        parts = head.split()
+        if len(parts) != 3 or not parts[2].isdigit():
+            raise RuntimeError(f"git cat-file --batch answered {head[:80]!r} for {rev[:12]}:{path}")
+        size = int(parts[2])
+        body = p.stdout.read(size + 1)
+        if len(body) != size + 1:
+            raise RuntimeError(f"git cat-file --batch gave {len(body)} of {size + 1} bytes "
+                               f"for {rev[:12]}:{path}")
+        return body[:size] if parts[1] == b"blob" else None
 
 
 def census_shas(repo: str, cut: Optional[str] = CENSUS_CUT) -> Set[str]:
@@ -110,17 +164,18 @@ def committed_changes(repo: str = ".", ref: str = "HEAD", folder: str = FOLDER,
                "--name-status", f"--format={_RS}%H{_FS}%cs", ref, "--", folder)
     known = census_shas(repo, cut)
     changes: List[Change] = []
-    for block in out.split(_RS):
-        lines = [l for l in block.split("\n") if l.strip()]
-        if not lines:
-            continue
-        sha, day = lines[0].split(_FS)
-        for l in lines[1:]:
-            status, path = l.split("\t", 1)
-            old = _blob(repo, f"{sha}^", path) or b""
-            new = None if status.startswith("D") else (_blob(repo, sha, path) or b"")
-            verdict, detail = record_change(old, new, path)
-            changes.append(Change(sha, day, path, verdict, detail, sha in known))
+    with _Blobs(repo) as blobs:
+        for block in out.split(_RS):
+            lines = [l for l in block.split("\n") if l.strip()]
+            if not lines:
+                continue
+            sha, day = lines[0].split(_FS)
+            for l in lines[1:]:
+                status, path = l.split("\t", 1)
+                old = blobs.read(f"{sha}^", path) or b""
+                new = None if status.startswith("D") else (blobs.read(sha, path) or b"")
+                verdict, detail = record_change(old, new, path)
+                changes.append(Change(sha, day, path, verdict, detail, sha in known))
     return changes
 
 
@@ -128,18 +183,19 @@ def working_changes(repo: str = ".", folder: str = FOLDER) -> List[Change]:
     """Every committed record under `folder` that differs on disk from HEAD."""
     out = _git(repo, "diff", "--no-renames", "--name-status", "HEAD", "--", folder)
     changes: List[Change] = []
-    for l in out.splitlines():
-        if not l.strip():
-            continue
-        status, path = l.split("\t", 1)
-        old = _blob(repo, "HEAD", path) or b""
-        disk = os.path.join(repo, path)
-        new = None
-        if not status.startswith("D") and os.path.exists(disk):
-            with open(disk, "rb") as fh:
-                new = fh.read()
-        verdict, detail = record_change(old, new, path)
-        changes.append(Change("WORKING", "", path, verdict, detail))
+    with _Blobs(repo) as blobs:
+        for l in out.splitlines():
+            if not l.strip():
+                continue
+            status, path = l.split("\t", 1)
+            old = blobs.read("HEAD", path) or b""
+            disk = os.path.join(repo, path)
+            new = None
+            if not status.startswith("D") and os.path.exists(disk):
+                with open(disk, "rb") as fh:
+                    new = fh.read()
+            verdict, detail = record_change(old, new, path)
+            changes.append(Change("WORKING", "", path, verdict, detail))
     return changes
 
 
