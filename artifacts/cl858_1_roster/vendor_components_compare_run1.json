@@ -1,0 +1,550 @@
+{
+ "per_day": {
+  "2011-06-30": {
+   "both": 291,
+   "n_only_vendor": 28,
+   "n_only_wikipedia": 217,
+   "only_vendor": [
+    "ABC",
+    "BBT",
+    "BK",
+    "BLL",
+    "CBG",
+    "CCI",
+    "COG",
+    "COH",
+    "EQR",
+    "HCN",
+    "HCP",
+    "HRS"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "AET",
+    "AGN",
+    "AIV",
+    "AKS",
+    "ALTR",
+    "AMD",
+    "AN",
+    "ANDV",
+    "ANF",
+    "APC",
+    "APOL"
+   ],
+   "vendor": 319,
+   "wikipedia": 508
+  },
+  "2012-06-30": {
+   "both": 311,
+   "n_only_vendor": 27,
+   "n_only_wikipedia": 197,
+   "only_vendor": [
+    "ABC",
+    "BBT",
+    "BK",
+    "BLL",
+    "CBG",
+    "COG",
+    "COH",
+    "EQR",
+    "HCN",
+    "HCP",
+    "HRS",
+    "JEC"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "AET",
+    "AGN",
+    "AIV",
+    "ALTR",
+    "AMD",
+    "AN",
+    "ANDV",
+    "ANF",
+    "APC",
+    "APOL",
+    "APTV"
+   ],
+   "vendor": 338,
+   "wikipedia": 508
+  },
+  "2013-06-30": {
+   "both": 326,
+   "n_only_vendor": 29,
+   "n_only_wikipedia": 181,
+   "only_vendor": [
+    "ABC",
+    "BBT",
+    "BK",
+    "BLL",
+    "CBG",
+    "COG",
+    "COH",
+    "DLPH",
+    "EQR",
+    "HCN",
+    "HCP",
+    "HRS"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "AET",
+    "AGN",
+    "AIV",
+    "ALTR",
+    "AMD",
+    "AN",
+    "ANDV",
+    "ANF",
+    "APC",
+    "APOL",
+    "APTV"
+   ],
+   "vendor": 355,
+   "wikipedia": 507
+  },
+  "2014-06-30": {
+   "both": 343,
+   "n_only_vendor": 33,
+   "n_only_wikipedia": 163,
+   "only_vendor": [
+    "ABC",
+    "BBT",
+    "BFH",
+    "BK",
+    "BLL",
+    "CBG",
+    "COG",
+    "COH",
+    "DLPH",
+    "EQR",
+    "FB",
+    "FOXA"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "ADS",
+    "AET",
+    "AGN",
+    "AIV",
+    "ALTR",
+    "AN",
+    "ANDV",
+    "APC",
+    "APTV",
+    "ATI",
+    "AVP"
+   ],
+   "vendor": 376,
+   "wikipedia": 506
+  },
+  "2015-06-30": {
+   "both": 362,
+   "n_only_vendor": 30,
+   "n_only_wikipedia": 146,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BBT",
+    "BFH",
+    "BK",
+    "BLL",
+    "CBG",
+    "COG",
+    "COH",
+    "DLPH",
+    "EQR",
+    "FB"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "ADS",
+    "AET",
+    "AIV",
+    "ALTR",
+    "AN",
+    "ANDV",
+    "APC",
+    "APTV",
+    "ATI",
+    "BALL",
+    "BBBY"
+   ],
+   "vendor": 392,
+   "wikipedia": 508
+  },
+  "2016-06-30": {
+   "both": 387,
+   "n_only_vendor": 32,
+   "n_only_wikipedia": 122,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BBT",
+    "BFH",
+    "BK",
+    "BLL",
+    "CBG",
+    "COG",
+    "COH",
+    "CSRA_old",
+    "DLPH",
+    "EQR"
+   ],
+   "only_wikipedia": [
+    "AA",
+    "ADS",
+    "AET",
+    "AIV",
+    "AN",
+    "ANDV",
+    "APC",
+    "APTV",
+    "BALL",
+    "BBBY",
+    "BBWI",
+    "BCR"
+   ],
+   "vendor": 419,
+   "wikipedia": 509
+  },
+  "2017-06-30": {
+   "both": 404,
+   "n_only_vendor": 34,
+   "n_only_wikipedia": 103,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BBT",
+    "BFH",
+    "BK",
+    "BLL",
+    "CBG",
+    "CBOE",
+    "COG",
+    "COH",
+    "CSRA_old",
+    "DLPH"
+   ],
+   "only_wikipedia": [
+    "ADS",
+    "AET",
+    "AIV",
+    "AN",
+    "ANDV",
+    "APC",
+    "APTV",
+    "BALL",
+    "BBBY",
+    "BBWI",
+    "BCR",
+    "BHI"
+   ],
+   "vendor": 438,
+   "wikipedia": 507
+  },
+  "2018-06-30": {
+   "both": 424,
+   "n_only_vendor": 31,
+   "n_only_wikipedia": 82,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BBT",
+    "BFH",
+    "BHGE",
+    "BK",
+    "BLL",
+    "CBOE",
+    "COG",
+    "DINO",
+    "EQR",
+    "FB"
+   ],
+   "only_wikipedia": [
+    "ADS",
+    "AET",
+    "AIV",
+    "APC",
+    "BALL",
+    "BBWI",
+    "BKR",
+    "BNY",
+    "CA",
+    "CELG",
+    "COL",
+    "COR"
+   ],
+   "vendor": 455,
+   "wikipedia": 506
+  },
+  "2019-06-30": {
+   "both": 441,
+   "n_only_vendor": 26,
+   "n_only_wikipedia": 65,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BBT",
+    "BFH",
+    "BHGE",
+    "BK",
+    "BLL",
+    "CBOE",
+    "COG",
+    "DINO",
+    "EQR",
+    "FB"
+   ],
+   "only_wikipedia": [
+    "ADS",
+    "AIV",
+    "APC",
+    "BALL",
+    "BBWI",
+    "BKR",
+    "BNY",
+    "CELG",
+    "COR",
+    "CPAY",
+    "CTRA",
+    "CTXS"
+   ],
+   "vendor": 467,
+   "wikipedia": 506
+  },
+  "2020-06-30": {
+   "both": 459,
+   "n_only_vendor": 20,
+   "n_only_wikipedia": 47,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BK",
+    "BLL",
+    "CBOE",
+    "COG",
+    "DINO",
+    "EQR",
+    "FB",
+    "FLT",
+    "INFO_old1",
+    "LB"
+   ],
+   "only_wikipedia": [
+    "AIV",
+    "BALL",
+    "BBWI",
+    "BNY",
+    "COR",
+    "CPAY",
+    "CTRA",
+    "CTXS",
+    "DAY",
+    "DISCA",
+    "DOC",
+    "ECHO"
+   ],
+   "vendor": 479,
+   "wikipedia": 506
+  },
+  "2021-06-30": {
+   "both": 472,
+   "n_only_vendor": 18,
+   "n_only_wikipedia": 34,
+   "only_vendor": [
+    "ABC",
+    "ANTM",
+    "BK",
+    "BLL",
+    "CBOE",
+    "COG",
+    "EQR",
+    "FB",
+    "FLT",
+    "INFO_old1",
+    "LB",
+    "MMC"
+   ],
+   "only_wikipedia": [
+    "BALL",
+    "BBWI",
+    "BNY",
+    "COR",
+    "CPAY",
+    "CTRA",
+    "CTXS",
+    "DAY",
+    "DISCA",
+    "DOC",
+    "ECHO",
+    "EG"
+   ],
+   "vendor": 490,
+   "wikipedia": 506
+  },
+  "2022-06-30": {
+   "both": 483,
+   "n_only_vendor": 13,
+   "n_only_wikipedia": 20,
+   "only_vendor": [
+    "ABC",
+    "BK",
+    "CBOE",
+    "CDAY",
+    "EQR",
+    "FLT",
+    "MMC",
+    "NLOK",
+    "PARA",
+    "PEAK",
+    "PKI",
+    "RE"
+   ],
+   "only_wikipedia": [
+    "BNY",
+    "COR",
+    "CPAY",
+    "CTXS",
+    "DAY",
+    "DOC",
+    "ECHO",
+    "EG",
+    "GEN",
+    "IR",
+    "LNC",
+    "MRSH"
+   ],
+   "vendor": 496,
+   "wikipedia": 503
+  },
+  "2023-06-30": {
+   "both": 486,
+   "n_only_vendor": 12,
+   "n_only_wikipedia": 17,
+   "only_vendor": [
+    "ABC",
+    "BK",
+    "CBOE",
+    "CDAY",
+    "EQR",
+    "FI",
+    "FLT",
+    "MMC",
+    "PARA",
+    "PEAK",
+    "RE",
+    "WRK"
+   ],
+   "only_wikipedia": [
+    "BNY",
+    "COR",
+    "CPAY",
+    "DAY",
+    "DOC",
+    "ECHO",
+    "EG",
+    "FISV",
+    "IR",
+    "LNC",
+    "MRSH",
+    "NWL"
+   ],
+   "vendor": 498,
+   "wikipedia": 503
+  },
+  "2024-06-30": {
+   "both": 494,
+   "n_only_vendor": 7,
+   "n_only_wikipedia": 9,
+   "only_vendor": [
+    "BK",
+    "CBOE",
+    "EQR",
+    "FI",
+    "MMC",
+    "PARA",
+    "WRK"
+   ],
+   "only_wikipedia": [
+    "BNY",
+    "ECHO",
+    "FISV",
+    "IR",
+    "MRSH",
+    "SKYD",
+    "SW",
+    "VMRK",
+    "WAB"
+   ],
+   "vendor": 501,
+   "wikipedia": 503
+  },
+  "2025-06-30": {
+   "both": 495,
+   "n_only_vendor": 6,
+   "n_only_wikipedia": 8,
+   "only_vendor": [
+    "BK",
+    "CBOE",
+    "EQR",
+    "FI",
+    "MMC",
+    "PARA"
+   ],
+   "only_wikipedia": [
+    "BNY",
+    "ECHO",
+    "FISV",
+    "IR",
+    "MRSH",
+    "SKYD",
+    "VMRK",
+    "WAB"
+   ],
+   "vendor": 501,
+   "wikipedia": 503
+  },
+  "2026-08-24": {
+   "both": 499,
+   "n_only_vendor": 2,
+   "n_only_wikipedia": 3,
+   "only_vendor": [
+    "CBOE",
+    "PSKY"
+   ],
+   "only_wikipedia": [
+    "IR",
+    "SKYD",
+    "WAB"
+   ],
+   "vendor": 501,
+   "wikipedia": 502
+  },
+  "2026-11-19": {
+   "both": 500,
+   "n_only_vendor": 1,
+   "n_only_wikipedia": 2,
+   "only_vendor": [
+    "CBOE"
+   ],
+   "only_wikipedia": [
+    "IR",
+    "WAB"
+   ],
+   "vendor": 501,
+   "wikipedia": 502
+  }
+ },
+ "row_fields": [
+  "Code",
+  "EndDate",
+  "IsActiveNow",
+  "IsDelisted",
+  "Name",
+  "StartDate"
+ ],
+ "rows": 911
+}
