@@ -111945,3 +111945,47 @@ RULINGS: none owed.
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+## Addendum 1418 — F14: three READY asks BUILT PROVISIONALLY under Hussain's direction of ledger 0766b79b: R-CL858-1 part (1) at 5e2e8a5d, R-F14L-1 at 3096c90a and R-F14L-2 at 7b5e3e1e. R-F14L-4 is NOT built (the live order path) and R-CL858-1 part (2) waits for Hussain (session A11, worktree wt-A11, 2026-11-20)
+
+**The direction.** Hussain, ledger 0766b79b, verbatim *"the ones waiting on a ruling by me. they should get built on with provisional rulings using four step methods and then i will be looking at them once done"*, confirmed *"yes for 1"*. The exceptions, which still wait for him: Sharia, live orders or money, and ARCH-06 ratifications. amos-assistant applied it to F14 on 2026-11-20.
+
+**Readiness.** `tools/ask_readiness.py` reads both notes READY: `research/R-F14-lookahead-latency.md` (pre-registration e8fe8ef3, results c46a07b5) and `research/R-CL858-1-roster-read.md` (pre-registration 5c30ca57, results f8b08f89).
+
+**What was built, each PROVISIONAL, for Hussain's review.**
+
+- **R-CL858-1 part (1), 5e2e8a5d.** `adaptive_apex/data_vendors/breadth_pit_feed.py`: `restated_past`. When an accepted re-read of the roster pages changes the roster of any month-end before the held page's read day, `refresh_roster` writes a `roster_restated` vintage row. The row names the month-ends, the names moved and the largest move. The reader still reads the newest roster, which the research measured to be the better one (60 member-months without a price series against 89). Tests: `tests/test_cl858_1_restated_roster.py` 4 collected, 4 passed. On HEAD the plant and the reader test failed, and the twin and the no-contact pin held. Focused: 78 collected, 78 passed.
+- **R-F14L-1, 3096c90a.** When a fetch restates a daily or OHLCV cache file's history, the replaced year blocks are kept beside the vintage row that records the change, so the replaced vintage can be rebuilt. Intraday files are excluded, as the ask stated.
+  - `adaptive_apex/series/kept_blocks.py` (new) is the only writer of the kept file. It writes kill-safe through `durable_replace` and never over an existing file. A replaced text that is not the previous vintage keeps nothing, and the row says why.
+  - `market_data._publish` reads the replaced text under the pair lock.
+  - Tests: `tests/test_f14l1_keep_replaced.py` 6 collected, 6 passed; on HEAD 4 failed. Focused: 583 collected, 583 passed. Live lane: 5 collected, 5 passed.
+- **R-F14L-2, 7b5e3e1e.** Each vintage row gains `last_stamp`, the newest bar's full stamp; the fingerprint keeps only a date. `adaptive_apex/series/vintage_arrival.py` (new, read only) turns EODHD intraday rows into `publication_lag` sightings and summarises them with that module's own reader. An EODHD intraday stamp is the bar's start (`research/intraday_session.py`), so the reader closes a 1h bar one hour after it and a 15m bar five minutes after it. No new writer and no new store.
+  - Tests: `tests/test_f14l2_vintage_arrival.py` 5 collected, 5 passed; on HEAD both plants failed and both twins held.
+  - Focused: 588 collected, 587 passed, 1 failed: `tests/test_cache_pair_write.py::test_a_reader_under_the_lock_never_sees_a_half_pair`, on its own floor of reads (16 against more than 20) under the loaded parallel run. Alone it passed 3 of 3 with this build and 3 of 3 on HEAD.
+
+**Reds met on the way, each fixed in the build and none in a check.**
+
+- The F98 store-write census refused the first kept-file writer, which wrote in place.
+- `tests/test_cache_pair_write.py` pins `market_data` to one write site. So the writer moved into its own module.
+- One mistake of mine, undone before any commit: my first edit script rewrote every line ending of `market_data.py`. The file was restored from HEAD and the change redone line by line.
+
+**Not built.**
+
+- **R-F14L-4** (the live daily send names a stale decision bar) adds a field to `scripts/t2_live_run.py`, the LIVE order path. It changes no order. But the exception is *"live orders or money"*, so I judge it to fall inside the exception, and it waits for Hussain.
+- **R-CL858-1 part (2)**, the contact the roster fetch would send to Wikimedia, is his personal detail sent to an outside service. It waits for him, and the fetch sends no contact; a test pins that.
+- **R-F14L-3** (report only: each judged cell names the reader its verdict assumes, its fill offset and that reader's measured arrival) is READY and not yet built. It is my next build, with its own addendum.
+
+LEFTOVERS:
+- R-F14L-3 is READY and unbuilt; it is this cluster's next build `CL-856`
+- R-F14L-4 waits for Hussain as a live-order-path change `RULING R-F14L-4`
+- The contact sent with the roster fetch waits for Hussain `RULING R-CL858-1`
+- The reader R-F14L-2 builds measures when WE fetched a bar, an upper bound on its arrival by up to one fetch gap, and reads intraday only `LIMIT — stated in the module and in the ask's results: a record, not a threshold`
+
+RULINGS: none taken. R-CL858-1 part (1), R-F14L-1 and R-F14L-2 are PROVISIONAL under Hussain's direction of ledger 0766b79b, built for his review. R-F14L-4 and R-CL858-1 part (2) wait for him.
+
+FILES.
+
+- adaptive_apex/data_vendors/breadth_pit_feed.py (`restated_past` and `refresh_roster` only), tests/test_cl858_1_restated_roster.py (new), in 5e2e8a5d
+- adaptive_apex/series/kept_blocks.py (new), adaptive_apex/data_vendors/market_data.py (`_publish` and `_record_vintage` only), tests/test_f14l1_keep_replaced.py (new), in 3096c90a
+- adaptive_apex/series/vintage_arrival.py (new), adaptive_apex/data_vendors/market_data.py (`_record_vintage` only), tests/test_f14l2_vintage_arrival.py (new), in 7b5e3e1e
+- MILESTONE_LEDGER.md (this addendum)
