@@ -172,3 +172,43 @@ clock does that where an anchor exists). It does not touch the basket's price ca
 vendor adds weekend-stamped post-close quotes at a measured rate; the fold must recover the
 true correlation better than the raw join, and must change nothing where there are no weekend
 bars.
+
+## Step 4a — pre-registration (committed before the gate script exists)
+
+Committed alone, before `scripts/mc_cl966_weekend_fold.py` is written.
+
+**A world.** Two weekday instruments over 500 weeks. Each weekday's true return pair is drawn
+bivariate normal with daily volatility 0.006 each (a priori: the order of a major FX pair's
+daily move) and correlation rho drawn uniformly from 0.2 to 0.9 per world. The TRUE series is
+the weekday closes. **Truth** is the Pearson correlation of the two true weekday return series.
+
+**The vendor's file** of each instrument is the true weekday closes plus, each week, a
+Saturday-stamped bar with probability 0.9 and a Sunday-stamped bar with probability 0.9 (a
+priori, matching EURUSD's measured two weekend bars in most weeks of 2026), each valued at
+Friday's close times (1 + e), e normal with standard deviation 0.0003 (a priori: the measured
+Saturday values sit at Friday's or within a few pips). The two instruments draw their weekend
+bars independently.
+
+**Arms**, each a Pearson correlation of returns computed on each FILE's own rows and joined by
+date:
+
+- RAW: as `aligned_observations` joins today;
+- FOLD (the recommendation): each weekend-stamped return compounded into the next weekday's
+  before the join;
+- DROP (the plant): each weekend-stamped return discarded before the join, so the price move
+  from Friday to the weekend quote is lost.
+
+Error is |arm minus truth|. 400 worlds a seed.
+
+**Criteria, fixed now.**
+
+| # | Criterion | If it fails |
+|---|---|---|
+| F1 | FOLD's mean error is no greater than RAW's, every seed | the recommendation is OVERTURNED |
+| F2 | with no weekend bars in either file, FOLD equals RAW exactly in every world | the fold changes data it has no reason to touch: unsound |
+| P, the plant | DROP's mean error is GREATER than FOLD's, every seed | the gate cannot see a lost price move: unsound, and F1 is not read |
+
+No tolerance. Seeds 9661 and 96612, and one fresh seed 202611209, run once after them.
+
+Outside the worlds, stated: a cross's one-day lag (CL-410's fault); a weekend quote that moves
+far from Friday's close.
