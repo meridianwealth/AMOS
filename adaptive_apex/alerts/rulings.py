@@ -411,8 +411,32 @@ def _retired_in_evidence(cell: str, held: Optional[set]) -> bool:
     return False
 
 
+def _seq_tokens(text: str) -> List[str]:
+    """Every Seq-shaped token in `text`, by `tools/register_order.py`'s own pattern (CL-928, CL-933)."""
+    try:
+        from tools.register_order import _SEQ_RE
+    except Exception:
+        return []
+    return _SEQ_RE.findall(text)
+
+
+def _register_seqs(vault: str) -> set:
+    """The register's `Seq` handles, or an empty set when the vault holds no register table: a token
+    is called a register row only when it is one (CL-933)."""
+    path = os.path.join(vault, OPEN_ITEMS_REL)
+    if not os.path.exists(path):
+        return set()
+    try:
+        from tools.register_order import parse
+        import pathlib
+        return {r.seq for r in parse(pathlib.Path(path))[2]}
+    except (Exception, SystemExit):
+        return set()
+
+
 def _fault_log_items(vault: str, unblocks: Dict[str, int], repo: Optional[str] = None) -> List[Item]:
     out: List[Item] = []
+    seqs = None
     held = _ledger_addenda(repo)
     for c in _fault_rows(vault):
         cid = c[0].strip("| *")
@@ -430,7 +454,12 @@ def _fault_log_items(vault: str, unblocks: Dict[str, int], repo: Optional[str] =
         # a dated disposition inside the row (R2) retires it from the queue — read per column, never across one
         if _retired_in_evidence(c[4], held) or _retired_in_evidence(c[5], held):
             continue
-        links = re.findall(r"\b[A-Z]{1,3}\d{2,3}[a-z]?\b", reg)
+        # F242 / CL-933: a link is a token that IS a register row. Any Seq-shaped token used to be
+        # printed as "bears on register rows" (R33 and R35, ruling ids, on 2026-11-20), and a one-digit
+        # row (D9) could never be read. The pattern is register_order's, which reads one to three digits.
+        if seqs is None:
+            seqs = _register_seqs(vault)
+        links = [t for t in dict.fromkeys(_seq_tokens(reg)) if t in seqs]
         frees = sum(unblocks.get(s, 0) for s in links)
         if cls == UNREADABLE:
             waits = f"the record's ruling cell cannot be read as owed or not, so it is asked: {clause}"

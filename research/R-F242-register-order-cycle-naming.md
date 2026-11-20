@@ -153,3 +153,19 @@ The order rule. Measured earlier this day at tree 01dca984 and vault cf6447e (27
 **Proof.** `tests/test_register_order_seq_handles.py`, 9 tests: 5 failed on HEAD (the plants, including a row planted on a COPY of the live bytes to wait on a live one-digit row) and 4 passed (the twins, including the same live-bytes cell naming no row); all 9 pass on the fix. Focused set: 133 collected, 132 passed, 1 skipped.
 
 **Agreement:** the store (three rows the pattern cannot read) and the code (the pattern's two-digit floor) agree; nothing disagrees. The same pattern in `adaptive_apex/alerts/rulings.py` is a different mechanism (it never checks a token is a row) and is logged as CL-933, not fixed here.
+
+## CL-933, built the same day: the rulings sitting names a register row only when it is one
+
+**Route.** `adaptive_apex/alerts/rulings.py` `_fault_log_items`: *"links = re.findall(r"\b[A-Z]{1,3}\d{2,3}[a-z]?\b", reg)"*, printed by `record_text` as *"bears on register rows: "*. Step 1 (our data) answered: on the live vault, 37 fault items queued for the sitting carried 5 links, 2 of them ruling ids (R33, R35), not register rows.
+
+**Differential.** (a) The pattern is too narrow, as in CL-928: widening it alone would show MORE non-rows (R1, S6). (b) Nothing checks a token is a row. The evidence separates them: R33 and R35 match the old pattern and are not rows. (b) is the gap; (a) rides on it.
+
+**Gap.** Missing: a check that a "register row" shown to Hussain is one. Today any Seq-shaped token is called a row, and a one-digit row is never read.
+
+**Built.** `_seq_tokens` (register_order's own pattern, so CL-928's one-digit reading is shared, not copied) and `_register_seqs` (the register's Seq handles through `tools/register_order.py` `parse`; an empty set when the vault holds no register table). A link is a token that is a Seq, kept in first-seen order, duplicates dropped. `frees` is unchanged.
+
+**What it does that the check does not require (R3).** It reads the register the sitting reads, so a row renamed, added or settled moves the links with it, and it drops duplicates the old list repeated.
+
+**Measured after.** Live vault, 36 fault items queued: 3 links, 0 that are not register rows. **Proof:** `tests/test_cl933_rulings_register_links.py`, 5 tests, 3 failed on the base and 2 passed; 5 pass on the fix. Focused set, loop census added (the module is in a standing loop's reach): 409 collected, 409 passed.
+
+**Agreement:** the store (two non-rows shown) and the code (no check against the register) agree; nothing disagrees.
