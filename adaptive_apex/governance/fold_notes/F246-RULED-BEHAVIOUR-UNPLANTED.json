@@ -1,0 +1,13 @@
+{
+ "addendum": 1399,
+ "cluster": "F246-RULED-BEHAVIOUR-UNPLANTED",
+ "dispositions": {
+  "920": "DONE",
+  "925": "DONE",
+  "934": "DONE",
+  "943": "CR-CHECK-CAN-ANSWER",
+  "944": "CR-CHECK-CAN-ANSWER"
+ },
+ "schema": "fold-note-1",
+ "session": "A13"
+}

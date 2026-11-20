@@ -110842,13 +110842,23 @@ FILES. `adaptive_apex/health/ruled_behaviour.py` (new), `scripts/run_ruled_behav
 `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note under addendum 1399, 2026-11-20 (session A13) — the LEFTOVERS block of F246, and the two rows it needed.*
-LEFTOVERS: 19 binding rulings carry no assertion proof under a recorded plant (13 UNREACHED, 6 CRASHED), each a candidate for a reader — `CL-943`
-LEFTOVERS: nothing re-runs scripts/run_ruled_behaviour.py, so a recorded proof can only go stale — `CL-944`
-LEFTOVERS: engineering declares plants, each quoting its ruling; a kill is never called enforced; the lens stays in shadow until the detector gate adopts it — `RULING CL-920`
-LEFTOVERS: 21 NO_SITE and 7 NO_NODE rulings are not planted by this mechanism (a ruled figure, a register disposition, a location rule, or prose) — `LIMIT — by design: ruled figures are HC.arch.ruled_figures' (CL-92), and a ruling with no code or no test node has nothing to plant`
-LEFTOVERS: 35 binding rulings are cited by no test — `LIMIT — by design: ARCH.gaps reports them weekly and this receipt names them nightly; a citation is not what this build adds`
-LEFTOVERS: tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file failed once in the focused run and passed alone — `LIMIT — measured: 1 of 1 on re-run; not in this build's code`
+~~LEFTOVERS: 19 binding rulings carry no assertion proof under a recorded plant (13 UNREACHED, 6 CRASHED), each a candidate for a reader — `CL-943`~~
+~~LEFTOVERS: nothing re-runs scripts/run_ruled_behaviour.py, so a recorded proof can only go stale — `CL-944`~~
+~~LEFTOVERS: engineering declares plants, each quoting its ruling; a kill is never called enforced; the lens stays in shadow until the detector gate adopts it — `RULING CL-920`~~
+~~LEFTOVERS: 21 NO_SITE and 7 NO_NODE rulings are not planted by this mechanism (a ruled figure, a register disposition, a location rule, or prose) — `LIMIT — by design: ruled figures are HC.arch.ruled_figures' (CL-92), and a ruling with no code or no test node has nothing to plant`~~
+~~LEFTOVERS: 35 binding rulings are cited by no test — `LIMIT — by design: ARCH.gaps reports them weekly and this receipt names them nightly; a citation is not what this build adds`~~
+~~LEFTOVERS: tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file failed once in the focused run and passed alone — `LIMIT — measured: 1 of 1 on re-run; not in this build's code`~~
 The two rows were logged through the door into this cluster: vault rows bb66093e; their door lines land when the hub is next free.
+
+*Dated correction under addendum 1399, 2026-11-20 (session A13):* the six LEFTOVERS lines above are struck and
+restated here. `tools/handoff_check.py` splits a LEFTOVERS line at a semicolon, so three of them read as untagged,
+and the RULING tag named CL-920, whose Needs-a-ruling cell asks for none. Nothing in the items changed but the form.
+LEFTOVERS: 19 binding rulings carry no assertion proof under a recorded plant (13 UNREACHED and 6 CRASHED), each a candidate for a reader — `CL-943`
+LEFTOVERS: nothing re-runs scripts/run_ruled_behaviour.py, so a recorded proof can only go stale — `CL-944`
+LEFTOVERS: provisional R-CL920-1 (engineering declares plants quoting their rulings, a kill is never called enforced, the lens stays in shadow until the detector gate adopts it) — `LIMIT — a ruled id: health-checker upgrades need no ruling (Hussain 2026-10-05), the provisional is sent to amos-assistant for his confirm`
+LEFTOVERS: 21 NO_SITE and 7 NO_NODE rulings are not planted by this mechanism — `LIMIT — by design: a ruled figure is read by HC.arch.ruled_figures (CL-92) and a ruling with no code site or no test node has nothing to plant`
+LEFTOVERS: 35 binding rulings are cited by no test — `LIMIT — by design: ARCH.gaps reports them weekly and this receipt names them nightly`
+LEFTOVERS: one focused-run failure outside this build (tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file) passed when re-run alone — `LIMIT — measured: 1 of 1 on re-run`
 
 ## Addendum 1400 — F235 / CL-869 BUILT: every decision reader of the execution-delay record now derives it from the order journal at the moment it reads, so no reader can decide on a stale hand-run snapshot (session A12, worktree wt-A12; 2026-11-20)
 
