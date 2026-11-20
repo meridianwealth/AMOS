@@ -74,3 +74,38 @@ dates (its quarters read MIXED or UNMEASURED) rather than guessing them. The clo
 the estate's existing answer and is already proven (CL-416's gate); the raw-date readers are the
 gap. XAUUSD's clock reading failed in this script and is not read as anything; it is the next
 measurement before any option is chosen.
+
+## Step 1 — each option broken alone on our stores
+
+Measured 2026-11-20, read only, on the same pairs and returns as section 3 (the fold below was
+computed by the same script's `returns`, inline; its figures are in this table and are the only
+record of it).
+
+**Why gold read nothing through the clock.** Not a failure: XAUUSD has no 1h file and no USD
+legs, so `series_clock.reading_for` has no anchor and reads all 148 of its quarters UNMEASURED,
+and `align` holds all 667 of its returns rather than guess. (It reads the OHLCV file, not the
+daily one.)
+
+| Option | EURUSD/GBPUSD | EURUSD/USDJPY | CHFZAR/EURUSD | AUDUSD/NZDUSD | XAUUSD/EURUSD |
+|---|---|---|---|---|---|
+| RAW, as today | 0.789 | -0.612 | 0.029 | 0.856 | 0.379 |
+| (a) route every raw-date reader through `series_clock.align` | 0.786 | -0.620 | 0.108 | 0.872 | nothing: all 667 held |
+| (b) fold a weekend-stamped return into the next weekday, no lag reading | 0.788 | -0.616 | 0.040 | 0.872 | 0.383 |
+
+- **(a) alone.** It fixes both the weekend bars and the cross's one-day lag, where an anchor
+  exists. **Break a-1:** an instrument with no anchor (gold today) drops out of EVERY join, and
+  CHFZAR loses 163 of its dates to MIXED or UNMEASURED quarters. A reader whose question needs
+  gold would read nothing.
+- **(b) alone.** It removes the weekend bars everywhere and keeps every instrument: on
+  AUDUSD/NZDUSD it reads the clock's own figure to the fourth decimal. **Break b-1:** it does
+  not fix the cross's one-day lag (CHFZAR/EURUSD 0.04 against the clock's 0.108), which is
+  CL-410's fault, not this row's. **Break b-2:** `aligned_observations` takes VALUES, not
+  returns; a caller that passes closes needs the clock's other rule (drop the weekend close), so
+  the guard must be told which kind it joins.
+- **(c) a weekday mix declared in each daily file's sidecar, read by the readers.** **Break
+  c-1:** 156 of 157 FX daily files carry weekend bars, so a reader that refuses a mixed file
+  refuses almost all FX; and a declaration alone joins nothing differently.
+
+Option (b) is the one that closes THIS row's defect for every reader without dropping an
+instrument; (a) remains the right join where an anchor exists and is already used there. Step
+2 asks the sources; nothing is built yet.
