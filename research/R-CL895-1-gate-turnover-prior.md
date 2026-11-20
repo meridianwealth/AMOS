@@ -259,3 +259,41 @@ That puts completed trips per bar around the range step 1 measured (0.00015 to 0
 - **E2, recorded and not judged.** Per family, the ratio of its 1h completed-per-bar to its daily completed-per-bar (from F198's cells), as a median over instruments. This answers step 2's open question with a number. No threshold, because no source gives one.
 
 **What the result does to the ask.** All of W1, W2, P1 and P2 holding is required for leg S to support C. A failed plant makes the gate unsound, and that is reported as such. Leg E bounds where C is honest, whichever way it reads. Nothing about these clauses changes after the gate is written (R3).
+
+## 5. Step 4b: results of the pre-registration (b18f2e6e): leg S holds in every seed, and E1 FAILS
+
+The gate `scripts/mc_cl895_1_gate_prior.py` was committed alone at c8e8dbe3 (blob f8ce8f4f) and run unchanged on seeds 8951, 89512 and fresh 202611209. Record: `artifacts/cl895_1_gate_prior/step4_run1.json`. No clause, threshold or world was changed after the run.
+
+| Clause | Verdict | Measured (seeds 8951 / 89512 / 202611209) |
+|---|---|---|
+| W1 unit | HOLDS | median estimate / true: C 1.01 / 0.99 / 0.99; SQ 2.02 / 1.98 / 1.97 |
+| W2 false testability | HOLDS | share of cells called testable that hold fewer than 30: C 0.018 / 0.015 / 0.025; SQ 0.140 / 0.117 / 0.105 |
+| P1 reversal plant | FIRES as required | the guard flagged 400 of 400 reversing families in each seed and 0 of the base families; C's median there 0.51 / 0.50 / 0.50 |
+| P2 zero plant | FIRES as required | A0 called 0 cells testable while 23.7% / 26.8% / 24.0% truly held 30 trips or more |
+| E1 C conservative at 1h | **FAILS** | 3 of 10 instruments hold (MSFT, XOM, EURUSD); 8 were needed |
+
+A is indistinguishable from C in every base seed (same estimate ratio and same false-testable share), as step 1's F4 predicted.
+
+**E1, why it fails.** The least nonzero completed-trips-per-bar at 1h is set by:
+
+- `dead_cat` on AMD (0.00009), BTC (0.00004), ETH (0.00007) and XRP (0.00008);
+- `martingale_dca` on SPY (0.00026) and ISUS (0.00058);
+- `log_corridor` elsewhere, at 0.00103 (AAPL, just under 0.0012) to 0.00129.
+
+E2 (recorded) separates two kinds of family:
+
+- **Bar-counted families** transfer. Their parameters are counted in bars, and their 1h-over-daily rate is 0.87 to 1.24. That covers `log_corridor` 1.16, `ts_momentum` 1.14, `rsi_reversion` 1.24, `macd` 0.96 and the rest.
+- **Calendar-defined families** do not. Their rule is defined by the day or the event, so on 1h bars they trade 8 to 100 times less often per bar: `dead_cat` 0.01, `martingale_dca` 0.10, `seasonality` 0.12, `opex_week` 0.12.
+- **Four families complete no trip on 1h at all:** `abnormal_day_momentum`, `abnormal_rise_fx`, `intraday_momentum` and `nr7_close`.
+
+**What the results do to the ask, as pre-registered.** The pre-registration said a failed E1 *"goes to the ask as a limit on C (a per-bar-size figure would be needed), not as a reason to build again"*. So:
+
+1. **On daily bars, C is supported.** The unit error is removed (W1), false testability falls from 10.5–14.0% to 1.5–2.5% (W2), and the guard the build owes catches a reversing family (P1).
+2. **On intraday bars, C is NOT conservative.** At 1h the cross-family minimum belongs to a calendar family, not to `log_corridor`, and is up to 30 times below C's figure. 3,212 of the store's 4,213 records are intraday.
+   - SQ was not conservative there either: its 0.0024 is twice C's.
+   - So C still strictly improves on SQ at 1h; it does not reach the conservatism the record claims.
+   - The record text must not say *"conservative across families"* for an intraday record under C. The build states the limit on the record instead.
+3. **The honest scope of the recommendation.** Recommended: **C, with the three parts of section 3.2, and a fourth: the record states that the figure is measured on daily bars and is not conservative for intraday records** (E1, measured).
+   - A per-bar-size figure is a NEW measured table, the shape step 1 broke for A. It is not built here and not asked for here.
+   - It is named as the open limit, so that a later ruling can ask it with its own four steps.
+4. **Nothing moves a verdict.** Step 1 F3 still stands, so the stakes of this ruling are the truth of a record, not any verdict.
