@@ -402,3 +402,22 @@ designed; P5 called; K2 0 AMBER.
 - If K4 or P5 fails, C3 is dropped and the seed needs its own grader.
 - K3 and K2 inform ALIVE's owner and do not move CL-780.
 - (d) is not simulated: it is a ruling on ownership, decided on §8.1's measured breaks.
+
+## 12. Step 4 — pre-registration, amended after a crash that produced no verdict
+
+**Four-step: step 3 of 4**
+
+The gate committed at bcb352d6, `scripts/mc_cl780_regime_stall.py`, was run once
+(`--recorded-on 2026-11-20 --write`). It raised on its FIRST `check_alive` call (P1, seed
+780, look of day 1), before any outcome was computed, printed or written:
+`LedgerMisuse: component_no 0 is outside 1-50`. No plant verdict, deadline or K figure
+was seen, and no record was written. The gate passed component number 0, which the
+receipt refuses.
+
+So that the gate's history stays honest under G1 (*"not edited again before the
+results"*), the crashed file is LEFT as committed, superseded and never cited for a
+result. The scored gate is a new file, **`scripts/mc_cl780_regime_stall_r2.py`**,
+committed alone after this amendment. It is identical except for `component_no` 1, the
+value `scripts/mc_alive_spacing.py` uses for a simulated store, and the record path
+`artifacts/mc_cl780_regime_stall_r2.json`. Every plant, twin, seed, input, criterion and
+prediction of §11 stands unchanged.
