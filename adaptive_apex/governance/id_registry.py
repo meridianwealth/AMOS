@@ -3132,6 +3132,10 @@ CL_DISPOSITION: dict = {
     # F216 (2026-11-20, A3): CL-912 the rule bench reads its duplicate door for a sub-day-only rule and refuses an
     # unread one (016c6e5f; ledger addendum 1379)
     "912": FOLDED_DONE,
+    # F160 (2026-11-20, A5): CL-911 a pooling is a board event the dispatcher and the one hand writer read, and
+    # CL-897 the start lines are read against the board when printed (aa236f89; ledger addendum 1383; vault 3afcd77a)
+    "911": FOLDED_DONE,
+    "897": FOLDED_DONE,
 }
 
 
