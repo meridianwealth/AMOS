@@ -235,6 +235,39 @@ for s, ctxs in sessions.items():
                 continue
             if gap * 60 >= 5:                  # A14's MIN_IDLE_MIN
                 said_split[by] += gap
+# ---- the refined trigger (step 1 again): a turn that SAID it waits for a clear, then idle for T minutes.
+# For each T: how many such triggers fire, how many fired on a context that was later prompted again in the
+# SAME context (a launch there would have cut work in flight), and the hours of clear-wait taken back.
+trig = {}
+for T in (15, 30, 60, 120, 240):
+    fired = cut = fired_night = 0
+    back = 0.0
+    night_back = 0.0
+    for s, ctxs in sessions.items():
+        starts_ = sorted(c["first"] for c in ctxs if c["first"])
+        for c in ctxs:
+            k = 0
+            while k < len(c["ends"]):
+                e, said = c["ends"][k], c["said"][k]
+                if not said or not (since <= e < until):
+                    k += 1
+                    continue
+                nxt_p = next((p for p in c["prompts"] if p > e), None)
+                nxt_c = next((t for t in starts_ if t > e), None)
+                end = min([x for x in (nxt_p, nxt_c, until) if x is not None])
+                if (end - e).total_seconds() / 60.0 >= T:
+                    fired += 1
+                    t_fire = e + datetime.timedelta(minutes=T)
+                    if night_hours(t_fire, t_fire + datetime.timedelta(seconds=1)) > 0:
+                        fired_night += 1
+                    if nxt_p is not None and (nxt_c is None or nxt_p <= nxt_c):
+                        cut += 1
+                    else:
+                        back += (end - t_fire).total_seconds() / 3600.0
+                        night_back += night_hours(t_fire, end)
+                k += 1
+    trig[str(T)] = {"fired": fired, "fired_overnight": fired_night, "would_cut_a_context_later_prompted": cut,
+                    "clear_wait_hours_taken_back": round(back, 1), "of_which_overnight": round(night_back, 1)}
 clears = [c for c in contexts if c["kind"] == "CLEAR"]
 last_sub = {}                                   # submitting context -> its last submit time
 for jid, r in sub.items():
@@ -261,6 +294,7 @@ print(json.dumps({
     "wait_before_clear_h": summary(waits),
     "wait_before_clear_said_clear_h": summary([c["wait_before_h"] for c in clears if c.get("said_clear")]),
     "wait_before_clear_night_h": round(sum(c.get("night_h", 0) for c in clears), 1),
+    "trigger_said_clear_then_idle_T_min": trig,
     "said_clear_idle_h_by_what_ended_it": {k: round(v, 1) for k, v in said_split.items()},
     "ready_wait_h": summary([c["ready_wait_h"] for c in clears if "ready_wait_h" in c]),
     "ready_wait_night_h": round(sum(c.get("ready_night_h", 0) for c in clears), 1),

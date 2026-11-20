@@ -194,7 +194,6 @@ overnight, and he types about 21 clears a day. CL-692 stands. Nothing is spent.
 
 ## 2. Step 2 — research at each break, graded, quoted from full text (2026-11-20)
 
-**Four-step: step 2 of 4**
 
 **How it was read.** Two research legs of this session read the vendor's pages and the outside literature
 on 2026-11-20 by a fetch tool. A third, separate read then checked the eight vendor sentences this step
@@ -266,3 +265,77 @@ machine.
    keep his veto (Parasuraman et al.). The approved batch already is that decision.
 5. **What no source settles:** how often a fresh session started without him goes wrong. That is E, and
    step 4 can only bound it, not measure it.
+
+## 3. Step 1 again — the refined options, each broken on our records (2026-11-20)
+
+**Four-step: step 1 of 4**
+
+The refined options of step 2, broken before any recommendation.
+
+Steps 1 and 2 leave three options standing, refined by what broke:
+
+- **(GN) a background-session launcher, at night, from the batch only, bounded, with CL-692's switch
+  ON.** Each session is restarted ONCE by him as a background session (`claude --bg -n A<k>` in its own
+  wt-A<k>; G1). Between his last clear of the day and his first next morning, when a session has
+  declared itself waiting to be cleared and stayed idle T minutes, the launcher stops it with `claude
+  stop` and starts `claude --bg -n A<k> "/build-method"` in the same tree, only if the dispatcher's
+  `next` names a startable cluster of the current approved batch for it. Bounds from step 2.3: at most
+  R relaunches of a session a night (OTP, systemd), a session that fails its start or exceeds a per-hand
+  wall-clock cap is put on HOLD and left for the morning (HTCondor), and nothing is retried after a hold.
+  By day, nothing changes: he clears as now. It never calls `claude rm`, never passes `--worktree`.
+- **(GA) the same at all hours.**
+- **(D) nothing**, CL-692 as ruled.
+
+A, B and C are not carried: A and C break on the namesake (step 2.1); B's unanswered prompts and its
+exit at end of turn (step 1.3, B1 and B2) stand, and it would need his managed-settings allowlist.
+
+**One more measurement, made for this step:** the trigger. "Declared waiting to be cleared" does not
+exist yet (R-CL926's (W1), ruled in (R) on 2026-11-20, not built), so its nearest record is the prose:
+a turn whose own last words match A14's CLEAR pattern, followed by T minutes with no prompt. Derived
+from data, `research/measure_f252_clears.py`, same window and stores as section 1:
+
+| T (minutes) | triggers | of them overnight | fired on a context later prompted again | clear-wait hours after the trigger | of them overnight |
+|---|---|---|---|---|---|
+| 15 | 103 | 14 | 58 | 255.5 | 153.6 |
+| 30 | 82 | 14 | 48 | 245.3 | 152.3 |
+| 60 | 51 | 13 | 32 | 232.6 | 149.8 |
+| 120 | 37 | 17 | 22 | 215.7 | 144.1 |
+| 240 | 30 | 20 | 15 | 185.7 | 130.5 |
+
+(The hours run from the trigger to the next context, a clear or a restart, so they exceed section 1's
+207.3 h of clears alone.)
+
+### 3.1 (GN), broken
+
+- *Break GN1, the trigger is wrong more often than right on prose.* At T = 60, 32 of 51 triggers fell on
+  a context that was later prompted again in the same window: a follow-up from the assistant (a ruling
+  relayed, a red returned, a correction) that a launch would have sent to a fresh context instead, at a
+  fresh context's cost (section 1.2: about USD 1.3 to 1.6 and 2 to 4 minutes to its first work act) and
+  without the old context's memory. Even at T = 240, 15 of 30. The launcher is only as good as a true
+  declaration (R-CL926 (W1)), whose error rate is unmeasured (E).
+- *Break GN2, overnight it fires rarely but each firing is long.* 13 triggers overnight in 6.74 days at
+  T = 60 (about 2 a night), against 149.8 overnight hours after them: an overnight launch is worth about
+  11.5 session-hours of building, if there is work to give it.
+- *Break GN3, the supply.* A launch needs a startable cluster in the current batch. Batches are approved
+  by day (13 approvals since 2026-11-12, of 6 to 38 clusters, `data/governance/dispatch/batches.jsonl`);
+  today at 14:40Z the dispatcher's `next` for this session skipped B-8's first entries as done or held.
+  Whether the batch still holds startable work at midnight is not on any record we keep (E). A launcher
+  with nothing to hand saves nothing.
+- *Break GN4, the transition.* Fifteen restarts by him, once, and from then on he sees sessions through
+  `claude agents` and `claude attach`, not fifteen windows. That is a change to how he works, his to
+  choose.
+- *Break GN5, unattended risk, bounded.* The 2026-11-18 hard stop at about 15:46Z left four all-NUL
+  indexes and a HALT given by the assistant at day (section 1.3, N2). At night nobody gives a HALT, so
+  the bounds (R relaunches, the hold, the per-hand cap) are what stop a run of failures. CL-692's switch
+  ON means a launch that fails leaves the session waiting for his clear, as today: the fail-safe.
+
+### 3.2 (GA), broken
+
+- Everything in 3.1, plus: by day his clears come at a median 14 minutes (section 1.2), so most of the
+  day's launches take back minutes, and 38 of the 51 triggers at T = 60 fired by day. By day the launcher mostly races his own clear and the assistant's
+  follow-ups.
+
+### 3.3 (D), broken
+
+- As in section 1.3: about 207 to 268 session-hours of clear-wait in 6.74 days, about half overnight,
+  and about 21 clears a day typed by him. Nothing is spent and nothing is built.

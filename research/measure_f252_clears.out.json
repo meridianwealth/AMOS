@@ -73,6 +73,43 @@
   "max": 50.3
  },
  "wait_before_clear_night_h": 76.2,
+ "trigger_said_clear_then_idle_T_min": {
+  "15": {
+   "fired": 103,
+   "fired_overnight": 14,
+   "would_cut_a_context_later_prompted": 58,
+   "clear_wait_hours_taken_back": 255.5,
+   "of_which_overnight": 153.6
+  },
+  "30": {
+   "fired": 82,
+   "fired_overnight": 14,
+   "would_cut_a_context_later_prompted": 48,
+   "clear_wait_hours_taken_back": 245.3,
+   "of_which_overnight": 152.3
+  },
+  "60": {
+   "fired": 51,
+   "fired_overnight": 13,
+   "would_cut_a_context_later_prompted": 32,
+   "clear_wait_hours_taken_back": 232.6,
+   "of_which_overnight": 149.8
+  },
+  "120": {
+   "fired": 37,
+   "fired_overnight": 17,
+   "would_cut_a_context_later_prompted": 22,
+   "clear_wait_hours_taken_back": 215.7,
+   "of_which_overnight": 144.1
+  },
+  "240": {
+   "fired": 30,
+   "fired_overnight": 20,
+   "would_cut_a_context_later_prompted": 15,
+   "clear_wait_hours_taken_back": 185.7,
+   "of_which_overnight": 130.5
+  }
+ },
  "said_clear_idle_h_by_what_ended_it": {
   "a new context": 268.4,
   "a prompt in the same context": 187.9
@@ -175,7 +212,7 @@
   "CLEAR": {
    "first_turn_calls": {
     "n": 143,
-    "sum": 8362,
+    "sum": 8388,
     "median": 60,
     "p25": 31,
     "p75": 85,
@@ -184,10 +221,10 @@
    },
    "first_turn_usd": {
     "n": 143,
-    "sum": 595.0,
+    "sum": 597.3,
     "median": 3.94,
     "p25": 2.1,
-    "p75": 5.53,
+    "p75": 5.56,
     "p90": 6.87,
     "max": 20.6
    },
@@ -211,11 +248,11 @@
    },
    "first_turn_cache_write": {
     "n": 143,
-    "sum": 22023394,
+    "sum": 22070437,
     "median": 153419,
     "p25": 108293,
-    "p75": 188440,
-    "p90": 213533,
+    "p75": 188824,
+    "p90": 216761,
     "max": 552855
    },
    "to_work_min": {
@@ -322,27 +359,27 @@
   }
  },
  "warm_context_tokens_per_call": {
-  "n": 24181,
-  "sum": 5449542748,
-  "median": 210903,
-  "p25": 151353,
-  "p75": 278817,
-  "p90": 355414,
+  "n": 24210,
+  "sum": 5456318355,
+  "median": 211007.5,
+  "p25": 151455,
+  "p75": 278743,
+  "p90": 355371,
   "max": 696727
  },
  "context_usd": {
   "CLEAR": {
    "n": 143,
-   "sum": 1334.3,
-   "median": 7.74,
-   "p25": 4.27,
-   "p75": 12.22,
-   "p90": 18.22,
+   "sum": 1359.8,
+   "median": 8.19,
+   "p25": 4.51,
+   "p75": 12.63,
+   "p90": 18.93,
    "max": 36.4
   },
   "START": {
    "n": 42,
-   "sum": 700.1,
+   "sum": 702.3,
    "median": 15.67,
    "p25": 9.6,
    "p75": 20.92,
@@ -353,26 +390,26 @@
  "context_hours": {
   "CLEAR": {
    "n": 143,
-   "sum": 432.0,
-   "median": 1.01,
-   "p25": 0.37,
+   "sum": 435.6,
+   "median": 1.08,
+   "p25": 0.46,
    "p75": 2.04,
    "p90": 9.89,
    "max": 27.7
   },
   "START": {
    "n": 42,
-   "sum": 161.8,
-   "median": 2.71,
+   "sum": 162.5,
+   "median": 2.73,
    "p25": 1.46,
    "p75": 4.25,
    "p90": 5.42,
    "max": 18.5
   }
  },
- "usd_a_day_all_15": 322.7,
+ "usd_a_day_all_15": 323.0,
  "clear_rule_refusals": {
-  "refused": 7,
+  "refused": 8,
   "acked": 2
  }
 }
