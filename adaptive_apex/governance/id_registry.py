@@ -3165,6 +3165,13 @@ CL_DISPOSITION: dict = {
     # own series is restored under a 30-day date test (R-CL917-1 RATIFIED, ledger 6d451fde; build
     # 46d176fb; ledger addendum 1396 at c4934fc7; vault 50f24904, f6949ddf)
     "917": FOLDED_DONE,
+    # F242 (2026-11-20, A1): CL-902 a declared cycle is named (89ef7ccc) and the order rule is R-CL902-2
+    # option D, RATIFIED (ledger 6d451fde): a not-blocked cell declares a blocker only with BLOCKED-BY:
+    # (a366f96e); CL-928 a one-digit Seq handle is read (90966f23); CL-933 the rulings sitting calls a
+    # token a register row only when it is one (d6c690f9). Ledger addendum 1390 and its notes; vault 46c3b191
+    "902": FOLDED_DONE,
+    "928": FOLDED_DONE,
+    "933": FOLDED_DONE,
 }
 
 
