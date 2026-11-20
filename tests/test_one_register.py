@@ -1402,8 +1402,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "059ed252739cf14c4cee6ea449f6b9dc8fa63762"~~   # its pin, struck 2026-11-20 by the F82 / CL-805 fold below
 #: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-20 by the F24 / CL-898 fold below; was: 2026-11-20 by the F82 / CL-805 fold (A14, ledger addendum 1371; left since the pin 059ed25: CL-805; arrived: CL-899 to CL-909, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 5f2711e
 #: ~~UNFOLDED_CL_VAULT = "5f2711efd4e27703b60263e5286ce2abf9272f54"~~   # its pin, struck 2026-11-20 by the F24 / CL-898 fold below
-UNFOLDED_CL_BASELINE = 94   # 2026-11-20 by the F24 / CL-898 fold (A5, ledger addendum 1373; left since the pin 5f2711e: CL-898, arrived: none) MEASURED with tools/ratchet_pin.py at vault 3c4ad4f
-UNFOLDED_CL_VAULT = "3c4ad4f55a6116d2c092ecea5714b110505f33f9"
+#: ~~UNFOLDED_CL_BASELINE = 94~~   # struck 2026-11-20 by the F72 / CL-904 fold below; was: 2026-11-20 by the F24 / CL-898 fold (A5, ledger addendum 1373; left since the pin 5f2711e: CL-898, arrived: none) MEASURED with tools/ratchet_pin.py at vault 3c4ad4f
+#: ~~UNFOLDED_CL_VAULT = "3c4ad4f55a6116d2c092ecea5714b110505f33f9"~~   # its pin, struck 2026-11-20 by the F72 fold below
+UNFOLDED_CL_BASELINE = 97   # 2026-11-20 by the F72 / CL-904 fold (A12, ledger addendum 1370; left since the pin 3c4ad4f: CL-904; arrived: CL-910, CL-911, CL-912, CL-913) MEASURED with tools/ratchet_pin.py at vault 5c7d9f4
+UNFOLDED_CL_VAULT = "5c7d9f4b9fe8a0232b2938500af90c742757c4bd"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2732,6 +2734,7 @@ FOLDED_CL_IDS = frozenset({
     "817",    # FOLDED_DONE - the trading headline admits a leg from its paper admission, never from an undated row (F168, 66ac093e, addendum 1362)
     "892",    # FOLDED_DONE - the trading headline leaves a voided leg out from its ruling day (F168, 66ac093e, addendum 1362)
     "898",    # FOLDED_DONE - a gate's proof run keeps its artifact's measured block (F24, 5a180b34, addendum 1373)
+    "904",    # FOLDED_DONE - the scenario declines re-read against the execution record, harvest NIL (F72, a9d4340b, addendum 1370)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

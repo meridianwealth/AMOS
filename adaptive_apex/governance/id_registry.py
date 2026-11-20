@@ -3098,6 +3098,9 @@ CL_DISPOSITION: dict = {
     # F24 (2026-11-20, A5): CL-898 a gate's proof run keeps the artifact's measured block and its children write where
     # the caller said (5a180b34; ledger addendum 1373; vault 95a59921)
     "898": FOLDED_DONE,
+    # F72 (2026-11-20, A12): CL-904 the scenario declines re-read against runtime/execution_record.py, harvest
+    # NIL (a9d4340b; ledger addendum 1370; vault 7efb1019)
+    "904": FOLDED_DONE,
 }
 
 
