@@ -2378,6 +2378,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the T1 runner and its planted-world tests disagreed on which root the
     # screening hold reads
     "CL-903": "K05",
+    # decline surface moved by a new runtime module and not re-read (CL-316's
+    # class)
+    "CL-904": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
