@@ -590,6 +590,35 @@ Otherwise the slot count returns to two, and the result is recorded as the measu
 - **If the GREEN twin's power is below 80% at 40 runs,** the gate prints the run count that reaches it, and the
   trial's length is restated in a new pre-registration before any ask. It is not quietly lengthened.
 
+## 13. Step 4, cycle 2 — results of the gate's plants (pre-registration 6f9926cb, gate 5260bf91)
+
+One run, `--plants`, seeds 946 and 20261120 (fixed), 1,000 worlds each, every run counted. Its pool was the record's
+12 stamped verify-phase times, read 2026-11-20 ~16:30Z (0.13 to 1.29 h). **PASS on both seeds.**
+
+| Seed | RED (true R 1.8) adopted | GREEN (true R 1.0) adopted | RED-stop (true R 2.5) stopped by run 20 |
+|---|---|---|---|
+| 946 | 0.0% (needed at most 5%) | 91.1% (needed at least 80%) | 96.8% (needed at least 95%) |
+| 20261120 | 0.0% | 92.4% | 97.3% |
+
+**Reading.** At 40 runs a side, the gate rejects a three-slot setup that slows each run by 1.8x in every world. It
+adopts one that does not slow them in 91 to 92% of worlds. It stops a trial that slows runs by 2.5x by the 20th
+run in about 97% of worlds. The trial's pre-registered length therefore stands, and no restatement is needed.
+
+**Limits, stated.**
+1. The worlds are drawn from only 12 stamped verify times, a small pool (step 14's small-N item). The trial's own
+   comparison period will hold its own runs, and the gate's power on those runs is not this figure.
+2. Deaths were drawn at the same rate in both arms. So the plants test the slowdown rule, and the death rule only
+   for false alarms.
+3. These are synthetic worlds. The trial itself has not run, and it runs only after R-CL946-2 is ruled.
+
+**Agreement (cycle 2):**
+- **Where all three legs agree:** the only lever left is capacity, and its cost on this machine is unknown. Our stores
+  cannot measure it (sections 8 and 10). The sources give no 2-to-3 figure, and say our workload is the contending
+  kind (section 9). The simulation's 77 h to 32 h is an upper bound (section 7).
+- **Where they disagree:** the SafeRevert literature points to separating culprit finding from the verdict. Our
+  record makes that worth little at two saturated slots.
+- **The measured trial is how the disagreement gets settled,** and the gate that will judge it is proved.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -599,7 +628,9 @@ Otherwise the slot count returns to two, and the result is recorded as the measu
 | D | `research/R-CL878-close-localisation-cost.md`, Results (F233, addendum 1353) | localisation 25 to 45% of long closes, before stamps |
 | D | `scripts/mc_cl946_verdict_first.py`, runs of 2026-11-20 (seeds 946, 20261120, 2026112015) | section 7 |
 | A | the eight sources graded in section 3 (Step 2) | sections 3 and 7 |
+| A | the nine sources graded in section 9 (cycle 2, Step 2) | sections 9, 11 and 12 |
+| D | `scripts/mc_cl946_slot_trial.py --plants`, 2026-11-20 (seeds 946, 20261120) | section 13 |
 
-**Simulation leg:** scripts/mc_cl946_verdict_first.py
+**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
-**Agreement:** see section 7, the results.
+**Agreement:** see section 7 (cycle 1) and section 13 (cycle 2), the results.
