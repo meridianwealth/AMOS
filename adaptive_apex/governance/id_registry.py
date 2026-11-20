@@ -3184,6 +3184,10 @@ CL_DISPOSITION: dict = {
     # landed-tree import check carries what a module reads and names what it cannot see (52442571)
     "865": FOLDED_DONE,
     "907": FOLDED_DONE,
+    # F158 (2026-11-20, A10, ledger addendum 1398 at 53a73eeb; vault a07929aa): CL-859 the CL-655 gate's decision and
+    # verdict I3, both wall-clock readings, sit outside the I6 digest and the suite asserts only deterministic facts
+    # (442dc8eb); the paired-interval rule failed its pre-registered J3 and is not adopted, R-CL859-1 (P) in force
+    "859": FOLDED_DONE,
 }
 
 

@@ -1442,8 +1442,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "18b680face6d309b5a5b8049fe1caea1bd9533d9"~~   # its pin, struck 2026-11-20 by the F240 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F21 / CL-865, CL-907 fold below; was: 2026-11-20 by the F240 / CL-895 fold (A4, ledger addendum 1403; left since the pin 18b680f: CL-895; arrived: CL-943, CL-944, CL-945) MEASURED with tools/ratchet_pin.py at vault f2f158f
 #: ~~UNFOLDED_CL_VAULT = "f2f158f206a226dfd5f5e2fbfb8b0fca673bbc8f"~~   # its pin, struck 2026-11-20 by the F21 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F21 / CL-865, CL-907 fold (A5, ledger addendum 1404; left since the pin f2f158f: CL-865, CL-907; arrived: CL-946, CL-947) MEASURED with tools/ratchet_pin.py at vault 7d4ae32
-UNFOLDED_CL_VAULT = "7d4ae32285da6b4f134668ad1bd0041c275d57f8"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F158 / CL-859 fold below; was: 2026-11-20 by the F21 / CL-865, CL-907 fold (A5, ledger addendum 1404; left since the pin f2f158f: CL-865, CL-907; arrived: CL-946, CL-947) MEASURED with tools/ratchet_pin.py at vault 7d4ae32
+#: ~~UNFOLDED_CL_VAULT = "7d4ae32285da6b4f134668ad1bd0041c275d57f8"~~   # its pin, struck 2026-11-20 by the F158 fold below
+UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F158 / CL-859 fold (A10, ledger addendum 1398; left since the pin 7d4ae32: CL-859; arrived: CL-948) MEASURED with tools/ratchet_pin.py at vault fd53258
+UNFOLDED_CL_VAULT = "fd53258fa1268fe204e710b66453269ad379f1c8"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2802,6 +2804,7 @@ FOLDED_CL_IDS = frozenset({
     "895",    # FOLDED_DONE - pilot callers and re-judges read completed round trips on the dev span (F240, 84ef5d7c, addendum 1403)
     "865",    # FOLDED_DONE - the commit route's target decides its guards, an empty --repo refused (F21, 52442571, addendum 1404)
     "907",    # FOLDED_DONE - the import check carries what a module reads and names what it cannot see (F21, 52442571, addendum 1404)
+    "859",    # FOLDED_DONE - the CL-655 gate's timing readings sit outside its I6 digest (F158, 442dc8eb, addendum 1398)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
