@@ -100,7 +100,6 @@ tree (build note, "Route"). F19's refactor has no proof behind it.
 
 ## 2. Step 2 — research at each break, graded, quoted (2026-11-20)
 
-**Four-step: step 2 of 4**
 
 **How it was read.** Our own rules were read directly: R3 in `CLAUDE.md`, ARCH-06 46.3 in the vault
 (`01-architecture/S46-probability-and-stress-assessment.md`), and the commits of the two precedents. The outside
@@ -154,3 +153,31 @@ written rule on whether a check's inputs are part of the check, and it says they
    gate's regime leg did.
 5. **The literature leaves one duty on (P):** a fake must be tested against the real thing's shape (Google ch. 13),
    which today is one assertion (`missing == []`).
+
+## 3. Step 1 again — the refined option, broken on our records (2026-11-20)
+
+**Four-step: step 1 of 4**
+
+Step 2 refines (P) into **(P+)**: as built, plus the two things the sources say it owes. (i) A fidelity test: the
+planted pair is compared, key by key and type by type, with a pair the real layer published, so a change of the
+layer's shape reads RED (Google ch. 13; step 1, P1). (ii) A regime-stage plant among the gate's plants, a version of
+the loop that changes what it passes to the stage, which the gate must catch (step 2.3, point 2; step 1, point 3).
+Nothing else moves: the same planted series, the same re-point, the same tripwire, no threshold or criterion.
+
+**Measured, for (i), on this tree, 2026-11-20:** the gate's own `plant_data_cache` (seed 20261007) against the live
+tree's `BTC-USD_CC_daily` pair. Sidecar keys: none planted-only, none live-only; no key whose value type differs;
+CSV header `date,value` in both; 3,000 planted rows against 5,975 live. So the fake matches the real shape today,
+and the test (i) would pin it. Derived from data: the live pair read at 2026-11-20.
+
+**(P+), broken.**
+- *Break P+1, (ii) is unmeasured.* Whether the gate catches a change around the regime stage under (P), and not
+  under (S) or (E), is the open question of step 1; it is what step 4 measures. If (P) misses it too, the world's
+  inputs bought no power on that stage, only an end to the vendor reach.
+- *Break P+2, the series are short and quiet.* 3,000 planted rows against 5,975 live, and the stage raised nothing
+  in any drive ("raised 0"). A plant that changes only what a raised proposal does would pass. (ii) must therefore
+  change what the loop PASSES to the stage (its instruments or its run date), which the stage records whether or
+  not it raises.
+- *Break P+3, two more things to keep.* A fidelity test and a plant are two more pinned facts in a harness that has
+  missed three callers. Each is a test that reads RED when it drifts, not a list kept by hand, so it fails loud.
+
+The options (S), (E), (L) and (D) are not changed by the refinement; their breaks stand as in section 1.
