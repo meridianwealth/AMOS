@@ -1,0 +1,223 @@
+{
+ "store": "data/loop_state/cross_asset_regime_calls.jsonl",
+ "rows": 6728,
+ "rows_with_distribution": 6653,
+ "threshold": 0.1,
+ "versions": {
+  "CROSS-2|PANEL-I1": {
+   "calls": 1303,
+   "first_bar": "2021-07-22",
+   "last_bar": "2026-10-06",
+   "support_sizes": {
+    "3": 1303
+   },
+   "same_bar_recalls": {
+    "n": 0,
+    "tv_p50": null,
+    "tv_p95": null,
+    "tv_max": null,
+    "at_or_over_threshold": 0
+   },
+   "pairs": 1302,
+   "tv_quantiles": {
+    "p50": 0.04120929403295055,
+    "p75": 0.12835310620753987,
+    "p90": 0.3011358001863589,
+    "p95": 0.4329853055245762,
+    "p99": 0.7337050368191148,
+    "max": 0.996966593046668
+   },
+   "fires_criterion": 383,
+   "fires_tv_limb": 383,
+   "fires_support_limb": 0,
+   "fires_support_only_tv_below": 0,
+   "support_only_entering_mass_max": null,
+   "label_changes": 137,
+   "label_change_not_fired": 18,
+   "label_change_tv_below_threshold": 18,
+   "fired_without_label_change": 264,
+   "tv_limb_fires_at": {
+    "0.01": 998,
+    "0.02": 852,
+    "0.05": 589,
+    "0.1": 383,
+    "0.15": 286,
+    "0.2": 213,
+    "0.3": 132,
+    "0.5": 50
+   },
+   "label_change_tv_below_threshold_values": [
+    0.0248,
+    0.0256,
+    0.0261,
+    0.0356,
+    0.0389,
+    0.0392,
+    0.0451,
+    0.0527,
+    0.0614,
+    0.0702,
+    0.0708,
+    0.071
+   ]
+  },
+  "CROSS-2|PANEL-I2": {
+   "calls": 1334,
+   "first_bar": "2021-07-22",
+   "last_bar": "2026-11-18",
+   "support_sizes": {
+    "3": 1334
+   },
+   "same_bar_recalls": {
+    "n": 0,
+    "tv_p50": null,
+    "tv_p95": null,
+    "tv_max": null,
+    "at_or_over_threshold": 0
+   },
+   "pairs": 1333,
+   "tv_quantiles": {
+    "p50": 0.037340511018302366,
+    "p75": 0.1094616567267973,
+    "p90": 0.24706004172609014,
+    "p95": 0.36029147899477143,
+    "p99": 0.6043571961871695,
+    "max": 0.8338902667371189
+   },
+   "fires_criterion": 370,
+   "fires_tv_limb": 370,
+   "fires_support_limb": 0,
+   "fires_support_only_tv_below": 0,
+   "support_only_entering_mass_max": null,
+   "label_changes": 137,
+   "label_change_not_fired": 24,
+   "label_change_tv_below_threshold": 24,
+   "fired_without_label_change": 257,
+   "tv_limb_fires_at": {
+    "0.01": 999,
+    "0.02": 840,
+    "0.05": 578,
+    "0.1": 370,
+    "0.15": 248,
+    "0.2": 174,
+    "0.3": 93,
+    "0.5": 31
+   },
+   "label_change_tv_below_threshold_values": [
+    0.0087,
+    0.0099,
+    0.0185,
+    0.0249,
+    0.0256,
+    0.0262,
+    0.0358,
+    0.0389,
+    0.0392,
+    0.0453,
+    0.0502,
+    0.0579
+   ]
+  },
+  "unversioned|PANEL-I1": {
+   "calls": 1302,
+   "first_bar": "2021-07-22",
+   "last_bar": "2026-10-05",
+   "support_sizes": {
+    "3": 1302
+   },
+   "same_bar_recalls": {
+    "n": 0,
+    "tv_p50": null,
+    "tv_p95": null,
+    "tv_max": null,
+    "at_or_over_threshold": 0
+   },
+   "pairs": 1301,
+   "tv_quantiles": {
+    "p50": 0.026086885315515094,
+    "p75": 0.08854843475352026,
+    "p90": 0.31707556100077405,
+    "p95": 0.5973270988467702,
+    "p99": 0.7812665445888738,
+    "max": 0.8559930984466705
+   },
+   "fires_criterion": 301,
+   "fires_tv_limb": 301,
+   "fires_support_limb": 0,
+   "fires_support_only_tv_below": 0,
+   "support_only_entering_mass_max": null,
+   "label_changes": 129,
+   "label_change_not_fired": 0,
+   "label_change_tv_below_threshold": 0,
+   "fired_without_label_change": 172,
+   "tv_limb_fires_at": {
+    "0.01": 1006,
+    "0.02": 745,
+    "0.05": 460,
+    "0.1": 301,
+    "0.15": 233,
+    "0.2": 189,
+    "0.3": 135,
+    "0.5": 89
+   },
+   "label_change_tv_below_threshold_values": []
+  },
+  "unversioned|unversioned": {
+   "calls": 1696,
+   "first_bar": "2019-11-18",
+   "last_bar": "2026-08-19",
+   "support_sizes": {
+    "3": 1696
+   },
+   "same_bar_recalls": {
+    "n": 1018,
+    "tv_p50": 0.0,
+    "tv_p95": 0.0,
+    "tv_max": 0.0,
+    "at_or_over_threshold": 0
+   },
+   "pairs": 1695,
+   "tv_quantiles": {
+    "p50": 0.11415355970347765,
+    "p75": 0.205976913484668,
+    "p90": 0.28973438674113444,
+    "p95": 0.3408504098423438,
+    "p99": 0.4310602551191701,
+    "max": 0.7385499131845457
+   },
+   "fires_criterion": 933,
+   "fires_tv_limb": 933,
+   "fires_support_limb": 0,
+   "fires_support_only_tv_below": 0,
+   "support_only_entering_mass_max": null,
+   "label_changes": 587,
+   "label_change_not_fired": 96,
+   "label_change_tv_below_threshold": 96,
+   "fired_without_label_change": 442,
+   "tv_limb_fires_at": {
+    "0.01": 1617,
+    "0.02": 1528,
+    "0.05": 1272,
+    "0.1": 933,
+    "0.15": 658,
+    "0.2": 447,
+    "0.3": 153,
+    "0.5": 9
+   },
+   "label_change_tv_below_threshold_values": [
+    0.0007,
+    0.0089,
+    0.0137,
+    0.0144,
+    0.0151,
+    0.0173,
+    0.0188,
+    0.0208,
+    0.0213,
+    0.0219,
+    0.023,
+    0.0238
+   ]
+  }
+ }
+}
