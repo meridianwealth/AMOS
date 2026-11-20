@@ -1252,6 +1252,24 @@ def surface() -> tuple:
 #: module or its names. K2-2's "attribution" is the corporate-action registry's `attribute_move`, another
 #: module. A file that could not import was no capability, so its leaving cannot make an "Apex lacks X"
 #: decline stale. HARVEST NIL. No decline changes.
+#: ~~VERIFIED_ON = "2026-11-20"~~ (struck 2026-11-20, same day, by the note below)
+#:
+#: **2026-11-20 — `execution/postonly_probe_runner.py` arrived (F206 / CL-803, session A7, commits
+#: 690b0b60 and 4b6212a2; the re-read was owed by that build and not done, named by amos-assistant from
+#: this test's red). HARVEST NIL, re-read:** the 39 declines in eleven dictionaries of both harnesses
+#: (`_EF_BLOCKED` in `apex_harness`, ten in `apex_harness_m11`; the count the CL-904 note above found)
+#: were enumerated from the imported modules, and each decline's route, unblocker and note (struck text
+#: excluded) were searched by word for post-only, maker, limit, resting, rest, expire, expiry, cancel,
+#: cancellation, dead-man, GTD, unwind, strand, probe, touch, timeout, reconcile, restart, journal, fee,
+#: fill and order type. Three hits, each read in context. F7-3's 'restart' is an authority restart
+#: whose consequence limb waits on A4, which only G6 confers. K1-1's 'expiry' is `evidence_expires_tick`,
+#: and its oracle is ORDER-GATED on `e.order_size_gbp > 0` (#54). D1-4's 'fills' opens on
+#: `fills = [e for e in _filled(r) if e.order_size_gbp > 0]` (#54). All three wait on the HARNESS
+#: placing an order or holding an authority. The module is a pure state machine for four fact acts on one
+#: live account: the venue, clock and journal are injected, it reads no clock and places no order by
+#: itself. It is driven only by `scripts/mc_cl803_probe_runner.py` (a planted venue) and
+#: `scripts/postonly_probe_live.py` (Hussain's word, R-CL803-1). No scenario module and no
+#: `runtime/pipeline.py` imports it. No decline changes.
 VERIFIED_ON = "2026-11-20"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1405,6 +1423,7 @@ VERIFIED_SURFACE = (
     #: component", and the 105 measured instruments reach a p90 spread of 405 bps
     #: against an 80 bps fee. Recorded on that row, not here.
     "execution/per_instrument_cost.py",
+    "execution/postonly_probe_runner.py",  # arrived 2026-11-20 (F206 / CL-803), harvest NIL: a pure probe state machine; no scenario reads it
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
