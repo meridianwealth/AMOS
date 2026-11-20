@@ -24,7 +24,7 @@ What is not in question: the reconciliation check itself (CL-806, built and
 in force), R-CL806-2 (the IBKR edge, a separate ask), and XRP's Sharia
 standing, which this note reads and does not judge (S13).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -104,3 +104,99 @@ ed57429d, by `research/measure_r_cl806_1_options.py` (derived from data).
 * Is a time- or event-bounded acceptance of a known gap an established
   practice (T)?
 * Is "one source, readers derive" the known remedy for two lists (S)?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Read on 2026-11-20 by a research leg for this note. FIA 2024, FCA 2018,
+ESMA/2011/456 and BCBS 239 were fetched as PDFs and read in full; their quotes
+are exact. HTML pages came through an extract tool and are marked (extract):
+verbatim as returned, possibly segmented, to be re-read whole before more
+weight is put on them. The three sources the F207 note already graded (RTS 6
+Art 15(5), SEC 15c3-5(c)(2)(ii), the SEC staff FAQ) were not re-read and are
+not cited here.
+
+**A grading note.** On this estate's scale A is "peer-reviewed and
+replicated". No source below is that. Binding regulation and standards text is
+graded B with its binding scope stated, so a reader does not take a
+regulator's text for a measurement.
+
+### At the breaks of K and R: is a declared-but-unroutable instrument a control defect?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | FIA, a trade body representing clearing firms, exchanges, trading firms and vendors; interest in industry standards over mandates | FIA, *Best Practices for Automated Trading Risk Controls and System Safeguards*, July 2024, fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%20CONTROLS_FINAL_0.pdf, p5 §1.1 | *"Systems should prevent orders from being placed in cases where no order size limits have been set for an instrument."* | Not binding; futures focus. Default-deny for an unconfigured instrument: the Kraken edge refusing XRP is the recommended behaviour, not a fault |
+| B | same | same, p4 §1 | *"Similar pre-trade controls may often exist at multiple points within the order flow and are used to mitigate risk from different viewpoints."* and *"The implementation and configuration of the controls set forth below should be reviewed on a regular basis and updated as necessary."* | More than one control point is normal; review asked, no interval. Read in full, no instrument-permission list appears among its controls |
+| B | FCA, the UK regulator; supervisory observations, not rules; the cover now marks the review historical | FCA, *Algorithmic Trading Compliance in Wholesale Markets*, Feb 2018, fca.org.uk/publication/multi-firm-reviews/algorithmic-trading-compliance-wholesale-markets.pdf, p11 §3.3 | **Argues for approval ahead of enablement:** *"controlled deployment of a trading algorithm, with predefined limits on the number of financial instruments traded and the trading volumes, strategy positions and the number of venues to which orders are sent"* | UK MiFID firms; likely not binding on a small own-account crypto firm (not verified). The live set narrower than the approved set is the expected rollout shape |
+| B | ESMA; Art 16 guidelines, comply-or-explain, WITHDRAWN 2018 as incorporated into MiFID II | ESMA/2011/456, Annex I, esma.europa.eu/sites/default/files/library/2015/11/2011-456_0.pdf, p40 GL4 2(b) | *"Investment firms should be able to automatically block or cancel orders from a trader if they are aware for a financial instrument that a trader does not have permission to trade."* | The OTHER direction (routable, not permitted) is what controls must block. Historical |
+| B | same | same, p36 GL2 2(d) | *"Investment firms should roll out the deployment of trading algorithms in a live environment in a controlled and cautious fashion by, for example, limits being placed on the number of financial instruments being traded"* (trunc.) | **Argues the other way from "the lists must agree":** a staged subset is expected |
+| B | same | same, p41 GL4 2(f) | *"These procedures and arrangements should make compliance and risk management staff aware of when controls are being overridden and require their approval for the overriding of these controls."* | A carried exception needs recorded approval: K's `KNOWN` entry is that record, but R-CL806-1 is not yet approved |
+
+What this settles: no source found treats declared-but-unroutable as a
+defect; the defect the rules name is the reverse (sendable, not permitted).
+Two regulator texts expect a narrower live set during enablement. That is
+against X and S as remedies for a defect, and leaves R a separate decision to
+enable, not a repair. It does not answer K's measured break: a scope that
+moves nothing today and an alarm that pages about it.
+
+### At the break of S: one list with derived views, or two lists?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | Basel Committee, a standard setter, binding through national supervisors | BCBS 239, Jan 2013, bis.org/publ/bcbs239.pdf, p15 para 36(d) | *"A bank should strive towards a single authoritative source for risk data per each type of risk."* | Addressed initially to SIBs (para 13); aspirational. Does not bind this firm |
+| B | same | same, p14 footnote 16 | **Argues the other way, in the same text:** *"Banks do not necessarily need to have one data model; rather, there should be robust automated reconciliation procedures where multiple models are in use."* | Several lists are acceptable if reconciled automatically: `traded_universe_check` (CL-806) is that reconciliation |
+| B | same | same, p16 para 39 | *"Documentation should include an explanation of the appropriateness of any manual workarounds, a description of their criticality to the accuracy of risk data aggregation and proposed actions to reduce the impact."* | A carried workaround needs a stated reason and a plan to reduce it |
+| B | Liu et al., academic; arXiv preprint, NOT peer-reviewed; sells nothing | *Rethinking Software Misconfigurations in the Real World*, arXiv:2412.11121v1, arxiv.org/html/2412.11121v1, §IV-A (extract; first 100k of 111k characters read) | *"Software users may repeatedly set the same configuration options, resulting in a configuration error."* and *"This type accounts for 13.49% (111/823) of all misconfiguration cases."* | The 13.49% is the whole §IV-A family, not duplicates alone; 7 open-source systems. Duplicated configuration is a measured error source |
+| C | Fowler, consultant and author (Thoughtworks; sells books and consulting) | *BoundedContext*, 2014, martinfowler.com/bliki/BoundedContext.html (extract) | **Argues the other way:** *"total unification of the domain model for a large system will not be feasible or cost-effective"* | Essay, second-hand from Evans (not read). Separate lists per purpose, with explicit mappings |
+
+What this settles: the standard's own text accepts two lists under automated
+reconciliation, which the estate now has (CL-806). S adds a list without
+removing one; no source supports that as a remedy.
+
+### At the break of T: is a bounded acceptance of a known gap established?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | NIST glossary, citing SP 800-53 Rev 5; binding on US federal systems | csrc.nist.gov/glossary/term/plan_of_action_and_milestones (extract, segmented) | *"A document that identifies tasks that need to be accomplished."* ... *"milestones for meeting the tasks, and the scheduled completion dates for the milestones."* | A plan of action carries dates by definition. Does not bind this firm |
+| B | FedRAMP (GSA), legacy program page, marked reference-only since 2026-06-24 | fedramp.gov/legacy/playbook/csp/authorization/poam/ (extract) | *"CSPs are required to check in with the vendor at least once a month to determine the status of the patch/fix."* | An EVENT-bounded acceptance (closes on the vendor's fix) with a periodic re-check. Cloud providers only |
+| B | BCBS 239 (as above) | p12 para 22 | *"There should be no trade-offs that materially impact risk management decisions."* | Exceptions are bounded by materiality |
+| B | same | p22 para 82 | *"When a supervisor requires a bank to take remedial action, the supervisor should set a timetable for completion of the action."* | Remediation is time-bound |
+| C | Barracuda blog (a security vendor) reporting a survey commissioned by Replica Cyber (sells an application platform), n=200 | blog.barracuda.com/2026/05/20/security-exceptions-cybersecurity-risk (extract) | **The critic of standing exceptions:** *"The survey makes it clear, however, that when it comes to security policies far too many of the exceptions granted are permanent."* | No figure given; second-hand vendor survey. Never leaned on |
+
+What this settles: a dated or event-closed acceptance with a re-check is the
+established shape in three practitioner texts; a standing exception is the
+criticised one (C only). K as built has neither a date nor a closing event.
+
+### At the break of K: scope the compliance question wider than activity?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | FCA 2018 (as above) | p9 §2.8 | **For wider scoping:** *"Investment decision algorithms that do not initiate orders or the timing, price or quantity of an order may not fall under the definition in MIFID II but examples of good practice we observed ensured these were subject to the same systems and controls as for algorithmic trading."* | Controls applied beyond the strict definition are good practice. Bears on XRP as a research instrument |
+| B | ESMA/2011/456 (withdrawn) | p18 para 71 | *"The scope of this guideline is purposefully broad, so as to capture all investment firms who make use of trading algorithms, including those not constituting high frequency trading."* | Broad scope chosen on purpose |
+| B | FCA 2018 | p18 §4.8, Poor practice | **Against, by analogy:** *"controls are set without consideration of expected activity levels and therefore apply levels which are often significantly higher than normal trading activity. In these cases, it is difficult to demonstrate the effectiveness of these controls."* | About limit levels, not instrument scope; calibrate to actual activity |
+
+What this settles: B-grade support on both sides, none decisive. Wider scope
+is defended where the instrument is in real use (FCA §2.8); XRP is (341
+trials, 10% of regime calls, step 1). A control that pages about activity that
+does not exist is the FCA's poor-practice shape by analogy.
+
+**NOT USED:**
+* Yin et al., SOSP 2011: full text not retrieved (403, no open copy).
+* Xu & Zhou, ACM CSUR 2015: no free full text; not read.
+* IOSCO DEA Principles 2010: 403, then over the fetch size limit; not read.
+* NIST SP 800-37 Rev 2 and SP 800-39: not fetched in this run.
+* NIST SP 800-53 Rev 5 CA-5: read only on a third-party mirror (CSF Tools), not the NIST text; not used.
+* ISO 31000, ISO/IEC 27001: paywalled; not read.
+* PCI DSS v4 compensating controls, AICPA DC 200: official text not retrieved; snippets only, not used.
+* A "40% of exceptions expired without review" figure: a search snippet only, its study unknown; not used.
+
+### What step 2 gives step 3, by option
+
+* **K:** the rules name no defect in it; regulators expect approval ahead of enablement. But it is a standing exception with no date and no closing event, the shape the practice texts bound (NIST, FedRAMP, BCBS para 82).
+* **X:** removes a scope no rule requires narrowing; and research use is the case the FCA cites for wider controls.
+* **R:** the rules treat enabling as its own decision with controlled rollout (FCA §3.3, ESMA GL2); nothing in them makes it a repair. XRP's record is SCREENED with no ruling authority (S13).
+* **S:** two lists under automated reconciliation are accepted (BCBS fn 16); a third is supported by nothing.
+* **T:** the established shape for a carried gap: a closing event and a re-check.
+
+**Worth pre-registering (E):** how often, and for how long, the declared list
+and each venue's edge have disagreed across this repository's history; no
+source measures one list against two on errors.
