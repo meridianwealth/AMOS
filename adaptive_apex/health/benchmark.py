@@ -2586,6 +2586,10 @@ FAULT_CLASS: Dict[str, str] = {
     # failure_learning's data-gate line claims the gate refuses cells;
     # evaluate/decide read no cell
     "CL-970": "K05",
+    # a ruling held in the ledger and in the register cell that no longer say
+    # the same thing: a by-reference ratification segment the recorder cannot
+    # read
+    "CL-971": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
