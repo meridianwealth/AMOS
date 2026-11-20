@@ -474,3 +474,111 @@ print(json.dumps(out, indent=1))
 ```
 
 *Dated note, 2026-11-20 (session A14): the finding of 1.0 is logged as CL-914 (K03, F20-HEALTH-ESTATE, needs a ruling: what a boundary is for a nightly suite), vault row a87d7276. It is not decided in this note.*
+
+## STEP 2 — research at each break (2026-11-20)
+
+**How it was read, stated before any finding.** Three research legs, one per
+shared break of step 1, each briefed to read full text, quote verbatim, grade,
+and bring a source arguing the other way. The legs fetched pages through a
+tool that returns extracted passages and caps a quote at about 125 characters,
+so no leg saw a raw page end to end. Because of that, the nineteen quotes this
+step leans on were sent to a fourth, separate fetch that returned the page text
+verbatim. **Eighteen were found word for word; one was not** (Friedman and
+Resnick's *"no strategy vector can do substantially better than punishing all
+newcomers"*, which appeared only in a tool summary) and is NOT USED. Every
+quote below is one of the eighteen unless it is marked otherwise. Nothing is
+carried from an earlier note unread: the earlier table's Bainbridge row could
+not be re-fetched today, so it is cited as that table's reading (2026-11-19)
+and decides nothing here.
+
+Grades: A peer-reviewed and replicated; B practitioner text by someone selling
+something (named); C anecdote or marketing; E not established, ours to measure.
+
+### 2.1 Break: the ladder cannot step. What is a "boundary" for a nightly check?
+
+| Grade | Source | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| A | NIST/SEMATECH e-Handbook 6.3.2 (itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm) | "So, only change your control limits if you have a valid, compelling reason for doing so." Listed reasons: "When you have at least 30 more data points to add to the chart and there have been no known changes to the process"; "If a major process change occurs and affects the way your process runs." | Control limits of one chart on a physical process. A standing changes on a named CONDITION, not on a calendar. By analogy only: our standing is a rung, not a sigma |
+| A (preprint read; venue not confirmed) | Johari, Pekelis and Walsh, "Always Valid Inference", arXiv 1512.04922 | "Type I error can easily increase fivefold."; "In so doing, she sacrifices some detection power." | A/B tests watched continuously. Checking a fixed-sample criterion every period and acting the first time it passes inflates false passes; a statistic built to be valid at every look fixes that at a price in power. Direction transfers; the fivefold figure is theirs, not ours |
+| A (preprint read; venue not confirmed) | Howard, Ramdas, McAuliffe and Sekhon, "Time-uniform, nonparametric, nonasymptotic confidence sequences", arXiv 1810.08240 | "A confidence sequence is a sequence of confidence intervals that is uniformly valid over an unbounded time horizon."; "our intervals are wider than those that rely on asymptotics or make stronger assumptions" | THE OTHER WAY: evaluation at every observation is valid if the bound is built for it. Transfers in form: an upper bound on a false-alarm rate could be read every night |
+| C | Fowler, "CircuitBreaker" (martinfowler.com; he works for a consultancy) | half-open: "results in a trial call, which will either reset the breaker if successful or restart the timeout if not" (as the leg read it; not among the eighteen re-checked) | Precedent for immediate demotion and delayed, tested re-admission. No measurement, no wait length |
+
+**What it supports.** A standing should move on a stated condition, and a
+condition re-checked every night needs a statistic that is valid under
+repeated looks. **What it does not.** No source read gives a review cadence as
+a number of periods, and none addresses a rule of the form "k false alarms in
+n runs". Pocock, O'Brien and Fleming, Lan and DeMets, Wald, Woodall 2000,
+Montgomery and ISO 7870 were NOT READ (paywalled or unparseable) and are NOT
+USED.
+
+### 2.2 Break: what earns authority to stop, and what loses it?
+
+| Grade | Source | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| A | NIST 6.3.2, same page | "you will have "false alarms" every 371 points on the average"; "Adding the WECO rules increases the frequency of false alarms to about once in every 91.75 points, on the average"; "a sequence of not less than twenty five samples of size four that are in control" | The 1/370 floor is the arithmetic of ONE 3-sigma chart on one normal statistic. The same page treats about 1 in 92 as a price a user may choose. The 25 samples answer "is the process in control", not "may the detector act". Weak transfer: a suite of many checks is not one chart |
+| B (Toyota sells cars; corporate text, no measurement) | Toyota Motor Corporation, "Toyota Production System" (global.toyota) | "the machine or equipment can detect the abnormality and stop automatically"; "it is necessary to first be able to do the work smoothly and correctly by hand" | THE OTHER WAY: the stop is immediate, with no track record and no false-alarm bar. The stated precondition is on the detector's DESIGN (the abnormality understood first). People stand at the line and respond at once, which our owner does not |
+| B (Google sells cloud services; no data) | *Site Reliability Engineering* ch. 7 (sre.google/sre-book/automation-at-google) | "that is why such procedures should be scoped over well-defined domains" | Authority bounded by SCOPE, not by record |
+| B (same seller) | *SRE Workbook*, "Canarying Releases" (sre.google/workbook/canarying-releases) | "This can result in the canary process being disabled or ignored by operators, which can defeat the point of having a canary process in the first place." | An automated, reversible stop of a release: the closest case in kind. False positives lead people to switch the stop off. No rate given |
+| B (regulator's guidance, not a measurement) | UK HSE, COMAH technical measures, "Control Systems" (hse.gov.uk/comah/sragtech/techmeascontsyst.htm) | "Trips should not be self resetting unless adequate justification has been made." | Major-hazard plant, where a trip is costly. Points against a stop that resumes by itself there; our freeze is cheap and resumes nightly |
+
+Three peer-reviewed studies the leg read in full (Bonafide et al. 2015; Yang,
+Schemanske and Searle 2021; McBride, Rogers and Fisk 2011) measure how PEOPLE
+respond to or trust an alarm. They are about a human in the loop and are not
+leaned on for an unattended stop; their quotes were not among the eighteen
+re-checked.
+
+**What it supports.** Two positions, neither measured for our case. A
+false-alarm bar is argued where a person must respond. Immediate authority is
+granted, in practitioner text, where the abnormality is understood, the scope
+is bounded and the stop is cheap. **What it does not: the three numbers the
+ruling turns on.** No source read gives a count of observations before a
+detector may act, an acceptable false-alarm rate for an automated stop, or a
+rule for revoking authority on a record. `MIN_RUNS_FOR_RED = 60` stays grade E,
+as the 2026-11-19 table had it. Wickens et al. 2009, Parasuraman and Riley
+1997, Lee and See 2004, Sorkin and Woods 1985, ISA-18.2, EEMUA 191 and IEC
+61511 were NOT READ in full and are NOT USED.
+
+### 2.3 Break: a new suite forgets the false alarms on record
+
+| Grade | Source | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| A (theory; the 1999 draft was read, not the printed paper) | Friedman and Resnick, "The Social Cost of Cheap Pseudonyms" (smg.media.mit.edu/library/FriedmanResnick.pseudonyms.pdf) | "With name changes, people can easily shed negative reputations."; "Thus, the distrust of newcomers is an inherent social cost of easy identity changes." | Strategic players who rename themselves. Our checker is not strategic; the mechanism (a new name sheds the record) is the one a zero start gives. Their problem is that a newcomer cannot be told from a returner. Ours can: the 76 nights are on record |
+| A | Jones-Farmer, Woodall, Steiner and Champ, "An Overview of Phase I Analysis for Process Improvement and Monitoring", JQT 2014 (uwaterloo.ca copy) | "practitioners sometimes remove the out-of-control data points automatically without any deliberation or investigation"; "it would be a mistake to combine all of the Phase I data together to estimate the in-control process parameters" | BOTH WAYS. Against dropping adverse points with no identified, removed cause. And, after a real change point, against pooling old and new data. The second is the case of a checker repaired and re-measured |
+| A | NIST 6.3.2, as 2.1 | "If a major process change occurs and affects the way your process runs." | A restart is tied to a change in the process, never to a change of label |
+
+**What it supports.** Enrolling an unchanged checker under a new name at zero
+runs is shedding a record. A restart is defensible after a documented change
+to the checker itself. **What it does not.** No source read says how much an
+old record should be discounted, and none states when a detector's record may
+be restarted. Evans 2010, Elton, Gruber and Blake 1996, Ibrahim and Chen 2000
+and Woodall 2000 were NOT READ in full and are NOT USED.
+
+### 2.4 Our own arithmetic at the breaks (derived, grade E until simulated)
+
+Independent nights assumed; chosen a priori as the simplest model, and step 4
+must test it. The chance of n clean nights at a true rate p is (1 - p)^n.
+
+- **What 60 clean nights can show.** Zero in 60 puts the 95% upper bound on the
+  rate at 1 - 0.05^(1/60) = 0.049, about 1 in 20. To put it under 1/370 takes
+  about 1,107 clean nights. So `MIN_RUNS_FOR_RED` and `FALSE_ALARM_FLOOR`
+  measure different things by a factor of 18: 60 clean runs is far from
+  evidence of a rate under 1/370.
+- **What the 60-night gate lets through.** A suite whose true rate is 1 in 100
+  passes its first look with chance 0.55; at 1 in 37, 0.19.
+- **On our two checkers' own rates** (derived from data: step 1's replay). At
+  DOUBLE_LOOP's 3 in 76, a clean 60 has chance 0.09; at ARCHITECTURE's 2 in 76,
+  0.20. Small N: two and three events. These are the chances that a suite
+  enrolled at zero would be eligible after 60 nights with nothing about the
+  checker changed.
+- **One false alarm after that** blocks eligibility until run 371, since the
+  rate must then be under 1/370.
+
+### 2.5 What step 2 hands to step 3
+
+1. The literature gives no number for any of the three thresholds. Whatever is
+   proposed is chosen a priori and must say so, or be measured here.
+2. A boundary is better read as a CONDITION than as a date.
+3. A record may be restarted for a change in the checker, not for a change of
+   name.
+4. For a cheap, reversible stop, practitioner text conditions authority on
+   design and scope. That is grade B and unmeasured.
