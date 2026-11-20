@@ -493,6 +493,51 @@ pre-registered rule at two gate slots, so the trial re-reads that choice and mus
 settled list fixes the slot count. (f) A death during the trial must be read run by run, as section 2 did, to
 separate contention from the hangs already on the record.
 
+## 11. Step 3, cycle 2 — the options refined, and the recommendation
+
+From cycle 1's results (section 7) and cycle 2's steps 1 and 2 (sections 8 to 10). Every option here was broken
+alone on the stores first.
+
+**Refined set offered.**
+- **E = the D-trial.** `CLOSE_SLOTS` is 3 for a bounded, pre-registered period on the real backlog, measured
+  against two, with a stopping rule and a read of each death. Section 10 sets out what it reads and its six breaks.
+- **F = D adopted now**, unmeasured.
+- **G = no change.** The queue stays at two slots; the standing reds are routed as they appear (section 7's C).
+
+**Not offered.** A, D with A and O8, for the reasons in sections 7 and 8; they are re-read after E's figure exists.
+
+**RECOMMENDATION: E.**
+
+**Reason.**
+- **Capacity is the only lever left.** Cycle 1 showed that no queue rule moves the lag on this record without more
+  capacity: A's 15% against D's simulated cut from 77 h to 32 h.
+- **Nobody knows the third slot's real cost.** That cut assumes no slowdown (section 8). The record cannot measure
+  one (90 of 92 runs overlapped another), the durations store cannot either (1, 12 and 4 paired groups, section 10),
+  and no source read gives a two-to-three figure (section 9). The sources say our workload is the contending kind on
+  Windows (Szorc, Dawson, Microsoft).
+- **Why not F:** it would take an unmeasured figure into a route every session's close depends on.
+- **Why not G:** it leaves the backlog growing by about 20 a day (section 0).
+- **Why E:** it buys the missing figure at little cost, because the third slot runs real queued closes, not test
+  jobs. The pre-registration must also bound its harm with a stopping rule and a fixed length.
+
+**What E changes, and what it must not.**
+- **Changes:** the slot count, for the trial period only, then back to two unless the results are adopted.
+- **Adds:** a concurrency tag, the number of runs active, recorded on each `started` row so the analysis can read it.
+- **Must not move:** what a close proves, any verdict, rulings 1116, 1113, 1110 or 990, and the gate-slot count
+  (`gate_slots`, separate from close slots; a third close whose T passes waits for a gate slot as today).
+
+**What the pre-registration must fix before any change:**
+- the trial's length, in closes and in days, whichever comes first;
+- the stopping rule, on deaths and on the other closes' per-phase times;
+- the analysis, as a ratio of mean per-test times with a confidence interval (Kalibera and Jones), paired by file
+  and commit where pairs exist, and otherwise each run's phase time against the same cluster sizes at two slots;
+- the threshold for adopting three. It is a new number and must state its basis.
+
+**Is this an ask?** Yes. It changes the close queue every session uses, and it re-reads the slot count chosen by
+CL-572's pre-registered rule. Provisional **R-CL946-2: run trial E as pre-registered.** It goes to amos-assistant
+with this note once the pre-registration and its analysis gate are committed. This session does not change
+`CLOSE_SLOTS` before the ruling.
+
 ## Sources
 
 | Grade | Source | Used for |
