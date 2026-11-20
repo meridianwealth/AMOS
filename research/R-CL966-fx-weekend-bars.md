@@ -4,8 +4,6 @@ Session A11, worktree wt-A11, 2026-11-20. Cluster F14-VENDOR-FETCH-AND-TIME, row
 logged by A2 from CL-962's step 1). No ruling is needed (the row says so). This note is written
 as the work goes, so it is on the record before any build.
 
-**Four-step: step 3 of 4**
-
 ## 1. Route (R4), so far
 
 **The claim** (CL-966): *"The vendor's FX daily files began carrying WEEKEND-stamped bars in
@@ -212,3 +210,33 @@ No tolerance. Seeds 9661 and 96612, and one fresh seed 202611209, run once after
 
 Outside the worlds, stated: a cross's one-day lag (CL-410's fault); a weekend quote that moves
 far from Friday's close.
+
+## Step 4b — results of the pre-registration (40ac4ddf): the plant fires, F1 and F2 hold in every seed
+
+Gate `scripts/mc_cl966_weekend_fold.py`, committed alone at deefdad2 (blob 3b2e9ad6), after the
+pre-registration at 40ac4ddf and before any run; the blob was the same when it ran. Records
+under the artifacts folder: `mc_cl966_weekend_fold_fixed` and `_fresh`. 400 worlds a seed.
+
+| Seed | RAW mean error | FOLD mean error | DROP (plant) mean error | F1 | F2 | P |
+|---|---|---|---|---|---|---|
+| 9661 | 0.00100 | 0.00016 | 0.00053 | holds | holds | fires |
+| 96612 | 0.00100 | 0.00018 | 0.00052 | holds | holds | fires |
+| 202611209, fresh | 0.00099 | 0.00016 | 0.00051 | holds | holds | fires |
+
+The plant fires: discarding a weekend return loses its price move and reads about three times
+worse than folding, so the gate sees what it plants and F1 is read. Folding cuts the raw join's
+error about sixfold, and with no weekend bars it equals the raw join exactly in every world.
+The errors are small in these worlds (a weekend quote within a few pips of Friday's), as on the
+real majors (step 1: 0.003 to 0.016); they are not small where both files carry many weekend
+bars and the quote moves, which the worlds do not plant (stated in step 4a).
+
+**The recommendation stands and is built next:** the fold, in `stats/alignment.py`, called by
+the two return joins.
+
+**Simulation leg:** scripts/mc_cl966_weekend_fold.py
+
+**Agreement:** the code (the series clock already folds a weekend return for kind 'return'),
+the sources (spot FX is shut over the weekend and the vendor labels by UTC day) and the planted
+worlds agree that a weekend-stamped FX return belongs to the next weekday. They DISAGREE on the
+cross: only the clock's lag reading corrects CHFZAR's one-day offset, which the fold leaves to
+CL-410.
