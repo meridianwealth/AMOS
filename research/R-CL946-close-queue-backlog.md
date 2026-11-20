@@ -118,6 +118,39 @@ post-verdict deaths; O1 adds capacity and multiplies the waste with it; O6 is ho
 O5 yield about nothing on this record; O7 is the biggest yield and not the queue's. The unexplained deaths (21 of
 23, 170 slot-hours, a third of all hours) are the largest unread figure, and every option's yield depends on it.
 
+## 2. Step 1, part C — the 21 deaths with no cause, read run by run; and O8 broken alone
+
+Read from each death's `started` row and its output file under `data/governance/close_runs/` (2026-11-10..20,
+`env` empty; the 2 `MACHINE_STOP` deaths excluded). This corrects part B's "the record cannot yet say which": it
+can, for all but the empty files.
+
+| Group | runs | slot-hours | what the output says |
+|---|---|---|---|
+| F96-97 and F114-98, started 11-13 21:51Z and 22:33Z | 2 | 118.7 | nothing: 0 bytes; both marked DIED at 11-16 09:32Z, after 59.7 h and 59.0 h |
+| their re-runs and F142-100, F98-101 on 11-16 | 8 | 8.5 | nothing: 0 bytes (two of 3.5 h and 3.9 h, six of 0.0 to 0.3 h) |
+| F125-200, F169-201, F84-202, F80-203 (11-18, 11-19) | 4 | 25.0 | died inside "red cause: locating ...", two after "BAD G NOT RUN: T already failed" |
+| F161-208, three attempts in 90 s (11-20) | 3 | 0.0 | `FileNotFoundError: [WinError 206] The filename or extension is too long` (CL-899, F241) |
+| F147-28 (11-10) | 1 | 2.7 | a gate crashed (`rc 3221226091`) and the run ended |
+| F119-29 (11-10) | 1 | 0.8 | nothing: 0 bytes |
+
+So 119 of the 170 DIED hours are two runs that wrote nothing for 59 hours across a weekend. The record cannot say
+whether they hung or the machine stopped: CL-861's `MACHINE_STOP` reading was built on 2026-11-19 (1b312637), after
+them. No death shows contention (no memory error, no timeout from a resource), so O1's break (a) is not supported
+by this record either way. Localisation deaths (25 h) are the second group, and O3 removes them from the verdict's
+path. The F161 deaths are F241's open row and spent no hours.
+
+**O8 — bound a run's wall time.** Nothing in `close_queue.py` or `tools/close_queue.py` bounds how long a run may
+take (searched for timeout, deadline and budget: only the `wait` verb and two 120 s subprocess calls carry one). A
+bound would have ended the two 59-hour runs. Breaks: (a) the longest run that FINISHED with a verdict was 14.7 h
+(11-18) and localisation alone has run 6.7 h, so any bound under about 15 h kills real verdicts on this record, and
+the bound is a new number whose basis is this record alone (grade D, 120 runs); (b) a killed run goes back to the
+queue under `MAX_ATTEMPTS`, so a bound that fires on a long-but-healthy run spends the run three times; (c) its
+yield is two events in ten days, 118.7 h, both before CL-861, and the same hours may now read as `MACHINE_STOP`.
+(d) A bound on output silence (no new line for N hours) separates a hang from a long run better than a bound on
+wall time if a healthy run prints often enough, which this note has not measured; it is still a new number. Under O3 a
+run's slot-held length falls to its verify phase (0.13 to 1.29 h on the stamped runs), which makes any bound far
+easier to set. Touches no ruling.
+
 ## Sources
 
 | Grade | Source | Used for |
