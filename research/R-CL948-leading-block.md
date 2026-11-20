@@ -102,9 +102,23 @@ under the live `data/cache/`, 433 of them, on 2026-11-20.
   * **Breaks on:** there is no second source to lift the hold (CL-941 step
     1, O5), so a hold that cannot lift is a refusal.
 
+*Dated addition, 2026-11-20, same day, after reading the store (A2):*
+**SU.PA's "block" is not a split-basis block.** `data/cache/SU_PA_ohlcv.csv`:
+* four bars, 1990-04-23 to 1990-04-26, each with open, high, low and close
+  identical (*"1990-04-23,126.5338,126.5338,126.5338,126.5338,28.0929"*);
+* then nothing until *"1991-12-02,52.8731,52.8731,52.8731,52.8731,11.987"*;
+* so the 2.28x "jump" spans **19 months**, not one session.
+
+That is a leading block separated by a DATA GAP: thin, flat prints and then
+a real 19-month price change. BLOCK as written reads it as a one-bar jump.
+MRVL's jump, by contrast, is between consecutive sessions (2000-06-29 to
+2000-06-30). **This adds a break to B1:** (iv) it cannot tell a basis error
+from a gap. A gap belongs to the calendar, not to this rule.
+
 **What step 1 settles:**
 * On today's stores, B1 changes 2 series beyond CL-941's 6: MRVL, which
-  carries 6 failure rows, and SU.PA.
+  carries 6 failure rows, and SU.PA. SU.PA's case is a gap (see the dated
+  addition above).
 * The choice is between one generalised rule (B1), a split-specific repair
   (B2), and leaving the block (B0).
 * Step 2 reads the sources at these breaks.
