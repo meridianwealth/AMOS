@@ -6,8 +6,6 @@ shape for the reused symbols *"comes as an ask after its four steps"*. Nothing h
 nothing is ruled. The fix would change A1's companion (`adaptive_apex/research/pit_companion.py`)
 and stands beside Hussain's CL-58 option (b) ruling, so it is his to rule.
 
-**Four-step: step 3 of 4**
-
 **What is already on the record, not repeated here** (`research/R-CL858-breadth-pit-refresh.md`
 sections 10 and 11; commits 9b3b5f48 and 8a8edf80): of the 318 tickers the cached change log
 removes since 2011-01-01 and that are not members again, 36 hold a cached series that BEGINS
@@ -455,3 +453,71 @@ round, because 20261120 was spent in the first. None of the three has been drawn
 The real-data arm is NOT run again. Its input is frozen, the gate that read it is unchanged, and
 its reading is on the record in Step 4b. The second round's results cite it and do not restate
 it as new.
+
+## Step 4e — results of the second pre-registration (d8340be0): the plant fails again, and that is the finding
+
+Gate `scripts/mc_cl917_reused_symbols_v2.py`, committed alone at 2910af59 (blob f6d7cca8), after
+its pre-registration at d8340be0 and before any run; the blob was the same when it ran. It
+imports the first round's gate unchanged (blob 1a26abf8). Records under the artifacts folder:
+`mc_cl917_reused_symbols_v2_fixed` and `_v2_fresh`. One note on the pre-registration's own
+arithmetic: 34% of 31 is 10.6, which it wrote as 10 so that the three kinds sum to 31; the gate
+plants 10, as written.
+
+| Seed | AS_IS | A | AB | C | S1 | S2 | S3 | S4 | S5, the plant |
+|---|---|---|---|---|---|---|---|---|---|
+| 9172 | 0.04763 | 0.02653 | 0.00533 | 0.02234 | holds | holds | holds (0 admitted) | holds (1,600 of 1,600; 0 false) | **FAILS** |
+| 14112 | 0.04860 | 0.02710 | 0.00574 | 0.02316 | holds | holds | holds | holds (1,600 of 1,600; 0 false) | **FAILS** |
+| 202611202, fresh | 0.04775 | 0.02656 | 0.00534 | 0.02390 | holds | holds | holds | holds (1,600 of 1,600; 0 false) | **FAILS** |
+
+**S5 fails in every seed, on worlds with the estate's own proportions.** The pre-registration
+said what that means before the run: *"the finding is that this statistic cannot show C's defect
+at all, and the ask goes forward on the real-data arm alone, saying so."* So, as in the first
+round, S1 to S4 are in the table and are NOT relied on, and no planted world is offered as
+evidence for the recommendation.
+
+**Why this statistic cannot show C's defect** (a reading of the two rounds, not a new
+measurement). The planted statistic is a buy-and-hold Sharpe per member. One wrong haircut of
+-0.30 on one bar in several hundred moves a member's Sharpe a little; a reused symbol replaces a
+falling company with a rising one for the whole window and moves it a lot. So seventeen wrong
+haircuts cost less than four wrong companies, at any proportion our data supports. F199's real
+statistic is a TIMING rule's Sharpe, where the haircut lands only when the rule holds the name
+at its last bar and the members that leave are four times the reused. On that statistic C is
+the worse error, and that was measured on the real cache in Step 1 (C moves NOW minus PIT by
+0.020 to 0.048 and flips five readings; taking the reused series out moves it by under 0.003).
+The planted worlds were built on the wrong statistic to carry that. A third round with F199's
+engine inside the worlds would be the honest repair; it is not run here, and the ask says so.
+
+### Step 4e, what the four steps establish and what they do not
+
+Established, on our own stores and the vendor's own answers:
+
+- 36 removed tickers hold another listing's prices under a departed member's name (Step 1).
+- The vendor serves the departed company for 29 of them under its delisted code, a convention it
+  states in a tutorial and not in its API reference (Steps 1 and 2).
+- All 29 pass the date test, which needs no name match; 7 stay named gaps (Step 4b, R1).
+- Restoring them moves F199's NOW minus PIT by +0.0016 to +0.0157 Sharpe, below the 0.10 bar,
+  and changes no H1 reading; the trend families' gap goes from +0.13 to +0.15 to +0.13 to +0.17
+  (Step 4b, R2, the real-data arm, which reproduces F199's record exactly).
+- Cutting every removed member at its removal day is wrong on the real cache (Step 1, C).
+
+NOT established:
+
+- That A and refined B recover a KNOWN truth better than doing nothing. Both gates were unsound
+  by their own plant, so the planted evidence is void, twice. The orderings in the two tables
+  point the same way in six of six seeds and are not evidence.
+- Anything about the 3 symbols reused inside one file, a symbol reused more than twice, or a
+  vendor series restated later.
+
+### Step 4e, the ask as it now stands
+
+**R-CL917-1, recommended, unchanged from Step 3:** in the producer, a held series that begins
+after its ticker's last removal is not the member's (moved aside and kept, the member a named
+vendor gap); the departed company's series is asked once under the delisted code and held under
+the member's name only if it has a bar in the 30 days up to the removal day. The companion's
+code does not change.
+
+**The reading fixed in advance says: confirm as an engineering correction of the cache.** It is
+brought to Hussain all the same, for two reasons he should see: it changes an input of the
+measurement behind his CL-58 option (b) ruling, by up to +0.016 Sharpe in the direction of a
+larger survivorship gap; and its only evidence is the real-data arm, because the planted gate
+failed its own plant in both rounds.
