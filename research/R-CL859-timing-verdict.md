@@ -197,3 +197,56 @@ Each run reads, in this order:
   amos-assistant with the widths from J4.
 
 Nothing in this section is changed after the first run; a correction is a dated note below it.
+
+## 11. Results of the pre-registered run (prereg 5febc1b1), and what 10.4 says follows
+
+Run 2026-11-20 ~14:15Z: `py -3.14 scripts/mc_cl859_timing_rule.py --seed 20261120` on the gate as at the working-tree
+diff 9b997a1c over 5febc1b1 (section 10.1's three functions as named; `_paired_overhead`, `median_interval` and
+`decide`'s logic are unchanged since, only `decide`'s docstring). Record kept whole:
+`research/R-CL859-gate/mc_cl859_run1_5febc1b1.json`. Seeds 655, 20261111, 20261120; 20 runs each; 24 burners;
+64 CPUs. Derived from data:
+
+| Count of D2 picks, of 60 | quiet | 24 burners |
+|---|---|---|
+| point rule (HEAD's) | **9** | 1 |
+| interval rule | 0 | 0 |
+| cheap design, interval rule | **54** | 57 |
+
+- **J1 HOLDS** (the plant fired): the point rule picked D2 once loaded (0.079), and NINE times "quiet" (-0.038 to
+  0.099). The quiet state is this machine without my burners, not an idle machine: peer sessions run here. Section
+  4's quiet reading (0.245-0.393, 8 runs) understated the point rule's error.
+- **J2 HOLDS**: the interval rule never picked D2 (the lowest upper bound, 0.287, in both states).
+- **J3 FAILS**: the cheap design was picked in 54 of 60 quiet runs, not 60. The highest upper bound for a design whose
+  true overhead is 0 was 0.165 quiet (0.147 loaded); the interval widths' median was 0.115 quiet (0.052 loaded).
+- **The gate reads RED. By 10.4 the interval rule is NOT adopted.** `run` still decides on the point ratio, passed to
+  `decide` as `(p, p)`; the paired interval is computed and reported beside it. Which rule decides goes to
+  amos-assistant (below). Nothing in section 10 was changed.
+
+**Correction found while proving (a dated finding, not a change to section 10):** section 3's second finding and
+pre-mortem (iii) said the decision was the only timing read inside the digest. **That was wrong.** `verdict` was in
+the digest, and its **I3** (`cost["shipped"] <= 1.10 * cost["D0"]`) is a wall-clock ratio too. Found when the new
+digest plant passed alone and failed under `-n 12`: the two runs' digests differed with every deterministic field
+equal, because I3 flipped. Route step skipped: step 2 was read for the test's docstring, which names I3 as a
+timing verdict, but the digest's body was not read field by field against it. The build moves I3 out of the digest
+too (added back to `verdict` after the hash), and the plant now flips I3 as well as the decision.
+
+**What the build does (R3), and what it does beyond the check:** the decision and I3 leave the digest, so I6 is
+about the deterministic facts only; the test asserts those facts (both designs exact, D2's S8 count 0) and `decide`
+and `median_interval` on fixed samples, never a live timing read. Beyond turning the test green: I6 no longer reads
+RED under load on any gate run, the paired interval is on every record so the rule question can be read from
+records, and `decide` is one function both rules go through.
+
+**Plants and proof.** The three new tests fail on HEAD's gate (loaded into the test as the module, 3 failed); on the
+build, `tests/test_cl655_vrp_path_key.py` 13 collected, 13 passed (10 before). Focused
+(`tools/suite_time.py focused --run` on the three changed paths): 13 collected, 13 passed.
+
+**The question for amos-assistant (a provisional, self-resolved to the status quo by 10.4):** the point rule
+picked a design that is ~30% dearer in 10 of 120 runs (a wrong pick); the interval rule never did, but failed to
+pick a free design in 6 of 60 quiet runs (a conservative miss that keeps the shipped design). Options: (P) keep the
+point rule (as built now); (I) adopt the interval rule as pre-registered, accepting J3's miss rate; (I+) the interval
+rule with more pairs (n 31: order statistics 10 and 22), which narrows the interval, pre-registered and re-run before
+adoption. Recommendation: (I+), because a wrong pick changes shipped code and a miss does not, and narrowing is the
+measured cure for J3 (widths 0.115). No line, scenario or threshold of CL-655 moves under any option.
+
+**The CL-655 gate on the build** (`py -3.14 scripts/mc_cl655_vrp_path_key.py`, seed 655, 30 worlds, 2026-11-20
+~14:30Z): GREEN, I1-I6 all true; decision D1_shipped; point overhead 0.946, paired interval 0.301-0.346.

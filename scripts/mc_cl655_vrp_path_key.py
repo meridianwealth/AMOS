@@ -9,6 +9,12 @@ Pre-registered in `research/R-CL655-vrp-path-key.md` section 7 (commit 3b5ca4bc,
   I5  EMA: `_ema` under the shared helper equals its reference on CL-297's id-reuse shape; a same-object call hits.
   I6  DETERMINISM: two runs, one digest.
 
+The D2-or-D1 decision (CL-859, `research/R-CL859-timing-verdict.md`) is a wall-clock reading, so it sits outside
+the digest, beside the cost figures: inside it, a load-flipped decision turned I6 and the suite red with no code
+change. It is still the point ratio of two sequential best-of-15 blocks. A paired, alternating-order 96.5% median
+interval is computed and reported beside it; as the decision rule it failed its pre-registered J3 (section 11),
+so it is not adopted, and which rule decides is with amos-assistant.
+
 Scenarios: S1 two instruments of one span; S2 id reuse; S3 the VIX re-registered; S4 the store renewed without
 `register_aux`; S5 a growing prefix; S6 an append to the same list; S7 an equal-content fresh list; S8 an interior
 bar rewritten in place (the stated limit, reported and never an invariant).
@@ -271,6 +277,60 @@ def _walk_cost(make, seed, repeats=15):
     return best
 
 
+def _paired_overhead(seed, repeats=15, other=d2_content):
+    """CL-859: the per-pair overhead of `other` over the shipped walk, SORTED. Each repeat times one shipped walk
+    and one `other` walk back to back, the shipped first on even repeats and second on odd ones, so load that
+    drifts between pairs moves both legs of a pair alike (Laaber et al. 2019: same instance, randomized order).
+    `other=None` times the shipped walk against itself (the cheap design). Pre-registered in
+    `research/R-CL859-timing-verdict.md` section 10.1."""
+    rng = random.Random(seed)
+    dates = _dates(1733)
+    vix = _vix(rng, dates)
+    s = _series(rng, dates, 0.012)
+    with _store(vix):
+        fns = {"shipped": SHIPPED_PATH, "other": other({}) if other else SHIPPED_PATH}   # its own cache
+        for fn in fns.values():                    # warm both
+            with _patched(fn):
+                walk(s)
+        ratios = []
+        for k in range(repeats):
+            t = {}
+            for name in (("shipped", "other") if k % 2 == 0 else ("other", "shipped")):
+                with _patched(fns[name]):
+                    t0 = time.perf_counter()
+                    walk(s)
+                    t[name] = time.perf_counter() - t0
+            ratios.append((t["other"] - t["shipped"]) / t["shipped"])
+    return sorted(ratios)
+
+
+def median_interval(ratios):
+    """A distribution-free interval for the median of `ratios` (Thompson 1936): order statistics k and n+1-k,
+    k the largest with P(B < k) <= 0.025, B ~ Binomial(n, 0.5). For n = 15 that is the 4th and the 12th
+    (1-indexed), covering the median with probability 1 - 2 x 576/32768 = 0.9648. Chosen a priori,
+    `research/R-CL859-timing-verdict.md` section 10.1."""
+    xs = sorted(ratios)
+    n = len(xs)
+    cdf, k = 0.0, 0
+    while k < n // 2:
+        cdf += math.comb(n, k) / 2 ** n             # P(B <= k)
+        if cdf > 0.025:
+            break
+        k += 1
+    k = max(k, 1)                                   # the k-th smallest, 1-indexed: P(B < k) <= 0.025
+    return (xs[k - 1], xs[n - k])
+
+
+def decide(exact_designs, d2_s8_wrong, interval):
+    """The CL-655 rule fixed before its first run (`research/R-CL655-vrp-path-key.md` section 7): D2 only if it is
+    exact on S1-S7 and on S8, AND the upper end of `interval` is under 0.10 (the pre-registered line, unchanged).
+    `run` passes the point ratio as `(p, p)`; the paired interval was pre-registered as the reading (CL-859,
+    research section 10) and failed J3, so it is not passed until amos-assistant rules (section 11)."""
+    if "D2" in exact_designs and d2_s8_wrong == 0 and interval[1] < 0.10:
+        return "D2"
+    return "D1_shipped" if "D1_shipped" in exact_designs else "none exact: drop"
+
+
 def _bound_check(bound=None):
     rng = random.Random(1)
     dates = _dates(300)
@@ -339,12 +399,21 @@ def run(plant, seed, worlds=WORLDS):
     }
     exact_designs = [n for n in ("D1_shipped", "D2") if all(designs[n][sc][0] == 0 for sc in exact)]
     d2_overhead = (cost["D2"] - cost["shipped"]) / cost["shipped"]
-    decision = ("D2" if "D2" in exact_designs and designs["D2"]["S8"][0] == 0 and d2_overhead < 0.10
-                else "D1_shipped" if "D1_shipped" in exact_designs else "none exact: drop")
+    # CL-859: the decision rests on a wall-clock reading, so it is kept OUT of the digest (I6 is about the
+    # deterministic facts); the facts it rests on, `exact_designs` and D2's S8 count, stay in. It is still read on
+    # the POINT ratio: the paired-interval rule failed its pre-registered J3 (research section 11) and is reported
+    # beside it, not adopted; which rule decides is with amos-assistant.
+    interval = median_interval(_paired_overhead(seed))
+    decision = decide(exact_designs, designs["D2"]["S8"][0], (d2_overhead, d2_overhead))
     body = {"plant": plant, "seed": seed, "worlds": worlds, "bars": BARS, "I1_wrong_by_scenario": i1,
             "designs_wrong_total_compared_worlds": designs, "cache_peak": peak, "bound": rs.VRP_CACHE_SERIES,
-            "ema": ema, "verdict": verdict, "decision": decision}
+            "ema": ema, "verdict": {k: v for k, v in verdict.items() if k != "I3"},
+            "exact_designs": exact_designs}
+    # CL-859: I3 is a wall-clock ratio too; inside the digest it made I6 read RED under load (research section 11).
     digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    body["verdict"]["I3"] = verdict["I3"]
+    body["decision"] = decision
+    body["d2_paired_overhead_median_interval"] = [round(x, 3) for x in interval]
     body["cost_seconds_per_walk_1733"] = {k: round(v, 5) for k, v in cost.items()}
     body["d2_overhead_vs_shipped"] = round(d2_overhead, 3)
     body["hit_cost_us_per_call"] = {k: round(1e6 * _hit_cost(m, seed), 2) for k, m in

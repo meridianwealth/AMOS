@@ -172,4 +172,55 @@ def test_gate_plants_red_and_twin_green(plant, bad):
     body = gate.run(plant, 655, worlds=3)
     failed = {k for k, v in body["verdict"].items() if not v and k != "I3"}
     assert failed == (set() if bad is None else {bad}), body["verdict"]
-    assert body["decision"] == "D1_shipped"
+    # CL-859: the decision is a wall-clock reading, the gate's to read like I3; asserted here are the deterministic
+    # facts it rests on (both designs exact; D2 exact on S8 too), and `decide` itself below on fixed samples.
+    assert body["exact_designs"] == ["D1_shipped", "D2"]
+    assert body["designs_wrong_total_compared_worlds"]["D2"]["S8"][0] == 0
+    assert body["decision"] in ("D1_shipped", "D2")
+
+
+def test_cl859_decision_and_interval_are_outside_the_digest():
+    """CL-859 PLANT: the decision and I3 rest on wall-clock ratios and sat inside the digest, so I6 ("two runs,
+    one digest") read RED whenever load flipped either. Two runs whose timing reads differ must still hash alike."""
+    import mc_cl655_vrp_path_key as gate
+    old = gate.__dict__.get("decide"), gate._walk_cost
+    slow = {None: 2.0}                                           # the shipped walk read 2x D0's: I3 False
+    try:
+        gate.decide = lambda *a: "D2"                            # a timing read that picks D2
+        gate._walk_cost = lambda make, seed, repeats=15: slow.get(make, 1.0)
+        first = gate.run("healthy", 655, worlds=2)
+        gate.decide = lambda *a: "D1_shipped"                    # one that keeps D1
+        gate._walk_cost = lambda make, seed, repeats=15: 1.0     # and I3 True
+        second = gate.run("healthy", 655, worlds=2)
+    finally:
+        if old[0] is None:
+            del gate.decide
+        else:
+            gate.decide = old[0]
+        gate._walk_cost = old[1]
+    assert (first["decision"], second["decision"]) == ("D2", "D1_shipped")
+    assert (first["verdict"]["I3"], second["verdict"]["I3"]) == (False, True)
+    assert first["digest"] == second["digest"]
+
+
+def test_cl859_decide_reads_the_upper_end():
+    """CL-859: D2 only when the upper end of what it is handed sits under CL-655's pre-registered 0.10 (`run` hands
+    the point ratio as (p, p) until the interval rule is ruled, research section 11). TWIN: under the line picks
+    D2. PLANT: an interval that straddles the line keeps D1."""
+    import mc_cl655_vrp_path_key as gate
+    exact = ["D1_shipped", "D2"]
+    assert gate.decide(exact, 0, (-0.04, 0.06)) == "D2"
+    assert gate.decide(exact, 0, (0.05, 0.12)) == "D1_shipped"
+    assert gate.decide(exact, 0, (0.25, 0.40)) == "D1_shipped"
+    assert gate.decide(exact, 1, (-0.04, 0.06)) == "D1_shipped"          # D2 wrong on S8
+    assert gate.decide(["D1_shipped"], 0, (-0.04, 0.06)) == "D1_shipped"
+    assert gate.decide([], 0, (-0.04, 0.06)) == "none exact: drop"
+
+
+def test_cl859_median_interval_order_statistics():
+    """n = 15: the 4th and 12th of the sorted sample (coverage 0.9648, research section 10.1); unsorted input is
+    sorted; n = 30: the 10th and 21st (P(B <= 9) = 0.0214, P(B <= 10) = 0.0494)."""
+    import mc_cl655_vrp_path_key as gate
+    xs = list(range(15))
+    assert gate.median_interval(list(reversed(xs))) == (3, 11)
+    assert gate.median_interval(list(range(30))) == (9, 20)
