@@ -2470,6 +2470,8 @@ FAULT_CLASS: Dict[str, str] = {
     # test's 368 s, that day's fastest) and nothing re-reads it against the
     # durations the suite records (found building CL-909)
     "CL-932": "K04",
+    # rulings brief calls any Seq-shaped token a register row (R33, R35 shown)
+    "CL-933": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

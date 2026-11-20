@@ -2445,7 +2445,7 @@ CLUSTERS = (
     Cluster(
         key="F242-REGISTER-ORDER-STARTABLE-BLOCKER",
         mechanism="the generated build order admits a row to the frontier on its not-blocked literal alone while the same cell's named live rows are still recorded as its blockers, so the generator and its own blocker-order test disagree and a declared cycle is never named",
-        rows=("902", "928"),
+        rows=("902", "928", "933"),
         founded_on=("902",),
         files=("tools/register_order.py", "tests/test_register_order_is_derived.py"),
         tier=2,
