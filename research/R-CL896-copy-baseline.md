@@ -231,3 +231,35 @@ Plants and twins, `tests/test_cl896_copy_baseline.py`: on 20e09eec 8 RED, 2 GREE
 moves on its next run is read against this change first. (2) A planter that writes a file it does not
 list in `Plant.files` is re-based only where it does so itself. (3) A copy of a tree whose live nightly
 has never run seeds nothing and is as blind as before.
+
+## Results of pre-registration 3 (2026-11-20, A8; fix ff02173d committed BEFORE the run; prereg 9b6448c8)
+
+Run 11:26Z to ~15:05Z on the committed fix, `--prereg 9b6448c8`; estate copied from the live tree in 74 s;
+control 3,817.1 s, 1,013 receipts. Two rows appended to `artifacts/aimed_plants/history.jsonl`, each carrying
+`prereg` "9b6448c8".
+
+| Family | Seed | Planted | target / others / control | Verdict |
+|---|---|---|---|---|
+| ARCH.append_only | 20261123 | data/gate/refresh_log.jsonl (watched) | 1 / 0 / 0, target ASKED | **PROVEN** |
+| ARCH.append_only | 20261124 | data/loop_state/fetch_memory.jsonl (watched) | 1 / 0 / 0, target ASKED | **PROVEN** |
+
+**H1'' PASSES on both seeds.** The same planter (6d374dc9) and the same scoring rule that FAILED on both seeds of
+pre-registration 2 (649125e8, a five-store baseline) now flip the target and nothing else, with no family alarm
+on the unplanted control. The harness moved and nothing else did, so the earlier FAIL was the copy's blindness
+(CL-896), as routed.
+
+**C1, measured SEPARATELY, and said so.** The runner records a family's non-GREEN ids and not its GREEN count, so
+run 3's record cannot answer C1. Measured at 15:08-15:09Z on a FRESH copy made by the same fixed
+`make_estate_copy` from the live tree, with the append-only monitor built exactly as `run_arch_light` builds it
+(`C:/t/a8f20/c1_measure.py`, not committed: a scratch reading): **105 GREEN, 2 SKIPPED, 0 RED of 107**
+(`data/governance/session_notices.jsonl` and `data/tester/stage_events.jsonl` SKIPPED, both absent from the live
+baseline, i.e. born since the last live nightly). 105 >= 100: **C1 PASSES**. It is a second copy, minutes later,
+not run 3's control; a reader who needs run 3's own count must re-run with the count recorded (a runner change,
+not made here).
+
+**What is now shown, and what is not.**
+- `ARCH.append_only` is PROVEN as a FAMILY on two seeds: a rewritten history row in a watched store turns its id
+  RED in a copy, and nothing else in the family moves. Under R-CL812-1 this proves the 102-id family's deciding
+  code path, not each store.
+- `H38a.chain` is still VOID: no work order has ever reached REMEDIATION_APPLIED (649125e8 stands).
+- The K-class benchmark has still not run on seeded copies; its next run is the first.
