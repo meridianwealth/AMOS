@@ -620,3 +620,95 @@ and the ask is sent as "the real-data arm only, or hold", with all three rounds 
 
 Still outside the worlds: a symbol reused more than twice, a vendor series restated later, and
 the 3 symbols reused inside one file.
+
+## Step 4h — results of the third pre-registration (446065ae): the plant fires, and S1 to S4 hold in every seed
+
+Gate `scripts/mc_cl917_reused_symbols_v3.py`, committed alone at 54aa1d93 (blob 4c1519b7), after
+its pre-registration at 446065ae and before any run; the blob was the same when it ran. Records
+under the artifacts folder: `mc_cl917_reused_symbols_v3_fixed` and `_v3_fresh`. One thing about
+the gate file, said so it is not found later: its first form imported F199's module at the top
+and the commit route refused it (the route's import check does not carry the research folder);
+the import was moved inside an `init()` before the file was ever committed or run. No world, arm
+or criterion changed. The worlds drew from 500 members, 28 departed and 27 reusing rows, the
+volatility bound 0.0718, as pre-registered.
+
+Mean error, |arm minus truth| in F199's Sharpe, averaged over `ts_momentum` and `ma_cross`, 200
+worlds a seed:
+
+| Seed | AS_IS | A | AB | C | S1 | S2 | S3 | S4 | S5, the plant |
+|---|---|---|---|---|---|---|---|---|---|
+| 91731 | 0.01899 | 0.01927 | 0.00426 | 0.05746 | holds | holds | holds (0 admitted) | holds (800 of 800; 0 false) | **FIRES** |
+| 141131 | 0.02040 | 0.01947 | 0.00426 | 0.05572 | holds | holds | holds | holds (800 of 800; 0 false) | **FIRES** |
+| 2026112031, fresh | 0.02015 | 0.01965 | 0.00433 | 0.05528 | holds | holds | holds | holds (800 of 800; 0 false) | **FIRES** |
+
+**The gate is sound by its own plant, so the criteria are read.** C's error is about three times
+doing nothing's in every seed, which is the order the real cache showed in Step 1. With that:
+
+- **S1 holds.** A and refined B together leave about a fifth of the error of doing nothing
+  (0.0043 against 0.019 to 0.020).
+- **S2 holds, and it shows where the correction comes from.** A ALONE is no better than doing
+  nothing: 0.0193 to 0.0197 against 0.0190 to 0.0204, and in seed 91731 it is slightly worse.
+  Naming the wrong series and dropping the member trades one error for another of the same
+  size. It is restoring the departed company's own series that removes the error. So the two
+  halves are not separable: A without B is not worth building.
+- **S3 and S4 hold exactly.** The date test admitted no old-holder series, in 400 traps a seed
+  and in the same test applied as if the trap member had been removed (not pre-registered,
+  reported: 0). Rule A named 800 of 800 reused symbols and no member that only left.
+- Not pre-registered, reported: the reusing listing fell inside the window in 180 to 211 of 800
+  cases a seed, about a quarter, which is why doing nothing costs 0.02 here and cost 0.05 to 0.09
+  in the first two rounds' worlds.
+
+### Step 4h, the three rounds together
+
+| Round | Statistic | World parameters | Plant | Read? |
+|---|---|---|---|---|
+| 1 (74844775) | buy-and-hold Sharpe | chosen a priori | FAILED, 3 of 3 seeds | no |
+| 2 (d8340be0) | buy-and-hold Sharpe | proportions from data, the rest a priori | FAILED, 3 of 3 | no |
+| 3 (446065ae) | F199's engine, two trend families | drawn from Step 4f's measurements | FIRES, 3 of 3 | yes: S1 to S4 hold, 3 of 3 |
+
+Rounds 1 and 2 stay on the record as they ran. They are not evidence for the recommendation, and
+round 3 is not a re-tuning of them: each round was pre-registered before its gate existed, each
+gate was committed alone before it ran, and the plant was the same sentence in all three.
+
+### Step 4h, what is established and what is not
+
+Established:
+
+- On planted worlds with known truth, built on the estate's own statistic and parameters, the
+  recommendation recovers the truth better than doing nothing and better than A alone, the date
+  test admits no wrong company, and the known-wrong option reads wrong.
+- On the real cache (Step 4b's real-data arm, which reproduces F199's record exactly): the vendor
+  serves 29 of the 36, all 29 pass the date test, and restoring them moves NOW minus PIT by
+  +0.0016 to +0.0157 Sharpe against the 0.10 bar with no H1 reading changed.
+
+**The 7 that stay named gaps:** INFO, LIFE, MI, PCS, SAI, SLE, TE. The vendor answers 404 for
+two and serves no bars for five. Their members leave the average and the companion says so.
+
+**NOT shown, each a stated limit of the ask:**
+
+1. The 3 symbols reused inside one file (NFX, NVLS, WIN): the date rule cannot see them and
+   nothing here corrects them.
+2. A symbol reused more than twice, and a vendor series that is itself restated later.
+3. The delisted suffix is the vendor's stated convention in a tutorial, not in its API
+   reference; a build that asks for it stands on that.
+
+Also outside the worlds: returns are normal draws, and the removal day is uniform in the window.
+
+### Step 4h, the ask
+
+**R-CL917-1, recommended, as stated in Step 3 and unchanged by any round.** In the producer
+(`adaptive_apex/data_vendors/breadth_pit_feed.py`), and with no change to the companion's code:
+
+1. a held series that begins after its ticker's last removal is not the member's: it is moved
+   aside and kept, and the member is a named vendor gap;
+2. the departed company's own series is asked once under the vendor's delisted code and held
+   under the member's name only if it has a bar in the 30 days up to and including the removal
+   day.
+
+The two are one build: round 3 measured that the first without the second gains nothing.
+
+**The reading fixed in advance for the real-data outcome is "confirm as an engineering
+correction of the cache".** It goes to Hussain because it changes an input of the measurement
+behind his CL-58 option (b) ruling, in the direction of a larger survivorship gap (the trend
+families' +0.13 to +0.15 becomes +0.13 to +0.17), and he should see that before the cache
+changes under it.
