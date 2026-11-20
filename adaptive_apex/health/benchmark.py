@@ -2577,6 +2577,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a store with a builder and no schedule: the slot is never filled again after
     # its first build
     "CL-967": "K16",
+    # record_ruling reads only an addendum's first quote: a second part ruled
+    # under the same addendum leaves the cell stale
+    "CL-968": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
