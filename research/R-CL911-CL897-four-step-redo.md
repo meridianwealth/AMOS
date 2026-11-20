@@ -407,3 +407,54 @@ a zero compared count, is a failure; there is no tolerance, because each count i
 forbid. **Scenarios the research covered that the gate must not miss:** a re-add after a removal (Q1), an explicit
 end that works and one that is uncited (Q2, and the first gate's I4), a bounded against an unbounded wait (Q3,
 reported), and a derived view read after its base changed (K1, K3).
+
+## 6. Step 4c — results, against the pre-registration at c1ef3e0f
+
+Run of `scripts/mc_cl911_897_redo.py` as committed at 739a34a8 (alone, after the pre-registration c1ef3e0f),
+2026-11-20, fixed seeds 20261121 + range(20) at 25 worlds each (500 worlds), and the fresh seed 132956016 drawn by
+the run (25 worlds). Artifact `artifacts/mc_cl911_897_redo.json`. **Verdict GREEN on the fixed seeds and on the
+fresh seed: all 13 checks pass.** Nothing was re-tuned; the gate ran once at full size.
+
+| criterion | required | fixed seeds (500 worlds) | fresh seed |
+|---|---|---|---|
+| P1 A1: session poolings admitted / unreferenced admitted / valid refused | 0 / 0 / 0 | 0 / 0 / 0 of 1,508 attempts | 0 / 0 / 0 |
+| P1 plant A5: session poolings admitted | > 0 | 1,508 | > 0 |
+| P2 A2 on the live board's 339 real releases | misreads > 0 | 4 give-backs read as poolings, 0 missed (6 true) | (live, same) |
+| Q1 B1: hands of a pooled cluster, all routes | 0, refusals > 0 | 0; 159 refused as POOLED | 0 |
+| Q1 plant B2: typed hands of a pooled cluster written | > 0 | 156 | 10 |
+| Q2 B5: poolings ended uncited by a non-session process | > 0 | 38 (74 by any unobserved route) | 2 |
+| Q3 (reported) free picks handing nothing | — | 1,231 with a pooling standing, 1,214 of them handed only because of it; 375 with none | — |
+| K1 C7: finished submitted hands printed as work | 0 | 0 of 4,248 readings | 0 |
+| K1 plant C1 | > 0 | 978 | 55 |
+| K2 C7: open joined rows on no line | 0 | 0 of 3,654 | 0 of 193 |
+| K2 plant C6 | > 0 | 3,654 (every one) | 193 |
+| K3 C7 differs from C1 where every joined row is open | 0, compared > 0 | 0 of 3,004 | 0 of 156 |
+| K4 C7: open dispatched hands off every line | 0 | 0 of 58,576 readings | 0 |
+| K5 shipped functions | true | true | true |
+
+### What the results decide, by the pre-registration's own words
+
+- **R-CL911-1 stands as recommended (A1 as built).** Nothing of 4.3 overturns it: A1 refused every session and
+  every unreferenced pooling and admitted every valid one; A5 admitted every session pooling; A2 misread four of
+  the board's real give-backs as poolings. The step-1 reading that A2's strict form would miss F19's first
+  release is not what the pre-registered loose form did: it missed none and read four give-backs wrongly, the same
+  verdict by the other error.
+- **R-CL911-2 stands as recommended (B1 as built, stall stated).** B1 wrote no hand of a pooled cluster over 4,660
+  hands by every route; B2 would have written 156; B5 would have let a non-session process end 38 poolings with no
+  reference. Q3 is the cost Iyer and Druschel named, shown as a mechanism: where nothing was handed while a pooling
+  stood, the pooling alone explained it in 1,214 of 1,231 picks. The worlds pool far more often than the estate
+  does (E weights), so this is not a rate for the estate; it says the stall is real whenever the batch runs down
+  to pooled clusters, and that it lasts until the coordinator acts. It goes to him as the stated limit, with the
+  timeout question.
+- **R-CL897-1 is AMENDED to C7, as recommended.** C1 printed finished submitted hands as work 978 times (the plant,
+  so the step-1 break is the mechanism, not today's board); C7 printed none, hid no open joined row (C6 hid all
+  3,654), equalled C1 in every one of 3,004 readings where every joined row was open, and left no open hand off the
+  lines. C7 is built under CL-952 (logged through the door, vault row cafecaae) through the shipped path, and must
+  pass K1 to K4 there.
+
+**Agreement:** the three legs agree on all three asks. The stores (step 1) broke every option but A1, B1 and C7;
+the A-graded sources (Shapiro et al.; Saltzer and Schroeder; Iyer and Druschel read against B1) support A1's shape
+and single writer and B1's single check point; and the pre-registered simulation confirmed each survivor and every
+plant. They disagree in one place, kept rather than resolved: Iyer and Druschel bound every wait, and B1's is
+bounded only by the coordinator; the simulation shows that stall is real (Q3). Psychological acceptability argues
+against refusing his own typed hand; the measured route he typed is idle since 2026-11-13.
