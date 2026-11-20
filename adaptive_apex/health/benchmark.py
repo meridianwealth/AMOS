@@ -2583,6 +2583,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a derived register's guard runs only as a test the admitting paths never
     # select
     "CL-969": "K05",
+    # failure_learning's data-gate line claims the gate refuses cells;
+    # evaluate/decide read no cell
+    "CL-970": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
