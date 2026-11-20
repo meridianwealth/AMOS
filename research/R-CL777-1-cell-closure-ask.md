@@ -1,0 +1,64 @@
+# R-CL777-1: what to do with a short cell that no sourced rule can fill (the ask, redone in the four steps)
+
+Session A3, worktree wt-A3, 2026-11-20. Cluster F216-RULE-PROGRAMME, row CL-777. This note REDOES the ask that
+`research/R-CL777-rule-programme-wave4.md` carried in its last section. That section was written after the wave's
+results and in one commit with them, so `tools/ask_readiness.py` read it NOT READY, correctly. Each step below is its own
+commit, in order. The five closures of wave 4 (crypto 4h and 8h, fx 15m, 1h and 4h) stand as built and PROVISIONAL while
+this runs, and this note may change the recommendation.
+
+**Four-step: step 1 of 4**
+
+## Step 1: each option broken alone on our stores
+
+The options: **(A)** close the cell with its measured reason and a `reopen_when`; **(B)** leave it owed as RESEARCH;
+**(C)** bench structures with no source until one passes; **(D)** move the cost door or the two-a-cell target;
+**(E)** count the hunted families that already pass the cost door on the cell as its designed rules.
+
+**A census taken for this step** (derived from data: the live cache's four reference series a market, registry as of
+2026-11-20, read shared; positions and costs only, no return of a rule read; record
+`artifacts/rule_programme_wave4_2026-11-20/closure_ask_step1_census.json`). For each closed cell, every family its book
+hunts there (`run_rule_bench.book_for`), at its candidate point: median trades a year, cost Sharpe, mean hold, and phi of
+its end-of-day position with the same candidate on daily bars.
+
+| Cell | Hunted families | Pass the cost door (and 3 trades a year) | Shortest mean hold among those that pass | Pass with a mean hold under one day |
+|---|---|---|---|---|
+| crypto 4h | 14 | 1 (`ma_crossover`, 0.29) | 129.6 bars, 21.6 days | 0 |
+| crypto 8h | 14 | 5 (`ts_momentum` 0.45, `rsi_reversion` 0.49, `ma_cross` 0.73, `ma_crossover` 0.13, `bollinger_squeeze` 0.62) | 14.2 bars, 4.7 days | 0 |
+| fx 15m | 14 | 1 (`log_corridor`, 0.86) | 332.5 bars, 3.5 days | 0 |
+| fx 1h | 14 | 2 (`ma_crossover` 0.51, `log_corridor` 0.14) | 145.1 bars, 6.0 days | 0 |
+| fx 4h | 14 | 8 (`ts_momentum` 0.51, `stretch_reversion` 0.96, `rsi_reversion` 0.44, `breakout` 0.97, `ma_cross` 0.60, `ma_crossover` 0.10, `bollinger_squeeze` 0.59, `divergence` 0.93) | 13.4 bars, 2.2 days | 0 |
+
+Every passing family reads phi under 0.52 with its own candidate on daily bars, which says only that a bar-count rule on
+4h bars is not the same rule on daily bars: its lookback is a different span.
+
+**(A) close, broken.**
+- It breaks as wave 4 WORDED it. The register's reasons say a cell holds no rule that pays; the census reads 17 passing
+  family-cells. What survives is narrower and exact: **no family with a mean hold under one day passes the cost door on
+  any of the five cells (0 of 70), and the shortest passing hold is 2.2 days.** A closure may say that and no more.
+- It breaks if the registered round trip is wrong or moves unseen: `rule_programme.owed`'s own docstring says of a
+  closed cell that *"a person or the nightly reads that, not this"*, and nothing in the tree reads a `reopen_when`
+  (searched `adaptive_apex/`, `scripts/`, `tools/` for `reopen_when`: the register parser, the coverage printer and its tool, the pause table in `rule_library`, and two gates that check the field is present; none compares it with a registry figure).
+  A closure whose reopen fact nobody reads is closed for good in practice.
+- It does not stop any hunt: a closed cell's book still runs (the census families are hunted on these cells today). It
+  stops the owed RESEARCH line only.
+
+**(B) leave owed, broken.** The same RESEARCH lines were printed on 2026-11-06 (addendum 1100), 2026-11-18 (addendum
+1305) and 2026-11-20, the row was handed three times, and three graded passes returned no sourced sub-day structure for
+crypto 4h or 8h or fx 15m or 1h. With CL-777 OPEN its cluster could not close and the row was re-clustered for that
+(81b9739c). It hides nothing and it keeps producing a hand with no new fact in it.
+
+**(C) bench without a source, broken.** The frontier (wave 4 note, gate I7) leaves a sub-day hold 3 to 6 trades a year
+at fx 1h and 4.1 a year for a one-day hold at crypto 4h. The one sourced structure aimed at that window read 1.46 at fx
+1h and 1.26 at fx 4h. A rule shaped to land in a window that narrow is fitted to the door (break-test item 4).
+
+**(D) move the door or the target, broken.** Not engineering's: the register's header says *"A change to a gate, a
+threshold or a bar stays Hussain's, and nothing in this file is one."* Measured, for his information only: at fx 4h
+eight hunted families already pass the door as it stands, so the door is not what keeps that cell empty.
+
+**(E) count the passing hunted families as designed, broken.** It would fill fx 4h (8) and crypto 8h (5) today and
+leave crypto 4h, fx 15m and fx 1h at one or two slow rules each. It breaks on the register's own definition:
+*"An older family that happens to trade at that speed does not count, because the coverage note measured it does so by
+accident of its bar-count settings."* Each of the 17 is a bar-count family whose candidate was set for daily bars; on
+4h bars it is the same rule at a sixth of the lookback, a setting nobody chose or sourced. Declaring them would make the
+coverage table read FULL on rules no one designed for the cell, which is what "designed" was written to prevent. It is
+also a change to what the table counts, and that is not a rule's setting.
