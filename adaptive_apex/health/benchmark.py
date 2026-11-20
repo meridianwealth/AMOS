@@ -2438,6 +2438,8 @@ FAULT_CLASS: Dict[str, str] = {
     # symbol identity: spec symbol and event symbol never compared (found by
     # A4 in the CL-800 build)
     "CL-927": "K05",
+    # register_order's Seq pattern cannot read a one-digit handle (D9, H2, Z3)
+    "CL-928": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
