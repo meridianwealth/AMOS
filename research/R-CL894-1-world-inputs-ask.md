@@ -11,8 +11,6 @@ regime-proposal stage runs on planted series. Is that harness isolation (eng, as
 gate's world part of the check, so that a planted input is a change to the check under R3, which needs its own
 route and ruling? The build's own reasoning is in `research/R-CL894-noop-gate-data-layer.md` (read in full first).
 
-**Four-step: step 1 of 4**
-
 ## 1. Step 1 — each option broken alone, on our own records (2026-11-20)
 
 ### 1.1 The options
@@ -99,3 +97,60 @@ tree (build note, "Route"). F19's refactor has no proof behind it.
    Step 4 needs a plant that does.
 4. Step 2 must read what the literature and our own rulings say about whether a test's FIXTURE (its world and
    inputs) is part of the test's oracle, and whether changing it is a change to the check (R3, ARCH-06 46.3).
+
+## 2. Step 2 — research at each break, graded, quoted (2026-11-20)
+
+**Four-step: step 2 of 4**
+
+**How it was read.** Our own rules were read directly: R3 in `CLAUDE.md`, ARCH-06 46.3 in the vault
+(`01-architecture/S46-probability-and-stress-assessment.md`), and the commits of the two precedents. The outside
+sources were read by one research leg of this session through a fetch tool on 2026-11-20; it reports each quote as
+read in the page's full text unless marked. Grades: A peer-reviewed; B practitioner text by someone selling something
+(named); C anecdote; spec a maintainer documenting its own tool.
+
+### 2.1 Our own rules: what is "the check"?
+
+| Source | Verbatim | What it settles |
+|---|---|---|
+| R3, `CLAUDE.md` (Hussain, 2026-08-11) | "Nothing about the check may be changed to accommodate the build. Not the scenario, not the threshold, not the criterion." and "never taken in the same act as a build." | The check is named by its parts: scenario, threshold, criterion. A world's input is not named; the timing rule is: never in the same act as a build. CL-894's build changed no threshold or criterion, and there was no build of F19 in that act (F19 is pooled, not started) |
+| ARCH-06 46.3, REGISTRATION | "S1 Stressor \| Condition injected, parameterisation, timing distribution" ... "S4 Detection oracle \| How an assessor determines from the run record alone whether S2 occurred" | **Argues the other way, for a scenario:** a registered scenario's injected condition and its parameterisation are FROZEN fields beside its oracle, so for a scenario the inputs are part of what may not change |
+| ARCH-06 46.3, the same | "A registered scenario may not be replaced, re-parameterised or reclassified to make a result more favourable." | The test of a forbidden change is its MOTIVE and effect: "to make a result more favourable". CL-894's plant did turn RED to GREEN; whether that is more favourable or more true is the question |
+| ARCH-06 46.3, REMOVAL (c) | "its oracle reads a field the scenario builder supplies rather than one the system produces, so the verdict measures the harness." | A scenario whose verdict measures the harness is defective. The old gate's verdict on the regime stage measured the harness: what the vendor sent that day, or a lock refusal (step 1, (D)) |
+| Precedent CL-218, commit b56f1720 (F22) | "the L13 no-op gate normalises each version's own source digest (a CHECK repair, its own commit)" | This same gate was repaired before as "a CHECK repair, its own commit", eng, no ruling |
+| Precedent CL-551, commit cc1d7a1f (F118) | "the loop no-op gate's world is re-isolated. GREEN on 246 recorded calls and 36 ledgers" | The gate's world was changed before, in its own act, eng, no ruling, and its counts moved (to 246 / 36) |
+
+**Scope of the precedents.** The gate is an MC harness under `scripts/`; it is not a scenario registered in vault
+`02-scenarios/`, so 46.3 does not govern it by its own words. 46.3 is quoted here because it is the estate's one
+written rule on whether a check's inputs are part of the check, and it says they are, for scenarios.
+
+### 2.2 Outside sources: fixture and oracle
+
+| Grade | Source | Verbatim | What it settles |
+|---|---|---|---|
+| spec (the pytest maintainers) | pytest docs, "About fixtures", docs.pytest.org/en/stable/explanation/fixtures.html | "In testing, a fixture provides a defined, reliable and consistent context for the tests." | A fixture's job is a DEFINED context. The old gate's regime input was not defined (step 1, (D)) |
+| B (Fowler, author and Thoughtworks consultancy; relays Meszaros second-hand) | "TestDouble", martinfowler.com/bliki/TestDouble.html | "Fake objects actually have working implementations, but usually take some shortcut"; "Stubs provide canned answers to calls made during the test," | (P) and (L) are FAKES behind the data layer; (S) is a STUB of the stage. Different doubles |
+| B (Google engineers; the book is sold by O'Reilly) | *Software Engineering at Google*, ch. 13, abseil.io/resources/swe-book/html/ch13.html | "With stubbing, there is no way to ensure the function being stubbed behaves like the real implementation"; "A fake must have its own tests to ensure that it conforms to the API of its corresponding real implementation." | Against (S), measured in step 1 (KeyError 'skipped'). And the duty (P) carries: the planted pair must be tested against the real layer's shape (step 1, P1) |
+| spec (the Jest maintainers) | Jest docs, "Snapshot Testing", jestjs.io/docs/snapshot-testing | "They should be considered part of a test, similar to the value of any other assertion in Jest."; "In this case we can mock the Date.now() method to return a consistent value every time the test is run" | **Both ways.** The stored output is an assertion; and controlling an input to make the run deterministic is presented as making the test deterministic, not as changing the assertion. Our gate compares two versions on one world, so a planted input changes no stored expectation: both arms see it |
+| spec (the Cucumber maintainers) | Gherkin reference, cucumber.io/docs/gherkin/reference/ | "Given steps are used to describe the initial context of the system - the scene of the scenario."; "As a whole, your examples are an executable specification of the system." | **Argues the other way:** in this tradition the Given, the world, is part of the specification |
+| B (Industrial Logic, sells coaching and training) | "Characterization Testing in Nuclear Power and Software", industriallogic.com, 2020-01-28 | "apply known inputs to a process to verify the output against a known result."; "The inputs will exercise all parts of the code" | A characterization test's power is a property of its inputs. Bears on step 1's finding that no plant touches the regime stage |
+| preprint, venue not verified | "Topological Differential Testing", arXiv 2003.00976, section 1 (cites McKeeman second-hand) | "TDT assumes the existence of an appropriate reference corpus" | What a two-version comparison can detect is bounded by its input corpus |
+| NOT USED | Barr et al. 2015 (IEEE TSE, the oracle survey); McKeeman 1998; Meszaros's own pages; Staats et al. 2011; Gulzar et al. 2019 | — | Full text could not be read in this run (PDF not decodable, 403 or 404); left out |
+| C, NOT LEANED ON | Iglesias, "Golden Master" cookbook (personal blog, 2025) | — | Anecdote; agrees with Industrial Logic |
+
+### 2.3 What step 2 changes against step 1
+
+1. **The sources split, and say so.** The xUnit tradition (pytest, Fowler, Jest) separates the world (arrange,
+   setup) from the oracle (assert, verify). The specification tradition (Gherkin) and our own 46.3, for registered
+   scenarios, put the world inside the specification. No source rules on our exact case: a harness comparing two
+   versions on one shared world.
+2. **What does not split:** a two-version comparison detects only what its inputs exercise (Industrial Logic, TDT).
+   So the world decides the gate's POWER even where it is not its criterion. That is why step 1's finding matters:
+   none of the six plants exercises the regime stage.
+3. **Stubbing (S) is argued against by the source that argues most for doubles** (Google ch. 13), and step 1
+   measured the reason: the stub's shape was wrong at once.
+4. **The estate's own precedents** (CL-218, CL-551) treated this gate's world and normalisation as a check repair,
+   eng, in its own act. R3's own words name scenario, threshold and criterion, and the act rule; a world input is
+   not named. 46.3's removal case (c) calls a verdict that "measures the harness" defective, which is what the old
+   gate's regime leg did.
+5. **The literature leaves one duty on (P):** a fake must be tested against the real thing's shape (Google ch. 13),
+   which today is one assertion (`missing == []`).
