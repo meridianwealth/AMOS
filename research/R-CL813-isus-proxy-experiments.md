@@ -108,7 +108,7 @@ series choice CAN move a reading by the F47 tolerance.
 
 ## 6. Step 1 — break each option on our stores: the pre-registration (committed BEFORE any code is written or run)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 This note is the four-step note for R-F57-1, refreshed. The options before
 the sitting are: **(A)** keep scoring on SPY.US in USD (today); **(B)** SPY.US
@@ -320,3 +320,83 @@ broken. Section 9 (step 2, research at each break) and section 10 (step 3,
 the refined options and the recommendation) follow in their own commits. Any
 option that step 3 adds goes back through step 1 on the stores, in its own
 commit, before step 4.
+
+## 9. Step 2 — research at each break (full text only; abstract reads NOT USED)
+
+*2026-11-20. Two delegated research legs (`research-leg`) and one measurement
+on our stores. Every source below was read in FULL TEXT in this run unless
+it is marked otherwise. The abstract-depth citations in
+`research/R-F57-isus-research-proxy.md` (Lo & MacKinlay 1990, Petajisto
+2017) are NOT carried over, and they shape nothing here.*
+
+### 9.1 The break of (C): is the route's transient noise the route's own?
+
+| Grade | Source (read) | Verbatim | For us |
+|---|---|---|---|
+| A- | Engle & Sarkar, "Pricing Exchange Traded Funds", NYU WP S-DRP-02-11 (2002), full text (archive.nyu.edu/bitstream/2451/26827/2/S-DRP-02-11.pdf); published J. Derivatives 13(4) 2006, that text not read | *"For international ETFs ... Premiums and discounts are much larger and more persistent, frequently lasting several days."* *"the uncertainty will be part of the risk in holding the asset ... a one-time risk for each holding period much like the bid-ask spread ... For a buy-and-hold trader, these costs are probably insignificant"*. For EWA, a state-space model *"attributes much of the measured premium to errors in the NAV"* | Premium sd for international funds averages 78 bps a day, day-to-day autocorrelation about 0.30 (US-listed, foreign holdings, 1997-2002: the MIRROR of ISUS). Part of a measured premium is a STALE REFERENCE, not the price. For a buy-and-hold holder the premium is a cost borne once per holding period |
+| A- | Levy & Lieberman, "Overreaction of country ETFs to US market returns", WP 31 Oct 2011, full text (efmaefm.org/0EFMSYMPOSIUM/2012/papers/021.pdf); published JBF 37(5) 2013 | *"any premiums or discounts that existed at the last trading session of the previous trading day are eliminated by a price reversal in the opposite direction"*; *"Such ETFs could be a useful vehicle ... only in the long-run."* | About 80% of the prior day's premium reverses at the next open (coefficient −0.60 to −0.90, 20 US-listed iShares country ETFs 2000-2010, intraday against iNAV). ARGUES THE OTHER WAY on one point: it treats the deviation as real overreaction, not a stale reference |
+| A | Lo, "The Statistics of Sharpe Ratios", FAJ 58(4) 2002, full text | Serial correlation *"can yield Sharpe ratios that are considerably smaller (in the case of positive serial correlation) or larger (in the case of negative serial correlation)"*; *"unless there is significant serial correlation in return series Rt, the robust Sharpe ratio estimator should not be used."* (Lo was then at AlphaSimplex, which sells investment products) | A transient error in a price shows as NEGATIVE lag-1 autocorrelation in that series' own returns. Lo's procedure tests for it before correcting anything |
+
+**The measurement Lo prescribes, on our stores (derived from data, 2,343
+joint days from 2016; NOT pre-registered: run in step 2 after the step-1
+results, and to be pre-registered for step 4):**
+
+| Series | lag-1 autocorr | Ljung-Box(10) (1% critical 23.2) | Own transient sd implied (sqrt(−ac1·var)); 2-se upper |
+|---|---|---|---|
+| ISUS.LSE (route) | −0.017 | **10.3, not significant** | 0.14% / **0.26%** |
+| SPY.US USD | −0.114 | (not run) | 0.40% / 0.47% |
+| SPY.US in GBP | −0.163 | **179.4** | 0.48% / 0.54% |
+| route − SPY GBP (TD) | **−0.489** | 651.8 | — |
+
+**This contradicts E2's attribution, and under R4 clause (a) the
+contradiction IS the finding.** E2' measured a transient component in the
+DIFFERENCE between the route and SPY-in-GBP. Section 6 attributed it to the
+route. Lo's test locates almost none of it in the route's own returns: at the
+2-se upper bound the route carries 0.26%/day. The rest sits in the US-close
+series converted at a GBPUSD fix (SPY GBP's own lag-1 autocorrelation is
+−0.163) and in the London-New York clock. SPY USD's −0.114 also carries
+ordinary market mean-reversion over 2016-2026, so this method bounds noise
+from above and does not measure it exactly. E2's step-1 verdict stays as
+recorded, crossed as written. It is not re-thresholded (R3: nothing about the
+check changes to suit a reading). What changes is what it is evidence OF: E2'
+measured the proxy-route clock mismatch, which is the asynchrony E4 also
+found, not noise that the route alone carries. On the route's own bound
+(0.26%/day, about 0.4 of 0.638), the induced score error at 60 bars would sit
+well under the third-of-SPY-GBP line. That is an ARGUMENT, not a
+measurement, and step 4 pre-registers it as one.
+
+### 9.2 The break of (F)/(G): asynchrony and the held book's co-movement
+
+| Grade | Source (read) | Verbatim | For us |
+|---|---|---|---|
+| A- | Raddant & Kenett, "Interconnectedness in the Global Financial Market", OFR WP 16-09 / arXiv 1704.01028, full text (ar5iv) | *"The correlation of daily returns will naturally under-represent the amount of comovement between the most distant countries"*; *"Significant differences ... arise when the markets are more than three time zones apart."*; *"the correction ... does not fully explain the issue"* | London-New York is five zones apart, beyond its line. Remedies: synchronous pseudo-closes, or aggregation to weekly. No tail measure; 2006-2013 daily and weekly |
+| A (mechanism) | Münnix, Schäfer & Guhr, "Compensating asynchrony effects in the calculation of financial correlations", Physica A / arXiv 0910.2909, full text | *"the correlation coefficient of the synchronous part of the return time series is multiplied by the fractional overlap."* | The mechanism: measured correlation shrinks by the overlap fraction. Intraday TAQ 2007, so applying it to daily closes is ANALOGY (ours, not the paper's) |
+| E | Chakrabarti & Sen, "Copula estimation for nonsynchronous financial data", arXiv 1904.10182, full text bar the last 4% | *"We demonstrate underestimation of the copula parameter"* | True ρ 0.8 estimated at 0.47 previous-tick (intraday simulation). Tail dependence under asynchrony is NOT analysed. A preprint; worth pre-registering, not deciding on |
+| A- | Chicheportiche & Bouchaud, "Non-linear dependences in finance", arXiv 1309.5073, PARTIAL full text (100k of 261k characters) | *"bivariate Gaussian variables are such that τ*UU=0 for any value of ρ<1"* | A tail co-movement is not a fixed function of Pearson, so E4's Pearson gap cannot be read across to the tail measure, or the reverse. Each must be measured, as E4 did |
+| B | P. Burns, R-SIG-Finance post 2008-11-15 and the Portfolio Probe blog 2011-11-21, full text (Burns sells Portfolio Probe portfolio software) | *"weekly seems to get rid of the majority of the asynchrony effect"*; *"correlations appear to be too small ... the diversification of portfolios will look too good."* | Names the consequence for a book in one line: an asynchronous member makes diversification look better than it is |
+
+NOT USED (abstract or snippet only, PDFs unreadable this run): Epps (1979);
+Burns, Engle & Mezrich (1998); Martens & Poon (2001); Longin & Solnik (2001);
+Ang & Chen (2002); Forbes & Rigobon (2002); Petajisto (2017); Lo & MacKinlay
+(1990); Dimson (1979); Scholes & Williams (1977). The source arguing the other
+way, Boyer, Gibson & Loretan (Fed IFDP 597: conditioned correlations differ
+from unconditional ones even when the truth is constant), was abstract-only
+and is NOT USED. Its point, that E4's 10%-quantile co-exceedance is a
+conditioned statistic, is carried as a caveat to step 4 and not as evidence.
+
+**What step 2 settles at the break of (F)/(G):** every full-text source that
+speaks to the point says daily correlation across closes five hours apart is
+biased toward zero. The B source names the book-level consequence
+(diversification flattered). No full-text source measures TAIL correlation
+under asynchrony, so E4's tail gaps (−0.33, −0.18) are our own measurement
+(D) and unconfirmed by literature (E). (G) is supported on the Pearson leg by
+A- sources. Its tail leg rests on our stores alone.
+
+**Agreement (step 2):** the three legs agree that the London close biases the
+route's co-movement with US-close series toward zero: the code (E4's Epps
+signature on four of five members), the literature (A- and B, full text) and
+F47's synthetic gate. They DISAGREE on where E2's transient noise lives. Step
+1 attributed it to the route; Lo's autocorrelation test, run on the same
+stores, places at most 0.26%/day of it there and the rest in the clock and the
+GBPUSD fix. This is the same asynchrony E4 measured, seen from the scoring
+side.
