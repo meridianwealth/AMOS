@@ -2564,6 +2564,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-518's FIXED claim (re-cut on next fetch) and the refetched 15m caches
     # (still positional) disagree
     "CL-963": "K05",
+    # a ruling's unmodelled input is now measured (maker 40.0 bps on this
+    # account) and its re-ask has no row of its own (R-CL803-2, F206)
+    "CL-964": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

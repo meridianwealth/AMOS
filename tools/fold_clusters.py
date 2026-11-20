@@ -1815,7 +1815,7 @@ CLUSTERS = (
     Cluster(
         key="F153-BROKER-BAR-CUTOVER",
         mechanism="a live sub-day decision is still taken on the tester's hourly cycle from EODHD's bars and priced in the judge under a declared delay bound, where R-CL629-1 rules it reads its executing broker's own bars on a scheduler timed by that feed's measured publication lag; so the broker bar readers, the cutover to one scheduler process, the derived bound and the re-judgement under it are unbuilt",
-        rows=("629", "521", "520", "541", "654"),
+        rows=("629", "521", "520", "541", "654", "964"),
         founded_on=("629",),
         files=("adaptive_apex/runtime/bar_scheduler.py", "adaptive_apex/runtime/publication_lag.py", "adaptive_apex/research/fill_convention.py", "scripts/daemon_manager.py", "scripts/t2_live_run.py"),
         tier=2,
