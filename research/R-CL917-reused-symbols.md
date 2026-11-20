@@ -521,3 +521,11 @@ brought to Hussain all the same, for two reasons he should see: it changes an in
 measurement behind his CL-58 option (b) ruling, by up to +0.016 Sharpe in the direction of a
 larger survivorship gap; and its only evidence is the real-data arm, because the planted gate
 failed its own plant in both rounds.
+
+**Agreement:** the code (the cache is joined by ticker alone), the vault (CL-917's row; CL-58
+option (b) rules that departed members are in the average) and the research (a ticker is a
+reassignable label; the vendor marks a reused symbol's earlier holder) agree that a departed
+member must not read another listing's prices, and our own measurement and the contrary source
+agree that the correction is small. They DISAGREE in one place: the planted simulation does not
+support the recommendation, because its gate failed its own plant in both rounds, while the
+real-data measurement does; the ask rests on the real data and says so.
