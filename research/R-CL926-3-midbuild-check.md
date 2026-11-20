@@ -305,3 +305,57 @@ clusters). **At least one build was open for 100% of the window; 5.07 open at on
 ### 4.3 (T30o) a model check every 30 minutes, only while a build is open
 
 - *Break: it equals (T30).* A build is always open, so the condition saves nothing.
+
+## 5. Step 3b — the recommendation, stated before any pre-registration (2026-11-20)
+
+**Recommended: (K). Check every running build every 5 minutes, in code, at no model cost; wake amos-assistant only
+when the code names a stall; never wake it on a timer.**
+
+1. **What runs.** `stall_reader` gains a mid-build reading (not a second reader, step 2.1). A waiter process (the
+   `close_rearm` pattern, an `asyncRewake` hook on amos-assistant's Stop, step 1.8) runs it every **5 minutes**.
+   5 minutes is chosen a priori: it is step 1's sampling step, finer than every threshold read, and a check costs
+   no model call, so a finer step costs only CPU.
+2. **What it reads.** Part (1)'s declared states; each session's transcript activity time (its file's newest event:
+   the truth step 1.4 scored against, free to read); commits; progress rows; claims; the close queue.
+3. **When it wakes the assistant**, each a named signal, and nothing else:
+   - **STALLED**: a session with an open hand, declared RUNNABLE at its last turn's end, whose transcript has been
+     silent for at least **15 minutes**. 15 is chosen a priori: the smallest row of step 1.4's table (silence
+     finds idle at 0.92 recall, 0.86 precision), and half the median time to a first commit (step 1.2). Part (2)
+     re-prompts a RUNNABLE session at its turn's end, so this fires on what part (2) cannot reach: a re-prompt cap
+     reached, a session killed or exited, a misdeclaration.
+   - **LOOP**: part (2) named a session to the assistant (its cap of two reached). Read from part (2)'s record.
+   - **EVENT_PASSED**: a session declared WAITING on a named event that the records show has happened (a claim
+     released, a close finished, a ruling recorded) and the session has not run since.
+   - It **never** wakes for a session declared WAITING on Hussain or WAITING to be cleared.
+4. **What the assistant then does** is unchanged: it reads the signal and messages the session or Hussain by the
+   routing of addendum 1134.
+5. **"Working as it should"** is checked against **pace** only: transcript activity and the declared state. A
+   check of soundness mid-build is NOT recommended: nothing on record or in the sources has a mid-build soundness
+   signal to read (steps 1.3, 1.6 (W), 2.3). The close remains the soundness check.
+
+**Reasons.** The scripted stage is SURE before the model is woken, which is FrugalGPT's condition for a cascade to
+save anything (step 2.2): declared RUNNABLE plus silence, not silence alone (silence alone is 12% stalls, step
+1.4). It extends the ruled reader rather than duplicating it (step 2.1). It pays a model only on a signal, so its
+price does not grow with the check's frequency, and the check can be finer than any affordable model interval.
+
+**Expected daily spend, and its basis.** Per signal, one assistant wake: warm about USD 0.17 to 0.23 by day, cold
+about USD 4.6 at night (step 1.5). How many signals a day is NOT on any record: it depends on how truly sessions
+declare (A14's m) and how often part (2)'s cap is reached, neither measured before parts (1) and (2) run. Step 4
+simulates it over a grid.
+
+**Ceiling, and its basis.** Proposed: **the price of the timer it replaces, (T30), about USD 8.3 a day** (48 warm
+wakes at the 0.172 median short-turn price, step 1.5). Basis: (K) must never cost more than the simplest option
+that does the same job. Past the ceiling in one day, signals are held and handed to the assistant at its next wake
+from any other cause. The ceiling is Hussain's to name; this is a proposal.
+
+**What it changes in CL-692's ruling.** One thing, as A14's (R) did: a third cause that may wake the assistant,
+here a named signal from code rather than a timer.
+
+**Why not the others.** (T15) and (T30) pay a model to read what a script reads (step 1.6). (T60) sits on the
+cache's lifetime and pays the cold price every night (step 1.6). (E) cannot see an absence (step 1.6). (K+S) and
+(T30o) are (T30) always on (step 4.2, 4.3), and their soundness reading has nothing to read against. (d), parts
+(1), (2) and (4) alone, leaves a killed session, a capped loop and a passed event to whoever next looks.
+
+**What step 4 will test, so this can fail:** that (K) costs less than (T30) in every simulated week; that its
+p90 delay to notice a stall is no worse than (T30)'s; that with true declarations it never wakes the assistant for
+a session waiting on Hussain or a clear; and how wrong declarations may be before (K) costs more than (T30).
