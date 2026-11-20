@@ -644,12 +644,16 @@ def vintage_blocks(path, digest: str) -> Optional[dict]:
     return dict(rec["blocks"]) if rec else None
 
 
-def _record_vintage(path, text: str, sidecar: dict) -> None:
+def _record_vintage(path, text: str, sidecar: dict, replaced: Optional[str] = None) -> None:
     """Append this publish's vintage row. Never raises and never stops a
     publish: a fetch must not fail because its record could not be written.
     The row carries the whole digest, EVERY year block (so a later reader can
     locate against it by digest alone), and the change against the previous
-    row of the same file, classified by `series.fingerprint.locate`."""
+    row of the same file, classified by `series.fingerprint.locate`.
+
+    `replaced` (R-F14L-1, PROVISIONAL): the text this publish replaced, for a
+    daily or OHLCV file. When the change restates history, the replaced year
+    blocks are kept (`series.kept_blocks.keep`) and the row names them under `kept`."""
     try:
         from adaptive_apex.governance.locked_append import append_line
         from adaptive_apex.series import fingerprint as _fp
@@ -661,13 +665,24 @@ def _record_vintage(path, text: str, sidecar: dict) -> None:
                 prev = _fp.Fingerprint.from_record(rows[-1])
             except _fp.FingerprintMisuse:
                 prev = None
-        change = _fp.locate_text(prev, text).as_record() if prev else None
+        located = _fp.locate_text(prev, text) if prev else None
+        change = located.as_record() if located else None
+        kept = None
+        if replaced is not None and located is not None and located.history_differs:
+            try:
+                from adaptive_apex.series import kept_blocks as _kb
+                kept = _kb.keep(vintage_path(path).parent, pathlib.Path(path).stem,
+                                replaced, prev, located)
+            except Exception as exc:                   # noqa: BLE001
+                kept = {"refused": f"{type(exc).__name__}: {str(exc)[:120]}"}
         row = {"file": pathlib.Path(path).name, "fetched_on": sidecar.get("fetched_on"),
                "observed_at": sidecar.get("observed_at"),
                "vendor": sidecar.get("vendor"), "field": sidecar.get("field"),
                **new.as_record(),
                "previous_digest": prev.digest if prev else None,
                "change": change}
+        if kept is not None:
+            row["kept"] = kept
         append_line(vintage_path(path), json.dumps(row, ensure_ascii=False))
     except Exception:                                  # noqa: BLE001
         pass
@@ -728,7 +743,16 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     sidecar[_fp.SIDECAR_DIGEST] = fp.digest
     sidecar[_fp.SIDECAR_BLOCKS] = fp.blocks
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    replaced = None
     with pair_lock(path):
+        # R-F14L-1 (PROVISIONAL): the text this publish replaces, read under the
+        # same lock, for a daily or OHLCV file only.
+        from adaptive_apex.series import kept_blocks as _kb
+        if _kb.keepable(path) and pathlib.Path(path).exists():
+            try:
+                replaced = pathlib.Path(path).read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                replaced = None
         # CL-351 (R-CL351-1, self-resolved, PROVISIONAL): "defer", never
         # "in_place" — a rename a reader still holds past the budget leaves
         # the pair committed and pending for the next recovery, so no cache
@@ -745,7 +769,7 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
                           holders=_dr.holders(held[0]) if held else [])
     _TOUCHED[str(path)] = "publish"       # F29: the file this process served from
     _SERVED_SIDECAR[str(path)] = json.dumps(sidecar, indent=indent)  # CL-359: the text written
-    _record_vintage(path, text, sidecar)
+    _record_vintage(path, text, sidecar, replaced=replaced)
     recover_pending()
 
 
