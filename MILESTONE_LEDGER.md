@@ -109143,3 +109143,83 @@ The CL-904 vault row landed at vault 32ebab69 (amos-assistant's blob of CL-901 t
 
 FILES. Fix commit a9d4340b. `adaptive_apex/scenarios/decline_staleness.py`.
 LEFTOVERS: none
+
+## Addendum 1371 — F82 / CL-805 BUILT at c2043837: the IBKR cost preview sizes an order from the venue's own price per share, keeps the quote's prefix, and checks the unit and the size; six stored LSE previews were 100x small, and the register's stated cause was false (2026-11-20)
+
+**What this is.** Cluster F82-NON-US-EQUITY-COST, row CL-805 (register row G38 `CP-PREVIEW-PENCE`),
+dispatched to A14 from batch B-7 (Hussain, 2026-11-19, *"yes"*). It was held at station 3 by the
+build order (F19 ALONE) and released on 2026-11-20 (ledger note 60393503). The research note is
+`research/R-CL805-preview-pence.md`; the gate is `scripts/mc_cl805_preview_pence.py`.
+
+**The gap (R3), measured on the live store 2026-11-19.** `scripts/ibkr_cost_preview.py` turned a
+snapshot price into a size with no unit, no currency and no kind. Six stored LSE previews (five ISUS,
+one SGLN.LSE) were priced by the venue at about a hundredth of the notional asked: price x shares /
+the venue's amount reads 99.71 to 99.84 on each, derived from the rows' own `raw_response`. "USD
+1,000" on ISUS was priced *"10.03 GBP (0.1222 Shares)"* and returned the per-order floor. A `C` or
+`H` price was sized as a live trade and its prefix dropped.
+
+**R4 (a): the register's cause was false.** G38 and `artifacts/ibkr_tier_2026-10-05/measurement.json`
+say `_num()` *"returns None on 'C8308.00' because of the 'C' prefix"*. Run on 2026-11-19:
+`_num('C8308.00')` is 8308.0, and the function is unchanged since 2808bec7. The 2026-10-05 refusal
+was real. A 12-world replay of the shipped `run()` gives that refusal, word for word, in all six
+worlds with a cold first snapshot and in none of the prefixed warm ones. A prefix-only fix would
+have left the refusal the row was filed for.
+
+**BUILT.**
+1. `scripts/ibkr_cost_preview.py`: the size comes from the venue's own what-if at quantity 1 (what
+   one share costs, in money, in the listing's currency), so no unit and no rate is guessed. The
+   notional is in the listing's currency, and each row carries `notional` and `notional_currency`.
+   `notional_usd` is a number only when the venue priced dollars.
+2. The venue's currency is checked against `cost_registry.LISTING_CURRENCY`, and a contradiction
+   refuses before sizing.
+3. The snapshot is read with a pre-flight (`SNAPSHOT_ATTEMPTS` 3, `SNAPSHOT_WAIT_S` 1.0, chosen a
+   priori on IBKR's own words that the first request carries no data). `parse_price` keeps the prefix
+   as the price's kind (`last`, `previous_close`, `halted`), and the raw text and raw row are stored.
+4. The unit `cost_registry.PRICE_UNITS_PER_LISTING_UNIT` declares is compared with the unit the run
+   derives: AGREES, DISAGREES, UNDECLARED with the derived figure, or UNCHECKED. `UNIT_BAND` is 0.5
+   to 2.0 of the declared unit, chosen a priori (units are powers of ten apart); the stored rows sit
+   at 0.9971 to 1.001.
+5. What the venue priced is checked against what was asked. `SIZE_TOLERANCE` is 1% plus the
+   quantity's rounding, chosen a priori; the store's widest price gap is 0.29%. A FAILED row is
+   written with no bps, and the run exits 3.
+6. `scripts/ibkr_quote_spread.py`: each sample carries `last_kind`.
+7. `adaptive_apex/execution/venue_fee_measure.py`: `latest_measurements` keys a non-dollar preview on
+   its asked figure and currency. A dollar row's key is unchanged.
+
+**What the mechanism does that the check does not require.** It removes the cold-snapshot refusal.
+It sizes a listing nobody has declared and writes the unit it derives, so the map can grow from
+data. It stops calling a GBP notional dollars.
+
+**Gate.** `scripts/mc_cl805_preview_pence.py`, 2,000 worlds a seed over the shipped `run()`. It
+PASSes on fixed seeds 805 and 38 and on fresh seeds 20261120 and 7719: every healthy world sized as
+asked, none refused, every wrong declaration and every inconsistent venue named, no false check.
+The three plants FAIL as they must: the old sizing gets 31% of healthy worlds right and refuses 51%;
+with the size check off, 0 of 517 inconsistent venues are named; with the unit check off, 0 of 254
+wrong declarations are.
+
+**Tests.** `tests/test_cl805_preview_pence.py` (new): 21 collected, 21 passed. On the unfixed code at
+c23d68f5: 21 collected, 20 failed, 1 passed (the twin); the plant failed with *"assert 10.0 == 1000.0"*.
+Focused set (`tools/suite_time.py focused --paths ... --run`, before landing): focused: 241 collected, 241 passed.
+
+**Honest limits.** The stub is our reading of the venue: IBKR's doc host returns 403 to a session,
+so what the quantity-1 what-if returns per listing is confirmed only at an authenticated login. The
+first real run records the probe and the raw snapshot on every row. The four constants are chosen a
+priori, enter no schedule and no trading decision, and each carries its basis where it is declared.
+
+RULINGS: none. CL-805's Needs-a-ruling cell reads no, and nothing here was self-resolved as a ruling.
+
+FILES. `scripts/ibkr_cost_preview.py`, `scripts/ibkr_quote_spread.py`,
+`adaptive_apex/execution/venue_fee_measure.py`, `tests/test_cl805_preview_pence.py` (new),
+`scripts/mc_cl805_preview_pence.py` (new), `research/R-CL805-preview-pence.md` (build sections
+appended).
+
+LEARN (drill step 23). The register's diagnosis was written at the moment of a refusal and never
+run: one call to `_num` would have refuted it. R4's form (file and quote) was met; the quote was of
+code nobody had executed. A defect claim that names a function's return value owes the call.
+A second fault was found on the way and logged as CL-897: the start hook kept printing this hand's
+build-order hold after its holder was released.
+
+LEFTOVERS: what the quantity-1 what-if returns per listing, and whether a second snapshot read carries data, are our reading of IBKR's documents and are confirmed only at an authenticated login, where the first real run records both on every row — `LIMIT — needs the operator's login`
+LEFTOVERS: the six stored LSE rows keep a notional_usd that was never ordered, because the store is append-only and their readers take the venue's own amount — `LIMIT — append-only store`
+LEFTOVERS: an fx cross or a spot metal is sized as before when the venue's quantity-1 answer states no amount, and its row says the size is unchecked, because no CASH what-if amount is on record to design a check against — `LIMIT — no measurement on record`
+LEFTOVERS: the start hook and the build-method skill kept printing this hand's build-order hold after F19 was released — `CL-897`
