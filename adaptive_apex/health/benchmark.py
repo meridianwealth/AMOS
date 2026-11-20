@@ -2571,6 +2571,12 @@ FAULT_CLASS: Dict[str, str] = {
     # and flips (2026-09-01); F254 halves the run-start ones at kk_queue and
     # first_pass
     "CL-965": "K05",
+    # a vendor convention change (weekend-stamped FX bars from 2025) reaches every
+    # date-joining reader unguarded
+    "CL-966": "K04",
+    # a store with a builder and no schedule: the slot is never filled again after
+    # its first build
+    "CL-967": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
