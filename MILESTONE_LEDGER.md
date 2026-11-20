@@ -109391,6 +109391,26 @@ the system takes: my plant called the seam with the record unarmed, which is not
 And I edited a decorated function by replacing its `def` line without reading the line above it. A
 function that is replaced or preceded is read with its decorators.
 
+*Dated addition, 2026-11-20, same day (session A5, asked by amos-assistant) — WHY THE NEW JUDGE
+PARAMETER MAY BE EXEMPT, since a check changed to fit a build is what R3 forbids.*
+`tests/test_cl827_judged_replay.py` requires every parameter of `judge_survivor` to be in the replay
+manifest or declared exempt with a reason, so that *"a new judge argument cannot join unrecorded"*.
+385e4066 added `registered_day` and declared it exempt. The check itself was not edited: the
+declaration is the route that check provides, and it is honest only if the exemption is true.
+
+It is true, and it was measured on the source, not argued. Inside `judge_survivor` the name appears in
+three places: the signature, the docstring, and the one call that hands it to `_registration_record`.
+That function writes the registration row and returns it, and the judge does not use the return value.
+No door, no score and no field of the judged row reads the parameter, so a verdict replayed from its
+row cannot move with it. The same reasoning already covers `pool_ids` in the exempt list:
+*"registrations only, no door reads it"*.
+
+Pinned so it stays true: `tests/test_cl99_registration_record.py`
+`test_the_exempt_parameter_reaches_the_seam_and_nothing_else` fails if the name is used anywhere else
+in the judge, or if the judge starts to use the seam's return. A later build that lets a door read the
+run's day must move the parameter into the manifest.
+
+
 
 ## Addendum 1374 — F14 / CL-787 BUILT at 056cc7f1: the vendor SLO COUNTING runs every night (G36 HC-DQ-SLO-WIRE, ratified in addendum 570). One row per complete UTC day and per (vendor, endpoint), from the two stores that record a fetch's two outcomes. No threshold, no alarm, no receipt (session A11, worktree wt-A11, 2026-11-20)
 
