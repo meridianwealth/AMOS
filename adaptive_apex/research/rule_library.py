@@ -143,6 +143,82 @@ def r_abnormal_fall_days(s, i, p, pos):
     return r_abnormal_drop(s, i, {"n": p["n_days"] * per, "k": p["k"], "hold": p["hold_days"] * per}, pos)
 
 
+# ------------------------------------------------------------------- the abnormal rise (wave 4, F216 / CL-777)
+def r_abnormal_rise_days(s, i, p, pos):
+    """The mirror of `r_abnormal_fall_days`: long after a bar whose return sits ABOVE mean + k sd, held `hold_days`.
+    Caporale, Gil-Alana & Plastun (Computational Economics, "Short-term price overreactions: identification,
+    testing, exploitation", read at ABSTRACT depth only): after an overreaction day the counter-movement "does not
+    generate profits in the FOREX" and the "inertia" rule (same direction) is the one reported profitable there.
+    Their k, window and hold are NOT verified from that paper; k 2.0 is the same authors' stated FX value (JES
+    48(1), 2020, "k = 2"), the one-day hold and the 63-day window are `abnormal_fall_fx`'s, chosen a priori.
+    Grade E for our use: no cost was charged and no single-pair long-side figure was read
+    (`research/R-CL777-rule-programme-wave4.md`). Window and hold are in DAYS, as the fall's are."""
+    per = _per_day(p)
+    n, k, hold = p["n_days"] * per, p["k"], p["hold_days"] * per
+    if i < n + hold + 1:
+        return 0
+    for j in range(i, i - hold, -1):
+        rets = [math.log(s[t][1] / s[t - 1][1]) for t in range(j - n, j)]
+        mu = sum(rets) / n
+        sd = math.sqrt(sum((x - mu) ** 2 for x in rets) / n)
+        if sd > 0 and math.log(s[j][1] / s[j - 1][1]) > mu + k * sd:
+            return 1
+    return 0
+
+
+def _stamp_day(stamp) -> str:
+    return str(stamp)[:10]
+
+
+def _next_bar_same_day(stamp, per: int) -> bool:
+    """Whether the bar AFTER this one starts on the same calendar day, by the clock alone (24 hours cut into `per`
+    bars). Read from this bar's own stamp, never from the next row, so the exit is causal."""
+    text = str(stamp)
+    if len(text) < 16:
+        return False
+    minutes = int(text[11:13]) * 60 + int(text[14:16])
+    return minutes + (1440 // per) < 1440
+
+
+def r_abnormal_day_momentum(s, i, p, pos):
+    """Caporale & Plastun (2020, J. Economic Studies 48(1) 211-222, full-text HTML), Strategy 1: "when it becomes
+    clear that the current day is a day with abnormal price change ... a position in the direction of abnormal
+    price change should be opened. This position should then be closed at the end of the day." Long side only (the
+    engine is long or flat). The day is abnormal once its return SO FAR (this bar's close over the previous day's
+    last close) passes the mean plus k sd of the previous `n_days` daily returns; "k = 2" is the paper's. Held
+    while the NEXT bar still starts on the same day, flat over the day's end. The paper charges no cost, tests in
+    sample on five pairs 2008-2018, uses open-to-close returns and does not state its averaging period: 63 days is
+    `abnormal_drop`'s a priori window. A sub-day rule only: on daily bars it can never hold."""
+    per = _per_day(p)
+    if per <= 1:
+        return 0
+    n, k = p["n_days"], p["k"]
+    today = _stamp_day(s[i][0])
+    if not _next_bar_same_day(s[i][0], per):
+        return 0
+    if pos and i and _stamp_day(s[i - 1][0]) == today:
+        return 1                            # entered earlier today
+    # A position carried in from another day (a session gap swallowed that day's last bars) ends here: the
+    # entry test below reads today alone.
+    ends: List[float] = []                  # the last close of each earlier day, newest first
+    day = today
+    for j in range(i - 1, -1, -1):
+        d = _stamp_day(s[j][0])
+        if d != day:
+            ends.append(s[j][1])
+            day = d
+            if len(ends) == n + 1:
+                break
+    if len(ends) < n + 1:
+        return 0
+    rets = [math.log(ends[t] / ends[t + 1]) for t in range(n)]
+    mu = sum(rets) / n
+    sd = math.sqrt(sum((x - mu) ** 2 for x in rets) / n)
+    if sd <= 0:
+        return 0
+    return 1 if math.log(s[i][1] / ends[0]) > mu + k * sd else 0
+
+
 # ---------------------------------------------------------------------------------- the clock window
 def r_clock_window(s, i, p, pos):
     """Long while the bar's stamp hour lies in [start_hour, end_hour), UTC. Quantpedia's Bitcoin window (21:00 to
@@ -409,6 +485,20 @@ CANDIDATES: Dict[str, Rule] = {
         ({"n_days": 63, "k": 2.0, "hold_days": 1}, {"n_days": 63, "k": 1.5, "hold_days": 1}),
         {"n_days": 63, "k": 2.0, "hold_days": 1},
         "short_term_reversal", "stretch", ("crypto",), ("1d", "8h", "4h"), False),
+    # Wave 4 (F216 / CL-777, the pre-registration of that name, `research/R-CL777-rule-programme-wave4.md`): the
+    # two long-side structures three graded passes found for a single currency pair on closes alone. Both grids are
+    # the fall's two k values (2.0 is Caporale & Plastun's stated FX value; 1.5 the admitted crypto form's); every
+    # other setting is the fall's a priori one. Bench order is this order. `abnormal_day_momentum` names no 1d
+    # (it cannot hold over a day's end) and no 15m (a 63-day window is 6,048 bars, longer than the bench's tail).
+    "abnormal_rise_fx": Rule(
+        r_abnormal_rise_days,
+        ({"n_days": 63, "k": 2.0, "hold_days": 1}, {"n_days": 63, "k": 1.5, "hold_days": 1}),
+        {"n_days": 63, "k": 2.0, "hold_days": 1},
+        "momentum", "breakout", ("fx",), ("1d", "8h", "4h"), False),
+    "abnormal_day_momentum": Rule(
+        r_abnormal_day_momentum,
+        ({"n_days": 63, "k": 2.0}, {"n_days": 63, "k": 1.5}), {"n_days": 63, "k": 2.0},
+        "momentum", "breakout", ("fx",), ("8h", "4h", "1h"), False),
 }
 
 #: The rules that entered, each on the cells it was admitted on, which are narrower than the cells it was benched

@@ -272,3 +272,25 @@ candidates:
     reason: "needs a gross Sharpe of 1.37 (33.8 trades a year at the registered 12.4 bps round trip), over 1.0. No re-bench at another k (pre-registered)"
     evidence: "bench abnormal_fall_fx__fx__4h, wave 3"
     reopen_when: "a registered fx round trip under 9 bps"
+
+  # ---- wave 4 (F216 / CL-777, session A3, 2026-11-20): OPEN, pre-registered before any bench run ----
+  # research/R-CL777-rule-programme-wave4.md. The engine is long or flat, so only the long side of each source is
+  # here. No crypto 4h or 8h candidate and no fx 15m one: three graded passes found no sourced structure for them.
+  - id: RP-abnormal-rise-fx
+    structure: "a bar above its 63-day mean plus k sd, held one day, on currencies (inertia after an overreaction)"
+    family: abnormal_rise_fx
+    theme: momentum
+    state: OPEN
+    dated: "2026-11-20"
+    markets: [fx]
+    intervals: ["1d", "8h", "4h"]
+    evidence: "wave 4 pre-registration; abnormal_rise_fx; Caporale, Gil-Alana & Plastun, Computational Economics (abstract only: the inertia rule profitable in FOREX; k, window and hold unverified there). Grade E for our use"
+  - id: RP-abnormal-day-momentum
+    structure: "long once the day's move so far passes its 63-day mean plus k sd, flat at the day's end, on currencies"
+    family: abnormal_day_momentum
+    theme: momentum
+    state: OPEN
+    dated: "2026-11-20"
+    markets: [fx]
+    intervals: ["8h", "4h", "1h"]
+    evidence: "wave 4 pre-registration; abnormal_day_momentum; Caporale & Plastun 2020, J. Economic Studies 48(1), Strategy 1 (full-text HTML; five pairs 2008-2018, in sample, no costs charged; long side 55 to 76 trades in 11 years a pair)"
