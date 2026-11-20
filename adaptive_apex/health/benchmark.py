@@ -2616,6 +2616,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the decline tripwire recorded red promotion after promotion with no
     # owner
     "CL-980": "K12",
+    # the no-op gate writes cp1252 to a pipe while its readers decode UTF-8:
+    # the NOT CAUGHT line (byte 0x97) crashes a reader (found by A3,
+    # R-CL894-1)
+    "CL-981": "K05",
     # handoff_check.open_fault_rows skips a mis-shaped fault row in silence,
     # unlike rulings.misshaped_fault_rows
     "CL-982": "K05",
