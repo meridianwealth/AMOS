@@ -1410,8 +1410,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e470682319aed8478632c3979a8aafecdd592759"~~   # its pin, struck 2026-11-20 by the F199 / CL-905, CL-906 fold below
 #: ~~UNFOLDED_CL_BASELINE = 97~~   # struck 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold below; was: 2026-11-20 by the F199 / CL-905, CL-906 fold (A1, ledger addendum 1376; left since the pin e470682: CL-905, CL-906; arrived: none) MEASURED with tools/ratchet_pin.py at vault dc09be5
 #: ~~UNFOLDED_CL_VAULT = "dc09be57d08eceb00fd2beeda6560b54b8d7c820"~~   # its pin, struck 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold below
-UNFOLDED_CL_BASELINE = 95   # 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold (A11, ledger addenda 1374 and 1378; left since the pin dc09be5: CL-787, CL-811, CL-858; arrived: CL-917) MEASURED with tools/ratchet_pin.py at vault 8f3b16c
-UNFOLDED_CL_VAULT = "8f3b16c1c21de401840992a4b5f2fcc938c71053"
+#: ~~UNFOLDED_CL_BASELINE = 95~~   # struck 2026-11-20 by the F24 / CL-916 fold below; was: 2026-11-20 by the F14 / CL-787, CL-811, CL-858 fold (A11, ledger addenda 1374 and 1378; left since the pin dc09be5: CL-787, CL-811, CL-858; arrived: CL-917) MEASURED with tools/ratchet_pin.py at vault 8f3b16c
+#: ~~UNFOLDED_CL_VAULT = "8f3b16c1c21de401840992a4b5f2fcc938c71053"~~   # its pin, struck 2026-11-20 by the F24 / CL-916 fold below
+UNFOLDED_CL_BASELINE = 98   # 2026-11-20 by the F24 / CL-916 fold (A5, ledger addendum 1373; left since the pin 8f3b16c: CL-916; arrived: CL-918 to CL-921, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 595809c
+UNFOLDED_CL_VAULT = "595809c2adb43a510d5384c158c2f457643e1ab0"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2747,6 +2749,7 @@ FOLDED_CL_IDS = frozenset({
     "787",    # FOLDED_DONE - the vendor SLO counting runs nightly, a count only (F14, 056cc7f1, addendum 1374)
     "811",    # FOLDED_DONE - the cross-asset panel reads the roster the aux feed keeps current (F14, a20cfd60, addendum 1378)
     "858",    # FOLDED_DONE - the point-in-time breadth cache has a producer (F14, a20cfd60, addendum 1378)
+    "916",    # FOLDED_DONE - the journal decorator back on the judge, the registration row dated by the run day (F24, d7b752fa, 385e4066)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

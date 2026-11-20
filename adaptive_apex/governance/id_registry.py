@@ -3116,6 +3116,9 @@ CL_DISPOSITION: dict = {
     "787": FOLDED_DONE,
     "811": FOLDED_DONE,
     "858": FOLDED_DONE,
+    # F24 (2026-11-20, A5): CL-916 the judge's journal decorator is back on judge_survivor and the registration row is
+    # dated by the run's own day (d7b752fa, 385e4066; notes under ledger addendum 1373; vault 595809c2)
+    "916": FOLDED_DONE,
 }
 
 
