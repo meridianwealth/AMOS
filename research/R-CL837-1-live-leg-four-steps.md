@@ -22,7 +22,7 @@ What is not in question: §28.F (a worktree carries no link onto the live
 stores), CL-378 (the live-state tests are kept and run in their own lane), and
 the nightly promotion's whole live lane, which stays under every option.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -115,3 +115,95 @@ Fifteen rows, 2026-10-29 to 2026-11-18. The run logs
 * Does a refusal on such a lane help or harm (D)?
 * Is re-reading at the parent a sound way to attribute a red (B, C, D, G)?
 * Is a whole-suite run at a later point (E, the nightly) the known remedy?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Read on 2026-11-20 by a research leg for this note. Memon 2017, Luo 2014,
+Parry 2021, Gligoric 2015 and Legunsen 2016 were read as whole PDFs. The SWE
+book ch. 23, the Chromium CQ document and Machalica 2019 (arXiv HTML) came
+through a fetch tool that returns extracts: their quotes are verbatim as
+returned, marked (extract), and should be re-read whole before more weight is
+put on them. A quote marked (trunc.) is cut by the tool mid-sentence.
+
+**Two scope limits on every row.** No source studies tests that read LIVE
+production stores; the nearest says so itself (Gligoric 2015, §7: *"At the
+moment, Ekstazi offers no special support for dependencies other than files
+(e.g., databases and web services)."*). None is Python at our scale: the
+corpora are Java open source, Google TAP and Facebook mobile.
+
+### At the breaks of A, C and E: a run before landing, or only after?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | Google TAP team with UMD; peer-reviewed ICSE-SEIP, one company; interest reputation and compute | Memon et al. 2017, "Taming Google-Scale Continuous Testing", static.googleusercontent.com/media/research.google.com/en//pubs/archive/45861.pdf, §I | *"in the best case, a developer who submitted code has to wait for at least one milestone before being notified of test failures."* and *"we have observed unacceptably large delays of up to 9 hours."* | Post-submit batching at one commit a second. The cost of finding late, which is E's break (median 10 h). The authors: *"Our hypotheses are supported by our preliminary data but not yet fully tested."* (§VI) |
+| B | Facebook authors; peer-reviewed ICSE-SEIP 2019, one company; interest reputation | Machalica et al. 2019, "Predictive Test Selection", arxiv.org/html/1810.05286v2, §II-B4 (extract) | *"Less thorough testing at diff- and land-time would cause developers to learn about errors that need to be corrected at a later time, in the extreme case at the stabilization phase."* | Argued, no figure. Bears on A and E |
+| B | Google practitioners; O'Reilly sells the book, Google's interest reputation | Winters, Manshreck, Wright, *Software Engineering at Google*, ch. 23 "Presubmit versus post-submit", abseil.io/resources/swe-book/html/ch23.html (extract) | **Argues the other way:** *"Our general rule of thumb is: only fast, reliable ones."* and *"On post-submit, you can accept longer times and some instability, as long as you have proper mechanisms to deal with it."* | Argued. Its remedy for live backends is hermeticity (F): *"The cleanest option to achieve a presubmit-worthy integration test is with a fully hermetic setup"*. It also says *"this varies by team."* Against C at 360 s, and against any leg if our tests are unreliable |
+
+What this settles: the sources on both sides condition a run before landing on
+the tests being FAST and RELIABLE. Our cost is measured (step 1); our
+reliability is not. The 0 flips in ~735 day-apart readings is the only figure,
+and it is day-apart, not run-to-run (E1 below).
+
+### At the break of D: should a red refuse the landing?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| A | academic (UIUC; NSF and DARPA); its root-cause categories re-measured by Vahabzadeh 2015, Eck 2019 and Lam 2020 (Parry 2021, Table 5), proportions differ | Luo, Hariri, Eloussi, Marinov 2014, FSE, "An Empirical Analysis of Flaky Tests", mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf, §1 and Table 1 | *"flaky tests waste time when they fail even unaffected by the recent changes"*; and, **against dropping a red:** *"Flaky tests should not simply be removed or disabled because they can help uncover bugs in the CUT."* | 201 fix commits, 51 Apache projects |
+| A | academic survey of peer-reviewed work; funded by a Facebook Testing and Verification award (stated p. 1) | Parry, Kapfhammer, Hilton, McMinn 2021, TOSEM, "A Survey of Flaky Tests", o-parry.github.io/papers/2021a.pdf, Table 7 (second-hand from Durieux 2020 and Lam 2019) | *"Projects with restarted builds experienced a slow down of their pull request merging process of 11 times compared to projects without."* and *"Of the 3,871 distinct builds sampled from Microsoft's distributed build system, 26% failed due to flakiness."* | Travis open source; Microsoft CloudBuild. The cost of BLOCKING on reds that are not the change's |
+| A | same | same, §4.1.3 (second-hand from Rahman & Rigby 2018) | **Argues the other way:** *"These results suggest that ignoring test failures, even if they are flaky, can lead to a higher incidence of crashes"* | Firefox, correlational. Against a leg whose reds are only read |
+| B | Google (as above) | Memon 2017, §I | *"it is impossible to weed out all flaky tests"* | 5.5M test targets, one month of 2016 |
+| B | Google book (as above) | SWE-book ch. 23 "Flaky tests" (extract) | *"it's expensive for engineers to be blocked on presubmit by failures arising from instability or flakiness"* (trunc.) | Argued |
+
+What this settles: A-grade evidence on both sides. Blocking on reds a change
+did not cause is measured as costly (11x, 26%); reading reds and ignoring them
+is measured as harmful (crashes) and argued as wasteful of what the test can
+find. Neither measures a live-store lane. D's break (a refusal on stores the
+builder does not own) is the first; B's risk is the second.
+
+### At the label of B, C, D and G: is a re-reading at the parent sound?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| C | the Chromium project's specification of its own tool, no measurement | Chromium CQ, "What exactly does the CQ run?", chromium.googlesource.com/chromium/src/+/main/docs/infra/cq.md (extract) | *"If the retry fails, then the fail is ignored, as it's assumed that the test is broken/flaky on tip of tree."*; and, the other way, *"Attempting to retry the failing test in isolation often produces different behavior."* | The nearest precedent to B's label. No misattribution rate |
+| A | Parry 2021 (as above) | Parry 2021, §4.1.1 and Table 7 (second-hand from Lam et al. ISSRE 2020) | **Argues the other way:** *"Of 107 tests identified as flaky by repeatedly executing whole test suites, only the flakiness of 50 could be reproduced by repeatedly executing them in isolation."* | 26 Java modules. A pass at the parent may be the flake passing |
+| A | Parry 2021 (as above) | same, §5.1.2 (Kowalczyk et al., Apple) | a version is *"a series of test runs where the source code, program data, configuration, and any other artifact that may be expected to affect test outcomes, remains unchanged."* | Under it, a parent re-reading against a store that moved is not the same version. The mechanism of B's mislabel |
+| B | Google (as above) | Memon 2017, §IV-A | *"Any of the N changelists between the P and F may have caused the breakage"* | Batched attribution after landing (E) is ambiguous; the paper finds the culprit certain for 77% of edge targets |
+| E | none: our own proposal | a with-patch and without-patch reading against a store that moves between the two | none found | E2 below |
+
+### At the break between B and G: one hop, or the closure with non-code files?
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| A | academic (UIUC), the authors' own tool; replicated by Legunsen et al. 2016 (64-68% of RetestAll over 985 revisions) and adopted by Apache CXF | Gligoric, Eloussi, Marinov 2015, ISSTA, "Practical Regression Test Selection with Dynamic File Dependencies", users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf, §1 and §2 | *"RTS is safe if it guarantees that the subset of selected tests includes all tests whose behavior may be affected by the changes."* and *"when tests depend not only on the code under test but also on external files [17, 43], collecting only the classes is not safe, and hence Ekstazi uses files as dependencies."* | 615 revisions, 32 Java projects. A manifest change that moves a test's lane is such a file: f132 at 117b3378 is this case. Safety has *"no formal proof"* (§3) |
+| B | academic (UIUC, UT Dallas); Google Faculty awards acknowledged; one peer-reviewed study, its ground truth Ekstazi | Legunsen et al. 2016, FSE, "An Extensive Study of Static Regression Test Selection in Modern Software Evolution", mir.cs.illinois.edu/~marinov/publications/LegunsenETAL16StaticRTS.pdf, §1 and §4.2.2 | the safe static baseline *"selects to re-run any test class that transitively depends on any changed class in the dependency graph."*; and *"any RTS technique can be simply made faster by not selecting to run some tests, but then it risks missing regressions."* | 22 Java projects. A one-hop selection, which is our focused set, was studied by no source found |
+| B | Google (as above) | Memon 2017, §IV-A | *"most of our non-flaky edge test targets have MinDists between 5 and 10."* | The tests that broke sat 5 to 10 edges from the change, not 1. A Bazel edge is not a Python import, so the figure does not carry; the direction does |
+| B | Google (as above) | same, §IV-A | **Argues the other way (cost):** *"we could save 42% and 55% resources if we executed only test targets within MinDist=10 and MinDist=6, respectively. We also note that for this simulation we did not miss a single breakage or fix."* | One month, one simulation. A depth cap was cheaper with no miss there |
+| A | Parry 2021 (as above) | Table 7 (second-hand from Lam et al. ISSTA 2020) | *"Across the developer-written test suites of 11 Java modules, 23% of previously passing order-dependent tests failed after applying test prioritization, 24% after applying test selection and 5% after parallelizing tests."* | Any SUBSET run (B, D, G) can itself produce reds the whole lane does not |
+
+### The combined shape: a subset before, the whole after
+
+| Grade | What the author sells, or their interest | Source | Finding, verbatim | Scope |
+|---|---|---|---|---|
+| B | Facebook (as above) | Machalica 2019, §II-B4 and §III-A (extract) | *"Note that any faulty change that makes it into the master branch will be detected in the stabilization stage."* and *"our approximation needs not be conservative, in a sense that it may miss some of the impacted tests, yet it can still be applied in diff- and land-time testing."* | The shape every option but C keeps: our nightly whole lane is the stabilization run. Its 95% and 99.9% figures are for a learned selector and do not carry |
+| B | Google book (as above) | SWE-book ch. 23 (extract) | *"You can accept some loss of coverage on presubmit, but that means you need to catch any issues that slip by on post-submit"* | Its 95%+ figure is said "Empirically" with no data, and is not used here |
+
+**NOT USED:**
+* Micco 2016, Google Testing Blog, "Flaky Tests at Google and How We Mitigate Them": fetched twice, the article body did not render. Its figures are not given here.
+* Luo 2014's footnote figure from Micco (4.56% of TAP failures flaky): a personal communication, not a measurement; not used.
+* Rothermel & Harrold 1996, TSE: the PDF returned 403; not read.
+* Nanda et al. 2011, ICST, "Regression testing in the presence of non-code changes": abstract-only read, NOT USED.
+
+### What step 2 gives step 3, by option
+
+* **A:** argued against by both sides (late finding, Memon §I; Machalica §II-B4). No source defends finding a red only after it lands when it could be found before at ~90 s.
+* **B:** the one-hop set is a selection no source studies; the safe baseline is the transitive closure with files (Gligoric, A; Legunsen, B). Our own record shows the miss (f132).
+* **C:** against the cost rule ("only fast, reliable ones"); at 360 s on every landing it is not fast.
+* **D:** blocking on reds a change did not cause is measured costly (Parry, A). Our live lane reads stores a builder does not own, and the label is unmeasured (E2). No source supports a refusal on such a lane.
+* **E:** the late finding is costly and its attribution ambiguous (Memon, B).
+* **F:** the only remedy the SWE book offers for live backends, but CL-378 is ruled and the cost_coverage red was a live-content mismatch a fixture would hide. Not a source question.
+* **G:** the closure with non-code files is the safe selection (Gligoric, A); a subset run can itself redden (Parry, A); cost is the contrary (Memon's depth cap, B).
+
+**Worth pre-registering (E):**
+* **E1:** the run-to-run flake rate of the 137 live-state ids on an unchanged commit. Every source's advice is conditioned on "reliable".
+* **E2:** the misattribution rate of the parent re-reading when a store moves between the two readings.
+* **E3:** on our own history, the reds the focused set misses and the closure with the manifest catches, and at what cost.
