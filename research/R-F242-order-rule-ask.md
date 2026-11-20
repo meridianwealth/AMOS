@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F242-REGISTER-ORDER-ST
 
 **Nothing is changed by this note.** `tools/register_order.py` `ready` and `blockers_of`, and every register cell, stay as they are until he rules.
 
-**Four-step: step 3 of 4**
+All four steps are on the record, each in its own commit (2026-11-20); the order is given under the results.
 
 ## The question
 
@@ -244,3 +244,62 @@ No gate code exists when this is committed. `scripts/mc_f242_order_rule.py` is c
 2. Equal weights for a missed blocker and a false hold are a choice. A missed blocker sends a session to work that cannot finish; a false hold delays work that could start. Nothing on the stores prices them.
 3. m and q come from 32 cells, and q from zero events. The crossing K6 reports is the honest summary: it says how common real blockers in not-blocked cells must be before A is the better rule.
 4. The gate proves which rule orders rows better in drawn worlds. It cannot show that sessions will type the token, nor that the 40 cells that move on adoption move to a better place on the real register; that rests on step 1's five cells.
+
+## Step 4 results against the pre-registration at 8e66c64f
+
+**Order on the record.** Step 1 at d989206e and, for option D, 1220a651; step 2 at 27b34850; step 3 with the recommendation at 1c6ebc1a; the pre-registration at 8e66c64f; the gate alone at 8741d14f (blob 6035a462), unrun when committed and not edited since; this commit carries the records and these results. Nothing in `tools/register_order.py` or the register is changed.
+
+**Simulation, `scripts/mc_f242_order_rule.py`.** GREEN, 6 of 6, on fixed seeds 20261120 and 902 and on fresh seed 447371 (drawn from the operating system at the run). Records `artifacts/f242_order_rule/gate_seed20261120.json`, `gate_seed902.json`, `gate_seed447371.json`. Every figure below is pooled over 2,000 registers; the three seeds are given in that order.
+
+| Criterion | Result | The figures |
+|---|---|---|
+| K1 | holds | D's false holds among not-blocked cells with no token: 0 in all 8 worlds, on all 3 seeds |
+| K2 | holds | registers where the order test fails, stores' world, nobody typing the token: T 1,294 / 1,295 / 1,319; A 123 / 100 / 100; D 14 / 7 / 19 |
+| K3, the deciding one | holds | harm under D 4,892 / 4,950 / 4,890 against A 11,365 / 11,300 / 11,422 |
+| K4 | holds | D's missed blockers with the token used 9 times in 10: 277 / 277 / 306, against 2,600 / 2,717 / 2,639 with it never used |
+| K5 | holds | of the first five positions, rows that really block nothing: D 1.06 / 1.05 / 1.06; T 1.50 / 1.50 / 1.50; A 1.59 / 1.60 / 1.58 |
+| K6, the gate's power | holds | D below A where real blockers in not-blocked cells are absent or at 3 in 32; A below D at 16 in 32 (A 7,664 / 7,881 / 7,860 against D 16,230 / 16,165 / 16,184) |
+
+The crossing K6 reports is at 16 in 32, the last point of the sweep; at 8 in 32 D is still below A (9,298 against 10,126 on the first seed). My prediction was 8 or 16 in 32. So A becomes the better rule only when between a quarter and a half of not-blocked cells hide a real blocker. On the stores it is 0 of 32.
+
+**Plants, on both fixed seeds, each RED on its own criterion.** `d_reads_prose`: K1 red (and K3, K4, K5, K6, not required). `no_token`: K4 red, the other five green. `a_is_d`: K3 and K6 red (and K5). No plant read GREEN.
+
+**Reported, gating nothing, as pre-registered.** With a missed blocker counted twice: D 7,492 against A 11,453 (first seed). With a false hold counted twice: D 7,184 against A 22,642. With the token used half the time: D's harm 3,541 against A's 11,365. D is below A under each.
+
+**A FINDING THE PRE-REGISTRATION DID NOT ASK FOR, and it cuts against D.** T was the baseline and no criterion compared its harm with D's. The records show it:
+
+| Stores' world, first seed | Harm | Missed blockers | False holds | Order test fails (of 2,000) |
+|---|---|---|---|---|
+| T, today | 2,992 | 700 | 2,292 | 1,294 |
+| D, token never used | 4,892 | 2,600 | 2,292 | 14 |
+| D, token used half the time | 3,541 | 1,249 | 2,292 | 20 |
+| D, token used 9 times in 10 | 2,569 | 277 | 2,292 | 24 |
+| A | 11,365 | 88 | 11,277 | 123 |
+
+Today's rule has LOWER harm than D unless most real blockers carry the token. The reason is in the planner: T never holds a not-blocked row, but it still counts every named row for "unblock first", so a blocker written in prose is usually ordered ahead of the row it blocks. T treats a name as a soft preference. Where no not-blocked cell hides a real blocker (the stores' own rate, 0 of 32) T and D tie exactly: 2,349 each on the first seed.
+
+What T pays for that is the defect this row logs: its own order test fails on about 65 registers in 100 in these worlds, and mentions take more of the head (1.50 against 1.06).
+
+This comparison was not pre-registered, so it is reported as an observation and does not gate. It is stated here because leaving it out would make D look better than the records show.
+
+**What it means for the choice, in plain terms.**
+
+- A is the worst rule of the three on every figure but missed blockers. Not recommended.
+- D is the pre-registered recommendation and met every criterion. It makes the order test true by construction and stops prose steering the head of the order. Its price is 40 Order cells moving on adoption, and real blockers in not-blocked cells being missed unless typed with the token.
+- A third route exists that this ask did not test and cannot take: keep today's ordering and change the ORDER TEST so it checks only rows that are actually held. On the simulation's harm figure that route would score as T does. It moves 0 Order cells. But it changes a check, and by this estate's rule a check is changed only through its own route with its own evidence, never in the same act as a build (R3; §46.3). It also leaves the five mentioned rows at positions 1 to 5. If Hussain wants it weighed, it is a separate ask with its own four steps.
+
+**The recommendation after the results: D, as pre-registered, with the finding above stated beside it.** The decision rule fixed before the run says all six green presents D as recommended, and I hold to it. My own weighing, labelled as mine: on the stores no not-blocked cell hides a real blocker, so D and today tie on harm there, and D alone fixes the two things step 1 measured on the real register, the test one word from red and a tier 3 row standing fifth on a comparison. If Hussain puts more weight on the simulated harm at the pessimistic rate than on those two, the third route is the one to open, and A is not.
+
+**Agreement:** the store leg (5 of 5 live edges are mentions, and they set positions 1 to 5), the research leg (every tool read takes a blocker from a typed field; inferring one from text is moderate at best) and the simulation leg (D below A on every criterion, on three seeds) agree that A is wrong and that prose should not bind. **Where they disagree:** the simulation says today's soft reading of prose protects real blockers better than D does when nobody types the token, which neither the stores (no such blocker exists there) nor the research (no source measures it) can confirm or deny; and the research's other-way source says hand-typed links go missing, which is exactly the condition under which the simulation favours today over D.
+
+**Measured on this tree / derived from data:** step 1's tables, from vault `05-build/open-items.md` at f08e0ea and 3afcd77, records `artifacts/f242_order_rule/step1_run1.json` to `step1_run3.json`.
+
+**Limits, carried from the pre-registration.** The worlds are mine; the weights are a choice; the rates come from 32 cells and one of them from zero events; the gate cannot show that sessions will type a token.
+
+## The ask, R-CL902-2
+
+Which rule does the register's order generator apply to a `Blocked on` cell that opens with a not-blocked literal and names a live row?
+
+- **D (recommended).** The literal wins; a blocker in any cell can be declared with `BLOCKED-BY:`. 40 of 46 Order cells move once; L32 and X17 lose "frees 1" at the sitting.
+- **A.** A named live row holds, whatever the literal says. 0 cells move; 5 rows are held on mentions.
+- **Neither.** Today stands, with a declared cycle now named (89ef7ccc). The order test stays one appended word from red. The third route above can then be opened as its own ask.
