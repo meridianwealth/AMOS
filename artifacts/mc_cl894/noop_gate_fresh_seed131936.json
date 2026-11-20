@@ -1,0 +1,66 @@
+{
+ "baseline": {
+  "calls_compared": 226,
+  "digest": "88576c39eeface5c",
+  "hermetic": true,
+  "identical": true,
+  "outputs_compared": 58,
+  "paths_reached": {
+   "cell: JUDGED": 4,
+   "cell: PILOT RAN": 4,
+   "cell: SPAWNED": 4,
+   "cell: cost abstain (R6)": 0,
+   "cell: frozen": 0,
+   "cell: infeasible window": 16,
+   "cell: judged": 4,
+   "cell: pilot": 0,
+   "cell: screen COMPUTED": 4,
+   "cell: screen absent": 0,
+   "cell: seeded (continuous)": 0,
+   "cell: toll gate": 24,
+   "cell: trips cap": 0,
+   "prologue: bar floor": 0,
+   "prologue: identity mismatch": 0,
+   "prologue: no data": 0,
+   "prologue: no labels": 0,
+   "prologue: stale series": 8,
+   "prologue: vendor blocked": 0
+  },
+  "plant": null,
+  "seed": 131936,
+  "shape_after": {
+   "except_handlers": 98,
+   "exits": 159,
+   "functions": 62,
+   "mark_calls": 19,
+   "try_blocks": 96
+  },
+  "shape_before": {
+   "except_handlers": 98,
+   "exits": 159,
+   "functions": 62,
+   "mark_calls": 19,
+   "try_blocks": 96
+  },
+  "tracked_inputs_read": [
+   "artifacts/breadth_series_raw.csv",
+   "artifacts/etf_volume_raw.csv",
+   "artifacts/leader_prices_raw.csv",
+   "artifacts/onchain_series_raw.csv",
+   "config/family_conventions.yaml",
+   "config/family_fixes.json"
+  ],
+  "why": []
+ },
+ "invariants": {
+  "I1_I2_I3_no_op": true,
+  "I4_shape_preserved": true,
+  "I5_hermetic": true
+ },
+ "plants": {},
+ "plants_caught": 0,
+ "plants_run": 0,
+ "seed": 131936,
+ "target": "scripts/loop_background.py",
+ "verdict": "GREEN: the extraction is a no-op on 226 recorded calls and 58 ledgers; 0 of 0 plants RAN and were caught"
+}

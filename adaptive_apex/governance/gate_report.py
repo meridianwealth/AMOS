@@ -1960,6 +1960,11 @@ NON_RECORD_SITES = {
             "the sandboxed world under root: the loop's source copy and its config inputs",
         '(root / "config" / "hunt_config.yaml").write_text(':
             "the sandboxed world under root: the loop's source copy and its config inputs",
+        # CL-894 (F239, session A3, 2026-11-20): plant_data_cache's two writes
+        'path.write_bytes(text.encode("utf-8"))':
+            "the sandboxed world under root: a planted daily cache CSV under <world>/data/cache (plant_data_cache, CL-894)",
+        'path.with_suffix(".provenance.json").write_bytes(':
+            "the sandboxed world under root: the planted CSV's sidecar under <world>/data/cache (plant_data_cache, CL-894)",
     },
     'mc_tier_floor.py': {
         'json.dump(out, fh, indent=1, sort_keys=True)':

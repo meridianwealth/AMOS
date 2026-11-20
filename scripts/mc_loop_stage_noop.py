@@ -142,6 +142,7 @@ import argparse
 import ast
 import hashlib
 import importlib.util
+import ipaddress
 import json
 import math
 import os
@@ -430,6 +431,65 @@ def _trace_disarm() -> List[str]:
     return sorted(set(_TRACE["reads"]))
 
 
+#: CL-894 (F239, session A3, 2026-11-20): I5's NETWORK half. The write fence
+#: sees writes and the estate trace sees opens; neither sees a socket. From
+#: 2026-11-16 (F32 / CL-733, 36fc351c) the sweep-end regime-proposal stage read
+#: `market_data` under its own import, so in a tree without the live cache each
+#: drive FETCHED ten series from the vendor: only the publish that followed was
+#: refused, and the row read it as a lock leak with no caller named. A reach
+#: for any address that is not loopback is now REFUSED before a packet leaves
+#: (the shape of `governance/suite_net_guard.py`, which arms once per process
+#: and cannot be disarmed, so it is not reused here) and RECORDED by host, and
+#: `hermetic_leaks` reads one as RED even when both versions make it alike: a
+#: vendor answer is an input no world holds. Armed by state, like the trace.
+_NET: Dict[str, Any] = {"installed": False, "armed": False, "hosts": []}
+
+
+def _net_local(host: Any) -> bool:
+    if isinstance(host, bytes):
+        host = host.decode("ascii", "replace")
+    if host in (None, "", "localhost"):
+        return True
+    try:
+        return ipaddress.ip_address(str(host).split("%")[0]).is_loopback
+    except ValueError:
+        return False
+
+
+def _net_hook(event: str, args) -> None:
+    if not _NET["armed"]:
+        return
+    host = None
+    if event in ("socket.connect", "socket.sendto") and len(args) >= 2:
+        addr = args[1]
+        if isinstance(addr, (str, bytes)):                 # an AF_UNIX path
+            return
+        host = addr[0] if isinstance(addr, tuple) and addr else repr(addr)
+    elif event == "socket.getaddrinfo" and args:
+        host = args[0]
+    else:
+        return
+    if _net_local(host):
+        return
+    if isinstance(host, bytes):
+        host = host.decode("ascii", "replace")
+    _NET["hosts"].append(str(host))
+    raise PermissionError(f"mc_loop_stage_noop: the network is outside the "
+                          f"world (I5 HERMETIC, CL-894): {host!r}")
+
+
+def _net_arm() -> None:
+    if not _NET["installed"]:
+        sys.addaudithook(_net_hook)
+        _NET["installed"] = True
+    _NET.update(armed=True, hosts=[])
+
+
+def _net_disarm() -> List[str]:
+    _NET["armed"] = False
+    return sorted(set(_NET["hosts"]))
+
+
 _TRACKED: Dict[str, Any] = {}
 
 
@@ -505,7 +565,60 @@ def build_world(root: pathlib.Path, seed: int) -> Dict[str, Any]:
                     "min_capture_toll_multiple": 1.0,
                     "max_trips_per_year": 400,
                     "reask_min_new_bars": 21}), encoding="utf-8")
+    plant_data_cache(root, seed)
     return {"root": root, "seed": seed, "universe": universe}
+
+
+#: The moment the planted pairs say they were observed: `RUN_ON` at noon UTC,
+#: the same pinned moment `drive` gives the loop's record clock. A constant,
+#: so two worlds of one seed are byte-identical.
+PLANT_OBSERVED_AT = f"{RUN_ON}T12:00:00+00:00"
+
+
+def plant_data_cache(root: pathlib.Path, seed: int) -> List[str]:
+    """CL-894: the world's own `data/cache`, holding the series the loop reads
+    through the DATA LAYER rather than through its pinned `get_bars`.
+
+    Today that is the regime-proposal sweep's universe, taken from the loop's
+    own source of it (`scripts.regime_loop.PAIRS`, the name `main` imports),
+    never a list kept here: an instrument added there is planted with it, and
+    a reader of anything not planted is a cache MISS, which `drive` turns into
+    a refused, named network reach and never a fetch. Each pair is written in
+    the layer's published shape (`market_data.get_daily`'s sidecar keys, the
+    completeness declaration and F29's content identity) by plain writes, CSV
+    first: `_publish` would also append a vintage row stamped with the wall
+    clock, and a planted input must not differ between two worlds."""
+    from adaptive_apex.data_vendors import market_data as md
+    from adaptive_apex.research import regime_proposals as rpx
+    from adaptive_apex.series import fingerprint as fp_
+    from scripts.regime_loop import PAIRS
+    cache = root / "data" / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    planted = []
+    for inst in sorted(set(PAIRS.values())):
+        sym = rpx.vendor_symbol(inst)
+        series = series_for(sym, seed)
+        text = "date,value\n" + "\n".join(f"{d},{v}" for d, v in series)
+        sidecar = {
+            "symbol": sym, "vendor": "EODHD", "field": md.default_field(sym),
+            "interval": "1d", "fetched_on": RUN_ON, "bars": len(series),
+            "first": series[0][0], "last": series[-1][0],
+            "note": "synthetic world (mc_loop_stage_noop, CL-894): planted, "
+                    "never fetched",
+        }
+        sidecar.update(md._completeness_sidecar(
+            series, symbol=sym, interval="1d",
+            observed_at=PLANT_OBSERVED_AT, source="eodhd"))
+        fp = fp_.fingerprint_text(text)
+        sidecar[fp_.SIDECAR_ALGO] = fp_.ALGO
+        sidecar[fp_.SIDECAR_DIGEST] = fp.digest
+        sidecar[fp_.SIDECAR_BLOCKS] = fp.blocks
+        path = cache / (sym.replace("/", "-").replace(".", "_") + "_daily.csv")
+        path.write_bytes(text.encode("utf-8"))
+        path.with_suffix(".provenance.json").write_bytes(
+            json.dumps(sidecar, indent=2, sort_keys=True).encode("utf-8"))
+        planted.append(sym)
+    return planted
 
 
 def series_for(symbol: str, seed: int) -> List[Tuple[str, float]]:
@@ -747,6 +860,23 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         return {"due": False}
 
     _af.refresh_due, _kref.refresh_due = _aux_refresh, _ref_refresh
+    # CL-894 (F239, session A3, 2026-11-20): THE DATA LAYER IS RE-POINTED, NOT
+    # ONE MORE CALLER PINNED. The two pins above and `mod.get_bars` each close
+    # one caller; the third (the regime-proposal sweep, F32 / CL-733) arrived
+    # the day CL-551 landed and read `market_data` under its own import. The
+    # layer's cache folder is one module constant every reader resolves at
+    # call time (`get_daily`, `get_bars`, `fetch_memory`, `split_records`,
+    # `trusted_series`, and the loop's own `_md.CACHE` exists-checks, which no
+    # open-hook sees), so re-pointing it puts every present and future caller
+    # in the world, where `plant_data_cache` wrote what the loop reads. The
+    # stage is NOT stubbed: its real code runs on planted series and its
+    # record is one of the compared ledgers. A series the world lacks falls
+    # through to the vendor, which the tripwire refuses and names.
+    from adaptive_apex.data_vendors import market_data as _md894
+    _cache_saved = _md894.CACHE
+    _md894.CACHE = root / "data" / "cache"
+    _net_arm()
+    network: List[str] = []
     # F118 / CL-551: a temporary folder the loop makes (pit_replay's) lands
     # inside the world, named from a sequence seeded identically for both
     # versions, so neither its place nor its name differs between them.
@@ -774,6 +904,8 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         calls.append(f"RAISED {type(exc).__name__}: {str(exc)[:160]}")
     finally:
         _af.refresh_due, _kref.refresh_due = _pinned
+        network = _net_disarm()
+        _md894.CACHE = _cache_saved
         _tempfile.tempdir, _tempfile._name_sequence = _tmp_saved
         reads = _trace_disarm()
         fence = write_fence.disarm()
@@ -815,6 +947,7 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     calls[:] = [_normalise(c.encode("utf-8"), root).decode("utf-8") for c in calls]
     hermetic = {"refused": sorted({p for _, p in fence.get("refused", [])}),
                 "unmediated": list(fence.get("unmediated", [])),
+                "network": network,
                 "estate_reads": [r for r in reads if r not in tracked],
                 "tracked_reads": [r for r in reads if r in tracked]}
     return {"state": state, "calls": calls, "outputs": outputs,
@@ -1045,6 +1178,25 @@ def compare(before: Dict[str, Any], after: Dict[str, Any]) -> List[str]:
     return why
 
 
+def hermetic_leaks(mode: str, tag: str, h: Dict[str, Any]) -> List[str]:
+    """I5's RED lines for one drive: a refused write, an unmediated child, an
+    untracked estate read, and (CL-894) a reach for the network."""
+    leaks = []
+    for path in h["refused"]:
+        leaks.append(f"I5 HERMETIC: [{mode}] {tag} wrote outside "
+                     f"its world (refused): {path}")
+    for argv_ in h["unmediated"]:
+        leaks.append(f"I5 HERMETIC: [{mode}] {tag} ran an "
+                     f"unmediated child: {argv_}")
+    for path in h["estate_reads"]:
+        leaks.append(f"I5 HERMETIC: [{mode}] {tag} read the "
+                     f"live estate: {path}")
+    for host in h.get("network", []):
+        leaks.append(f"I5 HERMETIC: [{mode}] {tag} reached for the "
+                     f"network (refused): {host}")
+    return leaks
+
+
 def run_one(plant: Optional[str], seed: int) -> Dict[str, Any]:
     """One BEFORE/AFTER comparison, optionally with a plant in the AFTER."""
     src_b, src_a = head_source(), working_source()
@@ -1094,15 +1246,7 @@ def run_one(plant: Optional[str], seed: int) -> Dict[str, Any]:
                     trace["bodies"][f"{mode}:{k}"] = v
                 tag = "before" if trace is tb else "after"
                 h = got["hermetic"]
-                for path in h["refused"]:
-                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} wrote outside "
-                                 f"its world (refused): {path}")
-                for argv_ in h["unmediated"]:
-                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} ran an "
-                                 f"unmediated child: {argv_}")
-                for path in h["estate_reads"]:
-                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} read the "
-                                 f"live estate: {path}")
+                leaks.extend(hermetic_leaks(mode, tag, h))
                 for path in h["tracked_reads"]:
                     tracked_in.add(os.path.relpath(path, os.path.normcase(
                         os.path.realpath(str(REPO)))).replace(os.sep, "/"))
@@ -1161,7 +1305,8 @@ def main() -> int:
         w for w in base["why"] if w.startswith("I4")]
     report["invariants"]["I5_hermetic"] = base["hermetic"]
     print(f"I5 HERMETIC: {'HOLDS' if base['hermetic'] else 'BROKEN'} — no write "
-          f"outside the world, no unmediated child, no untracked estate read; "
+          f"outside the world, no unmediated child, no untracked estate read, "
+          f"no reach for the network; "
           f"tracked inputs read from the tree (named, versioned): "
           + (", ".join(base["tracked_inputs_read"]) or "none"))
     print(f"BASELINE  HEAD vs working tree: "
