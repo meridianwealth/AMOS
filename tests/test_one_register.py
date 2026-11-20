@@ -1404,8 +1404,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5f2711efd4e27703b60263e5286ce2abf9272f54"~~   # its pin, struck 2026-11-20 by the F24 / CL-898 fold below
 #: ~~UNFOLDED_CL_BASELINE = 94~~   # struck 2026-11-20 by the F72 / CL-904 fold below; was: 2026-11-20 by the F24 / CL-898 fold (A5, ledger addendum 1373; left since the pin 5f2711e: CL-898, arrived: none) MEASURED with tools/ratchet_pin.py at vault 3c4ad4f
 #: ~~UNFOLDED_CL_VAULT = "3c4ad4f55a6116d2c092ecea5714b110505f33f9"~~   # its pin, struck 2026-11-20 by the F72 fold below
-UNFOLDED_CL_BASELINE = 97   # 2026-11-20 by the F72 / CL-904 fold (A12, ledger addendum 1370; left since the pin 3c4ad4f: CL-904; arrived: CL-910, CL-911, CL-912, CL-913) MEASURED with tools/ratchet_pin.py at vault 5c7d9f4
-UNFOLDED_CL_VAULT = "5c7d9f4b9fe8a0232b2938500af90c742757c4bd"
+#: ~~UNFOLDED_CL_BASELINE = 97~~   # struck 2026-11-20 by the F206 / CL-901 fold below; was: 2026-11-20 by the F72 / CL-904 fold (A12, ledger addendum 1370; left since the pin 3c4ad4f: CL-904; arrived: CL-910, CL-911, CL-912, CL-913) MEASURED with tools/ratchet_pin.py at vault 5c7d9f4
+#: ~~UNFOLDED_CL_VAULT = "5c7d9f4b9fe8a0232b2938500af90c742757c4bd"~~   # its pin, struck 2026-11-20 by the F206 fold below
+UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F206 / CL-901 fold (A7, ledger addendum 1372; left since the pin 5c7d9f4: CL-901; arrived: CL-914, CL-915, CL-916) MEASURED with tools/ratchet_pin.py at vault e470682
+UNFOLDED_CL_VAULT = "e470682319aed8478632c3979a8aafecdd592759"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2735,6 +2737,7 @@ FOLDED_CL_IDS = frozenset({
     "892",    # FOLDED_DONE - the trading headline leaves a voided leg out from its ruling day (F168, 66ac093e, addendum 1362)
     "898",    # FOLDED_DONE - a gate's proof run keeps its artifact's measured block (F24, 5a180b34, addendum 1373)
     "904",    # FOLDED_DONE - the scenario declines re-read against the execution record, harvest NIL (F72, a9d4340b, addendum 1370)
+    "901",    # FOLDED_DONE - the Kraken adapter refuses an unknown order type, a LIMIT carries its price (F206, 4b25b213, addendum 1372)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

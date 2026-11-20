@@ -3101,6 +3101,9 @@ CL_DISPOSITION: dict = {
     # F72 (2026-11-20, A12): CL-904 the scenario declines re-read against runtime/execution_record.py, harvest
     # NIL (a9d4340b; ledger addendum 1370; vault 7efb1019)
     "904": FOLDED_DONE,
+    # F206 (2026-11-20, A7): CL-901 the Kraken adapter refuses an order type it does not send, and a
+    # LIMIT carries its price or is refused (4b25b213; ledger addendum 1372; vault ebefb656)
+    "901": FOLDED_DONE,
 }
 
 
