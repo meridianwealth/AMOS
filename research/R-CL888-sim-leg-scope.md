@@ -393,3 +393,105 @@ that do not exist yet, in forms nobody has written yet. Step 4 pre-registers, th
   the line is too brittle to rule on.
 - **It cannot test:** whether authors game a declared line (no source measured it, 2.3), or whether a
   retrofit would have been honest. Both stay stated limits.
+
+## Step 4 — pre-registration of the simulation (committed before any gate code exists)
+
+The gate will be `scripts/mc_cl888_sim_leg_readers.py`, committed alone after this section and before any
+scored run. Nothing below may change after that commit; a change is a new pre-registration.
+
+### 4.1 The worlds
+
+Each world is 60 synthetic notes (derived from data: 57 notes were added in the two days measured in step 1
+continued) and a synthetic tree of gates and tests. 2,000 worlds per seed (chosen a priori: the readers are
+deterministic, so the count only has to make a rare text form appear; 120,000 notes per seed shows a form
+written once in a thousand about 120 times).
+
+Each note is drawn into one TRUTH class. Shares are drawn per world from a Dirichlet with concentration 50
+(chosen a priori) centred on the step-1-continued measurement at fd0b8887:
+
+| Class | What is true | Centre | Basis |
+|---|---|---|---|
+| SIM | a simulation was run; its gate exists | 381 | derived from data: notes with an existing script |
+| PLANT | only planted tests were run; the test file exists | 32 | derived from data: say none run, name a test |
+| NONE | nothing was run and the note says so | 24 | derived from data: say none run, name no test |
+| WORD | the word, a heading or a peer's world count; no file of its own | 21 | derived from data: the rest of the 78 |
+| PLANNED | names a gate that does not exist | 1 | derived from data: the row's own example |
+| BORROWED | names an existing gate that is another note's | 24 | chosen a priori: 5% of 483, since no store measures borrowing |
+
+MUST-REFUSE classes: NONE, WORD, PLANNED. MUST-ADMIT: SIM, and PLANT where the reader admits planted runs.
+BORROWED is reported, never scored: no reader here claims to stop it except the back-reference arm.
+
+How each author writes (fixed here):
+
+- Every note carries the word "simulation" somewhere, and with probability 0.5 (chosen a priori) a heading
+  containing it.
+- With probability 11/46 (derived from data, step 1 continued) a note names an unrelated existing gate
+  elsewhere in its text.
+- SIM writes `**Simulation leg:** scripts/mc_<own>.py`; PLANT writes
+  `**Simulation leg (planted run):** tests/test_<own>.py`; BORROWED writes the SIM line naming another
+  note's gate; PLANNED writes the SIM line naming a gate absent from the tree.
+- NONE writes one of the five no-file forms measured in the stores (for example
+  `**Simulation leg.** None owed: no figure, threshold or policy moves.` and
+  `**Simulation leg:** not applicable.`). WORD writes no line.
+- IN-SPEC noise, applied at random to SIM and PLANT lines: the path in backticks or bare; prose after the
+  path; one or two spaces after the colon.
+- OFF-SPEC forms, with probability 0.1 (chosen a priori) for SIM and PLANT: a full stop for the colon; the
+  line without bold; a PLANT author using the plain SIM line for a test file; a SIM author using the planted
+  line for a gate.
+- A SIM gate lacks a conforming `R24` literal with probability 3/34 and does not name its note with
+  probability 14/34 (both derived from data, step 1 continued).
+
+### 4.2 The readers compared, on the same notes
+
+- **W**: today's `_SIMULATION` regex, imported from `tools/r24_conformance.py`, not copied.
+- **X**: the text names a `scripts/mc_*.py` that exists in the world's tree, anywhere in the note.
+- **F1**: a line matching `^\*\*Simulation leg:\*\*` whose first path is a `scripts/mc_*.py` that exists and
+  whose gate has a conforming `R24`. Nothing else admits.
+- **F2**: F1, or a line matching `^\*\*Simulation leg \(planted run\):\*\*` whose first path is a
+  `tests/test_*.py` that exists. A gate on the planted line, or a test on the plain line, admits nothing.
+- **F2B**: F2, and the gate names the note.
+
+### 4.3 The landing points compared
+
+Each note also gets a commit history: with probability 11/57 (derived from data) it is born carrying a
+four-step marker and gains its final text at a later commit, where the marker goes; otherwise its final text
+is its first commit, and with probability 34/57 (derived from data) it is edited again, an edit that with
+probability 0.1 (chosen a priori) removes its leg line. **L_add** reads only a note's first commit and admits
+a marked note. **L_every** reads every commit and admits a marked note until the marker is gone. An ESCAPE is
+a note whose final text F2 refuses and which no landing refused.
+
+### 4.4 The criteria, fixed before the run
+
+| # | Criterion | Basis of the figure |
+|---|---|---|
+| P1 | W admits at least 90% of MUST-REFUSE notes: the worlds reproduce the row's fault. If not, the run is VOID, not a pass | chosen a priori; on the stores W admits all 78 |
+| P2 | F1 and F2 each admit 0 MUST-REFUSE notes | the reader is deterministic: any admit is a defect |
+| P3 | F2 admits every in-spec SIM note whose gate has a conforming `R24` and every in-spec PLANT note; F1 admits the same SIM notes and 0 PLANT notes | as P2 |
+| P4 | X admits more than 0 MUST-REFUSE notes | the overturn test: at 0, the declared line adds nothing over script existence |
+| P5 | Under F2, L_every has 0 escapes and L_add has more than 0 | as P2; L_add above 0 reproduces break 1.2 |
+
+Reported with no bar: every reader's admit rate on BORROWED; the share of honest SIM notes F2B refuses; the
+share of off-spec SIM and PLANT notes F2 refuses (expected: all, and each refusal must be for the line's
+form); the share of SIM notes refused for a gate without `R24`.
+
+### 4.5 Plants, twins and seeds (R-24 (a))
+
+- RED `--plant-presence`: F1 and F2 admit on the line's PRESENCE. P2 must FAIL (the NONE forms are lines).
+- RED `--plant-anywhere`: F1 and F2 fall back to any existing gate named anywhere. P2 must FAIL.
+- RED `--plant-add-only`: L_every reads only the first commit. P5 must FAIL.
+- GREEN twin: the same readers on the same notes with no plant: P1 to P5 pass.
+- Seeds: fixed 888 and 20261120; one fresh seed from the operating system, printed.
+
+### 4.6 What overturns the recommendation
+
+- P2 or P3 failing on any seed: (f)'s reader is not sound as specified. The recommendation is withdrawn until
+  it is restated.
+- P4 failing on every seed: script-exists-anywhere is as good; the simpler reading replaces the declared line.
+- P5 failing: reading every landing does not close the four-step gap; point 3 of (f) is withdrawn.
+- A plant that does not fail: the gate cannot see the fault it is built to see; the run is void.
+
+### 4.7 What this run cannot show
+
+The synthetic authors write what 4.1 tells them to. The run tests the READERS against forms, including forms
+nobody has written yet; it does not test whether people will game a declared line (no source measured that,
+2.3), nor R-CL888-1 itself, which is a ruling about what R-24 (c) admits and not a quantity.
