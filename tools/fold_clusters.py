@@ -114,7 +114,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "775"),
+        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "775", "977"),
         founded_on=("25", "26", "27", "28", "29"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "979"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2004,7 +2004,7 @@ CLUSTERS = (
     Cluster(
         key="F176-MULTI-INSTRUMENT-LANE",
         mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
-        rows=("697", "759", "765", "829", "838"),
+        rows=("697", "759", "765", "829", "838", "976"),
         founded_on=("697",),
         files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py", "adaptive_apex/research/premium_stage.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
@@ -2076,7 +2076,7 @@ CLUSTERS = (
     Cluster(
         key="F184-FORWARD-EXPECTATION-BASIS",
         mechanism="which backtest figure (judge same-bar, paper-engine replay, walk-forward, full-history, or a combination) sets a pass's creation bar and T1's forward expectation and stop-out",
-        rows=("722",),
+        rows=("722", "978"),
         founded_on=("722",),
         files=("adaptive_apex/testing/forward_judge.py", "scripts/loop_background.py", "adaptive_apex/research/pit_replay.py"),
         tier=2,

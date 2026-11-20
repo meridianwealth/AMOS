@@ -2601,6 +2601,21 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruled forecast-ordering A/B (905f4bc5 decision 7) that no code
     # implements
     "CL-975": "K09",
+    # a fold's selection reads a turnover whose data postdates the fold's
+    # training end
+    "CL-976": "K11",
+    # the look counter (no new look) and the expectation (reads the
+    # re-computed figure) disagree on whether a re-read is a look
+    "CL-977": "K05",
+    # the expectation's walk_forward (= dev) and the door's measured
+    # walk-forward reading disagree
+    "CL-978": "K05",
+    # an FX decision price dated at 17:00 New York carries the 00:00 UTC value
+    # of the same date
+    "CL-979": "K11",
+    # the decline tripwire recorded red promotion after promotion with no
+    # owner
+    "CL-980": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
