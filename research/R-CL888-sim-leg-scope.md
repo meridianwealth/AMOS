@@ -2,7 +2,7 @@
 
 Session A6, worktree wt-A6, 2026-11-20. Research only: nothing is built and no bar moves until Hussain rules.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The defect, with its file and its quote (R4's form)
 
@@ -157,3 +157,128 @@ Every option breaks. Three breaks are common to all of them and are what steps 2
    reader change settles that; a ruling does.
 2. A file's existence is neither a run nor this note's run.
 3. The four-step notes land their legs by edit, where no landing check looks.
+
+## Step 2 — sources fetched and quoted at each break
+
+A no-shell research leg fetched the sources (SHELL USED: no). Its quotes came through an extraction tool, so I
+downloaded each text again in this session and matched every quote below against the raw bytes by script. A
+source whose raw text I could not download is listed and **NOT USED**, whatever the leg read.
+
+### 2.1 Sources, graded
+
+| Grade | Source | Read depth | Bears on |
+|---|---|---|---|
+| A | Morris, White & Crowther (2019), Using simulation studies to evaluate statistical methods, Stat Med 38(11):2074-2102 (Europe PMC full-text XML, PMC6492164) | full text; quotes matched on the raw XML | what a simulation is: break 1, options (d), (e) |
+| A | Jia & Harman (2011), An Analysis and Survey of the Development of Mutation Testing, IEEE TSE 37(5):649-678 (course-hosted copy) | sections I to part of IX; quotes matched | what a plant test establishes: option (d) |
+| A | Goldacre et al. (2019), COMPare, Trials 20:118 (PMC6375128). One cohort, not replicated here; the authors declare interests | full text to the Discussion; quotes matched | a declared commitment against a dated artifact: break 2, options (d), (e) |
+| A | Turner, Shamseer, Altman, Schulz & Moher (2012), Does use of the CONSORT Statement impact the completeness of reporting, Systematic Reviews 1:60 (PMC3564748) | full text; quotes matched | **argues the other way**: a form-level rule has some effect |
+| A | Heesen, Bright & Zucker (2019), Vindicating methodological triangulation, Synthese 196:3067-3081 (author-hosted copy). A formal model, not a measurement | full text; quotes matched | **argues the other way** on a uniform leg: break 1 |
+| A | Nosek, Ebersole, DeHaven & Mellor (2018), The preregistration revolution, PNAS 115(11):2600-2606. Read as the July 2017 manuscript; wording may differ from print | full manuscript; quotes matched | a leg written after the decision: option (c) |
+| A | Campbell (1979), Assessing the impact of planned social change; read as the 2011 JMDE reprint of the 1976 paper. Argued from cases, not measured | section read whole; quote matched | every reader here is an indicator: all options |
+| B | Kaplow (2003), Transition Policy: A Conceptual Framework, NBER Working Paper 9596. Not peer-reviewed; the author sells nothing; it restates his 1986 Harvard Law Review analysis | two windows of the full text; quotes matched | **argues the other way** on forward-only: options (a), (b) |
+
+Not used:
+
+- Lawlor, Tilling & Davey Smith (2016), Triangulation in aetiological epidemiology, IJE 45(6). The leg read it; my download met a CAPTCHA, so no quote is checked. NOT USED.
+- Kaplow (1992), Rules versus Standards, 42 Duke L.J. 557. The leg read the first half; my download was refused (403). NOT USED here. (CL-322 already carries it, read at abstract depth.)
+- Kerr (1998), HARKing. Abstract-only (repository restricted). NOT USED.
+- Munafo & Davey Smith (2018), Robust research needs many lines of evidence, Nature. Abstract-only (paywall). NOT USED.
+- Rubin (2022), The Costs of HARKing. Abstract-only (blocked). NOT USED. It was sought as a source arguing the other way on option (c).
+
+### 2.2 Break 1: does a note with no moving figure owe a simulation, and what is one?
+
+Morris et al., section 1:
+
+> "Simulation studies are computer experiments that involve creating data by pseudo-random sampling."
+
+> "“Monte Carlo simulation” means statistical techniques that use pseudo-random sampling, and has many uses that are not simulation studies."
+
+and section 3.4: *"Note that one important role of simulation is to verify that code is correct."*
+
+Jia & Harman, section I:
+
+> "Mutation Testing is a fault-based testing technique which provides a testing criterion called the “mutation adequacy score”. The mutation adequacy score can be used to measure the effectiveness of a test set in terms of its ability to detect faults."
+
+Heesen et al., section 3, on when triangulating adds nothing:
+
+> "Obviously the triangulator is not doing as well as the first purist. So if we know that asking people to report their own income is The One True Method there is no reason to use methodological triangulation."
+
+and section 4: *"it does not show that science would be better off if all scientists were triangulators"*.
+
+**Finding.** A planted test and a simulation are two kinds of evidence. A plant shows that a CHECK catches a
+seeded fault; a simulation shows how a design behaves across generated conditions with the truth known. On
+Morris's definition a deterministic plant test is not a simulation. Neither source says one may stand in for
+the other. Heesen is the source that argues the other way from R-24 (c) as ruled: the formal case for
+triangulation is not a case for requiring it everywhere.
+
+**Scope.** Morris is a biostatistics tutorial; Jia & Harman is software testing; Heesen is a voting model with
+stipulated assumptions. None studied engineering research notes. Heesen bears on CL-322's ruling, which this
+ask does not re-open; it is recorded, not used to excuse a note.
+
+### 2.3 Break 2: a named file is neither a run nor this note's run
+
+Goldacre et al., abstract:
+
+> "All five journals were listed as endorsing CONSORT, but all exhibited extensive breaches of this guidance, and most rejected correction letters documenting shortcomings."
+
+Their method compared each report with *"a registry entry dated before trial commencement"*. Results: *"365
+novel outcomes were reported without declaration in total, a mean of 5.4 per trial."*
+
+Turner et al., conclusion, **the other way**:
+
+> "The results of this review suggest that journal endorsement of CONSORT may benefit the completeness of reporting of RCTs they publish."
+
+with its own limit: *"None of the included evaluations utilized an experimental design"*.
+
+Campbell:
+
+> "The more any quantitative social indicator is used for social decision-making, the more subject it will be to corruption pressures and the more apt it will be to distort and corrupt the social processes it is intended to monitor."
+
+**Finding.** A declared commitment sat beside extensive breaches, and the breaches were seen only by
+comparing each report with a dated artifact that existed BEFORE the work. A form-level rule still has some
+effect (Turner), though the evidence is observational. Campbell's law does not choose between readers: a
+file-existence line and a run row are indicators too, and each can be met in form.
+
+**Scope.** Clinical trials in five high-impact journals; COMPare shows that an artifact check DETECTS, not
+that it changes behaviour. No source measured whether a file-existence check resists gaming better than a
+word check. None was found.
+
+### 2.4 Break on option (c): a simulation written after the decision
+
+Nosek et al.:
+
+> "In postdiction, the data are already known and the postdiction is generated to explain why they occurred."
+
+and, the other way, in the same paper: *"Generating postdictions is vital for discovery of possibilities not
+yet considered."*
+
+**Finding.** An analysis made with the outcome known is postdiction, not a test. It may still be worth
+having, labelled as what it is. **Scope.** Hypothesis tests on data. A retrofit simulation makes new data, so
+the circularity is not exact; what carries over is that its author picks the generating mechanism knowing the
+decision already taken.
+
+### 2.5 Break on options (a) and (b): forward-only or every note
+
+Kaplow 2003, **the other way** from forward-only, section V.A.3:
+
+> "the prospect of government transition mitigation creates an externality in private actors’ decisionmaking that would not otherwise exist. This suggests that, with regard to the efficiency of private actors’ behavior, no relief tends to be optimal"
+
+and section VII: *"when the externality is preexisting ... retroactive application tends to be the efficient
+transition policy"*. Grandfathering is defined there as *"exempting pre-enactment investments from reforms"*.
+
+**Finding.** Kaplow argues against exempting the past: relief removes the reason to anticipate a tighter
+rule, and where the fault pre-existed its discovery the new reading should reach back. **Scope.** An efficiency
+argument about private actors and government reform, by his own statement *"largely ignoring problems of
+implementation"*. It supports RE-COUNTING the old notes under the new reading. It says nothing for
+manufacturing a late simulation, which is a different act (2.4).
+
+### 2.6 What the full texts change against step 1
+
+- Option (d) cannot quietly admit a planted test as "a simulation". If a plant is to stand as the leg, the
+  record must call it a plant, as its own kind of leg. That is a ruling on what R-24 (c)'s third leg IS.
+- Option (c) as a retrofit of simulations is postdiction for the 55 notes that ran none. A dated, labelled
+  pointer to what a note already ran is not.
+- Kaplow argues against plain forward-only (a): the old notes should at least be re-counted and named under
+  the new reading, which the measurement script already does.
+- For (d) and (e) the property the sources prize is an artifact that pre-dates the claim. File existence at
+  HEAD does not show that; the commit order of the file and the note does.
