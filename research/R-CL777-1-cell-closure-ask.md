@@ -62,3 +62,33 @@ accident of its bar-count settings."* Each of the 17 is a bar-count family whose
 4h bars it is the same rule at a sixth of the lookback, a setting nobody chose or sourced. Declaring them would make the
 coverage table read FULL on rules no one designed for the cell, which is what "designed" was written to prevent. It is
 also a change to what the table counts, and that is not a rule's setting.
+
+## Step 2: the sources, fetched and quoted from full text
+
+Read in full on 2026-11-20, each at its own file or page. A source reached at abstract depth only is listed last and is
+NOT USED for this ask.
+
+| Source | Access | Quoted | Bears on |
+|---|---|---|---|
+| The ruling, R-CL577-1, ledger addendum 1091, as carried in `config/rule_programme.yaml`'s header | full text, our record | *"i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added"* | (C): a rule with no source is not "well, researched" |
+| The register's own rule, `config/rule_programme.yaml` header | full text, our record | *"A change to a gate, a threshold or a bar stays Hussain's, and nothing in this file is one."* | (D) |
+| The register's definition of designed, same header | full text, our record | *"An older family that happens to trade at that speed does not count, because the coverage note measured it does so by accident of its bar-count settings."* | (E) |
+| The precedent, `closed_cells`, crypto 15m and 1h, dated 2026-11-06 (addendum 1100) | full text, our record | *"At the registered 180 bps round trip a day-length hold cannot pay."* and *"reopen_when: a venue or tier whose registered crypto round trip is under 40 bps"* | (A): the form a closure takes |
+| The reader, `adaptive_apex/research/rule_programme.py` `owed` docstring | full text, our code | *"A closed cell owes nothing until the fact named in its `reopen_when` is true, and a person or the nightly reads that, not this."* | (A): who reads the reopen fact |
+| The cost door's own basis, `adaptive_apex/research/rule_bench.py` | full text, our code | *"R-CL577-2, PROVISIONAL. The largest annual gross Sharpe a rule may need just to pay for its own turnover. CHOSEN A PRIORI"* | (A): every closure stands on a door that is itself provisional |
+| The target's own basis, `research/R-CL577-rule-programme.md` | full text, our note | *"the target of two designed rules a cell. A coverage target, gating nothing."* (R-CL577-3) | (B): what a short cell costs |
+| Against closing: addendum 1305's LEFTOVERS line, `MILESTONE_LEDGER.md` | full text, our record | *"seven cells stay short of the target, each named by `tools/rule_programme.py owed`"* | (B): the prior practice was to leave them owed and visible |
+| Caporale & Plastun 2020, J. Economic Studies 48(1) 211-222 | full-text HTML | *"This position should then be closed at the end of the day."* and the method *"does not incorporate transaction costs (spread, fees to the broker or bank, swaps, etc.)"* | (C): the one sourced sub-day FX structure, uncosted at source |
+| Mroziewicz & Slepaczuk 2026, arXiv 2602.10785 | HTML, the first 100k of 133k characters | *"The strategy becomes unprofitable at a cost level of around 0.4% per transaction"* | (A) on crypto: the highest break-even read is under half the registered 90 bps a side |
+
+Abstract-only, NOT USED for this ask (listed so no reader takes their absence for an oversight):
+- Neely & Weller 2003 (JIMF): abstract-only, NOT USED.
+- Zarrabi, Snaith & Coakley 2017 (IRFA): abstract-only, NOT USED.
+- Hutchinson et al. 2022 (RIBAF): abstract-only, NOT USED.
+- Caporale, Gil-Alana & Plastun, Computational Economics: abstract-only, NOT USED.
+- Bysik & Slepaczuk 2026 (arXiv 2606.00060): abstract-only, NOT USED.
+
+**What the full texts change against step 1.** Two things. The cost door every closure stands on is R-CL577-2, which its
+own comment marks PROVISIONAL: a closure built on it inherits that, and (A) must say so. And the target a short cell
+misses is, in its own words, *"A coverage target, gating nothing."*: an owed line costs a hand, never a trade, which makes (B) cheaper than step 1 made it sound
+and puts the weight on whether a hand with no new fact in it is a cost worth removing.
