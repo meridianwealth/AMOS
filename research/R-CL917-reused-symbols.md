@@ -529,3 +529,36 @@ member must not read another listing's prices, and our own measurement and the c
 agree that the correction is small. They DISAGREE in one place: the planted simulation does not
 support the recommendation, because its gate failed its own plant in both rounds, while the
 real-data measurement does; the ask rests on the real data and says so.
+
+## Step 4f — the third round: the worlds' parameters, measured on our stores before anything is pre-registered
+
+amos-assistant's reading of the ask (2026-11-20): not ready, *"a gate that fails its own plant
+twice has proven nothing about the correction"*, and a third round is owed with F199's engine
+inside the planted worlds. Before that round is pre-registered, the numbers the first two rounds
+chose a priori are measured, read only, by `research/measure_cl917_world_parameters.py` over the
+frozen cache and the frozen delisted-code input. Record: the CL-917 world-parameters run file
+under the artifacts folder. No world is drawn by it.
+
+| What the first two rounds planted | A priori | Measured on our stores |
+|---|---|---|
+| Gap from the removal day to the reusing listing's first bar | 60 to 400 trading days | median **1,350** trading days over the 36 (quartiles 618 and 2,040; least 119, most 3,197) |
+| The reusing listing's mean daily return | +0.0010 | median +0.00078 (quartiles +0.00011 and +0.00149) |
+| The reusing listing's daily volatility | 0.02 | median 0.033 (quartiles 0.013 and 0.071; one series reads 0.95) |
+| A departing company's mean daily return | -0.0005 | median **+0.00047** over the 29 served (quartiles +0.00025 and +0.00081) |
+| A departing company's daily volatility | 0.02 | median 0.020 (quartiles 0.015 and 0.027) |
+| An ordinary member's mean daily return | +0.0003 | median +0.00069 over 500 current members |
+| An ordinary member's daily volatility | 0.02 | median 0.0185 (largest 0.0718) |
+
+**Two of the a-priori numbers were wrong in the direction that broke the plant.** The reusing
+listing was planted to begin within 400 days of the removal, so it sat inside almost every
+window and made doing nothing look very bad; on our data it begins a median of 1,350 trading
+days later, outside a five-year window more often than in it (which is what the real cache
+showed: 7 name-windows in F199's four). And the departing company was planted with a falling
+price where the 29 we can see drifted up before they left. Together they made AS_IS's error
+large and C's small.
+
+**Timing, so the round can be sized:** F199's rule stepping and engine for two families on one
+4,184-bar series take 0.02 s.
+
+This section measures inputs only. It breaks no option and recommends nothing; Step 3's
+recommendation stands as written.
