@@ -423,3 +423,111 @@ decision rule fixed before the code is written.
 store `data/loop_state/cross_asset_regime_calls.jsonl`, by the two
 measurement scripts named in steps 1 and 2. `FLOOR = 1e-3` is quoted from the
 code.
+
+## STEP 4a — PRE-REGISTRATION (committed before the gate script exists)
+
+Added 2026-11-20, its own commit. No gate code has been written or run. The
+gate script is committed next, alone, and its blob pinned here before any
+scored run. Results are a separate commit.
+
+**The question.** Step 3 said what would change the recommendation: whether
+day-to-day noise in the shipped estimator's inputs can produce an EVT-013
+fire while the true regime has not changed. That is the reason the module
+gives for 0.10, and no measurement of it exists.
+
+**The path, which is the shipped one.**
+
+- The distribution: `adaptive_apex.runtime.cross_asset_regime._distribute`,
+  with the parameter set fitted by `cross_asset_regime.fit` exactly as
+  `scripts/cross_asset_loop.py` fits it (PANEL-I2 rows before
+  `cross_asset_panel.EFFECTIVE_FROM`, span end `FIT_SPAN_END`, model CROSS-2).
+- The event: `adaptive_apex.runtime.regime_events.detect` on
+  `regime_assess.RegimeCall` objects. Nothing of either is re-implemented.
+- The script: `scripts/mc_cl918_evt013_noise.py`. Output:
+  `artifacts/mc_cl918/gate_seed<seed>.json`.
+
+**The worlds.** A world fixes a TRUE level for each of the four inputs (vix,
+term_ratio, participation, rho_proxy) and adds independent Gaussian noise each
+day. Positions are stated in units of each input's own fitted logistic: z is
+(level minus threshold) over scale, and "deep" is z of plus or minus
+2 x ln 19 (the 5% to 95% band is plus or minus ln 19, so deep is two bands
+out).
+
+No-change worlds, 500 days each, the level never moves:
+
+| Position | vix | participation | term_ratio | rho_proxy |
+|---|---|---|---|---|
+| N1 deep, all low | -deep | -deep | -deep | -deep |
+| N2 deep, vix and participation high | +deep | +deep | -deep | -deep |
+| N3 deep, all high | +deep | +deep | +deep | +deep |
+| N4 on every threshold | 0 | 0 | 0 | 0 |
+| N5 vix on its threshold, rest deep low | 0 | -deep | -deep | -deep |
+
+Change worlds, 500 days: N1 for 250 days, then N2 from day 251. One true
+change.
+
+**The noise, and its provenance (R1).** Unknown, so it is swept, not assumed.
+For each input, d is the Qn dispersion (`cross_asset_regime.qn_scale`) of its
+day-to-day first differences over the whole live PANEL-I2: derived from data.
+d is an UPPER proxy for noise, because real movement is in it too. Each world
+runs at noise standard deviation m x d for m in 0.25, 0.5 and 1.0: chosen a
+priori, to bracket "a quarter of all daily movement is noise" to "all of it".
+That gives 15 no-change worlds and 3 change worlds.
+
+**The arms.** `detect` at threshold 0.05, 0.10 and 0.20, each with the
+persistence window off (`observations=None`, as every caller runs it today)
+and on (`observations` = the trailing calls, `min_supporting` at its shipped
+default 2). Six arms on the same draws. 0.05 and 0.20 are chosen a priori, a
+halving and a doubling of the figure under review.
+
+**Replications and seeds.** 100 replications per world per seed. Fixed seeds
+918 and 20261120. One fresh seed, the run's UTC start time as HHMMSS, passed
+with `--seed` and run once after the fixed seeds.
+
+**The hypotheses, each with its number before the run.**
+
+- **H1, the claim behind option A.** Arm 0.10, window off: in every one of
+  the 15 no-change worlds the fire rate is at most 1% of days, on every seed.
+  The 1% is chosen a priori: about one false event in 100 trading days is the
+  loosest rate I would call "cannot reach".
+- **H2, the floor, which must hold or the gate is broken.** In every world
+  and arm, no event fires with total variation below the arm's threshold, and
+  no pair has a changed support set. Expected 0 and 0.
+- **H3, is a threshold derivable today (option B).** Some threshold of the
+  three, window off, has a fire rate of at most 1% in all ten no-change
+  worlds at m of 0.25 and 0.5, AND fires within 5 days of the true change in
+  at least 95% of change-world replications at those m. Reported, pass or fail.
+- **H4, what persistence buys.** Arm 0.10, window on against off: the fire
+  rate in N4 and N5, and the change-world detection rate within 5 days.
+  Reported as measured; no pass mark.
+
+**The decision rule, fixed now.**
+
+- H1 PASSES on all seeds: the stated reason for 0.10 holds on the shipped
+  estimator, and the recommendation changes to A as it stands.
+- H1 FAILS on any seed: the recommendation stays C refined. The results state,
+  for each position, the smallest m at which the rate passes 1%.
+- H2 fails: the run is void; nothing is concluded.
+- H3 and H4 do not change the recommendation. They go into the ask as what a
+  later ratification would have to settle.
+
+**Plants (R24).** RED: P1, a detector with threshold 0 fires on the pair
+{0.501, 0.499} to {0.499, 0.501}; P2, a detector that fires on a label change
+alone fires below 0.10 in world N4. GREEN twin: the shipped `detect` at 0.10
+on the same pairs fires on neither.
+
+**The seven checks, before adopting anything from this run.**
+
+- Reused holdout: none is scored. The fit is the loop's own pinned fit.
+- Hindsight labels: none. The truth is the world's own fixed level.
+- Small N per cell: 100 replications x 500 days per world per seed.
+- Uncounted trials: three thresholds x two windows, all six reported.
+- Cost differences: none; no return is computed.
+- A settled ruling it re-opens: none. R-COV-12's substance is untouched.
+- An existing module it duplicates: none; it calls the shipped functions.
+
+**What this simulation cannot show.** The real size of the noise. The worlds
+sweep it; they do not measure it. Independent Gaussian noise is a
+simplification: real inputs are serially correlated, which would make false
+fires rarer per day and longer when they come. And it is one estimator, the
+cross-asset one.
