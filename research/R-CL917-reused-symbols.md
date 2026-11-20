@@ -562,3 +562,61 @@ large and C's small.
 
 This section measures inputs only. It breaks no option and recommends nothing; Step 3's
 recommendation stands as written.
+
+## Step 4g — FRESH pre-registration, third round (committed before its gate exists)
+
+Committed alone, before `scripts/mc_cl917_reused_symbols_v3.py` is written. The first two
+rounds' gates, records and results stand as they ran. This round changes two things, both for
+reasons already measured and on the record, and nothing else.
+
+### Step 4g, change one: the statistic is F199's own
+
+Each member's figure is no longer a buy-and-hold Sharpe. It is the Sharpe F199's own code gives
+(`research/measure_f199_cl58_survivorship.py`: `positions`, `bounds`, `engine`, called as its
+`measure` calls them) for a timing rule over the window, at F199's decision delta of -0.30, with
+F199's own rule for a departed name (its series ends before the window's end, and the haircut
+lands only if the rule holds it at its last bar). Two families, both from the four the ruling
+concerns: `ts_momentum` and `ma_cross`. A world's figure is the mean over members; an arm's error
+is |arm minus truth|, averaged over the two families.
+
+### Step 4g, change two: the worlds' parameters are drawn from Step 4f's measurements
+
+- **The window** is F199's: its warm-up, then 1,260 trading days (five years).
+- **An ordinary member's** daily mean and volatility are drawn together, with replacement, from
+  the 500 current members measured in Step 4f.
+- **A departing company's** are drawn together from the 28 served departed series whose
+  volatility is no greater than the largest any current member shows (0.0718). One of the 29 is
+  left out by that bound; it reads 0.48 a day.
+- **A reusing listing's** gap, mean and volatility are drawn together from the 27 of the 36
+  reused series inside the same bound. A listing whose gap puts its first bar after the window's
+  end is simply absent from the window, as on the real cache.
+- **The removal day** is uniform over the window (chosen a priori; the data does not fix it).
+- **Counts** are the second round's, from Step 1's proportions: of 120 members, 4 depart with a
+  reused symbol, 17 leave and keep trading, 10 depart unreused; 2 old-holder traps. Served under
+  the delisted code with probability 0.8.
+- Returns are normal with the drawn mean and volatility. Truth: a departed company's own series
+  ends at its removal day; a member that only left runs to the window's end.
+
+### Step 4g, the arms and the criteria, unchanged and fixed now
+
+AS_IS, A, AB and C are as in Step 4a, each read through F199's engine. C cuts every removed
+member's series at its removal day, so F199's own rule treats it as departed.
+
+S1 (AB no worse than AS_IS), S2 (AB no worse than A), S3 (0 old-holder series admitted), S4
+(rule A recall 1.0 on reused symbols whose listing has a bar in the cache, and 0 false on
+members that only left), and **S5, the plant: C's mean error is GREATER than AS_IS's in every
+seed, or the gate is unsound and no criterion is read.** No tolerance. Nothing added, nothing
+removed.
+
+**If S5 fails a third time,** now on the statistic and the parameters of the estate, the finding
+is that planted worlds of this construction do not reproduce what the real cache showed about C,
+and the ask is sent as "the real-data arm only, or hold", with all three rounds on the record.
+
+### Step 4g, size, seeds and the real-data arm
+
+200 worlds a seed (Step 4f timed F199's code at 0.02 s a series for two families; 200 worlds of
+120 members and four arms is minutes, not hours). Fixed seeds 91731 and 141131; one fresh seed,
+2026112031. None has been drawn. The real-data arm is not run again; Step 4b holds its reading.
+
+Still outside the worlds: a symbol reused more than twice, a vendor series restated later, and
+the 3 symbols reused inside one file.
