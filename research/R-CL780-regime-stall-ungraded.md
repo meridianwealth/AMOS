@@ -292,3 +292,67 @@ a real stall? Step 4 replays each regime store's own write-spacing history throu
 `AliveBaselines.deadline` and `check_alive`. It plants a panel stall, a stale seed series
 through `freshness.assess` / `stale_traded_series`, and a long-spacing contamination, then
 counts signals by weekday or holiday against the planted truth.
+
+## 10. Step 3 — refine and recommend
+
+**Four-step: step 3 of 4**
+
+No option is added in this step, so no new option needs breaking (§8 stands for every
+option recommended here).
+
+### 10.1 The recommendation, and why
+
+- **(d): D1, confirm the default.** Both regime loops stay standing processes under
+  `scripts/daemon_manager.py`. The reason is our own measurement, not Gray: on demand they
+  were silent for 36-42 days (CL-123), `daemons_down` P0 sees only `LOOPS`, the shadow
+  consumer reads the cross-asset calls each tester cycle, and R-F72-1 (ratified, addendum
+  752) already rules this pattern. D2 breaks on the record. D3 re-opens R-F72-1 and has no
+  A source for it. **The one correction D1 carries:** the `LOOPS` comment's *"Gray 1985
+  ... grade A"* should read grade B, with the seller named and S1 cited against it. That is
+  a comment edit, made with the build on the ruling and not here.
+- **(b): B3, no new grader.** ALIVE on `data/loop_state/cross_asset_panel.json` is the
+  grader. The `panel-stalled` rows stay a record of what a run found, and are not graded:
+  65 of 71 are restarts (§4.2), and a dead loop writes none. What is owed is PROOF, not a
+  mechanism:
+  - (i) a planted panel stall run through the shipped `check_alive` with the store's
+    baseline, which must read AMBER then RED;
+  - (ii) a plant that a no-new-day `refresh` leaves `cross_asset_panel.json` unwritten
+    (pre-mortem 2: the equivalence B3 rests on);
+  - (iii) L24 (b)'s Status corrected as DONE-SINCE with that proof.
+- **(c): C3, no new grader.** HC.freshness and `stale_traded_series` grade the seed's cache
+  series. Owed:
+  - (i) a plant that a stale seed series reads stale through `freshness.assess`;
+  - (ii) a plant that the regime loop's seed reads the cache path (`read_daily` →
+    `regime_proposals.load_series`), so pre-mortem 3 is guarded;
+  - (iii) the record. C1 duplicates HC.freshness, and C2 is a STOP class.
+- **CL-780's own text** says *"still reports a 78-day seed gap after CL-739"*. That clause
+  was true on 2026-11-17 and is false since 2026-11-19T02:17Z (§4.1). Correct it by a dated
+  note, never by rewriting it.
+
+### 10.2 What the mechanism does that the check does not require (R3)
+
+The proof plants test the shipped grader on the condition, not on the row field, so they
+also cover a DEAD loop (no rows at all), which grading `panel-stalled` or `seed_gap_days`
+could never cover. Plant (ii) of (b) guards the one assumption under B3, so a later change
+to `refresh` that rewrites an unchanged panel is caught.
+
+### 10.3 Criteria fixed now, before step 4's pre-registration
+
+Each is judged PER STORE, not pooled across the three stores, so a good result on one store
+cannot hide a failure on another.
+
+- **K1.** The planted panel stall is AMBER by the first look past 4.28 days and RED by the
+  third.
+- **K2.** A replay of `cross_asset_panel.json`'s own 29 spacings raises no AMBER on a
+  non-holiday spacing.
+- **K3.** One planted 48-day spacing added to the baseline: report how far the deadline
+  widens. If it widens past 14 days, that is a finding against ALIVE, logged through the
+  door and not fixed here. The 14 days is CHOSEN A PRIORI: two calendar weeks, the longest
+  NYSE closure on record plus margin.
+- **K4.** A stale seed series reads stale; a current one does not.
+
+The Thanksgiving prediction (§4.2) is scored when the nightly receipts arrive, apart from
+the simulation.
+
+Provisional: (b) and (c) close as DONE-SINCE only on the step-4 proof. (d) is Hussain's
+ruling, asked through amos-assistant as R-CL780-1 once the four steps read READY.
