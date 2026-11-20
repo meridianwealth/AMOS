@@ -146,20 +146,32 @@ def collision_lines(event: dict, session, sessions_dir=None) -> list:
     this session's declared name (two windows, or two resumes, under one name),
     else nothing, so the start text spends no budget on a healthy start. A
     generated name never reaches here: `shell_law.declared_session` declines
-    it, and `binding` then prints that no name is declared."""
+    it, and `binding` then prints that no name is declared.
+
+    CL-883: who counts is `session_identity.counted_namesakes`, the rule the
+    commit, claim and close routes read, so a terminal parked on a background
+    job (a CL-767 viewer) is NAMED here as a viewer and never printed as a
+    collision the route would not refuse."""
     if not session:
         return []
     from adaptive_apex.governance import session_identity as SI
     from adaptive_apex.governance import shell_law as SL
     entries, _ = SI.read_registry(SL.SESSIONS_DIR if sessions_dir is None else sessions_dir)
     own = [e for e in entries if e.session_id and e.session_id == event.get("session_id")]
-    others = SI.namesakes(session, entries, besides=own[0] if own else None)
-    others = [e for e in others if not own or e.session_id != own[0].session_id]
-    if not others:
-        return []
-    return [f"NAME COLLISION: {len(others)} other live session(s) also run as {session} "
-            f"(pid {', '.join(str(e.pid) for e in others)}); claims, commits and hands under one name "
-            f"collide - close or /rename one (CL-643, 28.F(iii))"]
+    viewers, others = SI.counted_namesakes(session, entries, actor=own[0] if own else None)
+    if own:
+        viewers = [e for e in viewers if e.session_id != own[0].session_id]
+        others = [e for e in others if e.session_id != own[0].session_id]
+    lines = []
+    if others:
+        lines.append(f"NAME COLLISION: {len(others)} other live session(s) also run as {session} "
+                     f"(pid {', '.join(str(e.pid) for e in others)}); claims, commits and hands under one "
+                     f"name collide - close or /rename one (CL-643, 28.F(iii))")
+    if viewers:
+        lines.append(f"NAME VIEWER: {len(viewers)} terminal(s) named {session} parked on a background job "
+                     f"({', '.join(f'pid {e.pid} on job {e.parked_job_id}' for e in viewers)}): a viewer, "
+                     f"not counted as a second session, nothing to close (CL-767, CL-883)")
+    return lines
 
 
 def progress_lines(session: str, cwd: str) -> str:

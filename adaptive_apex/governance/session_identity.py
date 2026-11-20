@@ -298,6 +298,28 @@ def namesakes(name: str, entries: Sequence[Entry], alive_f: Callable[[Entry], bo
             and (parked is None or e.parked == parked)]
 
 
+def counted_namesakes(name: str, entries: Sequence[Entry], alive_f: Callable[[Entry], bool] = is_alive,
+                      *, actor: Optional[Entry] = None) -> Tuple[List[Entry], List[Entry]]:
+    """CL-767's counting rule, in ONE place (CL-883): `(viewers, others)` for
+    an act under `name` by `actor`.
+
+    A terminal parked on a background job is a VIEWER, not a second window
+    doing work, so it is not counted against an actor that is not itself
+    parked; it is returned separately so a reader can still NAME it. A parked
+    actor counts every namesake: if it works while the bg session lives, it is
+    the one refused. An actor not found in the registry (`None`, as at a start
+    whose own file is not written yet) reads as an actor that is not parked.
+
+    The route (`reading`) and the SessionStart hook's collision line
+    (`tools/hooks/session_start.py` `collision_lines`) both read this, so the
+    two owners of "does another live session run under this name?" cannot
+    give two answers again, as they did when CL-767 changed only the route."""
+    parked = bool(actor is not None and actor.parked)
+    viewers = [] if parked else namesakes(name, entries, alive_f, besides=actor, parked=True)
+    others = namesakes(name, entries, alive_f, besides=actor, parked=None if parked else False)
+    return viewers, others
+
+
 @dataclass
 class Reading:
     session: Optional[str]
@@ -360,10 +382,9 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
     # window doing work, so it does not count toward the refusal of a session
     # that is not itself parked. It stays NAMED. A parked terminal that acts
     # counts every namesake: if it works while the bg session lives, it is the
-    # one refused.
-    viewers = [] if o.parked else namesakes(o.name, entries, alive_f, besides=o, parked=True)
-    others = namesakes(o.name, entries, alive_f, besides=o,
-                       parked=None if o.parked else False)
+    # one refused. The rule is `counted_namesakes`, shared with the start hook
+    # (CL-883).
+    viewers, others = counted_namesakes(o.name, entries, alive_f, actor=o)
     if viewers:
         r.detections.append(f"{len(viewers)} terminal(s) named {o.name!r} parked on a background job "
                             f"({', '.join(f'pid {e.pid} on job {e.parked_job_id}' for e in viewers)}): "
