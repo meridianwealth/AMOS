@@ -2580,6 +2580,9 @@ FAULT_CLASS: Dict[str, str] = {
     # record_ruling reads only an addendum's first quote: a second part ruled
     # under the same addendum leaves the cell stale
     "CL-968": "K05",
+    # a derived register's guard runs only as a test the admitting paths never
+    # select
+    "CL-969": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
