@@ -211,3 +211,48 @@ No source is added and none is regraded.
 | A | Moscovich & Rosset, "On the cross-validation bias due to unsupervised preprocessing", JRSS B 84(4), 2022 (line 125) |
 | A | Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2nd ed., 2009, §7.10.2 (line 126) |
 | B | López de Prado, *Advances in Financial Machine Learning*, Wiley 2018, ch. 7 (purging and embargo) (line 127) |
+
+
+## CL-977 — a second replay re-reads the holdout before its look check (A2, 2026-11-20): route and plan
+
+**Route (R4).**
+* The claim, with file and quote. `adaptive_apex/research/pit_replay.py`
+  `replay_judged` runs `replay_window` over the whole window FIRST, and
+  only then counts the replay ledger's prior looks (`prior`).
+* On a prior look it returns `state="already_replayed"`, *"a second look
+  is a counted relook, never a re-run"*, with `paper_sharpe`,
+  `paper_net_return` and the rest filled from the fresh computation.
+* Step 4, the consumer: `adaptive_apex/research/forward_expectation.py`
+  reads `_READ_STATES = ("replayed", "already_replayed")`, so the
+  re-computed figures of an uncounted look reach the expectation.
+* Step 5, the store (derived from data, the live failures and passes
+  ledgers, 2026-11-20): 69 judged rows carry a `paper_replay` block, all
+  `replayed`; none is `already_replayed` yet. **Latent.**
+
+**Gap (R3).** The look check comes after the look. Nothing stops a second
+reading of the window, and nothing marks its figures as unusable.
+
+**Differential.**
+* (a) The check is merely misplaced: move it before `replay_window`.
+* (b) The consumer is wrong to read `already_replayed`. On a prior look,
+  the only honest figures are the FIRST look's, recorded on the replay
+  ledger.
+* Both hold. The fix needs the check first AND a block that carries the
+  recorded figures with their look number, never a recomputation.
+
+**Classification (drill step 6):** the replay is recorded only and
+`forward_expectation` *"reaches NO decision today"*. No new number. The row
+needs no ruling.
+
+**Plan:**
+* Compute the window key (`strategy_id`, `window_start`, `window_end`)
+  before `replay_window`. The window is fixed by `dev_n` and the series.
+* On a prior look, return the block with the FIRST look's recorded figures
+  from the ledger, marked `figures_from: "ledger, look 1"`, and do not
+  compute.
+* `forward_expectation` keeps reading `already_replayed`, which now
+  carries the recorded figures.
+* Plants: a RED one where a second call recomputes (a spy on
+  `replay_window` is called twice), and one where the second look's
+  figures differ from the first when the series moved. A GREEN twin: the
+  first look is unchanged.
