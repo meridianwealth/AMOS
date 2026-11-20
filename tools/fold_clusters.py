@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",

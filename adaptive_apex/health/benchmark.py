@@ -2515,6 +2515,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruling-held cluster's provisional build has no claim or dispatch route
     # (Hussain's direction, ledger 0766b79b)
     "CL-947": "K01",
+    # a junk input reaches the judge: a block of leading bars on a wrong
+    # split basis, trusted by provenance
+    "CL-948": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
