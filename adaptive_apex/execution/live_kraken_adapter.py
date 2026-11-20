@@ -260,10 +260,91 @@ class LiveKrakenAdapter(LiveAdapterBase):
         return self._private_request("Balance")
 
     def _to_kraken_order_type(self, order_type: str) -> str:
-        return {
-            "MKT": "market",
-            "LIMIT": "limit",
-        }.get(order_type.upper(), "market")
+        """CL-901: an order type this adapter does not send is REFUSED. Until
+        2026-11-20 the map ended `.get(..., "market")`, so any word it did not
+        know went out as a MARKET order."""
+        try:
+            return {"MKT": "market", "LIMIT": "limit"}[str(order_type).upper()]
+        except KeyError:
+            raise ValueError(
+                f"Kraken order type {order_type!r} is not sent by this adapter "
+                f"(MKT and LIMIT are); nothing was sent") from None
+
+    #: Kraken REST AddOrder, `expiretm`: "+<n> = expire <n> seconds from now,
+    #: minimum 5 seconds" (primary source, the venue's page, read 2026-11-20).
+    MIN_EXPIRE_AFTER_S = 5
+
+    def _price_decimals(self, symbol: str) -> int:
+        """The pair's own price precision, from the venue (`AssetPairs`
+        `pair_decimals`), asked once per adapter. Absent is refused, never
+        guessed: a price on the wrong tick is the venue's to reject, and a
+        post-only price rounded here could cross the touch."""
+        cache = self.__dict__.setdefault("_pair_decimals_cache", {})
+        if symbol not in cache:
+            pair = self._to_kraken_pair(symbol)
+            raw = self._public_request(f"AssetPairs?pair={pair}")
+            info = next(iter(raw.values()), {}) if raw else {}
+            if info.get("pair_decimals") is None:
+                raise ValueError(
+                    f"the venue returned no pair_decimals for {symbol}; a limit "
+                    f"price cannot be formatted, nothing was sent")
+            cache[symbol] = int(info["pair_decimals"])
+        return cache[symbol]
+
+    def _limit_fields(self, order_request: dict, order_type: str) -> dict:
+        """F206 / CL-803: the payload fields of a PRICED order, each refused
+        rather than guessed. Kraken REST AddOrder, read 2026-11-20 (grade B,
+        the venue's own page): `oflags` "post post-only order (available when
+        ordertype = limit)"; GTD "must coincide with a desired expiretm";
+        `expiretm` "+<n> = expire <n> seconds from now, minimum 5 seconds".
+        Whether GTD combines with `post` the page does not say."""
+        price = order_request.get("price")
+        post_only = bool(order_request.get("post_only", False))
+        expire = order_request.get("expire_after_s")
+        tif = order_request.get("tif")
+        tif = None if tif is None else str(tif).upper()
+        if order_type != "limit":
+            if price is not None:
+                raise ValueError("a market order takes no price; nothing was sent")
+            if post_only:
+                raise ValueError("post_only holds for a LIMIT order only; nothing was sent")
+            if expire is not None or tif == "GTD":
+                raise ValueError("expire_after_s and GTD hold for a LIMIT order only; "
+                                 "nothing was sent")
+            return {}
+        if price is None or float(price) <= 0:
+            raise ValueError(f"a LIMIT order needs a positive price, got {price!r}; "
+                             f"nothing was sent")
+        if tif is None:
+            # Kraken's default with timeinforce omitted is GTC. The venue is
+            # never left to choose how long an order of ours rests.
+            raise ValueError("a LIMIT order must state its timeinforce "
+                             "(GTC, IOC or GTD); nothing was sent")
+        if post_only and tif == "IOC":
+            raise ValueError("post_only and IOC contradict each other: one may "
+                             "only rest, the other may never rest; nothing was sent")
+        if (tif == "GTD") != (expire is not None):
+            raise ValueError("GTD and expire_after_s come together or not at all; "
+                             "nothing was sent")
+        out = {}
+        if expire is not None:
+            if isinstance(expire, bool) or int(expire) != expire:
+                raise ValueError(f"expire_after_s must be whole seconds, got {expire!r}")
+            if int(expire) < self.MIN_EXPIRE_AFTER_S:
+                raise ValueError(
+                    f"expire_after_s {expire} is under the venue's minimum of "
+                    f"{self.MIN_EXPIRE_AFTER_S} seconds; nothing was sent")
+            out["expiretm"] = f"+{int(expire)}"
+        decimals = self._price_decimals(str(order_request["symbol"]))
+        text = f"{float(price):.{decimals}f}"
+        if abs(float(text) - float(price)) > 1e-9 * max(1.0, abs(float(price))):
+            raise ValueError(
+                f"price {price!r} is off the venue's tick ({decimals} decimals); "
+                f"the caller owns the price and it is not rounded here")
+        out["price"] = text
+        if post_only:
+            out["oflags"] = "post"
+        return out
 
     # =========================
     # SUBMIT ORDER (VALIDATE SAFE)
@@ -299,12 +380,20 @@ class LiveKrakenAdapter(LiveAdapterBase):
 
         validate_only = bool(order_request.get("validate", False))
 
+        # F206 / CL-803: every refusal of a priced order happens here, before
+        # the payload exists, so a refused request sends nothing.
+        tif = order_request.get("tif")
+        if tif is not None and str(tif).upper() not in {"IOC", "GTC", "GTD"}:
+            raise ValueError(f"Kraken timeinforce {tif!r} is not sent by this adapter")
+        limit_fields = self._limit_fields(order_request, order_type)
+
         payload = {
             "pair": pair,
             "type": side,
             "ordertype": order_type,
             "volume": str(quantity),
         }
+        payload.update(limit_fields)
 
         if validate_only:
             payload["validate"] = "true"
@@ -312,12 +401,10 @@ class LiveKrakenAdapter(LiveAdapterBase):
         # F153 / CL-521 (RULED, ledger note under addendum 1065): a live
         # sub-day order is a marketable IOC with the engine deadline below;
         # Kraken's own default when timeinforce is omitted is GTC, which the
-        # break-test refused (research/R-CL521-tif.md). Only IOC and GTC are
-        # sent; anything else is refused rather than guessed.
-        tif = order_request.get("tif")
+        # break-test refused (research/R-CL521-tif.md). Only IOC, GTC and (for
+        # a LIMIT with an expiry, CL-803) GTD are sent; anything else was
+        # refused above rather than guessed.
         if tif is not None:
-            if str(tif).upper() not in {"IOC", "GTC"}:
-                raise ValueError(f"Kraken timeinforce {tif!r} is not sent by this adapter")
             payload["timeinforce"] = str(tif).upper()
 
         # F23: the venue client id and the engine deadline (module docstring).
@@ -429,8 +516,27 @@ class LiveKrakenAdapter(LiveAdapterBase):
             "side": order_data.get("descr", {}).get("type"),
             "order_type": order_data.get("descr", {}).get("ordertype"),
             "client_order_id": order_data.get("cl_ord_id"),
+            # F206 / CL-803: what a RESTING order's answer carries. `reason`
+            # is the venue's own wording, kept verbatim: Kraken enumerates no
+            # set of values, so nothing here classifies it.
+            "reason": order_data.get("reason") or None,
+            "limit_price": LiveKrakenAdapter._positive_or_none(
+                order_data.get("descr", {}).get("price")),
+            "post_only": "post" in str(order_data.get("oflags", "")).split(","),
+            "expire_time": LiveKrakenAdapter._positive_or_none(
+                order_data.get("expiretm")),
             "raw": order_data,
         }
+
+    @staticmethod
+    def _positive_or_none(value):
+        """Kraken writes "no limit price" and "no expiry" as 0; that is an
+        absence, not a figure."""
+        try:
+            f = float(value)
+        except (TypeError, ValueError):
+            return None
+        return f if f > 0 else None
 
     # =========================
     # FILL NORMALIZATION
