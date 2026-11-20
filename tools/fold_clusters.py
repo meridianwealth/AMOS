@@ -2451,6 +2451,24 @@ CLUSTERS = (
         tier=2,
         note="found by A2 on 2026-11-20 while routing the red amos-assistant relayed after the Order regeneration (vault 2c59517e). The cell that made the cycle was A2's own and is fixed (vault 99a4e93). What remains is the tool DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: its mechanism is a test reading the vault working copy where a commit should decide, and this defect reproduces on any pinned bytes; F51-REGISTER-ORDER-EOL: its mechanism is the writer's line endings, a byte defect of --write, not the order the plan computes; F74-STANDING-REDS-UNOWNED: its mechanism is a tripwire red routed to no owner, and this red was routed and owned the same day.",
     ),
+    Cluster(
+        key="F244-PYTEST-SHARED-BASETEMP",
+        mechanism="pytest runs launched without a temporary folder of their own share one per-user folder across every session, and its exit-time cleanup fails when sessions overlap",
+        rows=("915",),
+        founded_on=("915",),
+        files=("tools/suite_time.py",),
+        tier=3,
+        note="logged by A13 on 2026-11-20 at amos-assistant's word, found while building F241; pooled DECLINED PROPOSALS at intake — F139-SUITE-TIME-ONE-RUNNER: F139 is repeated proving work and what it costs; this is a temporary folder shared between sessions, whatever the run costs; F140-CLOSE-COST: F140 is what a close costs and holds; this is the builder's own run ending in a traceback, outside any close; F234-LIVE-LANE-UNCHECKED: F234 is which lane a test runs in; this is where a run keeps its temporary files, the same in either lane.",
+    ),
+    Cluster(
+        key="F246-RULED-BEHAVIOUR-UNPLANTED",
+        mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
+        rows=("920",),
+        founded_on=("920",),
+        files=("adaptive_apex/health/checkers/architecture.py", "adaptive_apex/health/aimed_plants.py"),
+        tier=3,
+        note="split from CL-92 (F20) by amos-assistant 2026-11-20 so CL-92 folds on its constant half; sized by the 75 in-force rulings a test cites; the aimed-plant runner of CL-812 is the mechanism to reuse DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: that mechanism is which code wrote a receipt; this is whether a test asserts a ruled behaviour; F20-HEALTH-ESTATE: its hand closes on the built rows; this is a new build sized by 75 rulings, moved out on amos-assistant's word; F66-ARTIFACT-RECORDS-UNGUARDED: that mechanism is unguarded records under artifacts/; this is a ruling's enforcement test.",
+    ),
 )
 
 
