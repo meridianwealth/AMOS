@@ -467,6 +467,8 @@ and is not amended a third time in this note.
 The build's tests (section 8, last paragraph) then hold the shipped `_fault_rows` and
 `misshaped_fault_rows` equal to THIS REF-reader.
 
+*(Dated addition, 2026-11-20, after run 2, wording only: the gate this section amends is `scripts/mc_cl788_fault_rows_and_loss_page.py`, the one section 8 names; its path is written here because `tools/ask_readiness.py` reads the gate from the pre-registration's own text (G1). Nothing above is changed.)*
+
 ## 11. Step 4 — Results of run 2 (the gate as amended in section 10, ed8fd8c3): PASS
 
 Run at ed8fd8c3, live vault `C:\Users\info\Documents\AMOS-vault`. Printed verbatim:
@@ -516,3 +518,5 @@ section 10 REF-reader; `_fault_log_items` raising ONE `UNREADABLE` item per regi
 mis-shaped rows; `rules.register_shape(…, daemon_alive=…)` equal to REF-alarm, its caller passing
 the liveness `daemons_down` already reads. Tests hold each equal to its reference on the gate's
 worlds, plus the flood bound and the writer pin.
+
+*(Dated addition, 2026-11-20, wording only: these are the results of the pre-registration at commit 8925c925 (section 10), which amends 36a0d78e (section 8); the gate as run is scripts/mc_cl788_fault_rows_and_loss_page.py at ed8fd8c3.)*
