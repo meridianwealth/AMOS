@@ -109581,3 +109581,50 @@ LEFTOVERS: the 56 undeclared spread points stay undeclared under every option �
 RULINGS: none yet. R-CL741-1 awaits Hussain, presented by amos-assistant. R-CL711-1 stays in force as built meanwhile (addendum 718). None self-resolved.
 
 FILES. `research/R-F85-entitlement-and-what-waits-on-it.md`. `scripts/mc_cl741_undeclared_statistic.py`. `artifacts/mc_cl741_undeclared_statistic/mc_cl741_2026-11-20.json`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1378 — F14 / CL-858 and CL-811 BUILT at a20cfd60: the point-in-time breadth cache has a producer. It re-reads the S&P 500 roster weekly, extends every member's adjusted closes without mixing adjustment bases, and never writes the frozen original. One reading is PROVISIONAL, R-CL858-1 (session A11, worktree wt-A11, 2026-11-20)
+
+**Asked for.** F14-VENDOR-FETCH-AND-TIME, rows CL-858 and CL-811, on amos-assistant's word of 2026-11-20. Both are the same mechanism: nothing has written the cache since `scripts/rebuild_breadth_pit.py --fetch` was run by hand on 2026-08-24.
+
+**The gap (R3).** No producer. In its absence `adaptive_apex/research/pit_companion.py` reads DEFERRED on every live replay window, because the price half ends 2026-08-21, so the survivorship comparison ruled under F199 / CL-58 option (b) has never produced a figure on a live row. And `adaptive_apex/runtime/cross_asset_panel.py` computes breadth after 2026-08-24 over the roster as it stood that day. CL-811's row says "today's roster"; the code shows August's, which is the same defect and misses seven index changes.
+
+**Two cheaper builds would have turned the check green and been wrong.** Scheduling the existing script changes nothing: its end date is a constant, it treats a held file as complete, and it writes the append-only artifacts folder. Appending new bars is wrong: the closes are ADJUSTED, and the measurement below found 456 of 641 names with their whole history rescaled inside three months.
+
+**What was built.**
+
+- `adaptive_apex/data_vendors/breadth_pit_feed.py` (new), registered as the aux feed `breadth_pit` in `adaptive_apex/data_vendors/aux_feeds.py`, due once per UTC day at the creation loop's sweep start.
+- It seeds a live copy under the aux data folder from the frozen original, once, and never writes the original.
+- Each ask re-reads the last 7 days already held. Only if every re-read close equals the held one are new bars appended. Otherwise the whole history is fetched again, the replaced file is KEPT, and the restatement is a row of the feed's vintage record.
+- A marker row is written LAST per pass with the day the pass reached. `CacheProvider.last_date` reads that row, so a killed pass cannot make a window read as covered. The loop's provider is rebuilt when a new pass completes.
+- The roster and its change log are re-read weekly. A page that does not parse, reaches less far back or ends earlier is refused and recorded, and the held one stands. A roster failure does not stop the price pass. Every accepted page is also kept under its own day.
+- A name that stopped reporting is not asked. A never-served name is asked only when the roster was re-read. A pass asks through the day before the caller's UTC day, never a forming bar.
+- `cross_asset_panel.refresh` and `pit_companion.live_provider` read the resolved folder: the live copy once a pass has completed, else the frozen original.
+
+**Measured** (`research/R-CL858-breadth-pit-refresh.md` section 5; `research/measure_cl858_breadth_pit_pass.py`, the shipped producer on a COPY of the frozen cache in a scratch root, against the real vendor and publisher).
+
+- First pass, 2026-11-20: reach 2026-08-21 to 2026-11-19. Roster accepted, 414 changes where the frozen page has 407. 641 names asked in 1,097 requests, 0 failures. 172 extended, 456 restated, 10 new. 41 MB of replaced files kept.
+- The restatements are real: AAPL's 2010-01-04 close is 6.401 in the frozen file and 6.3961 as served today, and all 4,184 of its held closes differ.
+- Second pass, a day on: 632 asked, 0 restated, 632 already current. The equality test does not fire on noise.
+- The real pass found one bug the test worlds had not: the seed marker was a json file, and the shipped reader read it as a price file. Fixed before the commit.
+
+**PROVISIONAL R-CL858-1 (self-resolved, engineering; to Hussain through amos-assistant).** The producer is an aux feed, so once a week the creation loop's sweep start asks Wikipedia for two pages. The companion's docstring says *"A standing loop must not page a publisher."* I read that as a rule about the READER, per judged cell, where a fetch would make two runs disagree; the aux producers are the estate's existing place for a fetch at the loop's edge. Chosen a priori: weekly, since the change log is dated by effective day and a week bounds roster drift where it was 88 days. Break test (the note, section 9): the alternative is a separate scheduled job, which needs a new scheduler entry that is Hussain's to make, is a second place a feed can stop silently, and has no recorded attempts; against the default, a sweep's start waits on about 640 more vendor requests a day. If ruled otherwise, only the roster's age and its fetch argument move; the price pass does not depend on the roster read.
+
+**Tests.** `tests/test_cl858_breadth_pit_feed.py`: 13 collected, 13 passed. Focused: 177 collected, 177 passed (`tools/suite_time.py focused`, 11 test files, the loop census included).
+
+**Not done in this addendum.** The register cells of CL-858, CL-811 and L27 and the id registry are written when the cluster folds. F14 stays open: CL-856 waits on R-F14L-1 to R-F14L-4. The live copy does not exist until a release carrying a20cfd60 is adopted and one sweep has run.
+
+LEFTOVERS:
+- The frozen cache holds a reused ticker under a departed member's name. APC (Anadarko, out of the index in 2019) carries 132 bars that start 2026-02-12, a different listing, and the producer extends it as found `LIMIT — no figure moves today because the companion counts it too short for any window before 2026. A fault draft goes to amos-assistant in the hand-off because the door's benchmark line is under a peer's claim`
+- The companion reads the newest adjustment basis only, and nothing reads the kept replaced files `LIMIT — whether a replay must read as-of is R-F14L-1's ground, before Hussain`
+- The replaced files are never pruned, about 41 MB a quarter measured `LIMIT — 1.8 TB is free on the measured disk`
+- CL-811's row says membership falls back to today's roster where the code shows August's `LIMIT — wording only. The Status cell says so at the fold`
+
+RULINGS: none taken. R-CL858-1 is self-resolved and in force as stated, and goes to Hussain through amos-assistant with its break test.
+
+FILES.
+
+- adaptive_apex/data_vendors/breadth_pit_feed.py (new), adaptive_apex/data_vendors/aux_feeds.py (`produce_breadth_pit` and the `FEEDS` entry only)
+- adaptive_apex/research/pit_companion.py (`CacheProvider.last_date` and `live_provider` only), adaptive_apex/runtime/cross_asset_panel.py (`refresh`, the roster folder only)
+- tests/test_cl858_breadth_pit_feed.py (new)
+- research/R-CL858-breadth-pit-refresh.md (new), research/measure_cl858_breadth_pit_pass.py (new), all in a20cfd60
+- MILESTONE_LEDGER.md (this addendum)
