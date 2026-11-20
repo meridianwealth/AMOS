@@ -265,7 +265,10 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
     if estate:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import r24_conformance as R24C
-        p.reasons.extend(R24C.landing_reasons(heads, texts))
+        # F236 / CL-888: the note's declared leg, and the cutover record, are read in the tree this commit
+        # LANDS: its own files first (landing_reasons does that), then HEAD's
+        read_landed = lambda path: CG.show(repo, p.expected, path)    # noqa: E731
+        p.reasons.extend(R24C.landing_reasons(heads, texts, read_landed))
     if estate and not p.reasons:
         # F21 / CL-533: the route proved the BYTES; this asks whether the tree
         # they land in still IMPORTS the modules the commit touches. Skipped

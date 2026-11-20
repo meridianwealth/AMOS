@@ -37,4 +37,5 @@ def test_twin_a_conforming_new_note_and_an_existing_note_pass():
 
 def test_the_route_calls_the_landing_check():
     src = (REPO / "tools" / "safe_commit.py").read_text(encoding="utf-8")
-    assert "R24C.landing_reasons(heads, texts)" in src
+    # F236 / CL-888 (2026-11-20): the call now passes the landing tree's reader; the check it pins is the same
+    assert "R24C.landing_reasons(heads, texts, read_landed)" in src

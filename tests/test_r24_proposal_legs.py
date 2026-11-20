@@ -60,6 +60,25 @@ def test_the_nonconforming_note_count_only_falls_and_no_note_regresses():
     assert regs == [], regs
 
 
+#: F236 / CL-888 (session A6, 2026-11-20; R-CL888-2 option (f), RATIFIED by Hussain, ledger 6d451fde): the notes
+#: from before the build whose simulation leg stands on WORDS only (they conform by the word reading, name no gate
+#: that exists and declare no leg), MEASURED with r24_conformance.word_leg_notes on the tree at fd123bbd (554
+#: notes, cutover record artifacts/r24_sim_leg_cutover.json). Listed by name; the count moves DOWN only, as a note
+#: gains a dated declared line pointing at what it already ran. None is refused and none is retrofitted.
+WORD_LEG_NOTES_BASELINE = 82
+
+
+def test_the_notes_standing_on_words_only_fall_and_are_listed_by_name():
+    cur = r24.survey(str(REPO))
+    listed = r24.word_leg_notes(cur["notes"])
+    assert len(listed) <= WORD_LEG_NOTES_BASELINE, (
+        f"{len(listed)} notes from before the CL-888 cutover stand on words only (pin "
+        f"{WORD_LEG_NOTES_BASELINE}): {listed}")
+    assert cur["tally"]["notes_word_leg"] == len(listed)
+    before = r24.load_cutover(str(REPO))
+    assert before and all(name in before for name in listed)
+
+
 def test_this_sessions_proposal_note_conforms():
     cur = r24.survey(str(REPO))
     assert cur["notes"]["R-I38-design-absence.md"]["conforms"], cur["notes"]["R-I38-design-absence.md"]

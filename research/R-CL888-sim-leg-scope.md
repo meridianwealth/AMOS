@@ -585,3 +585,100 @@ it is a ruling.
   refused on its first try and cured by one line.
 
 Nothing is built. No bar, pin or threshold has moved. The build waits on both answers.
+
+## The build (2026-11-20, after the ruling)
+
+**RULED.** Hussain, ledger 6d451fde, *"the ones which are ready are ratified"*: R-CL888-1 option (ii) and
+R-CL888-2 option (f), as recommended above. Built in session A6, worktree wt-A6, on 38c23093 and synced to fd123bbd before landing.
+
+### Route (R4)
+
+The defect claim, with its file and quote: `tools/r24_conformance.py`, `"simulation":
+bool(_SIMULATION.search(text))`. Step 2 (the failing thing's own docstring) answered it. `note_legs` says
+*"Which of the three legs a research note carries"*, and a leg is meant to be a different provenance class, so
+admitting it on a word is a defect, not a design. Steps 1 and 3 to 5 are the measurement of step 1 above.
+
+### Differential
+
+1. **The reader is wrong**: the leg is read from words. Separated by the measurement (78 notes conform with no
+   gate behind them; the row's own example names a gate that does not exist).
+2. **The landing is wrong**: it reads only an ADDED note. Separated by the four-step notes: 11 of 57 notes
+   added since 2026-11-19 were born marked and gained their legs by edits the landing never read.
+3. **The rule is wrong**: step 13 and R-24 (c) disagree. Separated by the notes' own words (56 of 78 say none
+   was owed). This one was a ruling, and it is now ruled: (ii).
+
+All three were real; the build closes 1 and 2 and carries the ruling of 3.
+
+### Gap (R3)
+
+What was missing: a reading of the simulation leg from a FILE, and a landing that reads a note at every
+commit that touches it. What the system did in their absence: it admitted any note that used the word,
+named a planned script or quoted someone else's world count, and it never read a four-step note after its
+first commit.
+
+### Classification
+
+Not money, a venue order, the universe or compliance, an amendment, an external send or a new number in a
+decision path. One new count enters a test (the word-leg pin, 82, derived from data on the tree at fd123bbd);
+the pin of 72 does not move. The append-only `artifacts/` gains one new record, written by exclusive create.
+
+### Pre-mortem: "this failed in a month: why?"
+
+- **A peer's note landed between my cutover list and my commit** and was read as post-cutover. Guarded: the
+  list is taken at the HEAD my commit lands on, and the route refuses a moved HEAD.
+- **Sessions write the line in a near form and are refused.** Expected about one in five on a first try
+  (step 4). Guarded by the refusal quoting both exact forms.
+- **A gate is borrowed.** Not guarded, as ruled; stated.
+- **A note whose figure moves declares a plant.** Not guarded by the reader; review and `fix_loop prove`.
+- **The cutover record is absent from a tree.** Then the reading is what it was before the build, never a
+  refusal; `test_the_real_tree_carries_the_cutover_record_and_every_listed_note_exists` reds on the real tree.
+
+### Reconciliation (code, vault, research)
+
+The code read words; the vault's ruling (CL-322) binds every note; the drill's step 13 asks for a simulation
+only where a figure moves; the research (Morris; Jia and Harman) treats a plant and a simulation as different
+evidence. They disagreed because the rule had two owners and no reader of the leg's substance. The ruling
+reconciles them: the leg is a file, and a plant is admitted under its own name.
+
+### What was built
+
+- `tools/r24_conformance.py`: `declared_leg` reads the first path on `**Simulation leg:**` (a gate that exists
+  in the landing tree and carries a conforming `R24` literal) or `**Simulation leg (planted run):**` (a test
+  that exists). `note_findings` reads a note the cutover record does not list by that line, and every other
+  note as before. `landing_reasons(heads, texts, read)` reads the landing tree (the commit's own files first)
+  and, for a note after the cutover, refuses at EVERY commit that touches it, quoting both line forms.
+  `survey_notes` records `after_cutover`, `leg_kind` and `word_leg`; the tally counts declared simulations and
+  planted runs apart; `word_leg_notes` lists the earlier notes standing on words; the report prints them.
+  `cited_note_findings` reads the same way.
+- `tools/safe_commit.py`: passes the landing tree's reader (`CG.show` at the expected HEAD).
+- `adaptive_apex/health/fix_judgement.py`: `drill_note_gaps` reads a note the same way.
+- `artifacts/r24_sim_leg_cutover.json` (new): the 554 notes at fd123bbd, written once by exclusive create (retaken after a sync: three notes had landed since 38c23093).
+- `tests/test_r24_proposal_legs.py`: `WORD_LEG_NOTES_BASELINE = 82` and a test that the count only falls and
+  is listed by name. `tests/test_cl863_note_landing.py`: the route test now pins the call with the reader.
+
+**What the mechanism does that the check does not require:** the refusal names the exact line to write; a
+gate landing in the same commit as its note counts; a planted run is counted apart in the report, so the
+record never calls a plant a simulation; and the earlier notes are named, not only counted.
+
+### Proof
+
+- Plants and twins: `tests/test_cl888_declared_sim_leg.py`, 15 collected. On the base 38c23093 all 15 RED;
+  after the build 15 passed.
+- The R-24 note tests: 15 collected, 15 passed before; 31 collected, 31 passed after (15 new, 1 new in
+  `test_r24_proposal_legs.py`).
+- Through the real route: a dry run of a new note whose only simulation leg is the word was REFUSED with
+  both line forms quoted; the base admits it.
+- Census on fd123bbd, **measured on this tree**: 554 notes, 477 conforming, 4 declared four-step notes, 73
+  nonconforming against the pin of 72, which does not move; 82 earlier notes stand on words only; 0 notes
+  after the cutover; 1 declared simulation leg (this note's). The 73 is the base's own red, not this build's:
+  A7's R-CL803-1 and R-CL803-2 dropped their four-step marker at their step 4 pre-registrations (f51b764c,
+  d8f39c18) without an Agreement line. Both are notes from before the cutover, so the word reading is
+  unchanged for them; under this build an edit like that to a later note is refused at landing.
+- **A slip of my own, caught by the focused set before landing.** The first focused run read 707 collected,
+  698 passed, 9 failed. Seven were mine: `drill_note_gaps` read a note in a test's temporary folder against
+  the real repository's cutover record, so the note was taken as born after the build. Only a note in the
+  repository's own `research/` folder is now subject to the record. The other two
+  (`tests/test_cl755_eol_guards.py`) passed alone, 13 of 13, with this change in place. The drill step
+  skipped was asking who else CONSUMES `drill_note_gaps` (R4 step 4) before changing what it reads.
+
+The note's declared simulation leg is the line under step 4's Agreement section.

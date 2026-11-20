@@ -143,7 +143,12 @@ def drill_note_gaps(note_path: Optional[str], repo_root: str = REPO) -> List[str
     sys.path.insert(0, os.path.join(repo_root, "tools"))
     try:
         import r24_conformance as r24
-        gaps += r24.note_conforms(r24.note_legs(text))
+        # F236 / CL-888: a note first committed after the build is read by its declared simulation line; only
+        # a note in this repository's own research/ folder is one the cutover record can speak for
+        inside = (os.path.normcase(os.path.dirname(os.path.abspath(p)))
+                  == os.path.normcase(os.path.join(os.path.abspath(repo_root), "research")))
+        gaps += r24.note_findings(os.path.basename(p), text, r24.disk_reader(repo_root),
+                                  r24.load_cutover(repo_root) if inside else None)[0]
     except ImportError:
         gaps.append("tools/r24_conformance.py could not be imported — legs unchecked")
     heads = [l.lower() for l in text.splitlines() if l.lstrip().startswith("#") or l.startswith("**")]
