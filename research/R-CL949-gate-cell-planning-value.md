@@ -185,3 +185,65 @@ Neither added option needs a new measurement. Each is a reading of quantities st
 3. The record is larger again (24 numbers per instrument, plus 3 cell counts).
 
 **Not added:** a conservative lower bound on each family's prior (from (b)). It is a new number per family. Its basis would be the spread of each family's rate across instruments, which step 1 did not measure. It is left as a named possibility, not an option weighed here.
+
+**Four-step: step 3 of 4** (step 2 committed 5dbd1e97)
+
+## 3. Step 3: the options refined, and the recommendation
+
+**No option is added here.** Every option weighed below was broken on our stores in step 1, or on step 1's record in section 2.2.
+
+### 3.1 The options after steps 1 and 2
+
+| | Daily (F2, F4, F6) | 1h (F3, F5, F6) | Sources (section 2) | Breaks that stand | New number? |
+|---|---|---|---|---|---|
+| SQ | constant cannot-test; misses 100% of testable rows | false-testable 18 / 306 | (a) no source plans every group on one group's extreme; (b) conservatism with no cost counted | constant; contradicts the gate's docstring and addendum 665's key | no |
+| PF | 0.865 / 0.892 accuracy | false-testable 177 / 306 | (a) per group, as S4 and S3 do | wrong at 1h; inherits CL-965 | no new table: each family's existing prior, by the existing conversion |
+| PF-S | as PF | no can-test reading (0 false, 0 right) | (a), and (c) S4: a figure measured on daily bars is not evidence for an hourly design | inherits CL-965; 1h gets no answer | as PF |
+| PF-D | as PF | as PF | (c) event-driven: the count is fixed, the rate sets the duration | as PF | as PF |
+| WK | not read at the gate | not read at the gate | (b) re-estimation inside the study: that is what the loop's F198 refusals already do | duplicates the F198 refusals; moves the station | no |
+| ANY | false-testable 100% / 90.7% | false-testable 306 / 306 | none | constant the other way | no |
+| MED | misses 46% to 48% | false-testable 90.5% | none: it is no group's figure | no meaning a reader can act on | no |
+| NONE | no reading | no reading | none against; R-CL-22's wording is "estimates" | removes the one a-priori screen; changes a ruled wording | no |
+
+### 3.2 Recommendation: PF-S, written in PF-D's form, with four parts that make it honest
+
+**Recommended: PF-S in PF-D's form.** Three things change in what the gate writes:
+- **Per family.** The gate's per-cell reading is made per family: each family's own completed-trip prior, `completed_trips_prior(TURNOVER[family])`, the conversion `loop_kk_queue` and `loop_first_pass` already use.
+- **As bars needed.** The record carries, per family, the bars that family needs (30 / its prior), next to each cell's bars, and the families each cell can test.
+- **On daily bars only.** Only on daily bars does it say CAN-TEST or CANNOT-TEST. At any other bar size the per-family estimate is still written, as R-CL-22's *"bars x family a-priori turnover"* requires, but marked *"measured on daily bars: not a can-test reading at this bar size"*, and no cell is marked either way.
+
+Four reasons:
+
+1. It is the reading the gate was written to give (route step 3: *"against one family's turnover"*; addendum 99: the gate *"will correctly mark them"*, the families), and the one addendum 665's ruled key asks for (*"per strategy"*). It **implements a ruling's intent rather than re-opening one.**
+2. It is the measured best on daily bars, the only bar size its table was measured on: 0.865 and 0.892 accuracy, against 0.556 and 0.706 for the shipped figure, which marks every daily cell the same way (F2, F4).
+3. It stops writing a wrong answer at 1h. PF's 177 false-testable hourly rows and SQ's 18 become no reading (F3, F5). That follows S4's rule that a planning value comes from evidence about the design being planned.
+4. It adds no table and no measured figure. It reads the existing `TURNOVER` per family through the existing conversion, where the loop today reads only its minimum.
+
+**Four parts the build owes, or PF-S is not honest:**
+
+1. **The six run-start entries (CL-965).** Six `TURNOVER` entries are Phase-1 run starts, not flips (R-CL955 F2): `breakout`, `ma_cross`, `rsi_reversion`, `seasonality`, `stretch_reversion` and `ts_momentum`. `completed_trips_prior` halves them a second time. Until CL-965 or CL-955 makes the table's unit true of every entry, those six families get **no can-test reading**, with the reason *"turnover unit in dispute (CL-965)"*. The build must not quietly halve them. Step 4 plants a run-start entry to show the guard catches it.
+2. **The two readers keep their meaning, stated.** `untestable_cells` becomes the cells **no family** can test, which is the one question the field's readers (`handoff.gate_finding`, `failure_learning.data_gate_line`) can act on. The per-family detail goes on new keys. The record names the change, so a row read across the change is not misread. In step 1's sample, 6 of 90 daily cells are untestable for every family in truth. Under PF, 6 cells also read so (ANY's 144 cannot-test rows are 6 cells x 24 families), but they are not exactly the same 6: 2 of those rows are truly testable.
+3. **The drill follows.** `health/drill_real` reads `GATE_TRIPS_PER_BAR`. It must exercise the per-family reading, or it tests a figure the loop no longer uses. That is the mirror R-CL895-1 F1 found once already.
+4. **The record says what it is.** The record states that the reading is a-priori, measured on daily bars, verified by the pilot (F198), and that it gates nothing. `turnover_basis`'s *"can_test is the conservative reading across families"* is struck, because it is no longer the reading.
+
+**What PF-S moves (measured, step 1).** No verdict, no `ready` and no refusal (F7). On the daily sample, the rows read testable go from 0 to 30.2%, with false-testable at 8.2% and missed at 17.1% (F4). On 1h records, the 96 rows SQ reads testable, 18 of them wrongly, become no reading. The cost of the change is the record's size and the drill. **No decision anyone makes today moves.** The change is to whether the record can be believed.
+
+**Open, and carried as the limit of this recommendation:** how conservative a family's own prior should be (section 2.1 (b)). PF-S uses each family's point prior, which is false-testable on 8% to 15% of truly untestable daily rows. A lower bound per family is a new number, and its basis (each family's spread across instruments) was not measured. It is named, not built.
+
+**Fallback if PF-S is refused: SQ with its record text made true.** Nothing numerical moves. The record says the reading marks every daily cell under 25,000 bars cannot-test (it does not distinguish cells) and is not conservative at 1h. `turnover_basis` already says the second; the first is new text. It leaves the constant reading, which no source supports.
+
+### 3.3 Not in this ruling, and routed instead
+
+- **`failure_learning.data_gate_line` claims the gate refuses cells** (F7: *"the budget goes elsewhere by construction (the gate refuses the cell)"*). The gate does not refuse cells. That text is wrong under every option, so it goes to amos-assistant as a **candidate door row**, not logged here.
+- **A per-bar-size turnover table.** It is what would let 1h cells read can-test honestly. It is CL-955's (F260) open question and R-CL895-1's named limit, and it is not built here.
+- **CL-949's vault row cites Brinton 2015 for conservatism** (section 2's scope correction). That is corrected by dated note on the row when the ask is recorded.
+
+### 3.4 The seven-item break-test, run on PF-S before step 4
+
+- **Reused holdout:** none. No return is read, and the prior is a turnover.
+- **Hindsight labels:** none. The gate still counts FILTERED labels only. Step 1's TRUTH uses whole-series positions, but that scores the option and is never part of it.
+- **Small N per cell:** 150 cells, 40 instruments and 24 families, 2,880 daily rows, scored on GRID candidates (a declared limit). Step 4 re-runs the store leg on a FRESH seeded sample, so the 0.89 is not a property of one sample.
+- **Uncounted trials:** none. No rule is selected on this reading.
+- **Cost differences:** none. The prior carries no cost.
+- **A settled ruling it re-opens:** none found. It implements R-CL-22's *"bars x family a-priori turnover"* per family as written, and addendum 665's *"per strategy"* key. It keeps the estimate at every bar size and withholds only the can-test mark where the figure was not measured. R-CL895-1 (option C, the unit) is not touched: PF-S uses C's conversion per family.
+- **An existing module it duplicates:** none. It reuses `TURNOVER`, `completed_trips_prior` and the per-family call pattern `loop_kk_queue` and `loop_first_pass` already have. WK, the option that would duplicate the loop's F198 refusals, is not recommended.
