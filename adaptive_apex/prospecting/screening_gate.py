@@ -510,7 +510,19 @@ def crypto_screener_v1(pass_valid_until: str,
     money (the authority sign-off, untouched), Group B promotions, and
     changes to the board's ruled category rules themselves."""
     def screen(instrument: str, venue: str, on: str) -> ScreenVerdict:
-        asset = instrument.split("-")[0].split(".")[0]
+        # F156 / CL-804 (register row G35, CP-GATE-NORMALISE): the ONE declared
+        # normaliser, never a strip of this gate's own. Until 2026-11-20 this
+        # line cut the spelling at its first dash and dot, so ANY quote and
+        # ANY vendor suffix was dropped before the §8 lookup and `ETH-EUR`,
+        # `BTC-USDT` and `ETH.US` were approved as the spot asset. The
+        # normaliser removes only the declared quote and suffix
+        # (`SECTION8_QUOTE_CURRENCIES`, `SECTION8_VENDOR_SUFFIXES`); any other
+        # spelling reaches the lookups whole, is named by neither, and stays
+        # pending under its own spelling. Admitting another quote is a change
+        # to those declared sets, which is a ruling and not this gate's act.
+        # Measured before the swap on the live stores: 1,112 crypto spellings,
+        # no asset and no bucket moved (research/R-CL804-gate-normalise.md).
+        asset = crypto_screening.normalise(instrument)
         try:
             group = crypto_screening.group_of(asset)
         except crypto_screening.AssetNotCoveredBySection8:
