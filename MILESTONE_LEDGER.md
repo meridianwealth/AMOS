@@ -110182,6 +110182,13 @@ RULINGS: none raised. H2's definition of done was already on the register and is
 
 FILES. Commit 5609de93: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/strategy_testing/t1_strategy_tester.py`, `tests/test_cl800_venue_identity.py` (new), `tests/test_cost_registry_conformance.py`, `tests/test_authority_model.py`, `scripts/mc_cl800_venue_identity.py` (new), `artifacts/mc_cl800_venue_identity.json` (new), `research/R-CL800-venue-identity.md`. Commit 205e11db: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/replay/replay_runner.py`, `adaptive_apex/run_replay.py`, `tests/test_cl927_symbol_identity.py` (new), `scripts/mc_cl927_symbol_identity.py` (new), `artifacts/mc_cl927_symbol_identity.json` (new), `research/R-CL800-venue-identity.md`.
 
+*Dated note, 2026-11-20 (session A4): the LEFTOVERS block this addendum owed (addendum 700), and two commits made after it. The fold of CL-800, CL-927 and CL-929 is 585d9643 (ratchet 100 to 97 at vault 4d1b17f). The vault Status cells are 01b6f5b, and register row H2 `CP-VENUE-IDENTITY` reads BUILT with its Verified by cell filled at 4d1b17f.*
+
+LEFTOVERS: the symbol half of the identity check, found in research and built here — `FIXED CL-927`
+LEFTOVERS: the replay entry point passed a venue that is not one, found in the build and fixed here — `FIXED CL-929`
+LEFTOVERS: a one-series replay through run_replay ends in ResolutionAbsent under the default alpha — `LIMIT — by design, the refusal contracts/resolution.py states as no default and no nearest match, and amos-assistant said to route it only if a caller needs a one-series replay`
+LEFTOVERS: a paused book handed a disagreeing pair records the identity refusal and not the pause — `LIMIT — by design, the guard sits after COMPONENTS and before every stage that reads a venue, and the pause stays on its own ledger`
+
 ## Addendum 1387 — F234 / CL-837 BUILT: the live-state tests in a builder's own selection are run before landing, read-only, in the sealed live lane on a snapshot of the builder's tree, and counted under their own label (session A12, worktree wt-A12; 2026-11-20)
 
 **The row (R3, with file and quote).** CL-837 (vault `05-build/open-items.md`): *"No check before landing runs a LIVE-LANE test whose code a change touches: a builder's worktree defaults to the hermetic lane, so `tools/suite_time.py` `focused` and `select --run` there deselect every test in `tests/live_state_tests.json` by name, and a change that moves a live-lane pin lands it red"*. The code is `conftest.py`: *"if _MAIN_TREE is not None and not os.environ.get(_lanes.ENV_LANE, "").strip(): os.environ[_lanes.ENV_LANE] = _lanes.HERMETIC"*. Handed as F234-LIVE-LANE-UNCHECKED#1 by amos-assistant, batch B-8 (Hussain: "b-8 is approved").
