@@ -1,0 +1,239 @@
+# R-F256 — the ruled-behaviour residue: 19 unread survivors (CL-943) and a record nothing renews (CL-944)
+
+Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F256-RULED-BEHAVIOUR-RESIDUE, handed by the
+dispatcher from batch B-9. Builds on `research/R-CL920-ruled-behaviour-plants.md` (A13, F246), which is
+read first and not repeated here.
+
+## Route (R4)
+
+**CL-943, the claim with its file and quote.** `adaptive_apex/health/ruled_behaviour.py` `receipt_from`
+reports UNREACHED and CRASHED rulings *"(reported, not graded ...)"*, and its docstring says *"a survivor is
+a candidate, 70% of which developers did not act on"*. The register row: *"19 binding rulings ... Each is a
+candidate the ruled-behaviour lens names nightly and nobody has read"*.
+
+1. Our own data: the lens over this tree at 363ca9e4 reads UNREACHED 13 and CRASHED 6, the same 19 ids the
+   row names (measured below).
+2. The failing thing's own docstring: *"It never calls a ruling ENFORCED ... a survivor is a candidate"*. The
+   lens declares that a reader is owed; it holds no place where a reader's verdict is kept other than
+   `declared_plants.DECLARED` (a plant) and a test that cites the ruling (a link).
+3. Provenance and scope: A13's note, *"The 14 UNREACHED and 6 CRASHED are candidates for a reader, one by
+   one, as R-ECON-1 was; only R-ECON-1 is routed to a verdict here."* Clause (c): the declared limit says no
+   reading exists; it places no bound on how many of the 19 are holes. One of the two read so far was a
+   real hole (R-ECON-1, CL-934).
+4. Consumer: `scripts/run_health_checker.py` step 6t-c, one shadow receipt.
+5. The store: `artifacts/ruled_behaviour/history.jsonl`, 333 rows, all run on 2026-11-20.
+6. The ledger: addendum 1399 carries the residue as LEFTOVERS; no disposition of any of the 19.
+
+The claim survives every step.
+
+**CL-944, the claim with its file and quote.** `scripts/run_ruled_behaviour.py`'s docstring: *"py -3.14
+scripts/run_ruled_behaviour.py --prereg SHA ..."*, a session's command. `ruled_behaviour.status` reads only
+the record. Grep over `scripts/`, `tools/`, `adaptive_apex/` for `run_ruled_behaviour`: the only callers are
+the module's own docstrings, `tools/fold_clusters.py` (a file list) and `governance/gate_report.py` (a census
+entry). Nothing runs it.
+
+1. Our own data (measured below): two of the 27 ASSERTED proofs were already STALE on this tree within
+   hours of the record: R-CL-05 (`gut:scripts/loop_background.py::run_cell_pipeline`) and R-CL-23
+   (`gut:scripts/loop_background.py::judge_survivor`). The receipt reads AMBER (SKIPPED in shadow).
+2. Docstring: A13's pre-mortem item 4, *"The driver is never re-run, so every proof goes STALE. Mitigation:
+   STALE is the alarm"*. The alarm names the decay; nothing answers it.
+3. Provenance: the row was measured by A13 at 1f8a5816 (addendum 1399).
+4. Consumer: the same receipt; a STALE ruling is AMBER until a session re-runs it.
+5. The store: every one of the 333 rows was written by a session's command on one day.
+6. The ledger: LEFTOVERS of 1399; no disposition.
+
+The claim survives every step.
+
+## Check what exists (S3)
+
+`tools/capability_inventory.py --check` on `ruled_behaviour`, `aimed_plants`, `weekly_heavy`, `rerun`,
+`stale_proof` (2026-11-20):
+
+- `health/ruled_behaviour.py`, `scripts/run_ruled_behaviour.py`, `governance/declared_plants.py`: the lens,
+  its driver and its declared plants (A13). The driver takes `--only`; it has no notion of what is DUE.
+- `health/aimed_plants.py` + `scripts/run_aimed_plants.py` (CL-812): the same record-and-reader shape, also
+  run by hand only. Not a re-runner.
+- `health/release_promotion.py` `start_daily_attempt`: the one precedent for the nightly STARTING a long run
+  DETACHED, only on the live tree (`live_tree.is_live_tree`), only when none is running, its log under
+  `data/governance/promotion_runs/`. The shape CL-944 needs; its unit is a promotion, not a plant.
+- `scripts/run_health_checker.py` `run_weekly_heavy`: in-process weekly checks; nothing that runs tests in
+  an export.
+- No module matches `stale_proof`; Glob of `adaptive_apex/health/*ruled*` and `scripts/*ruled*` by mtime
+  returns only A13's three files.
+
+## Own measurement, part 1 (drill step 10) — measured on this tree, 363ca9e4
+
+Derived from data: `ruled_behaviour.status` over `governance/ruling_register.RULINGS` and the record.
+
+| State | Count |
+|---|---|
+| UNCITED | 35 |
+| ASSERTED | 25 |
+| NO_SITE | 21 |
+| UNREACHED | 13 (R-GOV-1, R-OM-4, R-VOC-4, R-EST-5, R-EST-14, R-COV-14, R-KILL-1, R-CL-12, R-CL-15, R-CL-22, R-CL-30, R-ECON-2, R-GIT-4) |
+| NO_NODE | 7 |
+| CRASHED | 6 (R-CER-1, R-TB-3, R-EST-1, R-EST-9, R-CL-17, R-CL-19) |
+| STALE | 2 (R-CL-05, R-CL-23) |
+
+The record: 333 rows (241 SURVIVED, 52 CRASHED, 40 ASSERTED) over three commits, all run on 2026-11-20.
+It fingerprints or plants 206 distinct files. `git log --since=30.days` over those files: 218 commits on
+21 active days, 4 to 29 a day; `scripts/loop_background.py` alone 54. So a hand-run record decays within a
+day, and the lens has no way to tell a SURVIVED row on a changed site from one on an unchanged site: only
+kills carry a test fingerprint, and a survivor is never re-read.
+
+The same tree, read by `run_ruled_behaviour.plants_of` against the record (a scratch reading; the same
+reading is the `due` function once built): 298 plants exist now, 297 are recorded, **1 has never been
+planted** (`R-TB-1`, `gut:adaptive_apex/run_replay.py::main`, a citation that arrived after the run), and
+**29 SURVIVED rows stand on a site that has changed since** (19 rulings, among them R-CL-12, R-CL-22,
+R-CL-30, R-ECON-2, R-GIT-4, R-GOV-1 and R-TB-3 of CL-943's 19). The lens shows none of the 30: it reads
+staleness on kills only. Hours after the record, the lens is already reading 2 stale proofs, 1 unplanted
+citation and 29 survivors whose bytes moved, and only the first is visible.
+
+## Differential (drill step 4)
+
+For CL-944:
+
+- **H1, no CADENCE.** Nothing starts the driver. Evidence: the grep above (no caller); every row is a
+  session's run on one day.
+- **H2, no SELECTION.** Even scheduled, a full run is about an hour of test time over four copies (A13's
+  pilot, 3,582 s) and appends about 300 rows; nightly that is about 110,000 rows a year, most of them
+  re-proving bytes that did not move, and it competes with the nightly's detached promotion attempt (also
+  about an hour). Evidence: the record's size per run (297) and A13's timing.
+- **H3, FRESHNESS READ ON KILLS ONLY.** `status` checks fingerprints only for ASSERTED and CRASHED rows; a
+  SURVIVED row carries no test fingerprint and a new citing site or node is never compared with the
+  record. Evidence: the 1 unplanted citation and the 29 survivors on moved sites above, none visible.
+
+H1 alone would be closed by a cron line; the measurement shows H2 and H3 are what make a cron line either
+too heavy (full runs) or blind (re-run only what the lens calls STALE, which misses 30 of 32 changes today).
+
+For CL-943 (each of the 19 read against the four causes of `R-CL920` section "Differential", narrowed to
+what a READER can find):
+
+- **V1, WRONG BREAK.** A test enforces the ruled behaviour, but gutting the citing functions does not break
+  what it asserts (R-EST-2's case). Remedy: a declared plant.
+- **V2, HOLE.** No test in `tests/` asserts the ruled behaviour (R-ECON-1's case). Remedy: a test, and a
+  declared plant that shows it failing without it; a fault through the door.
+- **V3, NOT BEHAVIOUR.** The ruling governs a disposition, a location or a process no test reaches; the
+  citations are pointers. Remedy: record the reading, so the lens stops naming it as unread.
+- **V4, CRASH ONLY.** The citing nodes reach the code and assert nothing the ruling requires, or they do and
+  the gut was too coarse to show it. Remedy: a declared plant that breaks the behaviour without crashing.
+
+What separates them is a hand reading of each ruling against its sites and nodes, then a run of each
+proposed plant through the driver on an export.
+
+## Gap (R3)
+
+**CL-944. Missing:** a rule for which recorded plants are DUE to run again, and something that runs
+exactly those, unattended, and records them where the lens reads. **Today, in its absence:** the record is
+renewed only when a session runs the driver by hand. Measured on this tree hours after the only runs: 2
+kill-proofs STALE (AMBER, in shadow), 1 citation never planted, 29 survivors standing on bytes that moved,
+the last two invisible.
+
+**What the mechanism does that the check does not require.** The check is "the driver is re-run". The
+mechanism (a) decides DUE per plant from what changed: a plant never recorded, a planted site whose bytes
+moved, a citing node set or any of its test files that moved, or a proof older than a stated age; (b)
+records the citing node set's fingerprint on every row, survivors included, so a survivor's bytes are
+compared too; (c) starts one detached run a night only on the live tree, only when something is due and no
+run is going, at below-normal priority, and writes to a live store (never the tracked
+`artifacts/ruled_behaviour/history.jsonl`: CL-167, a daemon never writes a tracked file); (d) the lens reads
+both records in order and reports the DUE count with ids, so a renewal that stopped is visible.
+
+**CL-943. Missing:** a reading of each of the 19 survivors, and a place for each verdict the lens reads
+(the declared plant, the linked test, or a recorded "not behaviour" reading). **Today:** the lens names the
+same 19 every night and nothing distinguishes a read survivor from an unread one.
+
+## Classification (drill step 6)
+
+Not a HALT class for either row. A health lens born in SHADOW, a driver that breaks code only in an export
+of a commit, a detached nightly start on the promotion attempt's own pattern, and declared plants each
+quoting the ruling's own words: no money, venue, universe or compliance; no §51 or §46.3 amendment; no
+append-only rewrite (the tracked record is only appended to by sessions, as before; the nightly writes a
+new live store); no external send. The one new number, the age at which a proof is re-run whatever changed
+(7 days, chosen a priori below), sits in a health lens, not a decision path. Self-resolved under Hussain's
+2026-10-05 word on health-checker upgrades and carried as provisional **R-F256-1**. Any HOLE the reading
+finds is a fault through the door; a test for it is engineering's.
+
+## Pre-mortem (drill step 7)
+
+Assume this failed in a month:
+
+1. The nightly run competes with the promotion attempt and both time out; a timeout reads as a kill
+   (`TIMEOUT`, an exception), so a survivor turns CRASHED falsely. Mitigation: below-normal priority, two
+   workers, and a timed-out node graded as it is today (EXC, so never ASSERTED); the receipt counts
+   timeouts so load shows.
+2. The due set is always everything (a fingerprint that never matches, e.g. line endings), so each night is
+   a full hour. Mitigation: fingerprints are LF-normalised (as `fingerprint` already is); a test pins that an
+   untouched tree is due for nothing.
+3. A dependency outside the fingerprinted files (a helper the test imports) changes the outcome and nothing
+   re-runs it. Mitigation: the age rule bounds that window to 7 days.
+4. The two records disagree on order, and an old session row hides a newer nightly row. Mitigation: rows
+   carry `recorded_at` (the driver's edge clock, never read in grading) and the merge sorts on it.
+5. The run starts from a worktree or an estate copy and writes a live store there. Mitigation: only on
+   `live_tree.is_live_tree`, as the promotion attempt.
+6. A reader's V3 verdict silences a ruling that later gains a reachable site. Mitigation: a V3 reading is
+   recorded with the site and node fingerprints it was made on and lapses when they move.
+
+## Simulation leg (drill step 13) and pre-registration (2026-11-20, A1; before any mechanism code)
+
+No trading figure, threshold or policy moves, so no `mc_` gate with an R24 literal is owed; one health
+policy number (the 7-day age) is chosen a priori. What is owed is proof that `due` and the starter tell
+the cases apart. Pre-registered here, before the code:
+
+- **World:** a synthetic repository in a temporary folder (A13's `tests/test_cl920_ruled_behaviour.py`
+  world reused): a register, citing functions, citing tests, and a record. The whole population, no seed.
+- **Plants (each must be named DUE with its own reason, and no other):**
+  d1 a citing function added after the record: DUE `new`;
+  d2 a recorded SURVIVED plant whose site bytes changed: DUE `site`;
+  d3 a recorded plant whose citing node set gained a node, or one of whose test files changed: DUE `nodes`;
+  d4 a recorded plant older than 7 days on unchanged bytes: DUE `age`;
+  d5 a row with no node fingerprint (every row before this build): DUE `nodes`;
+  d6 a newer row in the nightly store supersedes an older tracked row for the same plant, so a STALE kill
+  re-proven tonight reads fresh.
+- **Twins (must be silent):** e1 an untouched tree with fresh rows: nothing due; e2 a ruling that no longer
+  binds: nothing due; e3 a CRLF copy of an LF site: not due; e4 the starter on a non-live tree, or with a run
+  going, or with nothing due: no start.
+- **Pass, chosen a priori:** 6 of 6 and 4 of 4 (amended below to 7 of 7 before any code). Anything less is a FAIL and the nightly start is not wired.
+- **Plant added by the research (Shi, Bell & Marinov 2019, below):** d7 a node that passes the baseline,
+  fails under the plant, and fails AGAIN on the untouched file put back is graded FLAKY for that run, never a
+  kill, and the plant stays due.
+- **Added before any code, from pre-mortem item 4 of R-CL920 (a renewal that stops is the decay this row
+  names):** d8 plants are due and no row was renewed by the nightly in the last 2 run days: the receipt reads
+  AMBER, "renewal stopped" (2 days, chosen a priori on the promotion attempt's own basis,
+  `release_promotion.ATTEMPT_WINDOW_DAYS`: tonight's run starts after tonight's receipt); twin e5 plants are
+  due and the nightly renewed a row yesterday: no alarm.
+- **Pass, as amended before any code:** 8 of 8 and 5 of 5.
+- **Scenario check against the research:** ReMT's "most efficient when successively applied to each and
+  every version" is the nightly cadence over the changed set (d1-d3); Ojdanic et al.'s 81% of commit-relevant
+  mutants outside the change is the dependency the fingerprints cannot see, bounded by the age rule (d4);
+  the long-standing-mutants study's 52% degradation is why a reused row is re-checked against its bytes
+  rather than trusted (d2, d3, d5); Shi et al.'s 5-point run-to-run variation is d7. Equivalence does not
+  arise as a grade (as in R-CL920).
+
+**Simulation leg (planted run):** tests/test_f256_ruled_behaviour_rerun.py
+
+## Research, graded (drill step 8; research leg, 2026-11-20)
+
+The leg could not reach four primary PDFs (ReMT, the ICSME 2020 paper, Shi 2019, Cachia 2013). Nothing it
+read has a replication it fetched, so no row is A; a peer-reviewed full text without one is E here, as the
+scale requires. The two A rows on what a kill and a survivor mean are R-CL920's (Niedermayr 2016,
+Vera-Perez 2019, full text there) and are not re-read.
+
+| Grade | Source | Depth | Finding | Bearing |
+|---|---|---|---|---|
+| B | Petrovic, Ivankovic, Fraser & Just, "Practical Mutation Testing at Scale" (Google staff and two academics: they built and run the system they evaluate), arXiv:2102.11378 | full text | *"Mutants are only generated for lines that are changed."*; per snapshot *"we rerun mutation testing on the new code and report new mutants"*; 776,740 changelists; nothing on reusing results across snapshots | renew on change, per change, is practised at scale; it says nothing about decay of old results |
+| E | Zhang, Marinov, Zhang & Khurshid (2012), ReMT, ISSTA | second-hand, through the full text of arXiv:2104.10865 (Seshat) section 5.4 | *"reuses mutation testing results from the previous version and selects only the subset of tests that are affected by the latest change"*; *"most efficient when successively applied to each and every version: if intervals become longer, changes will accumulate"*; sound only if the test selection is | reuse is sound only with a sound selection; renew often |
+| E | Seshat, arXiv:2104.10865 | full text, unreplicated | predicts kill matrices *"with the average F-score of 0.83 for versions that are up to years apart"* | a prediction, not an execution; not used |
+| E — **argues the other way** | Ojdanic, Soremekun, Degiovanni, Papadakis & Le Traon, arXiv:2112.14566 | full text, unreplicated | *"Most (81%) commit-relevant mutants are outside of developers' committed changes"*; *"it is highly pertinent to test the interaction of committed changes with the rest of the unmodified program."* (Java, 5 projects, 288 commits) | selecting only on the planted file misses most change effects: the age rule |
+| E — **argues the other way** | "Keeping Mutation Test Suites Consistent and Relevant with Long-Standing Mutants", arXiv:2212.11762 | full text, unreplicated | *"on overage, 52% degrade"* (source's spelling); *"re-compute mutant suites per release ... makes mutation results inconsistent"* | neither blind reuse nor blind regeneration is clean: re-check each kept row against its bytes |
+| E | Shi, Bell & Marinov (2019), ISSTA | abstract | *"mutation scores vary by 5 percentage points on average between repeated executions"*; *"Almost all modern software projects have some flaky tests."* | a kill must be re-checked on the untouched file: d7 |
+| E | Cachia, Micallef & Colombo (2013), ENTCS 294 | abstract | *"incremental mutation testing ... leverages the iterative nature of agile development"*, results *"preliminary"* | context only |
+| C | Stryker documentation (sells nothing measured; a tool's own spec) | full page | a Timeout mutant *"is counted as "detected""* | the load trap: a timeout must never read as an assertion kill (already EXC here) |
+
+No source gives a cadence in commits per day; the 7-day age is chosen a priori (below), not sourced.
+
+**Agreement:** (preliminary, before the build) the code (a record renewed only by hand, staleness read on
+kills only), the vault (CL-944: a proof can only go stale) and the research (renew on change; reuse is sound
+only with a sound selection; most change effects lie outside the changed file; flaky runs move scores) agree
+that renewal must be scheduled, selected on change, re-checked against its bytes, and bounded in age. They
+disagree on whether the changed file alone selects soundly: ReMT and Google select on the change, Ojdanic et
+al. say 81% of what a change affects lies elsewhere; decided by selecting on the change AND an age bound.
