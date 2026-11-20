@@ -1,0 +1,274 @@
+{
+ "prereg": "research/R-CL917-reused-symbols.md Step 4a (74844775)",
+ "real": {
+  "AS_MEASURED": {
+   "breakout": {
+    "ALIVE_minus_PIT": 0.04134755988346647,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.1274773141758076,
+    "PIT": 0.07428714929417413
+   },
+   "ma_cross": {
+    "ALIVE_minus_PIT": 0.05201338373420292,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.14394504803434005,
+    "PIT": 0.17068351752371125
+   },
+   "ma_crossover": {
+    "ALIVE_minus_PIT": 0.0529859071892432,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.13903116308998398,
+    "PIT": 0.17433577728285415
+   },
+   "rsi_reversion": {
+    "ALIVE_minus_PIT": 0.022517434450209206,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.07753981060558479,
+    "PIT": 0.3280854735260892
+   },
+   "stretch_reversion": {
+    "ALIVE_minus_PIT": 0.014866034415994767,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.06068443837693277,
+    "PIT": 0.20416110223551265
+   },
+   "ts_momentum": {
+    "ALIVE_minus_PIT": 0.05188063084866443,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.1498711272184943,
+    "PIT": 0.15363479941135597
+   }
+  },
+  "R1_at_least_half_pass": true,
+  "RESTORED": {
+   "breakout": {
+    "ALIVE_minus_PIT": 0.04662246864684462,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.13219562806461038,
+    "PIT": 0.06956883540537133
+   },
+   "ma_cross": {
+    "ALIVE_minus_PIT": 0.06789322035242212,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.15943921201633507,
+    "PIT": 0.15518935354171623
+   },
+   "ma_crossover": {
+    "ALIVE_minus_PIT": 0.06441450896889317,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.15159535039854008,
+    "PIT": 0.16177158997429805
+   },
+   "rsi_reversion": {
+    "ALIVE_minus_PIT": 0.026429085589011858,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.07909401279701878,
+    "PIT": 0.3265312713346552
+   },
+   "stretch_reversion": {
+    "ALIVE_minus_PIT": 0.019190696770401278,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.06230778210772697,
+    "PIT": 0.20253775850471845
+   },
+   "ts_momentum": {
+    "ALIVE_minus_PIT": 0.06867117217194335,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.16561011822720184,
+    "PIT": 0.13789580840264842
+   }
+  },
+  "REUSED_OUT": {
+   "breakout": {
+    "ALIVE_minus_PIT": 0.04055566901030275,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.12612882842806852,
+    "PIT": 0.0756356350419132
+   },
+   "ma_cross": {
+    "ALIVE_minus_PIT": 0.052843756205842196,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.14438974786975514,
+    "PIT": 0.17023881768829616
+   },
+   "ma_crossover": {
+    "ALIVE_minus_PIT": 0.05166906533333185,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.13884990676297876,
+    "PIT": 0.17451703360985937
+   },
+   "rsi_reversion": {
+    "ALIVE_minus_PIT": 0.02219803451630603,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.07486296172431295,
+    "PIT": 0.33076232240736103
+   },
+   "stretch_reversion": {
+    "ALIVE_minus_PIT": 0.015158436387115282,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.058275521724440976,
+    "PIT": 0.20657001888800444
+   },
+   "ts_momentum": {
+    "ALIVE_minus_PIT": 0.05066931527742652,
+    "H1": "NOT MATERIAL",
+    "NOW_minus_PIT": 0.147608261332685,
+    "PIT": 0.15589766529716526
+   }
+  },
+  "as_measured_reproduces_f199": true,
+  "bar": 0.1,
+  "date_test_failed": {},
+  "date_test_passed": [
+   "ADT",
+   "ALTR",
+   "APC",
+   "BEAM",
+   "BTU",
+   "CA",
+   "CAM",
+   "DNB",
+   "DO",
+   "DTV",
+   "DV",
+   "EMC",
+   "FRX",
+   "LLL",
+   "MMI",
+   "MNK",
+   "MON",
+   "NE",
+   "NSM",
+   "PCL",
+   "PGN",
+   "PLL",
+   "POM",
+   "S",
+   "SE",
+   "SHLD",
+   "SPLS",
+   "STI",
+   "WFR"
+  ],
+  "input": "artifacts/cl917_reused_tickers/old_series_2026-11-20.json",
+  "input_sha256": "c9de88bd661ee4c9586de32892fe122cffd6f29ec898cc82666fd3d44805ddb7",
+  "moves_restored_minus_as_measured": {
+   "breakout": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.004718313888802783,
+    "PIT": -0.004718313888802797
+   },
+   "ma_cross": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.015494163981995018,
+    "PIT": -0.015494163981995018
+   },
+   "ma_crossover": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.012564187308556102,
+    "PIT": -0.012564187308556102
+   },
+   "rsi_reversion": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.0015542021914339843,
+    "PIT": -0.0015542021914339843
+   },
+   "stretch_reversion": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.0016233437307942022,
+    "PIT": -0.0016233437307942022
+   },
+   "ts_momentum": {
+    "H1": "NOT MATERIAL -> NOT MATERIAL",
+    "H1_changed": false,
+    "NOW_minus_PIT": 0.015738991008707542,
+    "PIT": -0.015738991008707542
+   }
+  },
+  "reading": "confirm R-CL917-1 as an engineering correction of the cache",
+  "restored_loadable": [
+   "ADT",
+   "ALTR",
+   "APC",
+   "BEAM",
+   "BTU",
+   "CA",
+   "CAM",
+   "DNB",
+   "DO",
+   "DTV",
+   "DV",
+   "EMC",
+   "FRX",
+   "LLL",
+   "MMI",
+   "MNK",
+   "MON",
+   "NE",
+   "NSM",
+   "PCL",
+   "PGN",
+   "PLL",
+   "POM",
+   "S",
+   "SE",
+   "SHLD",
+   "SPLS",
+   "STI",
+   "WFR"
+  ],
+  "reused": [
+   "ADT",
+   "ALTR",
+   "APC",
+   "BEAM",
+   "BTU",
+   "CA",
+   "CAM",
+   "DNB",
+   "DO",
+   "DTV",
+   "DV",
+   "EMC",
+   "FRX",
+   "INFO",
+   "LIFE",
+   "LLL",
+   "MI",
+   "MMI",
+   "MNK",
+   "MON",
+   "NE",
+   "NSM",
+   "PCL",
+   "PCS",
+   "PGN",
+   "PLL",
+   "POM",
+   "S",
+   "SAI",
+   "SE",
+   "SHLD",
+   "SLE",
+   "SPLS",
+   "STI",
+   "TE",
+   "WFR"
+  ],
+  "served": 29,
+  "unserved": [
+   "INFO",
+   "LIFE",
+   "MI",
+   "PCS",
+   "SAI",
+   "SLE",
+   "TE"
+  ]
+ }
+}

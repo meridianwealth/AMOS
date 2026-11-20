@@ -1,0 +1,49 @@
+{
+ "prereg": "research/R-CL917-reused-symbols.md Step 4a (74844775)",
+ "r24": {
+  "green": [
+   "AB on the same worlds: S1 no worse than AS_IS, S2 no worse than A, S3 no old-holder series admitted, S4 rule A exact, in every seed."
+  ],
+  "red": [
+   "C: every removed member cut at its removal day and given the delisting haircut; S5 needs its mean error ABOVE doing nothing, in every seed.",
+   "AS_IS: joined by ticker, a reused symbol's member reads another listing; S1 needs AB no worse."
+  ],
+  "same_path": "One world, four arms: each arm computes the same statistic (mean member Sharpe with the delisting haircut on a series that ends early) from the cache that arm would leave. The real-data arm is F199's shipped measurement, unmodified, on three caches.",
+  "seeds": {
+   "fixed": [
+    917,
+    1411
+   ],
+   "fresh": "the run day as YYYYMMDD, passed with --seed, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "GATE_SOUND": false,
+   "PASS": false,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5_plant_red": false,
+   "counts": {
+    "admitted_old_holder": 0,
+    "false_leave": 0,
+    "recall_hit": 2873,
+    "recall_n": 2873,
+    "trap_as_if_removed": 0
+   },
+   "mean_error": {
+    "A": 0.050620650176532556,
+    "AB": 0.00988075807934559,
+    "AS_IS": 0.08707721596212924,
+    "C": 0.027873111798444136
+   },
+   "not_preregistered": {
+    "trap_as_if_removed_admitted": 0
+   },
+   "seed": 20261120,
+   "worlds": 400
+  }
+ ]
+}

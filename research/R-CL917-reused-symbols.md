@@ -340,3 +340,68 @@ seeds. The gate's record is written once per seed set and never overwritten.
 Scenarios step 2 covers that the worlds do NOT: a symbol reused more than twice; a vendor series
 that is itself restated later (step 2, row 9); the 3 holes of break A-1. Each stays a stated
 limit of the ask.
+
+## Step 4b — results of the first pre-registration (74844775): the plant FAILED, so the planted arm is not read
+
+Gate `scripts/mc_cl917_reused_symbols.py`, committed alone at 74aece14 (blob 1a26abf8), after the
+pre-registration at 74844775 and before any run; the blob was the same when it ran. Records, under
+the artifacts folder: the gate's fixed, fresh and real run files (`mc_cl917_reused_symbols_fixed`,
+`_fresh`, `_real`) and the frozen input (`cl917_reused_tickers`, old_series_2026-11-20, fetched
+once by `research/fetch_cl917_old_series.py`: 36 asked, 29 served).
+
+### Step 4b, the planted worlds, as pre-registered and with nothing re-tuned
+
+| Seed | AS_IS | A | AB | C | S1 | S2 | S3 | S4 | S5, the plant |
+|---|---|---|---|---|---|---|---|---|---|
+| 917 | 0.08497 | 0.04983 | 0.00911 | 0.02766 | holds | holds | holds (0 admitted) | holds (2,891 of 2,891; 0 false) | **FAILS** |
+| 1411 | 0.08783 | 0.05217 | 0.00979 | 0.02966 | holds | holds | holds | holds (2,907 of 2,907; 0 false) | **FAILS** |
+| 20261120, fresh | 0.08708 | 0.05062 | 0.00988 | 0.02787 | holds | holds | holds | holds (2,873 of 2,873; 0 false) | **FAILS** |
+
+Mean error is |arm minus truth| in Sharpe, 400 worlds a seed.
+
+**S5 fails in every seed: C's error is BELOW doing nothing, where the pre-registration required it
+above.** By the pre-registration, *"the gate cannot see the trap it was built to see: the GATE is
+unsound and no criterion above is read."* So S1 to S4 are reported in the table and NOT relied
+on. The first round's planted arm proves nothing for the recommendation.
+
+**Why the plant failed, measured and not argued.** The worlds were mis-proportioned against our
+own data. Step 1 counted, of 318 removed tickers, 36 reused, 163 that run on after removal and
+103 that end by it: about nine members that leave and keep trading for every two reused symbols.
+The worlds planted 8 that leave against 12 times 0.6, about 7, reused: roughly one to one. With
+so few leavers, C's wrong haircuts cost less than the reused symbols cost AS_IS, and C also gets
+A's benefit for free (a reused series cut at its removal day is empty). On the real cache step 1
+measured the opposite order: C moved the ruled figures by 0.020 to 0.048 and taking the reused
+series out moved them by under 0.003. The criterion was right about C and the worlds were wrong
+about the estate. That is my error in the pre-registration, found by the plant doing its job.
+
+### Step 4b, the real-data arm (its own validity condition held)
+
+AS_MEASURED reproduces F199's record within 1e-12, so the arm is read.
+
+- **R1: all 29 served series pass the date test** (29 of 29, against a bar of 15). 7 are unserved
+  (INFO, LIFE, MI, PCS, SAI, SLE, TE) and stay named gaps. All 29 are long enough to load.
+- **R2, NOW minus PIT at the decision delta of -0.30:**
+
+| Family | AS_MEASURED | REUSED_OUT (A) | RESTORED (AB) | move, RESTORED minus AS_MEASURED | H1 |
+|---|---|---|---|---|---|
+| stretch_reversion | +0.0607 | +0.0583 | +0.0623 | +0.0016 | NOT MATERIAL, unchanged |
+| breakout | +0.1275 | +0.1261 | +0.1322 | +0.0047 | NOT MATERIAL, unchanged |
+| ma_cross | +0.1439 | +0.1444 | +0.1594 | +0.0155 | NOT MATERIAL, unchanged |
+| rsi_reversion | +0.0775 | +0.0749 | +0.0791 | +0.0016 | NOT MATERIAL, unchanged |
+| ma_crossover | +0.1390 | +0.1388 | +0.1516 | +0.0126 | NOT MATERIAL, unchanged |
+| ts_momentum | +0.1499 | +0.1476 | +0.1656 | +0.0157 | NOT MATERIAL, unchanged |
+
+- **The reading, as fixed in advance:** no family moves by 0.10 or more and no H1 reading
+  changes, so the real-data arm reads *"confirm R-CL917-1 as an engineering correction of the
+  cache"*. The direction is worth saying plainly: putting the departed companies back LOWERS the
+  point-in-time mean on the trend families and so widens NOW minus PIT, from +0.13 to +0.15 as
+  F199 measured it to +0.13 to +0.17. It is the survivorship correction working, by about a tenth
+  of the gap it measures.
+
+### Step 4b, what this round does and does not support
+
+It supports the SIZE of the change on the ruled measurement (the real-data arm). It does not
+support the recommendation's SOUNDNESS on worlds with known truth, because the gate that was to
+show it is unsound by its own plant. The ask is not ready on this round. A fresh pre-registration
+follows, with the world's proportions taken from step 1's counts and nothing else moved, and a
+new gate file, so this round's script and records stand as they ran.
