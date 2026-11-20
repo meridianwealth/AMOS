@@ -3156,6 +3156,10 @@ CL_DISPOSITION: dict = {
     # F219 (2026-11-20, A14): CL-882 the ordering admission rule has one owner, change_ordering.ordering_admission;
     # an entry outside repair with no prediction is admitted, as ruled (04187c83; ledger addendum 1393; vault 933c747c)
     "882": FOLDED_DONE,
+    # F118 (2026-11-20, A7): CL-909 the nightly's artifact-records question reads its blobs through one
+    # git cat-file --batch per pass; in a close's layout the nightly fell from 1,135 s to 606 s; the budget
+    # stays, carried by CL-932 (27ace47f; ledger addendum 1394 at 7ac97866; vault 323c0d41)
+    "909": FOLDED_DONE,
 }
 
 
