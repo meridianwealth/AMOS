@@ -796,3 +796,68 @@ for name in ("drill_architecture", "drill_double_loop"):
         out[name] = {"seconds": round(time.perf_counter() - t, 3), "error": f"{type(exc).__name__}: {str(exc)[:160]}"}
 print(json.dumps(out, indent=1))
 ```
+
+## STEP 3b — the recommendation, stated before any pre-registration (2026-11-20)
+
+**Withdrawn first.** Addendum 1356 recommended (A), "yes for both", on the
+ground that ARCHITECTURE cannot freeze a loop and DOUBLE_LOOP is about 60
+nights from any freeze. *(Dated retraction, 2026-11-20, session A14: that
+ground was not checked against the code. No suite is any number of nights from
+a freeze, because nothing steps the ladder (step 1.0), and a suite started at
+zero would have shed five false alarms (A1).)*
+
+**Recommended for R-CL114-1: (E).** Enrol both checkers for the count and the
+drills, with each record carried in from its checker's first receipt, and
+declare both not eligible for RED until CL-914 is ruled.
+
+The reasons, each from a step above:
+
+1. **It is the only enrolment whose effect does not depend on a mechanism
+   nobody has ruled.** (A') and (B') do the same as (E) tonight. They differ
+   only on the day stepping is built, and on that day (A') opens a freeze of
+   `spawn_and_judge` with no further ruling (step 1 again, "(A') and (B')
+   against (E)").
+2. **The one checker that could freeze has a record against it.** All seven
+   DOUBLE_LOOP REDs on record are one question, and its order is on the
+   false-alarm ledger (step 1.1). With the record carried it is already
+   quarantined (K1).
+3. **It repairs what (C) loses.** Five false alarms are charged to nothing
+   today (C1) and neither drill runs (C3). Step 2.3 supports carrying a record
+   into a new name and gives no support for shedding it.
+4. **The literature does not supply the number that would justify authority.**
+   No source read gives a run count, a false-alarm rate for an automated stop,
+   or a revocation rule (step 2.2). Sixty clean runs bound a rate at about 1 in
+   20, not 1 in 370 (step 2.4). Granting eligibility now would rest on a figure
+   that is chosen a priori and unmeasured.
+
+**What (E) costs, stated.** A new not-eligible condition that must be pinned by
+a test (E1). A one-time carry that must be re-runnable (K4) and must read the
+ledger by checker (K3), with run counts of 70 and 62 (K2). DOUBLE_LOOP will read
+QUARANTINED on two report lines from its first night (K1). ARCHITECTURE gains
+nothing but the count and the drill, which is all (B') would give it too.
+
+**Why not (C).** It is the cheapest, and it leaves the two checkers that file
+RED outside every count the ladder keeps. If Hussain prefers to settle CL-914
+first and enrol nobody until then, (C) is the consistent way to do that, and
+nothing is lost operationally in the meantime (C2).
+
+**Why not (A') or (B').** They are (E) with the freeze question left open.
+
+**On layer 2 (CL-914), no recommendation is made here.** It is its own ask
+with its own four steps. What this note can hand it: (S1) empties H10 of
+meaning on the record; (S2) has no record to step on; (S0) is what runs today
+and contradicts R-7's words. None of the three is ready to recommend, and a
+fourth may be needed: a repair recorded where the ladder can read it.
+
+**What step 4 will test, so the recommendation can fail.** Pre-registered in
+the next commit, before any code:
+
+- that under (E) no world produces an effective RED from either suite, under
+  every stepping rule, including worlds built so that (A') does produce one;
+- that the carry reproduces the replay's counts (70 runs and 2; 62 runs and 3)
+  and is the same when run twice;
+- that the arithmetic of step 2.4 survives false alarms that cluster, which
+  they do on our record (PRODUCTIVE: 16 on one night).
+
+If (E) lets an effective RED through in any world, or the carry is not
+reproducible, the recommendation falls back to (C).
