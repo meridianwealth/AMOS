@@ -109470,3 +109470,63 @@ FILES. `adaptive_apex/governance/pytest_launch.py` (new), `adaptive_apex/governa
 LEFTOVERS: a pytest command line assembled in pieces is not read by the census — `LIMIT — the census reads one list literal`
 LEFTOVERS: five other test files still run the assurance over the working directory, on purpose — `LIMIT — they are about the real repository and none was red`
 LEFTOVERS: an ENV-labelled red at a close is not yet turned into a fault row by the checker — `LIMIT — proposed to amos-assistant, not built`
+
+## Addendum 1376 — F199 / CL-905 and CL-906 BUILT: a stepped intraday rule asks for ONE decision (the stepping view had made `intraday_momentum` quadratic and timed out a release gate), and the convention gate's planted edge is carried in the data so the view no longer blinds it (session A1, worktree wt-A1, 2026-11-20)
+
+Both faults were found by A4 at the release gate of r20261119-784e31a, relayed on amos-assistant's word, and logged through the door today (vault rows at 32ebab69, door lines 2c1703f6). Both are late siblings of CL-851, the stepping view (5842831b).
+
+**The rows (R4, with file and quote).**
+- **CL-905:** `adaptive_apex/research/intraday_session.py` `roles_for` at b42fee28 memoised on *"key = (symbol, interval, int(open_min), int(hold_min), int(confirm_min), n, series[0][0] if n else "", series[n // 2][0] if n else "", series[-1][0] if n else "")"*. `adaptive_apex/research/stepping_view.py` says *"`len(view)` is i+1"*. So every bar was a new key, and `decision_roles` ran over the whole prefix at every bar.
+- **CL-906:** `scripts/mc_cl50_convention_circuit.py` `_edge_rule` at b42fee28 read *"if not params.get("planted") or i + 1 >= len(series): return (i // 40) % 2"*. Under the view `len(series)` is i+1, so the planted branch never ran.
+
+**The gaps.**
+- CL-905: a stepped rule had no way to ask about ONE bar. Every engine that steps `intraday_momentum` rebuilt the whole prefix's session roles at every bar, so a cell cost time quadratic in bars. `scripts/mc_cl517_intraday_family.py` did not finish in 900 s in 784e31a.
+- CL-906: the gate's plant had no causal channel. The planted member traded the unplanted pattern, so the gate read RED I4,I8 on a healthy tree.
+
+**What was built.**
+- **CL-905 (f72139a5):** `intraday_session.role_at` answers for bar i from the bar's own trading day and, for an entry only, the previous one. The day's rule moved into `_day_entry` and `_entry_bar`, which `decision_roles` and `role_at` both read. One memo, `_stamp_row`, is keyed on (symbol, interval, stamp), never on a length or an identity (CL-297). `r_intraday_momentum` in `scripts/run_specifications.py` calls `role_at`. `roles_for` stays for whole-series readers. The view, `base_of` and the census of `tests/test_f199_stepping_view.py` are untouched. The view's docstring gains a dated note: its cost line never covered this family.
+- **CL-906 (d8ab1b8c):** `_with_signal` gives each planted bar a third field, "the next bar closes higher" (None on the last bar), and `_edge_rule` reads it at bar i. The closes, the seeds, the member's positions and all eight invariants are unchanged.
+
+**What CL-905's mechanism does that the check does not require.** The release gate only needed to finish inside its budget. `role_at` is a general per-bar reader for any stepped session-timed rule. It reads no stamp after its bar on a whole list as well as on a view. It hands a series whose close instants descend inside its walk to `decision_roles` on the prefix, and does not guess.
+
+**R1.** `STAMP_ROWS_MAX` 4096 is chosen a priori. One decision reads at most two trading days of bars; the finest hunted interval is 15m, 96 bars a continuous day; so 192 rows serve one series and 4096 about twenty side by side. It bounds memory only: a miss recomputes the same value. It is not in a decision path.
+
+**Why not unwrap the view (the contrary design).** The two declared whole-series caches are causal per element. Whole-series ROLES are not: the entry is the last bar of the day inside a window, so on an irregular series a later bar in that window changes an earlier bar's entry. The prefix's roles are the causal ones, and they are what the view has computed since 5842831b.
+
+**Measured** (`research/measure_cl905_step_cost.py`, `artifacts/cl905_step_cost/run1.json`; derived from data built in the script: 15m bars on the clock, BTC-USD.CC, open_min 30, hold_min 60):
+
+| Bars | OLD close instants computed | NEW close instants computed | NEW stamps read per bar |
+|---|---|---|---|
+| 500 | 125,250 | 500 | 48.6 |
+| 1,000 | 500,500 | 1,000 | 49.2 |
+| 2,000 | 2,001,000 | 2,000 | 50.1 |
+| 16,000 | not run | 16,000 | 50.4 |
+
+- OLD is n(n+1)/2 exactly; NEW is n. Answers that differ between the two paths: 0.
+- Before the fix at b42fee28, with the shipped rule on 2,000 bars: 2,000 role builds and 16.7 s viewed, against 1 build and 0.018 s on the whole series, with 0 position differences. A4 measured 16.0 s at faf2bf1d.
+- `scripts/mc_cl517_intraday_family.py` on the final code: GREEN, I1 to I10, seed 20261103, in 19.8 s (48 s at r20261118-9af1181 by A4's review).
+- `scripts/mc_cl50_convention_circuit.py` on the fixed tree: GREEN. Its `planted_family`, `twin_family` and `invariants` EQUAL the record `artifacts/mc_cl50_convention_circuit/run_2026-11-04.json` field for field. The one key that differs is `book.families`, 34 against 30: families added to `GRIDS` since that record.
+
+**No Monte Carlo gate was written.** No figure, threshold or policy in a decision path moves. The proof is deterministic: at EVERY bar of seven series (crypto 15m and 1h, a US session with and without gaps and with a drifting 5-minute phase, FX, a symbol with no clock) `role_at` equals `decision_roles` on the prefix, and the rule's positions equal an independent walk of the prefix roles.
+
+**PROVISIONAL R-CL906-1 (self-resolved, carried to Hussain by amos-assistant).** A gate's PLANT changed the channel by which its member learns the planted answer. The change was made AFTER and separately from the build it accommodates: CL-851 landed at 5842831b on 2026-11-18, and this change is d8ab1b8c on 2026-11-20, its own commit, with no build in it. Recommendation: confirm. Break-test: no scenario, seed, close, threshold or invariant moved; the gate's result equals its record; `tests/test_cl50_convention_circuit.py` made the same move for its own fixture inside the CL-851 build. What would overturn it: a ruling that a gate's plant is part of the check under R3, in which case the route is §46.3.
+
+**An S1 repair of my own, found by this build's focused set (248c6eb1).** `tests/test_cl410_series_clock.py::test_crypto_and_unmapped_venues_end_at_utc_midnight` pinned 005930.KO as an unmapped venue. CL-62 was ruled (a) and my build acc626a2 gave .KO the KRX calendar, so the test has read RED since 2026-11-19. That build's focused set did not name the series clock; the step skipped is drill step 18's blast check on the consumers of the calendar. The test was edited by function identity (the unmapped venue is now NESN.SW, measured today), and a KRX pin was added. No code moved.
+
+**Tests.**
+- CL-905 plants (`tests/test_cl905_intraday_step_role.py`): 12 RED and 16 GREEN on b42fee28; after, 28 passed.
+- CL-906 plants (`tests/test_cl906_mc_cl50_plant.py`): on the gate at f72139a5, 4 RED and the twin GREEN; after, 5 passed.
+- Focused, on the first version of the fix at b42fee28 (every test file naming intraday, the stepping view, rule_bench, replay_proof, family_convention or fill_convention): 1,343 collected, 1,342 passed, 1 failed. The failure is the test_cl410 pin above.
+- On the final code: test_cl905, test_cl517_intraday_family, test_f199_stepping_view, test_f199_replay_proof, test_f67_rule_fidelity and test_cl410_series_clock, 109 collected, 109 passed; test_cl906 and test_cl50_convention_circuit, 26 collected, 26 passed.
+- The focused set on the landed head d8ab1b8c is running as this is written; its counts go in a dated note under this addendum.
+
+**Not done, and said so.** A4 saw ten other release gates at about twice their earlier time. Neither fix touches the view's own cost, and I did not separate machine load from it; amos-assistant is carrying that to Hussain as two options.
+
+RULINGS: none. R-CL906-1 is a self-resolved provisional awaiting Hussain's confirm, stated above. No threshold, scenario or criterion moves in either build.
+
+LEFTOVERS:
+- a descent in close instants older than the previous trading day is not seen by the per-bar reader `LIMIT — stated in its docstring, no reader is defined on a series that is not ascending`
+- the per-stamp memo serves the process-wide default calendar, so a calendar change needs a restart as before `LIMIT — no new staleness, the calendar was already one process-wide object`
+- ten other release gates at about twice their earlier time are not separated from machine load `RULING — amos-assistant carries budgets or a cheaper view to Hussain`
+
+FILES. Door lines 2c1703f6: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. S1 repair 248c6eb1: `tests/test_cl410_series_clock.py`. CL-905 f72139a5: `adaptive_apex/research/intraday_session.py`, `scripts/run_specifications.py`, `adaptive_apex/research/stepping_view.py`, `tests/test_cl905_intraday_step_role.py` (new), `research/R-CL905-intraday-step-role.md` (new), `research/measure_cl905_step_cost.py` (new), `artifacts/cl905_step_cost/run1.json` (new). CL-906 d8ab1b8c: `scripts/mc_cl50_convention_circuit.py`, `tests/test_cl906_mc_cl50_plant.py` (new). This addendum: `MILESTONE_LEDGER.md`.
