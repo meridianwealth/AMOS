@@ -11,6 +11,8 @@ ratification.
 
 **Four-step: step 3 of 4**
 
+*(The marker above reads step 3 until the gate lands: the commit route admits a note whose **Simulation leg:** names a gate not yet in the tree only under that marker, and the pre-registration must land before the gate. `tools/ask_readiness.py` reads the steps from the headings, not from this marker. It turns to step 4 in the results commit.)*
+
 Measured at wt-A4 HEAD ab50dd97 against vault afb16f1 (`C:\Users\info\Documents\AMOS-vault`) and
 the live alert store `data/alerts/outbox.jsonl` of the live tree.
 
@@ -271,3 +273,72 @@ provisional_build, the watches), not only the queue.
 **Out of this build, to be logged through the door as leftovers:** `scripts/backfill_external_
 discoveries.py` `split_row` mis-reads CL-306 today (keeps a pipe inside backticks, against S1);
 `handoff_check.open_fault_rows` drops a mis-shaped row in silence.
+
+## 7. Step 4 — Pre-registration (fixed before any code of the build or the gate is written)
+
+Gate **`scripts/mc_cl788_fault_rows_and_loss_page.py`**, committed ALONE after this section and
+before any scored run. Seeds fixed **788, 789**, 300 worlds each; a fresh seed by `--seed`. No
+clock is read; a world is determined by (seed, index). The gate calls the SHIPPED functions —
+`rulings._fault_rows`, `rulings.routing`, the new `rulings.misshaped_fault_rows(vault)` (a list of
+`(id, line_no, cells)` for every `| **CL-` row not at `FAULT_LOG_HEADER`'s width) and
+`rules.register_shape(root, vault=..., daemon_alive=...)` — on a temp vault per world.
+
+**Reader worlds.** A synthetic fault log of 20 to 60 rows, each at the header's 10 cells, its
+Needs-a-ruling cell drawn from the classes `ruling_cell` reads (`**YES** — …`, `no`, a RULED cell
+citing an addendum, `—`), Status from {OPEN, ~~OPEN~~ FOLDED, DONE}; in 0 to 30 % of rows one
+cell carries an escaped pipe (` \| ` or `\|x\|`); then 0 to 5 rows are DAMAGED, each by one of:
+(d1) unpadded separators (`a|b|c`), (d2) a bare ` | ` inside a cell, (d3) a bare `|x|` inside a
+cell. Truth is the row as generated, before damage.
+* **G1 no mis-route:** every row the shipped `_fault_rows` yields routes as its truth on (id, the
+  `ruling_cell` class of Needs, Status) — **0** mis-routes.
+* **G2 no silent loss:** every damaged row is either yielded and routed as its truth, or named by
+  `misshaped_fault_rows` — **0** lost.
+* **G3 nothing else moves:** every UNDAMAGED row's `routing` entry is identical shipped and under
+  the HEAD reader — **0** differences. And on a copy of the LIVE fault log (956 rows at vault
+  afb16f1 or later), `routing` is identical shipped and HEAD — **0** differences.
+
+**Alarm worlds.** A register state from {SOUND, RE-RENDERED (non-empty, a table fingerprint
+changed), EMPTY}, × an open `shared_watch` loss event for that register {yes, no}, × daemon
+liveness for `shared_watch` {alive, dead, not supplied}; `RS.watch` and `SW.open_events` are fed
+the world through the shipped functions' own inputs (temp vault and temp `data/governance/
+shared_watch` store).
+* **G4 the rule:** with the watcher ALIVE and the register EMPTY or carrying an open loss event,
+  `register_shape` yields **no** candidate for it; in every other world it yields exactly what the
+  HEAD rule yields, key included — **0** violations.
+* **G5 materiality, one page per loss:** in every world with the watcher alive and an open loss
+  event, the P1 pages from `register_shape` + `shared_file_loss` together number **1** shipped,
+  and **2** under the plant in every such world where the register is not SOUND.
+
+**PLANTS (same path), each must read RED:** (P-A) `_fault_rows` replaced by its text at HEAD
+ab50dd97 (`line.split(" | ")`, `len(c) >= 10`): G1 or G2 RED. (P-B) `register_shape` replaced by
+its text at HEAD ab50dd97 (no liveness, no loss read): G4 and G5 RED. The shipped run is the GREEN
+twin; it must PASS on both fixed seeds and on one fresh seed.
+
+REPORTED, not gated: the count of damaged rows by damage kind and how each was handled (yielded
+right / named); the live file's 43 escaped rows' routing.
+
+**Pinned by tests, not the gate:** the flood bound (one `UNREADABLE` queue item per register
+however many rows are mis-shaped), and the writer `ruling_record.row_cells` unchanged.
+**Materiality, stated:** every gated clause is a count with tolerance 0; G5 is the one effect
+claim, and it is a per-world equality, so no standard error is owed.
+
+**Sources the build leans on, by grade** (the step 2 table's rows, grade first; nothing new):
+
+| Grade | Source | Leaned on for |
+|---|---|---|
+| A | S1 GFM §4.10 | the escape is the spec's form; a renderer never refuses a row (why silence is possible) |
+| A | S2 RFC 9413 | refuse loudly rather than tolerate in silence (the UNREADABLE item) |
+| B | S4, S5 Alertmanager (CNCF open source, sells nothing directly) | inhibition as design; the absent-key over-mute rule (key the inhibition on the register) |
+| B | S6 Google SRE book (Google sells cloud) | a second page for one issue is unnecessary |
+
+**Simulation leg:** scripts/mc_cl788_fault_rows_and_loss_page.py (the gate pre-registered above;
+its R24 literal names plants P-A and P-B and the shipped GREEN twin).
+
+**Agreement:** (as of step 3, before the results) the code (what runs: `_fault_rows` splits on
+`" | "` and drops short rows; `register_shape` keys every loss on `e3b0…`), our measurement (the
+plants and the outbox's 23 rows) and the research (S1, S2, S4 to S6) agree on the reader and on
+inhibiting the loss page. They DISAGREE on one point: the vault's R-F46-1 reads *"one re-render is
+one alert, however long it stands"* for every damage, and the store shows a loss is not a
+re-render — two incidents under one key, and a second alarm owns losses since F150. Nothing read
+covers a dead suppressor; that clause rests on our measurement alone. The results section will
+restate this line against the gate.
