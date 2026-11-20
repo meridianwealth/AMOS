@@ -332,3 +332,27 @@ lens cares about (the kill fingerprints) unless survivors and node sets are fing
   plant) and 2 readings.
 - CL-959: `tests/test_forward_feedback.py::test_when_two_causal_dials_are_crossed_the_earlier_in_f28_order_names_the_cause`
   (RED under the reversed order, green as built; file 13 collected before, 14 after).
+
+## Results against the pre-registrations at 80a380f5 and 1fcee00b
+
+- **Plants and twins** (`tests/test_f256_ruled_behaviour_rerun.py`, 17 nodes): d1 new, d2 site, d3 nodes, d4 age
+  (due at 7 days, not at 6), d5 nodes, d6 the nightly row supersedes the older session row whichever file is
+  read first, d7 FLAKY and still due, d8 renewal stopped AMBER; e1 nothing due, e2 the unbound ruling never due,
+  e3 CRLF not due, e4 no start off the live tree, with nothing due, or beside a live pid, e5 a renewal last night
+  GREEN; r1 READ_NO_BEHAVIOUR, r2 lapses on a new node and on a new site, r3 a false quote refused and AMBER,
+  s1 a reading never hides a kill. **8 of 8, 5 of 5, 4 of 4: PASS.** 13 were RED on 363ca9e4 and r1-s1 RED
+  before the reading code.
+- **The live record** (`scripts/run_ruled_behaviour.py --prereg 80a380f5 --commit 245af6d6 --due --only` the 19,
+  R-CL-12's new plant, the 2 stale and the 1 unplanted, 2026-11-20): due 126 plants, baseline 113 nodes, 112
+  passed, 0 not green; 126 rows recorded (ASSERTED 26, CRASHED 21, SURVIVED 79), every declared plant ASSERTED,
+  no FLAKY. The lens over this tree then reads **ASSERTED 44 (was 25), UNREACHED 0 (was 13), CRASHED 0 (was 6),
+  STALE 0 (was 2), READ_NO_BEHAVIOUR 2**, NO_NODE 7, NO_SITE 21, UNCITED 35. It reads AMBER (SKIPPED in shadow)
+  on "renewal stopped": 195 plants of other rulings are due because their rows predate the node fingerprint;
+  the nightly's first renewal takes them (about an hour, once), and the reading turns GREEN when it lands.
+
+**Agreement:** the plants (17 of 17), the live record (19 survivors converted, 22 of 22 declared plants killed
+by assertion, 0 flaky) and the research agree: a survivor is mostly a link the citation failed to make (15 of
+19 here, as Vera-Perez found), a renewal selected on change must also fingerprint what survived and be bounded
+in age, and a flake must be re-checked before it counts. They disagree twice, and both are recorded: the
+change-only selection of ReMT and Google against Ojdanic et al.'s 81% outside the change (decided by the age
+bound), and the vault's reading of the 19 as possible holes against the reading's 1 of 19 (CL-959, built).
