@@ -110236,3 +110236,80 @@ LEFTOVERS: no tool checks that a hand-off's SUITE line carries the live lane cou
 LEFTOVERS: how often a red is labelled this change's when a moving store caused it is unmeasured, and no source measured it — `LIMIT — grade E in the note and worth pre-registering only if a label is ever used to decide anything`
 
 FILES. Build commit 3e4ef7b5. `adaptive_apex/governance/live_lane_check.py` (new), `adaptive_apex/governance/sealed_suite.py` (`lane_argv`, `selected`, `run`), `tools/suite_time.py` (`dropped_live`, `owed_live`, `hermetic_rc`, `run_selection`, `live_leg`, `focused`, `run_focused`, `main`), `tests/test_cl837_live_lane_check.py` (new), `research/R-CL837-live-lane-before-landing.md` (new), `research/measure_cl837_live_lane_reach.py` (new), `research/replay_cl837_live_lane.py` (new), `FIX_DRILL.md` (dated addition), `POINTERS.md` (one pointer), `adaptive_apex/governance/fold_notes/F234-LIVE-LANE-UNCHECKED.json` (new, the fold note)
+
+## Addendum 1388 — F250 / CL-926: a wake for idle sessions, RESEARCHED by the four steps and put to Hussain as two asks; nothing built. The sessions were idle about 59% of the time, and the largest part of that waits to be cleared, which no wake can end (2026-11-20)
+
+**What this is.** Cluster F250-IDLE-SESSION-WAKE, row CL-926 (K00:design), handed to A14 by
+amos-assistant on Hussain's word of 2026-11-20 (ledger note 41ab5f85, *"yes for the heartbeat
+decision"*). The note is `research/R-CL926-idle-session-wake.md`, one commit a step: step 1
+a7a32eca, step 2 a59ce4ec, step 3a 464e3ddf, step 1 again cfbaa087, step 3b f62c6a26, the
+pre-registration 6c0d94b7, the gate alone 1b9b495e, the results 25888cf0. `tools/ask_readiness.py`
+reads it READY.
+
+**The gap (R3).** Nothing wakes a session that ended a turn with its next step known and nobody
+prompting it. Measured on the fifteen sessions' own turn times, the board and the close queue since
+2026-11-13T20:09Z: 590 idle episodes of at least five minutes, 1,414 session-hours, about 59% of the
+window. By each session's own last words: waiting to be cleared 442 hours (31%), waiting on Hussain
+296 (21%), a next step of its own and unprompted 184 (13%), waiting on the assistant or a peer 151
+(11%), no pattern 342 (24%). An open hand on the board is next-step-known for 17% of its idle hours.
+
+**ASK R-CL926-1, a wake for idle sessions.** Recommended, (R): every session declares its state
+when a turn ends, and the Stop hook refuses a turn that ends undeclared; a session that declares
+itself runnable is sent back by its own Stop hook at most twice, then named to the assistant; a
+timer wakes the assistant every 4 hours to read the states and message only the runnable or the
+event-missed; a claim's release tells its recorded waiters. The other options: (F) the same without
+the Stop-hook rule; (A) the timer as handed, not recommended; (d) nothing. His to rule: who is
+woken, the interval, and a daily dollar ceiling that he names. It changes one thing in CL-692's
+ruling: a third cause that may wake the assistant, 6 times a day.
+
+- The 4 hours and the cap of two are chosen a priori, each with its reason in step 3b.1.
+- The prices are derived: about USD 2.1 an assistant wake is A10's figure
+  (`research/R-CLEAR-PER-CLUSTER.md` section 11: seven turns, a cached list-price table); about USD
+  0.20 a session wake with a warm cache and about USD 2.4 after an hour idle are measured in step
+  2.2 on 22,874 API calls at the same table.
+
+**ASK R-CL926-2, the larger idle, as a separate decision.** 442 session-hours in 6.69 days were
+sessions waiting to be cleared, 243 of them between 23:00Z and 10:00Z. `research/R-HANDSOFF-LAUNCHER.md`
+section 7 said to build its variant A *"If overnight or long-absence idle is material"*. The
+recommendation is only that this measurement be put to him as meeting that condition. Nothing is
+recommended between leaving CL-692 as ruled, flipping its switch, and the launcher.
+
+**Gate.** `scripts/mc_cl926_idle_wake.py` (blob ccae75b4dbc0, unchanged since 1b9b495e) PASSES on
+fixed seeds 926 and 20261120 and on fresh seed 25290644. With true declarations (R) wakes no
+blocked session, takes back about 40% more hours than the timer for a twelfth of its dollars, and
+never re-prompts more than twice. The three plants FAIL as they must. On the live episodes that
+ended by 2026-11-20T12:00Z: 72 episodes, 183.74 hours, USD 98.32, identical twice.
+
+**Limits, stated with the asks.**
+- How truly a session would declare its state is unmeasured; the simulation uses a grid of error
+  rates.
+- What a session does when woken with nothing new is unmeasured. Work follows 54% to 70% of today's
+  wakes whatever the session said it waited for, because today's wakes carry something.
+- Whether a Stop hook can re-prompt in this version of Claude Code is half documented.
+- Every dollar assumes per-token billing at a cached list price.
+- The kind of idle is a pattern on prose. A 20-episode sample found the first patterns' "next step"
+  class was mostly waits for a clear; a clear class was added and the second version was not
+  re-sampled.
+- **A flaw in the gate, found after the run and not fixed:** episode lengths are drawn from a
+  lognormal with no upper limit, so the simulated hours and dollars of every policy are inflated by
+  the same tail. The invariants do not depend on it. The live-week figures are the ones to quote.
+  Truncating and re-running would be a new trial.
+
+**Also logged on this hand.** CL-930 (K04, F247): a WAITING claim keeps the holder it met, is not
+re-read on release, records no override and reserves nothing unless ALONE. Found while landing this
+row's own door lines.
+
+RULINGS: none yet. R-CL926-1 and R-CL926-2 are with amos-assistant for Hussain. Nothing is built,
+and nothing was self-resolved.
+
+FILES. `research/R-CL926-idle-session-wake.md` (new), `scripts/mc_cl926_idle_wake.py` (new, the gate).
+No estate code changed.
+
+LEARN (drill step 23). The row named an idle that turned out to be 13% of the idle. Measuring the
+two kinds apart before breaking any option is what found the other 52%, and the first classifier
+would have hidden it: it filed sessions waiting for a clear under "next step known". A measurement
+that sorts by a session's words owes a read of a sample before its shares are believed.
+
+LEFTOVERS: how truly a session declares its state, and what it does on a blind wake, are unmeasured and can only be measured after a build that he has not ruled — `RULING CL-926`
+LEFTOVERS: the gate draws episode lengths with no upper limit, which inflates every policy's simulated hours and dollars alike and leaves the invariants untouched — `LIMIT — stated flaw, a re-run would be a new trial`
+LEFTOVERS: a WAITING claim is never re-read when its holder releases — `CL-930`
