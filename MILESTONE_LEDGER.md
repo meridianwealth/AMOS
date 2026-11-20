@@ -112645,3 +112645,66 @@ FILES.
 - research/R-CL966-fx-weekend-bars.md, research/measure_cl966_weekend_joins.py, scripts/mc_cl966_weekend_fold.py and their records, in 9b6566be through 4e0f9df6
 - adaptive_apex/scenarios/decline_staleness.py (one entry and its dated note), in 0f7c8e37
 - MILESTONE_LEDGER.md (this addendum)
+
+## Addendum 1431 — F03 / CL-814 BUILT and RUN as RULED (R-CL814-2, A): each live legacy single-rule pass was re-checked on two counted looks, at the decision close and at its first tradable price, and 7 of 12 now WAIT at T2 on a named door of their own legacy judgement (session A2, worktree wt-A2, 2026-11-20)
+
+**The ruling.** R-CL814-2, option A, Hussain verbatim *"yes"* (then *"both"*), ledger note d374390f under addendum 1421.
+* The ruling records its breaks: two counted looks rather than R-CL814-1's "once", and the pre-set 90% and 10% bars, which option A fails.
+* The judge-of-its-date route is NOT ruled.
+* The research is `research/R-CL814-2-attributable-pair.md`, READY: steps c29c59b0, c34ec414 and dc216458; pre-registration fd123bbd; gate `scripts/mc_cl814_2_attributable_pair.py` a704d549; results 29b9fe7b; Agreement 5abf6f09.
+
+**What was built (8988307f):**
+* `adaptive_apex/research/convention_recheck.py`, version `convention-recheck-2`:
+  * `legacy_doors` reads a pass's own `g1_doors` plus KC4;
+  * `door_states` and `attribute` give the ATTRIBUTED doors, and the ABSENT ones, which are named and never read as passing;
+  * `pair_outcome`;
+  * the T2 wait names the attributed doors.
+* `scripts/run_convention_recheck.py`: `run()` makes two counted looks through one local `look()`, the decision close first (spawn `-CC`, the legacy fill) and then the worst executable fill (spawn `-CR`). It records both judged rows and both door lists.
+* A4's F240 / CL-895 `trips=None` is kept in the new look. A first draft of this block had reverted it; the focused run's F240 census caught it and it was restored before landing.
+
+**What it does that the check does not require:**
+* A door that fails at BOTH prices is read as the judge's drift and left to the existing gates, so a pass already failing an unrelated door is still checked for what the fill alone breaks.
+* A door the legacy judge had and today's judge no longer runs (drawdown_envelope, on all 12) is recorded as absent, never as a pass.
+
+**The counted run, made from the live tree** (a worktree's empty stores would have found nothing owed):
+* `scripts/run_convention_recheck.py --run --as-of 2026-11-20` exited 0.
+* The live convention re-check store (under the tester data folder) has 12 rows (sha256 0c0de4e5b744d69d).
+* The live KC4 trial pool gained exactly 24 counted re-check spawns (`S-BG-NNNN-CC` and `-CR`, unique).
+* Holds:
+  * **S-BG-0238** (its only flip is the cross-rule KC4 door, added since);
+  * **S-BG-8878**, **S-BG-10385** and **S-BG-12567** (their failing doors fail at both prices);
+  * **S-BG-11265** (no door flips).
+* Waits:
+  * **S-BG-0239** (kc4);
+  * **S-BG-7669** and **S-BG-7685** (kc3_fragility);
+  * **S-BG-10696** (kc1_risk_gate, kc2_return_floor and kc3_fragility);
+  * **S-BG-10924** (kc2_return_floor);
+  * **S-BG-14325** (cost_speed_limit and kc3_fragility);
+  * **S-BG-15164** (kc3_fragility and sample_sufficiency).
+* Before the run, all 12 waited at T2 as owed. Now the 5 that hold lift, and the 7 wait ON FINER DATA, each naming its doors.
+
+**Against step 1's measurement (8 in the morning dry run, 7 now), measured and not explained away:**
+* **S-BG-12567** holds now. Its KC3 comparator read 47.96 in the morning and 7.64 tonight, so kc3 now fails at BOTH prices.
+  * The cause is not established. It is not CL-941/948's rule: `first_block` reads DPLM.LSE's series CLEAN.
+  * The series the judge reads is `DPLM_LSE_daily.csv` (`series/adjusted_source`).
+* **S-BG-14325** adds cost_speed_limit, since it now passes at the close (0.095 against a ceiling of 0.135) and fails at the fill (0.084 against 0.079). That follows A4's F240 change to the judge's trips, which landed between the two runs.
+* Both moves are today's judge reading today's series. The pair takes them as they are, which is what A was chosen for.
+
+**Tests.**
+* `tests/test_cl814_2_attributable_pair.py` (new, 7): on the base 6 plants RED and 1 twin GREEN; with the build, 7 passed.
+* `tests/test_cl814_convention_recheck.py`: 19 collected before and after. One test pinned the superseded single look and was edited by function identity (`test_plant_a_failed_recheck_is_recorded_waits_and_counted`, old assertions struck in place; the helper `_fake_loop` gains `computes_close`).
+* With `tests/test_f240_pilot_unit_other_callers.py`: 51 passed.
+* Focused (55 files): 946 collected, 942 passed, 4 failed. Two of the four were this build's F240 revert, fixed before landing. `test_f58` passes rerun alone (ENV: a git object write). `test_f200_append_census` was PEER (A1's ruled_behaviour.py:699, fixed by A1 at 55858062).
+* Live lane: 4 collected, 4 passed.
+* An uncounted dry run of the live tree's built code on scratch copies gave the same 12 outcomes as the counted run, with no live write.
+
+**Learn (step 23).**
+* Rewriting a whole block by text replacement reverted a peer's lines inside it. The focused census caught it; the commit route's revert check would have too. The step skipped was reading HEAD's version of the block just before replacing it.
+* A dry-run harness that imports the worktree's loop reads the worktree's empty stores. The first two harness runs refused 10 of 12 as NOT_IN_UNIVERSE. They were discarded and the run repeated on the live tree's code.
+
+RULINGS: CL-814's R-CL814-2 RULED (A) by Hussain, *"yes"*, ledger note d374390f under addendum 1421; built and run as ruled, not provisionally (a live-money decision). R-CL814-1 (A), ledger note fbdf37fe, stands.
+LEFTOVERS:
+- the fold of CL-814 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cell citing d374390f, ratchet) `CL-814`
+- why S-BG-12567's KC3 comparator moved from 47.96 to 7.64 between two runs on the same day is not established `LIMIT — measured, cause unread`
+- the judge-of-its-date route, the only exact one in the simulation, is not ruled and not built `LIMIT — named for Hussain, no row`
+FILES. `adaptive_apex/research/convention_recheck.py`, `scripts/run_convention_recheck.py`, `tests/test_cl814_convention_recheck.py`, `tests/test_cl814_2_attributable_pair.py` (8988307f). `research/R-CL814-2-attributable-pair.md`, `scripts/mc_cl814_2_attributable_pair.py` (the commits above). `MILESTONE_LEDGER.md` (this addendum).
