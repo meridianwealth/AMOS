@@ -559,3 +559,40 @@ co-movement half.
 Gibson & Loretan, NOT USED, abstract only). S3 measures it against a known
 synchronous truth, which is the remedy available to a simulation and not to
 the stores.
+
+### 11.1 Step 4 results, as run — and a defect in the WORLD, named
+
+*`scripts/mc_cl813_split_by_purpose.py` blob `673f88a5` (commit f5a24271),
+`--run-on 2026-11-20`. Record: `artifacts/mc_cl813_split_by_purpose/
+run_2026-11-20.json`. Instruments GREEN on all three seeds. The NOISY-OWN
+twin read 0.10, 0.00 and 0.075, inside its line.*
+
+| Arm | Pre-registered line | Result (three seeds) | Verdict as written |
+|---|---|---|---|
+| S1 scoring | route error below SPY GBP's at 60 and 250 bars for σ_r ≤ 0.26% | at 60 bars: route 0.46-0.61 against SPY GBP 0.64-0.68 against SPY USD 0.86-0.91. At 250: 0.23-0.30 against 0.30-0.33 against 0.42-0.45. Sign disagreement: route 1-4%, SPY GBP 14-16%, SPY USD 18-22% | MET |
+| S2 attribution | flag at least 90% at σ_r 0.64%, at most 10% at 0 | flagged **100%** at 0, 0.14% and 0.26%, and **30-35%** at 0.64% | **FAILED** |
+| S3 co-movement | proxy error at least 0.05 below the route's | proxy 0.112-0.114 against route 0.162-0.166. The margin is 0.053, **0.049** and 0.051; proxy better in 71-75% of worlds | MET on two seeds, missed by 0.001 on seed 11: **NOT MET as a whole** |
+
+**The defect (R4 clause (a): the world contradicts the stores).** The clock
+was modelled as `route_t = 0.5·fvG_t + 0.5·fvG_{t−1}`. Two adjacent route
+returns then share half of one day's move, so the route's lag-1
+autocorrelation is about **+0.5** and its variance about half the fair
+value's. On the stores the route's own lag-1 autocorrelation is **−0.017**
+(section 9.1), and its daily sd (1.08%) is no lower than SPY's. The real
+mechanism splits each US day into the part before the London close and the
+part after: `route_t = m_t + p_{t−1}`, two INDEPENDENT pieces. That carries
+no autocorrelation and no variance loss. This one modelling error explains
+all three anomalies:
+* S2 flags every noise-free world, because the +0.5 is the smoothing, not
+  noise.
+* S1's route error FALLS as noise rises. Added noise restores the variance
+  the smoothing removed, which no real mechanism would do.
+* S3's route error carries the smoothing as well as the asynchrony.
+
+So S2's failure is the WORLD's, not Lo's method's, and it is shown by the
+stores rather than argued. Still, as pre-registered the result is: S2
+FAILED, S3 NOT MET, S1 met in a world known to be wrong. **None of the three
+is evidence for or against (H).** Under R3 nothing about a check changes to
+suit a reading, and this is not that: the LINES stay exactly as written. The
+WORLD is amended, in section 11.2, by its own pre-registration, gate commit
+and run. Nothing here is re-thresholded.
