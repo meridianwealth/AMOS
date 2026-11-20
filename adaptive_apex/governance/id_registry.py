@@ -3136,6 +3136,9 @@ CL_DISPOSITION: dict = {
     # CL-897 the start lines are read against the board when printed (aa236f89; ledger addendum 1383; vault 3afcd77a)
     "911": FOLDED_DONE,
     "897": FOLDED_DONE,
+    # F237 (2026-11-20, A10): CL-891 a close stamps check T and check G apart and a reader keeps finished,
+    # ended-inside and unstamped phases apart (9879c1c9; ledger addendum 1385 at 8993fb67; vault e4379b0e)
+    "891": FOLDED_DONE,
 }
 
 
