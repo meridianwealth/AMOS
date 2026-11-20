@@ -268,8 +268,6 @@ machine.
 
 ## 3. Step 1 again — the refined options, each broken on our records (2026-11-20)
 
-**Four-step: step 1 of 4**
-
 The refined options of step 2, broken before any recommendation.
 
 Steps 1 and 2 leave three options standing, refined by what broke:
@@ -339,3 +337,90 @@ from data, `research/measure_f252_clears.py`, same window and stores as section 
 
 - As in section 1.3: about 207 to 268 session-hours of clear-wait in 6.74 days, about half overnight,
   and about 21 clears a day typed by him. Nothing is spent and nothing is built.
+
+## 4. Step 3 — the refined set and the recommendation, stated before any pre-registration (2026-11-20)
+
+**Four-step: step 3 of 4**
+
+### 4.1 The recommendation: (GN), and not before R-CL926's declared states exist
+
+**Recommended: (GN), the background-session launcher at night, from the approved batch only, bounded,
+with CL-692's switch left ON; built only after R-CL926 (W1) (every session declares its state at the
+end of a turn) is built and has run for a week, so that its trigger is a declaration and not prose.**
+Until then, (D).
+
+**The reasons, each from a step above.**
+
+1. **Only background sessions can be stopped and started without him** (steps 1.3 and 2.1). A and C
+   make a namesake of every launch, since all fifteen sessions are interactive and nothing documented
+   ends one; B cannot wait on an ask and nobody answers its prompts.
+2. **Night is where the hours are, and where nobody races it** (sections 1.2 and 3.2). About half the
+   clear-wait falls between 23:00Z and 10:00Z, while by day his clears come at a median 14 minutes; 140 of
+   143 clears fell between 10:00Z and 20:59Z, so a night launcher does not compete with him.
+3. **The trigger must be a declaration** (section 3.1, GN1). On prose, 32 of 51 triggers at T = 60 hit a
+   context the assistant later prompted again. R-CL926-1's (R), ruled 2026-11-20, already builds the
+   declaration; this launcher is its consumer, so it waits for it rather than building a second reader
+   of prose (the seven-item check's "existing module it duplicates").
+4. **The bounds are the ones every supervisor and scheduler carries** (step 2.3): a relaunch limit, a
+   hold for the morning, a run cap. A launch that fails leaves the session as today, waiting for his
+   clear, because the switch stays ON.
+5. **It keeps his authority as the peer-reviewed source asks** (step 2.4): it automates the action of
+   starting a hand he has approved in a batch, never the choice of the hand, never a ruling, never an
+   adoption, and he keeps the veto (withdraw the batch, or stop the launcher).
+
+**The parameters, each with its basis, stated now so step 4 can fail them.**
+
+- **T = 60 minutes** idle after a declared wait to be cleared, chosen a priori: R-CLEAR-PER-CLUSTER
+  section 11.2 measured that 1 of 466 call gaps exceeded an hour, the one-hour cache lifetime; after an
+  hour the old context's cache has expired anyway, so nothing warm is thrown away.
+- **R = 2 launches per session per night**, chosen a priori: one failed start is forgiven, a second
+  failure is a pattern and goes on HOLD. The OTP default (one restart in five seconds) is for crash loops
+  of seconds, not runs of hours (step 2.3), so it does not transfer.
+- **A per-hand cap of 10 hours wall clock**, derived from data: the p90 activity span of a cleared
+  context is 9.89 hours (section 1.2, `context_hours`). Past it, the session is put on HOLD for the
+  morning; it is not stopped mid-turn.
+- **Night** is a parameter given to the launcher, never read from the wall clock inside it (S8): by
+  default 21:00Z to 10:00Z, derived from data (140 of 143 clears fell between 10:00Z and 20:59Z).
+- **A nightly dollar ceiling: none proposed by this note.** His to name, as for R-CL926.
+
+**What it costs, with the basis of each figure** (the cached price table and per-token billing of
+section 1.1 apply to every dollar):
+
+- *Build:* about 2 to 3 session-days, from research/R-HANDSOFF-LAUNCHER.md section 6's estimates (a
+  launch lock and a dead-holder sweep, 0.5 to 1 day; the launcher, 0.5 to 1 day) plus about half a day to
+  read (W1)'s declarations. Not measured; grade E.
+- *Per launch:* about USD 1.61 and 3.8 minutes to the first work act (a new process, section 1.2); the
+  hand's own build then costs what a cleared context costs, a median USD 7.74 (p90 USD 18.22).
+- *Per night, at the record's rate:* about 2 triggers a night at T = 60 (13 in 6.74 days), so about
+  USD 20 a night at the median, if the batch has work for each. Up to about 22 session-hours of building
+  a night (149.8 overnight hours in 6.74 days), if it has.
+- *Once:* fifteen restarts by him, each `claude --bg -n A<k>` in wt-A<k>.
+
+**What it changes, exactly.** Nothing in CL-692: the switch stays ON and its refusal and route stand.
+Nothing in F160's dispatcher: the launcher hands only what `tools/dispatch.py next` names, through
+`hand`. Nothing in 28.F: the tree is the session's own, made by `tools/worktree.py`; the launcher never
+passes `--worktree` and never calls `claude rm`. One new actor: a launcher that may start and stop a
+background session at night. That is his to allow.
+
+**What is his to rule.** (1) Whether a launcher may start a session without him at all; (2) the
+one-time move of the fifteen sessions to background sessions; (3) T, R, the cap and the night window as
+stated or others; (4) a nightly dollar ceiling; (5) whether, until (W1) has run a week, nothing is
+built (recommended) or a prose trigger may be used meanwhile (not recommended: GN1).
+
+### 4.2 Why not the others
+
+- **(GA), all hours:** by day it races his clear (median 14 minutes) and the assistant's follow-ups,
+  for minutes of wait each; the night is where the hours are.
+- **(D), nothing:** about 22 session-hours a night stay idle at the record's rate. It is the right
+  answer only until (W1) exists, and the fallback if step 4 fails (GN).
+- **A, B, C:** broken in steps 1 and 2 (namesake; unanswered prompts and exit).
+
+### 4.3 What step 4 will test, so the recommendation can fail
+
+- that (GN) never launches a hand outside the approved batch, never starts an A<k> while another A<k>
+  lives, and never launches a session more than R times a night;
+- that with true declarations it takes back more overnight clear-wait than (D) for a stated spend, and
+  how fast that falls as declarations go wrong and as the batch runs dry;
+- that (GA) takes back little more than (GN) for its extra launches, or the recommendation moves to
+  (GA);
+- that on the live record, read with the prose as the declaration, its counts reproduce exactly, twice.
