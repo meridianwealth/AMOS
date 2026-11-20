@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F242-REGISTER-ORDER-ST
 
 **Nothing is changed by this note.** `tools/register_order.py` `ready` and `blockers_of`, and every register cell, stay as they are until he rules.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The question
 
@@ -117,3 +117,36 @@ Same script, record `artifacts/f242_order_rule/step1_run3.json` (vault 3afcd77, 
 3. A blocked cell is still read as today, so a mention inside a BLOCKED cell is still an edge. Measured: the 14 blocked live rows name 7 rows, all settled, so no such edge is live today. The exposure is real and currently empty.
 4. Two ways to declare (wording a cell as blocked, or the token) is one more than one. Nothing checks a writer used the token when they meant a blocker.
 5. Its strength, stated: against B, the token plant is declared and held (B reads it as prose and holds nothing); against C3, no blocked cell loses its ids and `--freed` keeps reporting; against A, no row is held on a mention.
+
+## Step 2: the sources, fetched and quoted from full text
+
+**How they were read, and the limit of it.** A research leg fetched each source's full-text page on 2026-11-20 (the two papers' PDFs could not be rendered, so the HTML renderings were read). A second, separate fetch then checked each quote against the page. "Twice" below means the second read found the words verbatim in the page text. "Once" means the second read reached that part of the page only through the fetch tool's extract, so the words rest on one reading. **Only quotes read twice are used in step 3.** Quotes read once are listed and marked NOT USED.
+
+**What no source measures.** No study was found that measures the error of treating a bare id in free text as a blocking edge, which is the exact rule our tool applies today. Searched: missing or mistyped "blocks" links in Jira with precision and recall; requirement-dependency detection on tracker cross-references. Our own five cells (step 1) are the only measurement of that, and they are five.
+
+| Grade | Source | The finding, quoted | Read | Scope and limit |
+|---|---|---|---|---|
+| A | Lüders, Pietz and Maalej, "Automated Detection of Typed Links in Issue Trackers", RE 2022, arXiv 2206.07182, read at ar5iv.labs.arxiv.org/html/2206.07182. Peer-reviewed, not replicated | III-A: "Overall, the model macro F1-score achieves 0.64 on a multi-class problem with a median of 7 classes per repository." III-B4: "Block links had a moderate performance with a standard deviation of 0.10 and macro F1-scored from 0.41 up to 0.70." and "Depend links' performance ranged from 0.19 to 0.75." | Twice | A BERT model on title and description, 15 public Jira repositories. It predicts the TYPE of a link already known to exist, not whether a mention is a link. The labels are the types people set, which the authors call noisy |
+| A | Lüders, Bouraffa and Maalej, "Beyond Duplicates: Towards Understanding and Predicting Link Types in Issue Tracking Systems", MSR 2022, arXiv 2204.12893, read at ar5iv.labs.arxiv.org/html/2204.12893. Peer-reviewed, not replicated, same group as the row above | 3.1: "Our analysis shows that Relate is overall predominant with 35% of all links." | Twice | 607,208 links over 15 public Jira repositories. A count of how links are typed, not an error rate |
+| B | Raatikainen, Motger, Lüders, Franch and others, "Improved management of issue dependencies in issue trackers of large collaborative projects", arXiv 2102.08485, read at ar5iv.labs.arxiv.org/html/2102.08485. A preprint whose peer-reviewed publication was not confirmed; the authors built the tool it evaluates | IV, Drawback 2: "Issue trackers require users to report dependencies among issues manually" | Twice | One company (Qt), interviews and counts. This is the source that argues the other way: explicit links go missing |
+| B | GitHub Docs, "Creating issue dependencies", docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies. The vendor's own documentation; it sells GitHub | "Issue dependencies let you define issues that are blocked by, or blocking, other work." | Twice | Describes a typed field. It does not say in words that a mention is not a dependency; that the two are separate mechanisms is my reading |
+| B | Bugzilla documentation, "Understanding a Bug", bugzilla.readthedocs.io/en/latest/using/understanding.html. An open-source project's documentation; nothing sold | "If this bug cannot be fixed unless other bugs are fixed (depends on), or this bug stops other bugs being fixed (blocks), their numbers are recorded here." | Twice | Describes fields; says nothing about ids in comments |
+| B | Org manual, "TODO dependencies", orgmode.org/manual/TODO-dependencies.html. An open-source project's documentation; nothing sold | "each of its TODO children is blocked until all earlier siblings are marked as done" (under the ORDERED property) | Twice | Blocking comes from a property and position, never from body text |
+| B | **The other way.** Darif, Niu, Abdellatif, Briand and others, "Automating the Detection of Requirement Dependencies Using Large Language Models", arXiv 2602.22456, read at arxiv.org/html/2602.22456. A preprint, peer review not confirmed; two authors are in industry | Introduction: "high accuracy and F1 scores, averaging 87% and 86%, respectively, across all dependency classes" | Twice | 813 requirement pairs from three automotive systems; requirement text, not tracker cells; no "blocks" type. It says inference from text can be good enough |
+
+**Read once, NOT USED to decide.**
+
+- Lüders, Pietz and Maalej, V-B, that Relate links "are likely misused by stakeholders when they are uncertain". Once.
+- Lüders, Bouraffa and Maalej, 4.2, "there exist a substantial amount of mislabeling and undiscovered links". Once, and it is the authors' reading, not a measured rate.
+- Raatikainen and others, V-C and Table VI: reference detection by "searching for sub-strings consisting of a project acronym, a dash, and an integer", reported at precision 100.00% and recall 53.31% on 2,936 pairs. Once; the table row was not confirmed. It would not carry over in any case: the ground truth was pairs experts had marked as DUPLICATES, and the authors warn the figures "must be interpreted with this in mind".
+- Darif and others, that annotator agreement was a Cohen's kappa of 0.43. Once.
+- GNU Make manual, "Rule Introduction": "A prerequisite is a file that is used as input to create the target." Once, not checked a second time.
+
+**Not opened, not cited as evidence.** Deshpande and others, RE 2020 (404). The journal extension of the RE 2022 paper (login wall). Valdivia-Garcia and Shihab on blocking bugs, MSR 2014 (search result only). The org-edna documentation (refused twice).
+
+**What the sources say when set against step 1.**
+
+1. Every tool read (GitHub, Bugzilla, Org) records a blocker in a typed field or property and nowhere reads one out of prose. That is the shape of C3 and of D's token, and the opposite of T and A. Grade B throughout: it is how the tools are built, not evidence that it works better.
+2. Where a type must be inferred from text, a trained model reaches F1 from 0.41 to 0.70 on "Block" links (grade A, one study). Our rule is far cruder than that model, and step 1's C2 is a keyword version of the same idea: it was wrong on 3 of 3.
+3. The other way has two legs. Explicit links go missing, because people must enter them by hand (Raatikainen, read twice; its 74% figure was read once and is not used). And a language model can infer requirement dependencies at 86% F1 in one domain (Darif). Both bear on C3 and D: a token nobody types protects nothing. Neither supports reading every id as a blocker.
+4. **Disagreement between the legs, stated.** The research is about trackers with thousands of issues and many writers. Our register has 46 live rows and a handful of writers, all sessions under one drill. A missing-link rate measured at Qt does not transfer; whether our writers would use a token is unmeasured.
