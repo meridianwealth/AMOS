@@ -2356,6 +2356,9 @@ FAULT_CLASS: Dict[str, str] = {
     # estate copies carry a 5-store append-only baseline; ARCH.append_only
     # cannot fail in a copy
     "CL-896": "K01",
+    # start_lines echoes the hand row's stored hold words after the holder is
+    # released (found on F82, 2026-11-20)
+    "CL-897": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
