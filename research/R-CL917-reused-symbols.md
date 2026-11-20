@@ -6,7 +6,7 @@ shape for the reused symbols *"comes as an ask after its four steps"*. Nothing h
 nothing is ruled. The fix would change A1's companion (`adaptive_apex/research/pit_companion.py`)
 and stands beside Hussain's CL-58 option (b) ruling, so it is his to rule.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **What is already on the record, not repeated here** (`research/R-CL858-breadth-pit-refresh.md`
 sections 10 and 11; commits 9b3b5f48 and 8a8edf80): of the 318 tickers the cached change log
@@ -195,3 +195,66 @@ the index member. A DATE can: whichever listing traded under the symbol on the m
 in the index is the member, by what a roster is. Of the 29 series step 1 found served under
 `_old`, every one has bars on or before its ticker's removal day and none begins after it. That
 date test is carried into step 3 as the refinement of B; it needs no name match.
+
+## Step 3 — the options refined, and the recommendation
+
+### Step 3, what steps 1 and 2 leave of each option
+
+| Option | Stands? | Why, by break |
+|---|---|---|
+| A, gap by rule | yes, as the half that removes | finds the 36 from dates alone and needs nothing from the vendor; A-2 (it restores nothing) is what B is for; A-1 (3 holes) is not closed by anything here |
+| B, the delisted code | yes, refined | 29 of 36 served; B-3 narrowed by step 2 (a stated convention, in a tutorial); B-4 is a naming choice the build makes |
+| C, cut at removal | no | C-1 and C-2: it invents departures and flips five readings by itself |
+| D, label only | no | D-1 to D-3: it describes the gap and leaves the wrong prices in |
+| E, the delisted list as the check | no, as a check by NAME | E-1 and E-2: an `_old` code can be an older company, and telling them apart by name is a text match with a threshold |
+
+### Step 3, the refinement
+
+**B is refined by a date test, which replaces E's name match.** Whichever listing traded under a
+symbol on a member's last day in the index is that member. So a series fetched under
+`<TICKER>_old` is held as the departed member's only if it has a bar in the 30 calendar days up
+to and including the ticker's removal day. A series that fails is not held, and the member stays
+a named vendor gap. 30 days is the producer's own alive window
+(`aux_feeds.ALIVE_WITHIN_DAYS`), read, not chosen again. Step 1 measured that none of the 29
+served series begins after its removal day; how many pass the 30-day form is counted in step 4,
+not assumed here.
+
+No new option is added by this step: the refinement is a condition on B, built from a
+measurement step 1 already made, and A is unchanged.
+
+### Step 3, the recommendation
+
+**R-CL917-1, recommended: A and the refined B together, in the producer; the companion's code
+does not change.**
+
+1. **A.** In `adaptive_apex/data_vendors/breadth_pit_feed.py`, a held series that begins after
+   its ticker's last removal is not the member's. The producer stops extending it under that
+   name and moves it aside, kept, as it keeps a restated file. The member then has no prices,
+   which the companion already names as a vendor gap (`vendor_gaps`, `narrowed`).
+2. **Refined B.** For each such member the producer asks the vendor once for `<TICKER>_old` and
+   holds the answer under the member's name only if it passes the date test. A member whose
+   series is not served, or fails the test, stays a named gap.
+3. **Not recommended:** C, D, and E as a name match. The 3 holes of break A-1 are left as a
+   stated limit: cutting a file at a hole is a small form of C, and it was not broken alone.
+
+**The reason, from steps 1 and 2.** A alone removes wrong prices and loses up to 23 members of an
+older roster. B alone restores most of them and cannot name the 7 it does not serve. Together
+they put the departed company's own prices under its own name for 29 of 36 and say so for the
+rest. The date test needs no name and no threshold we do not already hold. The contrary source
+(step 2, row 9) and our own measurement (under 0.003 Sharpe for the removal half) both say the
+figures will move little; that is an expectation about SIZE and not a reason to leave another
+company's prices under a member's name.
+
+**Why it is an ask and not a build.** The restored series enter the cache F199's ruled
+measurement and the companion read, so the build changes an input of CL-58 option (b). Step 4
+pre-registers what "moves the ruled measurement" means before anything is fetched or run, using
+F199's own bar (0.10 Sharpe, and its H1 readings) and no new one:
+
+- if restoring moves no family's NOW minus PIT by 0.10 or more and flips no H1 reading, the ask
+  is: confirm R-CL917-1 as an engineering correction of the cache;
+- if it does either, the ask is: the ruled measurement moves, here is by how much, re-rule.
+
+**What would overturn the recommendation in step 4:** a planted world in which A and refined B
+together recover the true point-in-time mean WORSE than doing nothing; or a date test that
+admits a planted wrong company; or fewer than half of the 29 passing the date test on the real
+series (then B is not worth its second name for a member, and A alone is the recommendation).
