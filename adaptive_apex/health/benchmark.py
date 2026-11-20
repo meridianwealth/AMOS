@@ -2496,6 +2496,11 @@ FAULT_CLASS: Dict[str, str] = {
     # the door marks a row as needing a ruling, and the claim route reads that
     # mark as blocking the door's own lines for it
     "CL-942": "K05",
+    # 19 binding rulings with no assertion proof under a recorded plant; each
+    # needs a reader (CL-920's first record)
+    "CL-943": "K00:measured",
+    # no schedule re-runs the ruled-behaviour driver; proofs only go stale
+    "CL-944": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
