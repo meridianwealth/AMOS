@@ -109763,3 +109763,72 @@ FILES. `adaptive_apex/research/rule_library.py`, `adaptive_apex/research/shape_f
 RULINGS: none asked of Hussain. Three self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718), each under Hussain's 2026-10-05 word that health-checker upgrades need no ruling. R-CL812-1: a health question is proven per FAMILY (its deciding code path), not per id; break test: 721 of 897 UNPROVEN ids are instances of two paths, and a new work order makes a new id nightly. R-CL896-1: an estate copy is seeded with the live append-only baseline, read once at copy time and never written; break test: results 649125e8 (the target asked and not flipped on a five-store baseline) and the plant `test_the_live_baseline_is_read_before_the_stores_are_copied`. R-CL92-1: engineering declares the figure-to-code bindings, each quoting the ruling's own words, and the lens stays in shadow until the detector gate adopts it; break test: the pre-registered plants (11 of 11, 0 on the twins) against name-matching's 2 of 11 with 11 false hits.
 
 FILES. `adaptive_apex/health/aimed_plants.py`, `adaptive_apex/health/question_proof.py`, `scripts/run_aimed_plants.py`, `adaptive_apex/health/benchmark.py`, `adaptive_apex/health/ruled_figures.py` (new), `adaptive_apex/health/detector_changes.py`, `scripts/run_health_checker.py`, `amos_health_checker_v10.yaml`, `tests/test_cl812_aimed_plants.py`, `tests/test_cl896_copy_baseline.py` (new), `tests/test_cl92_ruled_figures.py` (new), `research/R-CL812-aimed-plants.md`, `research/R-CL896-copy-baseline.md` (new), `research/R-CL92-reverse-drift.md`, `artifacts/aimed_plants/history.jsonl`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1381 — F243 `SECTION18-REGISTRATION-UNENFORCED` (CL-910) RESEARCHED, nothing built: the five asks R-CL99-1 to R-CL99-5 each taken through the four steps in order; the pre-registered gate FAILED two of its eight invariants, which corrected this note's own step 1 and changed two recommendations; and CL-916, a defect in build 35a9a676, found, logged and re-checked fixed (2026-11-20)
+
+Session A15, worktree wt-A15. Handed by amos-assistant on 2026-11-20 as the residue of F24 / CL-99
+(A5, addendum 1373). CL-910 was drafted by A5 and logged through the door by A15 into a new cluster
+(vault row ad8ac7f1). Its ruling cell reads YES, so the cluster holds no claim and this hand is
+research only. Research note: `research/R-CL910-section18-registration.md`, sections 0 to 20.
+
+**The four steps, one commit each.**
+
+- Step 1, every option broken alone on the live stores, read-only: d275dcca. The options the research and the refining added went back to the stores in their own commits: c9af6bf4 (1f, 2g, 5g, 5h) and 62833c8f (5i).
+- Step 2, the research at each break: 871ab5ee. Three research legs, sources read in full text and graded. Anything read at abstract depth or second-hand is listed NOT USED and nothing is decided on it (Hansen 2005, Kerr 1998, Rubin 2017 and 2022, Halpern 2002 and Wagenmakers 2012 among them).
+- Step 3, the refined set and the recommendation, stated before any pre-registration: 5605466a.
+- Step 4: the pre-registration 4e7372ee, committed before the gate existed; the gate `scripts/mc_cl910_registration_options.py` committed alone at 55f8d03c (blob f75146c2) before any world was drawn; the results 89a25e86.
+
+**The gate FAILED, and that is the finding.** Seeds 243 and 910 fixed, 20261120 fresh. Six invariants
+hold on all three. Two fail on all three, and the pre-registration had said what each failure does.
+
+- **I1 fails.** Refusing every batch that is not CONFIRMATORY still promotes 0.13 of true edges, against a bar of 0.05. The note's step 1 had said no effect size on record makes a creation batch confirmatory. Back on the stores (5d402583): step 1 had read power over T2's planned forward years and at class medians, not over the holdout a batch is registered with. A reserved daily holdout has a median of 8.95 years over 203 instruments. Of the four T2-measured strategies with a reservation, one is CONFIRMATORY at one hypothesis, at the judge's count and at the batch count. The note's sections 1, 5, 6 and 12 are left as written under a dated correction in section 18.
+- **I7 fails.** The Bonferroni z at the count of 7,188 batches still passes 0.39 of the true edges the 0.05 level passes, against a bar of 0.20. Step 3 had called that z a figure that is recorded and never applied. The words are withdrawn.
+- Holding: the pooled forward test keeps its level with no true edge (worst cell 0.056 against a bound of 0.0646); the recommended route keeps 0.92 of the true edges that pass creation against 0.19 for refusing (a gap of 0.73); a per-strategy forward test confirms 0.32 of edges of exactly the smallest fundable size in five years; the ratio read at registration orders passes by 20 points; reading an undatable family as not ex ante mislabels about 6 of 16 against about 10.
+- Plants: independence turns I2 red and shuffle turns I6 red. The hindsight plant is void as a proof, because I1 is red with no plant.
+- Reported whichever way it went: when a tenth of candidates are true, four in ten members of a book the pooled test promotes have no edge. The ratio orders passes only if true edges scale with the smallest fundable edge. With only the two strongest members true, the pooled book passes under a third of the time in five years.
+
+**The asks after step 4** (section 19 of the note, each written to be put alone):
+
+- R-CL99-3: the threshold box records the ruled 5% level in force and the count, with the count-based z beside it as a record. A5's reading in force, that no scalar exists before the result, is true of the critical value and not of the level (R-KILL-2 in the ruling register; Romano and Wolf 2005; Hsu, Hsu and Kuan).
+- R-CL99-1: the ratified smallest fundable edge (addendum 665) is recorded at a strategy's first test, with its power against the count on the record and the shortfall in years. It needs trade profiles for 19 of 35 ruled families, which is engineering.
+- R-CL99-5: this is the ruling addendum 665 left owed on 2026-10-09. Put as: the label applies to old and new alike; an exploratory strategy may enter forward testing and may not move to a full allocation on its exploratory result; that step needs a test fixed before its data, of the forward book where one strategy cannot supply the evidence alone. A yes builds nothing.
+- R-CL99-2: each first test stamped by the run's own clock; each family marked recorded first, recorded after or cannot be dated; the third mark is not read as the first and refuses nothing. Measured: of 35 ruled families 5 are first, 8 after, 16 undatable and 6 untested, and none of the 57 recorded passes sits in a family recorded first.
+- R-CL99-4: correct protocol item P1.1's outdated note now; re-point P1.1 and P1.2 after the build, each with a planted exercise, each as its own act.
+
+**CL-916, found doing this.** Build 35a9a676 inserted the new registration function between the
+judge's journal decorator and the judge. With an armed run record the registration call raised
+ValueError into the judge, after writing its row, and the judge was unjournaled. Reproduced in a temp
+folder at d275dcca. Not live: the current release was built from 9af1181e. Logged through the door into
+F24 (vault row e4706823, class K00:measured, owner A5). A5 repaired it at d7b752fa and 385e4066, and
+the same repro passes on a tree carrying both: the judge is the journaled function and the call returns
+its row. The row also recorded that the registration date was the cell's data date; 385e4066 dates it
+by the run's day.
+
+**Measured on our stores.** Every figure above is derived from data, read-only on the live tree on
+2026-11-20: the trial pool (237,064 rows, 7,188 registered held-out batches), the prediction and
+progress ledgers, the pass ledger (57 rows), the holdout reservations (203 daily) and the T2 status
+file (46 strategies with a SESOI block: 35 unmeasured, 11 exploratory, none confirmatory at T2's
+planned forward years). The records are the seven files under the cl910_options folder of artifacts.
+
+**Limits.** The share of true edges and their size are chosen a priori in the simulation, not measured.
+Hansen's SPA is not run: a creation pass is a one-sided 5% test standing in for the judge. The
+correction of step 1 rests on four strategies. Seven of T2's eleven measured strategies have no
+reservation on record and 35 of its 46 have no SESOI. Ruling dates are git commit dates, which are
+self-recorded.
+
+**Suite.** None run: no tracked code under adaptive_apex or tests changed. New files are one research
+note, three read-only measurement scripts under research, one gate script and seven records.
+
+RULINGS: none yet. Five asks of CL-910 await Hussain through amos-assistant: R-CL99-1, R-CL99-2, R-CL99-3, R-CL99-4 and R-CL99-5, each with its options, break-test and evidence in the note's section 19. Nothing a ruling gates is built.
+
+LEFTOVERS: the five asks of the row are not yet answered — `RULING CL-910`
+
+LEFTOVERS: CL-910's door lines are not landed, because a ruling-blocked cluster holds no claim on the two hub files and the override is Hussain's to type — `LIMIT — amos-assistant has put the claim command to Hussain; the lines land when he has typed it`
+
+LEFTOVERS: CL-916's door lines wait for their place in the door-line queue, after CL-915 — `CL-916`
+
+LEFTOVERS: trade profiles are missing for 19 of 35 ruled families and for intraday bar sizes — `LIMIT — engineering that follows a yes to R-CL99-1, named in the note's section 20`
+
+LEFTOVERS: the pooled test cannot name which member has an edge, and the gate at the step out of forward testing is not designed — `LIMIT — each returns to Hussain with its own evidence if R-CL99-5 is a yes`
+
+FILES. `research/R-CL910-section18-registration.md`, `research/measure_cl910_options.py`, `research/measure_cl910_options_b.py`, `research/measure_cl910_own_holdout.py`, `scripts/mc_cl910_registration_options.py`, `artifacts/cl910_options/step1_run1.json`, `artifacts/cl910_options/step1b_run1.json`, `artifacts/cl910_options/own_holdout_run1.json`, `artifacts/cl910_options/gate_fixed_seeds.json`, `artifacts/cl910_options/gate_fresh_seed_20261120.json`, `artifacts/cl910_options/gate_plant_independence.json`, `artifacts/cl910_options/gate_plant_hindsight.json`, `artifacts/cl910_options/gate_plant_shuffle.json`, `MILESTONE_LEDGER.md`.
