@@ -237,3 +237,19 @@ only with a sound selection; most change effects lie outside the changed file; f
 that renewal must be scheduled, selected on change, re-checked against its bytes, and bounded in age. They
 disagree on whether the changed file alone selects soundly: ReMT and Google select on the change, Ojdanic et
 al. say 81% of what a change affects lies elsewhere; decided by selecting on the change AND an age bound.
+
+## Pre-registration amended for CL-943's reading record (2026-11-20, A1; before its code)
+
+The 19 were read (section below). Two are V3: no plant can stand because the ruling governs no code
+behaviour. Without a record of that reading the lens names them UNREACHED every night, read or not.
+Mechanism, pre-registered before its code: a READING in `governance/declared_plants.py` (`READINGS`), each
+quoting its ruling's own words, saying why no plant applies, and naming the citing sites and nodes it was
+made on. Plants for `tests/test_f256_ruled_behaviour_rerun.py`:
+
+- r1 a ruling with no kill and a standing reading reads `READ_NO_BEHAVIOUR`, counted with its id, not graded;
+- r2 the same ruling after a NEW citing node or site appears reads UNREACHED again (the reading lapses: it
+  was made on other links; pre-mortem item 6);
+- r3 a reading whose quote is not the ruling's words is refused, the receipt AMBER, as a declared plant;
+- twin s1: a reading never hides a kill: a ruling with a fresh ASSERTED proof reads ASSERTED whatever.
+
+Pass: 4 of 4.
