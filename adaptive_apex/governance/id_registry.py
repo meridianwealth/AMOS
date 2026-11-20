@@ -3236,6 +3236,9 @@ CL_DISPOSITION: dict = {
     # d374390f; builds f9ea175a, 81b88df9, d4fa5470, 8988307f; counted run 2026-11-20. Ledger addenda 1368,
     # 1431; vault 9f08eb2e
     "814": FOLDED_DONE,
+    # F03 (2026-11-20, A2): CL-970 the failure-learning report counts the data gate's instrument-level
+    # refusals apart from its not-ready verdicts recorded only (0b14549d). Ledger addendum 1432; vault 95049e82
+    "970": FOLDED_DONE,
     # F249 (2026-11-20, A6, ledger addendum 1416; vault e8e3aefa): the ask-readiness reader dates a step by the
     # words it heads, so a heading-only rename cures an unreadable step (CL-922); levels 1 to 4 and results
     # outside parentheses, with the unread step heading printed at landing (CL-923); IN PROGRESS named (CL-938)
