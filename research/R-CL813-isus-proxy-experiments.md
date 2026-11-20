@@ -108,7 +108,8 @@ series choice CAN move a reading by the F47 tolerance.
 
 ## 6. Step 1 — break each option on our stores: the pre-registration (committed BEFORE any code is written or run)
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** *(section 11 is step 4; the gate's results commit
+closes it)*
 
 This note is the four-step note for R-F57-1, refreshed. The options before
 the sitting are: **(A)** keep scoring on SPY.US in USD (today); **(B)** SPY.US
@@ -500,3 +501,61 @@ row). That is a property of scoring any held position on a short window, not
 of (H), and it bears equally on (A) and (B), with their larger errors on top.
 
 **(H) survives step 1b.**
+
+## 11. Step 4 — the pre-registration of the simulation (committed BEFORE its gate is written)
+
+**Gate:** `scripts/mc_cl813_split_by_purpose.py`, committed ALONE after this
+section and before any scored run, with its blob pinned. **Seeds:** 7, 11 and
+the run day as an integer. **Worlds:** 200 per seed and arm, 2,343 trading
+days each (the stores' joint span from 2016).
+
+**Calibrated to the stores (derived from data, sections 8 and 9):**
+* A US factor f with daily sd 1.1%.
+* The FUND's synchronous fair value: f plus an index-methodology difference
+  with 10%/yr TE (E1': 10.0% weekly to SPY GBP).
+* The ROUTE: the fund observed at the London close. A share
+  λ = 0.5 of each day's US move lands the same day and the rest the next day
+  (a priori: 16:30 London against a 16:00 New York close leaves about half
+  of the US session after London closes). Plus transient noise of sd
+  σ_r ∈ {0, 0.14%, 0.26%, 0.64%}: zero, our point estimate, the 2-se bound
+  and the E2' upper case.
+* The PROXY: f at the US close (SPY), in GBP through an FX fix with transient
+  noise 0.3%/day (chosen a priori so SPY GBP's lag-1 autocorrelation sits
+  near the stores' −0.16), plus FX vol 8%/yr.
+* The holder's TRUE score in a window is the Sharpe of the fund's FAIR-VALUE
+  path in GBP. This is deliberately not the route, so the route is NOT right
+  by definition: it is scored against a truth it has to earn.
+* Members: four US-close strategies, each loading 0.3-0.6 on f plus
+  idiosyncratic noise. Their true co-movement with the fund is computed on
+  the synchronous fair value.
+
+**Arms, each with its pre-registered line (all a priori, carried from
+sections 6 and 10):**
+* **S1, scoring (H against B and A).** Median |score − true score| and sign
+  disagreement at 60 and 250 bars, block-bootstrap-free: contiguous windows
+  inside each world. (H) holds if, at σ_r ≤ 0.26%, the route's median error
+  is BELOW SPY GBP's at both horizons. At σ_r = 0.64% the outcome is
+  reported, whichever way it goes.
+* **S2, attribution (is step 2's Lo test valid?).** In each world, the
+  route's own lag-1 autocorrelation is tested at |ac1| > 2/sqrt(n). The
+  method is valid if it flags at least 90% of worlds at σ_r = 0.64% and at
+  most 10% at σ_r = 0, while the TRACKING DIFFERENCE's ac1 is strongly
+  negative in both (the clock alone).
+* **S3, co-movement (G against F).** Mean over members of
+  |tail_corr(series, member) − tail_corr(fair value, member)|, through the
+  SHIPPED `tail_correlation.tail_correlations`, for the route and for the
+  proxy. (G) holds if the proxy's mean error is below the route's by at least
+  0.05. **This arm can go against (G)**: the proxy is a different index, so
+  its co-movement is not the fund's either. If the route's error is smaller,
+  or the two sit within 0.05, (G) is NOT supported, and the held-book half of
+  the recommendation is withdrawn and reported.
+
+**What would change the recommendation:** S1 failing at σ_r ≤ 0.26% withdraws
+the scoring half of (H). S2 failing makes step 2's attribution unsafe, and
+step 1's E2' reading then stands against the route. S3 failing withdraws the
+co-movement half.
+
+**Caveat carried from step 2:** the tail statistic is conditioned (Boyer,
+Gibson & Loretan, NOT USED, abstract only). S3 measures it against a known
+synchronous truth, which is the remedy available to a simulation and not to
+the stores.
