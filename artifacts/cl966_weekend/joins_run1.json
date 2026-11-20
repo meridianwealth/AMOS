@@ -1,0 +1,89 @@
+{
+ "AUDUSD.FOREX|NZDUSD.FOREX": {
+  "clock": {
+   "held": {
+    "AUDUSD.FOREX": 0,
+    "NZDUSD.FOREX": 0
+   },
+   "pearson": 0.8724080480027812,
+   "shared": 493,
+   "weekend_shared": 0
+  },
+  "raw": {
+   "pearson": 0.8562576305059603,
+   "shared": 663,
+   "weekend_shared": 170
+  }
+ },
+ "CHFZAR.FOREX|EURUSD.FOREX": {
+  "clock": {
+   "held": {
+    "CHFZAR.FOREX": 163,
+    "EURUSD.FOREX": 0
+   },
+   "pearson": 0.10799699159907145,
+   "shared": 305,
+   "weekend_shared": 0
+  },
+  "raw": {
+   "pearson": 0.02886469115249974,
+   "shared": 556,
+   "weekend_shared": 64
+  }
+ },
+ "EURUSD.FOREX|GBPUSD.FOREX": {
+  "clock": {
+   "held": {
+    "EURUSD.FOREX": 0,
+    "GBPUSD.FOREX": 39
+   },
+   "pearson": 0.7858409948020736,
+   "shared": 456,
+   "weekend_shared": 0
+  },
+  "raw": {
+   "pearson": 0.7885228635992267,
+   "shared": 494,
+   "weekend_shared": 2
+  }
+ },
+ "EURUSD.FOREX|SPY.US": {
+  "clock": {
+   "held": {
+    "EURUSD.FOREX": 0,
+    "SPY.US": 36
+   },
+   "pearson": -0.004762249027835419,
+   "shared": 437,
+   "weekend_shared": 0
+  },
+  "raw": {
+   "pearson": 0.0036387165158535137,
+   "shared": 473,
+   "weekend_shared": 0
+  }
+ },
+ "EURUSD.FOREX|USDJPY.FOREX": {
+  "clock": {
+   "held": {
+    "EURUSD.FOREX": 0,
+    "USDJPY.FOREX": 43
+   },
+   "pearson": -0.6199074499422116,
+   "shared": 456,
+   "weekend_shared": 0
+  },
+  "raw": {
+   "pearson": -0.6116146856204565,
+   "shared": 498,
+   "weekend_shared": 6
+  }
+ },
+ "XAUUSD.FOREX|EURUSD.FOREX": {
+  "raw": {
+   "pearson": 0.37919792924741663,
+   "shared": 604,
+   "weekend_shared": 112
+  }
+ }
+}

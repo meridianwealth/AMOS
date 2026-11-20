@@ -49,3 +49,28 @@ measured; no build is chosen until it is. Candidates being weighed:
   convention changed.
 
 Each will be broken alone on the stores before one is recommended.
+
+## 3. Measured: what a raw-date join does with the weekend bars, against the clock's join
+
+Measured 2026-11-20, read only, by `research/measure_cl966_weekend_joins.py` (record: the CL-966
+joins run file under the artifacts folder). Daily returns from 2025-01-01, each file's own rows,
+joined by stamp date (RAW, as `stats/alignment.aligned_observations` joins) and after
+`series_clock.align(..., kind="return")` on each side (CLOCK, the join CL-416 put under the
+capital framework).
+
+| Pair | RAW shared dates | of which weekend | RAW correlation | CLOCK shared | CLOCK correlation |
+|---|---|---|---|---|---|
+| EURUSD / GBPUSD | 494 | 2 | 0.789 | 456 | 0.786 |
+| EURUSD / USDJPY | 498 | 6 | -0.612 | 456 | -0.620 |
+| CHFZAR / EURUSD | 556 | 64 | 0.029 | 305 | 0.108 |
+| AUDUSD / NZDUSD | 663 | 170 | 0.856 | 493 | 0.872 |
+| EURUSD / SPY | 473 | 0 | 0.004 | 437 | -0.005 |
+| XAUUSD / EURUSD | 604 | 112 | 0.379 | the clock read failed for gold: not measured | |
+
+**Reading.** The raw join takes weekend dates as shared trading days wherever both files carry
+them, up to 26% of the shared dates (AUDUSD and NZDUSD). On the majors the correlation moves by
+0.003 to 0.016; on the cross it moves from 0.03 to 0.11, with the clock holding 163 of CHFZAR's
+dates (its quarters read MIXED or UNMEASURED) rather than guessing them. The clock's join is
+the estate's existing answer and is already proven (CL-416's gate); the raw-date readers are the
+gap. XAUUSD's clock reading failed in this script and is not read as anything; it is the next
+measurement before any option is chosen.
