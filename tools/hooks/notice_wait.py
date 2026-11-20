@@ -18,6 +18,15 @@ Notices come from `fold_claims.release` (a claim this session waited on was rele
 notice a cause that wakes the assistant, which CL-692's ruling does not list: that wiring is offered to Hussain as a
 separate line.
 
+*(Dated note, 2026-11-20, CL-940, session A15:)* the same waiter carries the ASSISTANT'S TIMER, RULED by Hussain
+(R-CL926-3, ledger note ee2fc766, "1.yes"). Each SessionStart or Stop of amos-assistant writes the instant its turn
+ended (`record_turn_end`); its waiter, at every poll, posts a `timer` notice when the assistant has been idle 30
+minutes (21:00Z-10:00Z) or 55 minutes (10:00Z-21:00Z), and delivers it like any notice, which wakes it to check the
+running builds. The interval is `session_state.timer_interval_s`; its 55-minute basis (the one-hour prompt cache) is
+recorded there. Any other wake resets the timer, because the waiter reads the latest turn end at every poll. Like the
+rest of this hook it acts only once wired for amos-assistant (Hussain's settings write); the LOOP-notice line above
+is a separate wiring question, and this timer is RULED.
+
 Fails open: any error of its own exits 0, so a defect here costs a missed notice, never a stuck turn. The notice
 stays pending and is delivered by the next arm.
 """
@@ -63,9 +72,36 @@ def waiter_alive(live, session: str, pid_alive) -> bool:
     return pid != os.getpid() and pid_alive(pid)
 
 
+def turn_end_file(live, session: str) -> Path:
+    return Path(live) / WAITERS_REL / (_safe(session) + ".turn_end")
+
+
+def record_turn_end(live, session: str, at_epoch: float) -> None:
+    """The assistant's timer (CL-940) counts from the end of its last turn: every SessionStart or Stop of
+    amos-assistant writes the instant here. Other sessions have no timer and write nothing."""
+    from adaptive_apex.governance import session_state as SS
+    if session != SS.ASSISTANT:
+        return
+    p = turn_end_file(live, session)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(repr(float(at_epoch)), encoding="utf-8")
+
+
+def read_turn_end(live, session: str):
+    from adaptive_apex.governance import session_state as SS
+    if session != SS.ASSISTANT:
+        return None
+    try:
+        return float(turn_end_file(live, session).read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return None
+
+
 def run(session, *, live, still_wanted, now, sleep, pid_alive, on: str, deadline_s: float = ARM_DEADLINE_S,
-        poll_s: float = POLL_S) -> tuple:
-    """(exit code, stderr text). `now` and `sleep` are injected (S8: the core reads no clock of its own)."""
+        poll_s: float = POLL_S, utc=None, last_turn_end=None) -> tuple:
+    """(exit code, stderr text). `now` and `sleep` are injected (S8: the core reads no clock of its own). For
+    amos-assistant, `utc` (epoch seconds) and `last_turn_end` (epoch seconds or None) drive its ruled timer
+    (CL-940): both are read at every poll, so a turn that ends while this waiter is armed resets the timer."""
     from adaptive_apex.governance import session_state as SS
     if not session:
         return 0, ""
@@ -75,8 +111,11 @@ def run(session, *, live, still_wanted, now, sleep, pid_alive, on: str, deadline
     pf.parent.mkdir(parents=True, exist_ok=True)
     pf.write_text(str(os.getpid()), encoding="utf-8")
     t0 = now()
+    timed = session == SS.ASSISTANT and utc is not None and last_turn_end is not None
     try:
         while True:
+            if timed:
+                SS.post_timer_if_due(live, last_turn_end=last_turn_end(), now_epoch=utc(), on=on)
             got = SS.pending(live, session)
             if got:
                 SS.mark_delivered(live, [n["id"] for n in got], by=session, on=on)
@@ -109,8 +148,11 @@ def main() -> int:
         pid = session_pid(event.get("session_id"), SL.SESSIONS_DIR) or _claude_ancestor()
         import datetime as _dt                         # the date is read HERE, once (S8)
         on = _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+        if session:
+            record_turn_end(live, session, time.time())  # CL-940: this event IS the assistant's turn end
         code, err = run(session, live=live, still_wanted=(lambda: _pid_alive(pid)) if pid else (lambda: True),
-                        now=time.monotonic, sleep=time.sleep, pid_alive=_pid_alive, on=on)
+                        now=time.monotonic, sleep=time.sleep, pid_alive=_pid_alive, on=on,
+                        utc=time.time, last_turn_end=lambda: read_turn_end(live, session))
     except Exception:                                  # noqa: BLE001 - fail open (docstring)
         return 0
     if err:

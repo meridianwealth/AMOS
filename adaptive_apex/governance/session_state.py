@@ -39,6 +39,10 @@ counts re-prompts from the record rather than from a temp file, so a hook proces
 
 NOT BUILT HERE: part (3), the timer or code check that wakes amos-assistant (asked separately, R-CL926-3). The
 settings wiring of the hooks (Hussain's typed act).
+*(Dated note, 2026-11-20, CL-940, session A15: part (3) is now built below as RULED, R-CL926-3, ledger note ee2fc766:
+a timer, not a code check. `post_timer_if_due` posts a `timer` notice to amos-assistant 30 minutes (21:00Z-10:00Z)
+or 55 minutes (10:00Z-21:00Z) after its last turn ended; its notice waiter delivers it and wakes it. The waiter
+still needs its settings wiring for amos-assistant, Hussain's typed act.)*
 
 DETERMINISM (S8): no clock is read in this module; `at` and `on` are passed in from the hook or CLI edge.
 """
@@ -181,6 +185,55 @@ def pending(live, to: str) -> List[dict]:
 def mark_delivered(live, ids: Iterable[str], *, by: str, on: str, at: str = "") -> None:
     for i in ids:
         _append(notices_path(live), {"verb": "delivered", "id": i, "by": by, "on": on, "at": at})
+
+
+# --------------------------------------------------------------------------------------- the assistant's timer (3)
+# RULED by Hussain (R-CL926-3, CL-940, ledger note ee2fc766, "1.yes"): a model timer wakes amos-assistant to check
+# running builds every 30 minutes from 21:00Z to 10:00Z and every 55 minutes from 10:00Z to 21:00Z.
+
+#: 21:00Z opens the night, 10:00Z opens the day (primary source: the ruling above)
+TIMER_NIGHT_FROM_H, TIMER_DAY_FROM_H = 21, 10
+#: the night's interval, 30 minutes (primary source: the ruling above, "i like the 30 minute timer")
+TIMER_NIGHT_S = 30 * 60
+#: the day's interval, 55 minutes (primary source: the ruling above). Its basis, recorded as the ruling's ask stated
+#: it: Hussain asked for 60 by day for token use; 55 was proposed instead because the assistant's prompt cache lives
+#: one hour, and a wake at or past 60 minutes since its last turn pays the cold price, median USD 4.588 a wake
+#: against USD 0.228 warm on 997 of its own turns (derived from data: research/R-CL926-3-midbuild-check.md step
+#: 1.5). Five minutes under the hour is chosen a priori as room for the waiter's 30-second poll and turn latency.
+TIMER_DAY_S = 55 * 60
+TIMER_KIND = "timer"
+TIMER_FROM = "timer"
+TIMER_TEXT = (
+    "TIMER (R-CL926-3, ruled ledger ee2fc766): check the running builds now. Read the stalls first "
+    "(py -3.14 tools/stall_reader.py), then the board; send back any hand that is SILENT or LATE. "
+    "This timer wakes you every 30 minutes from 21:00Z to 10:00Z and every 55 minutes from 10:00Z to 21:00Z, "
+    "counted from the end of your last turn.")
+
+
+def timer_interval_s(now_epoch: float) -> int:
+    """The ruled interval at the UTC instant `now_epoch` (seconds since the epoch, passed in: S8)."""
+    import datetime as _dt
+    h = _dt.datetime.fromtimestamp(now_epoch, _dt.timezone.utc).hour
+    night = h >= TIMER_NIGHT_FROM_H or h < TIMER_DAY_FROM_H
+    return TIMER_NIGHT_S if night else TIMER_DAY_S
+
+
+def timer_due(last_turn_end: float, now_epoch: float) -> bool:
+    """True when the assistant has been idle for the interval that applies NOW. Read at the moment of waking, so a
+    turn ending at 20:40 is woken at 21:10, by the night's 30 minutes."""
+    return now_epoch - last_turn_end >= timer_interval_s(now_epoch)
+
+
+def post_timer_if_due(live, *, last_turn_end: Optional[float], now_epoch: float, on: str,
+                      at: str = "") -> Optional[dict]:
+    """Post one timer notice to amos-assistant when due, unless one is already pending. None otherwise. The notice
+    is the record of every timer wake, so the timer's spend can be counted from it."""
+    if last_turn_end is None or not timer_due(last_turn_end, now_epoch):
+        return None
+    if any(n.get("kind") == TIMER_KIND for n in pending(live, ASSISTANT)):
+        return None
+    return post_notice(live, to=ASSISTANT, frm=TIMER_FROM, kind=TIMER_KIND, text=TIMER_TEXT, on=on, at=at,
+                       ref=f"idle {int(now_epoch - last_turn_end)}s")
 
 
 def waiters_on(state, session: str, cluster: str) -> List[Tuple[str, str]]:
