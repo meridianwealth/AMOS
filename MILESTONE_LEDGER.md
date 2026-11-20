@@ -110433,6 +110433,13 @@ FILES. `tools/register_order.py` (cycle naming, 89ef7ccc). `tests/test_register_
 
 LEARN (drill step 23). The order test had been the only place a cycle surfaced, with a message that named a symptom; the five edges that set the head of the build order were never read as words until step 1 printed them beside their cells. A rule that reads ids out of prose owes a print of the words around each id it reads.
 
+*Dated note, 2026-11-20 (session A1, worktree wt-A1), under addendum 1390:* two more rows of F242 BUILT after this addendum landed, neither needing a ruling and neither moving an Order cell.
+
+- **CL-928, 90966f23.** `tools/register_order.py` reads a one-digit `Seq` handle (D9, H2, Z3); a token still counts only when it is a row's Seq, so R1, S6 or G1 declare nothing. On the live register: 2 new declared edges, D9 and G39 to Z3, both to a settled row, so 0 live edges and 0 Order cells move; `--check` reads OK. `tests/test_register_order_seq_handles.py`, 9 collected, 9 passed (5 plants failed on the base). Focused: 133 collected, 132 passed, 1 skipped.
+- **CL-933, logged and built the same turn** (vault row 0470cc80, door lines e76338ba, fix d6c690f9). The rulings sitting printed *"bears on register rows: "* for any Seq-shaped token: two ruling ids, R33 and R35, were shown to Hussain as register rows, and a one-digit row could never be shown. A link is now a token that is a Seq of the register the vault holds, read through `tools/register_order.py`; `frees` is unchanged. Live vault after: 36 queued fault items, 3 links, 0 that are not rows. `tests/test_cl933_rulings_register_links.py`, 5 collected, 5 passed (3 plants failed on the base). Focused, loop census added: 409 collected, 409 passed.
+
+Both are written up in `research/R-F242-register-order-cycle-naming.md`. RULINGS: none for either. R-CL902-2 still waits on Hussain.
+
 ## Addendum 1391 — F239 / CL-894 BUILT at 3d7fcd36: the loop no-op gate's world holds the market-data layer, and a reach for the network is an I5 leak. The caller the row could not name was the regime-proposal sweep, and in a session worktree it was fetching ten series from the vendor on every drive (2026-11-20)
 
 **Asked for.** F239-LOOP-NOOP-GATE-LEAK, row CL-894, handed to A3 by the dispatcher at A3's F216 close submit (batch B-8, Hussain 2026-11-20: "b-8 is approved"). The row: `scripts/mc_loop_stage_noop.py` reads RED on I5 on a tree identical to HEAD, "the caller is NOT identified". Research note: `research/R-CL894-noop-gate-data-layer.md`.
