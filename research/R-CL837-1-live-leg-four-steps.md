@@ -246,3 +246,106 @@ The step-4 simulation scores A, B and G (D is reported as a plant). Each criteri
 * **K4, no block:** no landing is refused (true by construction for A, B, G; D is the plant that fails it).
 
 The thresholds are set in the pre-registration with their reasons, before the gate is written.
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_r_cl837_1_live_leg.py`, committed alone after this section. It
+prints to stdout only and writes no file. Nothing in it may differ from this
+section; where it must, the results say so and why.
+
+**THE WORLD (grade E: a proxy of the estate's landings, not the estate).**
+Time is landings; 250 landings make a day (step 1: 171-300 a day). For each
+landing, every policy reads the SAME draws (common random numbers).
+
+* **Which set holds a live-state node.** One uniform u per landing: the
+  focused set holds one when u < 0.33, the closure set when u < pc, so the
+  focused set is inside the closure (as in the code). pc in {0.50, 0.60}
+  (step 1: 50% of the last 300 commits today, 60% in the F234 note's 300).
+  Derived from data.
+* **How many live-state files a run reads.** Focused: 1 (p 0.6), 3 (0.3), 10
+  (0.1). Closure: 1 (0.5), 7 (0.35), 20 (0.10), 61 (0.05). Chosen a priori to
+  match step 1's measured shapes (focused median 1 node; closure quartiles 1,
+  1, 7, 7, max 61). A manifest change (p 1/1512, step 1, derived from data)
+  makes the closure all 67 files. 2.8 collected nodes per file (186 / 67,
+  measured).
+* **Cost of a run** = 80 s + 3.7 s per file, when the leg runs (export ~80 s;
+  246 s of lane over 67 files; both measured in step 1). A red adds a second
+  reading at the parent at the same cost.
+* **Code-caused reds.** Each landing breaks one live-state test with
+  probability r in {0.0004, 0.002}: 0.0004 is about the rate on record (two
+  code-window episodes over ~4,000 landings, derived from data); 0.002 allows
+  for the six left-censored episodes. The broken test sits in the focused set
+  (class F), only in the closure (class C), or outside both (class O, an edge
+  the index misses), with (F, C, O) in {(0.8, 0.15, 0.05), (0.5, 0.4, 0.1),
+  (0.2, 0.7, 0.1)}, chosen a priori: the record has one F and one C (step 1),
+  and Memon 2017 finds breaks mostly 5 to 10 edges away (step 2). A code red
+  is deterministic: it fails every reading with the change and passes at the
+  parent unless the parent reading flakes.
+* **Flakes.** Each node in a run fails at random with probability phi in {0,
+  0.001, 0.01, 0.05}, independently per reading. 0 and 0.001 bracket step 1's
+  0 flips in ~735 day-apart readings; 0.01 and 0.05 are stress worlds, chosen
+  a priori.
+* **Store reds.** Store events at tau in {0, 2} per day, each reddening one
+  random live file for an exponential time of mean 12 h (the availability red
+  cleared within a night; chosen a priori). A run that reads that file sees
+  it red at both readings, unless the event ends inside the ~90 s gap between
+  them, which labels it this change's.
+* **INCOMPLETE.** An export fails with probability 0.01 per run, chosen a
+  priori and unmeasured; it matters only to D.
+
+That is 2 x 2 x 3 x 4 x 2 = 96 worlds.
+
+**THE POLICIES:** A (no leg); B (the focused set's live nodes); G (the
+closure set's live nodes, a manifest change included); and D (B, refusing the
+landing on a red labelled this change's or an INCOMPLETE run), scored as a
+plant. Each labels a red THIS CHANGE when the reading with the change is red
+and the parent reading is green, else CARRIED.
+
+**SEEDS AND SIZE.** Fixed seeds 8371, 4402 and 20261120, plus one fresh seed
+through `--seed`, not equal to a fixed one. 20,000 landings (80 days) per
+world and seed. Rates carry Wilson 95% intervals where they are proportions.
+
+**THE MEASURES, per world and seed:**
+* reach = code reds caught before landing AND labelled THIS CHANGE, over all
+  code reds;
+* cost = mean added wall seconds per landing (the leg and any second
+  reading);
+* false label share = THIS CHANGE labels on reds the landing did not cause,
+  over all THIS CHANGE labels (0 when there are none);
+* refusals = landings refused.
+
+**CRITERIA, for G. Each holds per world, in every world, on every fixed seed
+and on the fresh seed (fixed in step 3; never pooled):**
+* **K1, reach:** G's reach >= B's. Chosen a priori: the recommendation exists
+  to reach more.
+* **K2, cost:** G's cost <= 60 s per landing. Chosen a priori: a quarter of
+  the measured focused run with its leg (4 min 5 s, the F234 note), so the
+  leg cannot become the larger part of a builder's pre-landing wait.
+* **K3, attribution:** G's false label share <= 0.10. Chosen a priori: a
+  label wrong one time in ten still points the builder right nine times;
+  beyond that it becomes the ignored noise Luo 2014 warns of (step 2).
+* **K4, no block:** G refuses no landing.
+
+**THE PLANTS (R24):**
+* **RED:** A fails K1 in every world (reach 0, below B's wherever F > 0).
+  D fails K4 in every world (an INCOMPLETE run refuses).
+* **GREEN twin:** G in the worlds with phi = 0 and tau = 0 has false label
+  share 0, reach >= B's and no refusal. Same `simulate()` path, same draws.
+
+**THE DECISION RULE, stated now:**
+* If G meets K1 to K4 in every world, the recommendation G stands.
+* If G fails a criterion that B meets in the same worlds, the recommendation
+  changes to B, and the results say so.
+* If G and B fail the same criterion in the same worlds, G stands as
+  recommended, the failing criterion and the worlds go into the ask with E1
+  (measure phi) as the owed measurement, and nothing is re-tuned to pass.
+
+**A PREDICTION, stated before the gate exists:** K3 is expected to fail for
+both B and G where phi >= 0.001 and r = 0.0004, because a flake read red with
+the change and green at the parent is labelled this change's, and flakes then
+outnumber real breaks. If it does, the label's worth rests on E1.
+
+**WHAT THIS DOES NOT TEST:** the real index's edges (class O is a proxy);
+order-dependent reds of a subset run (Parry 2021, step 2); contention when
+several sessions export at once; the builder's reading of a label.
