@@ -1896,7 +1896,7 @@ CLUSTERS = (
     Cluster(
         key="F160-LIVE-DISPATCHER",
         mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
-        rows=("658", "667", "668", "669", "670", "681", "751", "822", "897"),
+        rows=("658", "667", "668", "669", "670", "681", "751", "822", "897", "911"),
         founded_on=("658",),
         files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
         tier=1,
