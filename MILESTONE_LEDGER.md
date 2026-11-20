@@ -110181,3 +110181,58 @@ LEFTOVERS: whether shortening the larger phase shortens a close is unmeasured, s
 RULINGS: none raised. H2's definition of done was already on the register and is what was built.
 
 FILES. Commit 5609de93: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/strategy_testing/t1_strategy_tester.py`, `tests/test_cl800_venue_identity.py` (new), `tests/test_cost_registry_conformance.py`, `tests/test_authority_model.py`, `scripts/mc_cl800_venue_identity.py` (new), `artifacts/mc_cl800_venue_identity.json` (new), `research/R-CL800-venue-identity.md`. Commit 205e11db: `adaptive_apex/runtime/pipeline.py`, `adaptive_apex/replay/replay_runner.py`, `adaptive_apex/run_replay.py`, `tests/test_cl927_symbol_identity.py` (new), `scripts/mc_cl927_symbol_identity.py` (new), `artifacts/mc_cl927_symbol_identity.json` (new), `research/R-CL800-venue-identity.md`.
+
+## Addendum 1387 — F234 / CL-837 BUILT: the live-state tests in a builder's own selection are run before landing, read-only, in the sealed live lane on a snapshot of the builder's tree, and counted under their own label (session A12, worktree wt-A12; 2026-11-20)
+
+**The row (R3, with file and quote).** CL-837 (vault `05-build/open-items.md`): *"No check before landing runs a LIVE-LANE test whose code a change touches: a builder's worktree defaults to the hermetic lane, so `tools/suite_time.py` `focused` and `select --run` there deselect every test in `tests/live_state_tests.json` by name, and a change that moves a live-lane pin lands it red"*. The code is `conftest.py`: *"if _MAIN_TREE is not None and not os.environ.get(_lanes.ENV_LANE, "").strip(): os.environ[_lanes.ENV_LANE] = _lanes.HERMETIC"*. Handed as F234-LIVE-LANE-UNCHECKED#1 by amos-assistant, batch B-8 (Hussain: "b-8 is approved").
+
+**The gap, named.** The builder's selection held the test, the lane dropped it by name, and nothing ran what was dropped. The counts read clean and the pin landed red. The first reader was the nightly promotion's live lane or a hand-run one.
+
+**Route and measurement** (`research/R-CL837-live-lane-before-landing.md`).
+- Derived from data, `research/measure_cl837_live_lane_reach.py`, today's index and manifest applied to past changes:
+  - the manifest declares 137 live-state nodes in 67 files;
+  - both nodes that landed red (CL-823 at d6118f40, CL-819 at 243d1fb3) are in the focused set of their commit's paths, so the selector was never the gap;
+  - of the last 300 commits with a changed path, the focused set holds a live-state node in 99 (33%), median 1 node, most 82.
+- Why code, ledger and research disagreed: an unbuilt intent meeting a later ruling. CL-378 (2026-10-23) made the two lanes when sessions ran in the live tree in lane all, where a focused run executed the live-state tests. §28.F (2026-10-28) moved every session into a hermetic worktree, and nothing re-read the builder's run against that. R-CL587 named the duty on 2026-11-17 and no tool carried it.
+- Research, graded: no A-grade source decides it. *Software Engineering at Google* (B) argues both ways: ch. 14 *"We also encourage running these tests presubmit, because that provides feedback directly to the author."* and ch. 23, the contrary, *"Our general rule of thumb is: only fast, reliable ones."* The contrary argument is about unreliable tests blocking engineers. It is met by a leg that blocks nothing and labels every red.
+
+**Built (3e4ef7b5).**
+- `adaptive_apex/governance/live_lane_check.py` (new). It reuses the estate's own pieces and builds nothing between the bytes and a verdict:
+  - `gate_copy.snapshot` takes the tree's working state, uncommitted bytes included, as one unreferenced commit. No ref moves.
+  - `sealed_suite.run` runs the promotion's own live lane, limited to the selected files: an export whose `data/` and `artifacts/` are junctions onto the live tree, every store write refused.
+  - A red is read once more at the unchanged commit (the tree's HEAD when the tree is dirty, else the base the caller names) and labelled RED WITH THIS CHANGE or RED BEFORE THIS CHANGE TOO. With nothing to compare against it is UNATTRIBUTED. No label clears a red.
+  - A skip is named with its reason and is not a pass. An unfinished lane, or a declared node that did not run, reads INCOMPLETE.
+  - The work folder is removed only when no link is left under it.
+- `adaptive_apex/governance/sealed_suite.py`: `run` and `lane_argv` take `select`, handed to pytest by file (`pytest_launch.selection_args`). `selected` limits the serial tail to the selection. A selection for two lanes at once is refused, because the partition check reads two whole lanes.
+- `tools/suite_time.py`: `focused --run` and `select --run` read what their own run's lane deselected from the conftest's lane report, and run exactly those through the library, printing a second count labelled `live lane`. Where the report cannot be read, every declared node of the set is run. `--no-live` declines the leg and prints every node it did not run. Without `--run` the listing names the live-state nodes of the set.
+- `FIX_DRILL.md`: a dated addition says how the count is reported. `POINTERS.md`: one pointer.
+
+**What it does that the check does not require.** It says whose a red is. It names a skip. It reads INCOMPLETE and never green on an unfinished lane. It reads the bytes that will land, not the last commit. It covers `select --run` too. It treats an unread lane report as unknown, never as nothing dropped.
+
+**Proof.**
+- `tests/test_cl837_live_lane_check.py`, 27 tests, 27 passed. The RED plant is `test_plant_a_red_live_pin_in_the_selection_is_run_and_named`, and its GREEN twin is `test_twin_a_green_live_pin_in_the_selection_is_run_and_counted`. On HEAD before the build, 26 of the 27 failed, the plant among them.
+- Replay on the real commits and today's live stores, `research/replay_cl837_live_lane.py`, expectation written in its docstring before the first run:
+
+| Commit, read as its builder's tree | Selection | Result | The pin |
+|---|---|---|---|
+| d6118f40 against its parent | 59 files, 33 nodes | RED: 33 collected, 32 passed, 1 failed, 207 s with the second reading | failed, RED WITH THIS CHANGE, passed at the parent, *"assert 50 == 18"* |
+| c4767934 | 1 file, 3 nodes | GREEN: 3 collected, 3 passed, 95 s | passed |
+
+- End to end from wt-A12: `focused --paths tests/test_cost_coverage.py --run` printed "live lane: 3 collected, 3 passed", and left no work folder.
+- Cost, measured: one limited live lane takes about 81 s, nearly all of it the export. A red costs a second export.
+- Simulation: none owed and none run. No figure, threshold or policy in a decision path moves. `POOL_ABOVE_FILES` = 8 and `POOL_WORKERS` = 8 are tooling constants chosen a priori (one process starts in about 2 s, so a pool pays only past a handful of files).
+- Break-test (note): CL-706's ruled set is the same files. §28.F is kept, the worktree gains no link. CL-648's reading at the close is unchanged. Nothing is duplicated: one parameter is added to the sealed runner.
+
+**Limits, stated.** The stores of the replay are today's, so only the named pin is the claim, and N is two commits. 243d1fb3 was not replayed. The live lane reads stores the loops are writing, so the second reading is seconds later and a label can be wrong; no source measured that error rate. Ten sessions exporting at once was not measured. A killed run leaves its export and junctions in the temp folder, as the sealed suite does today.
+
+**Suite.** focused (`tools/suite_time.py focused --run` over the nine changed paths): **721 collected, 721 passed**. live lane: **1 collected, 1 passed**. This is the first hand-off to carry the second count.
+
+**Learn (step 23).** A human did not find this one: A7's live-lane run did, twice in one day. The step skipped was R4 step 3 at §28.F's build: the provenance's SCOPE. The clause moved sessions into hermetic worktrees, and its own text says *"the live lane runs only through the sealed suite's export"*, but no one asked which runs had been reading the live lane until then.
+
+RULINGS: one PROVISIONAL, self-resolved and routed to amos-assistant with this break-test (addendum 718). **R-CL837-1**: `FIX_DRILL.md`'s focused-set rule (ruled 2026-11-13 and 2026-11-16) gains a dated addition. The ruled set is unchanged and no test is added to it. The part of it the lane dropped is now run and reported under its own label, "live lane". Recommendation: confirm. What it would cost to refuse: the addition is struck by dated note, the leg stays available behind the same verb, and builders are back to today's state. Nothing else is asked.
+
+LEFTOVERS: the close's check T still records the live-state tests of its closure as not run (F155 / CL-648), so a builder who skips the focused run is first read by the nightly promotion's live lane — `LIMIT — the close's design since CL-648 and handoff_check.verify is under A9's claim, so whether the close should owe the leg is amos-assistant's to route`
+LEFTOVERS: no tool checks that a hand-off's SUITE line carries the live lane count when its set holds a live-state node — `LIMIT — the same standing as the focused count, which no tool checks either`
+LEFTOVERS: how often a red is labelled this change's when a moving store caused it is unmeasured, and no source measured it — `LIMIT — grade E in the note and worth pre-registering only if a label is ever used to decide anything`
+
+FILES. Build commit 3e4ef7b5. `adaptive_apex/governance/live_lane_check.py` (new), `adaptive_apex/governance/sealed_suite.py` (`lane_argv`, `selected`, `run`), `tools/suite_time.py` (`dropped_live`, `owed_live`, `hermetic_rc`, `run_selection`, `live_leg`, `focused`, `run_focused`, `main`), `tests/test_cl837_live_lane_check.py` (new), `research/R-CL837-live-lane-before-landing.md` (new), `research/measure_cl837_live_lane_reach.py` (new), `research/replay_cl837_live_lane.py` (new), `FIX_DRILL.md` (dated addition), `POINTERS.md` (one pointer), `adaptive_apex/governance/fold_notes/F234-LIVE-LANE-UNCHECKED.json` (new, the fold note)
