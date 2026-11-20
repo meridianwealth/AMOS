@@ -2470,6 +2470,15 @@ CLUSTERS = (
         note="split from CL-92 (F20) by amos-assistant 2026-11-20 so CL-92 folds on its constant half; sized by the 75 in-force rulings a test cites; the aimed-plant runner of CL-812 is the mechanism to reuse DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: that mechanism is which code wrote a receipt; this is whether a test asserts a ruled behaviour; F20-HEALTH-ESTATE: its hand closes on the built rows; this is a new build sized by 75 rulings, moved out on amos-assistant's word; F66-ARTIFACT-RECORDS-UNGUARDED: that mechanism is unguarded records under artifacts/; this is a ruling's enforcement test.",
     ),
     Cluster(
+        key="F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
+        mechanism="the claim tool reads the rulings queue only for a cluster already in the cluster table, so a ruling-blocked row in a cluster that does not exist yet is granted the shared claim that the same row in a known cluster is refused",
+        rows=("921",),
+        founded_on=("921",),
+        files=("tools/fold_claim.py",),
+        tier=2,
+        note="logged 2026-11-20 by A14 at amos-assistant's word, found landing CL-914's door lines for F245; needs no ruling; one file DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 is how a red release gate is attributed and cleared at a close; no release gate is read by the claim's ruling check; F119-S28-RELEASE-FLOW: F119 is the one-session-one-tree refusal of the claim and commit routes; this is the ruling-queue read, a different guard in the same file; F121-AGENT-LAW-HOOKS: F121 is what the session hooks print; no hook is involved here; F172-CLEAR-PER-CLUSTER: F172 is when a session may clear between clusters; this is who may take a claim; F91-SESSION-ACCOUNTABILITY: F91 is whether a handed session finishes and closes its assignment; this is whether a claim may be taken at all before a ruling.",
+    ),
+    Cluster(
         key="F249-ASK-READINESS-UNREADABLE-NO-CURE",
         mechanism="the ask-readiness check dates a step heading by the commit that introduced it and says a rename cures an unreadable one, so a note whose steps are in order in git but whose headings it cannot read has no route to READY once its results have landed",
         rows=("922",),

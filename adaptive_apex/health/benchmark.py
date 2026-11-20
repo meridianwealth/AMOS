@@ -2421,6 +2421,10 @@ FAULT_CLASS: Dict[str, str] = {
     # enforcement_gaps passes a ruling on a citation in any test; no plant
     # shows the citing test can fail on the ruled behaviour
     "CL-920": "K01",
+    # fold_claim skips its ruling check for a cluster not yet in the table, so
+    # a YES-cell row in a new cluster is granted the claim (found on F245,
+    # 2026-11-20)
+    "CL-921": "K01",
     # ask_readiness says a heading rename cures UNREADABLE; after results a
     # rename lands late
     "CL-922": "K05",
