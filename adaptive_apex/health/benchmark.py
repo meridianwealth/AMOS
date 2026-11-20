@@ -2625,6 +2625,9 @@ FAULT_CLASS: Dict[str, str] = {
     # two writers publish two price fields into one cache file; the judge
     # reads whichever came last
     "CL-984": "K05",
+    # the claim route honours a waiting ALONE reservation and the commit route
+    # does not: two owners of one rule disagree
+    "CL-985": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
