@@ -7,7 +7,7 @@ and not redone.
 
 **Four-step: step 3 of 4**
 
-(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and section 14 on its step 4.)
+(The line above is for CL-741, whose ask Hussain sent back to the four-step method; section 7 is its step 1, section 11 its step 2, sections 12 and 13 its step 3, and section 14 on its step 4 (the pre-registration first).)
 
 ## 1. Station 1 — each row re-verified on HEAD
 
@@ -444,3 +444,94 @@ only.
 **The fallback, fixed now:** if (c′) fails its pre-registered criterion, the recommendation is that
 (a) stays in force as built with repair 2 alone (the act names no statistic), and the note says (c′)
 failed and by how much. No fourth option is introduced after the simulation.
+
+## 14. CL-741, step 4 — the PRE-REGISTRATION (2026-11-20, committed before any simulation code exists)
+
+*A count corrected first:* sections 12 and 13 say "155 of 159" stored verdicts hold under either
+statistic. Section 12's own table sums to **156** (149 + 2 + 4 + 1) with 3 that flip. 156 is the
+figure; the 155 was an arithmetic slip and is corrected here, not edited away above.
+
+**The gate:** `scripts/mc_cl741_undeclared_statistic.py`, to be committed ALONE after this section
+and before any scored run, its blob named in the results section. **Seeds, declared now:** 7 and 11
+fixed, and the fresh seed is the ordinal of the run day 2026-11-20 (739940). One design, run once.
+
+**What it asks.** For a registered spread whose statistic is undeclared, which of (a), (b), (c′) of
+section 13 gives the verdict a reader who KNEW the statistic would give, how often does each say
+nothing, and how often does each miss a gross move?
+
+**The arms, all through the shipped `venue_fee_measure.drift_vs_registry` on the shipped default
+registry, against one shipped undeclared schedule (CHFZAR at ibkr, registered 1.309 bps, untouched):**
+
+- (a): the shipped reader on the row as written.
+- (c′): the shipped reader twice on the same row, once as written and once with the row's own p90 in
+  the median's place; EQUAL if both EQUAL, DRIFT if both DRIFT, otherwise STATISTIC_DEPENDENT.
+- (b): NOT_COMPARABLE on every row, by definition; it needs no code path and is scored as a constant.
+
+**The worlds.** A night's quotes are lognormal. The world is scaled so that, on the day the point was
+registered, the statistic the world SECRETLY gave the point equals 1.309.
+
+- *Kinds scored:* MEDIAN, P90, MEAN (the population median, p90 or mean was what got registered).
+- *Sigma, store-shaped:* 0.06, 0.12, 0.17. **Derived from data:** the within-sample p90 over median on
+  our own samples is 1.08 to 1.25 (section 11), and for a lognormal sigma = ln(ratio) / 1.2816.
+- *Sigma, wide (reported, not in the criterion):* 0.30 (the CL-711 gate's own grid) and 0.54 (**derived
+  from data:** EURUSD.FOREX's 2.00). These are break c4's worlds.
+- *Scenarios:* H healthy; S every quote x1.6; N every quote x0.6; T a 30% tail at x2.2. The CL-711
+  gate's four, reused unchanged.
+- *Samples a night:* 5, 17, 60 (the CL-711 gate's three). 100 nights per cell per seed.
+- *Truth:* the world's own statistic for its kind, on tonight's population, against 1.309 at the
+  reader's own tolerance (`SPREAD_TOLERANCE_REL`, 25%). Analytic for H, S and N; 200,000 draws on a
+  fixed seed for T. Truth never reads a sample or a reader's output.
+
+**Reported only, never in the criterion, and why.**
+
+- *Roll kinds* (the point is 0.71 or 1.54 of the population median; **derived from data:** Corwin &
+  Schultz Table 1 Panel B as transcribed in section 11). No like-for-like truth exists for them that
+  does not assume what is being tested, so the gate reports how often each arm says DRIFT on a
+  HEALTHY night and nothing more. This is break c3 measured, not scored.
+- *The zero-spread schedule* (Kraken BTC-USD, registered 0.0, the 1 bp touch bound; healthy median
+  0.016 bps, **derived from data:** the live store). Worlds H, every quote x100, and a 30% tail at x150.
+  What the bound is a bound ON is undeclared, so the gate reports each arm's verdict shares. Break c1.
+
+**The criterion, fixed before running.** All of it at n >= 17, on the store-shaped sigmas, on every
+seed. "Wrong" means a verdict of EQUAL or DRIFT that differs from truth; saying nothing is counted
+separately and is never "wrong".
+
+- **C1.** (c′)'s wrong rate is at most 0.10 in each kind. *Basis: the CL-711 gate's own bar, reused.*
+- **C2.** (c′)'s wrong rate, pooled over the three kinds, is below (a)'s.
+- **C3.** On HEALTHY nights (c′) reads STATISTIC_DEPENDENT at most 0.25 of the time in each kind,
+  pooled over the three store-shaped sigmas. *Basis: chosen a priori, section 13's "one healthy night
+  in four"; no source read gives a figure (section 11: the reject cost is "difficult in some
+  applications" to define).*
+- **C4.** On the gross moves S and N, where truth is DRIFT, (c′) says DRIFT at least 0.90 of the time
+  in each kind. *Basis: chosen a priori, the complement of C1's bar.*
+- **The plant, must read RED on every seed:** (a) on the P90 kind in scenario T has a wrong rate above
+  0.10. It is the CL-711 defect in this gate's worlds; if the gate cannot see it, the gate is blind.
+
+GREEN is all four and the plant RED. Anything else is NOT GREEN and the fallback of section 13 is the
+recommendation. The thresholds are not revisited after a run.
+
+**What I expect, written before running, so the result can be held against it.**
+
+- C3 is the one that can fail. At sigma 0.17 a MEDIAN point's p90 sits 1.24 times above it, at the
+  edge of the tolerance, so that cell will read STATISTIC_DEPENDENT on something like half of healthy
+  nights. Pooled with the two narrower sigmas I expect the kind to come in under 0.25, and I have NOT
+  checked. Every cell above 0.25 is reported by name whether or not C3 passes.
+- In scenario T (c′) will say STATISTIC_DEPENDENT where truth is DRIFT for a P90 point. That is not
+  "wrong" by this criterion and it is a miss; it is reported as one.
+- Both comparing arms will say DRIFT on most healthy nights for both Roll kinds.
+
+**The seven, before adopting anything from it.**
+
+- *Reused holdout:* none; nothing is fitted. The store rows of sections 7 and 12 shaped the sigma grid
+  and are not scored by the gate.
+- *Hindsight labels:* truth is the generating world's own statistic. The Roll and zero worlds, where
+  a truth would have to assume the answer, are reported and not scored.
+- *Small N per cell:* 100 nights per cell per seed; every criterion clause pools at least 600.
+- *Uncounted trials:* one design, one run at the declared seeds. A re-run for any reason is counted
+  in the results section.
+- *Cost differences:* none; `price()` reads no part of this.
+- *A settled ruling it re-opens:* none. F81's p90 for the US points and the 25% tolerance stand.
+  R-CL711-1 is the provisional under review, by Hussain's own word.
+- *An existing module it duplicates:* `scripts/mc_cl711_spread_statistic.py` tests a DECLARED p90
+  point; this gate tests the undeclared case that gate left as its leftover. It reuses that gate's
+  scenarios, sample sizes and bar.
