@@ -243,6 +243,53 @@ def main() -> int:
         "verdicts_seen": sorted({v for vs in ran.values() for v in vs}),
         "gates_with_a_row_but_never_GREEN": sum(1 for g, vs in ran.items() if g in scripts and "GREEN" not in vs),
     }
+    # ---- added for the refined option (note section "Step 1, continued"): the declared line, the
+    # back-reference, the order of gate and note, and how often a post-cutover note is touched
+    line = re.compile(r"^\*\*Simulation leg\b[^\n]*", re.M | re.I)
+    with_line = {n: line.findall(open(os.path.join(rdir, n), encoding="utf-8", errors="replace").read())
+                 for n in rows}
+    with_line = {n: v for n, v in with_line.items() if v}
+    line_has_file = [n for n, v in with_line.items()
+                     if any(_PATH.search(x) or _TEST.search(x) for x in v)]
+    gate_day = {}
+    cur = None
+    for ln in git("log", "--diff-filter=A", "--name-only", "--format=@%H %cs", "--", "scripts").splitlines():
+        if ln.startswith("@"):
+            cur = tuple(ln[1:].split())
+        elif ln.startswith("scripts/mc_") and ln.endswith(".py"):
+            gate_day[os.path.basename(ln)] = cur
+    later, same, earlier = [], [], []
+    for n in s1:
+        r = rows[n]
+        ds = [gate_day[g] for g in r["exist"] if g in gate_day]
+        if not ds or not r["added"]:
+            continue
+        if any(sha == r["added_sha"] for sha, _ in ds):
+            same.append(n)
+        elif all(day > r["added"] for _, day in ds):
+            later.append(n)
+        else:
+            earlier.append(n)
+    new_s1 = [n for n in new if n in W and rows[n]["S1"]]
+    touches = {n: len(git("log", "--format=%H", "--", f"research/{n}").split()) for n in new}
+    tally["refined_option"] = {
+        "notes_already_carrying_a_Simulation_leg_line": len(with_line),
+        "of_those_the_line_names_an_mc_script_or_a_test": len(line_has_file),
+        "of_those_the_line_names_no_file": len(with_line) - len(line_has_file),
+        "script_first_committed_in_the_notes_own_first_commit": len(same),
+        "every_script_first_committed_on_a_later_day_than_the_note": len(later),
+        "a_script_committed_on_or_before_the_notes_day": len(earlier),
+        "new_notes_with_an_existing_script": len(new_s1),
+        "of_those_script_names_the_note": sum(1 for n in new_s1 if rows[n]["S4"]),
+        "of_those_script_r24_conforms": sum(1 for n in new_s1 if rows[n]["r24_ok"]),
+        "text_only_saying_none_run_that_name_an_existing_test": sum(
+            1 for n in text_only if rows[n]["says_none_run"] and rows[n]["names_existing_test"]),
+        "text_only_saying_none_run_that_name_no_test": sum(
+            1 for n in text_only if rows[n]["says_none_run"] and not rows[n]["names_existing_test"]),
+        "commits_touching_a_note_added_since_the_cutover": {
+            "notes": len(touches), "commits": sum(touches.values()),
+            "notes_touched_more_than_once": sum(1 for v in touches.values() if v > 1)},
+    }
     rec = r24.load_ratchet(REPO) or {}
     rec_ok = [n for n, v in rec.get("notes", {}).items() if v.get("conforms")]
     tally["recorded_ratchet"] = {

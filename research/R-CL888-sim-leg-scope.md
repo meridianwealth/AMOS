@@ -282,3 +282,34 @@ manufacturing a late simulation, which is a different act (2.4).
   the new reading, which the measurement script already does.
 - For (d) and (e) the property the sources prize is an artifact that pre-dates the claim. File existence at
   HEAD does not show that; the commit order of the file and the note does.
+
+## Step 1, continued — the refined option (f) broken alone on our own stores, before step 3 states it
+
+Step 2 pointed at an option none of (a) to (e) is: a declared line naming the leg's file, with a planted run
+named as its own kind, read at landing for notes born after a cutover and RE-COUNTED, not refused, for the
+notes before it. It is broken here first, so step 3 states nothing unbroken. **Measured on this tree** at
+fd0b8887 by the same script (its `refined_option` block); the tree had moved, so the population is 537 notes,
+459 conforming by words, 78 of them text-only.
+
+- **The line already exists in the wild, and mostly names nothing.** 8 notes carry a line beginning
+  `**Simulation leg`. In 5 of the 8 it names no file: *"**Simulation leg.** None owed: no figure, threshold or
+  policy moves."* So the reader cannot treat the line's presence as the leg. It must read a path out of it and
+  refuse a line without one.
+- **A plan is rare; a gate landing with its note is the norm.** Of the 381 notes with an existing script, 265
+  first committed a named script in the note's own first commit, 114 name one committed on or before the
+  note's day, and 2 name only scripts committed on a later day. So "the file exists in the tree the commit
+  lands" refuses the row's failure (a script named and not written) and costs honest notes nothing.
+- **A back-reference would refuse 4 in 10 honest new notes today.** Of 34 notes added since 2026-11-19 with an
+  existing script, the script names the note in 20; 31 of the 34 scripts carry a conforming `R24` literal. A
+  rule that the script must name the note breaks 14 honest notes to stop a borrowing nobody has measured as
+  abuse. A conforming `R24` literal is nearly free (3 of 34).
+- **The planted run reaches a little over half of the honest notes.** Of the 56 text-only notes that say none
+  was run, 32 name an existing `tests/test_*.py` and 24 name none. If a planted run is admitted as its own
+  kind, 32 can point at what they ran; 24 stay without a third leg, by name. Those 24 are the true size of the
+  step 13 against R-24 (c) disagreement.
+- **Reading post-cutover notes at every landing is affordable.** The 57 notes added since 2026-11-19 were
+  touched by 188 commits; 34 of the 57 were touched more than once. That is where a four-step note gains its
+  legs, and the check is one regex and one file-exists per commit.
+- **What (f) does not fix.** A declared file can be borrowed (114 scripts are named by more than one note). A
+  note whose figure moves can declare a plant where a simulation was owed: the reader cannot judge which was
+  owed; `fix_loop.py prove` and review still must. And it is an indicator like any other (Campbell, 2.3).
