@@ -3203,6 +3203,10 @@ CL_DISPOSITION: dict = {
     "921": FOLDED_DONE,
     "930": FOLDED_DONE,
     "947": FOLDED_DONE,
+    # F248 (2026-11-20, A1): CL-924 EVT-013's persistence window DELAYS a change that completes in one bar
+    # instead of deleting it; detect measures a newly confirmed regime from the regime it left (5f85c397).
+    # Ledger addendum 1412; vault 42d81d8
+    "924": FOLDED_DONE,
 }
 
 

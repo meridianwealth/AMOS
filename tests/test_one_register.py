@@ -1448,7 +1448,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fd53258fa1268fe204e710b66453269ad379f1c8"~~   # its pin, struck 2026-11-20 by the F20 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F247 / CL-921, CL-930, CL-947 fold below; was: 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold (A8, ledger addenda 1343, 1380, 1409; left since the pin fd53258: CL-812, CL-824, CL-879, CL-896; arrived: CL-949, CL-950) MEASURED with tools/ratchet_pin.py at vault 911e2aa
 #: ~~UNFOLDED_CL_VAULT = "911e2aa31726540052c65085e5ad608051effae8"~~   # its pin, struck 2026-11-20 by the F247 fold below
-UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F247 / CL-921, CL-930, CL-947 fold (A4, ledger addendum 1408; left since the pin 911e2aa: CL-921, CL-930, CL-947; arrived: CL-951, CL-952) MEASURED with tools/ratchet_pin.py at vault 42d81d8
+#: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-20 by the F248 / CL-924 fold below; was: 2026-11-20 by the F247 / CL-921, CL-930, CL-947 fold (A4, ledger addendum 1408; left since the pin 911e2aa: CL-921, CL-930, CL-947; arrived: CL-951, CL-952) MEASURED with tools/ratchet_pin.py at vault 42d81d8
+#: ~~UNFOLDED_CL_VAULT = "42d81d85989413af847b9d8e871cc7fad96b1730"~~   # its pin, struck 2026-11-20 by the F248 fold below
+UNFOLDED_CL_BASELINE = 98   # 2026-11-20 by the F248 / CL-924 fold (A1, ledger addendum 1412; left since the pin 42d81d8: CL-924; arrived: none) MEASURED with tools/ratchet_pin.py at vault 42d81d8
 UNFOLDED_CL_VAULT = "42d81d85989413af847b9d8e871cc7fad96b1730"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2816,6 +2818,7 @@ FOLDED_CL_IDS = frozenset({
     "921",    # FOLDED_DONE - the claim route refuses a cluster key its ruling check cannot read (F247, 8f43de27, addendum 1408)
     "930",    # FOLDED_DONE - waits re-read at a release, ordinary waits reserve, overrides carried (F247, 8f43de27, addendum 1408)
     "947",    # FOLDED_DONE - provisional build of a ruling-held cluster on a READY note (F247, 8f43de27, addendum 1408)
+    "924",    # FOLDED_DONE - EVT-013's persistence window delays a one-bar change, not deletes it (F248, 5f85c397, addendum 1412)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
