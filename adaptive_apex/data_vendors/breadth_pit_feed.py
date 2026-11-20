@@ -314,6 +314,120 @@ def refresh_name(root: str, ticker: str, end: date, adapter, *, run_on: str) -> 
     return "restated"
 
 
+# -- reused symbols (F14 / CL-917, R-CL917-1, RATIFIED 2026-11-20) -------------
+#: A departed member's symbol can be reused by a later, unrelated listing, and
+#: the vendor then serves the NEW listing under the plain code. Measured on the
+#: frozen cache: 36 of the 318 tickers removed since 2011 held another listing's
+#: prices (research/R-CL917-reused-symbols.md). Ruled by Hussain, "the ones
+#: which are ready are ratified" (ledger 6d451fde):
+#:   (1) a held series that BEGINS after its ticker's last removal is not the
+#:       member's: it is moved aside and kept, and the member is a named gap;
+#:   (2) the departed company's own series is asked once under the vendor's
+#:       delisted code and held under the member's name only if it has a bar in
+#:       the 30 calendar days up to and including the removal day.
+#: The two are one mechanism: the third simulation round measured that (1)
+#: without (2) gains nothing. The 30 days are `aux_feeds.ALIVE_WITHIN_DAYS`,
+#: read. NOT handled, stated: a symbol reused INSIDE one file (a series that
+#: starts before the removal, stops, and resumes with another company: NFX, NVLS
+#: and WIN on the measured cache); a symbol reused more than twice; the delisted
+#: suffix is the vendor's convention as its tutorial states it, not its API
+#: reference.
+REUSED = "_reused.marker"           # not `.json`: every `*.json` here is a price file
+OLD_SUFFIX = "_old"
+
+
+def last_removals(m) -> Dict[str, str]:
+    """{ticker: its last removal day} for every ticker the change log removes
+    and that is not a member again (now, or by a later addition)."""
+    removed: Dict[str, List[str]] = {}
+    added: Dict[str, List[str]] = {}
+    for c in m._changes:
+        if c.removed:
+            removed.setdefault(c.removed, []).append(c.effective)
+        if c.added:
+            added.setdefault(c.added, []).append(c.effective)
+    out = {}
+    for t, days in removed.items():
+        last = max(days)
+        if t in m._current or any(d > last for d in added.get(t, ())):
+            continue
+        out[t] = last
+    return out
+
+
+def has_bar_by_removal(closes: Dict[str, float], removed: str) -> bool:
+    """The date test: a bar in the 30 calendar days up to and including the
+    removal day. Whichever listing traded under the symbol on the member's last
+    day in the index is the member."""
+    from adaptive_apex.data_vendors import aux_feeds as AF
+    lo = (date.fromisoformat(removed) - timedelta(days=AF.ALIVE_WITHIN_DAYS)).isoformat()
+    return any(lo <= d <= removed for d in closes)
+
+
+def read_reused(folder: str) -> Dict[str, dict]:
+    p = os.path.join(folder, REUSED)
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def reconcile_reused(root: str, names, removals: Dict[str, str], end: date, adapter, *,
+                     run_on: str) -> dict:
+    """Settle every reused symbol among `names`, once each. Returns the settled
+    set (never asked under the plain code again) and this pass's counts."""
+    live = live_dir(root)
+    settled = read_reused(live)
+    counts: Counter = Counter()
+    changed = False
+    for t in names:
+        if t in settled or t not in removals:
+            continue
+        held = _read_name(live, t)
+        if held is None or min(held) <= removals[t]:
+            continue
+        removed = removals[t]
+        body = _dump(held)
+        kept = os.path.join(live, REPLACED, f"{_name_file(t)[:-5]}.reused.{run_on}.json")
+        _write(kept, body)
+        row = {"removed": removed, "set_aside_on": run_on, "set_aside_first": min(held),
+               "set_aside_last": max(held), "set_aside_bars": len(held),
+               "set_aside_digest": _digest(body)}
+        code = t.replace(".", "-") + OLD_SUFFIX
+        try:
+            served = _ask_code(adapter, code, PRICE_START, end)
+        except Exception as exc:                        # noqa: BLE001
+            served, row["asked_error"] = {}, f"{type(exc).__name__}: {str(exc)[:80]}"
+        row["asked"] = code
+        row["asked_bars"] = len(served)
+        if served and min(served) <= removed and has_bar_by_removal(served, removed):
+            _write(os.path.join(live, _name_file(t)), _dump(served))
+            row["outcome"] = "restored"
+            counts["restored"] += 1
+        else:
+            _write(os.path.join(live, _name_file(t)), "{}")
+            row["outcome"] = "named_gap"
+            counts["named_gap"] += 1
+        settled[t] = row
+        changed = True
+        _record(root, dict(row, kind="reused_symbol", on=run_on, ticker=t))
+    if changed:
+        # Written after every name it lists, so a killed pass settles the rest
+        # on the next one; a name already rewritten is caught again by its date.
+        _write(os.path.join(live, REUSED), json.dumps(settled, sort_keys=True))
+    return {"settled": set(settled), "counts": dict(counts)}
+
+
+def _ask_code(adapter, code: str, start: date, end: date) -> Dict[str, float]:
+    """One code exactly as given: the delisted code has one spelling."""
+    bars = adapter.fetch_ohlcv(code, start, end, expect_delisting=True)
+    return {b.date.isoformat(): float(b.adjusted_close) for b in bars}
+
+
 def produce(root: str, now: datetime, *, adapter=None,
             wikitext: Optional[Callable[[str], str]] = None) -> dict:
     """One pass: seed once, re-read the roster when it is due, extend every
@@ -335,16 +449,23 @@ def produce(root: str, now: datetime, *, adapter=None,
     out["roster"] = roster
     m = _membership(live)
     names = sorted(set(m._current) | set(m.departures_between(WINDOW_START, run_on)))
+    adapter = adapter if adapter is not None else AF._eodhd()
+    # CL-917, R-CL917-1 (RATIFIED): a reused symbol is settled BEFORE any name is
+    # asked, so its plain code is never asked again for a departed member.
+    reused = reconcile_reused(root, names, last_removals(m), end, adapter, run_on=run_on)
+    out["reused"] = reused["counts"]
     held_last = {}
     for t in names:
         h = _read_name(live, t)
         if h is not None:
             held_last[t] = max(h)
     newest = max(held_last.values()) if held_last else None
-    adapter = adapter if adapter is not None else AF._eodhd()
     counts: Counter = Counter()
     failed: Dict[str, str] = {}
     for t in names:
+        if t in reused["settled"]:
+            counts["reused_settled"] += 1           # never asked under the plain code
+            continue
         last = held_last.get(t)
         if last is None and not roster.get("accepted"):
             counts["unserved_not_asked"] += 1       # asked only with a new roster

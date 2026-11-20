@@ -263,7 +263,11 @@ def test_a_pass_the_vendor_mostly_failed_does_not_move_how_far_the_cache_reaches
     prov = pc.CacheProvider(live)
     assert prov.all_series()["MMM"][-1][0] == "2026-11-23"     # one name went ahead
     assert prov.last_date() == THROUGH == out["through"]       # the cache did not
-    assert out["failed"] == 6
+    # ~~assert out["failed"] == 6~~ (2026-11-20, F14 / CL-917, R-CL917-1 RATIFIED, session A11):
+    # this world's own change log removes PPP on 2025-12-12 and holds a PPP series that starts
+    # 2026-01-01, which is a REUSED symbol by the ratified rule. PPP is settled on the first pass
+    # and never asked again, so six names are down and five are asked and fail.
+    assert out["failed"] == 5 and "PPP" in B.read_reused(live)
 
 
 def test_a_page_that_reaches_less_far_is_refused_and_the_held_roster_stands(tmp_path):
