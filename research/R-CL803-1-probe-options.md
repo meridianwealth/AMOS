@@ -306,3 +306,11 @@ process that dies while an order rests, a venue that enters cancel-only mode, an
 threshold. The invariants: never more than the stated number of orders, never a position left without a
 loud record, never an order resting without the backstop armed, and a spend inside the bound above. The
 live arm is built only after that gate, and runs only on Hussain's word.
+
+---
+
+*Re-headed sections, added 2026-11-20 at amos-assistant's word (cure (a)). The steps above are headed at level 1, which `adaptive_apex/governance/ask_readiness.py` does not read (CL-938, CL-923). Each section below is its own commit, in the order the steps were first committed, and carries the level-1 text it names forward UNCHANGED. Nothing new enters a step here without a fresh break.*
+
+## 100. Step 1 (re-headed): each option broken alone on our stores
+
+Carries forward, unchanged, the title line and everything under it to the next level-1 heading (line 1, "STEP 1: each option broken alone on our stores"), first committed at a4401231. No content is added or changed by this heading.

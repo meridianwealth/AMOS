@@ -291,3 +291,11 @@ The pre-registration of that gate, committed before any gate code exists: its wo
 where resting must lose, a world where it must win, and the zero-fee world that must reproduce the
 2026-11-11 result), its criteria and their directions, its seeds, and the count of trials. Then the gate
 script alone, then its results, each its own commit.
+
+---
+
+*Re-headed sections, added 2026-11-20 at amos-assistant's word (cure (a)). The steps above are headed at level 1, which `adaptive_apex/governance/ask_readiness.py` does not read (CL-938, CL-923). Each section below is its own commit, in the order the steps were first committed, and carries the level-1 text it names forward UNCHANGED. Nothing new enters a step here without a fresh break.*
+
+## 100. Step 1 (re-headed): each option broken alone on our stores
+
+Carries forward, unchanged, the title line and everything under it to the next level-1 heading (line 1, "STEP 1: each option broken alone on our stores"), first committed at 477e3973. No content is added or changed by this heading.
