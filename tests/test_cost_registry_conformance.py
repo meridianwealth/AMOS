@@ -717,11 +717,20 @@ def test_t5_the_raise_propagates_out_of_the_pipeline_uncaught():
 
     # And the new gate ahead of it, so the ordering is recorded rather than
     # discovered by whoever next points the pipeline at an unknown venue.
+    #
+    # ~~`instrument=_instrument()`~~ **CHANGED 2026-11-20 (F205 / CL-800).**
+    # The spec was kraken beside a coinbase event, a pair the pipeline now
+    # refuses at VENUE_IDENTITY before the calendar is asked. The mismatch
+    # was only the route to the raise, never the property: an unregistered
+    # venue, on BOTH sides, still raises at the session gate.
     unknown = _market_event()
     unknown["venue"] = "coinbase"
+    at_coinbase = InstrumentSpec(symbol="BTC-USD", asset_class="crypto",
+                                 instrument_type="spot", venue="coinbase",
+                                 sharia_approved=True)
     with pytest.raises(SessionCalendarMisuse):
         RuntimePipeline().process_market_event(
-            instrument=_instrument(), market_event=unknown
+            instrument=at_coinbase, market_event=unknown
         )
 
 

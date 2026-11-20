@@ -113,3 +113,80 @@ row predates the session calendar (family J1, 2026-08-06), so it named the one c
 production decision today (every production pair agrees). The counter-source (Postel) would resolve rather
 than refuse; it is answered by Allman and by H2's own ground, that a cost taken from the wrong venue is worse
 than no cost. The simulation leg is planned and not yet run: no leg below has been measured by simulation.
+
+## The build, 2026-11-20 (session A4, after the clear)
+
+*Dated note, 2026-11-20: the sections above were written on 2026-11-19 before any build. This section is
+what was built and measured the day after. Nothing above is changed.*
+
+**Built.** `RuntimePipeline._venue_identity_halt(instrument, venue)` returns the refusal reason, or None when
+both venues are the same non-empty string. `process_market_event` calls it right after COMPONENTS and returns
+SKIPPED at stage `VENUE_IDENTITY`, NO_TRADE, reason `VENUE_IDENTITY:spec=<a>:event=<b>`. It is one static
+method so that the simulation's plants run the shipped path and change only that method. No constructor
+parameter, flag or collaborator reaches it. `t1_strategy_tester.StrategyTester`'s default instrument takes the
+adapter's `venue`, and keeps `"replay"` only for an adapter that states none.
+
+**What the mechanism does that the check does not require (R3).** CL-800 names cost. The guard also stops the
+session calendar, the halt register and the venue rules from reading a venue compliance never judged; it
+refuses an absent or empty venue on either side, including the case where both are absent and compare equal;
+and it refuses a case-only difference.
+
+**The two fixtures, as stated on 2026-11-19.** `test_t5_the_raise_propagates_out_of_the_pipeline_uncaught`
+now pairs a coinbase instrument with its coinbase event and still asserts `SessionCalendarMisuse`.
+`test_governance_preempts_a_compliance_path_that_would_otherwise_raise` now uses an unlisted symbol at kraken
+on both sides and still asserts `EligibilityAbsent`, then the GOVERNANCE stop. Both edits are inside the one
+function, struck text left in place. The two files with the new plants: 92 collected before and after; with
+the guard and the old fixtures 2 failed (these two) and 90 passed; after the fixture edits 92 passed.
+
+**Plants.** `tests/test_cl800_venue_identity.py`, 11 nodes. On the tree before the guard: 9 RED, and the 2
+twins GREEN. After: 11 passed.
+
+## Simulation leg
+
+`scripts/mc_cl800_venue_identity.py`, 400 worlds a run, each run through the shipped pipeline and, when the
+pair agrees, through a twin whose guard never fires. Measured on this tree, 2026-11-20:
+
+| Seed | Agreeing worlds | Disagreeing worlds | I1 breaks | I2 breaks | Verdict |
+|---|---|---|---|---|---|
+| 800 (fixed, chosen a priori: the row's number) | 209 | 191 | 0 | 0 | GREEN |
+| 4472 (fixed, chosen a priori: the call count measured above) | 197 | 203 | 0 | 0 | GREEN |
+| 20261120 (fresh, the run day) | 192 | 208 | 0 | 0 | GREEN |
+
+* I1: every disagreeing world is SKIPPED at VENUE_IDENTITY with the exact reason and nothing judged or
+  priced, and none raises.
+* I2: every agreeing world ends where the guardless twin ends: same stage, status, action and reasons, or
+  the same exception. The agreeing worlds reached six distinct ends on each seed (COMPLETE, SESSION, and
+  raises from the session calendar, eligibility and the cost registry), so the comparison is not vacuous.
+* I3: every disagreement kind was drawn on every seed.
+
+Plants, each RED on both fixed seeds: `--plant-none` (191 and 203 I1 breaks, every disagreeing world),
+`--plant-casefold` (27 and 32, the case-only worlds), `--plant-cost-only` (191 and 203: a refusal that
+arrives after the session gate and compliance have already run, or an exception before it arrives).
+400 worlds a run is chosen a priori: each kind is drawn at least 24 times on every seed.
+
+**Scenarios the research covers, against the gate.** Codd's two copies set independently: the
+unequal-registered and absent-side kinds. Meyer's check at entry and not inside: `--plant-cost-only`.
+Postel's liberal acceptance: `--plant-casefold`. None is missed.
+
+**Limit.** The worlds vary the venue pair, two instruments, six decision moments and three screening dates.
+They do not vary governance position, pause or component health, which sit beside the guard and read no
+venue.
+
+## Break-test before adopting
+
+* Reused holdout, hindsight labels, small N per cell, uncounted trials: not applicable; nothing is fitted or
+  selected, and no figure enters a decision path.
+* Cost differences: none. An agreeing pair is priced as before (I2); a disagreeing pair is not priced.
+* A settled ruling it re-opens: none found. H2's definition of done is the ruling built.
+* An existing module it duplicates: `tools/capability_inventory.py --check` for "venue identity" and
+  "venue_identity" returns only this build's own gate.
+* What broke: placing the guard ahead of COMPONENTS would let a venue refusal mask a halt that says the
+  system may not decide at all, so it sits after it. A pause (PAUSED) is recorded after the guard; a paused
+  book handed a disagreeing pair records VENUE_IDENTITY and not the pause. Both are refusals with NO_TRADE, and
+  the pause state is still on the ledger that owns it. Recorded as a limit.
+
+**Agreement:** *(dated 2026-11-20, replacing nothing above)* the code now refuses at the boundary, the vault
+row H2 asks for exactly that, the research supports it, and the simulation leg now measured agrees on all three
+seeds. Where the legs differ: the measurement found no production pair that disagrees, so the guard moves no
+decision today, and the simulation shows what it would do on pairs the stores do not hold. Still open and not
+built here: symbol identity (G-c), which owes its own row.

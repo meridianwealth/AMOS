@@ -731,17 +731,23 @@ def test_governance_preempts_a_compliance_path_that_would_otherwise_raise(tmp_pa
     """
     from adaptive_apex.compliance.eligibility_registry import EligibilityAbsent
 
-    unlisted = _instrument(venue="coinbase")
+    # ~~`unlisted = _instrument(venue="coinbase")`~~ **CHANGED 2026-11-20
+    # (F205 / CL-800).** That spec sat beside a kraken event, a pair the
+    # pipeline now refuses at VENUE_IDENTITY before either gate under test.
+    # The mismatch was only the route to an absent eligibility record; the
+    # route is now an unlisted SYMBOL at kraken, the same on both sides.
+    unlisted = _instrument(symbol="NOT-LISTED-USD")
+    event = {**_EVENT, "symbol": "NOT-LISTED-USD"}
 
     # Precondition: this instrument really does raise once compliance runs.
     with pytest.raises(EligibilityAbsent):
         _pipeline_declaring(tmp_path).process_market_event(
-            instrument=unlisted, market_event=_EVENT)
+            instrument=unlisted, market_event=event)
 
     # With an unresolvable declared position, preflight refuses first.
     result = _pipeline_declaring(
         tmp_path, program_stage=2, authority_held="A3",
-    ).process_market_event(instrument=unlisted, market_event=_EVENT)
+    ).process_market_event(instrument=unlisted, market_event=event)
 
     assert result.stage == "GOVERNANCE"
     assert result.compliance is None

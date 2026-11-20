@@ -896,6 +896,23 @@ class RuntimePipeline:
         """
         return self.data_integrity_gate.evaluate(market_event)
 
+    @staticmethod
+    def _venue_identity_halt(instrument: InstrumentSpec, venue) -> str | None:
+        """The refusal reason when the instrument's venue and the event's
+        venue are not the same non-empty string, else None (F205 / CL-800).
+
+        Exact comparison: the cost and eligibility registries key on the
+        exact id. An absent or empty venue on either side is a disagreement,
+        because two missing venues are equal as values and identify nothing.
+        The reason names both venues. Why it is refused and where it is
+        called from are at the call, in `process_market_event`.
+        """
+        spec_venue = getattr(instrument, "venue", None)
+        if (isinstance(spec_venue, str) and spec_venue
+                and isinstance(venue, str) and venue == spec_venue):
+            return None
+        return f"VENUE_IDENTITY:spec={spec_venue}:event={venue}"
+
     def process_market_event(
         self,
         instrument: InstrumentSpec,
@@ -1017,6 +1034,73 @@ class RuntimePipeline:
                 environment=None,
                 **component_fields,
             **config_fields, **universe_fields,
+            )
+
+        # VENUE IDENTITY. After components, before the first stage that READS
+        # a venue — F205 / CL-800, register row H2 (CP-VENUE-IDENTITY), built
+        # 2026-11-20.
+        #
+        # Two venues reach this call and were never compared. Compliance
+        # judges `instrument.venue`; the session calendar, the halt register,
+        # the venue rules, cost and every result's `venue` read the EVENT's.
+        # They were equal by coincidence only (measured: 4,469 of 4,472
+        # calls in the suite, the 3 others deliberate fixtures; every
+        # production caller agrees — research/R-CL800-venue-identity.md).
+        #
+        # **Refused, not resolved to either** — H2's definition of done: "a
+        # cost taken from the wrong venue is worse than no cost". Picking the
+        # spec's venue would price and session-gate a market the event did not
+        # come from; picking the event's would trade an instrument compliance
+        # judged somewhere else.
+        #
+        # **Here, not before cost** (the row's literal locus): SESSION and
+        # TRADEABILITY read the event's venue long before cost does, so a
+        # guard at cost would leave both reading a venue nobody judged.
+        # CONFIG and COMPONENTS stay ahead of it: neither reads a venue, and
+        # a halt that says the system may not decide at all comes first.
+        #
+        # **Exact string, never case-folded.** The cost and eligibility
+        # registries key on the exact id, so `Kraken` and `kraken` are two
+        # keys downstream. An absent or empty venue on either side is a
+        # disagreement: two missing venues are equal as values and identify
+        # nothing.
+        #
+        # Wired, not injectable: no flag, no parameter, no collaborator.
+        venue_halt = self._venue_identity_halt(instrument, venue)
+        if venue_halt is not None:
+            return PipelineResult(
+                status="SKIPPED",
+                stage="VENUE_IDENTITY",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(venue_halt,),
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=None,
+                ),
+                intent=None,
+                data_integrity=None,
+                session_state=None,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                # Nothing was resolved, so nothing is claimed — the rule the
+                # COMPONENTS short-circuit above applies.
+                authority_held=None,
+                authority_requested=None,
+                gates_passed=(),
+                program_stage=None,
+                environment=None,
+                **component_fields,
+                **config_fields, **universe_fields,
             )
 
         # SOURCE. After components, before ingest — family B3, wired

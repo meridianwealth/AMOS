@@ -194,9 +194,15 @@ class StrategyTester:
         self.resolution = require_source_resolution(replay_adapter)
         self.resolution_suffix = field_suffix(self.resolution)
         self.feature_enricher = ReplayFeatureEnricher(self.resolution)
+        # The default instrument takes the ADAPTER's venue (F205 / CL-800,
+        # 2026-11-20). It was the literal "replay" beside events that carry
+        # the adapter's venue, so the pipeline's venue-identity guard would
+        # refuse every bar of a default-constructed tester. "replay" stays
+        # only for an adapter that states no venue, and such a pair is then
+        # refused, loudly, rather than priced on a venue nobody judged.
         self.instrument = instrument or InstrumentSpec(
             symbol="BTC-USD",
-            venue="replay",
+            venue=getattr(replay_adapter, "venue", None) or "replay",
             asset_class="crypto",
             instrument_type="spot",
             sharia_approved=True,
