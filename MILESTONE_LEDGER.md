@@ -112710,3 +112710,35 @@ LEFTOVERS:
 FILES. `adaptive_apex/research/convention_recheck.py`, `scripts/run_convention_recheck.py`, `tests/test_cl814_convention_recheck.py`, `tests/test_cl814_2_attributable_pair.py` (8988307f). `research/R-CL814-2-attributable-pair.md`, `scripts/mc_cl814_2_attributable_pair.py` (the commits above). `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-20, same day (session A2, worktree wt-A2): the 8-to-7 move above is EXPLAINED for S-BG-12567, and its cause is a defect, logged as CL-984 (K05, F14, owner A11; vault 082a273b, door lines ca36d8d0).* Routed under R4 with our own stores first. The vintage ledger of the cache file the judge read, DPLM_LSE_daily.csv, shows the SAME file published with field adjusted_close at 08:35 and 16:42 (digest 70fb186a59f86a9c) and with raw close at 16:34 and 17:36 (ff18267690e0fd73, 07cfe6bf7a98e94f). The morning dry run read the 08:35 vintage (KC comparator +38.8796); the counted run read the 17:36 one (+6.8664). `market_data.default_field` reads close for non-US symbols while the creation universe's entries name adjusted_close, and both write one daily cache file per symbol: last writer wins. 15 cache files alternate both fields in November. Of the 12 counted re-checks above, 5 read a close vintage: the two FX crosses (S-BG-7669, S-BG-7685; no corporate actions) and S-BG-8878 (ABBN.SW), S-BG-10385 (009150.KO) and S-BG-12567 (DPLM.LSE), all three of which HOLD. Whether those three keep their HOLD or wait until CL-984 is fixed and they are re-checked on one field is with Hussain through amos-assistant; nothing on them has been changed. Separately, the hub claim for CL-984's door lines read WAIT behind a waiting ALONE reservation and the commit route still committed ca36d8d0; that gap is logged as CL-985 (F91; vault b140984f, door lines c5e03e87).
+
+## Addendum 1432 — F03 / CL-970 FIXED: the failure-learning report's data-gate line now says what the gate does, 413 instruments refused at instrument level and 703 not-ready verdicts recorded only, where it said "the gate refuses the cell" (session A2, worktree wt-A2, 2026-11-20)
+
+**The row (R4, with file and quote).**
+* `adaptive_apex/reporting/failure_learning.py` `data_gate_line` said *"the budget goes elsewhere by construction (the gate refuses the cell)"*.
+* The loop records `data_gate.evaluate`'s verdict, and `scripts/loop_background.py` says of it *"it changes no verdict here"*.
+* Only the instrument-level refusal of `data_gate.decide` (*"The FIRST gating breach refuses"*) stops an instrument.
+* A search of the loop finds no reader that skips a cell on the gate's verdict.
+
+**Measured on the store** (the live data-gate record of 2026-11-20, 4,234 records):
+* 3,118 ready;
+* 413 refused at instrument level;
+* **703 not ready and recorded only, whose cells are still judged**.
+
+The line credited a refusal to those 703.
+
+**Built (0b14549d).** The line counts the instrument-level refusals (`decision.refused_by`) apart from the verdicts recorded only, and says the gate refuses no cell. The old text is struck in place. What it does that the check does not require: it gives the two counts, not one word.
+
+**Not taken here:** whether a not-ready cell SHOULD be refused. That is F03's founding question, a decision-path change and a ruling, and it is not built.
+
+**Tests.**
+* `tests/test_cl970_data_gate_line.py` (new, 4): 3 plants RED and 1 twin GREEN on HEAD; with the fix, 4 passed.
+* Focused (53 files): 901 collected, 901 passed.
+* Live lane: 4 collected, 4 passed.
+
+Research: `research/R-F03-screening-readers.md`, section CL-970.
+
+RULINGS: none; CL-970 needs none (its cell reads "no"), and the question it names (should the gate refuse a cell) is not decided here.
+LEFTOVERS:
+- the fold of CL-970 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cell, ratchet) `CL-970`
+- whether a not-ready cell should be refused at all is F03's founding question, unasked here `LIMIT — a ruling question, not built`
+FILES. `adaptive_apex/reporting/failure_learning.py`, `tests/test_cl970_data_gate_line.py`, `research/R-F03-screening-readers.md` (0b14549d). `MILESTONE_LEDGER.md` (this addendum).
