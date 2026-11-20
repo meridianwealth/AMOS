@@ -3175,6 +3175,10 @@ CL_DISPOSITION: dict = {
     # F236 (2026-11-20, A6, ledger addendum 1401; vault 18b680fa): CL-888 a research note first committed after the
     # build reads its simulation leg from one declared line, by path, at every landing (f8eee8ef); RULED 6d451fde
     "888": FOLDED_DONE,
+    # F240 (2026-11-20, A4, ledger addendum 1403 at b3ede8b2; vault f2f158f2): CL-895 the pilot callers outside the
+    # live loop size and count in completed round trips over the development span, and the re-judges hand the judge
+    # trips=None so it measures its own (84ef5d7c); the data gate prior is split to CL-937 (F254)
+    "895": FOLDED_DONE,
 }
 
 

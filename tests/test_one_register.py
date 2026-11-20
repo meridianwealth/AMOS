@@ -1438,8 +1438,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f6949ddfb40b9db97b621be19137bfba6c6c425e"~~   # its pin, struck 2026-11-20 by the F242 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F236 / CL-888 fold below; was: 2026-11-20 by the F242 / CL-902, CL-928, CL-933 fold (A1, ledger addendum 1390; left since the pin f6949dd: CL-902, CL-928, CL-933; arrived: CL-940, CL-941) MEASURED with tools/ratchet_pin.py at vault 52548c8
 #: ~~UNFOLDED_CL_VAULT = "52548c8cd501e8b3043eb5fb7463b7f1c2f9653c"~~   # its pin, struck 2026-11-20 by the F236 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-20 by the F236 / CL-888 fold (A6, ledger addendum 1401; left since the pin 52548c8: CL-888; arrived: CL-942) MEASURED with tools/ratchet_pin.py at vault 18b680f
-UNFOLDED_CL_VAULT = "18b680face6d309b5a5b8049fe1caea1bd9533d9"
+#: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F240 / CL-895 fold below; was: 2026-11-20 by the F236 / CL-888 fold (A6, ledger addendum 1401; left since the pin 52548c8: CL-888; arrived: CL-942) MEASURED with tools/ratchet_pin.py at vault 18b680f
+#: ~~UNFOLDED_CL_VAULT = "18b680face6d309b5a5b8049fe1caea1bd9533d9"~~   # its pin, struck 2026-11-20 by the F240 fold below
+UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F240 / CL-895 fold (A4, ledger addendum 1403; left since the pin 18b680f: CL-895; arrived: CL-943, CL-944, CL-945) MEASURED with tools/ratchet_pin.py at vault f2f158f
+UNFOLDED_CL_VAULT = "f2f158f206a226dfd5f5e2fbfb8b0fca673bbc8f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2795,6 +2797,7 @@ FOLDED_CL_IDS = frozenset({
     "928",    # FOLDED_DONE - the order tool reads a one-digit Seq handle (F242, 90966f23, addendum 1390)
     "933",    # FOLDED_DONE - the rulings sitting names only real register rows (F242, d6c690f9, addendum 1390)
     "888",    # FOLDED_DONE - a note born after the build declares its simulation leg by path (F236, f8eee8ef)
+    "895",    # FOLDED_DONE - pilot callers and re-judges read completed round trips on the dev span (F240, 84ef5d7c, addendum 1403)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
