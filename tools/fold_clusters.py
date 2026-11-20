@@ -2505,6 +2505,15 @@ CLUSTERS = (
         tier=3,
         note="Found 2026-11-20 by A10 in the step-4 simulation of CL-918 (F25). Not joined to F25: F25 is rulings a record cites and no ruling holds; this is a detector's own logic. Not joined to F11-REGIME-MODULES-UNREACHED: F11 is modules built and reached by nothing; this is a defect inside one.",
     ),
+    Cluster(
+        key="F250-IDLE-SESSION-WAKE",
+        mechanism="nothing wakes a session that ended a turn with its next step known and nobody prompting, so startable work waits for a human or the assistant to message it; the wake is a design with a cost, to be ruled",
+        rows=("926",),
+        founded_on=("926",),
+        files=("tools/stall_reader.py", "adaptive_apex/governance/coord_speed.py"),
+        tier=2,
+        note="handed to A14 by amos-assistant on 2026-11-20 on Hussain's word (ledger note 41ab5f85); four steps first, no build before he rules DECLINED PROPOSALS at intake — F91-SESSION-ACCOUNTABILITY: F91 is whether a handed session finishes and closes its assignment, verified after the fact; this is what prompts a session to act at all between messages, a mechanism F91 reads the lack of and does not supply.",
+    ),
 )
 
 
