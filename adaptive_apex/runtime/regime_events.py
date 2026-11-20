@@ -154,6 +154,45 @@ def _supporting(observations, declared: str) -> int:
     return count
 
 
+def _confirmed_before(observations, run: int, min_supporting: int):
+    """The last call of the most recent CONFIRMED regime before the trailing
+    run, or `None` where the window does not show one (F248 / CL-924).
+
+    `run` is the length of the trailing run (`_supporting`'s count). Walking
+    back from the call before it, runs of one label are measured; the first
+    run of at least `min_supporting` is the regime the window last confirmed,
+    and its LAST call is what the confirmed change is measured from. A run
+    shorter than `min_supporting` was never confirmed (a refused spike), so
+    it is stepped over: a reversion from a refused spike is not a change.
+
+    `None` where no run before the trailing one reaches `min_supporting`
+    inside the window, or where that call is a bare label with no
+    distribution to measure a distance from. The detector then says nothing
+    new, as before this function existed: a window too short to show the
+    regime it left cannot state what the change was FROM.
+    """
+    seq = list(observations)
+    i = len(seq) - run - 1
+    while i >= 0:
+        label = getattr(seq[i], "declared_regime", seq[i])
+        j = i
+        while j >= 0 and getattr(seq[j], "declared_regime", seq[j]) == label:
+            j -= 1
+        if i - j >= min_supporting:
+            anchor = seq[i]
+            return anchor if hasattr(anchor, "distribution") else None
+        i = j
+    return None
+
+
+def _criterion(prior: RegimeCall, new: RegimeCall, threshold: float):
+    """(fires, total variation, support changed) for one pair: the module's
+    criterion, decided on the distributions and never on the label."""
+    tv = total_variation(prior.distribution, new.distribution)
+    support_changed = set(prior.distribution) != set(new.distribution)
+    return (support_changed or tv >= threshold), tv, support_changed
+
+
 def detect(prior: Optional[RegimeCall], new: RegimeCall, *,
            threshold: float = TOTAL_VARIATION_THRESHOLD,
            observations=None,
@@ -179,20 +218,47 @@ def detect(prior: Optional[RegimeCall], new: RegimeCall, *,
     **`observations=None` KEEPS EVERY EXISTING CALLER UNCHANGED**, and reports
     `supporting_observations=None` — not counted, which is a different fact
     from counted-and-found-one and is recorded as such.
+
+    **A REFUSED CHANGE IS DELAYED, NOT DELETED (F248 / CL-924, 2026-11-20).**
+    The refusal above, applied to two successive calls alone, lost every
+    change that completes in one bar: refused on its first bar for one
+    supporting observation, and on the next the prior call is already in the
+    new regime, so nothing moved between the pair. The window is the memory
+    that was missing. On the bar the new regime's trailing run first reaches
+    `min_supporting`, the new call is also measured against the last call of
+    the regime the window last CONFIRMED (`_confirmed_before`), and where the
+    criterion holds there, the event fires with THAT call as its prior: the
+    change is reported `min_supporting - 1` bars late, against the regime it
+    left. A spike that reverts is never confirmed, so it never fires, and its
+    reversion is not a change either. Where the confirmed measure does not
+    fire, the successive pair is decided exactly as before, so every bar that
+    fired before the fix still fires (on a confirming bar its prior may now
+    be the regime left rather than the previous call). Where the window does not
+    reach back to a confirmed regime, nothing new fires, and that limit is
+    the caller's to size.
     """
     if prior is None:
         return None
-    tv = total_variation(prior.distribution, new.distribution)
-    support_changed = set(prior.distribution) != set(new.distribution)
-    if not support_changed and tv < threshold:
-        return None
+    fires, tv, support_changed = _criterion(prior, new, threshold)
 
     supporting = None
     if observations is not None:
         supporting = _supporting(observations, new.declared_regime)
         if supporting < min_supporting:
             return None
+        if supporting == min_supporting:
+            left = _confirmed_before(observations, supporting, min_supporting)
+            if (left is not None
+                    and left.declared_regime != new.declared_regime):
+                c_fires, c_tv, c_support = _criterion(left, new, threshold)
+                if c_fires:
+                    return RegimeStateChanged(
+                        prior=left, new=new, total_variation=c_tv,
+                        support_changed=c_support,
+                        supporting_observations=supporting)
 
+    if not fires:
+        return None
     return RegimeStateChanged(prior=prior, new=new, total_variation=tv,
                               support_changed=support_changed,
                               supporting_observations=supporting)
