@@ -3,7 +3,7 @@
 Session A15, worktree wt-A15, 2026-11-20. Cluster F243-SECTION18-REGISTRATION-UNENFORCED (CL-910).
 Research only: CL-910's ruling cell is YES, so nothing a ruling gates is built.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why this note exists.** Hussain sent the five asks back on 2026-11-20 (ledger note 6d451fde, *"ones
 which are not please send them back to finish the four step method"*). The first note,
@@ -218,3 +218,97 @@ programme". Today's deciding test does not correct, and today's correcting test 
 label read at c1 describes the deciding test truthfully. A label read at c6 describes the deflation
 §18 asks for (*"after multiple-testing deflation for k_eff"*), which on the record decides nothing.
 Step 3 must choose, and say which it describes.
+
+## 4. Step 3 — the refined set and the recommendation for each ask
+
+Each recommendation is stated here, from steps 1 and 2 (sections 1 to 3, and the first note's sections
+1 to 13 and 18), before anything is pre-registered or simulated. Step 4 can overturn one. It cannot be
+used to choose one afterwards.
+
+**A dated note on this note's opening paragraph (2026-11-20).** It says the first note's heading form
+*"cannot be repaired after the fact"*. That stopped being true at F249 (b0bf728c): the heading-only
+rename f8d0f18c turned the first note READY. This note is still owed, because the revised asks were
+never pre-registered or simulated, which a READY reading does not cover.
+
+### 4.1 R-CL99-1, the effect size and the count. Recommendation: 1c with 1f, power read at c6, c1 beside.
+
+- **Effect size: unchanged from the first note's step 3 (its section 14).** It is the ratified SESOI,
+  by its ratified formula, at the framework's size. Where the SESOI computes, the row records the
+  ratio of the detectable effect to it, and the years the window falls short (1f). Where it cannot
+  compute, the row names the missing input.
+- **The count: c6**, the programme's clustered count as of the registration day, read through the
+  shipped `pool_deflation.read_pool`. Beside it the row records the power at one hypothesis (c1),
+  named as *"the power of a one-hypothesis bar"*.
+- **Why c6.** Three A sources compute power at the corrected level wherever the test corrects
+  (section 2.2), and §18 asks for the label after deflation for k_eff. c6 is the estate's own
+  programme count. It is ruled (R-CL-23), monotonic and never reset as §18 requires, known before the
+  batch's data, and it already has its owner, so nothing is duplicated. It is closer to an effective
+  count than c3 or c4. c2 breaks on timing and on its values (3.1). c5 has no value on the record and
+  describes a test that was not run. c3 and c4 are nominal counts that no A source uses.
+- **Why c1 is kept beside it.** On the record, the bar that decides a pass is a one-hypothesis bar (34
+  of 57, section 3.2). Without c1 the row would hide what the deciding test can see.
+- **Its stated weaknesses.** At today's size c6 labels only the costliest SESOI CONFIRMATORY (150 of
+  2,310 cells). It falls as the programme grows: it doubled in five weeks. And the deflation it
+  describes decides nothing on the record today. The label is still information, and it is the
+  information §18 names.
+- **Corrects the first note's ask 2, item 4**, which said *"worked out against the number of tests on
+  the record at that moment"*. That reads as the pool's 237,064 rows (c4, which the shipped
+  `registration_record` writes as `k_eff_at_registration`), while the ask's evidence was read at one
+  hypothesis and at 7,188 batches. The ask now names its count, c6, and the field
+  `k_eff_at_registration` stays the nominal count that `hypothesis_registry` rules for it: two fields,
+  two counts, each named.
+- **Dropped:** c2, c3, c4 and c5 for the label; 1a, 1b, 1d and 1e, as in the first note.
+
+### 4.2 R-CL99-3, the deflated threshold. Recommendation: 3d revised.
+
+Record both scalars, each named. `deflated_threshold` carries the SPA's level 0.05, **named as the
+RULED bar** of the test R-KILL-1 names, with the pool rule and the count at registration. Beside it the
+row carries FIX4 §3.1's Bonferroni z at the nominal count `k_eff_at_registration`, named as the
+deflation that count implies.
+
+- **What changed from the first note.** Its words *"never applied"* are withdrawn (its I7). The words
+  *"the bar the judge really applies"* are also withdrawn (section 3.2): the SPA decided no recorded
+  pass. The row says "ruled", not "applied".
+- **Why.** The level is fixed before the data and the critical value is not (Romano & Wolf; Hsu, Hsu
+  & Kuan; A). R-KILL-2 rules the level. FIX4 defines the z.
+- **Separate, not asked.** Whether either figure should decide a pass, and whether the premium stage's
+  one-hypothesis nomination meets R-KILL-1. Each would change which strategies pass.
+- **Dropped:** 3a, 3b alone, 3c alone and 3e, as in the first note.
+
+### 4.3 R-CL99-5, what an exploratory label may stop. Recommendation: 5i with 5h, and 5e's permanence.
+
+Unchanged in substance from the first note's section 19:
+
+1. The label applies to every strategy, old and new.
+2. It stops one step, from forward testing to an exploitation allocation. It does not stop entry to
+   forward testing as an exploratory or evidence-acquisition allocation (§19).
+3. The confirmatory test is registered before its data. Where no single strategy can reach 0.80 power
+   alone, it is the pooled forward book. A strategy that can reach it alone is tested alone.
+4. The label is permanent and is never rewritten after a result.
+
+- **Why.** Refusing at creation keeps few true edges, while the recommended route keeps most. The
+  first note measured that at the passes' windows. Step 4 re-tests it at the reserved holdouts and at
+  c6.
+- **Dropped:** 5b, 5c, 5d, 5f and 5g alone, as in the first note.
+
+### 4.4 R-CL99-2, dating an ex-post mechanism. Recommendation: 2c, 2d and 2e, with 2g as a label.
+
+This is unchanged from the first note. Going forward, the run's own stamp goes on the registration row
+and the ruling dates are kept as data. For the past, one dated table classes each ruled family
+RULED_BEFORE, RULED_AFTER or UNDATED. UNDATED is its own label, read as not ex ante, and it refuses
+nothing.
+
+### 4.5 R-CL99-4, protocol items P1.1 and P1.2. Recommendation: 4d now, 4c after the builds.
+
+This is unchanged from the first note. No figure, threshold or policy moves, so no simulation applies.
+
+### 4.6 What step 4 must test, and what would overturn a recommendation
+
+| Recommendation | The claim a simulation can break | Worlds it must contain (new in this note, against the first) |
+|---|---|---|
+| R-CL99-1, the count c6 | A CONFIRMATORY label at c6 marks passes that are true edges more often than EXPLORATORY ones. If it does not, the label is decoration, and c1 alone (or 1d) would do. | The 203 reserved holdouts (section 1.2), not the 34 pass windows. c6 at its measured values. |
+| R-CL99-1, the label is fixed before the data | Among null candidates, the label is independent of whether the candidate passes. | A plant that computes the label from the observed result. |
+| R-CL99-1, 1f | The ratio still orders passes on the reserved holdouts. | As above. |
+| R-CL99-5 | The recommended route promotes far more true edges than refusing at the c6 label, and the pooled test holds its level with no true edge. | The reserved holdouts; refusal read at c6, not at a candidate count. |
+| R-CL99-3 | The two scalars carry different information: the z at the nominal count is neither vacuous nor a near copy of the level. | The reserved holdouts; the nominal count at registration. |
+| R-CL99-2 | Reading UNDATED as not ex ante mislabels fewer families. | Deterministic, with no draw. It is reported, not barred, because its value is computable before any gate. |
