@@ -851,3 +851,99 @@ Pre-registered in the next commit, before any code:
 
 If the recommended set wakes a blocked session under true declarations, or
 loses to a timer alone, the recommendation falls back to (W1) + (W4).
+
+## Step 4 pre-registration (2026-11-20; committed before any gate code is written or run)
+
+**What is simulated.** Four policies over the same drawn weeks of idle
+episodes. Nothing is built in the estate; a policy is arithmetic in the gate
+script over episodes.
+
+- **D** nothing.
+- **A** the timer as handed: the assistant is woken every 4 hours and messages
+  every idle session (the board cannot tell the kinds apart, step 1.2).
+- **F** the fallback, (W1) + (W4): the same timer reads the declared states and
+  messages only sessions declared RUNNABLE, or declared WAITING on an event
+  that has happened.
+- **R** the recommended set, (W1) + (W2) + (W4): as F, and a session that
+  declares RUNNABLE is re-prompted at once by its own hook, at most K = 2 times
+  an episode. (W3) for claims is not simulated: it is a tool act with no model
+  cost and is left out of both hours and dollars.
+
+**The gate.** `scripts/mc_cl926_idle_wake.py`, with an `R24` literal, committed
+ALONE after this section and before any scored run. Results are committed
+separately and cite this pre-registration's commit.
+
+**Seeds.** Fixed: 926 and 20261120. Fresh: one drawn at run time, never run
+before, printed with the results.
+
+**Worlds.** 1,000 a seed at each misdeclaration rate m in 0, 0.1, 0.2, 0.3,
+0.5. A world is one week of 15 sessions with 40 idle episodes each (derived
+from data: 590 episodes for 15 sessions in 6.69 days, step 1.2).
+
+- *True kind* of an episode: CLEAR, HUSSAIN, NONE, NEXT or PEER, with shares
+  drawn around step 1.2's shares of EPISODES (118, 56, 162, 73, 181 of 590),
+  each multiplied by a lognormal factor of sigma 0.25 and renormalised. Sigma
+  is chosen a priori: the shares are one week's and will move.
+- *Duration* lognormal by kind, fitted to step 1.2's median and p90 for that
+  kind (derived from data), floored at 5 minutes.
+- *A PEER episode's event* happens at a fraction of its duration drawn uniform
+  from 0.2 to 1.0. Chosen a priori: nothing on record times the event inside
+  the wait.
+- *Declared kind:* the true kind with probability 1 - m, otherwise one of the
+  other four, uniformly.
+
+**What a wake does.** A session truly NEXT that is woken works: the rest of
+its episode is taken back. A session truly PEER that is woken after its event
+works likewise. Any other woken session stops again and nothing is taken back.
+Step 1b's limit stands: what a real session does on a blind wake is unmeasured,
+and this is the favourable assumption for EVERY policy alike.
+
+**Prices** (each with its basis in step 2.2): a session's wake USD 0.20 if it
+has been idle under 60 minutes, USD 2.40 otherwise; an assistant wake USD
+2.10. The 60 minutes is the cache's lifetime as R-CLEAR-PER-CLUSTER states it.
+
+**Leg L (the live record).** Policy R is applied to the live episodes that
+ENDED by 2026-11-20T12:00:00Z, with each episode's step-1 kind taken as both
+its true and its declared kind, PEER left out (its event is not timed). Run
+twice.
+
+**Invariants, each with what a failure changes.**
+
+| | Invariant | Bar, stated now | If it fails |
+|---|---|---|---|
+| I1 | At m = 0, R wakes no session that is truly CLEAR or HUSSAIN | exactly 0 such wakes in every world | R does not keep off blocked sessions even with true declarations: fall back to F, and if F fails too, to (d) with the layer-1 measurement only |
+| I2 | At m = 0, R takes back more hours than A and spends fewer dollars, summed over the worlds | both, on every seed | the declared-state design is not better than the timer as handed: the recommendation is withdrawn and (a) is put with its measured error |
+| I3 | At m = 0, R takes back more hours than F, summed over the worlds | more, on every seed | (W2) adds nothing over the timer: drop (W2), recommend F |
+| I4 | Under every m, R re-prompts a session at most K = 2 times in one episode | at most 2, in every world | the loop is not bounded: (W2) is dropped |
+| I5 | Leg L gives the same hours and dollars twice | identical | the replay is not reproducible: its figures are struck from the ask |
+| I6 | Reported, NOT a bar: for each m, hours back, dollars, dollars per hour back and blocked-session wakes for A, F and R; and the smallest m on the grid at which R's dollars per hour back exceeds A's | none | none: it is the answer to "how wrong may declarations be" |
+
+**Plants (each must make the gate FAIL).**
+
+- `--plant-no-declare`: R and F treat every idle session as RUNNABLE. I1 must
+  fail.
+- `--plant-no-cap`: K is unlimited (a session misdeclaring RUNNABLE is
+  re-prompted until its episode ends, every 10 minutes). I4 must fail.
+- `--plant-w2-waits`: (W2) acts only when the timer fires. I3 must fail.
+
+**What is not tested, stated before the run.** Whether sessions would declare
+truly: m is a grid, not a measurement. What a session does on a blind wake.
+Whether a Stop hook can re-prompt in this version of Claude Code (step 1b.2).
+The billing basis of every dollar figure (step 2.2). Layer 1, which is not
+simulated at all.
+
+**Break-test of this pre-registration (drill step 14).**
+
+- *Reused holdout:* the live week shaped the options. It enters the worlds
+  only as stated parameters (shares, medians, p90s) and enters leg L as a
+  reproducibility check, not as a bar on any outcome.
+- *Hindsight labels:* a world's true kinds are drawn before its declarations
+  and are read by no policy.
+- *Small N per cell:* 1,000 worlds of 600 episodes at each m.
+- *Uncounted trials:* one design. N = 4 hours and K = 2 were stated in step 3b
+  before this section. A bar changed after a run is a new trial.
+- *Cost differences:* the three prices are the same for every policy.
+- *A settled ruling it re-opens:* none. CL-692 is read, not changed; the one
+  change the recommendation asks for is named in step 3b.1.
+- *An existing module it duplicates:* none; the gate imports nothing of the
+  estate's but the row reader for leg L.
