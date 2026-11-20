@@ -188,6 +188,9 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
                   if sum(1 for s in STATES if c[s] > 0) == 1 and sum(c.values()) >= 2)
 
     by_class: Dict[str, List[bool]] = defaultdict(list)
+    not_owed: Dict[str, List[bool]] = defaultdict(list)
+    not_owed_by: Dict[str, set] = defaultdict(set)
+    unmapped: Dict[str, set] = defaultdict(set)
     for r in honest:
         t = by_symbol.get(r.get("symbol"))
         if t is None:
@@ -195,6 +198,13 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
         cls = t["class"]
         if cls == "DRIFT":
             cls = f"DRIFT@{t['params'].get('sharpe')}"
+        owed = owed_to(cls, r.get("family"))
+        if owed is False:
+            not_owed[cls].append(bool(r.get("final")))
+            not_owed_by[cls].add(str(r.get("family")))
+            continue
+        if owed is None:
+            unmapped[cls].add(str(r.get("family")))
         by_class[cls].append(bool(r.get("final")))
     power = {k: (sum(v), len(v)) for k, v in sorted(by_class.items())}
 
@@ -218,7 +228,11 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
             "cells_raised": len(raised),
             "raised_example": (str(raised[0].get("judgement"))[:200] if raised else ""),
             "doors": {d: dict(c) for d, c in sorted(doors.items())}, "dead_doors": dead,
-            "power": power, "leak_pairs": len(pairs), "leak_lifted": lifted,
+            "power": power,
+            "power_not_owed": {k: (sum(v), len(v)) for k, v in sorted(not_owed.items())},
+            "power_not_owed_families": {k: sorted(v) for k, v in sorted(not_owed_by.items())},
+            "power_unmapped": {k: sorted(v) for k, v in sorted(unmapped.items())},
+            "leak_pairs": len(pairs), "leak_lifted": lifted,
             "leak_mean_g2_shift": mean_shift, "leak_pass_shift": pass_shift}
 
 
@@ -266,8 +280,28 @@ DEV_BARS_DEFAULT = 3300          # the harness's development span (plant_strateg
 ANN = 252
 Z95 = 1.6448536269514722         # MinTRL's 95% (deflated_sharpe.MINTRL_CONFIDENCE)
 OWED = {"TREND": (1.0, 0.5)}     # perfect-follower Sharpe and a real follower's capture (R-I48 §5)
+#: F20 / CL-879 (2026-11-20, session A8; research/R-CL879-trend-power-owed.md): the bias a family must carry
+#: for an OWED class's cell to count. The plant's author: TREND is "the edge the trend families are FOR;
+#: reversal families should not own it" (scripts/plant_strategies.py). The power line counted all four
+#: families, so a reversion family's correct refusal read as lost power (live seed 20261108: 1/24, owed 1/12).
+#: The bias is read from the RATIFIED shape map (`shape_family_map.bias_of`, map version 2), never listed here.
+OWED_BIAS = {"TREND": "continuation"}
 NOT_POWER = {"DRIFT": "buy-and-hold's class — KC1/KC2 compare against it, so a timing family must fail it",
              "DECAY": "its truth changes at the holdout boundary — the leak check and the forward phase grade it"}
+
+
+def owed_to(cls: str, family) -> Optional[bool]:
+    """Is `family`'s cell of an OWED class owed a pass? True or False from the ratified shape map; None when
+    the map does not know the family (the cell is then counted, as before CL-879, and the receipt names it).
+    A class with no owed bias is owed by every family."""
+    want = OWED_BIAS.get(cls)
+    if want is None:
+        return True
+    from adaptive_apex.research.shape_family_map import bias_of
+    try:
+        return bias_of(str(family)) == want
+    except KeyError:
+        return None
 
 
 def _phi(x: float) -> float:
@@ -296,7 +330,16 @@ def power_receipt(run_on: str, t: Dict[str, object], note: str,
         ceil = first_door_ceiling(sr * capture, dev_bars)
         floor = max(0.0, ceil - 2 * math.sqrt(ceil * (1 - ceil) / n))
         lines.append(f"{cls} {k}/{n} = {k / n:.2f} against the first door's ceiling {ceil:.2f} "
-                     f"(Sharpe {sr} x capture {capture}, {dev_bars} bars)")
+                     f"(Sharpe {sr} x capture {capture}, {dev_bars} bars; over the {OWED_BIAS.get(cls, 'all')} "
+                     f"families it is owed to)")
+        no = (t.get("power_not_owed") or {}).get(cls)
+        if no and no[1]:
+            who = ", ".join((t.get("power_not_owed_families") or {}).get(cls, []))
+            lines.append(f"{no[0]}/{no[1]} cells of families {cls} is not owed to ({who}; a correct refusal "
+                         f"is a pass not taken; not counted)")
+        um = (t.get("power_unmapped") or {}).get(cls)
+        if um:
+            lines.append(f"{cls} counted for families the shape map does not know: {', '.join(um)}")
         if k / n < floor:
             short.append(f"{cls} {k}/{n} below {floor:.2f}")
     null = pw.get("NULL")
