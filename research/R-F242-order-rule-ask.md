@@ -190,3 +190,57 @@ Written from steps 1 and 2 only, before any pre-registration and before any simu
 - The share of real blockers a writer marks with the token is unknown. Three values are run, 0, 0.5 and 0.9, chosen a priori, and the deciding criterion is read at 0.
 
 **If Hussain rules D, what is built (not before):** `blockers_of` and `ready` in `tools/register_order.py`, their tests, the tool's docstring, and one planter. The assistant runs the regeneration. CL-928 (one-digit handles) is a separate row in this cluster and is built on its own. **If he rules A:** `ready` loses its literal clause, 0 cells move, and the five cells are his or their owners' to reword. **If he rules neither:** today stands, with the cycle now named (89ef7ccc).
+
+## Step 4: pre-registration (written before the gate or any run of it)
+
+No gate code exists when this is committed. `scripts/mc_f242_order_rule.py` is committed alone after it, unrun, and its results in a third commit. Nothing below has been run. Step 1's script `research/measure_f242_order_rule.py` read the stores; it draws no world and scores no criterion. This changes no rule in `tools/register_order.py` and no register cell.
+
+**What the gate is.** Seeded worlds of registers in which the TRUTH is known: which rows really block which, and which ids in a cell are only mentions. Each of T, A and D reads the same cells through the SHIPPED planner (`tools.register_order.plan`, with only `ready` and `blockers_of` swapped), and is scored against the truth.
+
+**A world's register.** 46 live rows, 32 opening with a not-blocked literal and 14 not, the live register's shape at f08e0ea (derived from data, step 1). Tiers 1 to 3 and six workstreams drawn evenly (chosen a priori; the order's tie-breaks must be exercised and nothing rests on their mix). The real blocker graph is drawn acyclic.
+
+- A not-blocked cell MENTIONS a live row that does not block it with probability m = 5/32 (derived from data, step 1).
+- A not-blocked cell has a REAL live blocker with probability q. The stores' world uses q = 3/32, the rule-of-three upper bound on 0 events in 32 (chosen a priori as the case least kind to D).
+- A writer marks a real blocker in a not-blocked cell with the token with probability u, and otherwise writes it as prose. u is 0, 0.5 or 0.9 (chosen a priori; unmeasured on the stores).
+- A blocked cell names a real live blocker with probability 0.5 (chosen a priori: the stores show 0 of 14, which would leave that path unexercised) and mentions a live non-blocker with probability m.
+
+**What is scored, per register and option.**
+
+- MISSED BLOCKERS: pairs (row, a row that really blocks it) with the row ordered first.
+- FALSE HOLDS: rows not ready at the start that nothing real blocks.
+- HARM: missed blockers plus false holds, equal weights (fixed in step 3).
+- ORDER TEST FAILS: the option's own declared graph has a row ordered before a live row it declares.
+- HEAD TAKEN BY MENTIONS: of the first five positions, how many are rows that really block nothing.
+
+**The criteria, each read pooled over the 2,000 registers of a world, per seed. All must hold on every seed.**
+
+- K1. In every world, D has 0 false holds among rows whose cell opens with a not-blocked literal and carries no token.
+- K2. In the stores' world (q = 3/32) at u = 0, the share of registers where the order test fails is above 0 under T, and under D it is no higher than under A.
+- K3, THE DECIDING ONE. In the stores' world at u = 0, the worst case for D, pooled HARM under D is strictly below pooled HARM under A.
+- K4. In the stores' world, D's pooled missed blockers at u = 0.9 are strictly below those at u = 0. The token has to do something.
+- K5. In the stores' world at u = 0, the mean HEAD TAKEN BY MENTIONS under D is strictly below that under A and under T.
+- K6, the gate's own power. With q swept over 0, 3/32, 5/32, 8/32 and 16/32 at u = 0: D's harm is below A's at 0 and at 3/32, and A's harm is below D's at 16/32. A gate that cannot prefer A anywhere cannot be trusted when it prefers D. The first q in the sweep at which A's harm is at or below D's is REPORTED as the crossing; my prediction, written now, is 8/32 or 16/32.
+
+**Plants, each RED on its own criterion and nowhere required to be red elsewhere.**
+
+- `d_reads_prose`: D reads prose ids in not-blocked cells. K1.
+- `no_token`: D ignores the token. K4.
+- `a_is_d`: A is given D's rules. K3 (the strict inequality) and K6 (A never wins).
+
+**Seeds.** Fixed 20261120 and 902. One fresh seed drawn from the operating system at the run, printed and written into its record.
+
+**Decision fixed now.**
+
+- All six GREEN on the three seeds, all three plants RED: the ask is presented with D recommended.
+- K3 fails on any seed: the recommendation of D is WITHDRAWN in the results, and the ask is presented with the figures and no option recommended above A.
+- K6's A-wins leg fails: the gate has no power to prefer A; said in the results, and K3 is then not offered as support for D.
+- Any other K fails: reported as it fell; the criterion is not reworded and the worlds are not redrawn.
+- A plant reads GREEN: the gate has no power on that criterion; said, and the ask is not presented on it.
+- The 2 to 1 weightings each way and the u = 0.5 world are reported and gate nothing.
+
+**What would make this wrong, written first.**
+
+1. The worlds are mine. The truth in them is drawn independently of how a cell is worded; on a real register a writer who knows a row is blocked may be likelier to say so in the opening words, which favours D beyond what is simulated, or to bury it, which favours A.
+2. Equal weights for a missed blocker and a false hold are a choice. A missed blocker sends a session to work that cannot finish; a false hold delays work that could start. Nothing on the stores prices them.
+3. m and q come from 32 cells, and q from zero events. The crossing K6 reports is the honest summary: it says how common real blockers in not-blocked cells must be before A is the better rule.
+4. The gate proves which rule orders rows better in drawn worlds. It cannot show that sessions will type the token, nor that the 40 cells that move on adoption move to a better place on the real register; that rests on step 1's five cells.
