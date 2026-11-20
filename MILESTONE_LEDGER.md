@@ -112540,3 +112540,67 @@ LEFTOVERS: which of the 38 live fold refusals would flip under the fold's own ne
 LEFTOVERS: a fold span with no completed round trip now reads "no completed round trip" before "infeasible window" — `LIMIT — a reader that counts fold refusals by message sees the first more often, as the note's pre-mortem states`
 
 FILES. `scripts/loop_background.py` (`run_cell_pipeline`, `_fold_select`), `tests/test_cl976_fold_window_need.py` (new), `research/R-CL976-fold-window-need.md` (new), all at 8bfc0080.
+
+## Addendum 1429 — F74 / CL-980 BUILT at fa0f03df: the close's folder-scanner selection reads a package subfolder built at run time, so a module arriving in `runtime/`, `execution/` or `data_vendors/` meets `tests/test_decline_staleness.py` at its OWN close instead of turning the next session's suite red with no owner (session A6, worktree wt-A6, 2026-11-20)
+
+Session A6, worktree wt-A6, 2026-11-20. Row logged by amos-assistant from live-review batch 6 (vault 07b04a90,
+door lines 9f1417bf, needs no ruling) into F74, which A6 holds. Research note
+`research/R-CL980-scanner-package-folders.md`.
+
+**The symptom was already cured; the gap was not.** At the synced head the tripwire passes 8 of 8: A7's 2da51155
+re-read `execution/postonly_probe_runner.py` and A11's 0f7c8e37 re-read `data_vendors/breadth_pit_feed.py`, both
+HARVEST NIL. Each arrival had been routed to a re-reader by hand, which is what CL-980 records.
+
+**The gap (R3).** `adaptive_apex/governance/test_scanners.py` kept a `.glob` scan only when its own statement named
+a TOP-LEVEL folder. Its docstring stated the miss, *"a pattern or folder built at run time ... a miss in the safe
+direction"*. `decline_staleness.surface()` globs `PACKAGE / sub` for `sub in WATCHED`, so
+`tools/suite_time.py select` for the three arrival commits (a20cfd60, 690b0b60, 4b6212a2) selected the tripwire 0
+times, and so did `focused --scanners`. The arriving session's close ran green, and the red reached every later
+session. History: 175 `.py` files arrived in the three folders, 38 since 2026-10-01, and the re-read was done by a
+different later session at least eight times (bb612fb6, 55be3e47, c0672795, 3021bdb3, a9d4340b, 2da51155, 0f7c8e37
+and others).
+
+**What was built (fa0f03df).**
+- `test_scanners.py`:
+  - `package_folders(root)`: every folder of `adaptive_apex/` that holds a `.py` file, derived from the paths
+    `test_index_cache.universe` already digests, so a cached scan is never read against other folders.
+  - `function_scans(src, tops, subs)`: when a scan's statement names no top-level folder, the strings of its
+    enclosing top-level function (and the constants it reads) that ARE package folders count as
+    `adaptive_apex/<sub>`.
+  - `matches` reads a multi-segment folder.
+  - `PACKAGE_FOLDER_RULE = False` reverts the rule in one word.
+- `tests/test_cl980_scanner_package_folders.py` (new, 3 plants and 4 twins).
+- `scripts/mc_cl980_scanner_folders.py` (new gate, R24 declared).
+
+**What the mechanism does that the check does not require.** The check needed only a re-read, and that was done.
+The mechanism routes the NEXT arrival's red to the session that caused it, at its own close. It does the same for
+every test that globs a package subfolder through a constant (test_fabric_ledger, test_health_detector_changes and
+others), not only this tripwire.
+
+**Proof.**
+- **Plants:** against the base `test_scanners.py` (e058dd8a), the 3 plants fail and the 4 twins pass. With the
+  build, 7 of 7 pass.
+- **Gate:** clean on seeds 980, 20261120 and fresh 1521606990, GREEN.
+  - S1: 175 of 175 arrivals select the tripwire (old rule 0).
+  - S2: no test lost.
+  - S3: 9 test files added across the 25 package folders (ceiling 20, a priori).
+  - S4: synthetic worlds, fp 0 and fn 0 on every seed.
+- **Gate plants:** `--plant-old-rule` CAUGHT (S1, S4); `--plant-any-string` CAUGHT (S4, fp 200).
+- **A gate defect, found by its own plant before scoring and fixed:** the decoy sat in another function, so
+  `--plant-any-string` first read NOT CAUGHT. No criterion, ceiling, world size or seed changed.
+- **Focused:** focused: 953 collected, 953 passed (56 files, with scanners); live lane: 4 collected, 4 passed. Run before the commit, on the build.
+
+**Learn (drill step 23).** The selection miss was STATED in the module's own docstring as safe. For a census of
+the repository's own files it is safe, because the nightly run catches it. For a tripwire whose fix is a human
+re-read it is not safe: the red reaches a session that did not cause it. A miss is safe only for the kind of red
+its consumer can act on (R4 step 4, who consumes).
+
+RULINGS: none yet. Engineering, needs no ruling (as logged); no provisional.
+
+FILES. `adaptive_apex/governance/test_scanners.py`; `tests/test_cl980_scanner_package_folders.py` (new);
+`scripts/mc_cl980_scanner_folders.py` (new); `research/R-CL980-scanner-package-folders.md` (new);
+`MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- F74's CL-958 and CL-961 stay OPEN and were not handed to A6; no F74 close is submitted. `LIMIT — not handed to A6, the assistant routes them`
+- Scans by `os.walk`, `os.listdir`, or over folders computed from data are still not read by the selector; the nightly full run remains their backstop. `LIMIT — outside a static AST rule; the nightly full run is the backstop`
