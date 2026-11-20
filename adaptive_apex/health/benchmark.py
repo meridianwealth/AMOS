@@ -2412,6 +2412,9 @@ FAULT_CLASS: Dict[str, str] = {
     # K00:measured: a build's insertion displaced the judge's journal
     # decorator; reproduced with an armed record (35a9a676, found by A15)
     "CL-916": "K00:measured",
+    # the join key is the ticker and the ticker is not the company: a reused
+    # symbol joins a departed member to another listing's prices
+    "CL-917": "K14",
     # a new probe script landed as an order sender with no live-root gate and
     # no anchored lock (F206, found by the F105 census)
     "CL-919": "K01",
