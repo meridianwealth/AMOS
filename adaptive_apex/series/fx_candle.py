@@ -395,12 +395,28 @@ def _num(v) -> Optional[float]:
     return float(v) if v not in (None, "") else None
 
 
+class CandleList(list):
+    """The candles `read` returns: a list, so no caller changes, that also
+    carries the STORE's age. F14 / CL-967: nothing schedules
+    `scripts/build_fx_candles.py`, and a reader of this store was told nothing
+    of its age (the 8 stored pairs ended 2026-10-16 on 2026-11-20). `newest` is
+    the newest COMPLETE candle day in the store (None for an empty store) and
+    `source` the file read; a reader compares `newest` with its OWN decision
+    day, so no clock is read here. Refresh by running the builder:
+    `py -3.14 scripts/build_fx_candles.py build` (research/R-CL967-fx-candle-runner.md)."""
+    newest: Optional[str] = None
+    source: Optional[str] = None
+
+
 def read(symbol: str, cache=None, *, include_holes: bool = False) -> List[Candle]:
-    """The pair's stored candles, oldest first; HOLE days only when asked."""
+    """The pair's stored candles, oldest first; HOLE days only when asked.
+    Returned as a `CandleList`, which carries the store's newest complete day."""
     from adaptive_apex.data_vendors import market_data as md
     p = path_for(symbol, cache)
     if not p.exists():
-        return []
+        out = CandleList()
+        out.source = str(p)
+        return out
 
     def parse(rows):
         out = []
@@ -415,7 +431,11 @@ def read(symbol: str, cache=None, *, include_holes: bool = False) -> List[Candle
                  if r.get(f"close_{c.label}")}))
         return out
     candles = md._read_cached(p, parse)
-    return candles if include_holes else [c for c in candles if c.complete]
+    out = CandleList(candles if include_holes else [c for c in candles if c.complete])
+    complete = [c.date for c in candles if c.complete]
+    out.newest = max(complete) if complete else None
+    out.source = str(p)
+    return out
 
 
 VENDOR_LABEL = "VENDOR-DAILY"

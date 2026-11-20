@@ -5,8 +5,6 @@ logged from CL-962's step 1). The row needs no ruling, but its fix chooses how a
 scheduled, which this estate has treated as a reviewable choice before (R-CL858-1), so the four
 steps are run and the choice is brought, not assumed.
 
-**Four-step: step 3 of 4**
-
 ## Step 1 — route, and each option broken alone on our stores
 
 **The claim** (CL-967): *"nothing runs `scripts/build_fx_candles.py`, so the one-clock candles
@@ -93,3 +91,21 @@ runner that would refresh the store.
 **Step 4** is a planted run, not a Monte Carlo: no figure, threshold or policy moves. Stores of a
 known newest day are written through the shipped writer, and the reader must report that day
 exactly; the plant is today's reader, which reports nothing.
+
+## Step 4 — the planted run, and the build
+
+No figure, threshold or policy moves, so step 4 is a planted run, not a Monte Carlo (stated in
+step 3). Built: `series/fx_candle.CandleList`; `read` returns it, carrying `newest` (the store's
+newest COMPLETE candle day) and `source` (the file read). The candles themselves are unchanged and
+it is still a list, so no caller changes.
+
+**Simulation leg (planted run):** tests/test_cl967_candle_age.py
+
+Results: 2 collected, 2 passed; on HEAD both failed (the plant: a store ending 2026-10-16 says
+nothing; the twin: an empty store has no `newest`). Focused: 43 collected, 43 passed.
+
+**Agreement:** the code (a reader with no age), the vault (the row: *"without being told"*) and
+the sources (Wang and Strong: the age is the consumer's to judge; Google: a watermark read on
+every request) agree that the reader must be told. They DISAGREE on the schedule: the row reads
+it as a defect today, while the sources tie a freshness bound to a reader's need, and the store
+has no reader yet; the schedule is carried to CL-962's build.
