@@ -319,3 +319,77 @@ For each mutation the gate records whether flips per bar change on two probe ser
 | a formatting change that is not a change | Mokhov's minimality | E2 (d) and (e) |
 | drift of the world | Sculley §7; SR 26-2 | E3 |
 | a unit kind that a dimensional check cannot see | §3.0 | E1: the gate measures the two kinds separately and never converts one into the other |
+
+## 5. Step 4c — results, against the pre-registration at e98f37b2
+
+Gate `scripts/mc_cl955_turnover_basis.py`. Record `artifacts/mc_cl955_turnover_basis.json`, written by the run through `gate_report.write_record`. Seeds: E1 fixed 20261120 and fresh 1335735614; E2 20261120 to 20261124.
+
+**Three runs, two of them died, both stated.**
+- The gate was committed alone at 3f9729d0. Its first run died before any pair was scored: Windows refuses more than 61 pool workers. The cap was committed alone at 6c40679a.
+- The second run, with the fresh seed the first had already drawn (1335735614, passed as `--seed` so no seed was re-drawn), scored E1 on both seeds and died at E2. Six rules are defined in `adaptive_apex.research.rule_library`, not `run_specifications`. **E1's printed results were seen before that fix.** The fix (e60b99c7, committed alone) touches only E2's lookup of a rule's own module. No world, criterion, threshold, plant or seed was changed.
+- The third run reproduced E1 exactly on the same seeds, and is the record.
+- **Every plant fired, so the run is valid. Verdict RED: C1 and C2 fail. T1, T2 and D1 hold.**
+
+### E1 — halving a run-start figure is NOT conservative beyond the two baskets: C1 FAILS, C2 FAILS
+
+200 series per seed (20 and 27 skipped as shorter than 1,000 bars). Admitted pairs: 1,188 and 1,189.
+
+| family | run starts > flips, fixed seed | fresh seed |
+|---|---|---|
+| `breakout` | 6 / 200 (3.0%) | 1 / 200 (0.5%) |
+| `ma_cross` | 50 / 199 (25.1%) | 43 / 198 (21.7%) |
+| `rsi_reversion` | 48 / 197 (24.4%) | 38 / 197 (19.3%) |
+| `seasonality` | 0 / 200 | 0 / 200 |
+| `stretch_reversion` | 9 / 200 (4.5%) | 5 / 199 (2.5%) |
+| `ts_momentum` | 73 / 192 (38.0%) | 61 / 195 (31.3%) |
+| **pooled** | **186 / 1,188 (15.7%)** | **148 / 1,189 (12.4%)** |
+
+- **C1 (≤ 5%) fails** in three families and pooled, on both seeds.
+- **C2 (no pair above 1.25) fails:**
+  - 100 pairs exceed 1.25 on the fixed seed, 69 on the fresh;
+  - the worst ratios are 6.27 (`rsi_reversion` on MYR.US) and 6.44 (`ts_momentum` on FERG.US);
+  - ratio quantiles, fixed seed: median 0.60, 90th percentile 1.16, 95th 1.42, 99th 2.25.
+- **The violations are not one market.** Fixed seed, by exchange suffix: US 109 of 705, FOREX 38 of 168, CC 16 of 221, TO 10 of 42, plus KO, SW, LSE and CO.
+- **The plant fired** on 5 of 6 families (CHFZAR.FOREX and IP.US with 30% stale closes); `seasonality` was untouched by it, as on the real series.
+
+**What it means.**
+- A Phase-1 run start is not a fixed fraction of a completed trip. On a typical series, halving it is conservative (median ratio 0.60). In the tail, each held bar with a zero return starts a new "run", and the run-start count runs up to six times the flips.
+- **S1's label "conservative bound" is false.** F6's 0.51-0.87 was true of the two baskets measured and of no wider set.
+- By the pre-registration's own words: **the recommendation becomes S2, and R-CL955-1's answer changes from "no" to "yes, for the six, not the four".**
+
+### E2 — the verifying trace: T1 HOLDS, T2 HOLDS
+
+- **Mutations:** 515 in all (a 115, b 40, c 120, d 120, e 120). 155 of the (a)-(c) mutations moved flips on a probe.
+- **T1 holds:** TF missed **0** of the 155.
+- **T2 holds:** TF raised **0** alarms on 120 formatting-only edits.
+- **T3, reported:** TF alarmed on all 120 renames, none of which moved flips. Separately, 118 (a)-(c) mutations moved the hash but not the flips. That is the price of minimality, counted: each such alarm costs one re-measure.
+- **Plants fired:**
+  - TR (rule only) missed **14 of 14** helper mutations that moved flips. M2's blind spot is real, and wider than M2 counted: helpers reached transitively in each rule's own module exist for **8 of 24** families (`abnormal_day_momentum`, `abnormal_fall_fx`, `abnormal_rise_fx`, `bollinger_squeeze`, `divergence`, `ma_crossover`, `macd`, `rsi2_trend`), not M2's 4 of 24 by direct `run_specifications` names.
+  - TS (raw source) alarmed on all 120 formatting edits.
+- **Twin:** TF is stable on an unmutated rule.
+- **What it means:** the trace S1 specified works as a verifying trace. It must hash the rule's AST, its transitive helpers in the rule's OWN module, and the candidate.
+
+### E3 — the data leg: D1 HOLDS; D2 shows a regime spread the pooled figure hides
+
+- **D1 holds.** Across 16 families, flips per bar pooled to 2025-11-20 against the whole series move at most 2.64% (`ma_cross` −2.64%, `ma_crossover` −1.82%, every other family under 0.6%).
+- **D2, reported.** Max/min flips per bar across non-overlapping 3-year windows:
+  - `dead_cat` 8.18, `ts_momentum` 5.92, `bollinger_squeeze` 2.22, `ma_crossover` 2.17, `ma_cross` 1.92, `log_corridor` 1.80;
+  - every other family 1.15 to 1.56.
+- **Plant fired:** the last year redrawn with returns x3 moved `dead_cat` by 12.3%.
+- **What it means:** a long-run pooled figure barely moves in a year, so a schedule on the data leg buys nothing. But the same rule turns over up to eight times faster in one 3-year regime than another. Any single table figure is therefore a long-run average, not the turnover of a given window. That is why F198 and F240 size the pilot window off the cell's OWN development positions, and it is a reason the table should stay a fallback, not a pilot sizer.
+
+### The recommendation, as the pre-registration fixed it
+
+The ask for Hussain is **R-CL955-1: re-measure `TURNOVER` and date its figures?**
+
+**Answer: yes for the SIX run-start entries, not for the row's four on the six names.** Concretely:
+1. **S2.** Re-measure `breakout`, `ma_cross`, `rsi_reversion`, `seasonality`, `stretch_reversion` and `ts_momentum` in FLIPS per bar on their OWN basket (addendum 99's ETFs, frozen artefacts), so that F254's halving is exact for every entry.
+   - Today's figures would become 0.0478, 0.0339, 0.0205, 0.0954, 0.0383 and 0.0250 (step 1, F2 table, "flips, ETFs").
+   - These are six new numbers in a decision path, hence the ask.
+2. **S1's two other parts stand:**
+   - each entry carries its unit, basket, bar size, measured date and reproducing script as data (VIM 1.19);
+   - a verifying trace (E2's TF) fails a sealed test when a rule, its helpers or its candidate change under an un-re-measured entry.
+3. **No date-only re-measure and no schedule on the data leg** (D1; Gama; SR 26-2).
+4. **CL-965 is then closed by the re-measure, not by a label.** Until it is, the six entries' halving is NOT known to be conservative (E1), at no running decision (F5).
+
+**Agreement:** the three legs agree that the table is not stale but unlabelled (F1, F2), that a trace keyed on the code catches what moves these figures (Mokhov; E2 T1), and that the data leg needs no schedule (F1; E3 D1; SR 26-2). They DISAGREED on one point, and the simulation decided it: step 3 read the two-basket measurement (F6) as a conservative bound, and the sources had nothing against that. E1 shows it fails on 12-16% of cached series, up to 6.4x. The recommendation follows E1, as pre-registered.
