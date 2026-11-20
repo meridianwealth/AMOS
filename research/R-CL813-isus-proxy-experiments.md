@@ -759,3 +759,35 @@ measures tail correlation under asynchrony, so that leg rests on our
 measurement and the simulation alone. Where the legs DISAGREED, on E2's
 attribution, the disagreement was traced to the London-New York clock and
 confirmed by S2 on two independent seed sets.
+
+## 15. Step 4 pre-registration, fresh — a self-contained gate (committed ALONE, before its gate exists)
+
+*Why (2026-11-20). `tools/ask_readiness.py` read 89e2c7ce NOT READY on G1:
+the replication imports `scripts/mc_cl813_split_by_purpose.py`, committed
+(ffaa491e) BEFORE its pre-registration (aba6c48f). amos-assistant declined
+to present a NOT READY note and named the honest cure, the one F243 and
+R-CL741-1 used: a fresh step 4 whose gate defines its world in its own file.
+Sections 11-14 and both self-corrections stay on record as they are.*
+
+**What I had already SEEN when writing this, declared:**
+* the amendment-1 world's code (ffaa491e);
+* its results (11.3), all three arms MET on seeds 7, 11 and 20261120;
+* its replication (14), all three MET on seeds 13, 17 and 19.
+This pre-registration therefore cannot be blind to the world. What it can
+be blind to is the SEEDS, and it is: no run uses them before this commit
+lands.
+
+**Gate:** `scripts/mc_cl813_split_by_purpose_fresh.py`, a NEW file committed
+ALONE after this section. It defines its world, instruments and arms IN ITS
+OWN FILE: a copy of the amendment-1 code (section 11.2's clock, PHI 0.5,
+PHI_SENS 0.3, the five instruments including WORLD-MATCHES-STORES, the arms
+S1, S2 and S3). It imports nothing from any `scripts/mc_*` file.
+
+**Seeds:** fixed **23 and 29**, never run before. The fresh seed is
+`int(<this commit's sha>[:8], 16)`, which cannot be known until this
+section is committed. The gate takes it as `--prereg-sha` and the results
+cite it.
+
+**Unchanged:** 200 worlds of 2,343 days; φ 0.5 with a 0.3 sensitivity run;
+S1, S2 and S3 with every line in section 11; and what is withdrawn if an arm
+fails (section 13).
