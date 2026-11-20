@@ -112053,3 +112053,63 @@ LEFTOVERS:
 - for Hussain's review: SU.PA's four flat 1990 prints before a 585-day gap, and the early 2x jumps of ADDYY, VET-USD and WPM.TO with no recorded split `LIMIT — review items, not established`
 - R-CL814-2 is with Hussain `RULING CL-814`
 FILES. `adaptive_apex/series/first_block.py`, `scripts/loop_background.py`, `tests/test_cl941_cl948_first_block.py` (e8931db2). `research/R-CL941-junk-first-bar.md`, `research/R-CL948-leading-block.md`, `scripts/mc_cl941_first_bar.py`, `scripts/mc_cl948_leading_block.py` (the commits above). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1420 — F27 / CL-942 BUILT: a claim of ONLY the fault door's own two lines (`benchmark.py` FAULT_CLASS, `fold_clusters.py` CLUSTERS) is a RECORD claim, granted past an open or deferred ruling and marked `ruling_check: record`; any other unit makes it a build claim, read whole and refused as before (2026-11-20, session A9, worktree wt-A9)
+
+**The gap (R3), named before the build** (`research/R-CL942-door-lines-record-claim.md`). The door
+(`tools/log_fault.py --write`) writes the vault row and two lines in this repository and commits none.
+A row logged needing a ruling makes its own cluster ruling-blocked, and `tools/fold_claim.py` refused the
+claim the two lines need (*"a blocked cluster holds no claim; research it to station 3"*), so the row sat
+with no class until Hussain typed `--no-ruling-check` (CL-941, CL-940). Two owners contradicted (R4 (a)):
+the clear rule (CL-692, RULED) already says a door line is a record act *"never refused, so a fault can
+always be logged"*; the ruling gate, older, had no record class.
+
+**Measured** (derived from data: the live claims ledger, 3922 rows, and the live sitting, read-only):
+91 granted claims hold only the door's two constants (78 in November), 177 hold a door unit beside build
+units, one claim on the whole ledger overrode the ruling check (A2, F03, door lines plus build units), 32
+clusters are ruling-blocked now, and CL-949 (needs ruling YES) has neither door line at the live head.
+
+**Simulated** (`scripts/mc_cl942_record_claim.py`, a deterministic replay pre-registered in the note
+before its first run, R24 literal; records `artifacts/mc_cl942_record_claim/`). **GREEN:** G1 91 of 91
+door-only claims read record; G2 0 of the rest; G3 the overridden F03 build claim is not record (the
+override stays the instrument for a build); G4 all 32 live ruling-blocked clusters, through the real tool
+on a temp ledger, grant a door-only claim marked `record` and refuse a claim adding one build unit.
+Plants RED: `--plant any-door` (G2 177 wrong, G3 false, G4 refused none of 32); `--plant none` (G1 0 of
+91, G4 granted none). The first any-door run died on a transient PermissionError reading the vault
+register while a peer wrote it; rerun, said in the note.
+
+**What is built.** `tools/fold_claim.py`: `DOOR_UNITS` and `door_record_claim(units)` (both spellings of
+a constant are one binding by `fold_claims.name_key`); at the deferred refusal and at the ruling-block
+refusal, a record claim is granted with a printed RECORD CLAIM line and the row carries
+`ruling_check: record`; `--from-forecast` is never a record claim.
+
+**What the mechanism does that the check does not require.** It admits the record and never the build:
+the whole file, any function or any other constant of the same two files is a build unit; an extension of
+a record claim with a build unit is read again and refused; the row says which claims went past a ruling
+and why; and a test pins `DOOR_UNITS` to the door's own paths in `tools/log_fault.py`, so a moved door
+fails loudly. `clear_rule.is_record_unit` is not reused: its set is whole-file and would admit code at a
+ruling gate.
+
+**Break-test before adopting** (in the note): reused holdout (G4 reads the live sitting the design never
+saw), hindsight labels (structural, the units), small N per cell (one override; stated), uncounted trials
+(one design; two candidates rejected on separating evidence), cost (none), a settled ruling re-opened
+(none: CL-692's record class is extended to the gate it lacked, no ruling-held build is admitted), an
+existing module duplicated (the clear rule's set, deliberately not reused, reason above).
+
+**Tests.** `tests/test_cl942_record_claim.py` (new, 25 nodes): plants
+`test_cl942_plant_a_blocked_cluster_grants_its_door_lines` and
+`test_cl942_plant_the_doors_two_lines_are_a_record_claim`, twin
+`test_cl942_twin_a_build_claim_on_a_blocked_cluster_is_still_refused`; 19 RED on 937cda50, 25 of 25 with
+the build. Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 12 files for 3 paths):
+201 collected, 201 passed; after the sync to 8c2445fa the three claim-route files, 67 collected, 67
+passed. `fix_loop.py take` is not run: CL-942 is not in the checker's queue (logged by the assistant into
+a handed cluster); the contract is in the note and scored by hand at the close. `scripts/fix_blast.py --base 8c2445fa`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (record `artifacts/fix_blast/cl942_2026-11-20.json`).
+
+RULINGS: none yet. None asked: the admission is engineering, and the register's needs-ruling cell reads no.
+
+FILES. `tools/fold_claim.py`, `tests/test_cl942_record_claim.py` (new), `scripts/mc_cl942_record_claim.py`
+(new), `research/R-CL942-door-lines-record-claim.md` (new), `artifacts/mc_cl942_record_claim/` (three
+records, new), `artifacts/fix_blast/cl942_2026-11-20.json` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: a record claim is not narrowed to the blocking row's own lines, so a holder may edit another cluster's line in CLUSTERS — `LIMIT — the commit route compares names, not lines (research/R-CL942, pre-mortem)`
+LEFTOVERS: a fourth write by the door would need adding to DOOR_UNITS — `LIMIT — the pin test covers the two paths log_fault.py names today`

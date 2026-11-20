@@ -1,0 +1,145 @@
+{
+ "plant": "any-door",
+ "rows": 3922,
+ "claims": 2262,
+ "door_only": 91,
+ "G1": true,
+ "G1_read": 91,
+ "G2_wrong": 177,
+ "G3_rows": 1,
+ "G3": false,
+ "blocked": 32,
+ "G4_grant_missed": [],
+ "G4_refuse_missed": [
+  [
+   "F03-DATA-GATE-GATES-NOTHING",
+   0
+  ],
+  [
+   "F08-HUNT-BY-SHAPE",
+   0
+  ],
+  [
+   "F103-CACHE-PAIR-JOINT-READ",
+   0
+  ],
+  [
+   "F11-REGIME-MODULES-UNREACHED",
+   0
+  ],
+  [
+   "F115-BASKET-PAPER-ROUTE",
+   0
+  ],
+  [
+   "F123-SIZE-VERDICT-PREREG",
+   0
+  ],
+  [
+   "F130-F59-GATE-REGISTRATION",
+   0
+  ],
+  [
+   "F171-SESSION-ROUTING-REMAINDER",
+   0
+  ],
+  [
+   "F174-SWING-OVERLAY-SIZING",
+   0
+  ],
+  [
+   "F177-PAPER-TEST-LOG-RESIDUE",
+   0
+  ],
+  [
+   "F18-STATISTICAL-POLICY",
+   0
+  ],
+  [
+   "F203-ARCH-RATIFICATIONS-UNRULED",
+   0
+  ],
+  [
+   "F208-ATTENTION-INDEX-SURROGATE",
+   0
+  ],
+  [
+   "F211-REGIME-STALL-UNGRADED",
+   0
+  ],
+  [
+   "F212-KRAKEN-TIER-ROUTE",
+   0
+  ],
+  [
+   "F213-PRICEABLE-SPAN",
+   0
+  ],
+  [
+   "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+   0
+  ],
+  [
+   "F218-GICS-MAP-VINTAGE",
+   0
+  ],
+  [
+   "F23-TESTING-ENGINE-LOG",
+   0
+  ],
+  [
+   "F231-BREAKTEST-LENS-UNWRITTEN",
+   0
+  ],
+  [
+   "F243-SECTION18-REGISTRATION-UNENFORCED",
+   0
+  ],
+  [
+   "F245-AUTHORITY-LADDER-NEVER-STEPS",
+   0
+  ],
+  [
+   "F25-GOV-CITED-RULINGS",
+   0
+  ],
+  [
+   "F252-HANDSOFF-LAUNCHER",
+   0
+  ],
+  [
+   "F254-DATA-GATE-TURNOVER-PRIOR",
+   0
+  ],
+  [
+   "F26-ORDER-RACE-CLASSIFIER",
+   0
+  ],
+  [
+   "F46-REGISTER-SHAPE-UNWATCHED",
+   0
+  ],
+  [
+   "F53-MILESTONE-UNSCORED",
+   0
+  ],
+  [
+   "F57-ISUS-RESEARCH-PROXY",
+   0
+  ],
+  [
+   "F70-DATA-GAP-OPEN-ITEMS",
+   0
+  ],
+  [
+   "F71-PERMISSION-OWNERS-DISAGREE",
+   0
+  ],
+  [
+   "F95-PAPER-FX-NOTIONAL-FREE",
+   0
+  ]
+ ],
+ "G4": false,
+ "verdict": "RED"
+}

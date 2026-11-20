@@ -1,0 +1,241 @@
+{
+ "plant": "none",
+ "rows": 3922,
+ "claims": 2262,
+ "door_only": 91,
+ "G1": false,
+ "G1_read": 0,
+ "G2_wrong": 0,
+ "G3_rows": 1,
+ "G3": true,
+ "blocked": 32,
+ "G4_grant_missed": [
+  [
+   "F03-DATA-GATE-GATES-NOTHING",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F08-HUNT-BY-SHAPE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F103-CACHE-PAIR-JOINT-READ",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F11-REGIME-MODULES-UNREACHED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F115-BASKET-PAPER-ROUTE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F123-SIZE-VERDICT-PREREG",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F130-F59-GATE-REGISTRATION",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F171-SESSION-ROUTING-REMAINDER",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F174-SWING-OVERLAY-SIZING",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F177-PAPER-TEST-LOG-RESIDUE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F18-STATISTICAL-POLICY",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F203-ARCH-RATIFICATIONS-UNRULED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F208-ATTENTION-INDEX-SURROGATE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F211-REGIME-STALL-UNGRADED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F212-KRAKEN-TIER-ROUTE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F213-PRICEABLE-SPAN",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F218-GICS-MAP-VINTAGE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F23-TESTING-ENGINE-LOG",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F231-BREAKTEST-LENS-UNWRITTEN",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F243-SECTION18-REGISTRATION-UNENFORCED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F245-AUTHORITY-LADDER-NEVER-STEPS",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F25-GOV-CITED-RULINGS",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F252-HANDSOFF-LAUNCHER",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F254-DATA-GATE-TURNOVER-PRIOR",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F26-ORDER-RACE-CLASSIFIER",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F46-REGISTER-SHAPE-UNWATCHED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F53-MILESTONE-UNSCORED",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F57-ISUS-RESEARCH-PROXY",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F70-DATA-GAP-OPEN-ITEMS",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F71-PERMISSION-OWNERS-DISAGREE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ],
+  [
+   "F95-PAPER-FX-NOTIONAL-FREE",
+   1,
+   [
+    "  (if a row's open part waits on a measurement this build makes, the record must say so: \"<the part> still open, set by him after <the measurement>\" \u2014 tools/record_ruling.py --still-open)"
+   ]
+  ]
+ ],
+ "G4_refuse_missed": [],
+ "G4": false,
+ "verdict": "RED"
+}

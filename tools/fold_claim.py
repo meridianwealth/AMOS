@@ -23,6 +23,9 @@ THE RULES, from the break test (`research/R-WAVE-CLAIMS.md`):
     ledger 0766b79b) when the note reads READY on `tools/ask_readiness.py` and cites each blocking
     row, never for Sharia, live-order-or-money or F203 rows
     (`adaptive_apex/governance/provisional_build.py`); the claim row records it.
+  * F27 / CL-942 (2026-11-20): a claim naming ONLY the fault door's own lines (`benchmark.py` FAULT_CLASS,
+    `fold_clusters.py` CLUSTERS; `DOOR_UNITS`) is a RECORD claim. A ruling-blocked or deferred cluster grants it,
+    and the row records `ruling_check: record`; anything else in the claim makes it a build claim, read whole.
   * `--researched-at` is the HEAD your research measured. On a granted claim
     every surface file is diffed WHOLE since then and printed: read it before
     you build.
@@ -56,6 +59,32 @@ if str(REPO) not in sys.path:
 
 from adaptive_apex.governance import fold_claims as FCL  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
+
+
+#: F27 / CL-942: the fault door's own two writes in this repository (`tools/log_fault.py` writes the vault row,
+#: these, and commits none). A claim of ONLY these is a RECORD claim: the ruling and deferral checks do not hold it,
+#: because a row logged needing a ruling makes its own cluster ruling-blocked and the lines could never land.
+DOOR_UNITS = (("adaptive_apex/health/benchmark.py", "FAULT_CLASS"), ("tools/fold_clusters.py", "CLUSTERS"))
+
+
+def door_record_claim(units) -> bool:
+    """True when `units` is non-empty and every unit is one of the door's two constants, in either spelling
+    (`path::NAME` or `path::module::NAME`, one binding by `fold_claims.name_key`). A whole file, a function or
+    any other constant of the same files is a build unit, so a record claim edits only the door's lines."""
+    units = list(units or ())
+    if not units:
+        return False
+    for u in units:
+        p, n = FCL.split_unit(str(u).replace("\\", "/"))
+        if (p, FCL.name_key(n)) not in DOOR_UNITS:
+            return False
+    return True
+
+
+def _record_grant(c, why: str) -> None:
+    print(f"  RECORD CLAIM (CL-942): {c.key} is held by {why}, and this claim holds only the fault door's own "
+          "lines (FAULT_CLASS, CLUSTERS): it records a fault and builds nothing, so the ruling check does not hold "
+          "it. The claim row says so; any build unit is read again, whole")
 
 
 def _cluster(key: str):
@@ -324,6 +353,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
               "read for an open ruling. The door writes a new cluster into this tree's copy: claim from the "
               "tree that holds it, or sync") + " (CL-921)")
         return 1
+    # F27 / CL-942: the door's own lines, named alone (never --from-forecast, which fills build units)
+    record = door_record_claim(a.file + a.fn) and not a.from_forecast
     if ruling_check is None and c is not None:
         from tools import fold_clusters as FC
         try:
@@ -344,13 +375,19 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
         except Exception as exc:                       # pragma: no cover
             print(f"REFUSED: the deferred rulings are unreadable ({exc}); readiness cannot be shown")
             return 1
-        if occ:
+        if occ and record:
+            _record_grant(c, f"a ruling DEFERRED to an occasion ({', '.join(occ)})")
+            ruling_check = "record"
+        elif occ:
             print(f"REFUSED: {c.key} is DEFERRED to an occasion by his ruling ({', '.join(occ)}): it holds no "
                   "claim and is not researched until he takes it up again (tools/rulings_tickets.py lists "
                   "the occasion)")
             return 1
-        hits = FC.ruling_blocked(qids).get(c.key)
-        if hits:
+        hits = None if ruling_check == "record" else FC.ruling_blocked(qids).get(c.key)
+        if hits and record:
+            _record_grant(c, f"an open ruling ({', '.join(hits)})")
+            ruling_check = "record"
+        elif hits:
             # CL-639 (F91): a row ruled in part, whose open part waits on a
             # measurement THIS build makes, does not block it (claim_readiness)
             from adaptive_apex.governance import claim_readiness as CR
@@ -470,7 +507,9 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     if d.verb == "claim":
         print(f"CLAIMED {a.session}/{key} at {head[:9]}"
               + (" (PROVISIONAL BUILD, recorded on the claim row)" if provisional else "")
-              + (" (ruling check OVERRIDDEN, recorded on the claim row: say why in your addendum)"
+              + (" (RECORD CLAIM: the door's own lines past an open ruling, recorded on the claim row, CL-942)"
+                 if ruling_check == "record" else
+                 " (ruling check OVERRIDDEN, recorded on the claim row: say why in your addendum)"
                  if ruling_check else "") + ":")
         for u in d.units:
             print(f"    {u}")
