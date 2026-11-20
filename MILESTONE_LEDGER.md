@@ -112162,3 +112162,41 @@ FILES. scripts/postonly_probe_live.py and tests/test_cl803_probe_live.py (536447
 LEFTOVERS: whether IOC stays for live sub-day Kraken orders and whether leg 1 is re-pre-registered on a fresh week, now that the maker charge is measured at 40.0 bps — `CL-964`
 LEFTOVERS: nothing checks before a scored run that a pre-registered criterion can be met by the inputs it names — `CL-951`
 LEFTOVERS: fill rate and adverse selection at the touch are not measured, two fills read the fee and nothing more — `LIMIT — the rate probe (O4) is a later ask, not asked`
+
+## Addendum 1422 — F256 / CL-943, CL-944 and CL-959 BUILT at 245af6d6: the ruled-behaviour record is RENEWED by the nightly on what changed, and its 19 unread survivors are read (15 enforced all along by a test the lens could not link, 2 govern no code behaviour, 1 a real hole, CL-959, built); the lens moves from ASSERTED 25 / UNREACHED 13 / CRASHED 6 / STALE 2 to ASSERTED 44 / 0 / 0 / 0 (session A1, worktree wt-A1, 2026-11-20)
+
+Session A1, worktree wt-A1. Cluster F256-RULED-BEHAVIOUR-RESIDUE, rows CL-943 and CL-944 (logged by A13 under addendum 1399), dispatched from batch B-9 (Hussain, 2026-11-20: *"2. update it because we've got 25 clusters opened up now"*), and CL-959 (logged by me through the door this session, vault 9d885574, door lines 9520757b). Note `research/R-F256-ruled-behaviour-residue.md`; pre-registration 80a380f5, amended 1fcee00b before the reading code; results 7d6d99ae.
+
+**The defects, with file and quote.** CL-944: `scripts/run_ruled_behaviour.py`, *"py -3.14 scripts/run_ruled_behaviour.py --prereg SHA ..."*, a session's command with no caller; `ruled_behaviour.status` read staleness on kills only. Measured on 363ca9e4 hours after the only record: 2 proofs STALE, 1 citation never planted and 29 survivors on moved sites, the last two invisible; about ten commits a day touch the 206 planted or fingerprinted files (`git log`, 218 commits on 21 active days). CL-943: the lens named 19 survivors nightly, *"(reported, not graded ...)"*, with no place for a reader's verdict but a declared plant.
+
+**The gap (R3).** No rule for which recorded plants are due, nothing to run them unattended, and no record of a reading. Built:
+- `adaptive_apex/health/ruled_behaviour.py`: `plants` (the one owner of what a plant is), `nodes_fingerprint` (on every row, survivors too), `due` (new, flaky, site, nodes, or `MAX_AGE_DAYS` 7 old), `merged_rows`/`records` (the session record and the nightly's, in recorded order), FLAKY never a kill, `Reading` honoured as READ_NO_BEHAVIOUR only on its own links and never over a kill, the receipt's DUE count and its AMBER on a stopped renewal (`RENEWAL_WINDOW_DAYS` 2), `start_due_rerun`.
+- `scripts/run_ruled_behaviour.py`: `fp_nodes`, the flaky re-check on the untouched file, `--due`, `--record`, `--state`, `recorded_at` read at the edge.
+- `scripts/run_health_checker.py` step 6t-c: ONE detached `--due` run of HEAD a night, only on the live tree, never beside a live pid, below normal priority; rows to the live store `ruled_behaviour.RERUNS` (created by the first nightly run), never the tracked record (CL-167).
+- `adaptive_apex/governance/live_stores.py`: `data/health/ruled_behaviour/` a writer-owned prefix (E), its state (M) and log (L) by exact entries, so the nightly's exclude ignores them at birth. `adaptive_apex/governance/gate_report.py`: the state file's write site declared.
+- `adaptive_apex/governance/declared_plants.py`: 23 declared plants and 2 readings (R-GOV-1, R-COV-14).
+- CL-959: `tests/test_forward_feedback.py::test_when_two_causal_dials_are_crossed_the_earlier_in_f28_order_names_the_cause` and the declared plant reversing `forward_feedback.DIAL_ORDER`.
+
+**What it does that the check does not require.** The check is "the driver is re-run" and "the 19 are read". The mechanism re-runs only what changed and bounds the rest by age, fingerprints survivors and node sets (the change selection alone saw 2 of 32 changes), refuses a flake as a kill, makes a stopped renewal an alarm, and keeps each reading tied to the links it was made on.
+
+**Research, graded.** B: Petrovic et al. (Google), per-change re-runs at scale. E, the other way: Ojdanic et al., *"Most (81%) commit-relevant mutants are outside of developers' committed changes"* (the age bound); the long-standing-mutants study, 52% degrade (re-check each kept row); Shi, Bell & Marinov, *"mutation scores vary by 5 percentage points on average between repeated executions"* (the flaky re-check). A (via R-CL920): Vera-Perez et al., a survivor is a candidate; here 15 of 19 were links the citation failed to make.
+
+**Proof.**
+- `tests/test_f256_ruled_behaviour_rerun.py`: 17 collected; 13 RED on 363ca9e4 and r1-s1 RED before the reading code; 17 passed after. RED plant `test_d2_a_survivor_whose_site_moved_is_due_site`, GREEN twin `test_e1_an_untouched_tree_with_fresh_rows_is_due_for_nothing`. Pre-registered 8 of 8, 5 of 5, 4 of 4: PASS.
+- Each of the 22 reader-proposed plants run on an export of 363ca9e4 (untouched baseline first): 22 of 22 killed by ASSERTION, none refused.
+- CL-959 replayed before building: `DIAL_ORDER` reversed, 27 of 27 router nodes passed; the new node RED under it. `tests/test_forward_feedback.py` 13 collected before, 14 after.
+- The live record (7d6d99ae): the driver on 245af6d6 (`--due`, prereg 80a380f5, the 19, R-CL-12, the 2 stale, the 1 unplanted), 126 rows, every declared plant ASSERTED, no flake. Lens: ASSERTED 44, UNREACHED 0, CRASHED 0, STALE 0, READ_NO_BEHAVIOUR 2, NO_NODE 7, NO_SITE 21, UNCITED 35.
+
+**Limits, named.**
+- The receipt reads AMBER (SKIPPED in shadow) on "renewal stopped" until the nightly's first run: 195 plants of other rulings are due because their rows predate the node fingerprint (about an hour, once).
+- The lens grades per ruling, not per clause: R-CL-17's held-out window and downside correlation, R-CL-19's shadow status and per-class config, R-CL-22's known-knowns wording, R-EST-5's out-of-sample selection and R-EST-14's decision-boundary clause (stage two, unbuilt) have no plant.
+- R-EST-9's own statsmodels oracle node is SKIPPED where statsmodels is absent; its plant is killed by the non-citing second-step node. Its id also names an unregistered calibration haircut, already recorded in `testing/cited_values.py`, not re-logged.
+- A dependency change outside the fingerprinted files is seen within 7 days, not at once (chosen a priori; no source gives a cadence).
+
+**Suite.** Focused (`tools/suite_time.py focused --paths` over the 7 changed paths): 880 collected, 880 passed (58 files); live lane: 5 collected, 5 passed. `tests/test_gate_report.py` after the census declaration: 5 collected, 5 passed.
+
+RULINGS: PROVISIONAL R-F256-1, self-resolved under Hussain's 2026-10-05 word that health-checker upgrades need no ruling, carried to amos-assistant for his confirm: the due rule (new, flaky, site, nodes, age), the 7-day age (chosen a priori), the 2-day renewal window (on `release_promotion.ATTEMPT_WINDOW_DAYS`'s basis), and the nightly's detached start. Break-test: the pre-registered plants above and the 126-row live run. Nothing else asked.
+
+FILES. `adaptive_apex/health/ruled_behaviour.py`, `scripts/run_ruled_behaviour.py`, `scripts/run_health_checker.py`, `adaptive_apex/governance/declared_plants.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_f256_ruled_behaviour_rerun.py`, `tests/test_forward_feedback.py`, `research/R-F256-ruled-behaviour-residue.md` (80a380f5, 1fcee00b, 245af6d6); `artifacts/ruled_behaviour/history.jsonl` (7d6d99ae); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (9520757b); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
