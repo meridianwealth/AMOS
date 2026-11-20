@@ -244,10 +244,16 @@ def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:
         # what `_fee_verdict` compares, against the venue's own band.
         if r.get("commission_bps") is None and r.get("commission_usd") is None:
             continue
-        keep(("ibkr", r["symbol"], f"fee@{r['notional_usd']}@{r['side']}"), {
+        # CL-805 (2026-11-20): a preview whose listing is not in dollars
+        # carries `notional_usd` None with the asked figure in `notional` and
+        # `notional_currency`. Its key takes that figure and currency, so two
+        # sizes stay two measurements; a dollar row's key is unchanged.
+        usd = r.get("notional_usd")
+        size = usd if usd is not None else f"{r.get('notional')} {r.get('notional_currency')}"
+        keep(("ibkr", r["symbol"], f"fee@{size}@{r['side']}"), {
             "run_on": r["run_on"], "venue": "ibkr", "instrument": r["symbol"],
             "source": "what-if preview", "measured": True, "side": r["side"],
-            "notional_usd": r["notional_usd"], "share_price_usd": r.get("last_price"),
+            "notional_usd": usd, "share_price_usd": r.get("last_price"),
             "fee_bps": r.get("commission_bps"),
             "ordered_amount": r.get("ordered_amount"),
             "ordered_currency": r.get("ordered_currency"),

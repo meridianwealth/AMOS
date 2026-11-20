@@ -332,3 +332,203 @@ The open design points the build must settle on evidence:
 
 Plants: the six stored LSE rows are the RED shape; the AMD rows are the GREEN
 twin.
+
+---
+
+# THE BUILD (2026-11-20, session A14; stations 4 onward)
+
+*Dated note, 2026-11-20.* The hand was held at station 3 by the build order:
+its `handed` row reads "F19-LOOP-MAIN-REFACTOR is ALONE and building: a wave
+to itself". F19 was released on the board on 2026-11-20 (ledger note
+60393503), and amos-assistant told this session to build. The start hook kept
+printing the hold after the release; that is logged as CL-897. Everything
+above this line is the research as committed at 5609a498 and is unchanged.
+
+## Station 4 — the ruling premise
+
+None. CL-805's Needs-a-ruling cell reads `no`, and the ledger holds no
+disposition for G38 beyond addendum 573's filing (checked 2026-11-19, §8).
+Nothing in this build re-opens Y08 (addendum 473): the bps is still computed
+against what the venue priced, and still no rate is applied.
+
+## Classification (drill step 6)
+
+Not parked. Against the delegation interval, class by class:
+
+- **Money, a venue order:** none. A what-if places nothing, and the script
+  still never calls the orders endpoint (pinned by
+  `test_the_preview_never_reaches_the_live_orders_endpoint`). The build adds
+  one more what-if per symbol, at quantity 1.
+- **The universe, compliance:** untouched.
+- **A §51 or §46.3 amendment:** none.
+- **An append-only rewrite:** none. The twenty stored rows are not edited.
+- **An external send:** the gateway call is the operator's own, at a login, as
+  before. No loop runs this script (§1).
+- **A new number in a decision path:** four constants are new and none is in
+  a decision path. They gate a measurement tool's own checks and enter no
+  schedule, no size the estate trades and no gate. Each carries its basis
+  where it is declared (`scripts/ibkr_cost_preview.py`):
+  `SNAPSHOT_ATTEMPTS` 3 and `SNAPSHOT_WAIT_S` 1.0, chosen a priori on S2;
+  `UNIT_BAND` 0.5 to 2.0, chosen a priori on S3 with the stored rows beside it
+  (0.9971 to 1.001 of the declared unit); `SIZE_TOLERANCE` 1%, chosen a priori
+  with the store's widest price gap beside it (0.29%).
+
+## Pre-mortem — "this failed in a month: why?"
+
+1. **The venue's quantity-1 what-if does not answer as the stub does** (a
+   minimum quantity, an `order_submit_issue`, an amount in another shape).
+   Then the run takes the fallback and says so on the row (`sized_by`); with
+   no declared unit a stock is refused by name. It cannot silently mis-size.
+   The first real run settles it, because the probe's request and response
+   are on every row.
+2. **A listing's unit is declared wrong, or a new listing is added to the
+   registry without one.** The run derives the unit and writes AGREES,
+   DISAGREES or UNDECLARED with the figure. The size rests on neither.
+3. **The snapshot never carries a price** (no market data subscription, a
+   weekend). The size does not need it. The unit goes UNCHECKED, in words.
+4. **A reader takes `notional_usd` at its name.** It is now None unless the
+   venue priced dollars. `venue_fee_measure.latest_measurements` was its one
+   keyed reader and is moved with it.
+5. **The check is wrong and nobody notices.** Each check has a plant that
+   switches it off and a simulation that then fails (Simulation RESULTS below).
+6. **An fx cross or a metal is previewed.** Its sizing is as it was, and the
+   row says the size is unchecked. That is a stated limit, not a fix.
+
+## Contract (drill step 11)
+
+- **Will go quiet, from the first authenticated run after this lands:** an
+  LSE preview priced at about a hundredth of the notional asked. Read on
+  `data/health/ibkr_cost_previews.jsonl`: every new row's `size_check` is OK,
+  or the row says FAILED in words.
+- **Must not move:** `cost_registry` figures (ISUS v3, the unit map, every
+  schedule); the twenty stored rows; a dollar preview's row (same quantity,
+  same bps, same `notional_usd`); the quote sampler's `spread_bps` and counts;
+  `latest_measurements` on every existing row.
+- **By:** the next authenticated IBKR login at which the operator runs a
+  preview. No date can be set for it from here; that is the operator's act.
+
+The row is a register row, not a health work order, so `scripts/fix_loop.py`
+has no queue entry for it and its `contract` verb does not apply. This section
+is the contract.
+
+## What was built (drill step 17)
+
+`scripts/ibkr_cost_preview.py`, in this order of a run:
+
+1. **The size comes from the venue.** A what-if at quantity 1 states what one
+   share costs, in money, in the listing's currency. The notional is divided
+   by that. No unit and no rate is guessed. The notional is therefore in the
+   listing's currency, as the venue names it, and the row carries `notional`
+   and `notional_currency`. This is how the 2026-10-05 tier run was sized by
+   hand (§1).
+2. **The currency is checked against the registry.** If the venue prices in a
+   currency other than `cost_registry.LISTING_CURRENCY` declares, the run
+   refuses before sizing (R4 a).
+3. **The snapshot is read with a pre-flight** (up to three reads), and
+   `parse_price` keeps the prefix as the price's kind: `last`,
+   `previous_close`, `halted`. An undeclared prefix is not read as a price.
+   The row keeps the raw text and the raw snapshot row.
+4. **The unit is read from the one map** and compared with the unit the run
+   derives (snapshot price over the venue's money price): AGREES, DISAGREES,
+   UNDECLARED with the derived figure, or UNCHECKED.
+5. **The size is checked**: what the venue priced against what was asked,
+   within 1% plus the quantity's rounding. A FAILED row is still written, with
+   no bps.
+6. **A run with a FAILED size or a DISAGREEING unit exits 3** after writing.
+7. **The fallback**, when the quantity-1 answer states no amount: the snapshot
+   price over the DECLARED unit, for a live price kind only. With no declared
+   unit a stock is refused.
+
+`scripts/ibkr_quote_spread.py`: each sample gains `last_kind`.
+`adaptive_apex/execution/venue_fee_measure.py`: `latest_measurements` keys a
+non-dollar preview on its asked figure and currency.
+
+**What moved from §8's list, and why.** §8 offered "the unit read from the
+map, refusing an undeclared listing" and, as an alternative, "the size taken
+by quantity as G37's run did". The second was built as the main route. The map
+declares four listings today, so refusing an undeclared one would have refused
+every US name but AMD and every one of the non-US names §3 says matter next.
+Sizing from the venue's own price needs no declaration and gives the missing
+declaration its data.
+
+**What the mechanism does that the check does not require (R3).** The row's
+ask was three things: record the prefix, resolve the unit, assert the size.
+The build also (a) removes the cold-snapshot refusal, which was the symptom
+G38 was filed for and which a prefix fix would have left; (b) sizes a listing
+nobody has declared and writes the unit it derives, so the map can grow from
+data; (c) stops writing `notional_usd` for an order that was not in dollars.
+
+## Plants (drill step 12)
+
+`tests/test_cl805_preview_pence.py`, written before the fix and run on the
+unfixed code at c23d68f5: 21 collected, 20 failed and 1 passed. The plant
+`test_PLANT_a_pence_listing_is_sized_at_the_notional_asked_not_a_hundredth`
+failed with `assert 10.0 == 1000.0 ± 10`, the stored rows' shape. The twin
+`test_TWIN_a_dollar_listing_is_sized_at_the_notional_asked` passed there. After
+the build: 21 collected, 21 passed.
+
+## Simulation RESULTS (drill step 13)
+
+`scripts/mc_cl805_preview_pence.py`, 2,000 worlds a seed, the shipped `run`
+over a stub gateway. Run on 2026-11-20:
+
+| run | I1 sized as asked | I2 not refused | I3 wrong unit named | I4 inconsistent venue named | I5 no false check | I6 kind on row | verdict |
+|---|---|---|---|---|---|---|---|
+| fixed seed 805 | 1.0 | 1.0 | 1.0 (n 254) | 1.0 (n 517) | 1.0 | 1.0 | PASS |
+| fixed seed 38 | 1.0 | 1.0 | 1.0 (n 270) | 1.0 (n 503) | 1.0 | 1.0 | PASS |
+| fresh seed 20261120 | 1.0 | 1.0 | 1.0 (n 236) | 1.0 (n 508) | 1.0 | 1.0 | PASS |
+| fresh seed 7719 | 1.0 | 1.0 | 1.0 (n 238) | 1.0 (n 504) | 1.0 | 1.0 | PASS |
+| `--plant-old-sizing` (805, 38) | 0.310, 0.315 | 0.488, 0.492 | not run | not run | not run | not run | FAIL, as it must |
+| `--plant-no-size-check` | 1.0 | 1.0 | 1.0 | **0.0** | 1.0 | 1.0 | FAIL, as it must |
+| `--plant-no-unit-check` | 1.0 | 1.0 | **0.0** | 1.0 | 1.0 | 1.0 | FAIL, as it must |
+
+The old sizing gets about a third of healthy worlds right, which is the share
+of unit-1 worlds, and refuses about half, which is the share with a cold or
+absent first snapshot. The snapshot price is drawn up to 30% from the venue's
+price in every world, and the unit check raised no false DISAGREES.
+
+**Scenarios the research covered, checked against the simulation:** the unit
+(1 and 100; 10 added), the three prefixes, the cold first snapshot (a
+never-warm one added). The 12-world replay of §6a is a subset of these draws.
+Not in the simulation and covered by tests instead: the currency
+contradiction, the fallback route, an unknown prefix.
+
+## Break-test before adopting (drill step 14)
+
+- **Reused holdout:** none. The ten stored rows were read in §1 and motivate
+  the build; the simulation draws its own worlds and does not read them.
+- **Hindsight labels:** the worlds' truth (the money price, the unit) is set
+  before the run and never read by the code under test.
+- **Small N per cell:** the smallest cell is the wrong-unit one, 236 to 270 a
+  seed, all named.
+- **Uncounted trials:** one design was simulated. The tolerances were chosen
+  a priori before the first run and not tuned after it.
+- **Cost differences:** one more what-if per symbol. It costs nothing and
+  places nothing.
+- **A settled ruling it re-opens:** none. Y08's two rules stand (bps against
+  the venue's amount; no rate applied).
+- **An existing module it duplicates:** none. The unit and the currency are
+  read from `cost_registry`; no second map. `_num` is kept for commissions and
+  `parse_price` is new because a quote is not a commission: `_num` takes the
+  upper of a range and ignores letters.
+- **What broke and was fixed:** the first draft of the twin failed on the
+  unfixed code for a reason of the test's own (it passed a `sleep` argument
+  the old `run` does not take). The helper now passes it only where `run`
+  takes it, and the twin is green on both sides.
+
+## Honest limits
+
+- **The stub is our reading of the venue.** IBKR's doc host returns 403 to
+  this session (§6). What the quantity-1 what-if returns for each listing,
+  whether a second snapshot read carries data, and whether a contract field
+  states a magnifier are all confirmed only at an authenticated login. The
+  first real run records the probe and the raw snapshot on every row, so it
+  settles the first two without anyone asking.
+- **The six stored LSE rows stay as written**, with a `notional_usd` that was
+  never ordered. The store is append-only. Their readers take the venue's own
+  amount (Y08).
+- **An fx cross or a spot metal** is sized as before when the venue's
+  quantity-1 answer states no amount, and the row says the size is unchecked.
+  No CASH what-if amount is on record to design a check against.
+- **`UNIT_BAND` cannot tell a unit of 1 from a unit of 2.** No venue quotes in
+  halves; the band is built for powers of ten.

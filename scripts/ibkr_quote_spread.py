@@ -40,7 +40,7 @@ sys.path.insert(0, REPO)
 
 from adaptive_apex.connectors.ibkr_adapter import normalize_quote   # noqa: E402
 from adaptive_apex.execution import spread_estimate as se          # noqa: E402
-from scripts.ibkr_cost_preview import PreviewRefused, _num, resolve_conid  # noqa: E402
+from scripts.ibkr_cost_preview import PreviewRefused, _num, parse_price, resolve_conid  # noqa: E402
 
 CFG = os.path.join(REPO, "config", "system.yaml")
 OUT = os.path.join(REPO, "data", "health", "ibkr_quote_spreads.jsonl")
@@ -117,7 +117,10 @@ def sample_once(session, base: str, conid: str, symbol: str, timeout: int,
     # with the reason it was not counted.
     sess = se.quote_session(symbol, grade, stamp, calendar=calendar)
     counted = bool(two_sided and sess.in_session)
+    # CL-805: field 31 may be a previous close (`C`) or a halted price (`H`);
+    # `last` keeps the number it always held and `last_kind` says what it is.
     return {"stamp": stamp, "bid": bid, "ask": ask, "last": last,
+            "last_kind": parse_price(row.get("31"))[1],
             "bid_size": row.get("88"), "ask_size": row.get("85"),
             "md_grade": grade, "md_grade_name": grade_name, "realtime": realtime,
             "spread_bps": (q["spread_bps"] if two_sided else None),
