@@ -111452,3 +111452,34 @@ REFUSAL EXPLAINED: 204ca058a312-0
 REFUSAL EXPLAINED: 36d64bfc9bf6-0
 
 Both are R-LAW-2 `write_before_read` refusals of an inline script of mine that opened the vault working copy for writing with the read inside the same expression (`open(p,"wb").write(fix(open(p,"rb").read()))`): 204ca058a312-0 on 2026-11-16 (F104), 36d64bfc9bf6-0 today, writing F247's Status cells. Each was refused before anything was written, so no bytes were lost. Today's write was redone through `adaptive_apex/runtime/durable_replace.py` (`read_shared_bytes` into a variable, then `write_bytes`), and the cells landed at vault 980952e. The hook was right both times; the step skipped was reading the memory note "Build bytes before open" before writing a shared file.
+
+## Addendum 1409 — F20 / CL-879 BUILT: the weekly plant power line counts TREND only over the families the ratified shape map says it is owed to, and reports the rest by family; F20's leftovers (session A8, worktree wt-A8, 2026-11-20)
+
+**Asked for.** F20-HEALTH-ESTATE (dispatched from batch B-7, Hussain 2026-11-19 "yes"), row CL-879, logged 2026-11-19 by amos-assistant from A11's measurement. The rest of F20 is addenda 1343 (CL-824) and 1380 (CL-812, CL-896, CL-92) with 1380's dated note (CL-896 shown).
+
+**Route (R4).** Answered at step 2 with clause (a): `adaptive_apex/health/plant_weekly.py`'s own docstring says *"TREND by family"* and the plant's author says TREND is *"the edge the trend families are FOR; reversal families should not own it"* (`scripts/plant_strategies.py`), while `tally` appended every honest row of a class with no family split.
+
+**Measured (derived from data: `data/plants/verdicts_20261108.jsonl` joined to `truth_20261108.json`, the newest complete seed, read 2026-11-20).** TREND (1, 24) over the four families; over the two `continuation` families 1 of 12, over the two `reversion` families 0 of 12. The first door's ceiling is 0.57; its 2-sigma floor is 0.37 at n = 24 and 0.28 at n = 12. Both readings are below both floors, so this seed's colour does not change; the figure and the floor do.
+
+**Built (7eb6d33d).** `adaptive_apex/health/plant_weekly.py`: `OWED_BIAS = {"TREND": "continuation"}`; `owed_to` reads the bias from the ratified shape map (`research/shape_family_map.py` `bias_of`, map version 2), never from a list here; `tally` counts an owed class over the owed families and returns `power_not_owed`, `power_not_owed_families` and `power_unmapped`; `power_receipt` says which families the figure is over, prints the refused cells by family with their reason, and names any family the map does not know (counted as before). What it does that the check does not require: a re-filed family moves by the map's own versioned act; a reversion family that starts passing trend plants is visible weekly; an unmapped family can never silently shrink the denominator.
+
+**Live read after the fix:** *"TREND 1/12 = 0.08 against the first door's ceiling 0.57 ... over the continuation families it is owed to); 0/12 cells of families TREND is not owed to (rsi_reversion, stretch_reversion; a correct refusal is a pass not taken; not counted)"*, AMBER as before.
+
+**Research, graded (research/R-CL879-trend-power-owed.md).** Nica & Wotawa 2012 (A, full text): a detection rate's denominator excludes what cannot or should not be detected, and leaving it in deflates the rate. Against: STARD 2015 item 19 (A, full text of the item): an exclusion biases an estimate unless every excluded case is counted and its reason given; the build follows it, and the note states the limit (our exclusion is a ratified declaration, not a fact about the code like an equivalent mutant).
+
+**Tests.** `tests/test_cl879_trend_power_owed.py` new, 5 nodes: on the base ef56b95d 5 RED (three plants on the figure, two twins on the keys they read); after, 5 of 5, with `tests/test_health_plant_weekly.py`'s 10 unchanged. Focused (`tools/suite_time.py focused --paths`, 2 paths, 3 files): 27 collected, 27 passed. Not the closure set; the close runs it.
+
+**Not run through the fix loop's verbs:** the queue holds no row for CL-879 (*"only the checker opens rows"*); the note carries the Route, Differential, Gap, Classification, Pre-mortem, Reconciliation, Simulation leg and Agreement sections.
+
+RULINGS: none asked of Hussain. One self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL879-1, an owed class's power is counted over the families the ratified shape map gives its bias, and the rest are reported by family with their reason. Break test: the live seed (12 of 24 TREND cells are reversion families', none passing) and the plant that reads AMBER over 24 cells and GREEN over the 12 owed. Self-resolved under Hussain's 2026-10-05 word that health-checker upgrades need no ruling.
+
+LEFTOVERS:
+- the behaviour half of CL-92, a ruling's enforcement test graded by citation and never by a plant — `CL-920`
+- the copy blind to artifact records, CL-896's shape for artifacts — `CL-931`
+- the F10 gate whose I8 plant reads live T2 refusals — `CL-913`
+- EVT-013's criterion, proposed in its module and called ratified by R-COV-12 — `RULING CL-918`
+- H38a.chain cannot be proven while no work order has reached REMEDIATION_APPLIED — `LIMIT — the condition is unreachable in today's estate, recorded in R-CL812 results 649125e8`
+- the K-class benchmark has not yet run on seeded copies — `LIMIT — its next run is the first, and a grade that moves is read against ff02173d first`
+- the aimed-plant runner records a family's non-GREEN ids and not its GREEN count — `LIMIT — C1 of pre-registration 3 was measured on a second copy, as the dated note under addendum 1380 says`
+
+FILES. `adaptive_apex/health/plant_weekly.py`, `tests/test_cl879_trend_power_owed.py` (new), `research/R-CL879-trend-power-owed.md` (new), `MILESTONE_LEDGER.md` (this addendum).
