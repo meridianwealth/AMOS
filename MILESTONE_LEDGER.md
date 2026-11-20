@@ -110598,3 +110598,30 @@ LEFTOVERS: the budget does not hold addendum 984's 3x in a close's layout (1,105
 
 RULINGS: none yet. CL-932's budget figure goes through the four steps before any ask.
 FILES. adaptive_apex/health/artifact_records.py, tests/test_cl909_artifact_blob_reads.py, tests/test_health_nightly_smoke.py (27ace47f); research/R-CL909-nightly-smoke-budget.md (e2790f0a); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1395 — F250 / CL-926 part (3) RESEARCHED by the four steps at Hussain's direction (ledger 0f00d029): a mid-build check in code every 5 minutes that wakes amos-assistant only on a named stall, put to him as R-CL926-3; and Claude Code 2.1.329's Stop hook settled by test, a re-prompt that it does not cap and an asyncRewake that wakes an idle session (session A15, worktree wt-A15, 2026-11-20)
+
+**What was asked.** Parts (1), (2) and (4) of R-CL926-1 were ruled (R) (ledger 199f1283) and handed to A15. Part (3), the timer that wakes amos-assistant, was sent back by Hussain's direction, verbatim: *"4 hours is a bit too much considering every build lasts 30 minutes or so? we should be checking to see if the build assigned is working as it should and the pace is going so mid build we should be checking."* and *"check properly with these directions first and bring back a more refined proposal"*.
+
+**The research**, `research/R-CL926-3-midbuild-check.md`, one commit a step: step 1 1e9a635c, step 2 22af556d, step 3a e6000dab, step 1 again c52228de, step 3b 541b38b8, pre-registration 38c23093, gate alone 76acd816 (`scripts/mc_cl926_3_midbuild.py`), results a5f5de11. `tools/ask_readiness.py` reads it READY.
+
+**Measured on our records** (87 builds that reached a close submit, 2026-11-13T20:09Z to 2026-11-20; scripts `research/measure_cl926_3_midbuild.py`, `research/measure_cl926_3_step1b.py`, `research/measure_cl926_3_assistant_wake.py`):
+- Hand to first commit: median 29.2 minutes, which is his "about 30 minutes".
+- Working time: median 62.3 minutes. Wall clock to the submit: median 99.1 minutes, p90 27 hours.
+- A build stalled with its next step known stood a median 32 minutes before anyone woke it.
+- 17 of 87 closes came back red, read a median 47 hours after the submit. Nothing on record shows a build going wrong while it runs.
+- Silence in the records finds an idle session at 0.88 precision (30 minutes), but only 12% of idle hours inside builds are stalls.
+- amos-assistant's own turns: warm a median USD 0.23, at 377k context a call; cold (60 minutes or more since its last turn) about USD 4.6, on the cached Opus 5.5 table A14 used.
+
+**Recommended, (K):** `stall_reader` gains a mid-build reading, run every 5 minutes in code by an asyncRewake waiter. It wakes the assistant only on STALLED (declared RUNNABLE, transcript silent 15 minutes), LOOP (part 2's cap reached) or EVENT_PASSED. Never for a session waiting on Hussain or a clear, never on a timer. Gate PASS on seeds 926, 20261120 and fresh 498883722; plants silence-only and model-every-check RED. K costs USD 6.5 to 25 a week with true declarations against a 30-minute timer's 62.04 and a 60-minute timer's 364.34 (cold nights), with a p90 delay of 19.3 minutes against 25.0. It is slower at the median (16.6 against 11.8). Proposed ceiling USD 9 a day, his to name.
+
+**The stated disagreement.** His direction asked that soundness be checked mid-build. Nothing on record or in the sources gives a mid-build soundness signal, so no soundness check is offered; the close stays the soundness check (note section 7.3).
+
+**Settled by test, as the hand asked** (Claude Code 2.1.329, `claude -p --model haiku` in a scratch project, scripts in `research/cl926_hook_probes/`, about USD 0.02):
+- A Stop hook printing `{"decision": "block", "reason": ...}` re-prompts the session. Three blocks ran three re-prompts, so Claude Code does not cap the chain and part (2)'s cap of two is the only limit. `prompt_id` is constant across the chain.
+- An asyncRewake hook on Stop that exits 2 wakes an idle session, about 10 s after its turn ended. This answers what addendum 1135's LEFTOVERS left undocumented for `tools/hooks/close_rearm.py`'s Stop arm.
+
+**Next for A15:** parts (1), (2) and (4) as ruled; then F243's fresh step 4 and R-CL890-1's four steps, sent back under ledger 6d451fde.
+
+RULINGS: none yet. R-CL926-3 is with amos-assistant for Hussain, with the disagreement above stated.
+FILES. research/R-CL926-3-midbuild-check.md, research/measure_cl926_3_midbuild.py, research/measure_cl926_3_step1b.py, research/measure_cl926_3_assistant_wake.py, research/cl926_hook_probes/ (three scripts), scripts/mc_cl926_3_midbuild.py, artifacts/mc_cl926_3/ (four records), MILESTONE_LEDGER.md (this addendum).
