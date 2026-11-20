@@ -2616,6 +2616,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the decline tripwire recorded red promotion after promotion with no
     # owner
     "CL-980": "K12",
+    # handoff_check.open_fault_rows skips a mis-shaped fault row in silence,
+    # unlike rulings.misshaped_fault_rows
+    "CL-982": "K05",
+    # backfill split_row honours backticks, not the register's escaped pipe;
+    # CL-306 read shifted
+    "CL-983": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
