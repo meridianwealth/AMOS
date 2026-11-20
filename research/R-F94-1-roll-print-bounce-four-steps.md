@@ -10,7 +10,7 @@ methods and then i will be looking at them once done"*. R-F94-1 was DEFERRED on
 over-charge standing as built. The earlier research is A9's
 `research/R-F94-roll-print-bounce.md` (70e001ad); it is read, not repeated.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The question
 
@@ -220,7 +220,7 @@ carried in `kind_interim`'s docstring) is that a flat figure near the cheap
 mode under-charges the cells a search selects. Both directions cost; the size
 of each is what step 4 must measure.
 
-### What step 2 gives step 3, by option
+### After the sources, by option
 
 | Option | After the sources |
 |---|---|
@@ -230,3 +230,85 @@ of each is what step 4 must measure.
 | D | The witness the literature asks for, free only if IBKR serves delayed Copenhagen quotes, which nothing reached settles; an experiment, E. |
 | E | Broken: A-graded sources say daily estimators over-read large caps. |
 | F | Precedent for treating out-of-range prices as unreliable; no source for a bound. |
+
+## 3. Step 3 — refine, and the recommendation
+
+### Found while refining (read on this tree, 2026-11-20)
+
+* The delayed-quote half of the sampler's counting rule carries a delay for
+  venue `ibkr` only (`spread_estimate.QUOTE_GRADE_DELAY_MINUTES = {"R": {None:
+  0}, "D": {"ibkr": IBKR_US_DELAY_MINUTES}}`). So no delayed quote from ANY
+  non-US venue is counted today, not only `.CO`: SGLN.LSE's three two-sided
+  delayed samples of 2026-10-20 were refused for that reason, though `lse` has
+  a calendar. D's gap is wider than Copenhagen.
+* `IBKR_US_DELAY_MINUTES = 15` is sourced to IBKR for US data; the step-2
+  source for delayed data in general says *"10-15 minute"*. A delay for a
+  non-US venue need not be a new chosen number: count a delayed sample only
+  where its venue's session is tradeable at BOTH ends of the stated range
+  (stamp − 15 and stamp − 10 minutes). That is the conservative reading of the
+  vendor's own range, and it drops only samples within 15 minutes of an edge.
+* Copenhagen has no venue in `bar_completeness.EQUITY_SUFFIX_VENUE` and no
+  calendar in `runtime/session_calendar.py`; both are needed before any `.CO`
+  sample can be placed in a session.
+* The US derivation's quote case (`derive_us_equity`, case QUOTE_P90 at
+  `MIN_QUOTE_SAMPLES = 5`) is the ruled form of "a witness replaces Roll"; the
+  non-US derivation lacks only the read. Reusing it adds no number.
+
+### Dropped, with the step that dropped them
+
+* **E** (cap by a daily-range estimator): broken in step 1 on MSFT (41.9 and
+  65.0 bps against about one) and in step 2 on A-graded sources (*"highly
+  upward biased"*, *"almost 156% of the TAQ spread"* for very large caps).
+* **F as a decision** (a containment bound): no source gives a bound (step 2),
+  and `.AU` sits between the two `.CO` names and the median (step 1). KEPT as a
+  *statement*: the THIN_ROLL basis prints the series' measured containment
+  (share of closes outside the official range), so the next exchange carrying
+  the same error is visible on the record without any threshold deciding
+  anything (answers A9's pre-mortem (c)).
+
+### Kept, and what refining them found
+
+* **A**: a spend; a kept kind under 0766b79b whatever it scores. Refining
+  found it needs everything D needs (calendar, the derivation's read, a
+  sampler run in session) plus the money; D is its free half.
+* **B**: lowers ~100 to 11.02 bps on no per-name witness; the constant is
+  ISUS v2's rate. Step 2 puts Copenhagen large-cap quoted spreads at roughly
+  10–20 bps (pooled, 2017; 9.1 bps Nordic 2022, C), so 11.02 + fees can sit
+  below the real cost: the under-charge falls where creation selects. It also
+  narrows CL-284's settled ruling.
+* **C**: over-charges by an order of magnitude on every source; but it is the
+  side that never passes a cell the real cost would kill.
+* **G (new, refined from C and D):** keep C's charge until a witness exists,
+  and build the witness path that costs nothing: (1) Copenhagen added as a
+  venue with its regular-session calendar; (2) a delayed sample from a non-US
+  venue counted only where the session is tradeable over the whole 10–15
+  minute range IBKR states; (3) `derive_non_us_equity` reads the account's
+  quote record exactly as `derive_us_equity` does (QUOTE_P90 at five or more
+  in-session two-sided samples, fees + p90, replacing Roll); (4) the THIN_ROLL
+  basis states containment. If IBKR serves no free delayed Copenhagen quote, G
+  is C with a stated reason and a route (A) that needs only the entitlement.
+
+### The recommendation
+
+**Recommend G.** It builds the gap A9 named (*"no independent witness of the
+quoted spread for a non-US name"*), not a check: it never lowers a charge on
+no witness (B's failure), it adds no new number (the delay range is the
+vendor's, the quote case and its sample count are ruled), it widens to every
+non-US venue the same refusal blocked (LSE today), and it leaves A as the one
+act that needs Hussain's money. What G does that the check does not require:
+it counts non-US delayed quotes at all, and it puts containment on the record
+for every non-US Roll charge.
+
+Its limits, stated: until a witness exists it is C, and the two names' cells
+stay killed; the sampler runs by hand and needs a logged-in gateway (down at
+the probe); whether the delayed Copenhagen quote is free is unmeasured.
+
+### The criteria's form, fixed now, before any prediction
+
+Step 4 scores policies C, B and G (and an oracle charged the true cost) on
+simulated worlds whose real spread spans the step-2 range and beyond, whose
+vendor series carry per-bar error, and where a witness arrives or does not.
+It counts toll-gate decisions against the true cost: a FALSE PASS (charged
+below the gross, true cost above it) and a FALSE KILL (charged above the
+gross, true cost below it). The thresholds and the decision rule are fixed in
+the pre-registration, before the gate exists.
