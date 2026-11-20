@@ -111329,7 +111329,9 @@ Session A15, worktree wt-A15. Part (3) of CL-926, logged as CL-940 under addendu
 
 **Suite.** Focused (`tools/suite_time.py focused --paths` over the three changed paths, with the loop census added because `session_state.py` is in a standing loop's reach): 6 files, 88 collected, 88 passed. The F250 files alone: 34 collected, 34 passed.
 
-RULINGS: none yet. R-CL926-3 is RULED (ledger note ee2fc766) and is implemented here, not re-asked. Still open with Hussain, and not decided by this build: a daily dollar cap (asked, not ruled).
+RULINGS: none yet. R-CL926-3 is RULED (ledger note ee2fc766) and is implemented here, not re-asked. ~~Still open with Hussain, and not decided by this build: a daily dollar cap (asked, not ruled).~~ (struck 2026-11-20, see the dated note below: RULED no cap, ledger 0766b79b)
 FILES. `adaptive_apex/governance/session_state.py`, `tools/hooks/notice_wait.py`, `tests/test_cl940_assistant_timer.py` (new), all at 0f4cc3f4; `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS: the waiter is built and not wired for amos-assistant — `LIMIT — the settings write is Hussain's typed act, the entry sent under addendum 1397`
-LEFTOVERS: no daily dollar cap on the timer's wakes — `LIMIT — Hussain asked what the cap is for, not ruled under ee2fc766, with amos-assistant`
+LEFTOVERS: ~~no daily dollar cap on the timer's wakes — LIMIT — Hussain asked what the cap is for, not ruled under ee2fc766, with amos-assistant~~ RULED by Hussain, no cap (ledger 0766b79b), nothing owed — `LIMIT — no daily dollar cap by Hussain's ruling 0766b79b`
+
+*Dated note, 2026-11-20 (session A15, at amos-assistant's word):* the daily dollar cap on the timer's wakes, written above as asked and not ruled, IS ruled. Hussain answered verbatim *"no cap"* (ledger note 0766b79b, recorded by amos-assistant). Checked by reading that commit's ledger lines. The RULINGS line and the LEFTOVERS line above are struck and restated. The built timer is unchanged, since it never carried a cap.
