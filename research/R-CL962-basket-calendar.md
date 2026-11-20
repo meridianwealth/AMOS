@@ -208,3 +208,79 @@ clocks (one ALIGNED, one OFFSET by one day, and weekend bars added), the
 correlation of the members' joined returns against the truth, under K0, K1,
 K2 and K3R. Source 2 says mis-pairing understates correlation. The gate
 reads how much, and whether K3R recovers it.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_cl962_basket_calendar.py`, committed alone after this section.
+It is pure simulation: it reads no store, prints to stdout only and writes no
+file.
+
+**Simulation leg:** scripts/mc_cl962_basket_calendar.py
+
+**THE WORLD (grade E; every figure chosen a priori, reasons given):**
+* **The truth:** two members A and B over D = 2,600 consecutive WEEKDAYS
+  (about ten years). Their daily returns are bivariate normal with sd 0.006
+  (a major FX pair's daily scale) and true correlation rho, in {0.3, 0.6}.
+* **Member A's vendor file is ALIGNED:** each bar is stamped with its own
+  day.
+* **Member B's vendor file is OFFSET by one day from day 0.3D on** (the
+  CHFZAR shape: lag 0 early, lag -1 later). Each bar from then on is stamped
+  with the NEXT day's date, so a plain date join pairs B's day-t return with
+  A's day-(t+1).
+* **Weekend bars in the last 15% of days**, in BOTH vendor files (the 2025
+  change): every Saturday and Sunday carries a bar whose return is
+  N(0, 0.0015), a quarter of a weekday's scale. The vendor's thin weekend
+  quotes are not traded days.
+* **The own candle:** both members on their TRUE days, weekdays only,
+  covering days 0.35D to 0.97D. It starts later (the store's 2010) and stops
+  3% short of the end (CL-967's staleness).
+* **The clock reading K1 has:** each quarter (65 weekdays) of B's file is
+  "measured" with probability 0.2 and otherwise UNMEASURED (step 1 measured
+  about 1 in 5 for EURUSD and about 1 in 4 for CHFZAR). K1 relabels a
+  measured quarter correctly and HOLDS an unmeasured one. A's file is read
+  the same way, at the same rate.
+
+**THE POLICIES:**
+* **K0:** intersect the two vendor files' stamps.
+* **K1:** relabel measured quarters, hold unmeasured ones, intersect.
+* **K2:** drop weekend-stamped bars, then intersect.
+* **K3R:** intersect the own candles.
+
+**THE METRICS, per policy, world and seed:**
+* the correlation of the joined returns (each member's return on the dates
+  the policy keeps, from its previous kept date);
+* its BIAS against rho;
+* the number of common dates KEPT.
+
+**SEEDS.** Fixed seeds 962, 7311 and 20261120, plus one fresh seed through
+`--seed`, not equal to a fixed one. 200 worlds per (rho, seed).
+
+**CRITERIA, for K3R, on every rho and every seed:**
+* **C1:** the mean |bias| is at most 0.05. Chosen a priori: at rho 0.3,
+  0.05 is a sixth of the signal.
+* **C2:** its days kept are at least 2x K1's. K1's loss is step 1's break,
+  and K3R must answer it.
+* **C3:** its mean |bias| is at most K0's and K2's.
+
+**THE PLANTS (R24):**
+* **RED:** K0 fails C1 (the offset pairs returns a day apart).
+* **RED:** K2 fails C1 (dropping the weekend leaves the offset).
+* **GREEN twin:** in a world with NO offset and NO weekend bars, K0's mean
+  |bias| is at most 0.05, on the same `simulate()` path.
+
+**THE DECISION RULE, stated now:**
+* If K3R meets C1 to C3, it is built.
+* If it fails C2 only, it is built with its shorter history named on the
+  basket's record.
+* If it fails C1 or C3, nothing is built until the failure is read, and the
+  result goes to the assistant.
+* Nothing is re-tuned.
+
+**WHAT THIS DOES NOT TEST:**
+* the real vendor files (step 1 measured those);
+* the own candle's own accuracy against the vendor, which is L77's
+  `fx_vendor_compare`;
+* any basket rule's P&L.
