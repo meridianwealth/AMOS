@@ -110984,3 +110984,56 @@ RULINGS: none owed. CL-888 RULED by Hussain, 2026-11-20, ledger 6d451fde, "the o
 FILES. `tools/r24_conformance.py`, `tools/safe_commit.py`, `adaptive_apex/health/fix_judgement.py`, `tests/test_cl888_declared_sim_leg.py`, `tests/test_r24_proposal_legs.py`, `tests/test_cl863_note_landing.py`, `artifacts/r24_sim_leg_cutover.json`, `research/R-CL888-sim-leg-scope.md` (f8eee8ef); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+## Addendum 1402 — F201 / CL-114, R-CL114-1 option (E) BUILT at fe7c54aa: ARCHITECTURE and DOUBLE_LOOP are drill suites for the count and the drills, each record carried in, and neither may raise RED until CL-914 is ruled (2026-11-20, session A14, worktree wt-A14)
+
+**The ruling.** Hussain RATIFIED the READY asks verbatim, "the ones which are ready are ratified" (ledger
+6d451fde). That note lists CL-114 (E). CL-914 is not ruled. Research and the gate:
+`research/R-CL114-freeze-board-unread.md`, STEP 3b (the recommendation), STEP 4 (pre-registration
+4d3ce8c5, gate 7d44bbc4, results 396bd9ae), and its new section "R-CL114-1 — BUILT".
+
+**What was built (fe7c54aa).**
+- **The bar.** `adaptive_apex/health/authority.py` `NOT_ELIGIBLE_FOR_RED` maps `architecture.append_only` and
+  `double_loop.reask` to `CL-914`. `red_barred` is read first by `eligible_for_red`, by `effective_outcome`
+  and by `authority_gate.effective_outcomes`. A barred suite's RED reads AMBER with the reason "not eligible
+  for RED until CL-914 is ruled", even at a RED_TRIGGER rung written into the ladder file by hand.
+- **The carry.** `false_alarms.carried_record` re-derives a suite from its checker's OWN run days on the
+  harness ledger and the false-alarm rows BY CHECKER (the older rows say suite null). It replays them
+  through the shipped `record_run` and `record_false_alarm`. `seed_carried` runs first in
+  `apply_to_ladder`, the nightly's step 1. It seeds a carried suite on first enrolment, and again if the
+  ladder file is lost. `SuiteRecord.carried_from` says where the record came from.
+- **The count and the drills.** `SUITE_OF_CHECKER` maps both checkers. `self_test.run_self_test` runs
+  `drill_architecture` and `drill_double_loop`.
+- **Retired deliberately:** `test_p1_is_switched_off_until_r_cl114_1_is_ruled`, struck in place with a
+  dated note. What it guarded is now pinned by the bar's tests.
+
+**Measured on the live stores (derived from data, read-only, `data/health`, 2026-11-20).** On first
+enrolment the carry gives ARCHITECTURE 70 run days and 2 false alarms (AMBER_ONLY), and DOUBLE_LOOP 62 run
+days and 3 false alarms (QUARANTINED, two strikes on 2026-11-01). Both runs gave the same result, which is
+the pre-registered I4 exactly. DOUBLE_LOOP will read QUARANTINED on the false-alarm receipt and in crew
+activity from its first night (break K1, stated in the ask). `drill_double_loop` costs 0.050 s
+(cost E2, now measured).
+
+**The pinned gate now prints FAIL, by construction.** `scripts/mc_cl114_1_enrolment.py` (blob 570c8acd,
+unchanged) was re-run after the build on seeds 1141 and 20261120. I1, I4 and I6 hold. I2, I3 and I5 read 0,
+because the gate drives the SHIPPED `eligible_for_red`, and that is now (E) in every arm. The gate compared
+options before a choice. Nothing re-runs it, and it is not edited to fit the build (R3).
+
+**What the mechanism does that no check requires (R3).** It keeps the two checkers' record across a lost
+ladder file. It also stops a RED from acting through a hand-edited rung.
+
+**Proof.** `tests/test_cl114_1_enrolment.py`: 10 tests. On a HEAD copy (git archive of 1df8812c) the four
+RED plants fail and the unbarred green twin passes; after the build, 10 of 10 pass. The four existing files
+touched or nearest collect 46 before and 46 after (one test retired, one added). Focused set: 120 collected,
+120 passed. Also run: `test_health_nightly_smoke.py`, `test_f03_data_gate.py` and
+`test_cl163_promotion_judge_check.py`, 79 passed.
+
+**The vault.** CL-114's Needs-a-ruling cell is rewritten by bytes to lead with **YES** and carry ledger
+6d451fde, in A3's form (vault 3a99ffcf). The Status cell gains a dated note. That is why `record_ruling`
+refused the row before: its cell read "no".
+
+RULINGS: none owed. R-CL114-1 RULED by Hussain, 2026-11-20, ledger 6d451fde, "the ones which are ready are ratified": option (E), built as ruled. R-CL114-2 is untouched by this build (provisional at addendum 1356). CL-914 (F245) is not ruled and is its own ask.
+
+FILES. `adaptive_apex/health/authority.py`, `adaptive_apex/health/authority_gate.py`, `adaptive_apex/health/false_alarms.py`, `adaptive_apex/health/self_test.py`, `tests/test_cl114_1_enrolment.py`, `tests/test_cl114_freeze_board_read.py`, `tests/test_health_authority_and_cadence.py`, `research/R-CL114-freeze-board-unread.md` (fe7c54aa); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: until CL-914 is ruled the RED bar is the whole protection, and the pinned gate mc_cl114_1_enrolment.py can no longer simulate (A') from shipped code — `CL-914`
