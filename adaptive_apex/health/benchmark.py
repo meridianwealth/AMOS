@@ -2452,6 +2452,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-927": "K05",
     # register_order's Seq pattern cannot read a one-digit handle (D9, H2, Z3)
     "CL-928": "K05",
+    # run_replay.py passes venue="replay" beside a kraken spec: raised at the
+    # session gate, now refused at VENUE_IDENTITY (found by A4, CL-927 build)
+    "CL-929": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
