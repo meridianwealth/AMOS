@@ -464,6 +464,35 @@ the time of the day or the day of the week", in public clouds and over "a relati
 host's load (standing loops, sessions' suites) is a different process, so blocking is kept as a precaution, not
 dropped on their evidence.
 
+## 10. Step 1, part F (cycle 2) — the store that could measure contention, and the trial option broken alone
+
+Raised after section 9: a trial at three slots (D-trial). Broken on the stores before step 3, in its own commit.
+
+**Can an existing store measure the slowdown instead of a trial?** `data/governance/test_durations.jsonl` (F139 /
+CL-554; 5,521 rows, every pytest controller session's per-file seconds with a timestamp) was joined to the number of
+close runs active at each row's time. Unpaired, a test file's time per test against its own median at no close
+active reads 0.78 with one close active and 0.88 with two: faster under load, which is impossible as a causal
+reading and is the era confounded with it (the rows with no close active are mostly from before the queue began on
+2026-11-06, on older code and other machines' loads). Paired by file and commit, serial runs only, the store holds
+1 group for one-versus-none, 12 for two-versus-one (ratio 0.96, 95% bootstrap 0.77 to 1.19) and 4 for two-versus-none
+(2.90, 1.06 to 18.7): too few to read. **No store on this tree measures the slowdown.** Derived from data,
+2026-11-20, seed 946 for the bootstrap.
+
+**D-trial — raise `CLOSE_SLOTS` to 3 for a bounded, pre-registered period, and measure.** What it would read: the
+same test file at the same commit inside close runs at three concurrent against two, from the durations store that
+every close already writes, plus the queue's own finish rate and the deaths, all compared with the period before.
+Breaks, measured or argued from the record: (a) it spends no extra slot-hours, since the third slot runs real
+queued closes (115 wait), but if the slowdown is large it slows the other two closes for the trial's length; a
+stopping rule must bound that; (b) pairs by file and commit will come only from closes pinned to the same commit at
+once, and the tip moves often (section 1, O2: the tip moved between almost every pair of runs), so the pairs may stay
+few; the trial must read the pairs it gets and say so, not pad them; (c) the load around it varies (standing loops,
+sessions' suites) and the step-2 source on blocking by hour (Leitner and Cito) does not transfer, so the trial runs
+in blocks and keeps its comparison inside them; (d) a two-level trial gives a ratio, not a curve (Gunther), so
+it cannot say what a fourth slot would do; (e) `CLOSE_SLOTS = 2` was chosen by `scripts/mc_cl572_close_queue.py`'s
+pre-registered rule at two gate slots, so the trial re-reads that choice and must name it; no ruling in the
+settled list fixes the slot count. (f) A death during the trial must be read run by run, as section 2 did, to
+separate contention from the hangs already on the record.
+
 ## Sources
 
 | Grade | Source | Used for |
