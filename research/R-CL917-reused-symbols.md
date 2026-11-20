@@ -6,7 +6,7 @@ shape for the reused symbols *"comes as an ask after its four steps"*. Nothing h
 nothing is ruled. The fix would change A1's companion (`adaptive_apex/research/pit_companion.py`)
 and stands beside Hussain's CL-58 option (b) ruling, so it is his to rule.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **What is already on the record, not repeated here** (`research/R-CL858-breadth-pit-refresh.md`
 sections 10 and 11; commits 9b3b5f48 and 8a8edf80): of the 318 tickers the cached change log
@@ -107,3 +107,49 @@ The options:
 A names the wrong series and loses the members. B restores most of the members and needs A for
 the rest. C is broken. D changes nothing. No option alone closes the gap; A and B together are
 the candidate, and B's effect on the ruled figures is unmeasured.
+
+## Step 2 — the sources, read at each break
+
+Read 2026-11-20 by a research leg. Every row marked FULL TEXT had its page body fetched in that
+run; the fetch returns sentence-level extracts, so each quote is a sentence the page carries, not
+a passage checked against the page's bytes. Four peer-reviewed papers on delisting returns could
+not be opened past the abstract and are listed as NOT USED, as the method requires. Nothing here
+is graded A.
+
+| Grade | # | Source (and what its publisher sells) | Depth | What it says | Bears on |
+|---|---|---|---|---|---|
+| B | 1 | EODHD Academy, "Addressing Survivorship Bias: Integrating Historical Data for Delisted Companies" (2024-02-20), eodhd.com/financial-academy/financial-faq/survivorship-bias-free-financial-analysis. EODHD sells the data; this is a tutorial, not the API reference | FULL TEXT | *"After delisting companies lose their ticker codes, newly traded companies are free to reuse them."* *"EODHD system marks tickers with the index 'old'."* *"For example, ACR_old.US was traded as ACR before delisting and now another company trades under ACR.US."* | break B-3: the code is the vendor's STATED convention, in one tutorial |
+| B | 2 | EODHD API reference, "Delisted Stock Companies Data" (2026-07-17), eodhd.com/financial-apis/delisted-stock-companies-data-2. EODHD sells the data | FULL TEXT | *"Use the Exchange Symbol List endpoint with delisted=1."* *"the General.IsDelisted field is true for a delisted company."* *"A ticker you cannot find may have been renamed rather than delisted."* It does not mention `_old` or reuse | break B-3 and B-1: the documented discriminators are a delisted list and a flag, not the suffix |
+| B | 3 | EODHD API reference, Exchanges API, eodhd.com/financial-apis/exchanges-api-list-of-tickers-and-trading-hours. EODHD sells the data | FULL TEXT | the active and delisted lists: *"The two sets do not overlap, so request the endpoint twice if you need both"*; fields Code, Name, Country, Exchange, Currency, Type, Isin | break A-1 and B-4: a list with NAME and ISIN exists to check a code against a company |
+| B | 4 | EODHD API reference, Symbol Change History, eodhd.com/financial-apis/us-stock-symbol-rename-history-api. EODHD sells the data | FULL TEXT | *"The data starts from 2022-07-22 and is updated daily."* Renames only; reuse is not addressed | break B-1: no help for departures before 2022, which is all but one of the 36 |
+| B | 5 | CRSP, the PERMNO page (crsp.org, now under Morningstar Indexes). CRSP sells the database | FULL TEXT | *"Unlike tickers or CUSIPs, these identifiers remain consistent through mergers, name changes, and restructurings."* | the gap itself: a ticker is a label, not a security |
+| B | 6 | OpenFIGI, symbology page, openfigi.com/about/symbology. A Bloomberg-sponsored standard; the identifier is free | FULL TEXT | *"Once a FIGI is assigned, it never changes throughout the trade lifecycle."* and identifiers are *"retired and never reused, but still accessible."* | the gap itself; a permanent key we do not hold |
+| C | 7 | Stanford GSB Library FAQ, gsb-research-help.stanford.edu/library/faq/391109 (a library guide, secondary) | FULL TEXT | *"Tickers can be reassigned to different companies over time"*; *"In 2021, the ticker 'S' was reassigned to SentinelOne Inc."* | agrees with our own S row (first cached bar 2021-06-30); never leaned on |
+| C | 8 | NYU Libraries WRDS guide, guides.nyu.edu/wrds/linking-suite (secondary) | FULL TEXT | of PERMNO: *"However, a security may be delisted and new ones created."* | even a permanent key can break at a reorganisation |
+| B | 9 | **Contrary.** Schwarz, Walter & Weiss, JFQA 61(7), 2026, open access (peer-reviewed, no replication found, so graded below A; the authors sell nothing). Read: about the first 100,000 of 224,000 characters | FULL TEXT, in part | *"we find a relatively small share (0.1%) of differences for delisting months"*; *"Reassuringly, average premia and their significance remain largely unaffected,"*; and *"we cannot generalize this result to all related asset pricing applications."* Also *"This transition rewrites 9.62% of monthly returns by more than 1 basis point (bp),"* | argues the correction is SMALL in aggregate; and that a reference history is itself rewritten |
+| C | 10 | Shumway 1997 (J. Finance); Shumway & Warther 1999 (J. Finance); Beaver, McNichols & Price 2007 (JAE); Daniel, Sornette & Wohrmann 2009 (J. Portfolio Management) | abstract-only, NOT USED | none quoted | none: listed so their absence is visible |
+
+**Scope of the contrary source.** Row 9 covers the whole CRSP universe and monthly factor premia.
+It is not about S&P 500 members and not about a ticker-keyed vendor. The only size evidence on our
+own scope is our own: under 0.003 Sharpe for taking the wrong series out (the CL-858 note,
+section 11).
+
+**Not found.** No peer-reviewed full text on the error from matching by ticker could be opened.
+No vendor page stating a rule for a SECOND reuse of one symbol, or a numbered suffix. A search
+summary attributed a count of `_old` codes and trailing-digit forms to a vendor guide; no fetched
+page carried it and the URL answered 404, so it is not used.
+
+### Step 2, what the sources do to step 1's breaks
+
+- **B-3 is narrowed, not closed.** The suffix is the vendor's stated convention (row 1), but only
+  in a tutorial; the API reference names a delisted list and a flag instead (rows 2 and 3). So a
+  build that asks for `<TICKER>_old` stands on a tutorial. The reference's own route is the
+  delisted symbol list, which carries each code's NAME and ISIN.
+- **A-1 and B-4 get a check the cache alone could not give.** The delisted list's name and ISIN
+  are a way to confirm that a served series is the departed company's, where step 1 could only
+  compare dates (row 3). Not measured: whether the list names the 36, and the 3 of break A-1.
+- **B-1 stands.** Nothing read explains the 7 the vendor does not serve, and the rename history
+  starts in 2022 (row 4).
+- **The contrary source bears on step 4's question, not on step 1's breaks.** It says to expect a
+  small move from restoring the 29 (row 9). It also says a reference history is rewritten, which
+  is the producer's restatement test again, on a series nobody refreshes.
