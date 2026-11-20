@@ -173,3 +173,87 @@ ruling):**
 * S-BG-7685 is held by P1 and P3 on a 0.35% kc3 margin.
 * Step 2 reads the sources at these breaks: a second look, a changed
   instrument, and a flip between two verdicts.
+
+**Four-step: step 2 of 4**
+
+## Step 2 — graded sources, full text, at each break
+
+**How the sources were read.**
+* A research leg (session A2's `research-leg` agent) fetched them on
+  2026-11-20. Campbell & Stanley and Gelman & Carlin were refetched as PDFs
+  the same day.
+* Session A2 then checked every quote below against the saved PDF's own text
+  (pypdf extraction, comparing letters and digits). The page given is the
+  PDF's page, not the journal's.
+* A quote that did not match was dropped, not repaired.
+* Grades are on addendum 411's scale: A peer-reviewed and replicated, B a
+  practitioner selling something (named), C anecdote, E worth
+  pre-registering.
+
+| # | Source (URL read) | Grade | Finding, verbatim, and where | Scope: what it does NOT cover |
+|---|---|---|---|---|
+| 1 | Dwork, Feldman, Hardt, Pitassi, Reingold & Roth, "Generalization in Adaptive Data Analysis and Holdout Reuse", arXiv:1506.02629 (companion to Science 349:636, 2015). ar5iv.labs.arxiv.org/html/1506.02629 and its PDF | A (Science; the basis of a large literature) | *"Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself."* (p.1). *"such static approaches do not apply if the estimates or hypotheses tested on the holdout are chosen adaptively"* (p.2). *"Because the predictor is independent of the holdout dataset, such an estimate is a valid estimate"* (p.2). On their mechanism's one-sided variant: *"only one-sided errors will be caught by Thresholdout and only one-sided overfitting will decrease the budget"* (p.19). | Machine learning, where the analyst chooses the next query from earlier holdout answers. Its harm is ADAPTIVITY. It does not analyse a look that can only withhold, nor a decision made from two reads fixed in advance. |
+| 2 | Dwork et al., "Preserving Statistical Validity in Adaptive Data Analysis", arXiv:1411.2664 (STOC 2015). ar5iv.labs.arxiv.org/html/1411.2664 and its PDF | A (STOC) | **Argues the other way on a second look:** *"It is well-known that when performing multiple tests on the same data one cannot use significance levels of individual tests"* (p.6). Of their own algorithm: *"the algorithm does not pay for the adaptivity itself but only for the actual harm to statistical validity"* and *"it only pays the price for a round if adaptivity actually causes overfitting"* (p.4). | The statistical-query model. The second and third quotes describe THEIR noise-adding mechanism, which no option here uses. |
+| 3 | Bailey & López de Prado, "The Deflated Sharpe Ratio", J. Portfolio Management 40(5), 2014. davidhbailey.com/dhbpapers/deflated-sharpe.pdf (author copy; SSRN returned 403) | A (peer-reviewed and widely adopted. One author was then a practitioner; the paper sells no product) | *"Essentially, DSR is a PSR where the rejection threshold is adjusted to reflect the multiplicity of trials."* (p.9). The expected maximum Sharpe grows *"as the number of independent trials"* N grows (p.8). *"Without this information, it is impossible to assess the relevance of a backtest."* (p.3). | N is the number of INDEPENDENT trials. Whether the pool's 16,954 effective trials are independent is not answered here. Our KC4 is an SPA test, not the DSR. |
+| 4 | Harvey, Liu & Zhu, "...and the Cross-Section of Expected Returns", NBER WP 20592 (RFS 29(1), 2016). nber.org/system/files/working_papers/w20592/w20592.pdf | A (RFS; heavily replicated and debated) | **Argues the other way on drift:** *"Our goal is to use a multiple testing framework to both re-evaluate past research and to provide a new benchmark for current and future research."* (p.3). *"For Bonferroni, the benchmark t-ratio starts at 1.96 and increases to 3.78 by 2012."* and *"Both Bonferroni and Holm adjusted benchmark t-ratios are monotonically increasing in the number of discoveries."* (p.23). *"we argue that most claimed research findings in financial economics are likely false."* (p.2). But it also computes a hurdle per year: *"at each point in time, we transform the set of available t-ratios into p-values"* (p.23). | Published cross-sectional equity factors, 1967-2012. It re-evaluates research claims, not a deployed strategy's fill. It supports both readings: "today's hurdle" and "the hurdle of its date". |
+| 5 | Campbell & Stanley, "Experimental and Quasi-Experimental Designs for Research" (1963). jwilson.coe.uga.edu/emat7050/articles/CampbellStanley.pdf (a scan) | A (the canonical design text; a framework, so "replicated" does not apply) | Threat 4: *"Instrumentation, in which changes in the calibration of a measuring instrument or changes in the observers or scorers used may produce changes in the obtained measurements."* Threat 1, history: *"the specific events occurring between the first and second measurement in addition to the experimental variable."* (p.11). *"This term refers to autonomous changes in the measuring instrument which might account for an"* O1-O2 difference (p.15). *"Instrumentation is easily controlled where the conditions for the control of intrasession history are met"* (p.20). *"Regression effects are thus inevitable accompaniments of imperfect test-retest correlation for groups"* (p.17). | Experiments on groups of people. "The judge is the measuring instrument" is OUR analogy, not the source's. |
+| 6 | Gelman & Stern, "The Difference Between 'Significant' and 'Not Significant' is not Itself Statistically Significant", The American Statistician 60(4), 2006. sites.stat.columbia.edu/gelman/research/published/signif4.pdf | A | **Argues against the rule of P1 and P3:** *"We refer to the fact that changes in statistical significance are not themselves significant."* With *"two independent studies with effect estimates and standard errors of 25"* ± 10 and 10 ± 10, *"the difference is not even close to being statistically significant"*. And *"even large changes in significance levels can correspond"* to small, non-significant changes (p.1). | Two INDEPENDENT studies. Our two arms are paired on the same holdout, so their difference's error is smaller than theirs. Our kc1-kc3 doors are point comparisons with no standard error at all. |
+| 7 | Gelman & Carlin, "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors", Perspectives on Psychological Science 9(6), 2014. sites.stat.columbia.edu/gelman/research/published/retropower_final.pdf | A | *"Using statistical significance as a screener can lead researchers to drastically overestimate the magnitude of an effect"* (p.7). *"In noisy, small-sample settings, statistically significant results can often be misleading"* (p.1). *"when the preliminary results appear interesting, they are most likely biased toward unrealistically large effects"* (p.2). | Low-power psychology and medicine. Our judge's power is unknown. It bears on every legacy pass, under every option. |
+
+**NOT USED (no full text this run; nothing is quoted from them):**
+* Perold (1988): paywalled.
+* Zollner & Pritchard (2007): behind a verification wall.
+* Shadish, Cook & Campbell (2002) and Holland (1986): not fetched.
+* One clause of source 1 (the "overfitting budget" sentence of its §4.1)
+  did not match the PDF's text and is dropped.
+
+**What the sources say at each break of step 1:**
+
+* **P0's break: the judge's drift.**
+  * Source 5 names it. A changed instrument (*"changes in the calibration of
+    a measuring instrument"*) and intervening events (*"history"*; here, the
+    costs and a larger trial pool) are each a rival explanation of an O1-O2
+    difference.
+  * A same-session comparison on a fixed instrument controls both (*"easily
+    controlled where the conditions for the control of intrasession history
+    are met"*). That is the pair's structure: both arms on the same day,
+    through the same judge.
+  * **Source 4 argues the other way.** It applies today's grown hurdle to
+    past discoveries and counts what falls, so a pass that fails today's
+    judge at any price is simply not established. That is P0's reading.
+  * Source 3 supports the premise that a fail can come from the trial count
+    alone. Its rejection threshold rises with N, and N here went from 2-5 to
+    16,954.
+  * **The sources do not settle which reading binds; addendum 665 does.**
+    665 is about the fill (*"fails at the first price we could really have
+    traded"*). The judge's drift is a different question, and R-CL814-1's
+    step 3 left it to the existing T2 gates, as its O1 did.
+* **Break (i) of P1 and P3: two looks.**
+  * Source 1's harm is adaptivity: choosing the next query from earlier
+    answers. The pair's two reads are both fixed before either is made, and
+    its decision can only withhold.
+  * Source 2 argues the other way: several tests on the same data lose their
+    individual significance levels.
+  * **No source covers a hold-only look.** The leg searched sources 1 and 2
+    in full for one. It is grade E, worth pre-registering, and step 4 does.
+* **P1's breaks (ii) and (iv): a flip between two verdicts.**
+  * Source 6 is direct: a change in significance is not itself significant.
+  * It transfers to KC4's p-values, and only partly to the kc doors, which
+    are point comparisons with no standard error. S-BG-7685's kc3 is 0.35%
+    short of its bar, a margin any cost revision moves.
+  * A rule that holds on a flip will hold on knife edges. A rule that holds
+    on the SIZE of the change (P2) needs a new number, k.
+* **P3's break, and every option's selection.**
+  * Sources 5 (regression) and 7 (the significance filter): the 12 were
+    selected by passing, so a second, correlated reading of them is expected
+    to come out lower whether or not the fill matters. That pushes P0
+    toward holding.
+  * The pair's close arm is a second reading of the SAME selected set on
+    the same day. The regression therefore appears in both arms, and the
+    contrast between them removes it.
+  * Only the pair-based options (P1, P3) have that control.
+* **P2's break (ii): S-BG-10696.**
+  * No source bears on it.
+  * The kc doors measure return and drawdown against buy-and-hold, which a
+    Sharpe shift does not see. That is a property of the judge, measured in
+    step 1.
