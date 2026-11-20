@@ -1458,8 +1458,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ff2adeca44d3bab9a346a4222ac4979513893bac"~~   # its pin, struck 2026-11-20 by the F249 fold below
 #: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-20 by the F03 / CL-941, CL-948 fold below; was: 2026-11-20 by the F249 / CL-922, CL-923, CL-938 fold (A6, ledger addendum 1416; left since the pin ff2adec: CL-922, CL-923, CL-938; arrived: CL-959, CL-960) MEASURED with tools/ratchet_pin.py at vault e8e3aef
 #: ~~UNFOLDED_CL_VAULT = "e8e3aefa28a119918d62f7509bac681dbc39cd36"~~   # its pin, struck 2026-11-20 by the F03 / CL-941, CL-948 fold below
-UNFOLDED_CL_BASELINE = 99   # 2026-11-20 by the F03 / CL-941, CL-948 fold (A2, ledger addendum 1419; left since the pin e8e3aef: CL-941, CL-948; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9e7ea01
-UNFOLDED_CL_VAULT = "9e7ea017cf7c5f7cbff7dbe733fc8ae7e4feb3e8"
+#: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-20 by the F206 / CL-803, CL-954 fold below; was: 2026-11-20 by the F03 / CL-941, CL-948 fold (A2, ledger addendum 1419; left since the pin e8e3aef: CL-941, CL-948; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9e7ea01
+#: ~~UNFOLDED_CL_VAULT = "9e7ea017cf7c5f7cbff7dbe733fc8ae7e4feb3e8"~~   # its pin, struck 2026-11-20 by the F206 fold below
+UNFOLDED_CL_BASELINE = 101   # 2026-11-20 by the F206 / CL-803, CL-954 fold (A7, ledger addendum 1421; left since the pin 9e7ea01: CL-803, CL-954; arrived: CL-961, CL-962, CL-963, CL-964) MEASURED with tools/ratchet_pin.py at vault b215a93
+UNFOLDED_CL_VAULT = "b215a937ec2d22d8ae4ec7d5cf432d4a73373e52"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2792,6 +2794,8 @@ FOLDED_CL_IDS = frozenset({
     "904",    # FOLDED_DONE - the scenario declines re-read against the execution record, harvest NIL (F72, a9d4340b, addendum 1370)
     "901",    # FOLDED_DONE - the Kraken adapter refuses an unknown order type, a LIMIT carries its price (F206, 4b25b213, addendum 1372)
     "919",    # FOLDED_DONE - the post-only probe script is gated and locked as an order sender (F206, 328a7494, the note under addendum 1372)
+    "803",    # FOLDED_DONE - the post-only probe ran live as ruled, maker 40.0 bps measured (F206, 536447d0, 49cafcb6, addendum 1421)
+    "954",    # FOLDED_DONE - the live probe journal writer is tested on the real append_line (F206, 49cafcb6, addendum 1421)
     "905",    # FOLDED_DONE - a stepped intraday rule asks role_at for one decision (F199, f72139a5, addendum 1376)
     "906",    # FOLDED_DONE - mc_cl50 plants its edge in the data, read at its own bar (F199, d8ab1b8c, addendum 1376)
     "787",    # FOLDED_DONE - the vendor SLO counting runs nightly, a count only (F14, 056cc7f1, addendum 1374)

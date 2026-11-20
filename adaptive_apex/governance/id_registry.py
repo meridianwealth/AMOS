@@ -3111,6 +3111,13 @@ CL_DISPOSITION: dict = {
     # root, then the anchored account lock, before its adapter (328a7494; the dated note under ledger
     # addendum 1372; vault 3eeb7d5a)
     "919": FOLDED_DONE,
+    # F206 (2026-11-20, A7): CL-803 the post-only probe ran live as ruled (ec880505), run P803A: a
+    # post-only fill on this account is charged maker, 40.0 bps; GTD combines with post; a crossing
+    # post-only order is accepted then venue-cancelled (536447d0, 49cafcb6; ledger addendum 1421; vault
+    # a96d5f5f). CL-954 the live arm's journal writer is tested on the real append_line (49cafcb6).
+    # R-CL803-2 is carried apart by CL-964 (F153).
+    "803": FOLDED_DONE,
+    "954": FOLDED_DONE,
     # F199 (2026-11-20, A1): CL-905 a stepped intraday rule asks intraday_session.role_at for ONE decision,
     # where the stepping view had made intraday_momentum quadratic (f72139a5); CL-906 mc_cl50's planted edge is
     # carried in the data, read at its own bar (d8ab1b8c; R-CL906-1 provisional). Ledger addendum 1376; vault dc09be57
