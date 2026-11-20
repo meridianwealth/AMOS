@@ -109530,3 +109530,54 @@ LEFTOVERS:
 - ten other release gates at about twice their earlier time are not separated from machine load `RULING — amos-assistant carries budgets or a cheaper view to Hussain`
 
 FILES. Door lines 2c1703f6: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. S1 repair 248c6eb1: `tests/test_cl410_series_clock.py`. CL-905 f72139a5: `adaptive_apex/research/intraday_session.py`, `scripts/run_specifications.py`, `adaptive_apex/research/stepping_view.py`, `tests/test_cl905_intraday_step_role.py` (new), `research/R-CL905-intraday-step-role.md` (new), `research/measure_cl905_step_cost.py` (new), `artifacts/cl905_step_cost/run1.json` (new). CL-906 d8ab1b8c: `scripts/mc_cl50_convention_circuit.py`, `tests/test_cl906_mc_cl50_plant.py` (new). This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1377 — F85-US-REALTIME-ENTITLEMENT, research only: CL-286, CL-741 and CL-797 re-verified, and the ask R-CL741-1 put on the record BEFORE it is ruled — how the cost-drift check reads a spread whose statistic nobody declared (session A9, worktree wt-A9; 2026-11-20)
+
+**What this is.** Research to station 3 (batch B-7, Hussain 2026-11-19 "yes", held by the build order), then CL-741's four steps on amos-assistant's word of 2026-11-20. Nothing is built, no claim is held, no registered figure moves. The note is `research/R-F85-entitlement-and-what-waits-on-it.md`.
+
+**CL-286.** The ruling of addendum 1045 stands (the free Cboe One and IEX feed, his own act). Measured on this tree 2026-11-20: the quote-spread ledger under the health data directory holds no row newer than 2026-10-20, so no sample has been taken since the ruling, and the IBKR session record reads GATEWAY_DOWN on all 25 rows from 2026-11-19T09:59Z to 2026-11-20T10:02Z. The record cannot say whether the feed is enabled. Two things the row did not say: nothing in the estate reads the quote grade without a hand-run sampler, and IBKR's own pages (seen as search snippets only, every page answered HTTP 403) say data on the API is "off-platform" and that an API acknowledgement must be signed, so the free feed may be a display entitlement that leaves a US quote graded delayed at the API. One sampler run after his acts decides it. The pre-registered experiment of `research/R-F81-us-equity-spread-point.md` section 14 item 2 (delayed against realtime on the same instants) may not be measurable on one username: raised, not changed.
+
+**CL-797.** No build. The ruling that E2-3 stays open on a stated absence (the dated note of 2026-10-09 under addendum 665) predates addendum 1045, and the account returned two-sided delayed US quotes on 2026-09-30. E2-3 still fails at any number of observations because the registry has no intraday dimension, which is a new number in a decision path. Whether 1045 changes the stated absence is his reading.
+
+**CL-741, the four steps, each its own commit.**
+
+1. Each option broken alone on the stores: 684f238f (section 7).
+2. Research at each break, full text only: ceca0209 (section 11).
+3. The options refining adds, broken alone on 160 stored rows: b22a8918 (section 12). The refined set and the recommendation, before any pre-registration: 17eba877 (section 13).
+4. The pre-registration: b842dca5 (section 14). The gate alone, `scripts/mc_cl741_undeclared_statistic.py`: cc29f8c0, blob b4101b9e. The result: 0c1ac625 (sections 15 and 16).
+
+**The ask, R-CL741-1.** When a registered spread does not say what statistic it is (56 of the registry's 61 schedules carry a spread and no declaration), how does `venue_fee_measure.drift_vs_registry` read it?
+
+- **(a) As built (R-CL711-1, in force).** Read against the sample median, labelled UNDECLARED. Breaks: simulated wrong 0.24 to 0.27 of the time on a point that is not a median, and 0.97 on a p90 point when only the tail moves. Its DRIFT text prescribes registering the median. Right when the point is a median (wrong 0.009).
+- **(b) Refuse.** NOT_COMPARABLE for every undeclared point. Breaks: never wrong and never says anything. On the stores it gives up 156 of 159 verdicts that hold under either statistic, EURUSD's drift among them, and the two consumers act on DRIFT and ABSENT only, so the refusal raises nothing.
+- **(c′) Both statistics, recommended.** Read the median and the p90. EQUAL or DRIFT where both agree, a named third state where they do not, raised to the two consumers. A DRIFT prescribes no statistic. Simulated wrong 0.004 against (a)'s 0.17 pooled.
+
+**The gate.** Seeds 7, 11 and 739940, 100 nights a cell, run once. GREEN on every seed and the plant RED on every seed. The record is `artifacts/mc_cl741_undeclared_statistic/mc_cl741_2026-11-20.json`, sha256 3ab7763e5df5323a. The record carries its run day and seeds and no reference to its pre-registration, and `artifacts/` is append-only, so this paragraph is the binding: that record was written by blob b4101b9e, committed after b842dca5.
+
+**The limits, on the record before he rules.**
+
+- **C3's form was chosen with a prediction in view.** No gate and no simulated world was run before b842dca5 (the script did not exist). But arithmetic said the sigma 0.17 cell would read the third state on about half of healthy nights, and C3 was then written per kind POOLED over three sigmas. Pooled it passes (0.14 to 0.17 against 0.25). Per cell it does not: 0.385 to 0.435 for a median point at sigma 0.17 and 0.26 to 0.325 for a mean point. If he holds (c′) to the per-cell bar, the fallback fixed in section 13 applies: (a) stays, with only the repair that a DRIFT names no statistic.
+- **(c′) falls silent where it matters most.** When only the tail moves it reads the third state 0.95 to 0.97 of the time in every kind, and on a wide sample (sigma 0.30 and 0.54) on 0.85 to 0.98 of healthy nights. Its wrong rate for a median point at sigma 0.54 is 0.13 to 0.14, above the 0.10 bar. These worlds were fixed as reported-only before the run.
+- **It does not make a Roll estimate comparable with a quote.** 48 of the 56 points mention a Roll estimate. A DRIFT under both statistics there says the charge is far from the quotes. It is not evidence the market moved.
+- **Hyndman & Fan (1996) is NOT USED.** It is graded A in `research/R-F85-drift-statistic.md`. It could not be read in full text on 2026-11-20, and that earlier row is unverified by this run.
+- **No quote was checked by eye.** Every quote in section 11 came through a fetch tool's own model in short fragments. Three papers were read as pre-publication drafts (Corwin and Schultz, Abdi and Ranaldo, Mancini and others). Sources read only as an abstract are listed NOT USED.
+- **Two corrections to the note, left visible in it.** Section 7's "no stored row flips a verdict" was true of the 4 latest rows only: 3 of 159 historical rows flip, all Kraken tail spikes. And "155 of 159" was an arithmetic slip for 156. The step skipped was reading the store's history and not only the latest measurements.
+- **One expectation was wrong.** For a Roll point above the median (c′) says DRIFT on about half of healthy nights, where section 14 expected most.
+
+**What a yes to (c′) costs.** A build in the drift reader and its two consumers, with its own plants, changing behaviour that `tests/test_venue_fee_measure.py` and `tests/test_venue_fee_drift_join.py` pin. The 56 points stay undeclared.
+
+**Tests.** Focused with scanners (test-select-4) for the new gate file: 528 collected, 528 passed. No test file was edited.
+
+LEFTOVERS: the undeclared reading waits on his answer to R-CL741-1 — `RULING CL-741`
+
+LEFTOVERS: the US realtime feed and the API acknowledgement are his account acts, then one sampler run reads the grade — `RULING CL-286`
+
+LEFTOVERS: whether addendum 1045 changes the stated absence E2-3 stays open on is his reading — `RULING CL-797`
+
+LEFTOVERS: nothing reads the quote grade without a hand-run sampler, so the feed going live is not noticed — `LIMIT — named in the note's section 4 and held at station 3 by the build order`
+
+LEFTOVERS: the 56 undeclared spread points stay undeclared under every option — `LIMIT — declaring them is 56 dated claims about past sessions' methods and is not proposed`
+
+RULINGS: none yet. R-CL741-1 awaits Hussain, presented by amos-assistant. R-CL711-1 stays in force as built meanwhile (addendum 718). None self-resolved.
+
+FILES. `research/R-F85-entitlement-and-what-waits-on-it.md`. `scripts/mc_cl741_undeclared_statistic.py`. `artifacts/mc_cl741_undeclared_statistic/mc_cl741_2026-11-20.json`. `MILESTONE_LEDGER.md` (this addendum).
