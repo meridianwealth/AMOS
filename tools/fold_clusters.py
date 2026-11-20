@@ -2487,6 +2487,15 @@ CLUSTERS = (
         tier=2,
         note="logged 2026-11-20 by A9 from F85 / CL-741 (research/R-F85-entitlement-and-what-waits-on-it.md section 17); the door first joined it to F197 and amos-assistant moved it to a cluster of its own the same day, pooled, so F197's queued close is not held open; CL-923 (A15) joins it DECLINED PROPOSALS at intake — F197-ASK-FOUR-STEP-UNCHECKED: that mechanism is that no check existed before an ask reached Hussain, and it is built; this is a defect in the check it built",
     ),
+    Cluster(
+        key="F248-EVT013-PERSISTENCE-LOSES-CHANGE",
+        mechanism="`adaptive_apex/runtime/regime_events.py` `detect` applies its persistence window to the change between two successive calls and keeps no state, so a change refused for want of supporting observations is never offered again",
+        rows=("924",),
+        founded_on=("924",),
+        files=("adaptive_apex/runtime/regime_events.py", "adaptive_apex/scenarios/family_regime_builders.py"),
+        tier=3,
+        note="Found 2026-11-20 by A10 in the step-4 simulation of CL-918 (F25). Not joined to F25: F25 is rulings a record cites and no ruling holds; this is a detector's own logic. Not joined to F11-REGIME-MODULES-UNREACHED: F11 is modules built and reached by nothing; this is a defect inside one.",
+    ),
 )
 
 

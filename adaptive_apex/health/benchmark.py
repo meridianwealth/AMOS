@@ -2432,6 +2432,9 @@ FAULT_CLASS: Dict[str, str] = {
     # result as the results, and gives a builder no reading at step 1 (its
     # first defect is CL-922's; measured on R-CL910 by A15)
     "CL-923": "K05",
+    # design: detect's persistence window compares with the previous call and
+    # keeps no memory, so a one-bar change is refused once and never reported
+    "CL-924": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
