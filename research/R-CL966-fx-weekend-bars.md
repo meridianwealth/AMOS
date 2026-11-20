@@ -4,7 +4,7 @@ Session A11, worktree wt-A11, 2026-11-20. Cluster F14-VENDOR-FETCH-AND-TIME, row
 logged by A2 from CL-962's step 1). No ruling is needed (the row says so). This note is written
 as the work goes, so it is on the record before any build.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Route (R4), so far
 
@@ -109,3 +109,29 @@ daily one.)
 Option (b) is the one that closes THIS row's defect for every reader without dropping an
 instrument; (a) remains the right join where an anchor exists and is already used there. Step
 2 asks the sources; nothing is built yet.
+
+## Step 2 — the sources, read at each break
+
+Read 2026-11-20 by a research leg; FULL TEXT means the page body was fetched in that run. NOT
+USED, not opened past the abstract or not opened at all: every CME page (timed out), Lo and
+MacKinlay 1990 (abstract only), Andersen et al., Scholes and Williams 1977. Nothing is graded A.
+
+| Grade | # | Source (and what its publisher sells) | What it says | Bears on |
+|---|---|---|---|---|
+| B | 1 | Cboe FX, trading hours, cboe.com/about/hours/fx. Cboe sells FX spot trading | *"Sunday 5:00 p.m. ET"* to *"Friday 5:00 p.m. ET"* | spot FX does not trade on a Saturday UTC day after Friday's New York close: a Saturday bar is not a session |
+| B | 2 | EODHD, end-of-day API, eodhd.com/financial-apis/api-for-historical-data-and-volumes. EODHD sells the data | *"Crypto and forex pairs trade around the clock, so their last bar is the current UTC day"*; and *"Forex are not provided by exchanges but rather by market makers, and so prices may not be accurate"* | the vendor's FX day is a UTC calendar day, so a quote taken after Friday's close lands on Saturday's UTC day |
+| B | 3 | EODHD, the same vendor's own FAQ, eodhd.com/financial-academy/financial-faq/forex-exchange-working-hours | *"Forex operates 24 hours a day, five days a week."* | contradicts its own machine-readable listing of FOREX as *"Mon-Sun 00:00-23:59 UTC"* (eodhd.com/llms-full.txt): clause (a), two owners at one vendor disagree, and the weekend rows are the listing's |
+| C | 4 | **Contrary.** IG, weekend trading, ig.com/en/weekend-trading. IG sells weekend CFDs | *"Weekend prices for indices, forex and gold are quoted separately to their weekday counterparts."* | weekend EUR/USD quotes exist, but as a separate retail CFD market, not interbank spot |
+| C | 5 | **Contrary.** Chang, Pienaar and Gebbie, arXiv 2005.10568v4, an unrefereed preprint | *"Asynchrony is a statistical cause contributing to a decay in correlations as the sampling interval decreases."* | joining two series sampled at different instants lowers their measured correlation: an argument for the clock's lag reading (option a) where it can be read, and a known cost the fold (b) leaves on a cross |
+
+### Step 2, what the sources do to step 1's breaks
+
+- **They support (b) on what a weekend bar IS.** The spot market is shut from Friday 17:00 New
+  York to Sunday 17:00 New York (row 1), and the vendor labels FX by UTC calendar day (row 2), so
+  a Saturday-stamped value is a post-close quote on the vendor's day, not a trading session.
+  Folding its return into the next weekday keeps the price move and removes the phantom day.
+- **They name the vendor's own contradiction**, which is why nothing guarded the change: one
+  page says five days, another says seven (rows 2 and 3).
+- **Break b-1 stands and is named by row 5:** a cross's one-day lag is non-synchronous sampling,
+  which only the clock's lag reading (a) corrects. That is CL-410's fault and stays with it.
+- **No source measures the cost of folding a weekend FX bar.** That is step 4's question.
