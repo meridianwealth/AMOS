@@ -22,7 +22,6 @@ What is not in question: §28.F (a worktree carries no link onto the live
 stores), CL-378 (the live-state tests are kept and run in their own lane), and
 the nightly promotion's whole live lane, which stays under every option.
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1 — each option broken alone on the stores
 
@@ -349,3 +348,105 @@ outnumber real breaks. If it does, the label's worth rests on E1.
 **WHAT THIS DOES NOT TEST:** the real index's edges (class O is a proxy);
 order-dependent reds of a subset run (Parry 2021, step 2); contention when
 several sessions export at once; the builder's reading of a label.
+
+## 5. Step 4 — results, against the pre-registration 102d089c
+
+**The run.**
+* Pre-registration: **102d089c**.
+* Gate: `scripts/mc_r_cl837_1_live_leg.py`, committed alone at **1e892423**.
+  Scored run 1 on it found a harness defect in one print: the summary line
+  read "FAILS in X of N" where X was the count of world-seeds where the
+  criterion HOLDS. Fixed alone at **bba57c12**, changing only that print.
+  Run 2 on bba57c12 printed per-world lines byte-identical to run 1's
+  (compared with diff); the counts below are run 2's.
+* Seeds: fixed 8371, 4402 and 20261120, fresh **51137**. Each world's draws
+  use seed x 1000 + the world's index, so the 96 worlds do not share draws;
+  the pre-registration did not state this derivation, and it changes no rule.
+* 96 worlds x 4 seeds = 384 world-seeds, 20,000 landings each. It ran in
+  about 2 s.
+
+**The plants behave.** RED: A fails K1 in every world-seed where B caught at
+least one code red (in 10 world-seeds B caught none, so A's 0 could not fall
+below it; those are not scored, as the run prints). RED: D refuses landings
+in every world-seed (56 to 156 refusals per 20,000 landings at seed 8371,
+most of them an INCOMPLETE run or a flake). GREEN: G at phi = 0, tau = 0 has
+false label share 0, reach >= B's and no refusal.
+
+**The criteria for G, per world and seed:**
+
+| Criterion | Holds in | Fails in |
+|---|---|---|
+| K1 reach >= B's | 384 of 384 | 0 |
+| K2 cost <= 60 s a landing | 48 of 384 | **336** |
+| K3 false label share <= 0.10 | 69 of 384 | **315** |
+| K4 no refusal | 384 of 384 | 0 |
+
+* **K1.** G reaches what B does and more: at seed 8371, with r = 0.002 and
+  placement (0.2, 0.7, 0.1), B caught 8 of 42 code reds (Wilson 95%
+  [0.100, 0.333]) and G 34 of 42 ([0.667, 0.900]).
+* **K2.** G's mean added wall time per landing, range over seeds:
+
+  | closure share | phi | tau 0 | tau 2 |
+  |---|---|---|---|
+  | 0.5 | 0 | 55.6-57.2 s | 63.6-67.7 s |
+  | 0.5 | 0.001 | 57.3-59.2 s | 65.4-67.9 s |
+  | 0.5 | 0.01 | 69.7-71.9 s | 73.6-76.5 s |
+  | 0.5 | 0.05 | 86.7-89.9 s | 87.5-90.2 s |
+  | 0.6 | 0 | 66.8-67.9 s | 74.0-80.0 s |
+  | 0.6 | 0.001 | 69.1-71.0 s | 78.0-82.3 s |
+  | 0.6 | 0.01 | 83.5-86.0 s | 88.4-90.7 s |
+  | 0.6 | 0.05 | 104.3-107.1 s | 105.6-108.2 s |
+
+  G holds K2 only where the closure share is 0.5, no store red is open and
+  flakes are rare. B costs 29.3 s to 38.9 s in every world-seed. The fixed
+  ~80 s export on half or more of all landings, plus a second reading on
+  every red, is what G pays.
+* **K3.** As predicted before the gate existed: wherever phi >= 0.001 and
+  r = 0.0004, a flake read red with the change and green at the parent is
+  labelled this change's, and such labels outnumber real breaks (seed 8371,
+  phi = 0.001: G 242 false against 5 true). B fails K3 in 297 of 384. A store
+  red that ends inside the ~90 s gap also fails it where code reds are rare
+  (phi = 0, tau = 2, r = 0.0004). In **20** world-seeds G fails K3 and B
+  does not, because G reads more nodes and so meets more flakes.
+
+**The decision rule, applied as written.** G fails K2 in 336 world-seeds
+where B meets the same budget, and K3 in 20 where B meets it. By the second
+clause, **the recommendation changes from G to B**. Where both fail K3 (295
+world-seeds), the third clause applies to B as it would have to G: the
+failure and its worlds go into the ask, E1 (measure phi) is the owed
+measurement, and nothing is re-tuned.
+
+### The recommendation after the results
+
+**B, as built (R-CL837-1 as it stands):** the focused run's live-state nodes,
+run in the sealed live lane on a snapshot, counted apart, labelled, blocking
+nothing, with `--no-live` naming what it declines.
+
+What the ask carries with it:
+* **What B misses, measured:** a red caused through a file the focused set
+  does not hold. On our record that is f132 at 117b3378 (a manifest change);
+  in the simulation, every class-C break (reach B 8 of 42 against G 34 of 42
+  in the worst placement). The nightly whole live lane stays the reader of
+  those.
+* **The label is a hint, not a verdict:** in any world with phi >= 0.001 most
+  THIS CHANGE labels are flakes. B's labels must be read that way until E1 is
+  measured, and nothing may refuse on them (D's break, and K4).
+* **Owed measurement E1:** the run-to-run flake rate of the live-state ids on
+  an unchanged commit. It decides whether the label can ever carry weight.
+* **Named, not an option here:** a manifest change selecting the nodes it
+  declares (1 of 1,512 landings) would close the f132 case at little cost. It
+  was not broken in step 1, so it is not recommended here; it needs its own
+  four steps.
+
+**Simulation leg:** scripts/mc_r_cl837_1_live_leg.py
+
+**Agreement:** the three legs agree that a red should be read before
+landing and not refused on (step 1: A let 18 episodes land; step 2: Parry
+2021 and Luo 2014, both A, against blocking and against ignoring; step 4: D
+refuses in every world). They DISAGREE on the selection. The research (Gligoric
+2015, A) and our record (step 1: f132) favour the closure, and the
+simulation's reach agrees; the simulation's cost and attribution, read by the
+pre-registered rule, favour the focused set, because the fixed export is paid
+on every run and every extra node read is another chance of a flake. The cost
+figures are measured; the flake rate is not (E1), and it decides both the
+label's worth and G's attribution failure.
