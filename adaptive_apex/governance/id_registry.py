@@ -3160,6 +3160,11 @@ CL_DISPOSITION: dict = {
     # git cat-file --batch per pass; in a close's layout the nightly fell from 1,135 s to 606 s; the budget
     # stays, carried by CL-932 (27ace47f; ledger addendum 1394 at 7ac97866; vault 323c0d41)
     "909": FOLDED_DONE,
+    # F14 (2026-11-20, A11): CL-917 the point-in-time breadth cache's producer settles a reused symbol:
+    # a series that begins after its ticker's removal is set aside and kept, and the departed company's
+    # own series is restored under a 30-day date test (R-CL917-1 RATIFIED, ledger 6d451fde; build
+    # 46d176fb; ledger addendum 1396 at c4934fc7; vault 50f24904, f6949ddf)
+    "917": FOLDED_DONE,
 }
 
 
