@@ -188,7 +188,7 @@ def main() -> int:
     total = len(worlds) * len(seeds)
     print("\nCRITERIA FOR G (per world and seed, never pooled):")
     for k, v in fails.items():
-        print(f"  {k}: {'HOLDS' if not v else 'FAILS'} in {total - len(v)} of {total}")
+        print(f"  {k}: holds in {total - len(v)} of {total}, FAILS in {len(v)}")
     worlds_k3 = sorted({(t[0].split(' seed=')[0]) for t in fails["K3"]})
     print(f"  K3 fails in {len(worlds_k3)} world(s): " + "; ".join(worlds_k3))
     print(f"  B fails K3 in {len(b_k3)} of {total}; worlds where G fails K3 and B does not: "
