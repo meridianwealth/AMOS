@@ -108,7 +108,7 @@ series choice CAN move a reading by the F47 tolerance.
 
 ## 6. Step 1 — break each option on our stores: the pre-registration (committed BEFORE any code is written or run)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 This note is the four-step note for R-F57-1, refreshed. The options before
 the sitting are: **(A)** keep scoring on SPY.US in USD (today); **(B)** SPY.US
@@ -400,3 +400,73 @@ F47's synthetic gate. They DISAGREE on where E2's transient noise lives. Step
 stores, places at most 0.26%/day of it there and the rest in the clock and the
 GBPUSD fix. This is the same asynchrony E4 measured, seen from the scoring
 side.
+
+## 10. Step 3 — refine, and the recommendation (stated BEFORE step 4's pre-registration)
+
+**What steps 1 and 2 leave.** (A) and (B) are wrong in sign against the
+held instrument in 19-22% and 12-15% of 60-day windows. That error is
+structural, not sampling: a sign verdict is the sign of total return (E3), so
+no scorer frequency repairs it. (D) is broken: the gap is MSCI's methodology,
+95% of the variance (E1'), so no S&P-family or FTSE-family US ETF closes it.
+(E) is broken by arithmetic. (C), the route, was weakened in step 1 by E2'.
+Step 2 located that noise in the clock and the GBPUSD fix, not in the route
+(Lo's test: the route's own transient sd is at most 0.26%/day). For the held
+book's co-movement input, (G) stands and (F) is broken: the route's London
+close biases its daily and tail co-movement with US-close members toward zero
+(E4; A- and B full-text sources).
+
+**The two purposes pull in OPPOSITE directions, and that is why one series
+cannot serve both.** For a SCORE (what the account earned) the target is the
+held instrument's own price, clock included: the clock is part of what the
+holder earns. For a CO-MOVEMENT input (does this position diversify the book)
+the target is synchronous co-movement, and the London close hides it. R-F57
+reached the same split in its last paragraph ("per-purpose"). Steps 1 and 2
+now measure both halves on our stores.
+
+**Refined option (H), new in this step: split by purpose.**
+* T1's running score for BH-ISUS-001, the strategy metrics and the T-R2 paper
+  twin are scored on the TRADE ROUTE, ISUS.LSE adjusted in GBP, re-based from
+  admission. Its consequences:
+  * the held book's WEIGHT and MEMBERSHIP for BH-ISUS-001, which read that
+    score's value and sign;
+  * the published score moves, by the shadow's own row of 2026-11-19, from
+    −0.817 (SPY USD, 52 points) to about −0.251 (route, 58 points). Both are
+    negative, so membership does not change today.
+* T0 parity keeps the RESEARCH OBJECT, SPY.US. Its question is whether the
+  rule computes, asked of the object addendum 130 judged.
+* The held book's CO-MOVEMENT input for BH-ISUS-001 (its replayed daily
+  returns going into correlation and g4) stays on a US-CLOSE series, SPY.US.
+  USD and GBP differ by less than 0.06 in E4 and USD is what runs today, so
+  nothing moves there.
+* `proxy_fidelity` keeps running in shadow and records the clock gap every
+  cycle.
+
+**The recommendation: (H).** The reason, from steps 1 and 2 only:
+* the account earns the route, and every alternative score is wrong in sign
+  against it about one window in eight to one in five, by arithmetic that no
+  scorer fixes;
+* the one measured argument against the route (E2') was located by Lo's test
+  in the clock, not in the route;
+* that same clock is why the book's co-movement must NOT move to the route
+  (E4, full-text A-/B).
+One series cannot be right for both purposes, and (H) gives each purpose the
+series that is right for it.
+
+**What (H) re-opens or newly reads (classification, unchanged):** a number
+a decision path newly reads (T1's score, and through it the held book's
+weight and membership). That is HALT class 7, R-F57-1, Hussain's. It is not a
+Sharia, live-order or money row. It may therefore be eligible for a
+PROVISIONAL build under ledger note 0766b79b once this note reads READY on
+`tools/ask_readiness.py`, but that is the sitting's call through
+amos-assistant, not this session's.
+
+**(H) is a NEW option, so before step 4 it goes back through step 1, in its
+own commit.** The break to run on the stores: a member whose WEIGHT stands on
+one series (the route) and whose RETURNS in the book stand on another (SPY
+USD) carries the two series' drift gap into the book's expected return. R-F57
+measured that gap at −1.3%/yr (USD) to −2.2%/yr (GBP), weekly 2016-2026. Step
+1b measures, on the live held book, whether the book's reading for BH-ISUS-001
+moves materially between "returns on SPY USD" and "returns on the route".
+This would apply in a world where its score were positive, because today the
+member is excluded. Materiality is carried from E4: a 0.10 move in the
+member's mean lower-tail correlation, or a sign change in its contribution.
