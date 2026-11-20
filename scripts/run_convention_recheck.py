@@ -154,6 +154,7 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
                "family": o["family"], "run_on": as_of, "owed": o["why"],
                "ruling": cr.RULING, "version": cr.VERSION, "outcome": outcome,
                "provisional": "R-CL814-2 (legacy configuration of the judge)",
+               "pair": "R-CL814-2 (A), ledger note d374390f",
                **extra}
         append_line(str(store), json.dumps(row, ensure_ascii=False, default=str))
         return row
@@ -207,57 +208,74 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
             continue
         plan, conv, why, real, got = choose_plan(lb, sym, series, iv, as_of, rule,
                                                  params, cost, warm)
-        rid, n = sid + cr.SUFFIX, 2
-        while rid in pool_ids:
-            rid, n = f"{sid}{cr.SUFFIX}{n}", n + 1
-        strategy = lb.spawn(
-            live_pool, strategy_id=rid, spawned_on=as_of, shape=ident[0],
-            convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
-            origin=ident[1],
-            origin_reference=(f"CL-814 re-check of {sid} at its first tradable "
-                              f"price ({conv}), R-CL814-1"),
-            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS.get(fam, {})},
-            route="sweep", family=fam)
-        pool_ids.add(strategy.strategy_id)
-        dec = hd.HoldoutDecision(
-            hd.BOUND_REJUDGE,
-            (f"CL-814 re-check of {sid} at {conv}, R-CL814-1: a counted later "
-             "read of the same holdout, hold-only (a computed fail WAITS at T2; "
-             "the verdict of record stays PASSED)"),
-            verdict_of_record=True, verdict_of_record_on=orig.get("run_on"),
-            reads_before=1, counted_retries=0)
         labels = lb.filtered_labels([{"ts": d, "close": p} for d, p in series])
-        try:
-            xr = lb.cross_rule_pool(run_on=as_of, sym=sym, interval=iv,
-                                    data_date=str(series[-1][0])[:10], series=series,
-                                    labels=labels, cost=cost, family=fam,
-                                    fill_plan=plan)
-        except Exception as exc:                                  # noqa: BLE001
-            from adaptive_apex.research import cross_rule_door as _xrd0
-            xr = _xrd0.PoolUnavailable(f"{type(exc).__name__}: {str(exc)[:300]}")
-        # F240 / CL-895: `trips=None`, so the judge measures the candidate's
-        # COMPLETED round trips per bar over its own development span, the
-        # unit its round-trip `cost` is charged in; ~~`lb.TURNOVER.get(fam,
-        # 0.02)`~~ was a basket table in position flips, doubling `cost_sr`
-        final, row = lb.judge_survivor(
-            strategy.strategy_id, fam, sym, series, labels, cost,
-            None, dict(params), as_of, pool_ids,
-            f"CL-814 re-check of {sid}", interval=iv, cross_rule=xr,
-            bars_per_year=lb.BARS_PER_YEAR[iv], cost_basis=cell.cost_basis,
-            prior_judgements=1, prior_rows=[orig], discipline=dec,
-            judged_object="candidate", fill_plan=plan)
+
+        def look(fill_plan, suffix, at, reads_before):
+            """One COUNTED look: spawned in the live pool, then judged."""
+            rid, n = sid + suffix, 2
+            while rid in pool_ids:
+                rid, n = f"{sid}{suffix}{n}", n + 1
+            strategy = lb.spawn(
+                live_pool, strategy_id=rid, spawned_on=as_of, shape=ident[0],
+                convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
+                origin=ident[1],
+                origin_reference=(f"CL-814 re-check of {sid} at {at}, "
+                                  f"R-CL814-1 and R-CL814-2 (A)"),
+                mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS.get(fam, {})},
+                route="sweep", family=fam)
+            pool_ids.add(strategy.strategy_id)
+            dec = hd.HoldoutDecision(
+                hd.BOUND_REJUDGE,
+                (f"CL-814 re-check of {sid} at {at}, R-CL814-2 (A): a counted later "
+                 "read of the same holdout, hold-only (a door of its legacy "
+                 "judgement that flips at the fill WAITS at T2; the verdict of "
+                 "record stays PASSED)"),
+                verdict_of_record=True, verdict_of_record_on=orig.get("run_on"),
+                reads_before=reads_before, counted_retries=0)
+            try:
+                xr = lb.cross_rule_pool(run_on=as_of, sym=sym, interval=iv,
+                                        data_date=str(series[-1][0])[:10], series=series,
+                                        labels=labels, cost=cost, family=fam,
+                                        fill_plan=fill_plan)
+            except Exception as exc:                              # noqa: BLE001
+                from adaptive_apex.research import cross_rule_door as _xrd0
+                xr = _xrd0.PoolUnavailable(f"{type(exc).__name__}: {str(exc)[:300]}")
+            # F240 / CL-895: `trips=None`, so the judge measures the candidate's
+            # COMPLETED round trips per bar over its own development span, the
+            # unit its round-trip `cost` is charged in; ~~`lb.TURNOVER.get(fam,
+            # 0.02)`~~ was a basket table in position flips, doubling `cost_sr`
+            _final, row = lb.judge_survivor(
+                strategy.strategy_id, fam, sym, series, labels, cost,
+                None, dict(params), as_of, pool_ids,
+                f"CL-814 re-check of {sid}", interval=iv, cross_rule=xr,
+                bars_per_year=lb.BARS_PER_YEAR[iv], cost_basis=cell.cost_basis,
+                prior_judgements=reads_before, prior_rows=[orig], discipline=dec,
+                judged_object="candidate", fill_plan=fill_plan)
+            return strategy.strategy_id, row
+
+        # R-CL814-2 RULED (A) (ledger note d374390f): TWO counted looks, the
+        # same day, judge and series: the decision close (the legacy fill,
+        # `fill_plan=None`) first, then the worst executable fill. The pass
+        # WAITS only when a door of its OWN legacy judgement flips between them.
+        close_id, close_row = look(None, cr.SUFFIX_CLOSE, fc.SAME_CLOSE, 1)
+        fill_id, row = look(plan, cr.SUFFIX, conv, 2)
+        attributed, absent = cr.attribute(orig, close_row, row)
+        res = cr.pair_outcome(attributed)
         computed = bool(hd.computed_final(row))
-        res = cr.outcome(computed)
         rec = record(o, res, {
-            "rechecked_as": strategy.strategy_id, "convention": conv,
-            "convention_why": why, "real_fill_priced": real, "readings": got,
-            "params": params, "cost": {"round_trip": cost,
-                                       "source": getattr(cell, "cost_source", None)},
-            "computed_pass": computed, "kc4_pass": row.get("kc4_pass"),
-            "kc4_spa_p": row.get("kc4_spa_p"), "judged": row})
+            "rechecked_as": fill_id, "rechecked_close_as": close_id,
+            "convention": conv, "convention_why": why, "real_fill_priced": real,
+            "readings": got, "params": params,
+            "cost": {"round_trip": cost, "source": getattr(cell, "cost_source", None)},
+            "attributed_doors": attributed, "absent_doors": absent,
+            "legacy_doors": cr.legacy_doors(orig),
+            "computed_pass": computed,
+            "computed_pass_close": bool(hd.computed_final(close_row)),
+            "kc4_pass": row.get("kc4_pass"), "kc4_spa_p": row.get("kc4_spa_p"),
+            "judged": row, "judged_close": close_row})
         out.append({"strategy_id": sid, "outcome": res,
                     "rechecked_as": rec["rechecked_as"], "convention": conv,
-                    "computed_pass": computed})
+                    "attributed_doors": attributed, "computed_pass": computed})
     return out
 
 

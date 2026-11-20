@@ -156,7 +156,7 @@ def _pool(tmp):
     return p
 
 
-def _fake_loop(tmp, pool, *, computes_pass, venue_conv=fc.NEXT_OPEN):
+def _fake_loop(tmp, pool, *, computes_pass, venue_conv=fc.NEXT_OPEN, computes_close=None):
     calls = {"judge": 0, "spawn": 0, "plan": None, "object": None}
 
     def spawn(path, *, strategy_id, spawned_on, shape, family, route, instrument,
@@ -176,7 +176,10 @@ def _fake_loop(tmp, pool, *, computes_pass, venue_conv=fc.NEXT_OPEN):
         calls["plan"], calls["object"], calls["cand"] = fill_plan, judged_object, cand
         assert sid in pool_ids, "the re-check must be registered before the judge reads"
         assert discipline.decision == hd.BOUND_REJUDGE
-        final, cn = hd.clamp(discipline, computes_pass)
+        # R-CL814-2 (A): the decision-close look (`fill_plan` None) may compute
+        # its own verdict; by default both looks compute `computes_pass`
+        at_close = fill_plan is None and computes_close is not None
+        final, cn = hd.clamp(discipline, computes_close if at_close else computes_pass)
         return final, {"strategy_id": sid, "final_pass": final, "kc4_pass": final,
                        "holdout_discipline": {"clamp_note": cn}}
 
@@ -233,10 +236,16 @@ def test_plant_a_failed_recheck_is_recorded_waits_and_counted(tmp_path, monkeypa
     monkeypatch.setattr(rcr, "readings", lambda *a, **k: {fc.NEXT_CLOSE: 0.02,
                                                            fc.NEXT_OPEN: -0.01})
     ls = _stores(tmp_path, [_pass()])
-    lb, calls = _fake_loop(tmp_path, _pool(tmp_path), computes_pass=False)
+    # R-CL814-2 (A), ledger note d374390f: the pass PASSES at the decision close
+    # and FAILS at the fill, so its legacy KC4 door flips: it WAITS, on TWO
+    # counted looks. ~~calls["judge"] == 1; pool ["S-BG-1", "S-BG-1-CR"]~~ (the
+    # single look of R-CL814-1 as first built, superseded by the ruling)
+    lb, calls = _fake_loop(tmp_path, _pool(tmp_path), computes_pass=False,
+                           computes_close=True)
     out = _run(tmp_path, lb, _owed(), {"S-BG-1": {"N": 20}})
-    assert out[0]["outcome"] == cr.WAITS and calls["judge"] == 1
-    assert [t.trial_id for t in tr.read(lb.POOL)] == ["S-BG-1", "S-BG-1-CR"], "counted in the pool"
+    assert out[0]["outcome"] == cr.WAITS and calls["judge"] == 2
+    assert [t.trial_id for t in tr.read(lb.POOL)] == ["S-BG-1", "S-BG-1-CC", "S-BG-1-CR"], \
+        "both looks counted in the pool"
     row = _store(tmp_path)[0]
     assert row["outcome"] == cr.WAITS and row["convention"] == fc.NEXT_OPEN, \
         "the worst executable convention, fixed before the look"

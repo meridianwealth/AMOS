@@ -44,16 +44,23 @@ from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, 
 
 from adaptive_apex.research import fill_convention as fc
 
-VERSION = "convention-recheck-1"
-RULING = "R-CL814-1 (ledger note fbdf37fe, under addendum 1348)"
+#: ~~"convention-recheck-1"~~: version 2 is R-CL814-2 (A), the attributable pair.
+VERSION = "convention-recheck-2"
+RULING = ("R-CL814-1 (ledger note fbdf37fe, under addendum 1348); R-CL814-2 (A) "
+          "(ledger note d374390f, under addendum 1421)")
 #: The re-check store, append-only, written by `scripts/run_convention_recheck.py`.
 STORE = ("data", "tester", "convention_recheck.jsonl")
 KIND = "CONVENTION_RECHECK"
-#: The suffix of the re-check's counted spawn in the KC4 pool.
+#: The suffix of the re-check's counted spawn in the KC4 pool: the look at the fill.
 SUFFIX = "-CR"
+#: R-CL814-2 (A): the second counted look, at the decision close, same day and judge.
+SUFFIX_CLOSE = "-CC"
+#: KC4 counts as a door of every legacy judgement (each legacy row carries it).
+KC4 = "kc4"
+PASSED = "PASSED"
 
-HOLDS = "HOLDS"          # the re-check computed a pass at the first tradable price
-WAITS = "WAITS"          # it computed a fail: addendum 665's wait
+HOLDS = "HOLDS"          # no door of its legacy judgement flips at the first tradable price
+WAITS = "WAITS"          # one does: addendum 665's wait, attributed to the fill
 REFUSED = "REFUSED"      # it could not run; recorded, and the pass waits
 
 #: The conventions that are a price the estate could really have traded.
@@ -167,8 +174,52 @@ def worst_convention(readings: Mapping[str, Optional[float]]
 
 
 def outcome(computed_pass: bool) -> str:
-    """Hold-only: a computed pass HOLDS the pass; a computed fail WAITS."""
+    """~~Hold-only: a computed pass HOLDS the pass; a computed fail WAITS.~~
+    Kept for the single-look record of version 1; R-CL814-2 (A) decides by
+    `pair_outcome` over `attribute`, never by one look's verdict."""
     return HOLDS if computed_pass else WAITS
+
+
+def legacy_doors(row: Mapping) -> List[str]:
+    """The doors the pass was JUDGED on: its legacy row's own `g1_doors`, plus
+    KC4 (R-CL814-2 step 3). A door added to the judge since cannot hold it."""
+    doors = row.get("g1_doors") if isinstance(row, Mapping) else None
+    named = sorted(str(k) for k in doors) if isinstance(doors, Mapping) else []
+    return [d for d in named if d != KC4] + [KC4]
+
+
+def door_states(judged: Mapping) -> Dict[str, str]:
+    """{door: state} as a judged row records them, KC4 read from `kc4_pass`."""
+    out = {}
+    doors = (judged or {}).get("g1_doors")
+    if isinstance(doors, Mapping):
+        out = {str(k): str(v) for k, v in doors.items()}
+    if isinstance(judged, Mapping) and "kc4_pass" in judged:
+        out[KC4] = PASSED if judged.get("kc4_pass") else "FAILED"
+    return out
+
+
+def attribute(legacy_row: Mapping, close_judged: Mapping, fill_judged: Mapping
+              ) -> Tuple[List[str], List[str]]:
+    """(attributed, absent). R-CL814-2 RULED (A) (ledger note d374390f): a door
+    of the pass's OWN legacy judgement that PASSES at the decision close and
+    does not pass at the fill, both read by the same judge on the same day, is
+    the fill's case (addendum 665). A door that fails at both prices is the
+    judge's drift, left to the existing gates. A legacy door today's judge no
+    longer runs is ABSENT, named, never read as passing."""
+    c, f = door_states(close_judged), door_states(fill_judged)
+    attributed, absent = [], []
+    for d in legacy_doors(legacy_row):
+        if d not in c or d not in f:
+            absent.append(d)
+        elif c[d] == PASSED and f[d] != PASSED:
+            attributed.append(d)
+    return attributed, absent
+
+
+def pair_outcome(attributed: Sequence[str]) -> str:
+    """WAITS when any legacy door is attributed to the fill, else HOLDS."""
+    return WAITS if attributed else HOLDS
 
 
 def wait_reason(row: Optional[Mapping], rechecks: Sequence[Mapping], *,
@@ -192,10 +243,13 @@ def wait_reason(row: Optional[Mapping], rechecks: Sequence[Mapping], *,
     if last.get("outcome") == HOLDS:
         return None
     if last.get("outcome") == WAITS:
+        doors = last.get("attributed_doors")
+        what = (f"its legacy door(s) {', '.join(doors)} pass at the decision close "
+                f"and fail at {last.get('convention')}" if doors else
+                f"computed a FAIL at {last.get('convention')}")
         return (f"WAITS ON FINER DATA (addendum 665, {RULING}): {sid}'s re-check "
-                f"of {last.get('run_on')} at {last.get('convention')} computed a "
-                f"FAIL; it lifts when finer data or a measured delay prices the "
-                f"real fill, or the series moves")
+                f"of {last.get('run_on')}: {what}; it lifts when finer data or a "
+                f"measured delay prices the real fill, or the series moves")
     return (f"WAITS ON FINER DATA (addendum 665, {RULING}): {sid}'s re-check "
             f"could not run ({last.get('refusal')}: {str(last.get('why'))[:160]})")
 
