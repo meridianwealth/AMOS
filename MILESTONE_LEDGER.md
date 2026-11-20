@@ -111226,3 +111226,73 @@ LEFTOVERS: a module that reads a tracked DIRECTORY at import, or fails without n
 LEFTOVERS: three design_sims modules print non-ASCII at import and fail in any piped run, read as inherited — `LIMIT — a true reading of a piped import, not this row's`
 LEFTOVERS: a module the check cannot see refuses nothing, by CL-533's rule for UNMEASURED, and whether an unmeasured reading should ever refuse a landing is the open NO_READING question of CL-764 — `LIMIT — not decided here, owes the four steps before it is asked`
 LEFTOVERS: a separate clone of the estate named by --repo is another repository and runs no estate guards — `LIMIT — route_refusal's documented scope, R-GIT-4 section 4`
+
+## Addendum 1405 — F230 / CL-880 BUILT: H45's LIVE half reads each creation door's forward SEPARATION of what it refused from what it passed, from a dated forward record of every judged daily cell; never a false-negative rate, because a forward record cannot label one cell at today's depth (2026-11-20, session A9, worktree wt-A9)
+
+**The gap (R3), named before the build** (`research/R-CL880-rejected-cell-outcomes.md`, steps 2-15 at
+aac75347). No rejected creation cell was ever followed forward. H45 (`health/gate_measurement.py`,
+ratified, addendum 222) names two truth sources, the sealed plants and *"passed-over counterfactuals of
+the same kind the allocator already writes"*; the allocator has written none (0 `ALLOC-` batches) and
+could not hold a creation cell, so every H45 receipt measured synthetic instruments only. A
+contradiction between two owners (R4 (a)), and the claim survived steps 1-6.
+
+**Measured** (derived from data: the live judged-row stores and the daily series cache, read-only;
+`research/measure_cl880_forward_outcomes.py`, record `artifacts/cl880_forward_outcomes/run1.json`,
+976f85a5). 3,353 daily cells on their verdict of record (3,305 rejected); forward depth median 42 bars,
+max 81, none at 126. 29 of 1,877 rejected cells with 20+ forward bars have a forward lower 95% bound
+above zero, where an all-null world gives about 47; 51% have a positive point Sharpe.
+
+**Simulated, pre-registered** (`artifacts/cl880_forward_label/preregistration.md` 5120f964, gate
+`scripts/mc_cl880_forward_label.py` 9c8f23c6 committed alone after it; seeds 7, 11, 880 and 739940,
+200 worlds each; record `artifacts/mc_cl880_forward_label/run_2026-11-20.json`). **NOT GREEN.** C1 RED as
+required: a per-cell forward label fed to the shipped `measure_gate` reports a false-negative rate of
+about 0.97 in a world with no false negatives (it returns the door's refusal rate). C2 holds: the pooled
+per-door reading makes 2% to 4% false claims under the null. C4 holds: it refuses a 5-cell side. **C3
+failed:** the thin-side plant did not fire, which withdrew the note's own guess about the store's
+`sample_sufficiency:PASSED +230 bps a bar`; its cause stays open. C5 was pre-registered in the wrong
+direction, and the note says so. Nothing built rests on C3 or C5.
+
+**What is built.**
+- `adaptive_apex/health/forward_separation.py` (new): `follow` walks one verdict of record (CL-140 (a))
+  forward through the SHIPPED `pit_replay.replay_window` with the intake's `derived_params`, cached closes
+  only, never a fetch; `build_record` / `write_forward_record` write ONE dated record per run under
+  `data/health/forward_follow/`, every row `decides: False`; `separation` reads per door the cell-weighted
+  per-date mean forward return of REFUSED minus PASSED cells, a date counting only with H45's ruled floor
+  of 20 a side, UNMEASURED below 20 dates; `live_receipts` emits `H45.live.<gate>` for the seven G1 doors,
+  G1 and the final verdict, each saying it is a separation and not a false-negative rate.
+- `scripts/forward_follow_record.py` (new): writes the record, about 20 minutes over today's cells.
+- `scripts/run_health_checker.py` `main`: the live receipts after H45's plant step, guarded.
+
+**What the mechanism does that the check does not require.** It starts the forward record of every
+judged cell, which only accrues from the day it starts, and makes each door's behaviour on REAL series
+readable at all. No check asked for a record.
+
+**Break-test before adopting** (in the note): reused holdout (record-only, nothing chosen on it reaches a
+verdict; CL-140 retries read RETRY_ALLOWED 0), hindsight labels (no per-cell label at all), small N per
+cell (the floor), uncounted trials (no trial registered, nothing re-judged), cost (the row's own charge,
+the shipped engine's fill), settled rulings (R-L02-2, CL-140, M-R1 and H45's no-path rule kept), an
+existing module (the engine, the candidate derivation and the H45 reader are reused, not copied).
+
+**Tests.** `tests/test_cl880_forward_separation.py` (new, 10 nodes): plant
+`test_plant_a_door_that_refuses_the_better_cells_reads_better_forward` and twin
+`test_twin_a_null_record_reads_no_separation`, RED on HEAD (`ImportError: cannot import name
+'forward_separation'`, run in a scratch copy of HEAD's code), 10 of 10 with the build. Focused
+(`tools/suite_time.py focused --run`, test-select-4 direct, 37 files for 4 paths): 398 collected, 398
+passed; live lane: 4 collected, 4 passed. `fix_loop.py take` and `contract` refused the row as not in
+the checker's queue; the contract is written in the note and scored by hand at the close.
+
+RULINGS: none asked. PROVISIONAL R-CL880-1 (self-resolved under addendum 718, sent to amos-assistant with
+its break-test): H45's live half reads a pooled per-door separation, never a false-negative rate, and the
+record has no schedule yet; until a standing task runs `scripts/forward_follow_record.py`, which is
+Hussain's to start, H45's live half reads one SKIPPED receipt saying no record exists.
+
+FILES. `adaptive_apex/health/forward_separation.py` (new), `scripts/forward_follow_record.py` (new),
+`scripts/run_health_checker.py`, `tests/test_cl880_forward_separation.py` (new),
+`research/R-CL880-rejected-cell-outcomes.md`; earlier in this cluster `research/measure_cl880_forward_outcomes.py`,
+`artifacts/cl880_forward_outcomes/run1.json`, `artifacts/cl880_forward_label/preregistration.md`,
+`scripts/mc_cl880_forward_label.py`, `artifacts/mc_cl880_forward_label/run_2026-11-20.json`.
+
+LEFTOVERS: the forward record has no schedule; a new standing task is Hussain's to start — `RULING R-CL880-1`
+LEFTOVERS: intraday cells are not followed forward, daily only — `LIMIT — the cache read is daily, intraday clocks differ by venue`
+LEFTOVERS: the store's sample_sufficiency PASSED +230 bps a bar reading is unexplained — `LIMIT — read on the first forward record, the cause is open`
+LEFTOVERS: the reading measures separation of edge from null, never a door's false-negative rate alone — `LIMIT — at 97% base refusal f is not identified (research/R-CL880, simulation section)`

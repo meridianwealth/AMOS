@@ -320,3 +320,40 @@ record-only; and H45's live half reading UNMEASURED below the floor and, above i
 with its t and depth, labelled as separation and never as a false-negative rate. Building a reading on
 the strength of this gate's GREEN would be claiming a verdict it did not give; the build cites the NOT
 GREEN and C1, C2 and C4 as what holds.
+
+## Contract (step 11)
+
+`fix_loop.py contract` REFUSED the row (*"not a live row in the queue (state absent); only the checker
+opens rows"*), as `take` did, so the contract is written here and scored by hand at the close:
+- **Goes quiet:** `H45.live` (SKIPPED "no forward record") gives way to one `H45.live.<gate>` receipt per
+  G1 door, G1 and the final verdict once a forward record exists. By 2026-12-04.
+- **Must NOT move:** every `H45.<gate>` plant receipt (`gate_measurement.measurement_receipts`) is
+  unchanged; no verdict, door, trial count or threshold reads the new record; the creation loop is not
+  touched.
+
+## The build (step 17)
+
+- `adaptive_apex/health/forward_separation.py`: `follow` walks one verdict of record forward through the
+  SHIPPED `pit_replay.replay_window` with the intake's `derived_params`, on cached closes only, past the
+  row's last consumed bar; `build_record` / `write_forward_record` write ONE dated record per run
+  (`data/health/forward_follow/run_<as-of>.json`, `decides: False`); `separation` is arm D;
+  `live_receipts` reads the newest record into H45's live half.
+- `scripts/forward_follow_record.py`: writes the record (about 20 minutes over today's 3,353 cells).
+- `scripts/run_health_checker.py` `main`, after H45's plant step: the live receipts, guarded.
+- `tests/test_cl880_forward_separation.py`: plant (`test_plant_a_door_that_refuses_the_better_cells_
+  reads_better_forward`) and twin (`test_twin_a_null_record_reads_no_separation`), plus the floor, the
+  no-FN-rate wording, the verdict of record and the engine's one-bar fill delay. RED on HEAD
+  (`ImportError: cannot import name 'forward_separation'`, run in a scratch copy of HEAD); 10 of 10 pass
+  with the build.
+
+**What it does that no check requires (R3):** it starts the forward record of every judged cell, which
+only accrues from the day it starts, and makes each door's behaviour on real series readable at all;
+no check asked for a record, only for a receipt.
+
+**PROVISIONAL R-CL880-1 (self-resolved, addendum 718, to amos-assistant with its break-test):** H45's live
+half reads a pooled per-door SEPARATION (refused minus passed, by date, floor 20 a side and 20 dates),
+never a false-negative rate, and the record is written by a script that has no schedule yet. Basis: the
+measurement (976f85a5), the gate (C1 RED, C2 and C4 hold; NOT GREEN on C3) and the break-test above.
+**Not built here, named:** a schedule for `forward_follow_record.py` (a new standing task is Hussain's
+to start; until it runs, H45's live half reads one SKIPPED receipt saying so); hourly and other
+intraday cells (daily only); the open cause of the store's `sample_sufficiency:PASSED +230 bps a bar`.

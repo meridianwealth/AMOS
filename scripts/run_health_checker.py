@@ -763,6 +763,17 @@ def main() -> int:
         receipts.extend(measurement_receipts(run_on, "."))
     except Exception as _exc748:                              # noqa: BLE001
         print(f"H45 GATE MEASUREMENT ({run_on}): could not run - {type(_exc748).__name__}: {_exc748}")
+    # F230 / CL-880: H45's LIVE half. One receipt per G1 door, G1 and the
+    # final verdict from the newest forward record of the judged cells
+    # (`scripts/forward_follow_record.py`): the forward SEPARATION of what the
+    # gate refused from what it passed, never a false-negative rate (a forward
+    # record cannot label one cell at today's depth; research/R-CL880). One
+    # SKIPPED receipt while no record exists. Reads one JSON file; never alarms.
+    try:
+        from adaptive_apex.health.forward_separation import live_receipts
+        receipts.extend(live_receipts(run_on, "."))
+    except Exception as _exc880:                              # noqa: BLE001
+        print(f"H45 LIVE SEPARATION ({run_on}): could not run - {type(_exc880).__name__}: {_exc880}")
 
     # 6zl-b. F14 / CL-787 (G36 HC-DQ-SLO-WIRE, ratified in addendum 570,
     # built 2026-11-20): the vendor SLO COUNTING. `vendor_slo.aggregate` had
