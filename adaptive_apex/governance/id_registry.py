@@ -3146,6 +3146,9 @@ CL_DISPOSITION: dict = {
     "800": FOLDED_DONE,
     "927": FOLDED_DONE,
     "929": FOLDED_DONE,
+    # F239 (2026-11-20, A3): CL-894 the loop no-op gate's world holds the market-data layer and a reach for the
+    # network is an I5 leak; the caller was the regime-proposal sweep (3d7fcd36; ledger addendum 1391; vault ffb7e3a6)
+    "894": FOLDED_DONE,
 }
 
 
