@@ -44,6 +44,29 @@ EVENTS = "data/loop_state/bg_events.jsonl"
 
 # ------------------------------------------------------------------ child
 
+def step_view(root: str):
+    """(StepView, which) for an arm run inside `root` (F199 / CL-851 (a)).
+
+    `root`'s own `stepping_view` where that code ships one. A release built
+    before F199 ships none, so the view is then CARRIED from the tree this
+    script runs in, loaded by file path (stdlib only, it imports nothing of
+    either tree). Either way no arm hands a rule the whole series: a rule
+    that reads past its own bar raises `FutureRead`, which names the bar, and
+    the arm reads as an error and not as a reproduction. For a causal rule
+    the positions are those of a whole-series loop (the F199 gate: 0
+    differences)."""
+    import importlib.util
+    own = pathlib.Path(root) / "adaptive_apex" / "research" / "stepping_view.py"
+    path, which = (own, "root") if own.is_file() else (
+        HERE / "adaptive_apex" / "research" / "stepping_view.py",
+        "carried (root predates F199)")
+    spec = importlib.util.spec_from_file_location(
+        "_cl827_stepping_view", str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.StepView, which
+
+
 def child(root: str, arm: str, spec: dict) -> dict:
     """One arm, run INSIDE `root`'s code. Never imports this tree's modules."""
     sys.path.insert(0, root)
@@ -69,11 +92,13 @@ def child(root: str, arm: str, spec: dict) -> dict:
     labels = W["labels"]([{"ts": d, "close": p} for d, p in series])
     candidate = spec.get("candidate") or rs.GRIDS[family][1]
     trips = spec.get("trips")
+    stepping = None
     if trips is None:
         fn = rs.SINGLE[family]
+        _StepView, stepping = step_view(root)
         pos = flips = n = 0
         for i in range(rs.WARMUP, len(series)):
-            nxt = fn(series, i, candidate, pos)
+            nxt = fn(_StepView(series, i), i, candidate, pos)
             flips += nxt != pos
             pos, n = nxt, n + 1
         trips = (flips / n if n else 0.0) or lb.TURNOVER.get(family, 0.02)
@@ -112,6 +137,8 @@ def child(root: str, arm: str, spec: dict) -> dict:
     out = {"arm": arm, "root": root, "digest": digest, "bars": len(series),
            "hermetic": bool(fence["hermetic"]), "g1_state": row.get("g1_state"),
            "inputs": row.get("inputs")}
+    if stepping:
+        out["stepping_view"] = stepping
     if fence["hermetic"]:
         out["doors"] = {k: [v.get("state"), v.get("value"), v.get("threshold")]
                         for k, v in (row.get("g1_door_values") or {}).items()

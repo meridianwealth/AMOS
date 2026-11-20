@@ -213,3 +213,35 @@ def test_judge_writes_every_manifest_input_on_the_row():
     keys = [k.value for d in ast.walk(fn) if isinstance(d, ast.Dict)
             for k in d.keys if isinstance(k, ast.Constant)]
     assert "inputs" in keys
+
+
+# ------------------------------------- the reconstructed trips are stepped viewed
+
+def _peeks(s, i, params, pos):
+    return int(s[i + 1][1] > s[i][1])
+
+
+def _causal(s, i, params, pos):
+    return int(s[-1][1] > s[i - 1][1]) if len(s) == i + 1 else -1
+
+
+@pytest.mark.parametrize("has_own", [True, False])
+def test_replay_steps_a_rule_through_the_view_whatever_the_root_ships(tmp_path, has_own):
+    """F199: the trips reconstruction never hands a rule the whole series. A
+    root that ships the view supplies it. A release built before F199 ships
+    none, and the view is then carried, never dropped."""
+    import replay_judged_row as rj
+    root = REPO if has_own else tmp_path
+    view, which = rj.step_view(str(root))
+    assert which == ("root" if has_own else "carried (root predates F199)")
+    series = [(f"d{k}", float(k)) for k in range(6)]
+    with pytest.raises(IndexError, match="read bar 4 while deciding bar 3"):
+        _peeks(view(series, 3), 3, None, 0)
+    assert _causal(view(series, 3), 3, None, 0) == 1
+
+
+def test_replay_child_has_no_whole_series_step():
+    import replay_judged_row as rj
+    src = inspect.getsource(rj.child)
+    assert "fn(_StepView(series, i), i, candidate, pos)" in src
+    assert "fn(series, i," not in src
