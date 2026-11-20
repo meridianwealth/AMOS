@@ -120,7 +120,7 @@ that is noted for the triangulation in step 2 and not claimed further here.
 * The vendor's own spec (EODHD, FOREX *"Mon-Sun 00:00-23:59 UTC"*): proxy
   only.
 * Andersen & Bollerslev (1998): a scanned PDF, unreadable.
-* Lo & MacKinlay (1990): abstract only.
+* Lo & MacKinlay (1990): NOT USED, abstract only.
 * Scholes & Williams (1977) and Martens & Poon (2001): not reached.
 
 **THE SOURCE THAT ARGUES THE OTHER WAY: source 2's own horizon clause.** The
