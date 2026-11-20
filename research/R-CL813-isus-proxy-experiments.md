@@ -707,3 +707,25 @@ nothing, and fresh seeds are the honest cure.*
   series: g4 never forms weight × return (`judge.py:289`).
 
 Unchanged since step 3: R-F57-1 is HALT class 7, Hussain's.
+
+## 13. Step 4 pre-registration — a confirmatory replication on fresh seeds (committed BEFORE its gate)
+
+**Gate:** `scripts/mc_cl813_split_by_purpose_replication.py`, committed ALONE
+after this section and before its run. It is a thin wrapper: it imports the
+amendment-1 world, instruments and arms from
+`scripts/mc_cl813_split_by_purpose.py` at blob `ded17b17` (commit ffaa491e,
+unchanged since) and changes ONE thing, the seeds.
+
+**Seeds: 13, 17 and 19**, chosen a priori as three seeds this note has
+never run. There is no run-day seed: the run day 20261120 was used in 11.1
+and 11.3. Everything else is as in sections 11 and 11.2: 200 worlds of
+2,343 days; φ 0.5 with a 0.3 sensitivity run; the five instruments, including
+WORLD-MATCHES-STORES; and the arms S1, S2 and S3 with their lines unchanged.
+
+**What counts:** (H) is confirmed if S1, S2 and S3 are each MET on all three
+fresh seeds at φ = 0.5. Any arm not met on any fresh seed is reported as a
+FAILED REPLICATION of that arm, and the half of (H) it bears on is withdrawn
+in the ask:
+* S1 bears on the scoring half;
+* S3 bears on the co-movement half;
+* S2 bears on step 2's attribution, and through it on E2's reading.
