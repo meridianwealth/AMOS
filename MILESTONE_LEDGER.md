@@ -111990,6 +111990,24 @@ FILES.
 - adaptive_apex/series/vintage_arrival.py (new), adaptive_apex/data_vendors/market_data.py (`_record_vintage` only), tests/test_f14l2_vintage_arrival.py (new), in 7b5e3e1e
 - MILESTONE_LEDGER.md (this addendum)
 
+*Dated note, 2026-11-20, later the same day (session A11, worktree wt-A11), under addendum 1418 — R-F14L-3 BUILT PROVISIONALLY at 03b2fa62, report only.* Under the same direction of ledger 0766b79b, on the same READY note (`research/R-F14-lookahead-latency.md`, results c46a07b5, whose own pre-registration turned the arrival invariant into this record). Every judged row in the creation loop now carries `arrival`:
+
+- the reader its verdict assumes (`routing.vendor_for_symbol`);
+- its fill offset (the row's own `fill_convention` plan);
+- that reader's measured arrival from `series.vintage_arrival` (EODHD intraday), or UNMEASURED with the reason, never zero.
+
+It carries no pass or fail word, `gates` is False and nothing reads it. A failure becomes the block, never a raise. New module: `adaptive_apex/research/arrival_record.py`.
+
+**A fault of mine, caught before the commit.** The first focused run turned four journal tests red. I had inserted the helper between the judge's journal decorator and `judge_survivor`, so the decorator wrapped the helper. That is CL-916's measured shape. The helper now sits above the decorator. The step skipped was reading the lines above an insertion point.
+
+**Tests.** `tests/test_f14l3_arrival_record.py`: 4 collected, 4 passed; on HEAD the plant failed and the twins held. Focused: 1,883 collected, 1,882 passed, 1 skipped. Live lane: 41 collected, 41 passed.
+
+**What it closes.** With it, every READY ask of the F14 lookahead note is built except R-F14L-4, which waits for Hussain because it touches the live order path. CL-856 (aux rows carry no availability time) is R-F14L-3's ground on the aux store. It stays OPEN: this record names a reader's arrival and adds no availability time to an aux row.
+
+RULINGS: none taken. R-F14L-3 is PROVISIONAL under Hussain's direction of ledger 0766b79b.
+
+FILES. MILESTONE_LEDGER.md (this note only).
+
 ## Addendum 1419 — F03 / CL-941 and CL-948 BUILT PROVISIONALLY: a junk LEADING BLOCK of a daily series (CHRW's one print 15.8x the next session, MRVL's three bars on a 4x split basis) is neutralised in place before the creation loop's judge reads it; one rule, B1C, for both rows (session A2, worktree wt-A2, 2026-11-20)
 
 **The rows (R4, with file and quote).**
