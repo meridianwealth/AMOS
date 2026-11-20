@@ -653,3 +653,105 @@ steps 1 and 2:
 
 (W1) to (W4), and (L1) and (L2) as they bear on this row, are new since step
 1. Each is broken on the stores in the next commit, before any recommendation.
+
+## Step 1 again — the options step 3a added, each broken on our records (2026-11-20)
+
+**One more measurement, made for this step.** For every idle episode of step
+1, the number of API calls in the turn that the wake started; a turn of at
+least 5 calls is taken as work done. Five is chosen a priori. Derived from
+data: the same transcripts, read again on 2026-11-20 (595 episodes by then; the
+window grows as sessions run).
+
+| kind | episodes | median calls after the wake | share of wakes followed by work |
+|---|---|---|---|
+| CLEAR | 118 | 7 | 57% |
+| HUSSAIN | 56 | 12.5 | 70% |
+| NEXT | 74 | 10 | 69% |
+| NONE | 163 | 7 | 61% |
+| PEER | 184 | 6 | 54% |
+
+**What it shows, and it is a limit: the record cannot price a blind wake.**
+Work follows 54% to 70% of wakes whatever the session said it was waiting for.
+That is because today's wakes are not blind. They are messages that carry
+something: a ruling, a hand, a release. A timer's wake would carry nothing.
+What a session does when woken with nothing new is not on any record we hold.
+
+### Step 1b.1 (W1) DECLARE
+
+- *Break: nothing shows a session would declare truly.* The only evidence is
+  step 1.3's sample of the prose: the first patterns called 5 episodes NEXT and
+  4 were waits for a clear. A session's own last words and its real state
+  disagreed in the pattern's reading four times in five. A declared field is
+  not prose, and a session asked to choose one of five words may do better.
+  That is grade E: unmeasured, and step 4 must carry a misdeclaration rate.
+- *Break: a declaration goes stale.* A session that declared WAITING on Hussain
+  and is then ruled for stays WAITING until something tells it. Step 2.3's
+  sources read a state as known only while it is fresh.
+- *Break: one more thing every session must do at every turn's end,* enforced
+  by nothing unless the Stop hook refuses a turn that ends undeclared.
+
+### Step 1b.2 (W2) NO STOP WHILE RUNNABLE
+
+- *The most it can take back:* NEXT's 184 hours in 6.69 days, about 27
+  session-hours a day, at about USD 0.20 a re-prompt (step 2.2, warm cache),
+  if the declarations are true.
+- *Break: a wrong RUNNABLE loops.* A session that declares RUNNABLE while it in
+  fact waits on a clear or a ruling is sent back K times and stops K times.
+  On step 1.3's sample that is most of what the prose called NEXT. The cap K
+  bounds the cost at K re-prompts an episode.
+- *Break: the mechanism is half documented.* `research/R-F151-hook-upkeep.md`
+  names *"a synchronous Stop hook that blocks the turn"* by exit code 2 as a
+  thing Claude Code does, and dropped it for another purpose. Whether an
+  `asyncRewake` hook runs on Stop is recorded as undocumented in the ledger
+  (addendum 1135's LEFTOVERS) and has no confirmation on record. The vendor's
+  page was not re-read today.
+- *Break: under CL-692 a RUNNABLE session whose next step is a NEW cluster
+  cannot start it.* Its claim is refused until it is cleared. So "next step
+  known" must mean a step inside the same cluster.
+
+### Step 1b.3 (W3) EVENTS TO THE DECLARED WAITER
+
+- *The most it can take back:* 119 hours, the part of PEER idle beyond 15
+  minutes of each episode. PEER's median is already 11 minutes.
+- *One emitter already has its list.* The claims board records who waits on
+  whom: today it read *"WAITING A14 F245-AUTHORITY-LADDER-NEVER-STEPS on
+  A1/F242-REGISTER-ORDER-STARTABLE-BLOCKER"*. A release knows its waiters.
+- *Break, measured today on this session's own claims:* a waiting claim does
+  not convert when its holder releases. After A1 released, the board still
+  read WAITING on A1, and it took a new claim to convert it. So an event
+  wake for a claim must make the waiter claim again, not only tell it.
+- *Break: events are missed* (step 2.3, ZooKeeper's own guide). An
+  events-only design has no way back from a lost message.
+- *Break: a ruling recorded and a close finished already reach the assistant,*
+  which relays them. The event exists; what is slow is the relay when the
+  assistant is asleep, which is (W4)'s ground, not (W3)'s.
+
+### Step 1b.4 (W4) A SLOW TIMER BEHIND
+
+- *The most it can take back, by N* (step 1.4's table): at 4 hours, 109 NEXT
+  hours and 74 PEER hours in 6.69 days, on 40 wakes; at 1 hour, 145 and 98, on
+  160 wakes.
+- *Its price* (step 2.4): 6 wakes a day at 4 hours, about USD 13 a day at
+  A10's figure; 24 a day at 1 hour, about USD 50. Each session it then messages
+  after hours of idle pays its own cold wake, about USD 2.4.
+- *Break: it is only as good as (W1).* Without declared states it is option
+  (a) as handed, wrong five times in six (break a1).
+- *Break: it changes what CL-692 ruled may wake the assistant.* That ruling
+  names finished closes and refusals. A timer is a third cause, and it is his
+  to add.
+- *Break: at night it finds mostly sessions it must not wake.* 387 of the
+  night's 699 idle hours are CLEAR or HUSSAIN (step 1.2).
+
+### Step 1b.5 (L1) and (L2), as they bear on this row
+
+- *(L1) the switch to record-only* ends the clear wait by ruling, at once and
+  for free in typed acts. *Break:* contexts then grow across clusters, and
+  every call's price grows with the context (step 2.2: 99.5% of a call's
+  context is re-read each call). R-CLEAR-PER-CLUSTER measured why the rule
+  was wanted; this note does not re-open it.
+- *(L2) the launcher* was deferred pending exactly the measurement step 1
+  made. *Break:* it is unbuilt, its own note says *"No launch was performed"*
+  and that its saving was *"a priori, grade E"*, and it needs six decisions of
+  his (its section 8). It is a programme, not a wake.
+- *What they are worth:* 442 hours in 6.69 days, 243 of them at night. That
+  is 2.4 times everything (W2) could take back.
