@@ -111445,3 +111445,10 @@ RULINGS: none outstanding. The build follows Hussain's direction (ledger 0766b79
 FILES. `adaptive_apex/governance/provisional_build.py` (new), `adaptive_apex/governance/fold_claims.py`, `adaptive_apex/governance/dispatcher.py`, `tools/fold_claim.py`, `tools/dispatch.py`, `tools/close_queue.py`, `tests/test_f247_claim_route.py` (new), `tests/test_cl692_clear_rule.py`, `tests/test_cl639_cl640_claims.py`, `research/R-F247-claim-ruling-check.md`, `scripts/mc_f247_wait_reserves.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-947 door lines), vault `05-build/open-items.md` (799b912), `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none.
+
+*Dated note, 2026-11-20 (session A4, F247): two refused acts of this session, explained.*
+
+REFUSAL EXPLAINED: 204ca058a312-0
+REFUSAL EXPLAINED: 36d64bfc9bf6-0
+
+Both are R-LAW-2 `write_before_read` refusals of an inline script of mine that opened the vault working copy for writing with the read inside the same expression (`open(p,"wb").write(fix(open(p,"rb").read()))`): 204ca058a312-0 on 2026-11-16 (F104), 36d64bfc9bf6-0 today, writing F247's Status cells. Each was refused before anything was written, so no bytes were lost. Today's write was redone through `adaptive_apex/runtime/durable_replace.py` (`read_shared_bytes` into a variable, then `write_bytes`), and the cells landed at vault 980952e. The hook was right both times; the step skipped was reading the memory note "Build bytes before open" before writing a shared file.
