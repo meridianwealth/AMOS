@@ -126,6 +126,21 @@ def live_open_rows() -> set:
     return _tools_module("fold_clusters").open_rows()
 
 
+def register_copy_notes() -> Tuple[Dict[str, str], str]:
+    """F238 / CL-890: ({bare fault id: the line naming its disagreement}, why the committed register could not
+    be read or ""). `fold_clusters.register_copies`: the register in the vault working copy AND at the vault's
+    HEAD. Checks R and B read the working copy (`live_open_rows`), so a cell there that the commit contradicts
+    decided a close with nothing said: on 2026-11-19 F29's close read 'BAD R open row(s) [CL-292]' on a month-old
+    residue, and an uncommitted FIXED cell would pass R the same silent way. A disputed row is not proven
+    finished, so `verify` counts it open and R names both readings. Never raises: an unreadable committed copy
+    is returned as the second value and R says the agreement is unverified."""
+    try:
+        copies = _tools_module("fold_clusters").register_copies()
+    except Exception as exc:                                    # noqa: BLE001 - named, never read as agreement
+        return {}, f"the register's two copies ({type(exc).__name__}: {exc})"
+    return {d.row: d.line(copies.commit) for d in copies.disagreements}, copies.unread
+
+
 def noted_rows(cluster: str, live: set, repo=None) -> set:
     """F140 / CL-676 (RULED 1493bd2b: "the close runner folds a PASSED cluster"): the open rows of `live` that the
     cluster's committed fold note disposes, with no refusal, and whose register Status cell no longer reads OPEN.
@@ -750,7 +765,8 @@ def _row_home(row: str, state, clusters) -> Tuple[Optional[str], Optional[dict]]
 
 
 def check_rows(c, a, live: set, clusters: Dict[str, object],
-               state: Optional[Dict[str, list]] = None) -> Tuple[bool, str]:
+               state: Optional[Dict[str, list]] = None, *, copy_notes: Optional[Dict[str, str]] = None,
+               copies_unread: str = "") -> Tuple[bool, str]:
     """Check R: every row of the cluster (the board's) and of its current
     assignment (`all_rows`, after any `row_moved`) is folded. A failing row is
     named with what the record says of it (CL-388):
@@ -762,16 +778,25 @@ def check_rows(c, a, live: set, clusters: Dict[str, object],
         holds it and no move here is recorded - the same disagreement read
         from the other end (found by the Monte Carlo: a mistaken board edit
         left the receiving cluster unclosable with nothing said).
-    None is a pass."""
+    None is a pass.
+
+    F238 / CL-890: `copy_notes` (`register_copy_notes`) names a failing row the register's two copies read
+    differently, with both readings, so a stale working-copy cell is no longer indistinguishable from an
+    unfolded row; `copies_unread` is said on a pass and on a fail when the committed copy could not be read."""
     board = [str(r).replace("CL-", "") for r in getattr(c, "rows", ())]
     mine = {str(r).replace("CL-", "") for r in a.all_rows}
     rows = board + sorted(mine)
     unfolded = sorted({r for r in rows if r in live}, key=lambda s: int(s) if s.isdigit() else 0)
+    unverified = (f" (UNVERIFIED against the committed register: {copies_unread})" if copies_unread else "")
     if not unfolded:
-        return True, "every row folded"
+        return True, "every row folded" + unverified
     key = getattr(c, "key", None) or a.cluster
     notes = []
     for r in unfolded:
+        if r in (copy_notes or {}):
+            notes.append(f"{copy_notes[r]}: the register's two copies disagree (R4(a)), so the row is not "
+                         f"proven finished - commit the working-copy cell through tools/safe_commit.py, or "
+                         f"restore that one row to the committed bytes")
         mv = (getattr(a, "moved_out", None) or {}).get(r)
         elsewhere = sorted(k for k, cc in (clusters or {}).items() if k != key
                            and r in {str(x).replace("CL-", "") for x in getattr(cc, "rows", ())})
@@ -794,7 +819,7 @@ def check_rows(c, a, live: set, clusters: Dict[str, object],
                              f"py -3.14 tools/assignments.py move {holders[0]} --row CL-{r} "
                              f"--to {key} --by <who> --why <the ruling>; if not, correct the board")
     return False, (f"open row(s) {['CL-' + r for r in unfolded]}"
-                   + (" - " + "; ".join(notes) if notes else ""))
+                   + (" - " + "; ".join(notes) if notes else "") + unverified)
 
 
 def excuse_anchor(nid: str, state) -> Optional[dict]:
@@ -2059,7 +2084,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
-           gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None) -> dict:
+           gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None,
+           copies_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
 
@@ -2079,8 +2105,13 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         out["missing"] = [f"no cluster {cluster!r} on the board"]
         return out
     live = open_rows if open_rows is not None else live_open_rows()
+    copy_notes: Dict[str, str] = {}
+    copies_unread = ""
     if open_rows is None:                                       # CL-676: a committed fold note's rows count folded
         live = set(live) - noted_rows(cluster, set(live), repo)
+        # F238 / CL-890: after the note's subtraction, so a disputed row stays open whatever its working cell says
+        copy_notes, copies_unread = (copies_f or register_copy_notes)()
+        live |= set(copy_notes)
     if done is None:
         done = {k for k, cc in clusters.items() if cc.rows and all(r not in live for r in cc.rows)}
     legs: dict = {}
@@ -2104,7 +2135,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     else:
         _proof_default = False
 
-    checks["R"] = check_rows(c, a, live, clusters, state)
+    checks["R"] = check_rows(c, a, live, clusters, state, copy_notes=copy_notes, copies_unread=copies_unread)
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
     records = handoff_rows if handoff_rows is not None else AS.handoffs(root)

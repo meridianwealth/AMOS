@@ -399,7 +399,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None,
               deferred: Optional[Dict[str, List[str]]] = None, trading=None,
               researched: Optional[Dict[str, List[str]]] = None,
-              pooled: Optional[Dict[str, str]] = None) -> Pick:
+              pooled: Optional[Dict[str, str]] = None,
+              disputed: Optional[Dict[str, List[str]]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -436,6 +437,11 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     cluster is offered (research only, the build-order hold) BEFORE any ruling-blocked cluster: it builds the moment
     the ALONE hand closes, where a ruling-blocked one stops at station 3; and its why names the ALONE cluster.
 
+    DISPUTED (F238 / CL-890): a cluster in `disputed` (key -> one line per row, `RegisterCopies.by_cluster`) holds
+    a fault row that reads one way in the vault working copy and another at the vault's HEAD. It is skipped, for
+    build and for research, and never named OUTSIDE: which copy is right cannot be read from the bytes, and a hand
+    is a session's whole window. It comes back the moment the two copies agree.
+
     OUTSIDE (CL-751): every READY cluster outside the batch, not held, not finished, is named on `Pick.outside`
     in build order, and in the why when nothing is handed. Named, never handed (R-CL658-1, ratified).
 
@@ -453,10 +459,11 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     deferred = dict(deferred or {})
     researched = dict(researched or {})
     pooled = dict(pooled or {})
+    disputed = dict(disputed or {})
     in_batch = set(batch.clusters)
     outside = [k for w in waves for k in w
                if k not in in_batch and k not in held and k not in finished and k not in deferred
-               and k not in blocked and k not in pooled]
+               and k not in blocked and k not in pooled and k not in disputed]
     gate = {} if tiers is None else dict(gate if gate is not None else {3: (1, 2)})
     tiers = tiers or {}
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
@@ -475,6 +482,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                                     if key in held else "")))
         elif key in held:
             skipped.append((key, f"OPEN to {held[key]}"))
+        elif key in disputed:
+            skipped.append((key, f"{DISPUTED} ({'; '.join(disputed[key])}): not handed until they agree"))
         elif key in deferred:
             skipped.append((key, f"DEFERRED to an occasion by his ruling ({', '.join(deferred[key])}): "
                                  "neither built nor researched until he takes it up again"))
@@ -765,6 +774,23 @@ class Reading:
     #: exists (or it could not be read, then named in `unread`); `trading_note` says which.
     trading: Optional[object] = None
     trading_note: str = ""
+    #: F238 / CL-890: one line per fault row the register's two copies read differently (`copies_view`), every
+    #: row and not the batch's alone, so a stale cell anywhere is named at every dispatch.
+    disputes: List[str] = field(default_factory=list)
+
+
+#: F238 / CL-890: the words a disputed cluster's skip and the dispatch's own lines carry.
+DISPUTED = "the register's two copies disagree"
+
+
+def copies_view(fc):
+    """F238 / CL-890: `fold_clusters.register_copies()`, the register read in the working copy AND at the vault's
+    HEAD. A seam, as `waves_view` is: a test plants its own. The dispatcher reads open rows from the working copy
+    (F100 / CL-342: the door writes there first), and a cell left there by an old edit handed F29 out as live work
+    on 2026-11-19 with nothing saying the committed register read FIXED. The bytes cannot say which copy is right
+    (a residue and an edit about to be committed are the same bytes), so the dispatcher does not choose: it hands
+    no cluster holding a disputed row, and names every disputed row."""
+    return fc.register_copies()
 
 
 def waves_view(fc, live_rows=None):
@@ -832,9 +858,23 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Read
         unread.append(f"the close queue ({type(exc).__name__}: {exc})")
     free, why = freedom(session, state, jobs)
     batch = current_batch(read_rows(batch_path(live)))
+    disputes: List[str] = []
+    disputed: Dict[str, List[str]] = {}
     with fc.one_read():
         live_rows = fc.open_rows()
         finished = fc.done_keys()
+        try:                                                        # F238 / CL-890
+            copies = copies_view(fc)
+            if copies.unread:
+                unread.append(f"{copies.unread}: whether the working copy agrees with it is UNVERIFIED")
+            else:
+                # a row open in EITHER copy keeps its cluster unfinished, and the cluster is then skipped by name
+                live_rows = set(live_rows) | set(copies.open_committed or ())
+                disputes = copies.lines()
+                disputed = copies.by_cluster(fc.CLUSTERS)
+                finished = set(finished) - set(disputed)
+        except Exception as exc:          # noqa: BLE001 - named in `unread`; the reading is then the working copy's
+            unread.append(f"the register's two copies ({type(exc).__name__}: {exc}): agreement UNVERIFIED")
         B, blocked, err = waves_view(fc, live_rows)
         if err is not None:
             unread.append(f"the rulings sitting ({type(err).__name__}: {err}): readiness UNVERIFIED")
@@ -882,8 +922,10 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None) -> Read
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
-                     deferred=deferred, trading=trading, researched=researched, pooled=pooled)
-    out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note)
+                     deferred=deferred, trading=trading, researched=researched, pooled=pooled,
+                     disputed=disputed)
+    out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note,
+                  disputes=disputes)
     if pick.cluster:
         c = table[pick.cluster]
         out.rows = [f"CL-{r}" for r in fc.open_in(c, live_rows)]
@@ -1042,7 +1084,7 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
         with hand_lock(live, timeout):
             r = (read(session, live=live, assign_root=assign_root) if read is not None else
                  read_world(session, live=live, assign_root=assign_root, notes=notes))
-            unread = [f"COULD NOT READ: {u}" for u in r.unread]
+            unread = [f"COULD NOT READ: {u}" for u in r.unread] + dispute_lines(r)
             if not r.free:
                 return unread + [f"NEXT: no new cluster - {r.free_why}"]
             if r.batch is None or not r.pick.cluster:
@@ -1058,6 +1100,14 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
         + (f" ({hold_words(pick)})" if pick.research_only else "")
         + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER",
         REPORT_HAND]
+
+
+def dispute_lines(r) -> List[str]:
+    """F238 / CL-890: one line per disputed row, with what settles it. `getattr`: a test's stand-in reading
+    carries no `disputes`."""
+    return [f"REGISTER COPIES DISAGREE: {d}. Whichever is right, make them agree: commit the working-copy cell "
+            "through tools/safe_commit.py, or restore that one row to the committed bytes; until then its cluster "
+            "is not handed and its close reads the row open" for d in (getattr(r, "disputes", None) or [])]
 
 
 def render(r: Reading) -> List[str]:
@@ -1092,4 +1142,5 @@ def render(r: Reading) -> List[str]:
         out.append(f"READY OUTSIDE THE BATCH, never handed (R-CL658-1, ratified): {', '.join(r.pick.outside)}")
     for u in r.unread:
         out.append(f"COULD NOT READ: {u}")
+    out.extend(dispute_lines(r))
     return out

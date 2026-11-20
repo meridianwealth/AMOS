@@ -2618,6 +2618,148 @@ def open_rows(index=None) -> set:
             and (i.local not in CL_DISPOSITION or status_reads_open(i))}
 
 
+#: **CL-890 (F238).** What a fault row reads in ONE copy of the register.
+COPY_OPEN, COPY_NOT_OPEN, COPY_ABSENT = "OPEN", "not open", "absent"
+
+
+@dataclass(frozen=True)
+class CopyDisagreement:
+    """One fault row the register's two copies read differently (CL-890)."""
+    row: str            # the bare id, "292"
+    working: str        # COPY_OPEN, COPY_NOT_OPEN or COPY_ABSENT in the vault working copy
+    committed: str      # the same, at the vault commit `RegisterCopies.commit`
+
+    def line(self, commit: str = "") -> str:
+        at = f"vault HEAD {commit[:7]}" if commit else "the committed register"
+        return (f"CL-{self.row} reads {self.working} in the vault working copy and "
+                f"{self.committed} at {at}")
+
+
+@dataclass(frozen=True)
+class RegisterCopies:
+    """The register read in BOTH copies, and every row they disagree on.
+
+    `unread` is non-empty when the committed copy could not be read; then
+    `open_committed` is None, `disagreements` is empty and NOTHING is proven
+    about agreement: a caller says so and never reads it as "they agree".
+    """
+    open_working: frozenset
+    open_committed: object = None           # frozenset, or None when unread
+    commit: str = ""
+    disagreements: tuple = ()
+    unread: str = ""
+
+    @property
+    def disputed(self) -> frozenset:
+        return frozenset(d.row for d in self.disagreements)
+
+    @property
+    def open_either(self) -> frozenset:
+        """Open in the working copy OR at the commit, by `open_rows`'s rule:
+        what keeps a cluster unfinished for the dispatcher."""
+        return frozenset(self.open_working) | frozenset(self.open_committed or ())
+
+    def lines(self) -> list:
+        return [d.line(self.commit) for d in self.disagreements]
+
+    def by_cluster(self, clusters=None) -> dict:
+        """cluster key -> the lines of the disputed rows it holds."""
+        out: dict = {}
+        for d in self.disagreements:
+            for c in (CLUSTERS if clusters is None else clusters):
+                if d.row in c.rows:
+                    out.setdefault(c.key, []).append(d.line(self.commit))
+        return out
+
+
+def _copy_states(index) -> dict:
+    """bare fault id -> COPY_OPEN / COPY_NOT_OPEN, for one copy's ACTIVE rows:
+    what its Status CELL reads (`status_reads_open`). `CL_DISPOSITION` is the
+    repo's and the same for both copies, so it is no part of a comparison: a
+    row with no disposition is open in both by `open_rows`, and its two cells
+    can still disagree, which is what the close's fold-note leg reads."""
+    return {i.local: (COPY_OPEN if status_reads_open(i) else COPY_NOT_OPEN)
+            for i in index.issuances if i.prefix == "CL" and i.is_active}
+
+
+def _open_by_rule(states: dict, disposition=None) -> frozenset:
+    """`open_rows`'s own rule over one copy's cell readings: no disposition,
+    OR a cell reading OPEN. One rule, so the two cannot be two filters."""
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION
+    disp = CL_DISPOSITION if disposition is None else disposition
+    return frozenset(k for k, v in states.items() if k not in disp or v == COPY_OPEN)
+
+
+def vault_head_index(vault=None, rev: str = "HEAD"):
+    """(commit, Index) of the register AS COMMITTED at the vault's `rev`.
+
+    Raises when the vault is no git repository, the rev does not resolve or a
+    register is absent at it; never an empty read (the CL-335 rule)."""
+    import subprocess
+    from adaptive_apex.governance import git_env, id_registry
+    root = vault or id_registry.DEFAULT_VAULT
+    r = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", f"{rev}^{{commit}}"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=git_env.scrubbed())
+    if r.returncode != 0 or not r.stdout.strip():
+        raise RuntimeError(f"vault {rev} does not resolve in {root}: {r.stderr.strip()[:160]}")
+    commit = r.stdout.strip()
+    return commit, id_registry.build_index_at(vault, commit)
+
+
+def register_copies(index=None, committed=None, *, commit: str = "", vault=None,
+                    disposition=None) -> RegisterCopies:
+    """Read the register's fault rows in BOTH copies and name every row whose
+    reading differs (**CL-890, F238**).
+
+    THE GAP. `open_rows` reads one copy: the vault WORKING COPY, where every
+    session's door and cell edits land before their commit (F100 / CL-342,
+    addendum 845). A cell left there by an old edit or a crash-recovery
+    restore reads as the register to every reader. On 2026-11-19 CL-292 read
+    OPEN there against FIXED at vault HEAD 2d8a7a8, a month after its fix: the
+    dispatcher handed F29 to a free session as live work, the close's R and B
+    read it unfolded, and no reader said the two copies disagreed. Two owners
+    of one cell disagreeing IS the finding (R4 clause a).
+
+    WHAT THIS ANSWERS. Per ACTIVE fault row, what its Status cell reads in
+    each copy (`status_reads_open`): OPEN, not open, or absent. A row whose two
+    readings differ is a `CopyDisagreement`. It does NOT say which copy is
+    right, because the bytes cannot: a stale residue and an edit a session is
+    about to commit are the same bytes. So each caller takes the reading that
+    is safe FOR IT and prints the line:
+      * the dispatcher hands no cluster holding a disputed row;
+      * the close counts a disputed row open, whichever copy says what.
+    Only the READING is compared, not the cell's bytes: on 2026-11-20 eighteen
+    register lines differed between the copies (row order, other cells) with
+    every Status reading equal, and a byte comparison would cry on each.
+
+    `index` is the working copy's (default: this view's, `one_read`);
+    `committed` is an Index to compare with (a test's, a simulation's), else
+    the vault's HEAD is read through git. A committed copy that cannot be
+    read is returned as `unread`, named, and nothing is compared: on a
+    machine with no vault repository the readers keep today's reading and say
+    it is unverified. Determinism: no clock; the inputs are the working
+    copy's bytes and git objects.
+    """
+    working = _copy_states(_index(index))
+    open_w = _open_by_rule(working, disposition)
+    if committed is None:
+        try:
+            commit, committed = vault_head_index(vault)
+        except Exception as exc:          # noqa: BLE001 - returned and named, never read as agreement
+            return RegisterCopies(open_w, None, "", (),
+                                  f"the committed register ({type(exc).__name__}: {str(exc)[:200]})")
+    head = _copy_states(committed)
+    open_h = _open_by_rule(head, disposition)
+    out = []
+    for row in sorted(set(working) | set(head),
+                      key=lambda s: (not s.isdigit(), int(s) if s.isdigit() else 0, s)):
+        w, h = working.get(row, COPY_ABSENT), head.get(row, COPY_ABSENT)
+        if w != h:
+            out.append(CopyDisagreement(row, w, h))
+    return RegisterCopies(open_w, open_h, commit, tuple(out), "")
+
+
 #: **CL-771 (F202).** Registers whose rows are finished work, never open work.
 RETIRED_REGISTERS = ("retired-items.md",)
 
