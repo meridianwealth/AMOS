@@ -10,8 +10,6 @@ methods and then i will be looking at them once done"*. R-F94-1 was DEFERRED on
 over-charge standing as built. The earlier research is A9's
 `research/R-F94-roll-print-bounce.md` (70e001ad); it is read, not repeated.
 
-**Four-step: step 3 of 4**
-
 ## The question
 
 `adaptive_apex/research/cell_cost.py` `derive_non_us_equity` charges *"THIN_ROLL
@@ -409,3 +407,75 @@ fails M1 at s = 30 and 87, as the RED plant states.
 (a probe in session decides that, not a simulation); a quote whose dispersion
 differs from the chosen 0.3; error that is serially correlated rather than
 iid; cells whose gross depends on the series.
+
+## 5. Step 4 — results, against the pre-registration 7367afdf
+
+**The run.**
+* Pre-registration: **7367afdf**.
+* Gate: `scripts/mc_r_f94_1_witness.py`, committed alone at **f25b802b**, run
+  once, unchanged, exit 0.
+* Seeds: fixed 94, 1094 and 20261120, fresh **71503**. Each world's draws use
+  seed × 1000 + the world's index (the gate's docstring states it; the
+  pre-registration did not).
+* Output kept in full in the session scratchpad (`f94/gate_out.txt`); the
+  figures below are copied from it.
+
+**The plants.** RED: B fails M1 at s = 30 and 87 in every world-seed (FP
+0.2025–0.4930); the planted G (median of one sample at s × 0.5) fails M1 at
+s = 87. GREEN: G meets M1 at s = 87, e = 0, w = 1 on every seed (FP 0.0000 to
+0.0005). The plants behave.
+
+**The criteria, for G.**
+* **M2 HOLDS** in all 12 judged world-seeds (w = 1, e = 43.2, s ≤ 30): FK(G)
+  0.0095–0.0670 against FK(C) 0.2620–0.4740; the largest ratio FK(G) / FK(C)
+  is 0.23 (s = 30, seed 94: 0.0650 / 0.2815), against the bar of 0.5.
+* **M3 HOLDS**: with no witness G's charge equals C's on every series.
+* **M1 FAILS in 3 of 64 world-seeds**: s = 5, e = 0, w = 0 on seeds 1094
+  (FP 0.0240), 20261120 (0.0245) and the fresh 71503 (0.0230); 94 reads
+  0.0160. In every one, **C's FP is the same figure**, as M3 requires: these
+  are the worlds where the series is a clean transaction price, Roll at a
+  5 bps spread is often not identified, and the as-built FEES_OR_CONSTANT
+  case charges max(10.00, 11.02) = 11.02 against a true 15.00. Where a witness
+  exists (w = 1) G's FP at s = 5, e = 0 is 0.0000–0.0005 against C's
+  0.0175–0.0265: **G removes the very failure it shares with C when it has
+  no witness.** Everywhere else G's FP is at most 0.0015.
+
+**The prediction was wrong on M1.** It said G meets M1 everywhere; it missed
+that with no witness G IS C, and that C's constant case under-charges a clean
+5 bps series. Stated, not explained away.
+
+**The decision rule, read.** Its first clause (G meets M1–M3 everywhere) does
+not hold. Its second (G fails M1 where C MEETS it) does not fire: in every
+failing world-seed C fails identically. Its third (G fails M2) does not fire.
+**The pre-registration has no clause for a failure G shares identically with
+C; this reading is mine, not the pre-registration's:** G stands, with the
+three world-seeds named in the ask, and nothing is re-tuned. The reason: the
+rule's purpose was to stop a recommendation that is worse than the status
+quo, and G is nowhere worse than C on M1 (equal with no witness, lower with
+one) and cuts C's false kills to at most 0.23 of C's where the over-charge
+is the question, against a bar of 0.5.
+
+**The recommendation after the results: G**, unchanged from step 3.
+
+**A finding outside the question, named:** the as-built FEES_OR_CONSTANT case
+under-charges a genuine small spread on a clean series (FP 0.016–0.0245 at
+s = 5 in this world, grade E). It is the case's declared gap (*"the spread is
+UNMEASURED here (R4 (c))"*), measured here for the first time in this form;
+by R4 (c) the declaration bounds nothing. It is not CL-331's defect (an
+over-charge), and G's witness is also its cure where a quote exists. Carried
+as a LEFTOVERS line for the build, not built here.
+
+**Simulation leg:** scripts/mc_r_f94_1_witness.py
+
+**Agreement:** the three legs agree that Roll's figure on the two `.CO` series
+is not a spread (code: it charges ~100 bps; data: 9.8% and 8.7% of closes
+outside the official range; research: Copenhagen large caps quote roughly
+10–20 bps, and construction noise reads as bounce), and that only a quote
+can witness the real spread. They DISAGREE on the remedy's direction: the
+sources put the real spread far below the charge (an argument for B), while
+the simulation shows B passes 20–49% of cells the real cost would kill once
+the real spread exceeds the constant. G is the reconciliation: it keeps the
+conservative charge until a witness exists and builds the witness path, which
+costs nothing if IBKR serves the delayed Copenhagen quote free (unmeasured:
+the gateway was down) and needs only the entitlement (A, Hussain's money)
+if it does not.
