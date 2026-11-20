@@ -550,3 +550,29 @@ C2's failures at D >= 0.3 go into the ask. Nothing was re-tuned.
   k.
 * **Named, not an option:** the judge of the pass's date, the only exact
   route in the simulation. A new four-step if he wants it.
+
+**Simulation leg:** scripts/mc_cl814_2_attributable_pair.py
+
+**Agreement:** the legs agree on the main finding. A fail at the fill under
+today's judge does not by itself show addendum 665's case.
+* **The code leg** (the two-arm dry run on the live loop): 9 of the 11
+  as-built holds also fail at the decision close.
+* **The record leg:** the legacy rows' `g1_doors` and `effective_trials`
+  show a judge that has since gained a door and some 16,950 effective
+  trials.
+* **The research leg:** source 5's instrumentation threat, with source 3
+  and source 4's rising hurdle.
+* **The simulation:** P0's false holds run from 0.51 to 0.91 under drift.
+
+They DISAGREE on the remedy:
+* The research leg points to a same-session paired comparison (source 5).
+* The simulation shows that pairing on today's judge still misses 23% to
+  41% of the ruled cases once the judge has drifted. Only the judge of the
+  pass's date is exact there.
+* Source 4 argues that today's hurdle should simply apply, which is P0.
+* Source 6 argues against any flip rule, which addendum 665's own criterion
+  is.
+
+The real 12 sit where the legs disagree. S-BG-10696's effect is large in
+return and drawdown but absent in Sharpe, so a Sharpe-only reading (P2)
+would contradict the code leg.
