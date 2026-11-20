@@ -5,7 +5,7 @@ own, measured on our stores. No source is quoted here (step 2), no recommendatio
 nothing is pre-registered or simulated (step 4). Nothing is asked of Hussain by this commit. The earlier
 note is `research/R-CL803-maker-live-probe.md`; the build is 4b25b213; the record is ledger addendum 1372.*
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## The question
 
@@ -140,3 +140,68 @@ cancelled after 300 seconds; a post-only limit priced to match on arrival.
 - The distance of a far order, the timeout of the at-touch order, the backstop, and the pair are
   parameters that step 3 must fix with their basis.
 - O3 and O4 are not exclusive: O4's first orders are O3's fourth act repeated.
+
+---
+
+# STEP 2 — every source in full text, graded (added 2026-11-20, its own commit)
+
+*Read on 2026-11-20 by a research leg briefed for full text only. No recommendation is made here: that is
+step 3. Three limits apply to every row. Each quote was relayed by a fetch tool that returns at most about
+125 characters at a time, so a longer sentence was joined from pieces and must be re-read at its URL before
+it is pinned in a test. No PDF could be rendered, so every PDF-only source is NOT USED. Replication was
+verified for no source, so no row is graded above what was actually checked.*
+
+## Sources used
+
+| Grade | Source (all FULL TEXT) | What it says | Scope, and what it does not say |
+|---|---|---|---|
+| B | Kraken REST AddOrder, `oflags` (Kraken documents its own venue; it sells trading). docs.kraken.com/api/docs/rest-api/add-order | "`post` post-only order (available when ordertype = limit)" | Spot REST. SILENT on what a post-only order that would match returns, and on `post` with GTD |
+| B | Same page, `timeinforce` and `expiretm` | "GTD (good-'til-date), if specified, must coincide with a desired `expiretm`." and "`+<n>` = expire `<n>` seconds from now, minimum 5 seconds" | The 5-second minimum is stated for the relative form only |
+| B | Same page, `validate` | "If set to `true` the order will be validated only, it will not trade in the matching engine." | SILENT on which checks validation performs |
+| B | Kraken spot rate-limit guide. docs.kraken.com/api/docs/guides/spot-ratelimits | "Fixed count: this is always applied on receipt of the transaction (even if the transaction fails validation)." Cancel by the order's age: +8 under 5 s, +6 under 10 s, +5 under 15 s, +4 under 45 s, +2 under 90 s, +1 under 300 s. Threshold and decay: Starter 60 and 1 a second, Intermediate 125 and 2.34, Pro 180 and 3.75 | No column for an order older than 300 s: a zero charge there is an inference. SILENT on a GTD expiry's charge |
+| B | Kraken support article 360045239571, Note 5 | "Rejected post only orders are initially accepted but subsequently automatically cancelled, the placing does incur a 1 point penalty and the cancellation does incur an 8 point penalty (for a total of 9 points)." | The article's penalty chart is an image and was not read |
+| B | Kraken REST CancelOrder, Get Closed Orders, Query Orders Info | `count` "Number of orders cancelled"; `pending` "If true, orders are pending cancellation"; statuses pending, open, closed, canceled, expired; `reason` "Additional info on status (if any)" | No value of `reason` is listed anywhere. SILENT on a cancel of an order that has just filled |
+| B | Kraken REST CancelAllOrdersAfter | "...will start a countdown timer which will cancel *all* client orders when the timer expires." and "The recommended use is to make a call every 15 to 30 seconds, providing a timeout of 60 seconds." | Whole account, no per-order scope. SILENT on whether its cancels carry the age penalty |
+| B | Kraken Exchange Trading Rules. kraken.com/legal/exchangetradingrules | "A post-only order will not execute if the limit price matches against the buy or sell side of the order book immediately." "The order will be cancelled in this scenario." "If multiple Orders share the same price, priority is given to the earliest order received." | A rulebook: no status or reason string. Price-time priority, so a probe order's fill depends on the queue ahead, not on its size |
+| B | Kraken Pro fees page (GB) and Kraken's blog of 2026-07-09 | Tier 1: maker 0.40%, taker 0.80%. A separate schedule exists for FX, stablecoin-base and pegged-token pairs | Whether BTC/GBP is on the main schedule, or a discounted pair, was NOT established: the page came back truncated |
+| B | Kraken docs Quickstart, "Test in a UAT environment" | "Spot UAT is available on request — contact your Account Manager." "Once provisioned, it uses a separate base URL and isolated API keys but mirrors the full production trading stack." | A route that is neither a live order nor a replay. Whether this account has an Account Manager is not stated |
+| B | Albers, Cucuringu, Howison & Shestopaloff, "The Market Maker's Dilemma", arXiv 2502.18625v2 (a preprint; no interest of the authors was read) | Two live experiments with minimum-sized maker orders on Binance's BTC perpetual: 232,897 orders in one week of February 2024, and 172,800 orders, one each side every ten seconds, in August 2024. "Even with full L3 data, this method cannot guarantee that a fill is realizable in the real world..." Its footnote 6 concedes: "Such inferences may be possible with a reasonable degree of accuracy, but they are still open to error, in some cases due to factors such as latency." It treats latency as negligible | A derivative, not spot, not Kraken. Orders were cancelled when off the touch, not at a fixed timeout. It says NOTHING on dependence between orders seconds apart |
+| B | DeLise, "The Negative Drift of a Limit Order Fill", arXiv 2407.16527 (preprint) | A fill-against-every-market-order backtest filled 85% of orders against 60% for its baseline | The baseline is a vendor's real-time SIMULATOR by the paper's own words, not real fills. Treasury futures, one day |
+| B | Fabre & Ragel, arXiv 2307.04863v2 (preprint; one author's firm, SUN ZU Lab, not characterised) | "Using a first passage time method would certainly inflate the true fill probability." | Coinbase BTC-USD and ETH-USD, 2022: the one crypto SPOT source. It gives no number comparing replay with real fills |
+| B | Lokin & Yu, arXiv 2403.02572v2 (preprint) | Its model shows "a mild tendency to overestimate execution" | LMAX EUR/USD, a model against observed book orders |
+| A | Aquilina, Budish & O'Neill 2022, QJE 137(1), sections I, II and IV.A (peer-reviewed; replication not checked; about half the body read) | "...messages that inform a participant that their request to trade or their request to cancel was not successful—such messages would not leave any empirical trace in traditional limit order book data." | LSE equities, 2015, microsecond races between fast firms. It supports break 13 of step 1. It says nothing on how often a retail cancel loses |
+| B | NIST/SEMATECH e-Handbook, 7.2.4.1 (a US government handbook; sells nothing) | "If the number of failures is very small or if the sample size N is very small, symmetrical confidence limits that are approximated using the normal distribution may not be accurate enough for some applications." It names the Wilson method and an exact binomial method | Its statement of what Brown, Cai and DasGupta recommend is second-hand |
+| B | McGrath & Burke, arXiv 2109.02516 (preprint) | "Despite its widespread use, the Wald interval is known to produce inadequate coverage when p is near 0 or 1, and/or the sample size, n, is small." "...quite large sample sizes are required to accurately estimate rare-event probabilities." | Independent trials assumed throughout |
+| B | hftbacktest documentation, "Order Fill" (an open-source simulator documenting itself). **Argues for real orders.** | "In the end, you must test it in a live market with real market participants and adjust your backtesting based on the discrepancies..." Of its back-of-queue rule: "the most conservative model in terms of the chance of fill in the queue" | No measurement behind the sentence |
+| B | Albers et al., footnote 13. **Argues against reading a tiny order as real execution.** | "One might reasonably expect results to deteriorate with larger order sizes..." | About post-fill return and size. It does not say a minimum-size order's FILL is unrepresentative |
+| E | The status and `reason` of a post-only order that would match; `post` with GTD; the charge on a GTD expiry, on a dead-man cancel and on a cancel after 300 s; CancelOrder for an order that just filled; BTC/GBP's fee schedule; dependence between at-touch orders seconds apart | no full text read answers any of them |
+
+## NOT USED (not read in full text; nothing above relies on them)
+
+Lo, MacKinlay & Zhang 2002 (the working paper is a scanned image; the author's page carries the abstract
+only). Handa & Schwartz 1996 (paywalled; PDF only). Cho & Nelling 2000. Hasbrouck & Saar 2009. Albers et
+al. 2025, "The good, the bad, and latency" (PDF, and the publisher returned 403). Brown, Cai & DasGupta
+2001 (three addresses returned nothing). Agresti & Coull 1998. Hanley & Lippman-Hand 1983, Eypasch et al.
+1995, Jovanovic & Levy 1997 and Quigley & Revie on the zero-numerator bound. Perold 1988. Moallemi & Yuan.
+The hftbacktest discussion and the ccxt issues of the earlier note were not re-read and are not carried.
+
+**What this does to `research/R-CL803-maker-live-probe.md`.** Five of its six grade-A literature rows were
+read at abstract depth and are NOT USED from here on: Lo, MacKinlay & Zhang; Handa & Schwartz; Cho &
+Nelling; Hasbrouck & Saar; and the Albers latency paper. No sentence of this note rests on them. The
+argument that a transactions-built replay is a poor proxy now rests on Albers et al.'s own words, on Fabre
+& Ragel and on DeLise, all grade B. Its Albers row gave one experiment; the full text has two.
+
+## What step 2 changes in step 1
+
+1. **A sixth option appeared, and it has not been broken.** Kraken's own Quickstart offers a Spot test
+   environment on request. By the four steps an option that appears after step 1 goes back to step 1 in
+   its own commit, so O6 is owed its break on our stores before step 3.
+2. **Step 1's order counts for a rate used the normal approximation**, and the two full-text sources read
+   on it say it is inadequate at small n and at a proportion near zero. The counts of 19 to 196 are to be
+   recomputed by the Wilson or the exact method in the same return to step 1.
+3. **The zero-event bound 1 − 0.05^(1/n) stands as derived** from (1 − p)^n = 0.05. No full-text source
+   for the 3/n rule was reachable, and the note does not use that rule.
+4. **Break 9 of step 1, dependence, is not answered by the literature.** The one live study places an
+   order every ten seconds and is silent on it.
+5. **Two things the far acts rested on are unstated by the venue:** the charge for a cancel after 300
+   seconds, and whether a dead-man cancel is charged by age.
