@@ -110661,3 +110661,32 @@ FILES.
 - tests/test_cl917_reused_symbols.py (new); tests/test_cl858_breadth_pit_feed.py (one function, by identity); all in 46d176fb
 - vault 05-build/open-items.md: CL-917's Needs-a-ruling and Status cells (50f24904)
 - MILESTONE_LEDGER.md (this addendum)
+
+## Addendum 1397 — F250 / CL-926 parts (1), (2) and (4) BUILT at af8ab8af, as Hussain ruled (R) (ledger 199f1283): every turn ends with a declared state, a RUNNABLE session is sent back to its own next step at most twice, and a claim's release tells the sessions waiting on it; the two hooks are built and NOT WIRED (session A15, worktree wt-A15, 2026-11-20)
+
+Session A15, worktree wt-A15. Handed by amos-assistant on Hussain's ruling (R) of R-CL926-1. Research: A14's `research/R-CL926-idle-session-wake.md` (addendum 1388), and section 1.8 of `research/R-CL926-3-midbuild-check.md` (addendum 1395), which settled by test the question the hand named.
+
+**The gap (R3).** Nothing woke a session between messages, and nothing recorded which kind of idle a session was in. So a waker could not tell a session with a next step of its own from one waiting on Hussain or on a clear, and "idle with a hand" was next-step-known for 17% of its hours (A14, break a1). A claim's release told nobody: a waiting claim did not convert until its waiter claimed again (A14, step 1b.3).
+
+**Built.**
+- `adaptive_apex/governance/session_state.py`. (1) A turn ends with one line, the last of its kind in the final message: `STATE: RUNNABLE <next step>`, `STATE: WAITING-HUSSAIN <ask id>`, `STATE: WAITING-EVENT <event>`, `STATE: WAITING-CLEAR` or `STATE: DONE`. The first three must name their step or wait, or the line reads as undeclared. Every end is a row of the session-states record. An undeclared end is refused once by the Stop hook's block, then let stop and recorded, so no session is held. (2) A RUNNABLE end is re-prompted at most `REPROMPT_CAP` = 2 times per prompt (chosen a priori in A14's step 3b). The count is the record's rows for the session id and the prompt id, which Claude Code keeps constant across a Stop-hook chain (measured on 2.1.329). A third RUNNABLE end is let stop, and a LOOP notice names the session to amos-assistant in the session-notices record.
+- `adaptive_apex/governance/fold_claims.py` `release`. (4) A release of an active holding posts a `claim_released` notice to every session the fold records as WAITING on it, asking it to claim again with the command spelled out, and names them in `told` on the release row. Telling never blocks a release: a failure is recorded as `told_error`. A ledger outside a live root tells nobody.
+- `tools/hooks/turn_state.py`, a Stop hook, the edge of (1) and (2). `tools/hooks/notice_wait.py`, an asyncRewake hook on SessionStart and Stop: one waiter per session, a 30 s poll, a 12 h deadline. It delivers a pending notice, records `delivered` and exits 2, which wakes the session (an asyncRewake Stop hook waking an idle session was measured on 2.1.329, addendum 1395). Both fail open.
+
+**What it does that the check does not require.** Every declaration is written to a record that part (3)'s reader will read. A malformed declaration is refused rather than guessed. A session is let go after one refusal rather than held. The re-prompt count lives in the record, not in a hook's memory, so a hook process that dies loses no count. A release names whom it told.
+
+**Row disposition, at amos-assistant's word.** Part (3) is logged through the door as its own row, **CL-940** (K00:design, F250, "Needs a ruling: YES - R-CL926-3"), and CL-926 is marked FIXED for parts (1), (2) and (4) with NOT WIRED stated in its cell. F250 is held, not closed, until R-CL926-3 is ruled and CL-940 built.
+
+**NOT WIRED.** The settings lines are Hussain's typed act. They were sent to amos-assistant word for word from `turn_state.HOOK_ENTRY`, `notice_wait.HOOK_ENTRY` and `notice_wait.HOOK_EVENTS`. **Part (3) is NOT built**; it is R-CL926-3, with him.
+
+**Proof.** The plants, `test_plant_an_undeclared_turn_end_is_refused`, `test_plant_a_runnable_turn_end_is_sent_back_to_its_step` and `test_plant_a_release_tells_the_session_waiting_on_it`, are RED on HEAD 27ace47f, where the mechanism is absent (ImportError). Their twins are GREEN. `tests/test_cl926_turn_state.py` and `tests/test_cl926_release_tells_waiters.py`: 23 collected, 23 passed.
+
+**Suite.** Focused: every test file naming `fold_claims`, `session_state`, `notice_wait` or `turn_state`, plus `tests/test_stop_hook_rearm.py` and `tests/test_hook_liveness.py`. 31 files, 722 collected, 722 passed, on af8ab8af's tree. The closure set from 27ace47f is 950 of 1,059 files, since `fold_claims` is widely imported, and is left to the close.
+
+RULINGS: none yet. Two PROVISIONALS, self-resolved under addendum 718 and with amos-assistant for Hussain's confirm, each with its break-test in the two test files:
+- P1: "every session" includes amos-assistant, so its turns declare too. The alternative is to exempt it (one constant).
+- P2: with `notice_wait` wired, a LOOP notice WAKES amos-assistant, a cause CL-692's ruling does not list. It is how the ruled "named to amos-assistant" is delivered. The alternative: the assistant reads loop notices at its next wake from another cause.
+FILES. `adaptive_apex/governance/session_state.py` (new), `adaptive_apex/governance/fold_claims.py` (`release`, `live_of_ledger`), `tools/hooks/turn_state.py` (new), `tools/hooks/notice_wait.py` (new), `tests/test_cl926_turn_state.py` (new), `tests/test_cl926_release_tells_waiters.py` (new), all at af8ab8af; `MILESTONE_LEDGER.md` (this addendum).
+LEFTOVERS: part (3), the mid-build check that wakes amos-assistant — `CL-940`
+LEFTOVERS: the two hooks are built and not wired — `LIMIT — the settings write is Hussain's typed act, lines sent to amos-assistant`
+LEFTOVERS: how truly sessions declare, and how often the cap is reached, are unmeasured until the hooks run — `LIMIT — read the session_states record after a week of wiring`
