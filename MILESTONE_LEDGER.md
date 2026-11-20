@@ -110841,6 +110841,15 @@ FILES. `adaptive_apex/health/ruled_behaviour.py` (new), `scripts/run_ruled_behav
 (the CL-925 and CL-934 door lines), `tools/fold_clusters.py`, `artifacts/ruled_behaviour/history.jsonl` (new), `research/R-CL920-ruled-behaviour-plants.md`,
 `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1399, 2026-11-20 (session A13) — the LEFTOVERS block of F246, and the two rows it needed.*
+LEFTOVERS: 19 binding rulings carry no assertion proof under a recorded plant (13 UNREACHED, 6 CRASHED), each a candidate for a reader — `CL-943`
+LEFTOVERS: nothing re-runs scripts/run_ruled_behaviour.py, so a recorded proof can only go stale — `CL-944`
+LEFTOVERS: engineering declares plants, each quoting its ruling; a kill is never called enforced; the lens stays in shadow until the detector gate adopts it — `RULING CL-920`
+LEFTOVERS: 21 NO_SITE and 7 NO_NODE rulings are not planted by this mechanism (a ruled figure, a register disposition, a location rule, or prose) — `LIMIT — by design: ruled figures are HC.arch.ruled_figures' (CL-92), and a ruling with no code or no test node has nothing to plant`
+LEFTOVERS: 35 binding rulings are cited by no test — `LIMIT — by design: ARCH.gaps reports them weekly and this receipt names them nightly; a citation is not what this build adds`
+LEFTOVERS: tests/test_f58_live_stores.py::test_safe_commit_untracks_a_live_store_and_keeps_the_file failed once in the focused run and passed alone — `LIMIT — measured: 1 of 1 on re-run; not in this build's code`
+The two rows were logged through the door into this cluster: vault rows bb66093e; their door lines land when the hub is next free.
+
 ## Addendum 1400 — F235 / CL-869 BUILT: every decision reader of the execution-delay record now derives it from the order journal at the moment it reads, so no reader can decide on a stale hand-run snapshot (session A12, worktree wt-A12; 2026-11-20)
 
 **The row (R3, with file and quote).** CL-869 (vault `05-build/open-items.md`): *"The execution-delay record that the creation judge, T2's (f) and T2's (g) read is refreshed by no loop: `scripts/measure_execution_delay.py` runs only by hand, so once orders reach the journal every reader keeps the last hand-run reading"*. The writer's own docstring: *"Writes `data/live/execution_delay.json` (the latest reading; the journal is the record) unless `--no-write`."* Handed as F235-EXECUTION-DELAY-REFRESH#1 by the dispatcher at A12's F234 close submit, batch B-8 (Hussain, 2026-11-20: "b-8 is approved").
