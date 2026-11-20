@@ -228,3 +228,34 @@ alarming on the name collision? Pre-registered here, before the lens is written:
 research with our measurement (declared links; name-matching wrong or silent on 5 of 7) agree on a declared,
 many-to-many, both-ways binding in shadow. They DISAGREE on nothing measured; the behaviour part is agreed
 to be a different object and stays open.
+
+## Build (2026-11-20, session A8; pre-registration 1d2f5434; claim at 03df9020)
+
+`adaptive_apex/health/ruled_figures.py` (new): `BINDINGS` (7 rulings, 10 figures, 11 sites), `check` (both
+directions), `unbound`, `receipt_from`, `ruled_figures_receipt`. Wired at step 6t-b of
+`scripts/run_health_checker.py`, registered in `detector_changes.CHANGES` (born in SHADOW: no unseen
+instance yet), named in `amos_health_checker_v10.yaml`'s closure section.
+
+**Result of the pre-registered plants (`tests/test_cl92_ruled_figures.py`, 25 nodes, 25 passed):**
+- D, the declared table: **11 of 11** site plants named, each by its own binding and no other; silent on
+  t1 (untouched), t2 (`series_clock.ALPHA` changed) and t3 (0.80 as 0.8, 10_000 as 10000). PASS.
+- Register direction: a superseded bound ruling, a re-ruled figure and a quote that is not the ruling's
+  words are each named; an unbound ruling that changes is silent. PASS.
+- N, name-matching, REPORTED and not graded: it sees 2 of the 11 plants (the two sites R-EST-10 and
+  R-EST-11 name) and raises a false hit on all 11 runs (the constants called ALPHA that are not KC4's).
+- Beyond the registration: a removed or renamed site reads SITE_MISSING (never agreeing), and the two sites
+  of R-REG-2 cannot drift apart silently.
+
+Live read, 2026-11-20, this tree: GREEN, *"11 of 11 bound sites hold their ruled figure, over 10 ruled
+figure(s) of 7 ruling(s); 39 in-force ruling(s) carry a number and have NO binding (reported, not graded)"*.
+The 39 is the coarse reader's count (it over-counts by design; the hand-read of 2026-11-19 found about
+seven real figures among 37).
+
+**Limits, stated.** N per cell is 1: the mechanism is proven on these eleven sites and on nothing unbound.
+The binding to R-COV-12's 0.10 binds a figure that ruling STATES; whether the criterion itself is ratified
+is disputed between owners and is logged as its own fault. Behaviour against a ruled section is not read.
+
+**Provisional R-CL92-1 (self-resolved; health-checker upgrades need no ruling, Hussain 2026-10-05):**
+engineering declares the bindings, each quoting the ruling's own words; the question stays in shadow until
+the detector gate adopts it. Break test: the plants above, and the name-matching arm's 2 of 11 with 11
+false hits.

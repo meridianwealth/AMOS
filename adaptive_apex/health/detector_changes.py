@@ -817,6 +817,34 @@ CHANGES: Tuple[Registered, ...] = (
                                     "instance yet — shadow until one is caught"),
         can_shadow=True),
     Registered(
+        _c("CL-92", "ruled figures against the code that carries them",
+           "I51 read code -> owner only, and only where the constant's own "
+           "comment cites the owner: a constant contradicting a ruling WITHOUT "
+           "citing it was seen by no lens (7 ruled figures at 11 sites, 9 of "
+           "them uncited; name-matching finds 2, finds 1 wrongly, misses 4)",
+           "HC.arch.ruled_figures: a declared binding from each ruled figure to "
+           "every site that carries it, read both ways: the ruling in force and "
+           "still saying the quoted words, each site holding the figure"),
+        ("HC.arch.ruled_figures",), (), 25,
+        (True, "tests/test_cl92_ruled_figures.py, pre-registered 1d2f5434: 11 "
+               "of 11 planted contradictions named, each by its own binding and "
+               "no other; a superseded ruling, a re-ruled figure and a quote "
+               "that is not the ruling's words each named"),
+        (True, "the same file: the untouched copy, a same-named constant that "
+               "is not the ruled one (series_clock ALPHA) and a value written "
+               "another way (0.80 as 0.8) all stay quiet; an unbound ruling "
+               "that changes stays quiet"),
+        (True, "one receipt a night naming ruling, site, held and ruled value; "
+               "GREEN on the live tree of 2026-11-20 (11 of 11 sites agree)"),
+        adjacent_by_hand=(True, "the cited direction (HC.arch.cited_values) is "
+                                "untouched and shares no code; a pair both "
+                                "lenses see is reported by each under its own "
+                                "question"),
+        prospective_by_hand=(False, "every plant was written with the lens: no "
+                                    "unseen instance yet — shadow until one is "
+                                    "caught"),
+        can_shadow=True),
+    Registered(
         _c("L14", "question discrimination evidence",
            "CL-20: the checker never asks whether a check has ever come out the "
            "other way; door half built (HC.door.tally), its OWN questions never "

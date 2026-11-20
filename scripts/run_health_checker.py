@@ -553,6 +553,14 @@ def main() -> int:
     receipts.append(cited_values_receipt(
         run_on, ".", shadow="HC.arch.cited_values" in in_shadow)[0])
 
+    # 6t-b. F20 / CL-92 (2026-11-20): the same drift read from the RULING. A
+    # declared binding from each ruled figure to every site that carries it,
+    # both ways: the ruling in force and still saying the quoted words, each
+    # site holding the figure. Born in shadow (no unseen instance yet).
+    from adaptive_apex.health.ruled_figures import ruled_figures_receipt
+    receipts.append(ruled_figures_receipt(
+        run_on, ".", shadow="HC.arch.ruled_figures" in in_shadow)[0])
+
     # 6v. F24 / CL-99 (2026-10-08): `series/provenance.py` gets its first
     # reader on the creation path. Is each cached series the series its own
     # record describes, and is any of them loaded PAST the prefix R-TB-4
