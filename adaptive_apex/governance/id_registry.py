@@ -3179,6 +3179,11 @@ CL_DISPOSITION: dict = {
     # live loop size and count in completed round trips over the development span, and the re-judges hand the judge
     # trips=None so it measures its own (84ef5d7c); the data gate prior is split to CL-937 (F254)
     "895": FOLDED_DONE,
+    # F21 (2026-11-20, A5, ledger addendum 1404 at 96c9d1fa; vault 7d4ae322): CL-865 the commit route's
+    # target decides its guards (session_binding.in_estate; an empty --repo refused), and CL-907 the
+    # landed-tree import check carries what a module reads and names what it cannot see (52442571)
+    "865": FOLDED_DONE,
+    "907": FOLDED_DONE,
 }
 
 
