@@ -1,0 +1,4 @@
+I5 HERMETIC: HOLDS — no write outside the world, no unmediated child, no untracked estate read, no reach for the network; tracked inputs read from the tree (named, versioned): artifacts/breadth_series_raw.csv, artifacts/etf_volume_raw.csv, artifacts/leader_prices_raw.csv, artifacts/onchain_series_raw.csv, config/family_conventions.yaml, config/family_fixes.json
+BASELINE  HEAD vs working tree: IDENTICAL  (228 calls, 40 ledgers compared)
+B3 DETERMINISM: digest 2b225a00b5483ff4 vs 2b225a00b5483ff4 -> STABLE
+GREEN: the extraction is a no-op on 228 recorded calls and 40 ledgers; 0 of 0 plants RAN and were caught

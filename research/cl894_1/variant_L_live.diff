@@ -1,0 +1,34 @@
+--- scripts/mc_loop_stage_noop.py	2026-11-20 12:40:41.072768900 +0000
++++ research/cl894_1/variant_L_live.py	2026-11-20 14:22:46.096467300 +0000
+@@ -565,7 +565,7 @@
+                     "min_capture_toll_multiple": 1.0,
+                     "max_trips_per_year": 400,
+                     "reask_min_new_bars": 21}), encoding="utf-8")
+-    plant_data_cache(root, seed)
++    _plant_live_snapshot_v(root)
+     return {"root": root, "seed": seed, "universe": universe}
+ 
+ 
+@@ -575,6 +575,22 @@
+ PLANT_OBSERVED_AT = f"{RUN_ON}T12:00:00+00:00"
+ 
+ 
++def _plant_live_snapshot_v(root):
++    # VARIANT L: the live tree's own files for the same symbols, copied byte for byte
++    import shutil
++    from adaptive_apex.research import regime_proposals as rpx
++    from scripts.regime_loop import PAIRS
++    live = pathlib.Path("C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache")
++    cache = root / "data" / "cache"
++    cache.mkdir(parents=True, exist_ok=True)
++    for inst in sorted(set(PAIRS.values())):
++        stem = rpx.vendor_symbol(inst).replace("/", "-").replace(".", "_") + "_daily"
++        for suffix in (".csv", ".provenance.json"):
++            f = live / (stem + suffix)
++            if f.exists():
++                shutil.copy2(f, cache / f.name)
++
++
+ def plant_data_cache(root: pathlib.Path, seed: int) -> List[str]:
+     """CL-894: the world's own `data/cache`, holding the series the loop reads
+     through the DATA LAYER rather than through its pinned `get_bars`.

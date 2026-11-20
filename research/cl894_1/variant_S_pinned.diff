@@ -1,0 +1,29 @@
+--- scripts/mc_loop_stage_noop.py	2026-11-20 12:40:41.072768900 +0000
++++ research/cl894_1/variant_S_pinned.py	2026-11-20 14:22:31.750924100 +0000
+@@ -565,7 +565,6 @@
+                     "min_capture_toll_multiple": 1.0,
+                     "max_trips_per_year": 400,
+                     "reask_min_new_bars": 21}), encoding="utf-8")
+-    plant_data_cache(root, seed)
+     return {"root": root, "seed": seed, "universe": universe}
+ 
+ 
+@@ -874,7 +873,9 @@
+     # through to the vendor, which the tripwire refuses and names.
+     from adaptive_apex.data_vendors import market_data as _md894
+     _cache_saved = _md894.CACHE
+-    _md894.CACHE = root / "data" / "cache"
++    import adaptive_apex.research.regime_proposals as _rpx_v
++    _sweep_saved_v = _rpx_v.sweep_once
++    _rpx_v.sweep_once = lambda *a, **k: {"pinned": True}   # VARIANT S: the stage pinned
+     _net_arm()
+     network: List[str] = []
+     # F118 / CL-551: a temporary folder the loop makes (pit_replay's) lands
+@@ -906,6 +907,7 @@
+         _af.refresh_due, _kref.refresh_due = _pinned
+         network = _net_disarm()
+         _md894.CACHE = _cache_saved
++        _rpx_v.sweep_once = _sweep_saved_v
+         _tempfile.tempdir, _tempfile._name_sequence = _tmp_saved
+         reads = _trace_disarm()
+         fence = write_fence.disarm()

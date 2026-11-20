@@ -1,0 +1,8 @@
+I5 HERMETIC: BROKEN — no write outside the world, no unmediated child, no untracked estate read, no reach for the network; tracked inputs read from the tree (named, versioned): artifacts/breadth_series_raw.csv, artifacts/etf_volume_raw.csv, artifacts/leader_prices_raw.csv, artifacts/onchain_series_raw.csv, config/family_conventions.yaml, config/family_fixes.json
+BASELINE  HEAD vs working tree: DIFFERS  (228 calls, 42 ledgers compared)
+    I5 HERMETIC: [one] before reached for the network (refused): eodhd.com
+    I5 HERMETIC: [one] after reached for the network (refused): eodhd.com
+    I5 HERMETIC: [con] before reached for the network (refused): eodhd.com
+    I5 HERMETIC: [con] after reached for the network (refused): eodhd.com
+B3 DETERMINISM: digest ce6c737d2bc93561 vs ce6c737d2bc93561 -> STABLE
+RED: the extraction is a no-op on 228 recorded calls and 42 ledgers; 0 of 0 plants RAN and were caught
