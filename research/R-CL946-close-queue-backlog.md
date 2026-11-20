@@ -281,6 +281,58 @@ fall. The pre-registration must measure all three, not only the lag A shortens.
 **Is this an ask?** Yes: it changes when the assistant relays a cause and when 1110's re-run fires, which are
 ruled routes. Provisional **R-CL946-1**: adopt A. To amos-assistant with this note, once step 4's results land.
 
+## 6. Step 4 — pre-registration (committed alone, before any gate code is written or run)
+
+**Gate:** `scripts/mc_cl946_verdict_first.py`, committed alone after this section and before any scored run.
+A trace-driven replay of the close queue. It is NOT the shipped scheduler: no code for A exists yet. So the
+adoption proof after any build must replay the same trace through the built `close_queue` scheduler and read the
+same metrics. This is stated now so the simulation is not mistaken for that proof.
+
+**Trace (fixed, derived from data):** every `submitted` row of the live record from 2026-11-10T00:00Z to
+2026-11-20T15:00Z, at its own time, in order. Before a world's first job runs, jobs open at 2026-11-10T00:00Z are
+placed at the head of the queue.
+
+**Job attributes, drawn per world (bootstrap, seeded):** from the record's runs finished 2026-11-10..20.
+- outcome and total run hours drawn jointly from one finished run;
+- for a NOT_CLOSED run, the verify share f drawn from the 10 stamped NOT_CLOSED runs' verify / (verify + red cause);
+  verdict at f x hours, localisation for the rest;
+- a CLOSED run has no localisation;
+- a death occurs with the record's per-run rate 23 / 120, at a time drawn from the 23 DIED runs' hours, both 59-hour
+  runs included.
+
+**Arms.** BASE: today's rule. Two slots, FIFO; a run holds its slot for verdict plus localisation; a death re-runs
+the whole close, up to `MAX_ATTEMPTS` = 3. A: the verdict frees the slot; the localisation joins the same FIFO
+queue as its own job, one per run; a death before the verdict re-runs the close, a death after it re-runs only the
+localisation job, each up to 3. D: BASE with three slots. PL (the plant, `--plant`): A with the localisation job
+dropped.
+
+**Metrics,** per world, over jobs submitted by 2026-11-18T00:00Z, so every counted job had at least 63 h to finish.
+A job not finished by trace end counts at the trace end, a floor, and the count of such jobs is reported per arm.
+- M1, submit to verdict, median hours.
+- M2, submit to cause, median hours, red closes only.
+- M3, total slot-hours.
+- M4, jobs open at trace end.
+- M5, the share of red closes whose cause exists by trace end.
+
+**Hypotheses, each pooled over the whole trace (not per cell), judged across worlds:**
+- **H1, the lag.** A's M1 is at most 0.5 x BASE's M1 in at least 95% of worlds. Materiality, chosen a priori: the
+  lag today is about 74 h at the median, so halving it is about a day and a half, the smallest change that moves a
+  verdict back inside one working session's memory. A smaller cut is not worth a changed relay route.
+- **H2, no added work.** A's M3 is at most 1.02 x BASE's M3 in at least 95% of worlds. 2% chosen a priori, as the
+  noise of one re-drawn death.
+- **H3, the cost, judged and not only reported.** A's M2 is at most 1.5 x BASE's M2 in at least 50% of worlds. If H3
+  fails, A delays the cause and 1110's re-run materially; the recommendation then returns to step 3 with B and C
+  weighed again, and A is not presented as is.
+- **H4, against capacity.** A's M1 is at most D's M1 in at least 50% of worlds. If it fails, step 3 is restated with
+  D in view.
+- **H5, the plant must read RED.** PL's M5 is 0 while A's M5 is at least BASE's M5 in at least 95% of worlds. The gate
+  fails if PL passes, or if A loses causes BASE would have had.
+
+**Seeds:** fixed 946 and 20261120; fresh: the run day and hour as YYYYMMDDHH, passed with `--seed`, run once after
+the fixed seeds. **Worlds:** 1,000 per arm per seed, chosen a priori: the standard error of a 95% share is then
+under 0.7 points. Every run is counted in the results, red ones included. The results commit cites this section's
+commit.
+
 ## Sources
 
 | Grade | Source | Used for |
