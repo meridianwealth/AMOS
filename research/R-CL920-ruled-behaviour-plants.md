@@ -1,0 +1,262 @@
+# R-CL920 — a ruling's enforcement is graded by citation, never by a plant (F246 / CL-920, with CL-925)
+
+Session A13, worktree wt-A13, 2026-11-20. Claim taken at 31d02c64 for the note, the new module, its
+driver, its tests and `checkers/architecture.py`.
+
+## Route (R4)
+
+**The claim, with its file and quote.** `adaptive_apex/health/checkers/architecture.py`,
+`enforcement_gaps`, whole body of the decision: *"return sorted(r for r in binding_ruling_ids if r not in
+corpus)"*, where `corpus` is the concatenated text of `tests/*.py`. A binding ruling is read as enforced
+when its id is a substring of any test file.
+
+1. Our own data: the register and the test files (measured below).
+2. The failing thing's own docstring: *"Binding rulings with no citation in any test file are GAPS."* and
+   the module's: *"every BINDING ruling in governance/ruling_register.py must be cited by at least one
+   test file"*. The check declares that it reads a CITATION. It does not claim the test asserts anything.
+3. Provenance and scope: the receipt `ARCH.gaps` says of itself *"scan=test-citations-only"* and
+   *"refusal/pin enforcement not yet scanned"*. Clause (c): the declaration explains why no measurement of
+   assertion exists; it places no bound on how many citing tests assert nothing about the ruling.
+4. Consumer: `scripts/run_health_checker.py` `run_weekly_heavy`, one AMBER/GREEN receipt. Nothing else
+   reads the 75.
+5. The store: no record of any plant against an enforcement test exists (`artifacts/aimed_plants/` holds
+   CL-812's two health-question families only).
+6. The ledger: CL-92's fold and vault I51 name *"BEHAVIOUR contradicting a ruled section"* open; no ruling
+   settles how it is to be read.
+
+The claim survives every step. Step 7 (external research) is the graded table below.
+
+**A second defect found on the way (CL-925, logged through the door the same hour).** The substring test
+passes R-COV-1 on every mention of R-COV-10 to R-COV-18: no test file holds R-COV-1 as a whole id.
+
+## Check what exists (S3)
+
+`tools/capability_inventory.py --check` on `aimed_plant`, `mutation`, `enforcement`, `ruling_test`,
+`pseudo_tested` (2026-11-20):
+
+- `health/aimed_plants.py` + `scripts/run_aimed_plants.py` (CL-812): a plant aimed at a HEALTH QUESTION
+  family, run through the real nightly on an estate copy beside an unplanted control, scored target
+  flipped / others flipped / control alarms. The same shape (plant, healthy twin, a history record a lens
+  reads) is what an enforcement test needs; its unit is a health question, not a test node.
+- `health/ruled_figures.py` (CL-92, A8, 2026-11-20): the declared ruling-to-site binding for ruled FIGURES.
+  Its docstring: *"It does not read BEHAVIOUR against a ruled section: that part of CL-92 is a plant
+  question and stays open"*.
+- `health/drill_real.py` (I14): the mutation drill for the data gate; one gate, hand-written mutants.
+- `governance/release.py` `export`: one commit exported byte for byte to a folder; the sealed suite's copy.
+- No module matches `ruling_test` or `pseudo_tested`: nothing links a ruling to the test NODES that cite
+  it, and nothing breaks code under a citing test.
+
+## Own measurement, part 1: where the citations sit (drill step 10)
+
+Derived from data: this tree at 31d02c64, `governance/ruling_register.RULINGS` and `tests/*.py`, read by
+`ast` (a scratch script; the same reading is `ruled_behaviour.links` once built).
+
+| Count | What |
+|---|---|
+| 116 | rulings in the register; 109 binding (all IN_FORCE), 5 PENDING_TRIGGER, 2 SUPERSEDED |
+| 34 | named by `enforcement_gaps` as cited by no test (A8's figure at 316b1b65, reproduced) |
+| 75 | passed by it |
+| 1 | of the 75 passed on a prefix collision only: R-COV-1 (CL-925). Whole-id match: 74 cited, 35 not |
+| 40 | of the 74: the id appears in the CODE of at least one test function (a string, an assert message) |
+| 23 | of the 74: best citation is a test function's DOCSTRING only |
+| 4 | of the 74: best citation is a COMMENT inside a test function |
+| 7 | of the 74: cited only at module level (a module docstring or comment): NO test node is linked at all |
+| 238 | distinct test nodes cite at least one binding ruling |
+
+Code side, the same reading over `adaptive_apex/`, `scripts/`, `tools/` (the register itself excluded):
+
+| Count (of the 74) | Citing test node? | Citing code? |
+|---|---|---|
+| 46 | yes | a FUNCTION whose own lines cite the id (295 ruling-function pairs) |
+| 16 | yes | module-level citation only (no function names itself the ruling's) |
+| 5 | yes | no code cites the id |
+| 6 | no | a function |
+| 1 | no | module level only |
+
+Hand-read of the 74 texts: nearly all constrain behaviour. Five are the ruled FIGURES `ruled_figures`
+binds (R-EST-10, R-EST-11, R-REG-2, R-REG-3, R-COV-9); about eight are dispositions of the scenario
+register (R-CER-1, R-CER-6, R-CER-7, R-REG-1, R-COV-13, R-COV-16, R-COV-18) whose "behaviour" is the state
+of a register; two are about where code lives (R-PS-2, R-PS-3).
+
+## Differential (drill step 4)
+
+- **G1, the tests do not REACH the code.** A citing test never executes the function that carries the
+  ruling (it cites the id in prose and tests something else). Evidence that would show it: gut the citing
+  function and every citing test still passes.
+- **G2, the tests reach the code and assert nothing the ruling requires.** The function runs under the
+  test but no assertion depends on the ruled behaviour. Evidence: gutting kills the test (it crashes or a
+  generic assert fails) while a behaviour-specific break survives.
+- **G3, the LINK is missing, not the test.** The ruling is enforced by a test that does not cite it, or the
+  citing code is not where the behaviour lives; the grader has no record of which node enforces which
+  ruling at which site, so nothing can be planted. Evidence: the 28 of 74 with no citing function or no
+  citing node.
+- **G4, the grader is wrong on its own terms.** CL-925's prefix collision; module-level prose counted as a
+  test citation.
+
+G1 and G2 are separated by the pilot below (extreme mutation: the weakest possible break). G3 and G4 are
+measured above and stand whatever the pilot shows.
+
+## Research, graded (drill step 8; research leg, 2026-11-20)
+
+Depth is stated per row. PDFs were unreadable to the leg and ACM refused it, so full text means the ar5iv
+HTML; a source reached at abstract depth is NOT graded A whatever its venue (the 2026-11-19 lesson) and is
+not leaned on. `research/R-CL896-copy-baseline.md` already carries the first two rows at full text.
+
+| Grade | Source | Depth | Finding | Bearing |
+|---|---|---|---|---|
+| A | Niedermayr, Juergens & Wagner (2016), "Will my tests tell me if I break this code?", CSED@ICSE, arXiv:1611.07163 | full text | 14 Java projects; covered methods whose body can be removed with no test failing: *"The mean ratio was 11.41% for unit tests and 35.48% for system tests"*; a kill may be an exception: tests *"can reveal faults that cause an exception to be thrown"*; *"some methods considered pseudo-tested might actually result in equivalent mutants"* | the base rate of covered-but-unenforced; a kill by gutting is not proof of an assertion |
+| A | Vera-Pérez, Danglot, Monperrus & Baudry (2019), "A comprehensive study of pseudo-tested methods", EMSE, arXiv:1807.05030 (replicates the row above) | full text | 21 Java projects: *"The PS_RATE varies from 1% to 46%"*, 9% overall (2,540 of 28,808); of 101 shown to developers, *"30 methods (30%) were considered worth of additional testing actions"*; killed mutants can be *"trivially detected with an exception, not by an assertion"* | a survivor needs a reader: 70% were not acted on. A kill does not prove the ruled behaviour is asserted |
+| B | Petrović, Ivanković, Fraser & Just (2021), "Practical Mutation Testing at Scale", arXiv:2102.11378 (Google staff and two academics: they built and run the system they evaluate) | full text (first 76%) | *"at most a single mutant per line"*; *"Arid nodes are not considered for mutation"*; developers *"initially classified 85% of reported mutants as unproductive"*; equivalent mutants *"cannot generally be detected automatically"* | unfiltered statement-level mutants are mostly noise to the people who must read them |
+| B | Petrović et al. (2021), "Does mutation testing improve testing practices?", ICSE, arXiv:2103.07189 (same interest) | full text | *"for 1043 (70%) of the bugs, mutation testing would have reported a fault-coupled mutant"* of 1,502; one company, not randomised | mutants couple to most real faults, not all (30% uncoupled) |
+| E | Just, Jalali, Inozemtseva, Ernst, Holmes & Fraser (2014), FSE, doi 10.1145/2635868.2635929 | abstract | 357 real faults in 5 applications; *"statistically significant correlation between mutant detection and real fault detection"* | not leaned on until read |
+| E — **argues the other way** | Papadakis, Shin, Yoo & Bae (2018), ICSE, doi 10.1145/3180155.3180183 | NOT REACHED (second-hand) | second-hand, no quote: the correlation of mutation score with real-fault detection is weak once suite size is controlled | a mutation SCORE per ruling would be a weak ranking signal; not used as a grade |
+| E — **partly the other way** | Chekam, Papadakis, Le Traon & Harman (2017), ICSE | abstract | *"we present evidence that the Clean Program Assumption does not always hold"*; fault revelation rises only at high coverage levels | a partial kill ratio buys little |
+| E | Schuler & Zeller (2013), STVR 23(5) | abstract | *"about 45% of all undetected mutants turned out to be equivalent"* (140 hand-classified mutants, about 15 minutes each) | a SURVIVED verdict must not read as "the test does not enforce" without a reader |
+| C | rapitasystems.com pages on DO-178C and ISO 26262 (Rapita sells coverage and verification tools; SECONDARY, the standards' text not read) | full page | DO-178C: *"you must demonstrate the trace-ability of your test cases to requirements"*, plus structural coverage and robustness testing; ISO 26262-6 as reproduced: fault injection recommended, highly at ASIL D | context only: the standards pair a trace link with coverage and, at the top, injected faults |
+
+No source measures tests linked to a requirement by ID CITATION, Python, a run restricted to the citing
+tests, or a hand-declared fault per requirement against extreme mutation. Each is our own experiment (E).
+
+**What the two A rows decide.** (1) Gutting a covered function and seeing no test fail is a real,
+replicated class (1% to 46% of covered methods), so the pilot's SURVIVED count is expected to be non-zero
+and is the finding. (2) A KILL by gutting is the weakest evidence: it shows the citing test DEPENDS on the
+function, possibly by crashing, never that it asserts the ruled behaviour. The mechanism must therefore
+report a kill as REACHED and never as ENFORCED, and must say whether the kill was an assertion or an
+exception. (3) A survivor is a candidate, read by a person before it is called a hole.
+
+## Own measurement, part 2: the pilot (drill step 10) — measured on this tree, commit 31d02c64
+
+Derived from data: `governance/release.export` of 31d02c64 to a scratch folder (tracked files only, no
+link to any live store); the 238 citing nodes run there untouched first (236 passed, 2 skipped, 0 failed:
+the healthy twin). Then, for each of the 295 ruling-function pairs whose ruling has a passing citing node,
+the function's body was replaced by `return None` (docstring kept) and ONLY that ruling's citing nodes were
+run; the file was restored after each run. The pilot was a scratch script; the built driver
+`scripts/run_ruled_behaviour.py` repeats it and records it. 3,582 s of test time over four copies.
+
+| Count | What |
+|---|---|
+| 295 | plants run: 88 KILLED (at least one citing node failed), 207 SURVIVED (every citing node still passed) |
+| 37 / 51 | of the 88 kills: at least one failure was an ASSERTION / every failure was an exception (TypeError or AttributeError on the `None`) |
+| 46 | rulings planted |
+| 25 | of them: some citing test fails BY ASSERTION when some citing function is gutted |
+| 6 | of them: killed only by a crash (R-CER-1, R-CL-17, R-CL-19, R-EST-1, R-EST-9, R-TB-3) |
+| 15 | of them: NO citing test fails whichever citing function is gutted (R-CL-12, R-CL-15, R-CL-22, R-CL-30, R-COV-14, R-ECON-1, R-ECON-2, R-EST-2, R-EST-5, R-EST-14, R-GIT-4, R-GOV-1, R-KILL-1, R-OM-4, R-VOC-4) |
+
+So of the 75 rulings `ARCH.gaps` passes, **25 have even the weakest evidence that a citing test asserts
+on the citing code**; 21 were planted and show none; 28 cannot be planted from citations at all (no
+citing function, or no citing node); 1 is not cited (CL-925).
+
+**Two survivors read by hand, and they are different objects (the Vera-Pérez finding, here):**
+
+- R-ECON-1 (17 citing functions, 13 citing nodes, 0 kills). The citing nodes test the REGISTER and the
+  citation lenses (`test_the_registered_text_is_byte_equal_to_what_was_ratified`, `test_cited_values...`);
+  none exercises `capital_framework.econ_rule`. If the four-times-cost rule is enforced by a test, that
+  test does not cite the ruling. This is G3: the link is missing, and the grader read prose as enforcement.
+- R-EST-2 (2 functions, 2 nodes, 0 kills). `test_computed_at_is_required_and_has_no_default` asserts on the
+  SIGNATURE, which gutting the body does not change. The test enforces the ruling; the plant was the wrong
+  break. A survivor is a candidate, never a verdict.
+
+**Where the pilot separates the differential.** G1 (no reach) is real for at least the R-ECON-1 class; G2
+(reach without assertion) is the 6 crash-only rulings; G3 (no link) is the 28 plus the R-ECON-1 class; G4 is
+CL-925. No single cause: the common root is that the estate keeps no RECORD of which node enforces which
+ruling at which site with what break, so each night's "75 enforced" is re-derived from spelling.
+
+## Gap (R3)
+
+**Missing:** a record, per binding ruling, of a PLANT (a named break of the code that carries the ruling)
+and of what the tests that cite the ruling did under it, beside a healthy twin; and a reader of that record.
+**Today, in its absence:** `ARCH.gaps` reads a ruling as enforced when its id is spelled in a test file,
+counts 75 so, and 50 of them have no evidence that any citing test would notice the ruled code vanishing.
+
+**What the mechanism does that the check does not require.** The check is "a plant shows the citing test
+fails". The mechanism (a) links by WHOLE id to test NODES and to code FUNCTIONS, so module prose and a
+prefix are no longer enforcement (the fix for CL-925 is the same reading applied to `enforcement_gaps`); (b)
+grades a kill by its kind, ASSERTED or CRASHED, and never calls either "enforced"; (c) carries DECLARED
+plants (an exact text edit quoting the ruling's own words) for rulings where gutting is the wrong break or
+no function cites the ruling, so the R-EST-2 class can be proven and the R-ECON-1 class can be linked; (d)
+fingerprints the planted site and the citing test files, so a proof goes STALE when either changes, and
+names a REGRESSION (a plant once killed that now survives): the decay the tracing sources describe; (e)
+reports its own coverage nightly: unplanted, unreached, no-node and no-site rulings by id, never invisible.
+
+## Classification (drill step 6)
+
+Not a HALT class. A health lens born in SHADOW that reads test files, code and a record, and a driver that
+breaks code only in an export of a commit: no money, venue, universe or compliance; no amendment; no
+append-only rewrite; no external send. **No new number in a decision path:** the lens grades on states
+(regressed, stale), not on a threshold; counts are reported and not graded. Self-resolved under Hussain's
+2026-10-05 word on health-checker upgrades; carried to the sitting as provisional **R-CL920-1**:
+"engineering declares plants, each quoting the ruling's own words; a kill is recorded as ASSERTED or
+CRASHED and never as enforced; the question stays in shadow until the detector gate adopts it".
+
+## Pre-mortem (drill step 7)
+
+Assume this failed in a month:
+1. The receipt lists 21 unreached rulings every night and nobody reads it. Mitigation: unreached is NOT the
+   alarm (it is a hunt list with ids); the alarm is a REGRESSION or a STALE proof, which are rare and
+   checkable. The residue is a register row with an owner, not a nightly amber.
+2. A survivor is read as "this ruling is unenforced" and a correct test is rewritten. Mitigation: the
+   state is named UNREACHED (by this plant), and the note carries R-EST-2 as the worked counter-example.
+3. A crash kill is read as enforcement. Mitigation: (b); CRASHED is its own state and count.
+4. The driver is never re-run, so every proof goes STALE. Mitigation: STALE is the alarm, and the driver
+   re-runs only the rulings named to it (the whole pilot was one hour of test time).
+5. A declared plant's `old` text no longer matches the site. Reported as PLANT_UNAPPLICABLE, never a pass.
+6. It duplicates `aimed_plants`. Checked: that unit is a health question run through the nightly on an
+   estate copy; this unit is a test node run by pytest in a commit export. The record-and-reader shape is
+   shared; no code path is.
+
+## Reconciliation (drill step 9)
+
+- **Code:** `enforcement_gaps` is a substring test over test-file text; 74 whole-id citations, 67 of them in
+  a test node, 46 with a citing function.
+- **Vault:** I51 and the fold of CL-92 name behaviour against a ruled section OPEN; the row for CL-920 asks
+  for the behaviour broken in a copy and the citing test seen to fail.
+- **Research:** body removal survives in 1% to 46% of covered methods (two A rows); a kill may be only an
+  exception; survivors need a reader; statement-level mutants are mostly unproductive unfiltered (B).
+
+**Where they disagree, and why.** The vault's row assumes the citing test is the enforcing test; the pilot
+shows that is false in both directions (R-ECON-1: cited, not enforcing; R-EST-2: enforcing, not killed by
+the generic break). An unbuilt intent: the citation was meant as a pointer to the enforcement point and
+nothing ever checked that it points at one. Statement-level mutation is NOT built: its survivors are
+45% equivalent in the one sample read at abstract depth and 85% unproductive unfiltered at Google, and a
+score is a weak signal (Papadakis, second-hand); at 46 rulings a reader per survivor is cheaper than a
+filter nobody here has measured.
+
+## Simulation leg (drill step 13) and pre-registration (2026-11-20, A13; before any mechanism code)
+
+No figure, threshold or policy moves, so no `mc_` gate with an R24 literal is owed. What is owed is proof
+that the mechanism tells the cases apart. Pre-registered here, before `ruled_behaviour.py` is written:
+
+- **World:** a synthetic repository in a temporary folder (never the live tree): a small register of
+  rulings, code functions citing them, test files citing them. The whole population, no sample, no seed.
+- **Plants (each must be named by its own state and no other):**
+  p1 a ruling whose citing test asserts on the citing function's result: gut, expect ASSERTED;
+  p2 a ruling whose citing test only calls the function: gut, expect CRASHED;
+  p3 a ruling whose citing test never reaches the citing function: gut, expect UNREACHED;
+  p4 a ruling cited only in a test module's docstring: expect NO_NODE, no plant run;
+  p5 a ruling whose id is only the prefix of another cited id: expect UNCITED (and `enforcement_gaps` names it);
+  p6 a ruling enforced on a signature: the gut SURVIVES, a declared edit plant is ASSERTED;
+  p7 a recorded ASSERTED proof whose site file then changes: STALE; whose plant is re-run and survives:
+  REGRESSED; a declared plant whose `old` text is gone: PLANT_UNAPPLICABLE; a declared plant whose quote is
+  not in the ruling's text: refused.
+- **Twins (must be silent):** t1 the untouched copy: baseline green, no node fails; t2 a proof whose
+  fingerprints still match reads as recorded; t3 a ruling no longer binding drops out of every count; t4 a
+  test file that changes for a ruling it does not cite leaves that ruling's proof un-stale.
+- **Pass, chosen a priori:** every plant in its own state, every twin silent, 7 of 7 and 4 of 4. Anything
+  less is a FAIL and the lens is not wired.
+- **The receipt, chosen a priori (states, not thresholds):** AMBER when any ruling is REGRESSED or STALE or
+  a declared plant is PLANT_UNAPPLICABLE; GREEN otherwise, with the counts and ids of UNREACHED, CRASHED,
+  UNPLANTED, NO_NODE, NO_SITE reported in the detail and not graded.
+- **Scenario check against the research:** the exception-kill (Niedermayr; Vera-Pérez) is p2; the survivor
+  that is not a defect (the 70% of Vera-Pérez) is p6; link decay (Rahimi & Cleland-Huang, in R-CL92) is p7.
+  Equivalent mutants do not arise as a grade: a gutted body that changes nothing observable reads
+  UNREACHED, which is reported and not graded.
+- N per cell is 1 by construction: this proves the mechanism on these cases. The live measurement is the
+  pilot above, re-run through the built driver and recorded.
+
+**Agreement:** the code (a substring test), the vault (behaviour against a ruled section named open) and
+the research with our pilot (body removal survives under covered code; 21 of 46 planted rulings show no
+assertion kill) agree that a citation is not evidence of enforcement and that a recorded plant with a
+healthy twin is. They DISAGREE on what a kill proves: the row for CL-920 reads a failing citing test as
+proof, the two A sources and the pilot (51 of 88 kills were exceptions only; R-EST-2 enforced yet not
+killed) say a kill shows reach and a survivor shows a candidate. Decided on the A rows: kills are graded
+by kind and never called enforced, and survivors are reported for a reader and not graded.
