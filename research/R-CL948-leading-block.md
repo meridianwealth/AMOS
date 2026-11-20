@@ -245,3 +245,83 @@ is built provisionally,** for the same reasons as CL-941 step 3.
   only. No pass, and no forward-pool strategy, stands on MRVL. A 2000 bar is
   in no live lookback.
 * No ratified criterion is changed.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be
+`scripts/mc_cl948_leading_block.py`, committed alone after this section.
+* It reads the live cache read-only through `live_root`; an absent cache is
+  UNMEASURED (exit 2).
+* It prints to stdout only and writes no file.
+* It also answers CL-941's vacuous C2 (that note's dated correction), since
+  SCAN is B1C with a one-bar block.
+
+**Simulation leg:** scripts/mc_cl948_leading_block.py
+
+**THE BASE (derived from data):** every daily series under the live
+`data/cache/` that the CL-941 loader admits, with all its bars, closes and
+dates.
+
+**THE REAL SIDE, the one CL-941 lacked: GENUINE STARTS.**
+* From each series, a window starts at bars 250, 500, 750 and so on, as long
+  as 80 bars remain after the start and every price in the window is
+  positive.
+* Each window is a series whose first bars are real mid-history prices,
+  known to be genuine as far as the cache is (an assumption, stated).
+* A rule's FALSE NEUTRALISATION is the share of genuine starts it flags.
+* **LIMIT:** a mid-history start is calmer than a real listing month, so
+  this measures the rule's false-flag rate on ordinary bars, not on real
+  listings. CL-941's assumption is replaced by a different, stated one.
+
+**THE PLANTED SIDE (grade E; chosen a priori):**
+* In each world a genuine start is drawn uniformly, with a block length
+  L ~ U{1..20} and F = exp(U(ln 1.5, ln 1000)), up or down at even odds.
+* The window's first L bars are multiplied by F (or 1/F): a block on a
+  wrong basis that keeps its own small moves, as MRVL's does.
+* Bars L onward are real.
+
+**THE RULES:**
+* **B1C** (step 3): a block of 1 to 20 bars; a jump > 2x, > 5x every move
+  inside the block, and > 5x each of the next four moves; at most 7
+  calendar days across the jump.
+* **SCAN:** B1C with L = 1 only (CL-941's rule).
+* **NONE:** neutralise nothing.
+* **ALL20 (a plant):** neutralise the first 20 bars of every series.
+
+**THE METRICS:**
+* recall on planted F >= 4, overall and for L = 1 and for L >= 2;
+* false neutralisation on genuine starts, deterministic, no seed;
+* comparator error per series, as |ln| of the comparator factor:
+  * planted and caught: 0;
+  * planted and missed: |ln F|;
+  * genuine and flagged: the |ln| of the move the neutralisation erases;
+* **mixture error** at p = 7/433, the prevalence B1C measured in step 3.
+
+**SEEDS AND SIZE.** Fixed seeds 948, 5127 and 20261120, plus one fresh seed
+through `--seed`, not equal to a fixed one. 20,000 planted worlds per seed.
+Wilson 95% intervals.
+
+**CRITERIA, for B1C. Each must hold on every fixed seed and the fresh seed:**
+* **C1:** recall on F >= 4 is at least 0.95, over all block lengths.
+* **C2:** false neutralisation on genuine starts is at most 0.01.
+* **C3:** B1C's mixture error is at most SCAN's and NONE's.
+* **For CL-941 (reported, not a B1C criterion):** SCAN's false
+  neutralisation on the same genuine starts, against CL-941's own 0.01 bar.
+
+**THE PLANTS (R24):**
+* **RED, C1 can fail:** NONE fails C1, and SCAN fails C1 overall, since a
+  block longer than one bar is outside it.
+* **RED, C2 can fail:** ALL20 fails C2 (1.0).
+* **GREEN twin:** on planted L = 1 worlds, B1C's flag equals SCAN's flag in
+  every world whose first two dates are at most 7 days apart. Same
+  `simulate()` path.
+
+**THE DECISION RULE, stated now:**
+* If B1C meets C1 to C3, it is built for both rows.
+* If B1C fails C2 and SCAN meets CL-941's bar, only SCAN is built (CL-941),
+  and CL-948 stays open with its result.
+* If both fail C2, neither is built until Hussain's review, and the result
+  goes to him.
+* Nothing is re-tuned in any case.
