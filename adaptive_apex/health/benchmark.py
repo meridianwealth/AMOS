@@ -2381,6 +2381,12 @@ FAULT_CLASS: Dict[str, str] = {
     # decline surface moved by a new runtime module and not re-read (CL-316's
     # class)
     "CL-904": "K04",
+    # the intraday role memo keys on series length while the stepping view
+    # hands a new length at every bar: quadratic cost, same positions
+    "CL-905": "K05",
+    # a gate plants its edge as a rule that reads the next bar while the
+    # engine under test hides it: the plant never runs and the gate reds
+    "CL-906": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
