@@ -110625,3 +110625,39 @@ FILES. adaptive_apex/health/artifact_records.py, tests/test_cl909_artifact_blob_
 
 RULINGS: none yet. R-CL926-3 is with amos-assistant for Hussain, with the disagreement above stated.
 FILES. research/R-CL926-3-midbuild-check.md, research/measure_cl926_3_midbuild.py, research/measure_cl926_3_step1b.py, research/measure_cl926_3_assistant_wake.py, research/cl926_hook_probes/ (three scripts), scripts/mc_cl926_3_midbuild.py, artifacts/mc_cl926_3/ (four records), MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1396 — F14 / CL-917 BUILT as RULED at 46d176fb: the point-in-time breadth cache's producer settles a reused symbol. It sets aside a series that begins after its ticker's removal and restores the departed company's own series under a date test (session A11, worktree wt-A11, 2026-11-20)
+
+**Asked for.** R-CL917-1, RATIFIED by Hussain in one word with five other ready asks, verbatim *"the ones which are ready are ratified"* (ledger 6d451fde). The research is `research/R-CL917-reused-symbols.md`: four steps, three simulation rounds, the third read (results 371d96f9), and the ask recorded under addendum 1378 at f687560d.
+
+**The gap (R3).** The point-in-time breadth cache was joined by ticker alone. A departed member whose symbol a later listing reused read as SERVED, with the later listing's prices, and the departed company's own prices were absent. Measured on the frozen cache: 36 of the 318 tickers removed since 2011.
+
+**What was built, as ruled.** `adaptive_apex/data_vendors/breadth_pit_feed.py`:
+
+- `reconcile_reused` runs at the start of every producer pass, before any name is asked.
+- For each removed ticker that is not a member again (`last_removals`), a held series that BEGINS after the last removal is moved aside and kept under the replaced folder.
+- The departed company's own series is then asked once under the vendor's delisted code and held under the member's name only if it has a bar in the 30 calendar days up to and including the removal day (`has_bar_by_removal`). The 30 days are `aux_feeds.ALIVE_WITHIN_DAYS`, read, not chosen. Otherwise the member is a named gap, which the companion already reports.
+- A settled name is listed in the producer's reused marker and is never asked under the plain code again. Each settlement is a dated row of the feed's vintage record.
+- The companion's code does not change.
+
+**What it does that the check does not require.** It keeps what it sets aside. It asks the delisted code once, not every pass. It writes the settled list after the files it names, so a killed pass settles the rest on the next one. And its marker file is not a json file, so no reader takes it for a price file.
+
+**A test of mine changed, by function identity.** In `tests/test_cl858_breadth_pit_feed.py`, `test_a_pass_the_vendor_mostly_failed_does_not_move_how_far_the_cache_reaches` expected 6 failures and now expects 5. Its own world's change log removes PPP on 2025-12-12 and holds a PPP series that starts 2026-01-01. That is a reused symbol by the ratified rule, so PPP is settled and not asked. The old line is struck in place with this reason. The file collected 13 tests before and after.
+
+**Tests.** `tests/test_cl917_reused_symbols.py`: 7 collected, 7 passed. On HEAD all 7 failed; the twin failed only on the new reader it calls, and its own assertion (a departed member with its own series is untouched) would have held. Focused: 74 collected, 74 passed (`tools/suite_time.py focused`, 5 test files).
+
+**Takes effect** when a release carrying 46d176fb is adopted and one sweep has run. Its first pass settles the reused symbols the live copy seeded from the frozen original: 29 restored and 7 named gaps, by the real-data arm's measurement.
+
+LEFTOVERS:
+- A symbol reused inside one file (a series that starts before the removal, stops, and resumes with another company) is not seen by the date rule: NFX, NVLS and WIN on the measured cache `LIMIT — stated in R-CL917-1 as not shown. Correcting it is cutting a file at a hole, which was not broken alone`
+- A symbol reused more than twice, and a delisted code that names an older holder than the member, are left to the date test alone `LIMIT — the third simulation round measured that the date test admits no older holder. The real cache shows no case of a third holder`
+- R-CL858-1, the weekly roster read at the sweep start, was sent back for the four steps. It stays in force as built, and its four steps are owed next `RULING R-CL858-1`
+
+RULINGS: CL-917 RULED by Hussain, *"the ones which are ready are ratified"* (ledger 6d451fde): R-CL917-1 as recommended, built here.
+
+FILES.
+
+- adaptive_apex/data_vendors/breadth_pit_feed.py (`REUSED`, `OLD_SUFFIX`, `last_removals`, `has_bar_by_removal`, `read_reused`, `reconcile_reused`, `_ask_code`, and the reuse step at the head of `produce`)
+- tests/test_cl917_reused_symbols.py (new); tests/test_cl858_breadth_pit_feed.py (one function, by identity); all in 46d176fb
+- vault 05-build/open-items.md: CL-917's Needs-a-ruling and Status cells (50f24904)
+- MILESTONE_LEDGER.md (this addendum)
