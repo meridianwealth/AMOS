@@ -111292,10 +111292,14 @@ FILES. `adaptive_apex/health/forward_separation.py` (new), `scripts/forward_foll
 `artifacts/cl880_forward_outcomes/run1.json`, `artifacts/cl880_forward_label/preregistration.md`,
 `scripts/mc_cl880_forward_label.py`, `artifacts/mc_cl880_forward_label/run_2026-11-20.json`.
 
-LEFTOVERS: the forward record has no schedule; a new standing task is Hussain's to start — `RULING R-CL880-1`
+~~LEFTOVERS: the forward record has no schedule; a new standing task is Hussain's to start — `RULING R-CL880-1`~~ *(struck 2026-11-20, see the dated note below)*
 LEFTOVERS: intraday cells are not followed forward, daily only — `LIMIT — the cache read is daily, intraday clocks differ by venue`
 LEFTOVERS: the store's sample_sufficiency PASSED +230 bps a bar reading is unexplained — `LIMIT — read on the first forward record, the cause is open`
 LEFTOVERS: the reading measures separation of edge from null, never a door's false-negative rate alone — `LIMIT — at 97% base refusal f is not identified (research/R-CL880, simulation section)`
+
+*Dated note, 2026-11-20 (session A9, F230 / CL-880), correcting this addendum's first LEFTOVERS line, struck above:* it carried a semicolon, which the close splits on (two items, the first untagged), and a `RULING R-CL880-1` tag, which names no CL row and so is no tag the close reads; found by `tools/handoff_check.py` (BAD L) before the hand-off. The item, restated in a form the close reads:
+
+LEFTOVERS: the forward record has no schedule, and a new standing task is Hussain's to start, asked as PROVISIONAL R-CL880-1 through amos-assistant — `LIMIT — until it runs, H45's live half reads one SKIPPED receipt`
 
 ## Addendum 1406 — F250 / CL-940 BUILT at 0f4cc3f4, as Hussain RULED R-CL926-3 (ledger note ee2fc766, "1.yes"): amos-assistant is woken to check the running builds 30 minutes (21:00Z-10:00Z) or 55 minutes (10:00Z-21:00Z) after its last turn ended; the waiter that wakes it is built and NOT WIRED (session A15, worktree wt-A15, 2026-11-20)
 
