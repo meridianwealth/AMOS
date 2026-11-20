@@ -1,0 +1,188 @@
+# R-CL926-3 — part (3) of R-CL926-1: a mid-build check, not an idle timer (F250-IDLE-SESSION-WAKE)
+
+**Four-step: step 1 of 4**
+
+Row CL-926, part (3) only. Session A15, worktree wt-A15, 2026-11-20. Handed by amos-assistant on Hussain's
+direction of 2026-11-20 (ledger 0f00d029), verbatim: *"4 hours is a bit too much considering every build lasts
+30 minutes or so? we should be checking to see if the build assigned is working as it should and the pace is going
+so mid build we should be checking."* and *"check properly with these directions first and bring back a more
+refined proposal"*. Parts (1), (2) and (4) were ruled (R) (ledger 199f1283) and are built after this note's ask;
+nothing of part (3) is built before he rules on it.
+
+**The gap (R3), as his direction widens it.** Nothing reads a RUNNING build's pace or soundness while it runs.
+A build that stops mid-way, or goes the wrong way, is seen when a person or the assistant happens to message the
+session, or when its close comes back red. A14's note (`research/R-CL926-idle-session-wake.md`) measured idle
+sessions; this note measures builds.
+
+## 1. Step 1 — each option broken alone, on our own records (2026-11-20)
+
+### 1.1 What was measured, and how
+
+All figures are **derived from data**: the transcripts of wt-A1 to wt-A15 under the Claude projects folder, the
+live tree's `data/governance/close_queue.jsonl` and `data/health/fix_loop/agent_events.jsonl`, the commits at
+HEAD 27ace47f (their `Commit-Session` trailer), and amos-assistant's own transcripts, from 2026-11-13T20:09Z (the
+coordinator block's day 0, as A14) to 2026-11-20T13:49Z. Scripts, committed with this step:
+`research/measure_cl926_3_midbuild.py` (a, b, c) and `research/measure_cl926_3_assistant_wake.py` (d).
+
+**A build** is one (session, cluster): from the first prompt that HANDS the cluster (the prompt names it in full
+and carries "HANDED", "you are handed", "YOUR NEXT CLUSTER", "your hand" or "hand you": chosen a priori from the
+words the hand messages use) to that session's first `submitted` row for the cluster. 159 hands were found;
+**87 reached a submit** and are the base below. Idle episodes and their kinds are A14's, by A14's patterns
+verbatim (an end of turn to the next prompt, at least 5 minutes).
+
+### 1.2 (a) How long a build lasts — is "about 30 minutes" true?
+
+| From the hand to | n | p10 | p25 | median | p75 | p90 |
+|---|---|---|---|---|---|---|
+| the first commit naming the cluster's F-number | 66 | 6.7 min | 12.5 | **29.2** | 63.5 | 205.8 |
+| the last such commit before the submit | 66 | 36.5 | 48.3 | 98.6 | 345.2 | 1,623 |
+| the close submit (wall clock) | 87 | 39.7 | 67.4 | **99.1** | 552 | 1,626 |
+| the close submit, less the session's own idle | 87 | 22.0 | 37.9 | **62.3** | 133.3 | 229.0 |
+
+**His "about 30 minutes" is the time to a build's first commit** (median 29 minutes). The whole build, hand to
+submit, is a median 62 minutes of the session working and 99 minutes of wall clock, with a long tail: a tenth of
+builds run past 27 hours. **The median build is idle half of its own span** (median idle share 0.50). 21 of 87
+builds landed no commit naming their F-number (door lines, notes and ledger commits name rows, not clusters, so
+this undercounts commits; it does not count builds with none).
+
+### 1.3 (b) What a stalled or wrong-going build looked like, and how long before anyone noticed
+
+**Stalled.** Idle inside the 87 builds, by the session's own last words (A14's kinds):
+
+| kind | episodes | hours | median min | p90 min | over 30 min |
+|---|---|---|---|---|---|
+| CLEAR (waits to be cleared) | 68 | 166.8 | 49.5 | 488 | 51 |
+| HUSSAIN (waits on him) | 37 | 91.8 | 23.7 | 604 | 15 |
+| **NEXT (names its own next step)** | **52** | **80.4** | **32.3** | **148.7** | **26** |
+| NONE (no pattern) | 146 | 232.9 | 13.0 | 82.3 | 47 |
+| PEER (waits on the assistant, a peer, a queue) | 143 | 73.3 | 10.4 | 47.8 | 22 |
+
+A build stalled with its next step known (NEXT) stood a **median 32 minutes, p90 2.5 hours**, before something
+woke it: the assistant (33.6 h of the 80.4), a prompt typed at the terminal (21.2 h), a restart (18.5 h), its own
+task (6.8 h). **That is the time to notice today: whoever next messaged it.** Under a build whose median working
+time is 62 minutes, one NEXT stall of median length is half a build again.
+
+**Wrong-going.** The one record of a build that went wrong is a close that came back red: **17 of 87 builds**,
+read a **median 47 hours after the submit** (p25 23 h, p90 92 h). That delay is the close queue's, after the
+build; nothing on record says a build was going wrong WHILE it ran. Mid-build, wrong-going is not measured
+because nothing records it.
+
+### 1.4 (c) What is readable mid-build without asking the session
+
+| Signal | Where | Timed? | Coverage on the record |
+|---|---|---|---|
+| commits | `Commit-Session` trailer | to the second | 66 of 87 builds; median 4 a build |
+| builder progress rows | `agent_events.jsonl` (`on` + `at`) | to the second | 432 rows in all, ever: sparse |
+| claims (claim, wait, release) | `fold_claims/claims.jsonl` | **date only** (`on`) | every build; cannot time within a day |
+| close-queue rows | `close_queue.jsonl` | to the second | the end of a build only |
+| transcript turn times | the session's own transcript | to the second | complete; read-only on disk |
+| the stall reader | `tools/stall_reader.py` | p90 thresholds of each record's own history | today: hand silence p90 1.8 h, n = 3,401; close p90 70.6 h, n = 111 |
+
+**Measured: does silence in the records find a session that is not working?** At every 5 minutes inside each of
+the 87 builds, the truth is whether the session was idle (from its transcript), and a records-first reader flags
+it when its newest commit, progress row or close row is at least T minutes old:
+
+| T (minutes of record silence) | share of truly-idle instants flagged | share of flagged instants truly idle |
+|---|---|---|
+| 15 | 0.916 | 0.860 |
+| 30 | 0.848 | 0.879 |
+| 45 | 0.792 | 0.886 |
+| 60 | 0.752 | 0.894 |
+| 90 | 0.696 | 0.900 |
+| 120 | 0.657 | 0.903 |
+
+Record silence finds an idle session well, with no model and no question asked of the session. **It cannot say
+WHY it is idle**: of the 645 idle hours inside builds, 80 (12%) are NEXT; the rest wait on a clear, on Hussain, on
+a peer, or say nothing (1.3). Silence alone is A14's break a1 again, inside builds.
+
+### 1.5 (d) The price of waking amos-assistant, measured on its own transcripts
+
+1,007 assistant turns over 6.74 days, read from the usage block of each call; priced with the same cached Opus
+5.5 list table A14 used (input USD 4, cache read 0.20, one-hour cache write 8, output 20, per million tokens; not
+fetched live; per-token billing assumed; Fable and Sonnet calls are priced on the same table, so this overstates
+them):
+
+| turns | n | median USD | p90 USD | context per call, median |
+|---|---|---|---|---|
+| all | 1,007 | 0.235 | 0.731 | 377,492 |
+| at most 3 calls (a wake that finds little) | 776 | 0.172 | 0.388 | 518,485 |
+| **warm: under 60 min since its last turn** | 986 | 0.228 | 0.656 | 392,193 |
+| **cold: 60 min or more since its last turn** | 11 | **4.588** | 5.711 | 534,703 |
+
+**The assistant's context is larger than the sessions' A14 measured** (377k to 518k per call against 210k to
+282k), and **a cold wake costs about twenty times a warm one.** Today the assistant almost never pays the cold
+price (11 of 1,007 turns) because something wakes it at least hourly while people work. All its turns together
+cost about USD 56 a day on this table.
+
+### 1.6 Each option, broken alone
+
+**(T15) the assistant checks every 15 minutes.**
+
+- *Price:* 96 wakes a day, always warm: about USD 16.5 a day at the short-turn median, USD 37 at its p90.
+- *Break: it pays a model to read what a script reads.* Every signal it can read without asking the session
+  (1.4) is a file a script reads for nothing. Of the 96 wakes a day, most fall in builds that are working or
+  idle for a reason no wake can end (1.3, 88% of mid-build idle is not NEXT).
+- *Break: each wake grows the assistant's own context,* which is already 377k a call, and so raises the price of
+  every later turn until it is cleared (CL-692's standing rule clears it; more wakes, more clears).
+
+**(T30) every 30 minutes.** 48 wakes a day, warm, about USD 8 to 19 a day. Sees a median build (99 minutes) about
+three times. *Break:* the same as T15 at half the price: a model reading files, and blind to why a session is
+idle.
+
+**(T60) every 60 minutes.** *Break, and the decisive one: 60 minutes is the cache's lifetime.* When nothing else
+has woken the assistant in the hour, which is the night, every wake is COLD, about USD 4.6 (1.5): up to 24 x 4.6
+= about USD 110 a day for the coarsest of the three intervals. An interval at or past the cache's lifetime is the
+worst of both: slow to notice and dearest per wake.
+
+**(E) events with a slow timer behind.** *Break: a stall is an ABSENCE.* A build that stops emits nothing; there
+is no event for "nothing happened". Commits time well, but 21 of 87 builds named none; claim rows carry a date and
+no time (1.4), so a claim taken or released cannot be ordered within a day; progress rows are sparse. Events
+serve part (4) (a release telling its waiters) and do not see a stall at all; only the timer behind them does.
+
+**(R) a records-first reader in code, messaging only on a named stall signal.** *Price:* nothing per check: the
+reader is a script, as `tools/stall_reader.py` already is. *Break: on silence alone it is wrong most of the time
+about what to do* (1.4): it finds idle sessions with precision 0.88 at 30 minutes, but 88% of their idle hours are
+waits no message can end. It needs each session's declared state, which is exactly part (1), ruled and not yet
+built. *Break: where its message lands.* If it wakes the assistant on every flag it pays a model for each false
+alarm; if it messages the session directly it bypasses the assistant's routing (addendum 1134 routes asks
+through the assistant, not this). *Break: the stall reader's thresholds are p90s of all history* (1.8 h hand
+silence), four times a median build's working time; a mid-build check at that threshold notices after most
+builds have ended.
+
+**(W) "working as it should" — what can it be checked against, mid-build?**
+
+- *The hand's own plan* (the progress row's `next`): 432 rows in all, so most builds have no plan on record to
+  check against.
+- *The pre-registration:* only four-step research has one; most builds are fixes under the drill, without one.
+- *Focused tests:* the session's tree has uncommitted work mid-build; running its tests from outside reads a
+  moving tree and costs minutes of CPU per check. Nothing on record shows a mid-build test run catching a fault
+  the close later caught.
+- *What is checkable for nothing:* pace against the record's own spread (time to first commit, median 29,
+  p90 206 minutes; working time, median 62, p90 229), and declared state against silence.
+- *Break: wrong-going is not on any record mid-build* (1.3). A check of soundness has nothing measured to stand on;
+  only pace does.
+
+**(d) nothing / A14's 4 hours.** A 4-hour timer misses the median build whole (99 minutes) and pays the cold price
+on every night wake (1.5). NEXT stalls of median 32 minutes go on as now.
+
+### 1.7 What step 1 hands to step 2
+
+1. Pace is measurable from records at no model cost; soundness mid-build is not on any record.
+2. The price of a model check turns on the cache's lifetime, not on the interval's length: under 60 minutes it is
+   warm and about USD 0.17 to 0.23; at or past it, about USD 4.6.
+3. Silence finds idle sessions but not stalled ones; the declared state of part (1) is what separates them.
+4. For step 2: what is known about heartbeat and watchdog intervals against the cost of a check, about cheap
+   pre-filters in front of costly checks, and about checking a worker's progress against its own plan.
+
+### 1.8 Hook probes made for this row (Claude Code 2.1.329, 2026-11-20)
+
+Not an option, a fact the options rest on, settled by test as the hand asked. Scripts in
+`research/cl926_hook_probes/`; scratch project, `claude -p --model haiku`, about USD 0.02 in all.
+
+- A Stop hook printing `{"decision": "block", "reason": ...}` RE-PROMPTS the session: 3 blocks in a row ran 3
+  re-prompts (result `STEP3`, 4 turns), so Claude Code does not cap the chain; `stop_hook_active` is false on the
+  first Stop and true after; `prompt_id` is the same across the chain.
+- An `asyncRewake` hook on STOP that exits 2 WAKES an idle session: it slept 8 s after the first turn ended and the
+  session ran a new turn about 10 s after it had stopped, answering the hook's stderr. This is the first
+  confirmation on record of what F151's LEFTOVERS left open (ledger, addendum 1135).
+- Limits: haiku, one run each, a headless stream-json session, idle no longer than 60 s.
