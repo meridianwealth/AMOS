@@ -110457,9 +110457,13 @@ LEARN (drill step 23). The order test had been the only place a cycle surfaced, 
 
 RULINGS: none yet. R-CL894-1 is a PROVISIONAL, self-resolved and with amos-assistant for Hussain's confirm, as stated above. Nothing else in the row needed a ruling.
 
-LEFTOVERS: native code and child processes can reach the network without an audit event, so the tripwire does not see them (PEP 578) — `LIMIT — the fence already counts children as unmediated; native sockets are a stated limit of every audit-hook harness here`
+~~LEFTOVERS: native code and child processes can reach the network without an audit event, so the tripwire does not see them (PEP 578) — `LIMIT — the fence already counts children as unmediated; native sockets are a stated limit of every audit-hook harness here`~~
 
 LEFTOVERS: the call count's fall from 252 to 228 is attributed by reading, not by measurement — `LIMIT — measuring it needs the old gate run in a tree that holds the live cache files, which is the live tree`
+
+*Dated note, 2026-11-20 (session A3, same day): the first LEFTOVERS line above is struck because a semicolon inside its tag split it into two fragments, each of which `tools/handoff_check.py` check L reads as untagged. It is re-spelled below with a comma, and nothing else in it changed.*
+
+LEFTOVERS: native code and child processes can reach the network without an audit event, so the tripwire does not see them (PEP 578) — `LIMIT — the fence already counts children as unmediated, and native sockets are a stated limit of every audit-hook harness here`
 
 FILES. `scripts/mc_loop_stage_noop.py`, `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES), `tests/test_cl894_noop_gate_data_layer.py` (new), `research/R-CL894-noop-gate-data-layer.md` (new), `research/measure_cl894_old_gate_regime_input.py` (new), `artifacts/mc_cl894/noop_gate_seed20261007_twice_all_plants.json` and `artifacts/mc_cl894/noop_gate_fresh_seed131936.json` (new), all at 3d7fcd36. Vault `05-build/open-items.md` (the CL-894 Status cell, ffb7e3a6).
 
