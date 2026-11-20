@@ -405,3 +405,53 @@ support the recommendation's SOUNDNESS on worlds with known truth, because the g
 show it is unsound by its own plant. The ask is not ready on this round. A fresh pre-registration
 follows, with the world's proportions taken from step 1's counts and nothing else moved, and a
 new gate file, so this round's script and records stand as they ran.
+
+## Step 4c — FRESH pre-registration, second round (committed before its gate exists)
+
+Committed alone, before `scripts/mc_cl917_reused_symbols_v2.py` is written. The first round's
+gate, records and results stand as they ran (Step 4b). This round changes ONE thing, for the
+reason Step 4b measured, and says so before anything is run.
+
+### Step 4c, the one change: the removed members' proportions come from our data
+
+Step 1 counted, of the 318 tickers removed since 2011 and not members again: 36 whose series
+begins after removal (reused), 163 whose series runs on after it, 103 whose series ends by it,
+and 2 with no prices. Leaving the 2 out, that is 12%, 54% and 34%.
+
+In each world, 31 of the 120 members are removed (31 is chosen a priori: the smallest count that
+plants at least 4 reused symbols at those proportions), split by the measured proportions and
+rounded to whole members:
+
+- **4 depart and their symbol is REUSED** (12%);
+- **17 leave the index and keep trading** (54%). Derived from data, with its limit: the 163 are
+  series that run on, and step 1 could not tell a company still trading from a symbol reused
+  inside one file; they are all planted as still trading;
+- **10 depart and their symbol is NOT reused** (34%).
+
+The departed company is served under the delisted code with probability 0.8, which is the
+measured 29 of 36 (0.806), unchanged. The 2 old-holder traps are unchanged.
+
+**Everything else is the first round's, word for word:** 120 members, 1,500 days, drift 0.0003,
+volatility 0.02, departing drift -0.0005, removal day in [400, 1100], a reusing listing with
+drift +0.0010 starting 60 to 400 days later, the truth, the four arms, the error, 400 worlds a
+seed, the haircut of -0.30, the 20-bar minimum, the 30-day date test.
+
+### Step 4c, the criteria, unchanged and fixed now
+
+S1 (AB no worse than AS_IS), S2 (AB no worse than A), S3 (0 old-holder series admitted), S4
+(rule A recall 1.0 and 0 false on members that only left) and **S5, the plant: C's mean error is
+GREATER than AS_IS's, in every seed, or the gate is unsound and no criterion is read.** S5 is
+kept exactly as it failed. If it fails again on worlds with the estate's own proportions, the
+finding is that this statistic cannot show C's defect at all, and the ask goes forward on the
+real-data arm alone, saying so.
+
+No tolerance is used. No criterion is added and none is removed.
+
+### Step 4c, seeds and the real-data arm
+
+Fixed seeds 9172 and 14112. One fresh seed, 202611202: the run day with a 2 for the second
+round, because 20261120 was spent in the first. None of the three has been drawn before.
+
+The real-data arm is NOT run again. Its input is frozen, the gate that read it is unchanged, and
+its reading is on the record in Step 4b. The second round's results cite it and do not restate
+it as new.
