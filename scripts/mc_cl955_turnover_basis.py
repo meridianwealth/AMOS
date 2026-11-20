@@ -450,7 +450,9 @@ def run_e3(workers: int) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seed", type=int, help="E1's fresh seed (default: drawn from the OS)")
-    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    # Windows' ProcessPoolExecutor refuses more than 61 workers (the first run, seed 1335735614, died on it at E1
+    # before any pair was scored); 16 is chosen a priori, a worker count changes no result
+    ap.add_argument("--workers", type=int, default=min(16, max(1, (os.cpu_count() or 2) - 2)))
     ap.add_argument("--write", action="store_true", help="write the record through gate_report.write_record")
     ap.add_argument("--artifact", default="artifacts/mc_cl955_turnover_basis.json")
     a = ap.parse_args(argv)
