@@ -191,10 +191,25 @@ loop's alone (section 8).
 - **The unit is a fetch, not an HTTP request.** A paginated fetch is one; a retry inside
   `http_client` is unseen. The row says so in the module's docstring and the line says
   "fetch(es)".
-- **The numerator is narrower than the denominator.** Every publisher writes a vintage row; only
+- ~~**The numerator is narrower than the denominator.** Every publisher writes a vintage row; only
   the creation loop writes fetch memory. A failure in the paper engine's bar refresh, the fx
   candle builder or the aux feeds is not in the count, while their successes are. The fault
-  count is a FLOOR. Not measured: how many such failures there are, because no store holds them.
+  count is a FLOOR. Not measured: how many such failures there are, because no store holds them.~~
+
+  *Dated correction, 2026-11-20, same day, after the build commit 056cc7f1 (A11): the struck
+  bullet was written from the creation loop's code alone and was wrong about two callers. Checked
+  by reading each caller.* `adaptive_apex/testing/bar_refresh.py` records into the SAME store
+  (`_fm.shared(root)`), so the paper engine's failures ARE counted. `scripts/build_fx_candles.py`
+  keeps its own memory (`FB.memory(store)`, vendor `eodhd-1m`) and publishes outside the cache
+  root, so the fx minute builder is counted on NEITHER side, consistently. What stays true: a
+  fetch made straight through an adapter (the aux feeds' `EodhdAdapter.fetch_ohlcv`, the breadth
+  rebuild) writes neither a vintage row nor a fetch-memory row and is not counted at all; and a
+  caller that publishes through `market_data` without consulting fetch memory would add
+  successes with no failures. None was found by reading (the standing loops' callers of
+  `get_bars` are the creation loop and the bar refresh); none was measured, because no store
+  would show one. The step skipped was R4 step 4: who else writes the store. The companion OHLCV
+  file a Binance fetch also writes (the second vintage folder, 218 ledgers) is the same request's
+  second file and is deliberately not read, or each such fetch would count twice.
 - **One planted row** in `CHFZAR_FOREX_daily` (dated 2026-12-01, not on the residue list) will
   be counted as one eodhd/intraday fetch on 2026-12-01, against about 4,000 that day.
 - **Seven SLIs are uncounted** and stay so until something records their fetches.

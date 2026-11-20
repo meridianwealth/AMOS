@@ -109352,3 +109352,44 @@ LEFTOVERS: nothing refuses an exploratory batch from promoting, which §18 asks 
 LEFTOVERS: the registration record has no reader yet, so it is written and not read until R-CL99-4 is ruled — `LIMIT — the reader is part of R-CL99-4`
 LEFTOVERS: the record is not live until a release carrying 35a9a676 is adopted, and no earlier batch is backfilled — `LIMIT — adoption is Hussain's`
 LEFTOVERS: the registration count is the pool's nominal count and the planned bars are an upper bound on the effective count — `LIMIT — stated in each row's basis`
+
+## Addendum 1374 — F14 / CL-787 BUILT at 056cc7f1: the vendor SLO COUNTING runs every night (G36 HC-DQ-SLO-WIRE, ratified in addendum 570). One row per complete UTC day and per (vendor, endpoint), from the two stores that record a fetch's two outcomes. No threshold, no alarm, no receipt (session A11, worktree wt-A11, 2026-11-20)
+
+**Asked for.** F14-VENDOR-FETCH-AND-TIME, row CL-787, on amos-assistant's word of 2026-11-20 to build the rows of F14 that do not wait on R-F14L-1 to R-F14L-4. The row carries register row G36, ratified by Hussain in addendum 570: *"the counting now; the alarm itself only once the threshold is derived from those counts"*.
+
+**The gap (R3).** `adaptive_apex/data_vendors/vendor_slo.py` `aggregate` had no caller but a scenario and no store, so the counts G04 `HC-DQ-5b` waits for were never made. Reading the stores found the gap larger than the row said: no store records a REQUEST at all. Wiring the call onto the refusal records alone, as the row's Where cell proposed, would have produced a count with no denominator.
+
+**What was built.**
+
+- `adaptive_apex/health/vendor_slo_counts.py` (new). A request is a FETCH. Its success is one row of a cache file's vintage ledger, read only through `market_data.read_vintages`. Its failure is one `fail` row of fetch memory, with the bucket the estate acted on. The two are joined by UTC day and handed to `vendor_slo.aggregate`.
+- Three states per SLI and day: COUNTED, ZERO_REQUESTS (a source covers the endpoint and saw nothing) and UNCOUNTED (no store records that endpoint's fetches). Only complete UTC days are written, and every missed night is caught up. A fetch at an undeclared endpoint is tallied by name and enters no SLI. A vintage ledger with no cache file beside it is not counted (CL-686 held the live tree's orphan ledgers as untellable from plants).
+- `vendor_slo.aggregate` gains `bucket_of`, default unchanged. Two owners disagree on the no-status shapes: on the creation loop's dated refusal rows, 4,329 EODHD rows read FAULT by `response_taxonomy.classify` and REFUSAL by `fetch_memory.bucket_for`. The count reads the bucket that was acted on.
+- `scripts/run_health_checker.py`, step 6zl-b: the nightly calls `record` with its own clock read, in UTC, and prints the line. Guarded, so it cannot take the nightly down.
+
+**Measured on the live stores** (2026-11-20, read only, `research/measure_cl787_slo_sources.py`): 21 complete days are owed the first night, 2026-10-30 to 2026-11-19. binance/klines 12,769 fetches and 7 faults. eodhd/eod 75,571 and 3. eodhd/intraday 79,595 and 6. In all 167,935 fetches and 16 faults. Seven of the ten declared SLIs are UNCOUNTED. The read takes 3.2 s.
+
+**Two figures on the record are measured to be wrong, and neither is corrected by this build.** G04's arithmetic stands on *"~10 requests/hour"*, which is the SRE Workbook's illustration (ch. 5) and not a measurement of ours: the measured rate is about 333 fetches an hour. And G04's fortnight of counted buckets is already on the stores, so it exists the first night the counting runs. G04's derivation is a new number in a decision path and is not this row's.
+
+**Research, graded** (`research/R-CL787-vendor-slo-counting.md` section 4). Nothing is graded A, so nothing external decides; the ruling and the measurement do. Google's SRE book ch. 4 and Workbook ch. 2 (B, Google sells Google Cloud) shape the definition: a correct no stays in the denominator and is not a fault. The contrary sources (the SRE book's *"Don't pick a target based on current performance"*, and Hauer et al., NSDI 2020, through an unverified summary) bear on G04 and on the first leftover below.
+
+**A correction of my own, same day.** The note as committed at 056cc7f1 said only the creation loop writes fetch memory. That was wrong: the paper engine's bar refresh writes the same store, and the fx minute builder keeps its own. The note carries the struck bullet and a dated correction. The step skipped was R4 step 4, who else writes the store.
+
+**Tests.** `tests/test_cl787_vendor_slo_counts.py`: 16 collected, 16 passed. On HEAD 67595f28 the file fails at collection with `ImportError: cannot import name 'vendor_slo_counts'`, which is the gap. Focused: 405 collected, 405 passed (`tools/suite_time.py focused`, 37 test files, run before the orphan-ledger test was added; the two SLO test files were re-run after it, 33 collected, 33 passed).
+
+**Not done in this addendum.** The register cells of CL-787 and G36 and the id registry are written when the cluster folds. F14 stays open: CL-811 and CL-858 are next as one build, and CL-856 waits on R-F14L-1 to R-F14L-4.
+
+LEFTOVERS:
+- An outage shrinks its own count. Fetch memory defers asks while a vendor's breaker is open or a key backs off, a deferred ask writes to neither store, and the creation loop keeps its deferral tally in memory only, so a long outage reads as a few faults and then fewer requests `LIMIT — a count is all that was ratified. G04's derivation has to read a falling request count or persist the deferrals first`
+- A fetch made straight through an adapter (the aux feeds, the breadth rebuild) writes neither a vintage row nor a fetch-memory row and is not counted `LIMIT — no store holds these fetches. CL-811 and CL-858 touch the breadth rebuild next`
+- Seven declared SLIs (binance/exchangeInfo, the three Kraken endpoints, eodhd/fundamentals, the two IBKR endpoints) read UNCOUNTED `LIMIT — nothing records their fetches. The row and the line say so every night`
+- One planted row dated 2026-12-01 in the CHFZAR daily ledger is not on the residue list and will count as one eodhd/intraday fetch on that day `LIMIT — one fetch in about 4,000. CL-686's ruled list is corrected by appending and that is its owner's act`
+- G04 `HC-DQ-5b` becomes startable once this build is adopted, and its stated request rate is about 30 times too low `LIMIT — routed to amos-assistant in the hand-off. G04 is in no cluster handed to this session`
+
+RULINGS: none taken and none asked. Addendum 570 is built as ruled.
+
+FILES.
+
+- adaptive_apex/health/vendor_slo_counts.py (new), adaptive_apex/data_vendors/vendor_slo.py (`aggregate` only), scripts/run_health_checker.py (step 6zl-b only)
+- tests/test_cl787_vendor_slo_counts.py (new)
+- research/R-CL787-vendor-slo-counting.md (new), research/measure_cl787_slo_sources.py (new), all in 056cc7f1; the note's dated correction in the commit that carries this addendum
+- MILESTONE_LEDGER.md (this addendum)
