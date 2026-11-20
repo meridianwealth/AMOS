@@ -111139,3 +111139,90 @@ LEFTOVERS:
 *Dated note, 2026-11-20 (session amos-assistant) — CL-935 RULED.* CL-935 RULED by Hussain, *"2.yes"*: R-CL935-1, the launcher at all hours with at most 2 launches per session in the night window 21:00Z-10:00Z, built after a week of declared states, as recorded in full in the note above headed "R-CL935-1 RULED (CL-935)" (ee2fc766). This note restates that head in the form the ruling reader reads, for the same reason as the CL-940 note above.
 
 *Dated note, 2026-11-20 (session amos-assistant) — provisional builds of ruling-held clusters, DIRECTED by Hussain.* Told that of 65 clusters with open rows 25 were held by an open ruling, Hussain directed verbatim *"the ones waiting on a ruling by me. they should get built on with provisional rulings using four step methods and then i will be looking at them once done"*. Asked to confirm it as stated by amos-assistant — each ruling-held cluster's ask is taken through the four steps; its recommended option is built as a PROVISIONAL and reviewed by him afterwards; the claim tool is fixed FIRST so that a provisional build may start only once its four-step note reads READY on `tools/ask_readiness.py` (today the tool refuses nothing, addendum 1361, and the claim route refuses every ruling-held cluster unless he types an override); and three kinds still wait for him after their four steps, before any build: anything touching Sharia screening or its claims (S13, G1-CERT), anything changing live orders or money (venue execution, sizing, kill switches), and the ARCH-06 ratifications of F203 — he answered verbatim *"yes for 1"*. Unchanged by this: a build lands on the working line only, and nothing reaches the standing loops until he adopts a release (F109). Asked whether the timer and launcher of R-CL926-3 and R-CL935-1 carry a daily dollar cap, he answered verbatim *"no cap"*.
+
+## Addendum 1404 — F21 / CL-865, CL-907 BUILT: the commit route's target, not the presence of `--repo`, decides which guards run, and the landed-tree import check says when it could not see a module instead of calling it inherited (session A5, worktree wt-A5, 2026-11-20)
+
+**The gaps (R3), named before the build** (`research/R-CL865-CL907-route-targets.md`, pre-registration 8e0e58e5).
+- **CL-865.** Missing: one definition of "this estate's repository" that the route's guards and its target
+  agree on. `tools/safe_commit.py` `main` read one argument two ways, *"estate = a.repo is None"* beside
+  *"... if a.repo else str(repo or REPO)"*, so an empty `--repo` landed in the estate with the estate's
+  guards off (8b5f61f6, repaired 68381a0e). R4 step 4 answered (clause (a): two consumers of one argument
+  disagree). Found at the same step and pinned by a plant: `--repo` naming the estate itself, or a worktree
+  of it, also turned the guards off.
+- **CL-907.** Missing: a reading that tells "the check could not see this module" from "this module fails at
+  HEAD too". `adaptive_apex/governance/landed_imports.py` declared *"a module that reads another tracked file
+  at import reads it from the export only if it is under those roots"*, and printed every such module as
+  `inherited`, which is never refused. R4 step 2, read under clause (c): a declared gap explains the absence
+  of a measurement, never its value.
+
+**What is built** (52442571).
+- `session_binding.in_estate(repo, estate_root)`: the target's common git dir against the estate main tree's
+  `.git`, the definition `route_refusal` already used; `route_refusal` now calls it.
+- `tools/safe_commit.py` `main`: an empty or blank `--repo` is refused, and so is a `--repo` that is not a
+  git repository; with `--repo`, the estate's guards (28.F(ii) binding, live-store classes, CL-678 order,
+  F118 carry, F74 R-24, CL-533 imports, F119 worktree landing) run when the target is a tree of this estate.
+  A test's scratch repository and the vault are other repositories, as before.
+- `landed_imports`: the importer writes each OSError's `filename` beside the failure; `_carry` exports a
+  file a failing module reads when the tree tracks it and imports the module again, until no new tracked
+  path is named, inside the existing `BUDGET_S`; the HEAD side is given the same paths. A file no commit
+  carries makes the module NOT MEASURED (`Reading.unmeasured`, printed *"not measured (the check cannot see
+  it, not refused)"*). A file the commit DELETES is a real break, compared at HEAD and refused.
+
+**What the mechanism does that the check does not require.** The checks were an empty `--repo` and one gate
+that reads `tests/`. Beyond them: `--repo` naming the estate or a worktree runs the guards; the route and the
+session binding share one definition of the estate; any tracked file outside the export roots is carried,
+not `tests/` only, and only when a module fails on it (exporting `tests/` whole was measured at +11 s per
+export and dropped); an untracked store is named as unmeasured; a deletion is told from a store.
+
+**Measured** (derived from data; `research/measure_cl907_export_import_failures.py` on 3d7fcd36, every
+library module the route would import, 1,653). 6 fail at import in the route's export: the row's
+`scripts/mc_fault_intake.py` (tracked `tests/` file), `scripts/mc_cl65_sesoi_v2.py` (untracked live cache),
+`adaptive_apex/runtime/attribution.py` (a real break at HEAD since 49b3b1c1, logged as CL-936, F255), and three
+`design_sims` modules printing non-ASCII into a cp1252 pipe at import, which fail the same way in any piped
+run and stay `inherited`.
+
+**Replay, pre-registered** (R1-R3 fixed at 8e0e58e5; `research/replay_cl907_landings.py`, the 20 newest
+landings touching code, old check against new). R1 PASS, R2 PASS: every landing CLEAN under both; on three
+landings `mc_fault_intake` is now imported and clean where it read `inherited`. Median check 16.3 s old,
+15.8 s new. The harness crashed once before reading any landing (`sys.modules` registration) and was fixed
+in place; no criterion changed. Not exercised by the replay: the unmeasured reading, pinned by its plant.
+
+**Simulation leg.** None owed: no figure, threshold or decision-path policy moves. The replay is the run on
+the shipped path, on real landings.
+
+**Break-test before adopting.** Recorded in the note: plants before code and run RED on HEAD; replay criteria
+fixed before the code; N stated; one design per row with its alternatives' evidence; the `tests/`-whole
+alternative dropped on cost; no settled ruling re-opened (CL-241's vault scope and CL-533's regressions-only
+and never-block-on-what-it-cannot-measure rules are kept); no module duplicated (the estate definition is
+`session_binding`'s, now shared).
+
+**Tests.**
+- `tests/test_cl865_route_target.py`: new, 7 collected, 7 passed; on HEAD's code 5 failed (the plants), 2
+  passed (the twins).
+- `tests/test_cl907_import_check_blind_spot.py`: new, 7 collected, 7 passed; on HEAD's code 4 failed (the
+  plants), 3 passed (the twins).
+- Closure set (`tools/suite_time.py select --base 8e0e58e5 --run -n 8`, 5 paths, 272 files): 4,503 collected,
+  4,182 passed, 2 skipped, 1 failed, 318 errors. Every red is environment or a mid-run write: 317 errors in
+  `test_cl768_wrapped_forms.py` and 1 in `test_cl878_close_localisation_cost.py` are git *"Permission denied"*
+  writing a scratch `.git` in Temp; the failure, `test_cl678_fault_class_order.py::test_e5`, is the door's
+  CL-936 class written into the tree mid-run before its vault row landed. The three files re-run alone: 363
+  collected, 363 passed. Live lane: 12 collected, 12 passed.
+
+**Found on the way, logged through the door.** CL-936 (`runtime/attribution.py` cannot import; F255, vault
+b9b0fe13, lines 28f48035) and CL-939 (a cluster made by a row move takes its number without the door's
+CL-657 check; F27, vault 71c9c391), the second found when CL-936's F253 was taken by fa4805f8 before landing.
+
+RULINGS: none taken and none asked. No provisional: CL-865 refuses what its own docstring never admitted and
+gives the guards the target its docstring names; CL-907's unmeasured reading never refuses, which applies CL-533's
+existing rule (its docstring: *"A check that runs past BUDGET_S reads UNMEASURED and refuses nothing"*) to a
+module it cannot see; it refuses nothing that was refused before.
+
+FILES. `adaptive_apex/governance/landed_imports.py`, `adaptive_apex/governance/session_binding.py`,
+`tools/safe_commit.py`, `tests/test_cl865_route_target.py` (new), `tests/test_cl907_import_check_blind_spot.py`
+(new), `research/R-CL865-CL907-route-targets.md`, `research/replay_cl907_landings.py`,
+`research/measure_cl907_export_import_failures.py`.
+
+LEFTOVERS: a module that reads a tracked DIRECTORY at import, or fails without naming the file, is read as before — `LIMIT — measured none at HEAD, the carry follows a named file only`
+LEFTOVERS: three design_sims modules print non-ASCII at import and fail in any piped run, read as inherited — `LIMIT — a true reading of a piped import, not this row's`
+LEFTOVERS: a module the check cannot see refuses nothing, by CL-533's rule for UNMEASURED, and whether an unmeasured reading should ever refuse a landing is the open NO_READING question of CL-764 — `LIMIT — not decided here, owes the four steps before it is asked`
+LEFTOVERS: a separate clone of the estate named by --repo is another repository and runs no estate guards — `LIMIT — route_refusal's documented scope, R-GIT-4 section 4`
