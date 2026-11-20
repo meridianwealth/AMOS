@@ -45,7 +45,10 @@ for p in (REPO, REPO / "scripts"):
 import mc_cl521_tif as G                                   # noqa: E402
 
 SYM = "BTC-USD.CC"
-FEES = ((0.0, 0.0), (80.0, 40.0), (60.0, 30.0))
+#: (38, 22) and (30, 15) were ADDED 2026-11-20 in the return to step 1 that step 2 sent back: the third
+#: and fifth rungs of Kraken's own spot table (kraken.com/pro/fees, read in full text 2026-11-20). The
+#: third is reachable by assets on platform alone since 2026-07-09.
+FEES = ((0.0, 0.0), (80.0, 40.0), (60.0, 30.0), (38.0, 22.0), (30.0, 15.0))
 HALF_SPREADS = (0.5, 0.006)
 OPTIONS = ("ioc", "day", "day_c", "ptt_1", "ptt_5", "ptt_15")
 

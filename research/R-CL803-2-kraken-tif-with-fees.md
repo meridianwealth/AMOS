@@ -195,3 +195,37 @@ correction of the 2026-11-11 ruling, whose evidence was its measurement.
 5. **Cont & Kukanov's result runs in step 1's direction and names its limit:** resting gains as the taker
    fee rises, and loses as the cost of catching up an unfilled order rises. Step 4's run-away world is that
    limit.
+
+---
+
+# RETURN TO STEP 1 — the rungs step 2 added, measured (added 2026-11-20, its own commit)
+
+*Step 2 found that the fee rung is not set by spot volume alone and that the third rung was unmeasured. The
+same script, the same store and seed, with two rungs added from Kraken's own spot table as read in full
+text on 2026-11-20: the third (38 taker, 22 maker; gap 16 bps a side) and the fifth (30 and 15; gap 15).
+Derived from data. No recommendation.*
+
+Cost per decision, round trip, in bps; each cell is the range of the point estimate across all eight
+worlds. The last column is the least favourable 95% upper bound of the difference from IOC in any world.
+
+| Option | Third rung, 38 and 22 | Least favourable upper bound vs IOC | Fifth rung, 30 and 15 | Least favourable upper bound vs IOC |
+|---|---|---|---|---|
+| IOC (as ruled) | 75.4 to 77.7 | | 59.4 to 61.7 | |
+| Rest to the day end | 46.6 to 52.9 | −15.5 | 32.8 to 39.1 | −13.1 |
+| Rest, entry cancelled at the exit decision | 43.2 to 49.8 | −19.1 | 30.4 to 37.0 | −15.6 |
+| Post 1 minute, then take | 62.7 to 69.0 | −6.5 | 47.7 to 53.8 | −5.7 |
+| Post 5 minutes, then take | 56.4 to 61.8 | −13.2 | 41.9 to 47.2 | −11.9 |
+| Post 15 minutes, then take | 52.8 to 57.9 | −17.7 | 38.6 to 43.4 | −16.1 |
+
+What it shows: at a gap of 15 to 16 bps a side every resting option is still cheaper than IOC in every
+world, and no interval contains zero. The margin is far thinner than at the bottom rung: post 1 minute
+then take is ahead by 7.8 to 13.7 bps a decision, and its least favourable bound is 5.7 bps.
+
+Break that this adds to every resting option, P2 to P4: **the saving is the rung's, and the rung can change
+without a trade.** Since 2026-07-09 a balance alone can move the account to the third rung, where the
+latency cost step 1 derived (16% of legs bounced and taken instead) is 2.6 bps a leg at this gap (derived,
+0.16 × 16) and takes a visible share of the thinnest margin. Which rung this account stands on today is
+not on our stores: the registry holds the ladder, and the last measured fee is its 2026-09-26 reading.
+
+Step 1's sentence *"which rung the account stands on is its 30-day volume"* is wrong and is corrected by
+step 2 above; it is left in place, as this note is corrected by addition.
