@@ -414,3 +414,101 @@ each clause, the figure that counts as material. In outline:
 | R-CL99-2: 2g | Reading UNDATED as not ex ante mislabels few families compared with reading it as ex ante, under the mix the stores show. | The measured mix: 5 before, 8 after, 16 undated. |
 
 R-CL99-4 moves no figure, threshold or policy, so it has no simulation: its test is the planted exercise.
+
+---
+
+# STEP 4 — PRE-REGISTRATION
+
+## 16. What is simulated, fixed before any code is written or run
+
+Session A15, 2026-11-20. **Committed before the gate script exists.** The script,
+`scripts/mc_cl910_registration_options.py`, is then committed alone, before any scored run, and its
+blob is cited in the results. The results are a third commit. Nothing here is built in the estate.
+
+**The shipped path.** Every power, label and detectable effect is computed by the shipped
+`adaptive_apex.research.sesoi` (`power_at`, `label`, `years_for_power`, `ALPHA`, `POWER_BAR`) and
+`adaptive_apex.research.registration_record.detectable_effect`. The script wraps them and re-derives
+none.
+
+**What is NOT simulated, said now.** Hansen's SPA itself is not run. A creation pass is a one-sided
+test at the ruled level 0.05 on the holdout statistic, standing in for the judge. Returns are not
+generated bar by bar: a strategy with true annual Sharpe S over Y years has the statistic
+S·√Y + a standard normal draw. Costs enter only through the SESOI. So the simulation sizes the
+policies' error rates under stated worlds. It does not predict any strategy.
+
+### Inputs, pinned
+
+Derived from data, read from the two step-1 records at their committed blobs:
+`artifacts/cl910_options/step1_run1.json` (blob f929e6b3) and
+`artifacts/cl910_options/step1b_run1.json` (blob 26594f12).
+
+| Input | Value | Basis |
+|---|---|---|
+| SESOIs | T2's eleven measured: 0.213, 0.2971, 0.3144, 0.4611, 0.4949, 0.6883, 0.8021, 0.9533, 1.0131, 1.5541, 2.1603 | derived from data (`t2_status.json`, 2026-11-20) |
+| Holdout windows | the 34 dated passes' windows, 3.75 to 9.07 years, median 8.94 | derived from data (`bg_passes.jsonl`) |
+| Forward correlation | 0.177, 0.416, 0.704: the lowest, median and highest of nine measured correlations to the book | derived from data (`bg_passes.jsonl`) |
+| Share of true edges, p0 | 0, 0.05, 0.10, 0.30 | chosen a priori. The stores cannot give it. 0 is the null world; 0.30 is deliberately generous |
+| A true edge's size | 1 or 2 times the strategy's own SESOI, equally likely | chosen a priori. 1 is the smallest edge worth funding; 2 is the kinder case |
+| Forward horizon | 3, 5 and 10 years | chosen a priori: the horizons section 12 reads |
+| Candidates a world | 500 | chosen a priori: enough for about 25 null passes at the 0.05 level |
+| Worlds a cell | 2,000 | chosen a priori: a Monte Carlo standard error near 0.005 on a 0.05 rate |
+| Level | `sesoi.ALPHA` (0.05, one-sided) and `sesoi.POWER_BAR` (0.80) | the estate's own, read from the module |
+
+A second world family, **INDEPENDENT**, draws a true edge's size from the same eleven SESOI values
+without regard to the strategy's own SESOI. It exists because the first family, **TIED**, assumes that
+edges scale with the SESOI, and nothing on the stores supports or refutes that.
+
+### The policies (leg S, R-CL99-5)
+
+Each world: 500 candidates, each with a SESOI and a holdout window drawn from the inputs; a share p0
+are true. A candidate passes creation when its holdout statistic exceeds the one-sided 0.05 bar. Then:
+
+- **5a** promotes every creation pass.
+- **5b-k1** promotes a creation pass only if its label at registration is CONFIRMATORY, power computed at its SESOI over its window at one hypothesis.
+- **5b-kN** is the same at the candidate count, 500.
+- **5g** sends every creation pass forward and promotes a strategy when its own forward statistic clears the 0.05 bar divided by the number sent forward.
+- **5i+5h** sends every creation pass forward and promotes the whole forward book when the equal-weight book's own forward statistic clears the 0.05 bar. The book's variance is its own realised one, so the test needs no assumed correlation.
+
+Forward statistics are drawn with pairwise correlation rho between strategies (one common factor).
+
+### What is scored, and what counts as material
+
+| Id | Invariant | Material threshold | If it fails |
+|---|---|---|---|
+| **I1** | 5b-kN closes the book: it promotes almost no true edge. | at most 5% of true edges promoted, in every TIED cell | Step 1's reading of 5b is wrong. R-CL99-5 is re-opened from section 5. |
+| **I2** | The pooled test holds its level with no true edge. | at p0 = 0 the book is promoted in at most 0.05 + 3 standard errors of worlds, at each correlation and horizon | 5h is not a valid test. The recommendation loses its second half. |
+| **I3** | The recommended route promotes materially more true edges than 5b-kN. | at least 30 percentage points more of the true edges that passed creation, at rho 0.416, horizon 5, for p0 0.10 and 0.30 | The recommendation has no advantage over refusing. |
+| **I4** | The recommended route promotes a book with no true edge far less often than 5a. | 5a promotes it in every world by construction; 5i+5h at most 0.05 + 3 standard errors (I2). Reported as the pair | as I2 |
+| **I5** | The per-strategy forward test cannot finish: 5g alone does not make 5h unnecessary. | 5g promotes fewer than 50% of true edges of size 1 x SESOI that passed creation, at horizon 5, rho 0.416, p0 0.10 | **The recommendation changes:** 5i with 5g, and 5h is dropped. |
+| **I6** | (leg T, R-CL99-1) The ratio read at registration orders passes: a creation pass in the lowest third of detectable-over-SESOI is a true edge more often than one in the highest third. | at least 10 percentage points, TIED, p0 0.10 | **The recommendation changes:** 1f is decoration and 1d would do. |
+| **I7** | (leg U, R-CL99-3) Applied as a hurdle, the Bonferroni z at the count rejects almost every true edge the 0.05 level passes. | at the count 7,188, fewer than 20% of the true edges that clear the 0.05 bar also clear the z, TIED | **The recommendation changes:** 3b is usable as a hurdle and 3d's "never applied" is wrong. |
+| **I8** | (leg V, R-CL99-2) Reading UNDATED as not ex ante mislabels fewer families than reading it as ex ante. | at the share of ex-ante families among the dated ones, 5 of 13, at least 2 fewer of the 16. Deterministic arithmetic, no draw | **The recommendation changes:** UNDATED is read leniently or left unread. |
+
+**Reported and not a bar** (each is a known weak point, and the figure is stated whichever way it goes):
+
+- **R1.** The share of nulls inside a book that 5i+5h promotes. The pooled test cannot name a member, so this is expected to be high. It is the cost of the recommendation.
+- **R2.** I6 in the INDEPENDENT worlds, and whether the bare detectable effect (1d) orders passes there better than the ratio (1f). If it does, 1f's value rests on the TIED assumption and the note says so.
+- **R3.** 5b-k1: how many true edges a label at one hypothesis would let through.
+- **R4.** I3 and I5 at every correlation and horizon, not only the cell that carries the bar.
+- **R5.** The pooled test's power when only the two strongest SESOIs are true edges and when only the weakest five are.
+
+### Plants, each of which must turn its own invariant RED
+
+- `--plant-independence`: the pooled test divides by the variance independence would give. **I2 must fail** at rho 0.416 and 0.704.
+- `--plant-hindsight`: the label's power is computed at the observed holdout Sharpe, not the SESOI. **I1 must fail.**
+- `--plant-shuffle`: the ratio is shuffled across candidates before it is read. **I6 must fail.**
+
+With no plant, I1 to I8 are evaluated as above. A plant that does not fail its invariant means the
+invariant cannot see the fault it exists for, and the gate is not evidence.
+
+### Seeds
+
+Fixed: 243 and 910. Fresh: 20261120, run once, after the fixed seeds, by `--seed`. All three are
+reported. An invariant holds only if it holds on all three.
+
+### What this cannot settle
+
+p0 and the size of a true edge are chosen, not measured. The pooled test's reach depends on both. The
+simulation can show that a recommendation fails under these worlds. It cannot show that the worlds
+are ours. Two own-experiments remain for the log, both grade E: whether families ruled first retain
+more out of sample, and how the SPA's p-value behaves on thousands of collinear rule variants.
