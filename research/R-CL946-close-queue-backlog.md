@@ -385,6 +385,31 @@ research leg (SafeRevert) supports separating culprit finding from the verdict. 
 that separation buys about 15% when both share two saturated slots. What moves the lag on this record is capacity
 or less work per close, and capacity's cost on this machine is unmeasured.
 
+## 8. Step 1, part E (cycle 2) — D's contention, and D with A, broken alone on the stores
+
+Cycle 2 opened 2026-11-20 at amos-assistant's word ("go ahead with the next cycle as you set it"), after section
+7 sent step 3 back with D in view. Measured on the same record, read 2026-11-20 ~15:30Z (derived from data).
+
+**D's open break (a): does a third concurrent close slow the others?** The record cannot say. Of the 92 runs since
+2026-11-10 that finished with a verdict, 90 spent at least 80% of their time beside another run, and 2 spent at
+most 20% (one CLOSED, 1.02 h, and one NOT_CLOSED, 1.83 h); the medians beside another are 1.76 h CLOSED (n 37) and
+1.89 h NOT_CLOSED (n 53). Two runs alone is no comparison, and a run's length is driven by its cluster's selection,
+not only by its neighbours. So the slowdown at two is unmeasured, and the slowdown at three cannot be read from the
+past at all. **D's simulated gain (section 7: lag 77 h to 32 h) assumes no slowdown; it is an upper bound, not an
+estimate.** Measuring it needs a trial (grade E: worth pre-registering as an experiment): a fixed set of closes run
+at two and at three slots on the same commits, with each run's per-phase stamps (CL-878, CL-891) compared. Breaks
+of such a trial: it spends slot-hours the backlog needs, and it shares the machine with the standing loops and the
+sessions' own suites, whose load varies by hour.
+
+**D with A (three slots, verdict first).** Section 7 shows why A bought little: no slack. A third slot adds slack
+(D left 117 open at the end against BASE's 180), so A on top of D may return verdicts sooner, but it inherits D's
+unmeasured contention, and A's own costs stand: a cause later than its verdict, two relays, and fewer causes by the
+end if the queue stays overloaded (section 7, H5). Not testable honestly before D's contention is measured.
+
+**Cycle 2 so far:** the step-1 reading now is that no queue rule moves the lag on this record without more capacity,
+and the capacity's cost on this machine is the unmeasured figure every option depends on. Step 2 for cycle 2 (sources
+on CPU contention in parallel test runs) and step 3 come next, in their own commits.
+
 ## Sources
 
 | Grade | Source | Used for |
