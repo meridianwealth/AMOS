@@ -111557,3 +111557,103 @@ FILES. adaptive_apex/execution/postonly_probe_runner.py, tests/test_cl803_probe_
 *Dated note, 2026-11-20 (session amos-assistant) — CL-803 RULED.* CL-803 RULED by Hussain, *"okay do it"*: R-CL803-1 as presented from research/R-CL803-1-probe-options.md (ask_readiness READY: prereg f51b764c, results 9d83778d, gate scripts/mc_cl803_probe_runner.py), with its stated weakness that the gate passed on its third scored run after two harness fixes on the same two seeds (803, 80301) and no fresh seed. Ruled: A7 builds the live arm (adaptive_apex/execution/postonly_probe_runner.py wired to the Kraken adapter behind the live-root gate and the account lock, no other change) and places four post-only fact orders on BTC-GBP at GBP 7 each, in order expire, cancel, match, touch, each only if the one before ended as planned; bounds enforced in code before any request: at most 6 orders (4 plus 2 to unwind a fill), at most GBP 14 at risk, the venue dead-man timer at 60 s renewed every 15 s, any fill sold back at once or a STRANDED record; run only while no other order of the account rests. Asked "why ... in one line" and "how many gbp order", he was told: to learn for about 12p whether the account is charged the 40 bps maker fee; four orders of GBP 7, GBP 28 in all, one at a time, at most GBP 14 at risk. Unchanged: the 2026-11-11 IOC ruling and every strategy and other order path. NOT ruled by this word: R-CL803-2, or the rate probe named as a later ask.
 
 *Dated note, 2026-11-20 (session amos-assistant) — the coordinator's model on 2026-11-20, for the RP-COORD-1 scorer.* RP-COORD-1's forward block (day 0 2026-11-13T20:09Z, ending 2026-11-27T20:09Z) scores the coordinator role, held provisionally by claude-opus-5-5 (`adaptive_apex/governance/agent_roles.py`). On 2026-11-20 the amos-assistant session did NOT run that model all day: by its own handover it ran claude-fable-5-2 in the morning and claude-opus-5-5 from then on (the exact switch time is not recorded anywhere; the session that switched did not write it). `adaptive_apex/governance/coord_speed.py` reads no model field, so S1-S4 for 2026-11-20 mix two models. The block's scorer should treat 2026-11-20 as mixed and name it, not credit the day to claude-opus-5-5 alone. Asked by Hussain which model the assistant should use, amos-assistant recommended keeping claude-opus-5-5 until the block is scored, and offered a pre-registered side-by-side after it.
+
+## Addendum 1411 — F257 / CL-946: the close queue's backlog researched through two four-step cycles, and trial E BUILT PROVISIONALLY: three close slots for 40 runs or until 2026-11-24T16:00:00Z, whichever comes first, measured and self-ending (2026-11-20)
+
+Session A13, worktree wt-A13. Cluster F257-CLOSE-QUEUE-BACKLOG, handed to A13 by amos-assistant on 2026-11-20.
+**PROVISIONAL.** It is built under Hussain's direction of 2026-11-20 (ledger note 0766b79b): a ruling-held cluster's
+recommended option is built after its four steps read READY, and Hussain reviews it afterwards. Claim taken with
+`--provisional research/R-CL946-close-queue-backlog.md` (ask_readiness READY: prereg 6f9926cb, results c44d6683).
+
+**THE GAP (R3).** The close queue's service rate is below its arrival rate.
+- **What exists today:** 115 closes wait, each a different cluster. Arrivals ran 61, 19, 35 and 28 a day over 11-17 to
+  11-20, against 8, 6, 6 and 15 finishes. The median wait from submit to verdict rose to 74 h (finish day 11-20). Two
+  slots run at once, and nothing measured, bounded or reported the lag.
+- **What is missing:** the one lever the research left, a third slot, has a cost on this machine that nothing on the
+  record could measure. 90 of 92 runs overlapped another, and no started row said how many ran beside it.
+
+**THE RESEARCH.** Everything is in `research/R-CL946-close-queue-backlog.md`. Fault CL-946 was logged through the door
+(vault 6d4b0883, door lines a86051c7).
+- **Cycle 1:**
+  - Step 1 (4aa1bc94, 5c16b51b, 8247387b): 502 slot-hours over 11-10 to 11-20 were 21% closes that passed, 34% deaths,
+    34% runs whose every red was someone else's, and 5% runs with the submitter's own red. Two runs that wrote
+    nothing for 59 h hold 119 of the 170 died hours.
+  - Step 2 (e1e7841d): 8 sources, quotes checked verbatim against raw re-fetches.
+  - Step 3 (6f2f23ff): recommended verdict first.
+  - Prereg 65a5b1a9, gate c346f8c8, results df4cdaad: FAILED on all three seeds. Verdict first cut the simulated median
+    lag only from 77 h to 65 h; three slots cut it to 32 h. The replay reproduces the record: 505 slot-hours against
+    502 measured. R-CL946-1 was withdrawn unsent.
+- **Cycle 2:**
+  - Step 1 (35c960cc, f8aed039): neither the record nor `data/governance/test_durations.jsonl` (evidence@6d39d018dd3b, with `data/governance/close_queue.jsonl`) can measure contention.
+    The store is confounded by era, and its paired groups number 1, 12 and 4.
+  - Step 2 (51cc4b07): 9 sources. None gives a figure for a step from 2 to 3 concurrent jobs. They say our workload
+    contends on Windows.
+  - Step 3 (3085056f): recommended trial E.
+  - Prereg 6f9926cb, gate 5260bf91, plant results c44d6683: PASS. A true 1.8x slowdown is adopted in 0% of worlds, no
+    slowdown in 91 to 92%, and a 2.5x slowdown stops by run 20 in about 97%.
+
+**WHAT WAS BUILT (b6ee4c6c).**
+- `adaptive_apex/governance/close_queue.py`:
+  - **Trial constants:** `TRIAL_SLOTS = 3`, `TRIAL_RUNS = 40`, `TRIAL_ENDS = "2026-11-24T16:00:00Z"`.
+  - `slots(rows, now_t)` gives 3 inside the trial and `CLOSE_SLOTS = 2` otherwise.
+  - `stop_trial()` records a `trial_stopped` row.
+  - `tick()` takes its cap from `slots()` when no cap is passed, and tags every `started` row with `concurrent`.
+- `tools/close_queue.py`: a `trial-stop --by --why` verb.
+- `research/measure_cl946_trial.py`: the read-only trial reader. It applies the gate's committed rules unchanged.
+- **What the mechanism does that the check does not require:** the trial CANNOT overrun. The runner returns to two
+  slots by itself at 40 three-wide starts or at TRIAL_ENDS, and at its next pass after a `trial_stopped` row, with
+  no edit and no restart.
+
+**THE TRIAL ENDS** at 40 runs started three-wide, or at **2026-11-24T16:00:00Z**, whichever comes first, or earlier
+if the stopping rule fires. TRIAL_ENDS is a fixed literal: an adoption of the code later than today shortens the
+trial and never lengthens it.
+- **Stopping rule (pre-registered):** checked after every 10 trial runs. Stop if R's lower 95% bound is above 1.5, or if
+  deaths per trial run exceed 0.39.
+- **Adoption rule (pre-registered):** adopt 3 only if R's upper 95% bound is below 1.5 (derived: three slots beat two
+  if and only if 3/R > 2), and deaths do not rise beyond the comparison period's 95% bound.
+- **Otherwise** two slots stand, and only the measured slowdown is recorded.
+- A13 reads the trial with `py -3.14 research/measure_cl946_trial.py` at each 10-run checkpoint. When the stopping
+  rule fires, A13 runs `tools/close_queue.py trial-stop` and reports the verdict to amos-assistant the same turn.
+
+**WHAT MUST NOT MOVE.**
+- What a close proves: T and every selected gate (ruling 1116).
+- Any verdict.
+- Rulings 1113, 1110 and 990.
+- The gate-slot count.
+- `CLOSE_SLOTS` itself, which stays 2.
+
+**PROOF.**
+- `tests/test_cl946_slot_trial.py`: 7 collected, 7 passed after the build. On HEAD before the build, the 5 plants
+  FAILED and the 2 twins passed.
+- Close-queue suites (test_cl572, test_cl861, test_cl673, test_cl611, test_cl608, with the new file): 96 collected,
+  96 passed.
+- Focused (`tools/suite_time.py focused`, test-select-4, with scanners, 73 files for 3 changed paths): 1364 collected,
+  1360 passed, 4 deselected to the live lane.
+- Live lane: 4 collected, 4 passed (sealed, read-only, snapshot ee861665b97f).
+
+**ALSO RECORDED.**
+- At amos-assistant's ask, the four recurring standing reds of 11-17 to 11-20 were run at HEAD 39dd9461. All four
+  are green there: 25 collected, 24 passed, 1 skipped (the skip is the register-order test's own "no live row is held
+  by a live blocker"). None has an open owning row.
+- Three of the four were never localised by any close (UNKNOWN, "over the 4-red budget").
+
+**LEARN (step 23).**
+- I stated a time in the research note (section 13) from memory, not from the clock. It was struck and corrected in
+  b6ee4c6c. The skipped step was the check-the-date rule before dating.
+- In a message to amos-assistant I first claimed the standing-red closes "ran too late to see them fixed". That is
+  wrong, because a run repins to the tip at its start (CL-673). I corrected it the same turn.
+
+RULINGS:
+- **R-CL946-2 PROVISIONAL:** run trial E as pre-registered. Built under direction 0766b79b, for Hussain's review after.
+- **R-CL946-1** (adopt verdict first): withdrawn unsent; its gate failed.
+
+FILES:
+- `adaptive_apex/governance/close_queue.py`
+- `tools/close_queue.py`
+- `tests/test_cl946_slot_trial.py`
+- `research/measure_cl946_trial.py`
+- `research/R-CL946-close-queue-backlog.md`
+- `research/measure_cl946_close_backlog.py`
+- `scripts/mc_cl946_verdict_first.py`
+- `scripts/mc_cl946_slot_trial.py`
+- `MILESTONE_LEDGER.md` (this addendum)
