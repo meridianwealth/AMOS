@@ -111989,3 +111989,67 @@ FILES.
 - adaptive_apex/series/kept_blocks.py (new), adaptive_apex/data_vendors/market_data.py (`_publish` and `_record_vintage` only), tests/test_f14l1_keep_replaced.py (new), in 3096c90a
 - adaptive_apex/series/vintage_arrival.py (new), adaptive_apex/data_vendors/market_data.py (`_record_vintage` only), tests/test_f14l2_vintage_arrival.py (new), in 7b5e3e1e
 - MILESTONE_LEDGER.md (this addendum)
+
+## Addendum 1419 — F03 / CL-941 and CL-948 BUILT PROVISIONALLY: a junk LEADING BLOCK of a daily series (CHRW's one print 15.8x the next session, MRVL's three bars on a 4x split basis) is neutralised in place before the creation loop's judge reads it; one rule, B1C, for both rows (session A2, worktree wt-A2, 2026-11-20)
+
+**The rows (R4, with file and quote).**
+* **CL-941:** `data/cache/CHRW_US_ohlcv.csv` opens *"1997-10-15,348.0,364.0,336.0,360.0,53.7001"* against *"1997-10-16,23.25,23.25,22.25,22.75,3.3936"*.
+  * The kill criteria's buy-and-hold comparator starts at bar 0 (`run_specifications.trades_for`).
+  * For S-BG-11265 (CHRW.US) it read *"+0.1845"* at the decision close and *"+17.3259"* at the next open.
+  * `research/outlier_policy.py` refuses the case by design: *"a one-sided window cannot tell a spike from a jump"*.
+  * Six of 433 cached daily series carry such a first bar.
+* **CL-948:** `data/cache/MRVL_US_ohlcv.csv`'s first three closes, 226.5, 217.4376 and 221.0, sit above *"2000-06-30,55.2344,59.0,50.75,57.0,12.1267"*.
+  * The only recorded splits multiply to 4. Divided by 4, the block runs smoothly into the next session.
+  * CL-941's gate found it: its GREEN plant failed on series like this one.
+
+**The gap.** Nothing judged a series' opening prints. Provenance trusts every bar, and the outlier rule cannot see an edge. A junk lead therefore scaled every KC1-KC3 verdict on its series by its factor: crushed for CHRW and TSM (passes come easy), inflated for TAO (696-fold), ICP, TSCO and EXPE (fails against a buy-and-hold that never existed).
+
+**What was built (e8931db2), the rule from the two notes' step 3, unchanged:**
+* `adaptive_apex/series/first_block.py` (new) holds rule B1C. Bars 0..L-1, a block of 1 to 20, are flagged when the jump from bar L-1 to bar L meets all four conditions:
+  * more than 2x;
+  * more than 5x every move inside the block;
+  * more than 5x each of the next four moves;
+  * between bars at most 7 calendar days apart.
+* Each flagged bar takes bar L's value. The dates are kept, so the count-based holdout boundary does not move: CL-941 step 3 measured that dropping bar 0 moves it in one series in four.
+* Every bar is recorded as an `outlier_policy.Exclusion` with its original value.
+* With a one-bar block, B1C IS CL-941's SCAN.
+* `scripts/loop_background.py`:
+  * `prepare_instrument` applies it to daily series after the trusted-prefix cut and before TRUNCATE, keeping the reading in `_FIRST_BLOCK_READINGS`;
+  * `judge_survivor`'s row carries it as `first_block`, recorded and never gating.
+
+**What it does that the check does not require:**
+* It keeps every original value on the record, so a wrong call can be read back.
+* It reads a calendar gap as a gap: SU.PA's 585 days after four flat prints are left alone.
+* It says NOT_JUDGED, never CLEAN, where it cannot judge.
+
+**The evidence (research notes, both READY on `tools/ask_readiness.py` and conforming under R-24 (c)):**
+* `research/R-CL941-junk-first-bar.md`: steps 347336e0, a49a76b4, 4014f64f; pre-registration 48f446bd; gate `scripts/mc_cl941_first_bar.py` 48b09b3b; results c0172374.
+  * Its C2 was VACUOUS (the real set was its own complement). It was corrected the same day (ea659c3f) and re-measured below.
+* `research/R-CL948-leading-block.md`: steps 937cda50, a48124c7, 4774ca03, b4bb8310; pre-registration 9b5b236a; gate `scripts/mc_cl948_leading_block.py` 84367b15; results 322b2e49.
+  * Recall on planted blocks 0.9988-0.9995 on four seeds.
+  * 1 false flag in 11,037 genuine mid-history starts.
+  * SCAN flags 0 of 11,037, which gives CL-941's C2 its real measurement.
+* Neither note's exception reading falls under Sharia, live orders or money, or an ARCH-06 ratification. In the code, no paper or live runner calls `prepare_instrument`.
+
+**Tests.**
+* `tests/test_cl941_cl948_first_block.py` (new, 10):
+  * on a `git archive` of HEAD, the 5 plants are RED and the 2 twins GREEN (the 3 rule tests need the module);
+  * with the build, 10 passed.
+* Focused (`tools/suite_time.py focused --scanners`, 144 files): 2,609 collected, 2,605 passed, 1 skipped, 2 failed, 1 error.
+  * Rerun alone with the sandbox off, `test_wave_claims` and `test_f48_cited_evidence_unstaged` pass. That is ENV: the sandbox refused git object writes.
+  * `test_done_index` fails on CL-937's vault cell, *"claims BUILT with no date"*. That is PEER, A14's F254 row; A14 has been told.
+* Live lane: 43 collected, 43 passed.
+
+**Learn (step 23):** CL-941's first gate had a criterion that could not fail. My own correction names the skipped step: the pre-registration's break-test of its own criterion, a RED plant for the recommended rule on C2.
+
+RULINGS: none in this addendum. CL-941 and CL-948 are ruling-held rows BUILT PROVISIONALLY under Hussain's direction (ledger note 0766b79b, "yes for 1"), and he reviews them after.
+PROVISIONAL:
+* CL-941 and CL-948, rule B1C: four numbers chosen a priori and simulated (2x; 5x; 20 bars; 7 days).
+* **For R-CL814-2:** S-BG-11265 stands on CHRW.US. If Hussain's answer re-checks it, the re-check reads the NEUTRALISED series, whose comparator is no longer crushed 15.8-fold.
+* The creation-side counted re-judges (`scripts/run_bound_rejudge.py`, `scripts/run_presample_rejudge.py`, `scripts/run_convention_recheck.py`) call `prepare_instrument` and read neutralised series. The 7 neutralised series' fingerprints move, so any re-check keyed on them is owed again.
+LEFTOVERS:
+- the fold of CL-941 and CL-948 (CL_DISPOSITION, FOLDED_CL_IDS, vault Status cells, ratchet) `CL-941`
+- for Hussain's review: whether ARB-USD's 2021 stretch is a different asset under the same ticker (the one flag on genuine starts) `LIMIT — a review item, no row`
+- for Hussain's review: SU.PA's four flat 1990 prints before a 585-day gap, and the early 2x jumps of ADDYY, VET-USD and WPM.TO with no recorded split `LIMIT — review items, not established`
+- R-CL814-2 is with Hussain `RULING CL-814`
+FILES. `adaptive_apex/series/first_block.py`, `scripts/loop_background.py`, `tests/test_cl941_cl948_first_block.py` (e8931db2). `research/R-CL941-junk-first-bar.md`, `research/R-CL948-leading-block.md`, `scripts/mc_cl941_first_bar.py`, `scripts/mc_cl948_leading_block.py` (the commits above). `MILESTONE_LEDGER.md` (this addendum).
