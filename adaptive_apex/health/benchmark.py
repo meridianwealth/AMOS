@@ -2458,6 +2458,10 @@ FAULT_CLASS: Dict[str, str] = {
     # run_replay.py passes venue="replay" beside a kraken spec: raised at the
     # session gate, now refused at VENUE_IDENTITY (found by A4, CL-927 build)
     "CL-929": "K05",
+    # a WAITING claim keeps the holder it met, is not re-read on release,
+    # records no override and reserves nothing unless ALONE (found on F245,
+    # F250 and F25, 2026-11-20)
+    "CL-930": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
