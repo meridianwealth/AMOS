@@ -1460,8 +1460,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e8e3aefa28a119918d62f7509bac681dbc39cd36"~~   # its pin, struck 2026-11-20 by the F03 / CL-941, CL-948 fold below
 #: ~~UNFOLDED_CL_BASELINE = 99~~   # struck 2026-11-20 by the F206 / CL-803, CL-954 fold below; was: 2026-11-20 by the F03 / CL-941, CL-948 fold (A2, ledger addendum 1419; left since the pin e8e3aef: CL-941, CL-948; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9e7ea01
 #: ~~UNFOLDED_CL_VAULT = "9e7ea017cf7c5f7cbff7dbe733fc8ae7e4feb3e8"~~   # its pin, struck 2026-11-20 by the F206 fold below
-UNFOLDED_CL_BASELINE = 101   # 2026-11-20 by the F206 / CL-803, CL-954 fold (A7, ledger addendum 1421; left since the pin 9e7ea01: CL-803, CL-954; arrived: CL-961, CL-962, CL-963, CL-964) MEASURED with tools/ratchet_pin.py at vault b215a93
-UNFOLDED_CL_VAULT = "b215a937ec2d22d8ae4ec7d5cf432d4a73373e52"
+#: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-20 by the F256 / CL-943, CL-944, CL-959 fold below; was: 2026-11-20 by the F206 / CL-803, CL-954 fold (A7, ledger addendum 1421; left since the pin 9e7ea01: CL-803, CL-954; arrived: CL-961, CL-962, CL-963, CL-964) MEASURED with tools/ratchet_pin.py at vault b215a93
+#: ~~UNFOLDED_CL_VAULT = "b215a937ec2d22d8ae4ec7d5cf432d4a73373e52"~~   # its pin, struck 2026-11-20 by the F256 fold below
+UNFOLDED_CL_BASELINE = 101   # 2026-11-20 by the F256 / CL-943, CL-944, CL-959 fold (A1, ledger addendum 1422; left since the pin b215a93: CL-943, CL-944, CL-959; arrived: CL-965, CL-966, CL-967) MEASURED with tools/ratchet_pin.py at vault 71910e9
+UNFOLDED_CL_VAULT = "71910e974556145ea84ae9a8a6fe0fb61f19c6ce"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2838,6 +2840,9 @@ FOLDED_CL_IDS = frozenset({
     "922",    # FOLDED_DONE - a step is dated by the words it heads; a heading-only rename cures (F249, b0bf728c, addendum 1416)
     "923",    # FOLDED_DONE - levels 1 to 4, results outside parentheses, unread step heading printed at landing (F249, b0bf728c)
     "938",    # FOLDED_DONE - a note with no results is told IN PROGRESS or no step read (F249, b0bf728c, addendum 1416)
+    "943",    # FOLDED_DONE - the 19 ruled-behaviour survivors read: 22 declared plants, 2 readings (F256, 245af6d6, addendum 1422)
+    "944",    # FOLDED_DONE - the ruled-behaviour record renewed nightly on what changed (F256, 245af6d6, addendum 1422)
+    "959",    # FOLDED_DONE - R-CL-12's first-dial order pinned by a test and a plant (F256, 245af6d6, addendum 1422)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

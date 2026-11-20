@@ -3234,6 +3234,12 @@ CL_DISPOSITION: dict = {
     "922": FOLDED_DONE,
     "923": FOLDED_DONE,
     "938": FOLDED_DONE,
+    # F256 (2026-11-20, A1, ledger addendum 1422; vault cd4f3fa3): the ruled-behaviour record is RENEWED by the
+    # nightly on what changed (CL-944, ruled_behaviour.due and start_due_rerun); the 19 unread survivors read, 22
+    # declared plants and 2 readings (CL-943); R-CL-12's dial order pinned by a test (CL-959). Build 245af6d6
+    "943": FOLDED_DONE,
+    "944": FOLDED_DONE,
+    "959": FOLDED_DONE,
 }
 
 
