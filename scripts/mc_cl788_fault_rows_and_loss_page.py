@@ -6,8 +6,10 @@ PRE-REGISTERED (fixed before this script was written; research/R-CL788-register-
 section 8, which amends section 7: the clauses are scored on two REFERENCE policies written from
 section 6, with HEAD's own functions imported as the plants).
 
-  REF-reader (c1)  cells by `id_registry._cells` (imported); a `| **CL-` row at FAULT_LOG_HEADER's
-                   width is yielded, any other is NAMED as mis-shaped.
+  REF-reader (c1)  as AMENDED in section 10 (run 1 FAILED G2 and G3, section 9): a line matching
+                   `_ID` is a fault row; cells by `id_registry._cells` (imported), each re-escaped
+                   to its written bytes; at FAULT_LOG_HEADER's width it is yielded, any other is
+                   NAMED as mis-shaped.
   REF-alarm (1c)   HEAD's `rules.register_shape(root, vault=...)` unchanged, then its candidate for a
                    register DROPPED iff daemon_alive.get("shared_watch") is True and (the register's
                    text is empty, or `shared_watch.open_events(root)` holds an event whose file is
@@ -70,16 +72,19 @@ _ID = re.compile(r"^\|\s*\*\*(CL-\d+)\*\*")
 
 # ------------------------------------------------------------------ the two reference policies --
 def ref_reader(text: str) -> Tuple[List[List[str]], List[str]]:
+    # Second amendment (section 10 of the note, 8925c925): select by the _ID pattern, not
+    # startswith("| **CL-") (run 1 lost every unpadded row there), and re-escape each cell to its
+    # written bytes (run 1: _cells unescapes \| and moved CL-306's live Status text).
     rows, named = [], []
     for line in text.split("\n"):
-        if not line.startswith("| **CL-"):
+        m = _ID.match(line)
+        if not m:
             continue
-        c = _cells(line)
+        c = [x.replace("|", "\\|") for x in _cells(line)]
         if len(c) == WIDTH:
             rows.append(c)
         else:
-            m = _ID.match(line)
-            named.append(m.group(1) if m else c[0].strip("| *"))
+            named.append(m.group(1))
     return rows, named
 
 
