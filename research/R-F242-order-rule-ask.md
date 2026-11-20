@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, 2026-11-20 (date -u). Cluster F242-REGISTER-ORDER-ST
 
 **Nothing is changed by this note.** `tools/register_order.py` `ready` and `blockers_of`, and every register cell, stay as they are until he rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The question
 
@@ -150,3 +150,43 @@ Same script, record `artifacts/f242_order_rule/step1_run3.json` (vault 3afcd77, 
 2. Where a type must be inferred from text, a trained model reaches F1 from 0.41 to 0.70 on "Block" links (grade A, one study). Our rule is far cruder than that model, and step 1's C2 is a keyword version of the same idea: it was wrong on 3 of 3.
 3. The other way has two legs. Explicit links go missing, because people must enter them by hand (Raatikainen, read twice; its 74% figure was read once and is not used). And a language model can infer requirement dependencies at 86% F1 in one domain (Darif). Both bear on C3 and D: a token nobody types protects nothing. Neither supports reading every id as a blocker.
 4. **Disagreement between the legs, stated.** The research is about trackers with thousands of issues and many writers. Our register has 46 live rows and a handful of writers, all sessions under one drill. A missing-link rate measured at Qt does not transfer; whether our writers would use a token is unmeasured.
+
+## Step 3: the options refined, and the recommendation
+
+Written from steps 1 and 2 only, before any pre-registration and before any simulation code exists.
+
+**Dropped, each for a break measured in step 1.**
+
+- **C1, the first sentence declares.** Today it is B, plus it drops ids from the later sentences of blocked cells, and it rests on finding a sentence end in cells full of "addendum 672." and file names. It buys nothing B does not.
+- **C2, a marker word declares.** 3 edges declared, 3 of 3 mentions by their own words. Step 2 agrees: even a trained model types "Block" links at F1 0.41 to 0.70.
+- **C3, a fixed token alone.** It drops every blocked cell's ids on day one and silences `--freed` until 14 cells are reworded by their owners. D keeps its one strength without that cost.
+- **B, the literal wins, alone.** D is B cell for cell on today's register and differs only where B is broken: under B a not-blocked cell cannot declare a blocker at all.
+
+**Carried to step 4: T, A and D.** T is today and is the baseline. No option was added in this step, so nothing goes back to step 1.
+
+**THE RECOMMENDATION: D.** A cell that opens with a not-blocked literal declares no blocker by its prose. A cell that does not is read as today. In either, an id after `BLOCKED-BY:` is a declared blocker. A row is ready when it names no live declared row.
+
+**Why, from steps 1 and 2.**
+
+1. The whole live graph is 5 edges, and by their own words all 5 are mentions (step 1). Today those mentions do two things nobody chose: they put the five mentioned rows at Order positions 1 to 5, a tier 3 row among them, and they leave the order test one appended word from red. A keeps both and adds a third, holding 5 rows whose cells say nothing blocks them, against `tools/register.py --startable`, which lists all 5.
+2. Every tool read in step 2 takes a blocker from a typed field and never from prose (grade B, three tools). The one peer-reviewed measurement of inferring a blocking type from text is moderate at best (grade A, not replicated). T and A are inference from prose with no model at all.
+3. D follows each cell's own first word, which is what `ready` already does and what a session reading the cell does.
+4. On the register's own history the order test fails on 0 of 400 commits under D, against 94 under T and A.
+
+**What D costs, and it is not small.**
+
+1. 40 of 46 Order cells move on the day it is adopted, and 93 of 1,035 pairs of rows swap. The assistant would regenerate the column once. My reading is that this is the correction and not a side effect, because what moves is the five mentioned rows falling back to where their tier puts them. That reading is mine.
+2. Two rows lose "frees 1" at Hussain's sitting: L32 and X17.
+3. D's protection for a real blocker in a not-blocked cell is a token someone has to type. Step 2's other-way source says hand-entered links go missing. On our register the case has never occurred (0 of 32 cells), so the size of this risk is unmeasured. Step 4 simulates it at the worst case, where nobody ever types the token.
+4. The register's own conventions would need one sentence saying how a blocker is declared. That text is in the vault and is not mine to write.
+
+**What would make me recommend A instead.** If real blockers in not-blocked cells were commoner than mentions, A's false holds would cost less than D's missed blockers. On the stores it is 0 real against 5 mentions in 32 cells. Step 4 finds the rate at which the two cross.
+
+**What is fixed here, before the pre-registration, so it cannot be chosen with a result in view.**
+
+- The harm counted is the sum of two errors per register, with equal weight, chosen a priori because nothing on the stores prices one against the other: a MISSED BLOCKER (a row ordered before a row that really blocks it) and a FALSE HOLD (a row not ready at the start although nothing real blocks it). Weights of 2 to 1 each way are reported and do not gate.
+- Every criterion is read POOLED over all registers of a world, per seed, and must hold on every seed. Not per register.
+- The stores' rates the worlds use: a mention of a live row in a not-blocked cell, 5 of 32 (derived from data, step 1). A real blocker in a not-blocked cell, 0 of 32 on the stores; the world uses 3 of 32, the rule-of-three upper bound for zero events in 32, chosen a priori as the case least kind to D.
+- The share of real blockers a writer marks with the token is unknown. Three values are run, 0, 0.5 and 0.9, chosen a priori, and the deciding criterion is read at 0.
+
+**If Hussain rules D, what is built (not before):** `blockers_of` and `ready` in `tools/register_order.py`, their tests, the tool's docstring, and one planter. The assistant runs the regeneration. CL-928 (one-digit handles) is a separate row in this cluster and is built on its own. **If he rules A:** `ready` loses its literal clause, 0 cells move, and the five cells are his or their owners' to reword. **If he rules neither:** today stands, with the cycle now named (89ef7ccc).
