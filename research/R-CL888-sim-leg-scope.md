@@ -2,7 +2,7 @@
 
 Session A6, worktree wt-A6, 2026-11-20. Research only: nothing is built and no bar moves until Hussain rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## The defect, with its file and its quote (R4's form)
 
@@ -313,3 +313,83 @@ fd0b8887 by the same script (its `refined_option` block); the tree had moved, so
 - **What (f) does not fix.** A declared file can be borrowed (114 scripts are named by more than one note). A
   note whose figure moves can declare a plant where a simulation was owed: the reader cannot judge which was
   owed; `fix_loop.py prove` and review still must. And it is an indicator like any other (Campbell, 2.3).
+
+## Step 3 — the options refined, restated, and the recommendation
+
+### 3.1 What steps 1 and 2 leave of each option
+
+| Option | Stands? | Why (step and section) |
+|---|---|---|
+| (a) forward-only, script must exist, new notes at their first commit | no, as drawn | never reads a four-step note (1.2); refuses a note that follows drill step 13 (1.2); exempts the past, against Kaplow (2.5) |
+| (b) every note by script existence, re-pin 72 to about 148 | no | marks 55 honest notes nonconforming and refuses the next one (1.3); reds the recorded ratchet (1.3); the count then has no way down |
+| (c) (a) plus retrofitted simulations | no | a simulation written knowing the decision is postdiction (2.4), for the 55 that ran none |
+| (d) a declared line naming a file | the core of (f) | must read a path, not the line's presence (step 1 continued); must name a plant as a plant (2.2, 2.6) |
+| (e) the run store | no | not in a worktree or a sealed close; the first row arrives after the note (1.6) |
+
+### 3.2 The refined option (f), restated
+
+1. **The leg is read from one declared line, by path.** `**Simulation leg:** scripts/mc_<name>.py`. The file
+   must exist in the tree the commit lands and carry a conforming `R24` literal. The word, a world count, a
+   path elsewhere in the text, and a line that names no file admit nothing.
+2. **A planted run may stand as the third leg only under its own name.**
+   `**Simulation leg (planted run):** tests/test_<name>.py`. The test file must exist in the landing tree. It
+   is counted and printed apart from simulations, so the record never calls a plant a simulation.
+3. **Reach, forward.** A note first committed after the cutover is read by (1) and (2) at EVERY landing that
+   touches it and by the ratchet. A declared four-step note before step 4 stays admitted and listed, as today
+   (CL-863); once the marker is gone it must conform.
+4. **Reach, backward: re-count, do not refuse, do not retrofit.** The notes before the cutover keep their
+   place under the pin of 72, which does not move. Those whose leg stands on words (78 today) are LISTED BY
+   NAME in the conformance report and pinned as a second count that may only fall. A note leaves the list by
+   a dated addition of the declared line pointing at what it already ran. No simulation is written after the
+   fact for a decision already taken.
+5. **Not in (f), and said so:** no back-reference from script to note (it would refuse 14 of 34 honest new
+   notes); no run-store reading; no judgement of whether a simulation or a plant was the one owed.
+
+### 3.3 The recommendation
+
+**I recommend (f), with the planted run admitted under its own name (point 2).**
+
+- It closes the row's fault: a planned script, the bare word, or someone else's world count no longer admits
+  a note (1.1, 2.3).
+- It ends the hidden disagreement between drill step 13 and R-24 (c) without excusing any note. Every note
+  still owes a third leg that is a FILE; a note where no figure moves points at its plants, which drill step
+  12 already makes it write (2.2).
+- It reads the four-step notes where they gain their legs (step 1 continued).
+- It tells the truth about the past without postdiction (2.4, 2.5).
+
+Why not (f) with simulations only (point 2 dropped): 15 of the 16 text-only notes added since 2026-11-19 say
+none was owed. Each would be refused at landing for following step 13, or would grow a throwaway `mc_` script
+to pass (Campbell, 2.3). That is a defensible ruling, and it is Hussain's: it says R-24 (c) overrides step 13.
+
+**What is Hussain's to rule, as two separate questions (one yes does not answer two):**
+
+- **R-CL888-1, what the third leg may be.** (i) A simulation only. (ii) A simulation, or a planted run named
+  as a planted run. Recommended: (ii). Basis: R-24 (c)'s text says *"a simulation"*; step 13 asks for one only
+  *"where a figure, threshold or policy moves"*; Morris and Jia & Harman treat the two as different evidence,
+  so (ii) changes what R-24 (c) admits and cannot be mine.
+- **R-CL888-2, the reach.** (f)'s points 3 and 4: forward at every landing, the past listed and pinned apart.
+  Against (a) and (b) as broken above. Recommended: (f).
+
+Provenance of the figures an eventual build would carry: the cutover is the build's own commit (chosen a
+priori: no earlier date can be enforced, no later one has a reason). The second pin is the measured count on
+the build's tree (derived from data, `research/measure_cl888_sim_leg.py`). No other number enters.
+
+### 3.4 What step 4 must test, and the worlds it must contain
+
+The readers are deterministic, so a simulation earns its place only on what the stores cannot show: notes
+that do not exist yet, in forms nobody has written yet. Step 4 pre-registers, then runs:
+
+- **Worlds of synthetic notes with the truth known**, drawn by pseudo-random sampling: a simulation was run
+  and its gate exists; only plants were run; nothing was run and the note says so; a planned script that does
+  not exist; a borrowed gate; the word in a negated sentence or a peer's world count. Mix drawn around the
+  measured shares, with the text noise seen in the stores (the eight existing line forms, stray paths, the
+  word in headings).
+- **Readers compared on the same notes:** today's words; script-exists-anywhere (the reading (a) and (b)
+  share); (f) with simulations only; (f) with the planted run; (f) with a back-reference.
+- **Landing points compared on synthetic commit histories:** at the first commit only (today), against every
+  commit touching a post-cutover note.
+- **It must be able to overturn me.** If script-exists-anywhere admits none of the must-refuse notes, the
+  declared line adds nothing and the simpler reading wins. If (f) refuses honest notes under the text noise,
+  the line is too brittle to rule on.
+- **It cannot test:** whether authors game a declared line (no source measured it, 2.3), or whether a
+  retrofit would have been honest. Both stay stated limits.
