@@ -2301,7 +2301,7 @@ CLUSTERS = (
     Cluster(
         key="F216-RULE-PROGRAMME",
         mechanism="the rule programme (`research/rule_programme.py`, `config/rule_programme.yaml`) carries L98: cells of the family-by-horizon grid still short of researched rules are owed in waves, each wave admitted, refused on cost or wired; a standing programme, not one fix",
-        rows=("777",),
+        rows=("777", "912"),
         founded_on=("777",),
         files=("adaptive_apex/research/rule_programme.py", "config/rule_programme.yaml"),
         tier=3,

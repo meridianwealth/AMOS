@@ -2399,6 +2399,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the dispatcher re-hands a cluster pooled by ruling at every close submit
     # (F19, twice by 2026-11-20)
     "CL-911": "K05",
+    # the rule bench skips its duplicate door on a null excess phi, which a
+    # sub-day-only rule always produces on daily null worlds (F216 / CL-777
+    # wave 4)
+    "CL-912": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
