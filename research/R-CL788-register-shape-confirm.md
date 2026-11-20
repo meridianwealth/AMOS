@@ -9,7 +9,7 @@ here and the recommended option is built PROVISIONAL once this note reads READY 
 `tools/ask_readiness.py`. Not a kept kind: no Sharia screening, no live order or money, no F203
 ratification.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Measured at wt-A4 HEAD ab50dd97 against vault afb16f1 (`C:\Users\info\Documents\AMOS-vault`) and
 the live alert store `data/alerts/outbox.jsonl` of the live tree.
@@ -226,3 +226,48 @@ cite them); SINTEF YA-711 and the IOGP report (404).
   create an unavoidable need to temporarily tolerate unexpected inputs."* (§4). **The other way:**
   S3, *"Be liberal in what you accept, and conservative in what you send."* Scope: S2 and S3 are
   about network protocols; carrying them to an internal register is our reading.
+
+## 6. Step 3 — the options refined, and the RECOMMENDATION
+
+Every option here was broken in step 1 (section 4); refining added no new option, only bounds on
+1c and c1, each measured in step 1.
+
+**RECOMMENDATION for R-F46-1: confirm the tier (P1) and the content-hash key for a RE-RENDER, and
+refine with 1c — the shape alarm yields no candidate for a register whose content is EMPTY or for
+which `shared_watch.open_events` holds an open loss event, PROVIDED the caller's daemon liveness
+reads `shared_watch` alive; when it does not (or liveness is not supplied), the shape alarm keeps
+the case exactly as built.** Reasons, from steps 1 and 2:
+* 1a's five re-render keys behaved as ruled (one page per re-render, the single 24 h P1 repeat);
+  the tier's basis — a repair in 3 to 23 minutes on record — breaks 1d.
+* 1a's one break is the LOSS class: the empty hash `e3b0c44298fc` collided two incidents, and on
+  11-13 the same loss paged twice. Since F150 (CL-621) a loss is the shared-file alarm's, keyed on
+  the file and the copy before the loss — a key that does NOT collide across incidents. Inhibition
+  (S4, S5) is the documented design for exactly this, and S6 names the second page unnecessary.
+* The fallback exists because no source covers a dead suppressor and our own store shows the
+  11-10 emptying predates the watcher. It reads the liveness the P0 `daemon:` rule already reads
+  (`daemons_down`'s `daemon_alive`, rules.py:1091) — **no new number**: not a heartbeat age of our
+  choosing. S5's over-mute rule is met by keying the inhibition on the same register only (the
+  watcher's `register-<name>` file matched to the shape alarm's register), never by absence.
+* 1b is not taken: its premise is unsourced (step 2) and, with 1c, the only collision on record
+  (the empty hash) never reaches the key. **Residual, stated:** with the watcher DEAD, an emptied
+  register still keys on `e3b0…` — but then the P0 `daemon:shared_watch` pages beside it.
+
+**RECOMMENDATION for R-F46-2: confirm (2a).** The escape is the spec's form (S1, Example 200), 43
+rows and 114 escapes read at width in every escape-aware reader; 2b re-creates the 2026-10-08
+damage class and 2c breaks R4's quote rule and S6.
+
+**The engineering part (c), refined: c1 with its bound.** `_fault_rows` reads each row through
+`id_registry._cells` (the register's parser — not a copy) and yields only rows at
+`FAULT_LOG_HEADER`'s width, as `handoff_check.open_fault_rows` already does; a row NOT at width is
+no longer dropped in silence nor routed by a shifted index: `_fault_log_items` raises ONE
+`UNREADABLE` queue item per register naming every such row's id (the pre-mortem's flood bound —
+one item, not one per row; `UNREADABLE` is already a queued class, rulings.py:157). The ruling
+WRITER `ruling_record.row_cells` is left alone: it must keep `\|` bytes when it rejoins a row
+(pre-mortem (i)). What the mechanism does that the check does not require: it names the lost rows,
+so a re-render's damage reaches the sitting by id rather than only as one register alarm, and it
+retires the shifted-index route for every consumer of `_fault_rows` (earned_authority,
+provisional_build, the watches), not only the queue.
+
+**Out of this build, to be logged through the door as leftovers:** `scripts/backfill_external_
+discoveries.py` `split_row` mis-reads CL-306 today (keeps a pipe inside backticks, against S1);
+`handoff_check.open_fault_rows` drops a mis-shaped row in silence.
