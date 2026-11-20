@@ -6,7 +6,7 @@ Research only until ruled. Logged by A8 while binding R-COV-12's 0.10 in
 strict order, one commit each. **This commit is STEP 1 only**: every option
 broken alone, on our own stores. No recommendation is made here.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4)
 
@@ -347,3 +347,79 @@ outside source bears on it. The evidence is in the Differential above.
   measurement of movement under an unchanged regime, which does not exist,
   and the usual derivation criterion is itself contested.
 - **C.** Unchanged by outside research.
+
+## STEP 3 — the options refined, and the recommendation
+
+Added 2026-11-20, its own commit, before any pre-registration or simulation.
+
+### 3.1 One more fact from the code, found while refining
+
+Break A3 (the support-set limb never fires) has a cause in the shipped
+estimator. `adaptive_apex/runtime/cross_asset_regime.py`, `_distribute`:
+"dist = {k: max(v, FLOOR) for k, v in dist.items()}", with `FLOOR = 1e-3`
+(`runtime/regime_estimator.py`). Every state always carries mass, so the
+support set cannot change. On this estimator the criterion is its
+total-variation limb alone.
+
+### 3.2 The refined options
+
+No new option is added. Each is the step-1 option with its breaks answered or
+stated.
+
+- **A, refined: ratify the criterion as a FLOOR.** Ratify what steps 1 and 2
+  support: the event is decided on the distribution and never on the label;
+  any threshold above zero stops a label switch the distribution does not
+  substantiate; 0.10 is chosen a priori. Strike the sentence steps 1 and 2 do
+  not support, "0.10 is set high enough that estimator jitter and float noise
+  cannot reach it". What it still carries: the event fires on 27.8% of days
+  and 22.7% of fires are undone the next bar (breaks A1 and A2 are stated,
+  not fixed), and the support limb is ratified on construction (A3).
+- **B, unchanged: re-derive.** Not buildable now. It needs three things that
+  do not exist: a consumer to derive against (B1), a measurement of movement
+  under an unchanged regime (step 2.3), and a held-out span (B3). It also
+  moves three scored scenarios (B2), which is its own ruling.
+- **C, refined: correct the record, leave the criterion PROPOSED.** One dated
+  note under addendum 69 and a dated correction on R-COV-12, saying two
+  things. First, "ratified" was the ledger's own word: the criterion is
+  PROPOSED, as addendum 46 and its module say. Second, R-COV-12's text is the
+  ledger's formulation and not the operator's quoted words, so its
+  `text_provenance` reads `LEDGER_FORMULATION` (answers break C1). R-COV-12's
+  substance stands: the builder drives a real change through `detect` and
+  never writes the event. The figure stays in the ruling's text, so
+  `ruled_figures.py`'s quote still matches; A8's binding should then say the
+  ruling MENTIONS 0.10 and does not set it (break C2, stated). The criterion
+  is ratified, or re-derived, when a production consumer is first wired to
+  EVT-013, with a measured rate of fires under an unchanged regime and a
+  decision on the persistence window in hand. C3 (it may undo what Hussain
+  meant) is answered by asking him: this is the ask.
+
+### 3.3 The recommendation
+
+**C, refined.** The reasons, from steps 1 and 2 only:
+
+1. No ruling ratifies the criterion. The ledger's one "ratified" is a passing
+   word in an addendum about two builders, and the register's "operator
+   verbatim" label for it has no quoted original (Differential). The record
+   should say what happened.
+2. Nothing in production reads the event, so nothing waits on a ratification.
+   The three scenarios that read 0.10 keep scoring exactly as today.
+3. Ratifying now would ratify a stated reason that our store contradicts in
+   one measured case (95 of 1,303 bars move 0.10 or more on an input change
+   alone) and that no outside source supports. The floor's logic is sound;
+   the specific 0.10 has no evidence for or against it yet.
+4. The event as built fires on more than one day in four and is undone about
+   one time in four. The remedy the literature uses, persistence, already
+   exists in `detect` and no caller passes it. That is a design decision to
+   take with a consumer in view, not to fix by ratifying a number today.
+5. C changes no number, no scenario and no code path.
+
+**What would change the recommendation.** If the stated reason for 0.10 is
+true on the shipped estimator, that is, if day-to-day noise in its inputs
+cannot produce a fire while the true regime is unchanged, then A as it stands
+has its evidence and I would recommend A. Step 4 tests exactly that, with the
+decision rule fixed before the code is written.
+
+**Provenance of every figure in this section (R1):** derived from data, the
+store `data/loop_state/cross_asset_regime_calls.jsonl`, by the two
+measurement scripts named in steps 1 and 2. `FLOOR = 1e-3` is quoted from the
+code.
