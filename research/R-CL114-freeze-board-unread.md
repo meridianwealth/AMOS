@@ -861,3 +861,85 @@ the next commit, before any code:
 
 If (E) lets an effective RED through in any world, or the carry is not
 reproducible, the recommendation falls back to (C).
+
+## STEP 4 — PRE-REGISTRATION (2026-11-20; committed before any gate code is written or run)
+
+**What is simulated.** The refined set of step 3a, layer 1: (C), (A'), (B')
+and (E), each under the three stepping rules of layer 2 (never, nightly, on a
+change). Nothing is built in the estate. The gate drives the SHIPPED
+`authority.SuiteRecord`, `authority_gate.effective_outcomes` and
+`freeze_board.build_board`; an option is a thin wrapper of its own in the gate
+script (which checkers have a suite, how a suite is seeded, and, for (E), a
+not-eligible set consulted before `eligible_for_red`).
+
+**The gate.** `scripts/mc_cl114_1_enrolment.py`, with an `R24` literal. It is
+committed ALONE, after this section and before any scored run, and its blob is
+pinned in the results commit. Results are committed separately.
+
+**Seeds.** Fixed: 1141 and 20261120. Fresh: one seed chosen at run time,
+never run before, printed with the results. If the fresh seed equals a fixed
+one, a second fresh seed is added and that is stated.
+
+**Worlds.** 2,000 a seed. Each is 400 nights for two checkers, ARCHITECTURE
+(component 48, CROSS-CUTTING) and DOUBLE_LOOP (component 23, CREATION LOOP),
+with:
+
+- a true false-alarm rate per checker drawn log-uniform from 1/1000 to 1/10.
+  Chosen a priori: it spans the floor's side (1/370) and the record's side
+  (1 in 25, 1 in 38);
+- false alarms either independent or CLUSTERED (half the worlds each). A
+  clustered night charges a burst of 2 to 16 at once with the same expected
+  count per night. The 16 is derived from data: PRODUCTIVE's largest night on
+  the false-alarm ledger;
+- a raw RED from each checker on a random 1 night in 12. Derived from data:
+  DOUBLE_LOOP's 5 RED nights in 62 run days;
+- a documented change on a random night in a quarter of the worlds, for the
+  on-a-change rule;
+- a carried history before night 1, drawn from the same rate over 60 to 80
+  nights. Derived from data: the two checkers' 62 and 70 run days.
+
+**Leg L (the live record).** The carry is run twice on the live stores,
+read-only.
+
+**Invariants, each with what it would change if it failed (materiality).**
+
+| | Invariant | Bar, stated now | If it fails |
+|---|---|---|---|
+| I1 | Under (E), no world has an effective RED from either suite, under any stepping rule | exactly 0 worlds | (E) does not close the freeze path: the recommendation falls back to (C) |
+| I2 | Under (A') with nightly stepping, some world DOES freeze `spawn_and_judge` from DOUBLE_LOOP | more than 0 worlds | then (A') and (E) do not differ even when stepping exists, and reason 1 of step 3b is void: the recommendation is restated as "no difference; choose on cost" |
+| I3 | Under (B'), no world freezes any loop, and under nightly stepping some world has an unscoped effective RED | 0 freezes; more than 0 unscoped | a freeze under (B') would refute break B2 of step 1 |
+| I4 | Leg L: the carry gives ARCHITECTURE 70 runs and 2 false alarms and DOUBLE_LOOP 62 runs and 3, twice | exact, both runs | the carry is not reproducible (K4): fall back to (C) |
+| I5 | With suites started at ZERO instead of carried, the share of worlds in which a suite is ever eligible is HIGHER than with the record carried | higher on every seed | then shedding the record costs nothing measurable and break A1 is overstated; say so |
+| I6 | Step 2.4's arithmetic: among independent worlds whose true rate is between 1/120 and 1/80, the share with a clean first 60 nights is within 0.10 of 0.55 | 0.45 to 0.65 | the arithmetic is wrong and 2.4 is corrected by dated note |
+| I7 | Reported, NOT a bar: the same share among clustered worlds, and the share of all worlds ever eligible under each option and rule | none | none: it is the measurement step 2.4 said was missing |
+
+**Plants (each must make the gate FAIL).**
+
+- `--plant-eligible`: the not-eligible set emptied. I1 must fail.
+- `--plant-no-step`: nightly stepping removed from (A'). I2 must fail.
+- `--plant-wrong-carry`: the carry counts the estate's run days instead of the
+  checker's own. I4 must fail.
+
+**What is not tested, stated before the run.** Whether (E)'s count changes
+what anyone does: that needs a person and time. Whether a nightly freeze that
+resumes degrades anything for an owner who is not watching: grade E, step 2.2.
+The cost of `drill_double_loop`: unmeasured (E2). Layer 2 is exercised as a
+condition of layer 1 and is not judged here.
+
+**Break-test of this pre-registration (drill step 14).**
+
+- *Reused holdout:* the live record shaped the options (steps 1 and 1 again).
+  It enters the gate only as leg L's exact-count check and as three stated
+  parameters. No bar is fitted to it.
+- *Hindsight labels:* a world's true rates are drawn before the nights are and
+  are never read by the code under test.
+- *Small N per cell:* 2,000 worlds a seed, 1,000 per dependence arm. I6's band
+  holds about a twelfth of the independent worlds, roughly 80 a seed. That is
+  why its bar is a band of 0.10 and not a point.
+- *Uncounted trials:* one design. A bar changed after a run is a new trial and
+  is recorded as one.
+- *Cost differences:* none; no cost figure is touched.
+- *A settled ruling it re-opens:* none. R-7 and H12 are read, not changed.
+  CL-914 is not decided.
+- *An existing module it duplicates:* none. The gate imports the shipped
+  ladder, gate and board.
