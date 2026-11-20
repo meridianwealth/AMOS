@@ -2559,6 +2559,15 @@ CLUSTERS = (
         tier=3,
         note="split from F240 / CL-895 by A4 on 2026-11-20 at the F240 build: F240 closes on the callers it built; this row waits on R-CL895-1 (the prior's basis: a measured completed-trip table on the Phase 1 basket, or the instrument's own measured minimum); pooled DECLINED PROPOSALS at intake — F240-PILOT-UNIT-OTHER-CALLERS: F240 is the per-cell callers, each measuring its own positions with no new figure; this is an instrument-level prior read before any rule runs, which needs a ruled figure, and F240 closes on what it built; F62-BOUNDARY-OWNER-CALLERS: F62 is who owns the holdout boundary in the callers; this is the unit of the data gate's turnover prior, not the boundary; F70-DATA-GAP-OPEN-ITEMS: F70 is data gaps raised as open items; this is a unit error in the gate's own estimate, which no fetch closes.",
     ),
+    Cluster(
+        key="F255-RUNTIME-ATTRIBUTION-DEAD-IMPORT",
+        mechanism="a runtime module whose own import names a class its source module never defined, reached by nothing, so the break has stood since the initial commit",
+        rows=("936",),
+        founded_on=("936",),
+        files=("adaptive_apex/runtime/attribution.py", "adaptive_apex/runtime/trade_lifecycle.py"),
+        tier=3,
+        note="Found 2026-11-20 by A5 measuring CL-907 (F21). Not joined to F11-REGIME-MODULES-UNREACHED: F11 is ruling-blocked by CL-52 and is A5's hand, and amos-assistant holds this row as placeholder owner for the next batch; the mechanism (a module unreached) is F11's kind, so a fold may merge them later. Logged as F253-RUNTIME-ATTRIBUTION-DEAD-IMPORT; renumbered F255 before landing because A10's fa4805f8 took F253 first (the board records the move)",
+    ),
 )
 
 

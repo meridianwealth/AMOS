@@ -2479,6 +2479,9 @@ FAULT_CLASS: Dict[str, str] = {
     # session-hours in 6.69 days, 243 overnight); the hands-off launcher is a
     # design to be ruled
     "CL-935": "K00:design",
+    # runtime/attribution.py imports a class trade_lifecycle never
+    # defined; unreached since 49b3b1c1
+    "CL-936": "K03",
     # data gate turnover prior in flips (CL-895 split, F240)
     "CL-937": "K05",
 }
