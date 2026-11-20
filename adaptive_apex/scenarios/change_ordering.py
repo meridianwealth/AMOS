@@ -266,3 +266,80 @@ def ordering_verdict(change, root=None, changes_rel: str = CHANGES_REL) -> dict:
         return {"status": "SAME_COMMIT" if "SAME commit" in problems[0]
                 else "OUT_OF_ORDER", "detail": "\n".join(problems)}
     return {"status": "ORDERED", "detail": f"prediction {a[:7]} precedes it"}
+
+
+# --------------------------------------------------------------- admission
+#
+# F219 / CL-882, 2026-11-20 (session A14). **THE ONE OWNER OF WHICH STATUSES
+# THE RECORD ADMITS.** Until this date the rule lived only as a literal inside
+# `test_every_declared_change_has_its_prediction_before_the_change`, which
+# admitted ORDERED and PENDING, while `ordering_verdict` above returns
+# NOT_APPLICABLE for a change outside repair with no prediction, as the
+# 2026-08-18 ruling (option (b), commit 4c15a546) built it. Two owners, one
+# stale: an entry written as the ruling permits failed the suite (CL-798,
+# ledger addendum 1331). The rule is stated here once; the record test calls
+# it; and `test_the_admission_table_is_the_ruling` pins this table literally
+# against the ledger's text, so a change to it is a deliberate act and a test
+# that only re-read this table could not catch it being wrong.
+
+#: Clean statuses, by `ChangeKind` name. RULED: 2026-08-12 ("Ruling 1 — the
+#: escape hatch": a change outside repair carries "no verdict, no ruling") and
+#: 2026-08-18 (option (b): the prediction is "optional for
+#: HARNESS_CHANGE_OUTSIDE_REPAIR which needs no verdict prediction and returns
+#: NOT_APPLICABLE"). A REPAIR is never NOT_APPLICABLE: §46.3 permits repair
+#: only where the verdict is predicted before the change.
+CLEAN_STATUSES = {
+    "REPAIR": ("ORDERED", "PENDING"),
+    "HARNESS_CHANGE_OUTSIDE_REPAIR": ("ORDERED", "PENDING", "NOT_APPLICABLE"),
+}
+
+#: Every status `ordering_verdict` can return. A status outside this set is
+#: refused by `ordering_admission` rather than guessed at.
+ALL_STATUSES = ("ORDERED", "PENDING", "NOT_APPLICABLE", "NO_PREDICTION",
+                "SAME_COMMIT", "OUT_OF_ORDER")
+
+
+def ordering_admission(change, verdict: dict) -> dict:
+    """Whether the record admits one entry's ordering `verdict`, and why.
+
+    Returns `{"admitted": bool, "how": str, "detail": str}`, where `how` is
+    `CLEAN` (the status is clean for the entry's kind), `EXCEPTED` (a declared,
+    dated `ordering_exception` with a reason covers exactly this status, and
+    the status is one `ORDERING_EXCEPTABLE` allows) or `REFUSED`.
+
+    What it refuses that the record test alone never did: a REPAIR reading
+    NOT_APPLICABLE (only a duck-typed caller can produce one), NO_PREDICTION
+    under any exception, an exception naming a different status, and a status
+    `ordering_verdict` does not return.
+    """
+    from adaptive_apex.scenarios.scenario_changes import ORDERING_EXCEPTABLE
+
+    status = verdict.get("status")
+    kind = getattr(getattr(change, "kind", None), "name", None)
+    cid = getattr(change, "change_id", "?")
+    if status not in ALL_STATUSES:
+        return {"admitted": False, "how": "REFUSED", "detail": (
+            f"{cid}: {status!r} is not a status ordering_verdict returns; "
+            "an unknown status is refused, not guessed at.")}
+    if kind not in CLEAN_STATUSES:
+        return {"admitted": False, "how": "REFUSED", "detail": (
+            f"{cid}: kind {kind!r} is not a ChangeKind this rule knows.")}
+    if status in CLEAN_STATUSES[kind]:
+        return {"admitted": True, "how": "CLEAN", "detail": verdict.get("detail", "")}
+    exception = getattr(change, "ordering_exception", None)
+    if exception is None:
+        return {"admitted": False, "how": "REFUSED", "detail": (
+            f"{cid}: {status} — {verdict.get('detail', '')}")}
+    ex_status, ex_date, ex_reason = exception
+    if ex_status != status or status not in ORDERING_EXCEPTABLE:
+        return {"admitted": False, "how": "REFUSED", "detail": (
+            f"{cid}: declares an exception to {ex_status}, but the verdict "
+            f"is {status} — an exception to a different failure clears "
+            "nothing, and only "
+            f"{ORDERING_EXCEPTABLE} may be excepted.")}
+    if not (str(ex_date or "").strip() and str(ex_reason or "").strip()):
+        return {"admitted": False, "how": "REFUSED", "detail": (
+            f"{cid}: an exception with no date or no reason is a parking "
+            "space.")}
+    return {"admitted": True, "how": "EXCEPTED", "detail": (
+        f"{cid}: {status}, declared {ex_date}: {ex_reason}")}

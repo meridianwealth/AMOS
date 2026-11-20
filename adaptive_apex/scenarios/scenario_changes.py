@@ -69,6 +69,13 @@ REPAIRABLE_CASES = ("a", "c")
 #: reason makes it one. `SAME_COMMIT` is the only case where a genuine
 #: prediction can exist and still be unorderable — when the mechanism that
 #: would have held it was built in the same act as its first use.
+#:
+#: *Dated note, 2026-11-20 (F219 / CL-882, session A14):* "ORDERED and
+#: PENDING are the clean statuses" is true of a REPAIR. For a change outside
+#: repair, NOT_APPLICABLE is clean too (ruled 2026-08-18, option (b)). Which
+#: status is clean for which kind is now stated once, in
+#: `change_ordering.CLEAN_STATUSES`, and read by `ordering_admission`; this
+#: tuple stays the one statement of what may be EXCEPTED.
 ORDERING_EXCEPTABLE = ("SAME_COMMIT",)
 
 
@@ -193,7 +200,10 @@ class ScenarioChange:
     #: `("SAME_COMMIT", "2026-08-18", "why")`. Addendum 43 requires an entry's
     #: prediction to sit in a strictly earlier commit than the change it
     #: predicts; `change_ordering.ordering_verdict` enforces it and admits only
-    #: ORDERED and PENDING as clean.
+    #: ORDERED and PENDING as clean. *(Dated note, 2026-11-20, F219 / CL-882:
+    #: for a REPAIR. A change outside repair with no prediction reads
+    #: NOT_APPLICABLE, which is clean by the 2026-08-18 ruling; the admission
+    #: rule is `change_ordering.ordering_admission`.)*
     #:
     #: **This does not weaken that rule and must not be read as doing so.**
     #: The status stays SAME_COMMIT — the verdict is unchanged, the violation

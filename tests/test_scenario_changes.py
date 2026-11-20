@@ -255,20 +255,32 @@ def test_every_declared_change_has_its_prediction_before_the_change():
 
     The alternative was to author a prediction after the change and re-point
     the entry at it, which is the post-hoc assertion addendum 43 forbids.
+
+    *Dated note, 2026-11-20 (F219 / CL-882, session A14):* ~~ORDERED and
+    PENDING remain the only clean statuses~~ — true of a REPAIR only. The
+    2026-08-18 ruling (option (b), 4c15a546) also made NOT_APPLICABLE clean
+    for a change outside repair with no prediction, and this test's own
+    literal never carried it, so an entry written as the ruling permits
+    failed here (CL-798, ledger addendum 1331). The rule now has one owner,
+    `change_ordering.ordering_admission`, which this test calls; its table is
+    pinned against the ledger by `test_the_admission_table_is_the_ruling`.
+    The old body is kept below as comments.
     """
+    # ~~for change in SCENARIO_CHANGES:~~
+    # ~~    verdict = ordering_verdict(change)~~
+    # ~~    if verdict["status"] in ("ORDERED", "PENDING"):~~
+    # ~~        continue~~
+    # ~~    exception = getattr(change, "ordering_exception", None)~~
+    # ~~    assert exception is not None, (~~
+    # ~~        f"{change.change_id}: {verdict['status']} — {verdict['detail']}")~~
+    # ~~    status, date, reason = exception~~
+    # ~~    assert status == verdict["status"], (...)~~
+    # ~~    assert date and reason~~
+    from adaptive_apex.scenarios.change_ordering import ordering_admission
     for change in SCENARIO_CHANGES:
         verdict = ordering_verdict(change)
-        if verdict["status"] in ("ORDERED", "PENDING"):
-            continue
-        exception = getattr(change, "ordering_exception", None)
-        assert exception is not None, (
-            f"{change.change_id}: {verdict['status']} — {verdict['detail']}")
-        status, date, reason = exception
-        assert status == verdict["status"], (
-            f"{change.change_id}: declares an exception to {status}, but the "
-            f"verdict is {verdict['status']} — an exception to a different "
-            "failure clears nothing.")
-        assert date and reason
+        admission = ordering_admission(change, verdict)
+        assert admission["admitted"], admission["detail"]
 
 
 def test_a_same_commit_entry_without_a_declared_exception_still_fails():
@@ -384,3 +396,118 @@ def test_a_prediction_absent_from_history_is_pending_not_ordered():
     verdict = ordering_verdict(
         _repair(prediction="artifacts/not-in-history-anywhere-xyz.md"))
     assert verdict["status"] == "PENDING"
+
+
+# ---------------------------------------------- admission (F219 / CL-882)
+#
+# Added 2026-11-20, session A14. The rule for which ordering statuses the
+# record admits now has ONE owner, `change_ordering.ordering_admission`;
+# research/R-CL882-outside-repair-prediction.md carries the route, the two
+# rulings and the simulation (scripts/mc_f219_admission_owners.py).
+
+def _outside_repair(**over):
+    kwargs = dict(kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR, scenario_id=None,
+                  case=None, verdict_before=None, verdict_predicted=None,
+                  prediction=None)
+    kwargs.update(over)
+    return _repair(**kwargs)
+
+
+def _admits_on_head(change, verdict):
+    """The record test's rule as it stood before F219 (d42d89b7), used only
+    when the module has no `ordering_admission`, so the plant and its twin
+    read the same path on the unfixed code."""
+    from adaptive_apex.scenarios import change_ordering
+    admission = getattr(change_ordering, "ordering_admission", None)
+    if admission is not None:
+        return admission(change, verdict)["admitted"]
+    if verdict["status"] in ("ORDERED", "PENDING"):
+        return True
+    exception = getattr(change, "ordering_exception", None)
+    return exception is not None and exception[0] == verdict["status"]
+
+
+def test_red_plant_an_entry_outside_repair_with_no_prediction_is_admitted():
+    """**RED PLANT, CL-882.** The CL-798 shape: an entry outside repair with
+    no prediction, which both rulings permit (2026-08-12 "no verdict, no
+    ruling"; 2026-08-18 "needs no verdict prediction and returns
+    NOT_APPLICABLE"). `ordering_verdict` reads NOT_APPLICABLE; the record
+    test refused it, so the session had to author a prediction it was told it
+    did not need (ledger addendum 1331). Fails on d42d89b7."""
+    change = _outside_repair()
+    verdict = ordering_verdict(change)
+    assert verdict["status"] == "NOT_APPLICABLE", verdict
+    assert _admits_on_head(change, verdict), (
+        f"{change.change_id}: NOT_APPLICABLE refused for a change outside "
+        "repair, which the 2026-08-18 ruling says needs no prediction")
+
+
+def test_green_twin_a_repair_with_no_prediction_is_still_refused():
+    """**GREEN TWIN, same path.** A REPAIR that reaches the verdict with no
+    prediction (a duck-typed caller; construction refuses a real one) reads
+    NO_PREDICTION and is refused, before and after F219."""
+    class _NoPrediction:
+        change_id = "repair-no-prediction"
+        symbols = (_SYM,)
+        prediction = None
+        kind = ChangeKind.REPAIR
+        ordering_exception = None
+
+    verdict = ordering_verdict(_NoPrediction())
+    assert verdict["status"] == "NO_PREDICTION", verdict
+    assert not _admits_on_head(_NoPrediction(), verdict)
+
+
+def test_the_admission_table_is_the_ruling():
+    """**THE PIN, written from the ledger, not from the module.** A test that
+    only re-read `CLEAN_STATUSES` could not catch it being wrong. The literal
+    below is the two rulings: 2026-08-12 ("Ruling 1 — the escape hatch") and
+    2026-08-18 (option (b), commit 4c15a546). Changing the table is changing
+    a ruled rule: this test is meant to fail, and the change needs its ruling
+    cited here."""
+    from adaptive_apex.scenarios.change_ordering import CLEAN_STATUSES
+    assert {k: set(v) for k, v in CLEAN_STATUSES.items()} == {
+        "REPAIR": {"ORDERED", "PENDING"},
+        "HARNESS_CHANGE_OUTSIDE_REPAIR": {"ORDERED", "PENDING", "NOT_APPLICABLE"},
+    }
+    assert set(CLEAN_STATUSES) == {k.name for k in ChangeKind}
+    assert ORDERING_EXCEPTABLE == ("SAME_COMMIT",)
+
+
+def test_every_status_ordering_verdict_returns_is_classified():
+    """A status added to `ordering_verdict` and unknown to the admission rule
+    would be refused as unknown; this names it here instead, the day it is
+    added, rather than the day an entry first reaches it."""
+    import inspect
+    import re
+
+    from adaptive_apex.scenarios.change_ordering import ALL_STATUSES
+    body = inspect.getsource(ordering_verdict)
+    body = body.split('"""', 2)[2]          # the code, not the docstring
+    found = set(re.findall(r'"([A-Z][A-Z_]+)"', body)) - {k.name for k in ChangeKind}
+    assert found == set(ALL_STATUSES), sorted(found ^ set(ALL_STATUSES))
+
+
+def test_admission_refuses_what_no_ruling_names():
+    """The controls. Each is a verdict no ruling admits, given to the one
+    owner directly, so no git walk is needed."""
+    from adaptive_apex.scenarios.change_ordering import ordering_admission
+
+    repair = _repair()
+    outside = _outside_repair(prediction=PRED_EARLIER)
+    # A REPAIR is never NOT_APPLICABLE (§46.3).
+    assert not ordering_admission(repair, {"status": "NOT_APPLICABLE"})["admitted"]
+    # A prediction that IS named is measured: outside repair, same commit,
+    # no declared exception, refused.
+    assert not ordering_admission(outside, {"status": "SAME_COMMIT"})["admitted"]
+    # An exception never covers NO_PREDICTION or a different status.
+    excepted = _repair(ordering_exception=("SAME_COMMIT", "2026-11-20", "a reason"))
+    assert not ordering_admission(excepted, {"status": "NO_PREDICTION"})["admitted"]
+    assert not ordering_admission(excepted, {"status": "OUT_OF_ORDER"})["admitted"]
+    assert ordering_admission(excepted, {"status": "SAME_COMMIT"})["how"] == "EXCEPTED"
+    # An unknown status is refused, not guessed at.
+    assert not ordering_admission(outside, {"status": "LANDED"})["admitted"]
+    # The clean statuses, each kind.
+    for st in ("ORDERED", "PENDING"):
+        assert ordering_admission(repair, {"status": st})["how"] == "CLEAN"
+    assert ordering_admission(_outside_repair(), {"status": "NOT_APPLICABLE"})["how"] == "CLEAN"

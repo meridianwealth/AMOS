@@ -121,3 +121,27 @@ This row is not a health work order (no `fix_loop.py` queue entry), so the contr
 - **Goes quiet:** an entry outside repair with no prediction lands without a red (the CL-798 shape); by the build commit.
 - **Must not move:** a REPAIR with no prediction is still refused at construction and at the verdict; a SAME_COMMIT prediction still needs its declared exception; `ORDERING_EXCEPTABLE` unchanged; the four live entries read as they read today.
 - **By:** 2026-11-27.
+
+# THE BUILD (2026-11-20, session A14)
+
+Claim granted at 5be2a4eb after a stale WAITING row on A5/F21 was released (the CL-930 shape: a wait is never re-read; amos-assistant read the board and said A5 held nothing). Every surface file unchanged since the research.
+
+## What was built (drill step 17)
+
+- `adaptive_apex/scenarios/change_ordering.py`: `CLEAN_STATUSES` (clean statuses by `ChangeKind` name, the two rulings cited beside it), `ALL_STATUSES` (the six statuses `ordering_verdict` returns), and `ordering_admission(change, verdict)` returning `admitted`, `how` (CLEAN, EXCEPTED or REFUSED) and `detail`. `ORDERING_EXCEPTABLE` is read from `scenario_changes.py`, not copied.
+- `tests/test_scenario_changes.py`: the record test calls `ordering_admission`; its old body is kept struck as comments and a dated note explains why (S2, S6). Five new tests: the RED plant and GREEN twin below, `test_the_admission_table_is_the_ruling` (the literal written from the ledger, not from the module), `test_every_status_ordering_verdict_returns_is_classified`, `test_admission_refuses_what_no_ruling_names`.
+- `adaptive_apex/scenarios/scenario_changes.py`: two dated notes on the comments that said "ORDERED and PENDING" without saying "for a REPAIR". No code line changed there.
+
+**What it does that the check does not require (R3):** it refuses a REPAIR reading NOT_APPLICABLE, NO_PREDICTION under any exception, an exception naming another status, and a status `ordering_verdict` does not return; and the table is pinned against the ruling, so the day either owner moves the suite goes red on that owner (the simulation's H row) instead of waiting for an entry to be refused.
+
+## Plants (drill step 12)
+
+- RED plant `test_red_plant_an_entry_outside_repair_with_no_prediction_is_admitted`: run on the unfixed code (d42d89b7 surface, 5be2a4eb tree) it FAILED with "e2-3-spread-buckets: NOT_APPLICABLE refused for a change outside repair, which the 2026-08-18 ruling says needs no prediction". It reads the same path as the record test: where the module has no `ordering_admission` it applies the record test's old rule verbatim. Green after the build.
+- GREEN twin `test_green_twin_a_repair_with_no_prediction_is_still_refused`: passed on the unfixed code and after.
+- `scripts/fix_loop.py prove` refused: "CL-882 is not a live row in the queue (state absent); only the checker opens rows". This register row is not a health work order; the plant and twin were run by hand, as above.
+
+## Proof (drill step 18)
+
+- Surface files: 33 collected, 33 passed before; **38 collected, 38 passed** after (the five new tests are the only change to the count).
+- Focused (`tools/suite_time.py focused --paths ... --run`, test-select-4 direct, 3 test files for 4 changed paths): **focused: 71 collected, 71 passed**. Not a closure set; no full suite run. An `atexit` PermissionError from pytest's own temp cleanup (`pytest-current`) printed after the counts; it is the environment's, not a test result.
+- No Monte Carlo re-run: the gate's designs are unchanged by the build, and H is what was built.
