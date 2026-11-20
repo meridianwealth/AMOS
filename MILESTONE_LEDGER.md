@@ -110010,3 +110010,67 @@ LEFTOVERS: a pooled cluster's open rows are still named ORPHAN by the nightly, w
 LEFTOVERS: a row that joins a hand on its close submit's own day cannot be ordered against the submit, so the line prints it apart and says so — `LIMIT — the board's rows carry a date and no time, measured in CL-668`
 LEFTOVERS: a ruling hold is read as released on the board's ruled events, and one ruling can answer one of two questions on a row — `LIMIT — the line says what was read and fold_claim reads the rulings queue at build start`
 LEFTOVERS: the three provisional readings R-CL911-1, R-CL911-2 and R-CL897-1 are in force and wait on Hussain's confirm — `LIMIT — provisional in force, asked through amos-assistant`
+
+## Addendum 1384 — F236 `R24-SIM-LEG-FROM-WORDS` (CL-888) RESEARCHED, nothing built: the scope ask taken through the four steps, and two asks, R-CL888-1 and R-CL888-2, put on the record before they are ruled
+
+Session A6, worktree wt-A6, 2026-11-20. Research only. No bar, pin or threshold has moved, nothing is claimed
+and nothing is built.
+
+**The defect (R4's form).** `tools/r24_conformance.py` reads a research note's simulation leg from its words:
+`"simulation": bool(_SIMULATION.search(text))`, where `_SIMULATION` matches a script path whether or not the
+file exists, a world count, or the word itself. The ratchet (`tests/test_r24_proposal_legs.py`) and the
+landing refusal (`r24_conformance.landing_reasons`, CL-863) both stand on it.
+
+**The measured finding** (`research/measure_cl888_sim_leg.py`, read-only, on the tree at fd0b8887): 537
+research notes; 459 conform by today's word reading; 78 of those have no existing `mc_` script behind the
+simulation leg (59 on 2026-11-19); 56 of the 78 say in their own words that no simulation was run or owed,
+most citing drill step 13.
+
+**The disagreement, named.** `FIX_DRILL.md` step 13 asks for a simulation *"where a figure, threshold or
+policy moves"*. R-24 (c), as ruled in CL-322 (addendum 1298), binds every research note to three legs. A note
+that follows step 13 and says so passes R-24 (c) only because it used the word. The word reading has been
+hiding that the two rules disagree. This ask does not re-open CL-322: no option excuses a note by its kind.
+
+**The four steps, one commit each** (`research/R-CL888-sim-leg-scope.md`; `tools/ask_readiness.py` reads it
+READY):
+1. 92ffe36a: options (a) forward-only, (b) every note with a re-pin, (c) retrofit, (d) a declared line and
+   (e) the gate-run store, each broken alone on the stores. 83594ef7: the refined option (f) broken alone
+   before step 3 states it.
+2. fd0b8887: eight sources used, every quote matched by script against a text downloaded again in this
+   session; five listed and not used. Three argue the other way (Turner 2012, Heesen 2019, Kaplow 2003).
+3. abd9f3fa: the recommendation, (f).
+4. Pre-registration 0a5e79bd; the gate `scripts/mc_cl888_sim_leg_readers.py` committed alone at bf3f43bf;
+   results 533d8781. P1 to P5 pass on fixed seeds 888 and 20261120 and on fresh seed 180496339; the three
+   plants each fail as they must; no overturn condition fired.
+
+**The two asks, kept separate.**
+- **R-CL888-1, what may stand as the third leg under R-24 (c).** (i) A simulation only. (ii) A simulation, or
+  a planted run named as a planted run and counted apart. Recommended: (ii). It changes what R-24 (c) admits,
+  so it is Hussain's.
+- **R-CL888-2, the reach.** Recommended: (f). The leg is read from one declared line by path, the gate
+  existing in the landing tree with a conforming `R24` literal. Notes first committed after the build are
+  read at every landing that touches them. Earlier notes are not refused and not retrofitted: those standing
+  on words are listed by name and pinned as a second count that may only fall. The pin of 72 does not move.
+
+**Limits, stated.**
+- The readers are deterministic and the synthetic authors write what the pre-registration told them to. The
+  simulation tests the declared line's form and the leak of the alternatives. It does not show that people
+  will not game a declared line; no source measured that.
+- (f) does not stop a borrowed gate: every reader but a back-reference admits it, and the back-reference
+  would refuse about four in ten honest notes, so it is left out.
+- About one honest note in five would be refused on its first try and cured by one line.
+- A note whose figure does move can declare a plant; the reader cannot tell which leg was owed.
+- Lawlor 2016 and Kaplow 1992 were read by the research leg but my own download was blocked, so neither is
+  used. Kerr 1998, Munafo 2018 and Rubin 2022 were reachable at abstract depth only and are not used.
+- The counts are of one tree on one day; the text-only count rose from 59 to 78 in a day.
+
+**Correction of my own, with the step skipped.** A heredoc turned a regex escape in the measurement script
+into a control byte, which `tools/safe_commit.py` refused before anything landed; the byte had silently
+under-counted one class (50 read where 55 was true). Fixed before step 1 was committed. The step skipped was
+reading the script's own output against a hand count before trusting it.
+
+RULINGS: none yet. R-CL888-1 and R-CL888-2 are with amos-assistant for Hussain; no build starts before both are ruled.
+
+FILES. `research/R-CL888-sim-leg-scope.md`, `research/measure_cl888_sim_leg.py`, `scripts/mc_cl888_sim_leg_readers.py` (92ffe36a, fd0b8887, 83594ef7, abd9f3fa, 0a5e79bd, bf3f43bf, 533d8781); `MILESTONE_LEDGER.md` (this addendum). Tests: none run, a research note, a read-only script and a gate.
+
+LEFTOVERS: CL-888 is researched and not built — `RULING — R-CL888-1 and R-CL888-2 wait on Hussain`
