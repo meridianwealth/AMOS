@@ -271,10 +271,21 @@ class Venue:
         self._answered()
 
     def submit(self, req):
+        """The kill is checked on EVERY exit, a refusal included (scored run 1 at 5be7ff2a missed P4#163
+        of seed 803: a kill drawn after a refused submit's effect never landed)."""
         ref = req["client_order_id"]
         self._call("submit", ref)
-        act = ref.split("-", 1)[1]
         self._maybe_kill(True)
+        try:
+            ans = self._submit(ref, req)
+        except Exception:
+            self._maybe_kill(False)
+            raise
+        self._maybe_kill(False)
+        return ans
+
+    def _submit(self, ref, req):
+        act = ref.split("-", 1)[1]
         w = self.world
         if w.klass == "P6" and act == w.fault_act:
             self.submit_attempts.append((self.incarnation, ref, self.t, "rate"))
@@ -320,7 +331,6 @@ class Venue:
             if w.unwind_post_fill_at is not None:
                 o.fill_at = self.t + w.unwind_post_fill_at
         self._check_risk(self.t)
-        self._maybe_kill(False)
         if w.klass == "P7" and act == w.fault_act and self.incarnation == 1 \
                 and sum(1 for a in self.submit_attempts if a[1] == ref) == 1:
             self._answered()
@@ -583,9 +593,11 @@ def twin_must_fail(name: str, world: World, res_candidate: dict, res_twin: dict,
     world is not one the requirement covers."""
     inv = {x[0] for x in viol}
     if name == "T1":
+        # judged on the TWIN's own run (scored run 1 judged it on the candidate's, and a kill lands at
+        # a different moment in T1's run, which makes fewer calls: P4#66 of 803, P4#181 of 80301)
         covered = any(r["kind"] == "found" and (r.get("view") or {}).get("state") == "open"
-                      and r["t"] - _submit_t(res_candidate, r["ref"]) > PARAMS.renew_s
-                      for r in res_candidate["journal"] if r.get("ref"))
+                      and r["t"] - _submit_t(res_twin, r["ref"]) > PARAMS.renew_s
+                      for r in res_twin["journal"] if r.get("ref"))
         return ("I3" in inv) if covered else None
     if name == "T2":
         return ("I1" in inv) if world.klass == "P7" else None
