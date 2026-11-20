@@ -1,0 +1,152 @@
+# R-CL788 — the fault log's splitters, and R-F46-1 / R-F46-2 taken through the four steps
+
+Session A4, worktree wt-A4, 2026-11-20. Cluster **F46-REGISTER-SHAPE-UNWATCHED**, row **CL-788**
+(the only open row; it carries register row L44 (c) and (d), `CR-REGISTER-SHAPE`).
+Dispatched from batch B-9; ruling-blocked by CL-788 (d). Under Hussain's direction of 2026-11-20
+(ledger note 0766b79b: *"they should get built on with provisional rulings using four step
+methods and then i will be looking at them once done"*), the ask is taken through the four steps
+here and the recommended option is built PROVISIONAL once this note reads READY on
+`tools/ask_readiness.py`. Not a kept kind: no Sharia screening, no live order or money, no F203
+ratification.
+
+**Four-step: step 1 of 4**
+
+Measured at wt-A4 HEAD ab50dd97 against vault afb16f1 (`C:\Users\info\Documents\AMOS-vault`) and
+the live alert store `data/alerts/outbox.jsonl` of the live tree.
+
+## 1. The row, its two parts, and the route (R4)
+
+**The claim, with its file and quote.** CL-788 (vault `05-build/open-items.md`, the CL-788 row):
+*"The rulings reader still splits the fault log with its own `line.split(" \| ")` rather than the
+register's cell parser, so a cell holding ' \| ' would mis-route a row; and R-F46-1/2 are still
+self-resolved provisionals with no confirm."* The code it names,
+`adaptive_apex/alerts/rulings.py:249`: `c = [x.strip() for x in line.split(" | ")]`.
+
+* **(c)** the splitter — engineering, no ruling owed (the row's ruling cell: *"(d) only"*).
+* **(d)** Hussain's confirm of R-F46-1 (the register-shape alarm: tier P1, keyed on register and
+  content hash) and R-F46-2 (escape content pipes as `\|`), both self-resolved and provisional
+  under addendum 669; listed in the standing backlog at ledger line 83581 (*"None is RATIFIED by
+  this act"*); no later ledger line names either as confirmed (grep of `R-F46-1|R-F46-2` past line
+  83581: none).
+
+**Route.** Step 1 (our own data) answered: `research/measure_cl788_fault_log_splitters.py` run on
+the live fault log, and the outbox read for every `register_shape:` key. Step 2 (the docstring):
+`_fault_rows` says *"one owner of the split, shared by the queue and the watch"* — it owns the
+split for its two consumers but is not the register's owner of a cell; `id_registry._cells` is
+(*"One row's cells, splitting on UNESCAPED pipes only"*). Clause (a) applies: two owners of one
+cell boundary, and they disagree on planted rows (§2). Step 4 (consumers): `_fault_rows` feeds
+`routing`, `conditional_watch`, `deferred_watch`, `ledger_contradictions` and `_fault_log_items`
+(the sitting's queue).
+
+## 2. Station 1 — measured on our stores
+
+**The splitters, live** (956 fault rows; 43 carry 114 escaped pipes; the register's parser reads
+every row at 10 cells — no bare in-cell pipe today):
+
+| splitter | rows routed unlike `_cells` (id, Needs a ruling, Status) |
+|---|---|
+| `alerts/rulings.py` `_fault_rows` | 0 |
+| `governance/ruling_record.py` `row_cells` (the ruling WRITER) | 0 |
+| `governance/role_cases.py` `candidates` | 0 |
+| `scripts/backfill_external_discoveries.py` `split_row` | **1 (CL-306)** — it honours backticks, not `\|`; CL-306 has 32 backticks and 2 escapes, and its Needs/Status read shifted columns |
+| `health/struck_list.py` `_cells` | 43 if pointed at the fault log — but it reads `cost-and-paper-build-order.md`, 87 rows, 0 escapes: not a fault-log reader |
+
+**The splitters, planted** (truth known by construction):
+
+| plant | `_cells` | rulings / ruling_record / role_cases |
+|---|---|---|
+| GREEN twin, as rows are written today | 10 cells | routed right |
+| RED re-render with unpadded separators (`a\|b\|c`) | 10 cells, right | **1 cell: the row is DROPPED** from `_fault_rows` (`len(c) >= 10` fails) — an OPEN ruling row silently leaves the sitting's queue |
+| RED bare `\|x\|` inside a cell (absolute value) | 12 cells: `cell()` refuses | 12 cells: **routed by shifted index** — Needs and Status read from the wrong columns |
+| RED bare ` \| ` inside a cell | 11 cells: refuses | 10 cells read whole, wrong cell holds the text — routed right only by luck of position |
+| GREEN escaped ` \| ` | right | right (the space-padded split never sees `\|`) |
+
+So the row's own words understate it: the live defect class is not only "a cell holding ' | '
+would mis-route a row" but **"a re-rendered row vanishes from the queue with nothing said"** —
+which is R4 clause (b): silence where an answer is owed. `UNREADABLE` is already a queued class
+(`rulings.py:157`, `QUEUED_CLASSES = frozenset({OWED, PROVISIONAL, UNREADABLE})`); a row the
+reader cannot read today never reaches it.
+
+**R-F46-1's alarm, every firing on record** (`data/alerts/outbox.jsonl`, 23 rows, six keys,
+2026-10-09 to 2026-11-13):
+
+| key (hash) | first sent | what happened |
+|---|---|---|
+| retired-items `c0bf2efa502d` | 10-09 10:25 | sent, resolved 10:28 |
+| open-items `d7170dc4efd5` | 10-13 07:58 | sent, resolved 08:21 |
+| open-items `1a0e925dba07` | 10-15 16:09 | sent, resolved 10-16 10:11 |
+| open-items `ab22c777b8d5` | 10-16 10:11 | sent, resolved 10:14 |
+| open-items `f11d60b55538` | 10-18 09:23 | sent; the P1 24 h repeat 10-19 09:24; resolved 09:34 |
+| open-items **`e3b0c44298fc`** | 11-10 09:48 | sent (msg 558), resolved 09:52; **then 11-13 15:24 delivered as `repeat`, count 2 (msg 594), resolved 15:26** |
+
+`e3b0c44298fc` is the SHA-256 of the empty string: `register_shape.diagnose("")` reads
+`UNPARSEABLE` with that hash. Two separate emptyings of the fault log, three days apart, share one
+key, so the second reached the operator labelled as a repeat of a condition resolved three days
+earlier — and a mute set on the first would have silenced it. On 11-13 the same emptying paged
+**twice**: `register_shape:open-items.md:e3b0…` (repeat) and
+`shared_file:register-open-items:20261113T152141…` (F150 / CL-621's loss alarm, P1), both 15:24.
+The five other keys behaved as R-F46-1 says (*"one re-render is one alert, however long it
+stands"*, with the queue's single 24 h P1 repeat).
+
+**R-F46-2, today.** 43 rows carry 114 escapes (three rows at addendum 669; sessions have written
+the escape since). Every escape-aware reader reads all 956 rows at the header's width; the shape
+watch reads all four registers SOUND.
+
+## 3. Differential and the gap (R3)
+
+Candidate gaps for (c), and what separates them:
+
+1. *The splitter mis-routes a cell holding a bare pipe* (the row's reading). Separated by the
+   plants: true, but the register's parser refuses such a row too, so swapping splitters alone
+   turns a mis-route into a silent drop unless the refusal is surfaced.
+2. *The reader drops a row it cannot read, saying nothing* (found here). The plants show a
+   re-rendered row leaves the queue today; nothing the reader returns names it.
+3. *No gap — the shape watch already alarms on any re-render.* Separated by the outbox: the watch
+   fires per REGISTER (one P1), and is resolved when the register is repaired; the queue's
+   readers in the meantime route on whatever rows they can split, and the watch does not say which
+   OPEN ruling rows the queue lost. Both are needed.
+
+**The gap, named.** The fault log's row reader in the rulings queue is not the register's cell
+parser, and when it cannot read a row it drops it in silence. Today, in its absence: escaped rows
+route right only because the split needs spaces; a bare pipe routes by shifted index; an unpadded
+re-render drops every damaged OPEN row from the sitting's queue, `conditional_watch`,
+`deferred_watch` and `ledger_contradictions`, with the shape alarm the only signal.
+
+**Classification.** (c) touches no money, venue order, universe or compliance; no §51 / §46.3
+amendment; no append-only rewrite; no external send; no new number in a decision path. Engineering.
+(d) is Hussain's confirm, taken here through the four steps under 0766b79b.
+
+**Pre-mortem — the fix failed in a month; why?** (i) The writer (`ruling_record.row_cells`, which
+must keep `\|` bytes when it rejoins a row) was switched to an UN-escaping reader and rewrote
+escaped rows bare — so the writer's split must stay byte-preserving. (ii) A row now yielded as
+UNREADABLE floods the sitting on a mass re-render — one register-level alarm became 900 asks.
+(iii) The id cell itself is damaged, so an UNREADABLE row cannot be named.
+
+## 4. Step 1 — every option broken alone, on our stores
+
+The ask has two parts; each option is broken on its own.
+
+### R-F46-1 (the register-shape alarm)
+
+| option | break, measured | verdict |
+|---|---|---|
+| **1a confirm as built** (P1; key = register + content hash) | Breaks on the empty register: `e3b0c44298fc` is every emptying's key; 11-10 and 11-13 were two incidents under one key, the second sent as `repeat` count 2 and mutable by the first's mute. Double page on 11-13 with F150's `shared_file` alarm. Holds on the five re-render keys. | breaks on one class (loss) |
+| **1b P1, keyed on register + hash + incident** (a new key each time the register goes from SOUND to not-SOUND) | Fixes the empty-hash collision. Does not fix the double page on a loss. Needs the incident boundary, which the outbox already records (`resolved` row): no new store. On record, 10-16 10:11 `1a0e…` resolved in the same second `ab22…` was sent: a damaged register edited again while still damaged. 1a paged twice for it; 1b would page once only if the register never read SOUND between them, which the outbox cannot show (it records keys, not verdicts) — unmeasured. No SOUND → not-SOUND flap shorter than 3 days is on record (the e3b0 pair). | breaks on the double page; the merge is unmeasured |
+| **1c P1 as built, but a register that is EMPTY or has LOST lines is F150's, not this alarm's** (`register_shape` yields no candidate when `shared_watch` has an open event for that register, or when the content is empty) | Removes the collision (the empty hash is never keyed) and the double page. Leaves the five re-render keys exactly as they fired. Break: a register emptied while the shared watcher is not running would page from nothing — `shared_watch` must be read alive (its own liveness rule), else this alarm keeps the case. | holds if F150's liveness is read |
+| **1d demote to P2 (nightly receipt)** | The five re-renders were each repaired within 3 to 23 minutes of the page except `1a0e…` (18 h) and `f11d…` (24 h); a nightly receipt arrives hours after every register reader has failed. R-F46-1's basis (Ctrl+Z while the tab is open) stands on this record. | breaks |
+
+### R-F46-2 (escape content pipes)
+
+| option | break, measured | verdict |
+|---|---|---|
+| **2a confirm** | 43 rows, 114 escapes, all read at width by every escape-aware reader; shape watch SOUND on all four registers. One reader mis-reads one escaped row: `backfill_external_discoveries.split_row` on CL-306 (it honours backticks, not `\|`). That is the reader's defect, not the escape's. | holds |
+| **2b revert to bare pipes** | 43 rows would read at more than 10 cells: `cell()` refuses all 43, `_fault_rows` routes them by shifted index, and an Obsidian re-render tears them (the 2026-10-08 incident). | breaks |
+| **2c rewrite the prose to carry no pipe** (`abs(x)` for `\|x\|`) | Of the 114 escapes, many sit inside verbatim code quotes (CL-788's own `line.split(" \| ")`); rewriting them breaks R4's form rule (*"A DEFECT CLAIM IS MALFORMED WITHOUT ITS FILE AND ITS QUOTE"*) and S6's correct-in-place rule for rows already written. | breaks |
+
+### (c) the splitter — options carried for completeness (engineering, not part of the ask)
+
+| option | break | verdict |
+|---|---|---|
+| **c1** `_fault_rows` reads through `id_registry._cells`, and a row not at the header's width is yielded as UNREADABLE with its id (not dropped) | Pre-mortem (ii): a mass re-render would queue every row UNREADABLE. Measured guard: today 0 such rows; on a re-render the register alarm already fires. Bound by yielding the UNREADABLE rows as ONE queue item per register naming the ids, not one each — to be settled in step 3. | holds with the bound |
+| **c2** swap the split only (`_cells`), keep dropping short rows | Plant: the unpadded re-render reads RIGHT under `_cells` (10 cells), but a bare-pipe row (12 cells) still routes by shifted index unless dropped — and if dropped, silent. | breaks (silence) |
+| **c3** leave it (latent) | The unpadded-separator plant drops an OPEN ruling row today. | breaks |
