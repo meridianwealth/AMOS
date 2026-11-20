@@ -72,6 +72,7 @@ import scripts.run_specifications as rs                      # noqa: E402
 import scripts.loop_first_pass as fp                         # noqa: E402
 from adaptive_apex.research import known_knowns              # noqa: E402
 from adaptive_apex.research.data_gate import evaluate as gate_evaluate  # noqa: E402
+from adaptive_apex.research.data_gate import completed_trips_prior  # F254 / CL-937  # noqa: E402
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import (              # noqa: E402
@@ -167,7 +168,9 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
         instrument=name, dated_closes={d: p for d, p in series},
         fields_present=cfg["fields"], bar_size=cfg["bar_size"],
         provenance=cfg["provenance"], tradeable=True, regime_labels=labels,
-        family_trips_per_bar=TURNOVER[family],
+        # F254 / CL-937: ~~`TURNOVER[family]`~~ is flips per bar, two per
+        # completed trip; the gate counts completed round trips
+        family_trips_per_bar=completed_trips_prior(TURNOVER[family]),
         minimum_trades_per_cell=fp.MIN_TRADES,
         minimum_trades_provenance=fp.MIN_TRADES_BASIS)
     rec["gate"] = {"ready": verdict.ready,

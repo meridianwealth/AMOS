@@ -91,6 +91,53 @@ class DataGateMisuse(Exception):
     """The gate was asked to pass judgement it cannot honestly pass."""
 
 
+#: F254 / CL-937 (R-CL895-1 option C, built PROVISIONALLY under Hussain's
+#: direction of ledger 0766b79b): the families' turnover tables
+#: (`loop_background.TURNOVER` and its kin) count POSITION FLIPS per bar, and
+#: the minimum a cell is held to counts COMPLETED round trips (R-CL-22; the
+#: CFTC's "round turn", a purchase and its liquidating sale). A long-or-flat
+#: rule makes two flips per completed trip, so the gate's prior is the flips
+#: figure divided by this factor, here and nowhere else.
+#: R1 — BASIS: **derived from data**: F198's cells (artifacts/f198_wiring/
+#: run1.json), flips over completed round trips, median 2.00 over 237 cells,
+#: every family 2.00 to 2.05; exact arithmetic for a long-or-flat rule, which
+#: tests/test_cl937_gate_round_trip_prior.py holds every TURNOVER family to.
+FLIPS_PER_COMPLETED_TRIP = 2.0
+FLIPS_PER_COMPLETED_TRIP_BASIS = (
+    "derived from data: flips per completed round trip measured at a median "
+    "2.00 on F198's 237 cells (every family 2.00 to 2.05), exact for a "
+    "long-or-flat rule; R-CL895-1 option C")
+
+
+def completed_trips_prior(flips_per_bar: float) -> float:
+    """The gate's a-priori turnover in COMPLETED round trips per bar, from a
+    table measured in position flips per bar: the ONE conversion the loop,
+    the drill and every caller of `evaluate` use (F254 / CL-937)."""
+    if flips_per_bar < 0:
+        raise DataGateMisuse("a negative turnover is not a turnover")
+    return flips_per_bar / FLIPS_PER_COMPLETED_TRIP
+
+
+def turnover_basis(bar_size: str) -> str:
+    """What the gate's prior IS, for a record at `bar_size`: in completed
+    round trips, the cross-family minimum, measured on DAILY bars. At any
+    other bar size the record says plainly that it is NOT the conservative
+    reading: R-CL895-1 step 4, clause E1 (measured on F198's ten instruments'
+    1h files) found calendar-defined families (`dead_cat`, `martingale_dca`)
+    complete up to 30 times fewer trips per bar at 1h than this figure, on 7
+    of 10 instruments. A per-bar-size figure is a new table and is not built
+    here (named as the open limit)."""
+    head = ("completed round trips per bar: the most demanding family's "
+            "turnover (flips per bar, measured on daily bars) halved, the "
+            "unit ratio measured at 2.00 on F198's cells")
+    if bar_size == "1d":
+        return head + "; can_test is the conservative reading across families"
+    return (head + f"; at bar size {bar_size} this is NOT conservative: "
+            "calendar-defined families complete up to 30x fewer trips per "
+            "bar at 1h (R-CL895-1 E1, 7 of 10 instruments), so a cell read "
+            "testable here may not yield the minimum")
+
+
 @dataclass(frozen=True)
 class Check:
     """One requirement's verdict, with its consequence stated either way."""
@@ -276,8 +323,11 @@ def evaluate(*, instrument: str,
                 label=label, bars=bars, estimated_trades=round(estimated, 1),
                 can_test=ok,
                 reason="" if ok else (
-                    f"~{estimated:.0f} estimated trades (bars x a-priori "
-                    f"turnover) against a minimum of "
+                    # F254 / CL-937: ~~"estimated trades (bars x a-priori
+                    # turnover)"~~ claimed trades while callers handed flips
+                    f"~{estimated:.0f} estimated completed round trips (bars "
+                    f"x a-priori turnover in completed round trips) against "
+                    f"a minimum of "
                     f"{minimum_trades_per_cell} "
                     f"({minimum_trades_provenance}); the cell is CANNOT-TEST, "
                     "not thinly tested — and the estimate is verified by the "

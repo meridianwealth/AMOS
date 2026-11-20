@@ -72,6 +72,7 @@ from adaptive_apex.compliance.eligibility_registry import (  # noqa: E402
 from adaptive_apex.research import known_knowns              # noqa: E402
 from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research.data_gate import evaluate as gate_evaluate  # noqa: E402
+from adaptive_apex.research.data_gate import completed_trips_prior  # F254 / CL-937  # noqa: E402
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import run_pilot      # noqa: E402
@@ -88,7 +89,10 @@ OUT = REPO / "data" / "forward" / "loop_first_pass.json"
 FAMILY = "ts_momentum"
 CANDIDATE = {"N": 252}
 CONVENTION_CUTOFF = "2026-08-25"
-TRIPS_PER_BAR = 0.0176
+TRIPS_PER_BAR = 0.0176          # ts_momentum's position FLIPS per bar (Phase 1)
+#: F254 / CL-937: the data gate's prior in COMPLETED round trips per bar, the
+#: flips figure above through the gate's one conversion (two flips per trip).
+GATE_TRIPS_PER_BAR = completed_trips_prior(TRIPS_PER_BAR)
 MIN_TRADES = 30
 MIN_TRADES_BASIS = (
     "chosen a priori: the 30-trade CLT rule of thumb — grade B/C "
@@ -182,7 +186,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
         instrument=name, dated_closes=closes, fields_present=cfg["fields"],
         bar_size=cfg["bar_size"], provenance=cfg["provenance"],
         tradeable=tradeable, regime_labels=labels,
-        family_trips_per_bar=TRIPS_PER_BAR,
+        family_trips_per_bar=GATE_TRIPS_PER_BAR,  # F254 / CL-937
         minimum_trades_per_cell=MIN_TRADES,
         minimum_trades_provenance=MIN_TRADES_BASIS)
     rec["data_gate"] = {

@@ -91,7 +91,8 @@ from adaptive_apex.research import loop_record as _lr         # noqa: E402
 from adaptive_apex.research import performance_profile as _pp  # noqa: E402
 from adaptive_apex.research import creation_route as _rt      # noqa: E402
 from adaptive_apex.research.data_gate import (        # noqa: E402
-    MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
+    MIN_HISTORY_BARS as _MIN_HISTORY_BARS,
+    completed_trips_prior as _completed_trips_prior, turnover_basis as _turnover_basis)
 from adaptive_apex.research.stepping_view import StepView as _StepView  # F199 / CL-851 (a)  # noqa: E402
 
 #: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
@@ -825,6 +826,15 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             # bars: 0.0487, 0.0525, 0.0501, 0.0708, the median (8h reads 0.0522). abnormal_day_momentum, PER 8h
             # BAR, its only cell: 0.0124, 0.0084, 0.0058, 0.0128, the median.
             "abnormal_rise_fx": 0.0513, "abnormal_day_momentum": 0.0104}
+#: F254 / CL-937 (R-CL895-1 option C, PROVISIONAL, ledger 0766b79b): the data
+#: gate's a-priori prior in COMPLETED round trips per bar, the ONE figure the
+#: loop and `health/drill_real` hand `data_gate.evaluate`. ~~`min(TURNOVER.
+#: values())`~~ handed flips (two per completed trip) against a minimum counted
+#: in completed trips. R1 - BASIS: derived from data, TURNOVER's minimum
+#: (log_corridor, 0.0024 flips) halved by `data_gate.FLIPS_PER_COMPLETED_TRIP`
+#: (F198's measured 2.00). Measured on DAILY bars: not conservative intraday
+#: (R-CL895-1 E1), which `data_gate.turnover_basis` writes on the record.
+GATE_TRIPS_PER_BAR = _completed_trips_prior(min(TURNOVER.values()))
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -5218,7 +5228,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
             _f03.screening.status) if _f03.screening is not None
             else (False if cls == "research_only" else True)),
         regime_labels=labels,
-        family_trips_per_bar=min(TURNOVER.values()),
+        family_trips_per_bar=GATE_TRIPS_PER_BAR,  # F254 / CL-937
         minimum_trades_per_cell=MIN_TRADES,
         minimum_trades_provenance=MIN_TRADES_BASIS)
     _GATE_RECORDS[iv_key]["tradeable_basis"] = (
@@ -5230,9 +5240,10 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         "hand-ruled universe file (research_only -> False); the F03 gate "
         "context failed: " + str(_f03.error))
     _GATE_RECORDS[iv_key].update(_f03.record())
-    _GATE_RECORDS[iv_key]["turnover_basis"] = (
-        "the most demanding family turnover prior, so can_test is "
-        "the conservative reading across families")
+    # F254 / CL-937: ~~"the most demanding family turnover prior, so
+    # can_test is the conservative reading across families"~~, said of
+    # every bar size; at 1h it is not (R-CL895-1 E1)
+    _GATE_RECORDS[iv_key]["turnover_basis"] = _turnover_basis(hunt_iv)
     # F43 (CL-142): R-TB-4 requires the exclusion be *"visible rather than
     # silent"*, so it goes on its OWN key of the record the loop already
     # writes, and from there onto the fabric's hand-off rows. It says NOT

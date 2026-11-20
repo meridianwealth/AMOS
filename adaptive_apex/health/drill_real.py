@@ -51,8 +51,20 @@ from .ledger import CheckReceipt
 MIN_TRADES = 30
 MIN_TRADES_BASIS = ("chosen a priori: the 30-trade CLT rule of thumb "
                     "(scripts/loop_background.py MIN_TRADES_BASIS)")
-TURNOVER_FLOOR = 0.0176          #: min(TURNOVER.values()) — ts_momentum
+#: F254 / CL-937 (R-CL895-1 F1): ~~`TURNOVER_FLOOR = 0.0176  #:
+#: min(TURNOVER.values()) — ts_momentum`~~ mirrored the wrong family (the
+#: minimum is `log_corridor`'s 0.0024, in the table since 2026-09-01) and the
+#: wrong unit (flips, against a minimum in completed round trips) from the day
+#: it landed. The drill now reads the loop's own figure, never a copy.
 BAR_SIZE = "1d"
+
+
+def turnover_floor() -> float:
+    """The creation loop's data-gate prior (`loop_background.
+    GATE_TRIPS_PER_BAR`, completed round trips per bar), read where it is
+    computed so the drill tests the figure the loop hands the gate."""
+    import scripts.loop_background as lb
+    return lb.GATE_TRIPS_PER_BAR
 
 #: Defects the gate's docstring declares it does not infer.
 DECLARED_NOT_INFERRED = ("look_ahead_field", "survivor_only_universe", "smoothed_labels")
@@ -91,7 +103,7 @@ def frame_to_gate_args(frame: Dict[str, np.ndarray], run_on: str) -> dict:
                 bar_size=bar, provenance=(f"vendor cache via get_bars(interval={bar}, "
                                           f"fetched_on={run_on}); adjusted closes"),
                 tradeable=True, regime_labels=labels,
-                family_trips_per_bar=TURNOVER_FLOOR,
+                family_trips_per_bar=turnover_floor(),
                 minimum_trades_per_cell=MIN_TRADES,
                 minimum_trades_provenance=MIN_TRADES_BASIS)
 
