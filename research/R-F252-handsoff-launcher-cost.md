@@ -503,3 +503,118 @@ night (p is a grid).
   unchanged.
 - *An existing module it duplicates:* none. The gate imports nothing of the estate's but runs the
   measurement script for leg L.
+
+## 6. Step 4 results (2026-11-20; these results answer the pre-registration committed at 8cc0ce64)
+
+Order: pre-registration 8cc0ce64, gate alone 698ea1c3, these results. Gate `scripts/mc_f252_launcher.py`,
+blob `71ceb8212b9f6bf0f2cdd0e78af638ba9837b6e2`, unchanged since its commit; compiled and not run before
+it. Run by A3 on 2026-11-20 against the live projects folder and governance records, read-only. Fixed
+seeds 252 and 20261120; fresh seed 1141789771, drawn at run time from the operating system and never run
+before. No bar was changed. The full records are `research/f252_runs/*.json`.
+
+| | Invariant | Bar | seed 252 | seed 20261120 | fresh 1141789771 | Holds |
+|---|---|---|---|---|---|---|
+| I1 | launches without a startable cluster, every cell | 0 | 0 | 0 | 0 | yes |
+| I2 | two live contexts of one session, every cell | 0 | 0 | 0 | 0 | yes |
+| I3 | GN's most launches of one session in one night window | at most 2 | 2 | 2 | 2 | yes |
+| I4 | at m 0, p 1, f 0: GN's overnight clear-wait against D's, hours a world-week | at most half | 105.3 v 537.8 | 115.4 v 515.2 | 108.1 v 529.8 | yes |
+| I5 | the same cell: clear-wait taken back over D, GA against GN, hours a world-week | GA under 1.25 x GN | 675.3 v 657.1 | 593.9 v 583.5 | 642.9 v 623.8 | yes |
+| I6 | leg L: the live trigger table recomputed twice | identical | identical | (run once, with the fixed seeds) | identical | yes |
+
+**Verdict: PASS on all three seeds.**
+
+**The plants, each on both fixed seeds, each FAILS its own invariant and no other.**
+- `--plant-no-supply-check`: I1 fails, 557,206 and 559,667 launches without supply over the grid.
+- `--plant-start-before-stop`: I2 fails, 682,138 and 685,064 launches with two live contexts.
+- `--plant-no-limit`: I3 fails, 61 and 57 launches of one session in one night.
+
+**I7, reported, not a bar** (per world-week of 15 sessions, seed 252; the other two seeds within 10%):
+
+| cell | D: clear-wait h (overnight) | GN: clear-wait h (overnight), launches, cuts, holds, USD | GA: the same |
+|---|---|---|---|
+| m 0, p 1, f 0 | 852 (538) | 195 (105), 71, 0, 7.1, 114 | 176 (117), 80, 0, 8.9, 128 |
+| m 0.1 | 852 (538) | 279 (164), 72, 10, 7.4, 133 | 276 (182), 84, 16, 10.5, 161 |
+| m 0.3 | 852 (538) | 442 (275), 75, 30, 8.0, 168 | 460 (299), 93, 45, 13.3, 222 |
+| m 0.5 | 852 (538) | 582 (376), 76, 46, 8.5, 197 | 596 (385), 101, 71, 17.5, 277 |
+| p 0.5 | 852 (538) | 560 (349), 29, 0, 0.8, 47 | 544 (349), 35, 0, 1.1, 56 |
+| p 0.2 | 852 (538) | 728 (460), 11, 0, 0.1, 17 | 721 (460), 13, 0, 0.1, 20 |
+| f 0.1 | 852 (538) | 218 (123), 74, 0, 10.0, 119 | 204 (137), 83, 0, 12.2, 134 |
+| f 0.3 | 852 (538) | 310 (185), 80, 0, 16.9, 129 | 310 (204), 89, 0, 20.3, 143 |
+
+GN's cuts never exceed its launches that reach work on this grid (I7's smallest m: none).
+
+### 6.1 What the results say
+
+1. **The night launcher takes back most of the night, within its bounds.** With true declarations and
+   a batch that has work, GN cuts the overnight clear-wait to about a fifth of D's on every seed, never
+   hands outside the batch, never makes a namesake and never launches a session more than twice a night.
+2. **The day adds little.** GA takes back 2% to 3% more than GN for about 12% more launches, so I5
+   holds and the recommendation stays on GN, as step 3.3 said it would.
+3. **Supply decides more than anything the launcher does.** At p 0.5 GN takes back about 35% of D's
+   wait; at p 0.2, about 15%. Whether the batch holds work at night is on no record (step 3.1, GN3).
+4. **Wrong declarations cost hours and money, not safety.** At m 0.3 GN takes back about half of what it
+   does at m 0, and makes 30 cuts a week. The bounds still hold at every m.
+5. **R = 2 binds at the record's build lengths.** Even at f 0, about 7 holds a week: a session whose
+   hands are short finishes twice before morning and is then held. This is the bound working as stated;
+   whether he wants more launches a night is his parameter.
+
+### 6.2 What the results do NOT show, and one flaw found reading them
+
+- **The world-week is not a forecast.** D's simulated clear-wait, about 800 to 850 hours a world-week, is
+  about four times the live record's about 215 hours a week (207.3 in 6.74 days, section 1.2), because
+  every simulated session cycles all week with no other kind of idle. The invariants are counts and
+  comparisons on the same draws and do not depend on it; the hours and dollars of I7 are a comparison
+  between policies. Leg L, the live trigger table, is the figure for a real week: about 2 overnight
+  launches a night and about 22 session-hours of building after them (section 3).
+- Every dollar rests on the cached price table and per-token billing; the build's own spend is not
+  counted, by pre-registration.
+- m, p and f are grids. Nothing here says how truly sessions would declare, how often the batch has
+  work at night, or how often a background start from a shell fails.
+- Leg L reads the prose as the declaration, which section 3 found wrong on 32 of 51 triggers. That is
+  why the recommendation waits for (W1).
+
+### 6.3 Sources by letter grade, and where the three legs agree
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | Parasuraman, Sheridan and Wickens 2000 (step 2.4) | automate the action of starting an approved hand, keep the decision and a veto with him |
+| B | Claude Code's own pages and 2.1.329 help, the vendor documenting its product (steps 2.1, 2.2) | only background sessions have a documented stop; no message or hook can clear or end a session |
+| B | METR 2025; Anthropic's agents essay (step 2.3) | bounds and checkpoints for unattended agents |
+| spec | Erlang/OTP, systemd, HTCondor, Slurm (step 2.3) | a relaunch limit, a hold for the morning, a run cap |
+| D | this note's measurement on our transcripts and records (sections 1 and 3); A15's hook probes | the clear-wait, its night share, the trigger's error, a fresh start's cost |
+| E | how truly sessions declare; the batch's supply at night; a background start from a shell | ours to measure after (W1) and a first launch |
+
+**Agreement:** the code, the record and the research agree that only a background session can be
+started and stopped without him (the CLI's help and pages; all fifteen of ours are interactive; CL-656's
+namesake refusal), that the launcher must be bounded (every supervisor and scheduler read; the
+simulation's plants each break their bound), and that he keeps the decision (the batch; Parasuraman et
+al.). The simulation agrees on direction: GN takes back most of the night and the day adds little. **They
+disagree in one place:** the record says the trigger, read from prose, is wrong more often than right (32
+of 51), while the simulation needs declarations to be mostly true to pay. That disagreement is why the
+recommendation waits for R-CL926's (W1).
+
+### 6.4 The ask as it now stands (for the assistant to present; nothing is built)
+
+**R-CL935-1. A launcher that starts a fresh session for the next hand without you.** In plain terms:
+sessions that have finished wait for your `/clear`, about 207 session-hours in 6.74 days, half of it
+overnight, about 21 clears a day typed by you.
+
+- **(GN), recommended:** you restart each of the fifteen sessions once as a background session; from
+  then on, at night only (21:00Z to 10:00Z), a session that has DECLARED it waits to be cleared and has
+  sat idle an hour is stopped and started fresh on the next cluster of the batch you approved, at most
+  twice a night, a failed start held for your morning; CL-692's switch stays ON as the fail-safe. **Built
+  only after R-CL926's declared states (your "R" of today) have run a week**, so its trigger is a
+  declaration and not prose (prose was wrong on 32 of 51). Cost: about 2 to 3 session-days to build;
+  about USD 20 a night at the record's rate; up to about 22 session-hours of building a night if the
+  batch has work. Yours to set: whether a launcher may start a session at all, the one-time move to
+  background sessions, the hour, the twice-a-night limit, and a nightly dollar ceiling (none proposed).
+- **(GA):** the same at all hours. Not recommended: 2% to 3% more hours for about 12% more launches, and
+  by day it races your own clears.
+- **(D):** nothing; CL-692 as ruled. The answer until (W1) exists.
+- **Not offered:** a new terminal window per hand (each would be refused as a second A<k> while the old
+  window lives, and nothing can close the old one but you); headless runs (nobody answers their prompts,
+  and they exit at the end of a turn).
+
+Break-test: each option broken alone on the record, twice (sections 1 and 3); sources graded and quoted,
+two vendor sentences dropped as unverified; gate PASS on three seeds, three plants each RED on its own
+invariant; one stated limit: the simulated week is a comparison, the live table is the forecast.

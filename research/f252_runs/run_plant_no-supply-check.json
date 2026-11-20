@@ -1,0 +1,2142 @@
+{
+ "prereg": "8cc0ce64",
+ "plant": "no_supply_check",
+ "worlds": 200,
+ "seeds": {
+  "252": {
+   "invariants": {
+    "I1": false,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true
+   },
+   "I1_no_supply_launches": 557206,
+   "I2_two_live": 0,
+   "I3_max_per_night": 2,
+   "I4_night_wait_min_GN_D": [
+    1263329.41078132,
+    6454067.461324199
+   ],
+   "I5_back_min_GN_GA": [
+    7885242.437821081,
+    8103996.405177368
+   ],
+   "I7_smallest_m_cuts_exceed": null,
+   "per_world_week": {
+    "m=0.0 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 194.5,
+      "night_wait_h": 105.3,
+      "launches": 71.0,
+      "cuts": 0.0,
+      "holds": 7.07,
+      "cap_holds": 6.59,
+      "usd": 114.4
+     },
+     "GA": {
+      "wait_h": 176.3,
+      "night_wait_h": 116.5,
+      "launches": 79.8,
+      "cuts": 0.0,
+      "holds": 8.86,
+      "cap_holds": 7.76,
+      "usd": 128.4
+     }
+    },
+    "m=0.0 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 218.2,
+      "night_wait_h": 122.9,
+      "launches": 74.0,
+      "cuts": 0.0,
+      "holds": 9.97,
+      "cap_holds": 6.45,
+      "usd": 119.2
+     },
+     "GA": {
+      "wait_h": 204.4,
+      "night_wait_h": 136.6,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.19,
+      "cap_holds": 7.51,
+      "usd": 133.7
+     }
+    },
+    "m=0.0 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 310.3,
+      "night_wait_h": 184.9,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 16.94,
+      "cap_holds": 5.85,
+      "usd": 128.9
+     },
+     "GA": {
+      "wait_h": 310.2,
+      "night_wait_h": 203.9,
+      "launches": 89.0,
+      "cuts": 0.0,
+      "holds": 20.25,
+      "cap_holds": 6.57,
+      "usd": 143.3
+     }
+    },
+    "m=0.0 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 194.5,
+      "night_wait_h": 105.3,
+      "launches": 71.0,
+      "cuts": 0.0,
+      "holds": 7.07,
+      "cap_holds": 6.59,
+      "usd": 114.4
+     },
+     "GA": {
+      "wait_h": 176.3,
+      "night_wait_h": 116.5,
+      "launches": 79.8,
+      "cuts": 0.0,
+      "holds": 8.86,
+      "cap_holds": 7.76,
+      "usd": 128.4
+     }
+    },
+    "m=0.0 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 218.2,
+      "night_wait_h": 122.9,
+      "launches": 74.0,
+      "cuts": 0.0,
+      "holds": 9.97,
+      "cap_holds": 6.45,
+      "usd": 119.2
+     },
+     "GA": {
+      "wait_h": 204.4,
+      "night_wait_h": 136.6,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.19,
+      "cap_holds": 7.51,
+      "usd": 133.7
+     }
+    },
+    "m=0.0 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 310.3,
+      "night_wait_h": 184.9,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 16.94,
+      "cap_holds": 5.85,
+      "usd": 128.9
+     },
+     "GA": {
+      "wait_h": 310.2,
+      "night_wait_h": 203.9,
+      "launches": 89.0,
+      "cuts": 0.0,
+      "holds": 20.25,
+      "cap_holds": 6.57,
+      "usd": 143.3
+     }
+    },
+    "m=0.0 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 194.5,
+      "night_wait_h": 105.3,
+      "launches": 71.0,
+      "cuts": 0.0,
+      "holds": 7.07,
+      "cap_holds": 6.59,
+      "usd": 114.4
+     },
+     "GA": {
+      "wait_h": 176.3,
+      "night_wait_h": 116.5,
+      "launches": 79.8,
+      "cuts": 0.0,
+      "holds": 8.86,
+      "cap_holds": 7.76,
+      "usd": 128.4
+     }
+    },
+    "m=0.0 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 218.2,
+      "night_wait_h": 122.9,
+      "launches": 74.0,
+      "cuts": 0.0,
+      "holds": 9.97,
+      "cap_holds": 6.45,
+      "usd": 119.2
+     },
+     "GA": {
+      "wait_h": 204.4,
+      "night_wait_h": 136.6,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.19,
+      "cap_holds": 7.51,
+      "usd": 133.7
+     }
+    },
+    "m=0.0 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 310.3,
+      "night_wait_h": 184.9,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 16.94,
+      "cap_holds": 5.85,
+      "usd": 128.9
+     },
+     "GA": {
+      "wait_h": 310.2,
+      "night_wait_h": 203.9,
+      "launches": 89.0,
+      "cuts": 0.0,
+      "holds": 20.25,
+      "cap_holds": 6.57,
+      "usd": 143.3
+     }
+    },
+    "m=0.1 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 279.3,
+      "night_wait_h": 163.6,
+      "launches": 72.2,
+      "cuts": 10.3,
+      "holds": 7.42,
+      "cap_holds": 6.95,
+      "usd": 132.7
+     },
+     "GA": {
+      "wait_h": 275.5,
+      "night_wait_h": 181.6,
+      "launches": 84.0,
+      "cuts": 15.8,
+      "holds": 10.48,
+      "cap_holds": 8.54,
+      "usd": 160.8
+     }
+    },
+    "m=0.1 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 301.5,
+      "night_wait_h": 180.1,
+      "launches": 75.4,
+      "cuts": 9.7,
+      "holds": 10.41,
+      "cap_holds": 6.76,
+      "usd": 137.0
+     },
+     "GA": {
+      "wait_h": 302.5,
+      "night_wait_h": 200.8,
+      "launches": 87.3,
+      "cuts": 15.0,
+      "holds": 14.23,
+      "cap_holds": 8.15,
+      "usd": 164.6
+     }
+    },
+    "m=0.1 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 376.6,
+      "night_wait_h": 231.1,
+      "launches": 81.5,
+      "cuts": 8.3,
+      "holds": 17.41,
+      "cap_holds": 6.0,
+      "usd": 144.5
+     },
+     "GA": {
+      "wait_h": 385.7,
+      "night_wait_h": 254.0,
+      "launches": 94.0,
+      "cuts": 12.7,
+      "holds": 22.84,
+      "cap_holds": 6.96,
+      "usd": 171.8
+     }
+    },
+    "m=0.1 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 279.3,
+      "night_wait_h": 163.6,
+      "launches": 72.2,
+      "cuts": 10.3,
+      "holds": 7.42,
+      "cap_holds": 6.95,
+      "usd": 132.7
+     },
+     "GA": {
+      "wait_h": 275.5,
+      "night_wait_h": 181.6,
+      "launches": 84.0,
+      "cuts": 15.8,
+      "holds": 10.48,
+      "cap_holds": 8.54,
+      "usd": 160.8
+     }
+    },
+    "m=0.1 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 301.5,
+      "night_wait_h": 180.1,
+      "launches": 75.4,
+      "cuts": 9.7,
+      "holds": 10.41,
+      "cap_holds": 6.76,
+      "usd": 137.0
+     },
+     "GA": {
+      "wait_h": 302.5,
+      "night_wait_h": 200.8,
+      "launches": 87.3,
+      "cuts": 15.0,
+      "holds": 14.23,
+      "cap_holds": 8.15,
+      "usd": 164.6
+     }
+    },
+    "m=0.1 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 376.6,
+      "night_wait_h": 231.1,
+      "launches": 81.5,
+      "cuts": 8.3,
+      "holds": 17.41,
+      "cap_holds": 6.0,
+      "usd": 144.5
+     },
+     "GA": {
+      "wait_h": 385.7,
+      "night_wait_h": 254.0,
+      "launches": 94.0,
+      "cuts": 12.7,
+      "holds": 22.84,
+      "cap_holds": 6.96,
+      "usd": 171.8
+     }
+    },
+    "m=0.1 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 279.3,
+      "night_wait_h": 163.6,
+      "launches": 72.2,
+      "cuts": 10.3,
+      "holds": 7.42,
+      "cap_holds": 6.95,
+      "usd": 132.7
+     },
+     "GA": {
+      "wait_h": 275.5,
+      "night_wait_h": 181.6,
+      "launches": 84.0,
+      "cuts": 15.8,
+      "holds": 10.48,
+      "cap_holds": 8.54,
+      "usd": 160.8
+     }
+    },
+    "m=0.1 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 301.5,
+      "night_wait_h": 180.1,
+      "launches": 75.4,
+      "cuts": 9.7,
+      "holds": 10.41,
+      "cap_holds": 6.76,
+      "usd": 137.0
+     },
+     "GA": {
+      "wait_h": 302.5,
+      "night_wait_h": 200.8,
+      "launches": 87.3,
+      "cuts": 15.0,
+      "holds": 14.23,
+      "cap_holds": 8.15,
+      "usd": 164.6
+     }
+    },
+    "m=0.1 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 376.6,
+      "night_wait_h": 231.1,
+      "launches": 81.5,
+      "cuts": 8.3,
+      "holds": 17.41,
+      "cap_holds": 6.0,
+      "usd": 144.5
+     },
+     "GA": {
+      "wait_h": 385.7,
+      "night_wait_h": 254.0,
+      "launches": 94.0,
+      "cuts": 12.7,
+      "holds": 22.84,
+      "cap_holds": 6.96,
+      "usd": 171.8
+     }
+    },
+    "m=0.3 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 441.9,
+      "night_wait_h": 274.8,
+      "launches": 74.5,
+      "cuts": 29.6,
+      "holds": 8.02,
+      "cap_holds": 7.36,
+      "usd": 167.6
+     },
+     "GA": {
+      "wait_h": 459.9,
+      "night_wait_h": 299.1,
+      "launches": 93.2,
+      "cuts": 44.7,
+      "holds": 13.29,
+      "cap_holds": 9.57,
+      "usd": 222.0
+     }
+    },
+    "m=0.3 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 455.6,
+      "night_wait_h": 285.0,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 10.96,
+      "cap_holds": 7.25,
+      "usd": 170.1
+     },
+     "GA": {
+      "wait_h": 481.0,
+      "night_wait_h": 311.8,
+      "launches": 96.6,
+      "cuts": 42.1,
+      "holds": 17.68,
+      "cap_holds": 9.26,
+      "usd": 223.3
+     }
+    },
+    "m=0.3 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 513.4,
+      "night_wait_h": 322.7,
+      "launches": 83.5,
+      "cuts": 23.5,
+      "holds": 17.9,
+      "cap_holds": 6.46,
+      "usd": 172.3
+     },
+     "GA": {
+      "wait_h": 535.9,
+      "night_wait_h": 346.2,
+      "launches": 102.7,
+      "cuts": 35.4,
+      "holds": 27.88,
+      "cap_holds": 7.96,
+      "usd": 222.4
+     }
+    },
+    "m=0.3 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 441.9,
+      "night_wait_h": 274.8,
+      "launches": 74.5,
+      "cuts": 29.6,
+      "holds": 8.02,
+      "cap_holds": 7.36,
+      "usd": 167.6
+     },
+     "GA": {
+      "wait_h": 459.9,
+      "night_wait_h": 299.1,
+      "launches": 93.2,
+      "cuts": 44.7,
+      "holds": 13.29,
+      "cap_holds": 9.57,
+      "usd": 222.0
+     }
+    },
+    "m=0.3 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 455.6,
+      "night_wait_h": 285.0,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 10.96,
+      "cap_holds": 7.25,
+      "usd": 170.1
+     },
+     "GA": {
+      "wait_h": 481.0,
+      "night_wait_h": 311.8,
+      "launches": 96.6,
+      "cuts": 42.1,
+      "holds": 17.68,
+      "cap_holds": 9.26,
+      "usd": 223.3
+     }
+    },
+    "m=0.3 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 513.4,
+      "night_wait_h": 322.7,
+      "launches": 83.5,
+      "cuts": 23.5,
+      "holds": 17.9,
+      "cap_holds": 6.46,
+      "usd": 172.3
+     },
+     "GA": {
+      "wait_h": 535.9,
+      "night_wait_h": 346.2,
+      "launches": 102.7,
+      "cuts": 35.4,
+      "holds": 27.88,
+      "cap_holds": 7.96,
+      "usd": 222.4
+     }
+    },
+    "m=0.3 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 441.9,
+      "night_wait_h": 274.8,
+      "launches": 74.5,
+      "cuts": 29.6,
+      "holds": 8.02,
+      "cap_holds": 7.36,
+      "usd": 167.6
+     },
+     "GA": {
+      "wait_h": 459.9,
+      "night_wait_h": 299.1,
+      "launches": 93.2,
+      "cuts": 44.7,
+      "holds": 13.29,
+      "cap_holds": 9.57,
+      "usd": 222.0
+     }
+    },
+    "m=0.3 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 455.6,
+      "night_wait_h": 285.0,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 10.96,
+      "cap_holds": 7.25,
+      "usd": 170.1
+     },
+     "GA": {
+      "wait_h": 481.0,
+      "night_wait_h": 311.8,
+      "launches": 96.6,
+      "cuts": 42.1,
+      "holds": 17.68,
+      "cap_holds": 9.26,
+      "usd": 223.3
+     }
+    },
+    "m=0.3 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 513.4,
+      "night_wait_h": 322.7,
+      "launches": 83.5,
+      "cuts": 23.5,
+      "holds": 17.9,
+      "cap_holds": 6.46,
+      "usd": 172.3
+     },
+     "GA": {
+      "wait_h": 535.9,
+      "night_wait_h": 346.2,
+      "launches": 102.7,
+      "cuts": 35.4,
+      "holds": 27.88,
+      "cap_holds": 7.96,
+      "usd": 222.4
+     }
+    },
+    "m=0.5 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 582.2,
+      "night_wait_h": 375.9,
+      "launches": 76.1,
+      "cuts": 46.4,
+      "holds": 8.45,
+      "cap_holds": 7.82,
+      "usd": 197.2
+     },
+     "GA": {
+      "wait_h": 595.8,
+      "night_wait_h": 385.1,
+      "launches": 101.4,
+      "cuts": 70.6,
+      "holds": 17.5,
+      "cap_holds": 10.67,
+      "usd": 276.8
+     }
+    },
+    "m=0.5 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 587.6,
+      "night_wait_h": 379.4,
+      "launches": 79.1,
+      "cuts": 43.8,
+      "holds": 11.47,
+      "cap_holds": 7.66,
+      "usd": 197.9
+     },
+     "GA": {
+      "wait_h": 603.2,
+      "night_wait_h": 389.5,
+      "launches": 104.6,
+      "cuts": 66.0,
+      "holds": 22.64,
+      "cap_holds": 10.16,
+      "usd": 274.6
+     }
+    },
+    "m=0.5 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 628.5,
+      "night_wait_h": 404.0,
+      "launches": 85.3,
+      "cuts": 37.0,
+      "holds": 18.71,
+      "cap_holds": 6.77,
+      "usd": 196.8
+     },
+     "GA": {
+      "wait_h": 635.7,
+      "night_wait_h": 406.6,
+      "launches": 111.4,
+      "cuts": 54.7,
+      "holds": 34.92,
+      "cap_holds": 8.73,
+      "usd": 267.4
+     }
+    },
+    "m=0.5 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 582.2,
+      "night_wait_h": 375.9,
+      "launches": 76.1,
+      "cuts": 46.4,
+      "holds": 8.45,
+      "cap_holds": 7.82,
+      "usd": 197.2
+     },
+     "GA": {
+      "wait_h": 595.8,
+      "night_wait_h": 385.1,
+      "launches": 101.4,
+      "cuts": 70.6,
+      "holds": 17.5,
+      "cap_holds": 10.67,
+      "usd": 276.8
+     }
+    },
+    "m=0.5 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 587.6,
+      "night_wait_h": 379.4,
+      "launches": 79.1,
+      "cuts": 43.8,
+      "holds": 11.47,
+      "cap_holds": 7.66,
+      "usd": 197.9
+     },
+     "GA": {
+      "wait_h": 603.2,
+      "night_wait_h": 389.5,
+      "launches": 104.6,
+      "cuts": 66.0,
+      "holds": 22.64,
+      "cap_holds": 10.16,
+      "usd": 274.6
+     }
+    },
+    "m=0.5 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 628.5,
+      "night_wait_h": 404.0,
+      "launches": 85.3,
+      "cuts": 37.0,
+      "holds": 18.71,
+      "cap_holds": 6.77,
+      "usd": 196.8
+     },
+     "GA": {
+      "wait_h": 635.7,
+      "night_wait_h": 406.6,
+      "launches": 111.4,
+      "cuts": 54.7,
+      "holds": 34.92,
+      "cap_holds": 8.73,
+      "usd": 267.4
+     }
+    },
+    "m=0.5 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 582.2,
+      "night_wait_h": 375.9,
+      "launches": 76.1,
+      "cuts": 46.4,
+      "holds": 8.45,
+      "cap_holds": 7.82,
+      "usd": 197.2
+     },
+     "GA": {
+      "wait_h": 595.8,
+      "night_wait_h": 385.1,
+      "launches": 101.4,
+      "cuts": 70.6,
+      "holds": 17.5,
+      "cap_holds": 10.67,
+      "usd": 276.8
+     }
+    },
+    "m=0.5 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 587.6,
+      "night_wait_h": 379.4,
+      "launches": 79.1,
+      "cuts": 43.8,
+      "holds": 11.47,
+      "cap_holds": 7.66,
+      "usd": 197.9
+     },
+     "GA": {
+      "wait_h": 603.2,
+      "night_wait_h": 389.5,
+      "launches": 104.6,
+      "cuts": 66.0,
+      "holds": 22.64,
+      "cap_holds": 10.16,
+      "usd": 274.6
+     }
+    },
+    "m=0.5 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 851.6,
+      "night_wait_h": 537.8,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 628.5,
+      "night_wait_h": 404.0,
+      "launches": 85.3,
+      "cuts": 37.0,
+      "holds": 18.71,
+      "cap_holds": 6.77,
+      "usd": 196.8
+     },
+     "GA": {
+      "wait_h": 635.7,
+      "night_wait_h": 406.6,
+      "launches": 111.4,
+      "cuts": 54.7,
+      "holds": 34.92,
+      "cap_holds": 8.73,
+      "usd": 267.4
+     }
+    }
+   }
+  },
+  "20261120": {
+   "invariants": {
+    "I1": false,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true
+   },
+   "I1_no_supply_launches": 559667,
+   "I2_two_live": 0,
+   "I3_max_per_night": 2,
+   "I4_night_wait_min_GN_D": [
+    1384428.513391501,
+    6182321.822542343
+   ],
+   "I5_back_min_GN_GA": [
+    7001553.318856588,
+    7126226.270281784
+   ],
+   "I7_smallest_m_cuts_exceed": null,
+   "per_world_week": {
+    "m=0.0 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 214.2,
+      "night_wait_h": 115.4,
+      "launches": 71.7,
+      "cuts": 0.0,
+      "holds": 7.86,
+      "cap_holds": 6.53,
+      "usd": 115.5
+     },
+     "GA": {
+      "wait_h": 203.8,
+      "night_wait_h": 130.7,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 9.43,
+      "cap_holds": 7.6,
+      "usd": 129.0
+     }
+    },
+    "m=0.0 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 248.8,
+      "night_wait_h": 138.8,
+      "launches": 74.7,
+      "cuts": 0.0,
+      "holds": 10.63,
+      "cap_holds": 6.45,
+      "usd": 120.2
+     },
+     "GA": {
+      "wait_h": 257.9,
+      "night_wait_h": 163.2,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.6,
+      "cap_holds": 7.34,
+      "usd": 133.8
+     }
+    },
+    "m=0.0 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 316.8,
+      "night_wait_h": 189.4,
+      "launches": 80.3,
+      "cuts": 0.0,
+      "holds": 17.36,
+      "cap_holds": 5.92,
+      "usd": 129.3
+     },
+     "GA": {
+      "wait_h": 321.8,
+      "night_wait_h": 210.9,
+      "launches": 89.1,
+      "cuts": 0.0,
+      "holds": 20.41,
+      "cap_holds": 6.51,
+      "usd": 143.5
+     }
+    },
+    "m=0.0 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 214.2,
+      "night_wait_h": 115.4,
+      "launches": 71.7,
+      "cuts": 0.0,
+      "holds": 7.86,
+      "cap_holds": 6.53,
+      "usd": 115.5
+     },
+     "GA": {
+      "wait_h": 203.8,
+      "night_wait_h": 130.7,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 9.43,
+      "cap_holds": 7.6,
+      "usd": 129.0
+     }
+    },
+    "m=0.0 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 248.8,
+      "night_wait_h": 138.8,
+      "launches": 74.7,
+      "cuts": 0.0,
+      "holds": 10.63,
+      "cap_holds": 6.45,
+      "usd": 120.2
+     },
+     "GA": {
+      "wait_h": 257.9,
+      "night_wait_h": 163.2,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.6,
+      "cap_holds": 7.34,
+      "usd": 133.8
+     }
+    },
+    "m=0.0 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 316.8,
+      "night_wait_h": 189.4,
+      "launches": 80.3,
+      "cuts": 0.0,
+      "holds": 17.36,
+      "cap_holds": 5.92,
+      "usd": 129.3
+     },
+     "GA": {
+      "wait_h": 321.8,
+      "night_wait_h": 210.9,
+      "launches": 89.1,
+      "cuts": 0.0,
+      "holds": 20.41,
+      "cap_holds": 6.51,
+      "usd": 143.5
+     }
+    },
+    "m=0.0 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 214.2,
+      "night_wait_h": 115.4,
+      "launches": 71.7,
+      "cuts": 0.0,
+      "holds": 7.86,
+      "cap_holds": 6.53,
+      "usd": 115.5
+     },
+     "GA": {
+      "wait_h": 203.8,
+      "night_wait_h": 130.7,
+      "launches": 80.1,
+      "cuts": 0.0,
+      "holds": 9.43,
+      "cap_holds": 7.6,
+      "usd": 129.0
+     }
+    },
+    "m=0.0 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 248.8,
+      "night_wait_h": 138.8,
+      "launches": 74.7,
+      "cuts": 0.0,
+      "holds": 10.63,
+      "cap_holds": 6.45,
+      "usd": 120.2
+     },
+     "GA": {
+      "wait_h": 257.9,
+      "night_wait_h": 163.2,
+      "launches": 83.1,
+      "cuts": 0.0,
+      "holds": 12.6,
+      "cap_holds": 7.34,
+      "usd": 133.8
+     }
+    },
+    "m=0.0 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 316.8,
+      "night_wait_h": 189.4,
+      "launches": 80.3,
+      "cuts": 0.0,
+      "holds": 17.36,
+      "cap_holds": 5.92,
+      "usd": 129.3
+     },
+     "GA": {
+      "wait_h": 321.8,
+      "night_wait_h": 210.9,
+      "launches": 89.1,
+      "cuts": 0.0,
+      "holds": 20.41,
+      "cap_holds": 6.51,
+      "usd": 143.5
+     }
+    },
+    "m=0.1 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 295.1,
+      "night_wait_h": 172.0,
+      "launches": 72.4,
+      "cuts": 10.6,
+      "holds": 7.7,
+      "cap_holds": 6.8,
+      "usd": 133.7
+     },
+     "GA": {
+      "wait_h": 284.8,
+      "night_wait_h": 187.2,
+      "launches": 84.2,
+      "cuts": 15.9,
+      "holds": 10.53,
+      "cap_holds": 8.25,
+      "usd": 161.2
+     }
+    },
+    "m=0.1 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 340.8,
+      "night_wait_h": 199.2,
+      "launches": 75.4,
+      "cuts": 10.1,
+      "holds": 10.54,
+      "cap_holds": 6.75,
+      "usd": 137.6
+     },
+     "GA": {
+      "wait_h": 336.3,
+      "night_wait_h": 217.2,
+      "launches": 87.2,
+      "cuts": 14.9,
+      "holds": 14.24,
+      "cap_holds": 7.98,
+      "usd": 164.5
+     }
+    },
+    "m=0.1 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 407.1,
+      "night_wait_h": 245.8,
+      "launches": 81.2,
+      "cuts": 8.6,
+      "holds": 17.43,
+      "cap_holds": 6.13,
+      "usd": 144.6
+     },
+     "GA": {
+      "wait_h": 420.7,
+      "night_wait_h": 271.1,
+      "launches": 93.8,
+      "cuts": 12.6,
+      "holds": 22.87,
+      "cap_holds": 7.08,
+      "usd": 171.2
+     }
+    },
+    "m=0.1 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 295.1,
+      "night_wait_h": 172.0,
+      "launches": 72.4,
+      "cuts": 10.6,
+      "holds": 7.7,
+      "cap_holds": 6.8,
+      "usd": 133.7
+     },
+     "GA": {
+      "wait_h": 284.8,
+      "night_wait_h": 187.2,
+      "launches": 84.2,
+      "cuts": 15.9,
+      "holds": 10.53,
+      "cap_holds": 8.25,
+      "usd": 161.2
+     }
+    },
+    "m=0.1 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 340.8,
+      "night_wait_h": 199.2,
+      "launches": 75.4,
+      "cuts": 10.1,
+      "holds": 10.54,
+      "cap_holds": 6.75,
+      "usd": 137.6
+     },
+     "GA": {
+      "wait_h": 336.3,
+      "night_wait_h": 217.2,
+      "launches": 87.2,
+      "cuts": 14.9,
+      "holds": 14.24,
+      "cap_holds": 7.98,
+      "usd": 164.5
+     }
+    },
+    "m=0.1 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 407.1,
+      "night_wait_h": 245.8,
+      "launches": 81.2,
+      "cuts": 8.6,
+      "holds": 17.43,
+      "cap_holds": 6.13,
+      "usd": 144.6
+     },
+     "GA": {
+      "wait_h": 420.7,
+      "night_wait_h": 271.1,
+      "launches": 93.8,
+      "cuts": 12.6,
+      "holds": 22.87,
+      "cap_holds": 7.08,
+      "usd": 171.2
+     }
+    },
+    "m=0.1 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 295.1,
+      "night_wait_h": 172.0,
+      "launches": 72.4,
+      "cuts": 10.6,
+      "holds": 7.7,
+      "cap_holds": 6.8,
+      "usd": 133.7
+     },
+     "GA": {
+      "wait_h": 284.8,
+      "night_wait_h": 187.2,
+      "launches": 84.2,
+      "cuts": 15.9,
+      "holds": 10.53,
+      "cap_holds": 8.25,
+      "usd": 161.2
+     }
+    },
+    "m=0.1 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 340.8,
+      "night_wait_h": 199.2,
+      "launches": 75.4,
+      "cuts": 10.1,
+      "holds": 10.54,
+      "cap_holds": 6.75,
+      "usd": 137.6
+     },
+     "GA": {
+      "wait_h": 336.3,
+      "night_wait_h": 217.2,
+      "launches": 87.2,
+      "cuts": 14.9,
+      "holds": 14.24,
+      "cap_holds": 7.98,
+      "usd": 164.5
+     }
+    },
+    "m=0.1 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 407.1,
+      "night_wait_h": 245.8,
+      "launches": 81.2,
+      "cuts": 8.6,
+      "holds": 17.43,
+      "cap_holds": 6.13,
+      "usd": 144.6
+     },
+     "GA": {
+      "wait_h": 420.7,
+      "night_wait_h": 271.1,
+      "launches": 93.8,
+      "cuts": 12.6,
+      "holds": 22.87,
+      "cap_holds": 7.08,
+      "usd": 171.2
+     }
+    },
+    "m=0.3 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 446.0,
+      "night_wait_h": 279.0,
+      "launches": 74.6,
+      "cuts": 29.5,
+      "holds": 8.29,
+      "cap_holds": 7.3,
+      "usd": 167.5
+     },
+     "GA": {
+      "wait_h": 444.7,
+      "night_wait_h": 291.8,
+      "launches": 93.4,
+      "cuts": 44.7,
+      "holds": 13.4,
+      "cap_holds": 9.49,
+      "usd": 222.4
+     }
+    },
+    "m=0.3 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 456.2,
+      "night_wait_h": 287.2,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 11.3,
+      "cap_holds": 7.09,
+      "usd": 170.2
+     },
+     "GA": {
+      "wait_h": 462.7,
+      "night_wait_h": 304.7,
+      "launches": 96.7,
+      "cuts": 41.9,
+      "holds": 17.96,
+      "cap_holds": 9.14,
+      "usd": 223.1
+     }
+    },
+    "m=0.3 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 489.8,
+      "night_wait_h": 313.4,
+      "launches": 84.0,
+      "cuts": 23.7,
+      "holds": 18.45,
+      "cap_holds": 6.41,
+      "usd": 173.4
+     },
+     "GA": {
+      "wait_h": 514.9,
+      "night_wait_h": 338.2,
+      "launches": 103.4,
+      "cuts": 35.2,
+      "holds": 28.18,
+      "cap_holds": 7.94,
+      "usd": 223.0
+     }
+    },
+    "m=0.3 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 446.0,
+      "night_wait_h": 279.0,
+      "launches": 74.6,
+      "cuts": 29.5,
+      "holds": 8.29,
+      "cap_holds": 7.3,
+      "usd": 167.5
+     },
+     "GA": {
+      "wait_h": 444.7,
+      "night_wait_h": 291.8,
+      "launches": 93.4,
+      "cuts": 44.7,
+      "holds": 13.4,
+      "cap_holds": 9.49,
+      "usd": 222.4
+     }
+    },
+    "m=0.3 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 456.2,
+      "night_wait_h": 287.2,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 11.3,
+      "cap_holds": 7.09,
+      "usd": 170.2
+     },
+     "GA": {
+      "wait_h": 462.7,
+      "night_wait_h": 304.7,
+      "launches": 96.7,
+      "cuts": 41.9,
+      "holds": 17.96,
+      "cap_holds": 9.14,
+      "usd": 223.1
+     }
+    },
+    "m=0.3 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 489.8,
+      "night_wait_h": 313.4,
+      "launches": 84.0,
+      "cuts": 23.7,
+      "holds": 18.45,
+      "cap_holds": 6.41,
+      "usd": 173.4
+     },
+     "GA": {
+      "wait_h": 514.9,
+      "night_wait_h": 338.2,
+      "launches": 103.4,
+      "cuts": 35.2,
+      "holds": 28.18,
+      "cap_holds": 7.94,
+      "usd": 223.0
+     }
+    },
+    "m=0.3 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 446.0,
+      "night_wait_h": 279.0,
+      "launches": 74.6,
+      "cuts": 29.5,
+      "holds": 8.29,
+      "cap_holds": 7.3,
+      "usd": 167.5
+     },
+     "GA": {
+      "wait_h": 444.7,
+      "night_wait_h": 291.8,
+      "launches": 93.4,
+      "cuts": 44.7,
+      "holds": 13.4,
+      "cap_holds": 9.49,
+      "usd": 222.4
+     }
+    },
+    "m=0.3 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 456.2,
+      "night_wait_h": 287.2,
+      "launches": 77.7,
+      "cuts": 28.0,
+      "holds": 11.3,
+      "cap_holds": 7.09,
+      "usd": 170.2
+     },
+     "GA": {
+      "wait_h": 462.7,
+      "night_wait_h": 304.7,
+      "launches": 96.7,
+      "cuts": 41.9,
+      "holds": 17.96,
+      "cap_holds": 9.14,
+      "usd": 223.1
+     }
+    },
+    "m=0.3 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 489.8,
+      "night_wait_h": 313.4,
+      "launches": 84.0,
+      "cuts": 23.7,
+      "holds": 18.45,
+      "cap_holds": 6.41,
+      "usd": 173.4
+     },
+     "GA": {
+      "wait_h": 514.9,
+      "night_wait_h": 338.2,
+      "launches": 103.4,
+      "cuts": 35.2,
+      "holds": 28.18,
+      "cap_holds": 7.94,
+      "usd": 223.0
+     }
+    },
+    "m=0.5 p=1.0 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 599.6,
+      "night_wait_h": 386.1,
+      "launches": 75.7,
+      "cuts": 45.9,
+      "holds": 8.51,
+      "cap_holds": 7.55,
+      "usd": 195.7
+     },
+     "GA": {
+      "wait_h": 595.6,
+      "night_wait_h": 388.3,
+      "launches": 101.2,
+      "cuts": 70.0,
+      "holds": 17.31,
+      "cap_holds": 10.39,
+      "usd": 275.8
+     }
+    },
+    "m=0.5 p=1.0 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 604.9,
+      "night_wait_h": 390.1,
+      "launches": 78.8,
+      "cuts": 43.3,
+      "holds": 11.72,
+      "cap_holds": 7.38,
+      "usd": 196.6
+     },
+     "GA": {
+      "wait_h": 610.3,
+      "night_wait_h": 395.9,
+      "launches": 104.5,
+      "cuts": 65.4,
+      "holds": 22.5,
+      "cap_holds": 9.97,
+      "usd": 273.6
+     }
+    },
+    "m=0.5 p=1.0 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 614.9,
+      "night_wait_h": 397.5,
+      "launches": 84.4,
+      "cuts": 36.3,
+      "holds": 18.93,
+      "cap_holds": 6.63,
+      "usd": 194.4
+     },
+     "GA": {
+      "wait_h": 605.1,
+      "night_wait_h": 394.7,
+      "launches": 110.6,
+      "cuts": 54.0,
+      "holds": 34.37,
+      "cap_holds": 8.66,
+      "usd": 265.0
+     }
+    },
+    "m=0.5 p=0.5 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 599.6,
+      "night_wait_h": 386.1,
+      "launches": 75.7,
+      "cuts": 45.9,
+      "holds": 8.51,
+      "cap_holds": 7.55,
+      "usd": 195.7
+     },
+     "GA": {
+      "wait_h": 595.6,
+      "night_wait_h": 388.3,
+      "launches": 101.2,
+      "cuts": 70.0,
+      "holds": 17.31,
+      "cap_holds": 10.39,
+      "usd": 275.8
+     }
+    },
+    "m=0.5 p=0.5 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 604.9,
+      "night_wait_h": 390.1,
+      "launches": 78.8,
+      "cuts": 43.3,
+      "holds": 11.72,
+      "cap_holds": 7.38,
+      "usd": 196.6
+     },
+     "GA": {
+      "wait_h": 610.3,
+      "night_wait_h": 395.9,
+      "launches": 104.5,
+      "cuts": 65.4,
+      "holds": 22.5,
+      "cap_holds": 9.97,
+      "usd": 273.6
+     }
+    },
+    "m=0.5 p=0.5 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 614.9,
+      "night_wait_h": 397.5,
+      "launches": 84.4,
+      "cuts": 36.3,
+      "holds": 18.93,
+      "cap_holds": 6.63,
+      "usd": 194.4
+     },
+     "GA": {
+      "wait_h": 605.1,
+      "night_wait_h": 394.7,
+      "launches": 110.6,
+      "cuts": 54.0,
+      "holds": 34.37,
+      "cap_holds": 8.66,
+      "usd": 265.0
+     }
+    },
+    "m=0.5 p=0.2 f=0.0": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 599.6,
+      "night_wait_h": 386.1,
+      "launches": 75.7,
+      "cuts": 45.9,
+      "holds": 8.51,
+      "cap_holds": 7.55,
+      "usd": 195.7
+     },
+     "GA": {
+      "wait_h": 595.6,
+      "night_wait_h": 388.3,
+      "launches": 101.2,
+      "cuts": 70.0,
+      "holds": 17.31,
+      "cap_holds": 10.39,
+      "usd": 275.8
+     }
+    },
+    "m=0.5 p=0.2 f=0.1": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 604.9,
+      "night_wait_h": 390.1,
+      "launches": 78.8,
+      "cuts": 43.3,
+      "holds": 11.72,
+      "cap_holds": 7.38,
+      "usd": 196.6
+     },
+     "GA": {
+      "wait_h": 610.3,
+      "night_wait_h": 395.9,
+      "launches": 104.5,
+      "cuts": 65.4,
+      "holds": 22.5,
+      "cap_holds": 9.97,
+      "usd": 273.6
+     }
+    },
+    "m=0.5 p=0.2 f=0.3": {
+     "D": {
+      "wait_h": 797.7,
+      "night_wait_h": 515.2,
+      "launches": 0.0,
+      "cuts": 0.0,
+      "holds": 0.0,
+      "cap_holds": 0.0,
+      "usd": 0.0
+     },
+     "GN": {
+      "wait_h": 614.9,
+      "night_wait_h": 397.5,
+      "launches": 84.4,
+      "cuts": 36.3,
+      "holds": 18.93,
+      "cap_holds": 6.63,
+      "usd": 194.4
+     },
+     "GA": {
+      "wait_h": 605.1,
+      "night_wait_h": 394.7,
+      "launches": 110.6,
+      "cuts": 54.0,
+      "holds": 34.37,
+      "cap_holds": 8.66,
+      "usd": 265.0
+     }
+    }
+   }
+  }
+ },
+ "verdict": "FAIL"
+}
