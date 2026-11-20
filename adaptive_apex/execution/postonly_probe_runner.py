@@ -188,6 +188,25 @@ class ProbeRunner:
         self._rec("cancel_answer", ref=ref, result=res.get("result"))
         return res
 
+    def _cancel_confirmed(self, ref: str, *, renew: bool) -> dict | None:
+        """Cancel, then poll until the venue shows the order terminal. A venue may answer a cancel
+        before it lands (found by the gate at 690b0b60: a lagged cancel left an order resting after
+        the timer was disarmed), so a cancel is not taken as done until a find says so. Polls for at
+        most one dead-man period; renews the timer while it can."""
+        self._cancel(ref)
+        view = self._find(ref)
+        polls = max(1, self.p.deadman_s // self.p.poll_s)
+        while (view or {}).get("state") == "open" and polls > 0:
+            polls -= 1
+            self.clock.sleep(self.p.poll_s)
+            if renew and not self._renew_deadman():
+                renew = False
+            view = self._find(ref)
+            if (view or {}).get("state") == "open":
+                self._cancel(ref)
+                view = self._find(ref)
+        return view
+
     def _on_lost_answer(self, ref: str) -> dict | None:
         """The order may exist: look for it by its own reference; never send it again (I1)."""
         return self._find(ref)
@@ -232,8 +251,8 @@ class ProbeRunner:
         while view is None or view.get("state") == "open":
             self.clock.sleep(self.p.poll_s)
             if not self._renew_deadman():
-                self._cancel(ref)
-                self._find(ref)
+                self.runner_cancelled.add(ref)
+                self._cancel_confirmed(ref, renew=False)
                 self.stop_reason = f"{ref}: dead-man renewal failed; cancelled and stopped"
                 return None
             view = self._find(ref)
@@ -401,10 +420,9 @@ class ProbeRunner:
             self._find(ref)
         if self._any_open():
             armed = self._renew_deadman()
-            for ref, o in self.orders.items():
+            for ref, o in list(self.orders.items()):
                 if (o.get("view") or {}).get("state") == "open":
-                    self._cancel(ref)
-                    self._find(ref)
+                    self._cancel_confirmed(ref, renew=armed)
             if not armed:
                 self._rec("restart_unarmed", why="the timer could not be armed; cancels sent anyway")
         self._rec("restart_reconciled", held=self._held(),
@@ -424,7 +442,15 @@ class ProbeRunner:
                     break
             else:
                 self.stop_reason = "all four acts done"
-        self._disarm()
+        for ref, o in list(self.orders.items()):
+            if (o.get("view") or {}).get("state") == "open":
+                self._cancel_confirmed(ref, renew=True)
+        if self._any_open():
+            # never disarm while an order may rest: the armed trigger is then its only guard (I3)
+            self._rec("left_armed", open=sorted(r for r, o in self.orders.items()
+                                                if (o.get("view") or {}).get("state") == "open"))
+        else:
+            self._disarm()
         held = self._held()
         if held > 0 and not self.stranded:
             self.stranded = True

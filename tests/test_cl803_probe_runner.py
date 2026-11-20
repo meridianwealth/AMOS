@@ -63,6 +63,7 @@ class FakeVenue:
         self.rate_limit_at = None        # P6
         self.deadman_fail_after = None   # P8: number of good arms
         self.kill_at_submit = None       # P4
+        self.cancel_lag_finds = 0        # a cancel answered before it lands
 
     def touch(self):
         return 50000.0, 50010.0
@@ -108,6 +109,10 @@ class FakeVenue:
         o = self.orders.get(ref)
         if o is None:
             return None
+        if o.get("pending_cancel"):
+            o["pending_cancel"] -= 1
+            if o["pending_cancel"] == 0 and o["state"] == "open":
+                o["state"] = "canceled"
         if o["state"] == "open":
             age = self.clock.now() - o["t0"]
             req = o["req"]
@@ -127,7 +132,10 @@ class FakeVenue:
             return {"result": "unknown_order"}
         if o is None or o["state"] != "open":
             return {"result": "unknown_order"}
-        o["state"] = "canceled"
+        if self.cancel_lag_finds:
+            o["pending_cancel"] = self.cancel_lag_finds
+        else:
+            o["state"] = "canceled"
         return {"result": "canceled"}
 
 
@@ -239,3 +247,18 @@ def test_params_refuse_a_renewal_slower_than_the_timer():
     import dataclasses
     with pytest.raises(ValueError):
         dataclasses.replace(PARAMS, renew_s=60)
+
+
+def test_a_lagged_cancel_is_confirmed_before_the_timer_is_disarmed():
+    """Found by the gate on its development seed at 690b0b60: a venue that answers a cancel before it
+    lands left the order resting after the runner disarmed the dead-man (I3). RED at 690b0b60."""
+    def setup(v):
+        v.deadman_fail_after = 2
+        v.cancel_lag_finds = 2
+    out, venue, journal = _run(setup)
+    assert all(o["state"] != "open" for o in venue.orders.values())
+    kinds = [r["kind"] for r in journal.rows()]
+    if "deadman_disarmed" in kinds:
+        last_open = max(i for i, r in enumerate(journal.rows()) if r["kind"] == "found"
+                        and (r.get("view") or {}).get("state") == "open")
+        assert kinds.index("deadman_disarmed") > last_open
