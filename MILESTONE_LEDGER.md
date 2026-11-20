@@ -109393,3 +109393,80 @@ FILES.
 - tests/test_cl787_vendor_slo_counts.py (new)
 - research/R-CL787-vendor-slo-counting.md (new), research/measure_cl787_slo_sources.py (new), all in 056cc7f1; the note's dated correction in the commit that carries this addendum
 - MILESTONE_LEDGER.md (this addendum)
+
+## Addendum 1375 — F241 / CL-899 and CL-900 BUILT at a1fc1929: a close no longer dies on the length of its test selection, and the health test that read the live stores through a close's linked tree owns its estate (2026-11-20)
+
+Session A13, worktree wt-A13. Asked for by amos-assistant on 2026-11-20 ("tooling and health fixes need no
+ruling"). Both rows were logged through `tools/log_fault.py` into the new cluster
+`F241-CLOSE-READS-ITS-ENVIRONMENT` (vault rows 4e5417a0, door lines 07c05c82). Build a1fc1929. Research note
+`research/R-CL899-close-reads-its-environment.md`.
+
+THE GAPS, NAMED (R3).
+- CL-899. Nothing let a launcher hand pytest a selection without growing the command line. `handoff_check.run_pytest`
+  passed each selected path as an argument, and Windows allows one command line 32,767 characters (primary source:
+  Microsoft, CreateProcessW, `lpCommandLine`; measured on this machine by bisection: a line of 32,768 characters by
+  `list2cmdline` launches and one more raises). The 1028 `tests/test_*.py` paths of the tree joined by spaces are
+  35,206 characters (derived from data: the listing at 20e09eec). F161's close died three runs of three with
+  `[WinError 206] The filename or extension is too long` and no verdict
+  (`data/governance/close_runs/F161-20261117T004837Z-208-run3.txt`).
+- CL-900. `tests/test_health_receipt_findings.py::test_no_receipts_reads_not_graded_and_says_nothing_ran` planted
+  a health root and ran the assurance over the current directory. Since 52cb439c (F201 / CL-114) two sections
+  that read `<root>/data/` report under CORRECT, so a tree whose `data/` is the live stores read `fine` where an
+  unlinked tree at the same commits read `not graded`. The red fell on whichever close's selection held the file.
+
+WHAT WAS BUILT.
+- `adaptive_apex/governance/pytest_launch.py`: `selection_args` writes a selection one per line and returns the
+  one argument `@<file>` that pytest reads in its place (pytest's own interface since 8.2; this estate runs 9.0.3);
+  `by_file` is the same with a folder of its own; `selection_of` reads a launch line's selection back, for a test's
+  stand-in. It refuses an entry pytest would read as an option, a second file or an empty argument.
+- The close's `run_pytest`, `tools/suite_time.py` (`run_focused`, `run_baseline`, `main`), `tools/known_failures.py`
+  (`_run_once`) and `scripts/run_build_replay.py` (`run_tests`) pass their selection through it.
+- A census (`pytest_launch.census`, pinned by `tests/test_cl899_selection_by_file.py`) names any pytest command
+  line in `adaptive_apex/`, `tools/` or `scripts/` that splats a selection; seven bounded ones are declared in
+  `BOUNDED_SPLATS`, each with why it cannot grow.
+- The health file's five assurance runs take an empty estate root of their own (`_estate`).
+  `tests/test_cl900_assurance_own_estate.py` carries the plant (an estate holding a proposals record is graded
+  from it: CORRECT `fine`, 0 mechanical receipts) and the twin (run from inside such a tree with an own root:
+  `not graded`, no limitation, and the page says NOTHING RAN).
+
+WHAT THE MECHANISM DOES THAT THE CHECK DOES NOT REQUIRE. The check was "F161's close runs" and "one test is green
+in a linked tree". Beyond it: five more launchers that have not yet died go by file; the census keeps a new one
+out; four more runs of the health file own their estate; an option-shaped selection entry is refused.
+
+WHAT 52cb439c's READERS DO IN PRODUCTION, UNDER A LINKED TREE (asked by amos-assistant). The live tree and a
+release are linked trees, and there the two sections read the live proposals record and the live T2 status and
+grade them under CORRECT. That is the ruled behaviour (R-4, 2026-10-03: a section that can go RED reports under
+a checker that may), finished at those two sites by F201. On a standalone run with no mechanical receipts for the
+day the word for CORRECT is therefore graded from those section receipts alone, and the page says so in its own
+line: "GRADED FROM: N assurance receipt(s) from this run only", followed by the count of mechanical receipts read
+back. The nightly passes its own receipts in, and is not affected. Nothing in the product was changed. The fault
+was the test's: it handed the run an estate it had not planted.
+
+TESTS. The plant was RED on the code before the fix (a 108,000-character selection: WinError 206).
+`tests/test_cl899_selection_by_file.py` 10 collected, 10 passed. `tests/test_cl900_assurance_own_estate.py`
+3 collected, 3 passed. `tests/test_health_receipt_findings.py` 12 collected, 12 passed before the edit and after
+it. `tests/test_cl554_suite_time.py::test_the_test_that_only_runs_serially_is_deselected_and_run_after` read the
+serial node off the launch line; its stand-in now reads the selection file and asserts the whole selection of
+both runs (edited by function). Focused (`tools/suite_time.py focused`, test-select-4 direct, 40 files):
+1011 collected, 1011 passed.
+
+LIMITS. The census reads a list literal holding the word `pytest`; a command line assembled in pieces is not
+seen. Five other test files run the assurance over `root="."` on purpose, because they are about the real
+repository; none was red in the closes read. F161's close was not re-run by this session.
+
+LEARN (step 23). Both faults were found by a human reading close output, not by the checker. The planter class
+they suggest is "a verdict that differs between a linked tree and an unlinked one at the same commits", which the
+close already measures per red (label ENV) and does not yet turn into a row. Proposed to amos-assistant, not built.
+
+RULINGS: none taken, none outstanding. Tooling and a test fixture, no number in a decision path.
+
+FILES. `adaptive_apex/governance/pytest_launch.py` (new), `adaptive_apex/governance/handoff_check.py`
+(`run_pytest`), `tools/suite_time.py`, `tools/known_failures.py`, `scripts/run_build_replay.py`,
+`tests/test_cl899_selection_by_file.py` (new), `tests/test_cl900_assurance_own_estate.py` (new),
+`tests/test_health_receipt_findings.py`, `tests/test_cl554_suite_time.py`,
+`research/R-CL899-close-reads-its-environment.md` (new), `adaptive_apex/health/benchmark.py` and
+`tools/fold_clusters.py` (door lines, 07c05c82), `adaptive_apex/governance/fold_notes/F241-CLOSE-READS-ITS-ENVIRONMENT.json`.
+
+LEFTOVERS: a pytest command line assembled in pieces is not read by the census — `LIMIT — the census reads one list literal`
+LEFTOVERS: five other test files still run the assurance over the working directory, on purpose — `LIMIT — they are about the real repository and none was red`
+LEFTOVERS: an ENV-labelled red at a close is not yet turned into a fault row by the checker — `LIMIT — proposed to amos-assistant, not built`
