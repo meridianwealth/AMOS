@@ -37,7 +37,7 @@ exploratory result 'cannot promote an edge through section 19'; the ruling says 
 so wiring §18's clause would close promotion for the whole book. That is an architecture question
 (§51's route), not a build"*.
 
-## 1. R-CL99-1: which effect size is registered for a creation batch
+## 1. Step 1, R-CL99-1: which effect size is registered for a creation batch
 
 **The stores.** `data/trials/kc4_pool.jsonl` holds 237,064 rows and 7,188 registered held-out batches
 (4,254 daily, 2,925 intraday, 9 with no series named). `data/tester/t2_status.json` (as of 2026-11-20)
