@@ -2466,6 +2466,10 @@ FAULT_CLASS: Dict[str, str] = {
     # indexes all of them, so the artifact-records question reads 2,524
     # uncopied records as DELETED in every copy (found profiling CL-909)
     "CL-931": "K05",
+    # a declared test budget rests on one measurement (the nightly smoke
+    # test's 368 s, that day's fastest) and nothing re-reads it against the
+    # durations the suite records (found building CL-909)
+    "CL-932": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
