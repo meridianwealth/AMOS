@@ -1,0 +1,547 @@
+{
+ "a_families_completing_zero_on_the_basket": [
+  "intraday_momentum",
+  "nr7_close"
+ ],
+ "a_min_family": "log_corridor",
+ "b_basket_min_completed_per_bar": 0.00014755791648221928,
+ "bars_needed_for_can_test": {
+  "A": 24949.090909090908,
+  "A0": null,
+  "C": 25000.000000000004,
+  "DM": 1704.5454545454545,
+  "SQ": 12500.000000000002
+ },
+ "daily_relabelled": {
+  "bars_per_cell": {
+   "max": 13155,
+   "median": 1062,
+   "p05": 85,
+   "p95": 6292
+  },
+  "can_test_cells_gained_vs_SQ": {
+   "A": -1,
+   "A0": -1,
+   "B_basket_min": -1,
+   "C": -1,
+   "DM": 722,
+   "SQ": 0
+  },
+  "cells": 2991,
+  "loaded": 1000,
+  "per_option": {
+   "A": {
+    "cannot_test": 2991
+   },
+   "A0": {
+    "cannot_test": 2991
+   },
+   "B_basket_min": {
+    "cannot_test": 2991
+   },
+   "C": {
+    "cannot_test": 2991
+   },
+   "DM": {
+    "can_test": 723,
+    "cannot_test": 2268
+   },
+   "SQ": {
+    "can_test": 1,
+    "cannot_test": 2990
+   }
+  },
+  "records": 1001,
+  "records_whose_SQ_reconstruction_differs_from_the_written_untestable_set": 0,
+  "unloaded": 1,
+  "unloaded_head": [
+   [
+    "LAGGY-USD.CC@1d@eodhd",
+    "0 rows"
+   ]
+  ]
+ },
+ "family_table_phase1_basket": {
+  "abnormal_drop": {
+   "bars": 45740,
+   "completed_per_bar": 0.04634892872759073,
+   "flips_per_bar": 0.09271972015741145,
+   "unit_ratio": 2.0004716981132074
+  },
+  "abnormal_fall_fx": {
+   "bars": 45740,
+   "completed_per_bar": 0.028727590730214254,
+   "flips_per_bar": 0.0574770441626585,
+   "unit_ratio": 2.0007610350076104
+  },
+  "aux_extreme": {
+   "bars": 45740,
+   "completed_per_bar": 0.005553126366418889,
+   "flips_per_bar": 0.011106252732837779,
+   "unit_ratio": 2.0
+  },
+  "aux_trend": {
+   "bars": 45740,
+   "completed_per_bar": 0.027066025360734585,
+   "flips_per_bar": 0.054175776125929165,
+   "unit_ratio": 2.001615508885299
+  },
+  "bollinger_squeeze": {
+   "bars": 45740,
+   "completed_per_bar": 0.0076738084827284656,
+   "flips_per_bar": 0.015369479667686927,
+   "unit_ratio": 2.0028490028490027
+  },
+  "breakout": {
+   "bars": 45740,
+   "completed_per_bar": 0.022059466550065587,
+   "flips_per_bar": 0.04416265850459117,
+   "unit_ratio": 2.0019821605550048
+  },
+  "dead_cat": {
+   "bars": 45740,
+   "completed_per_bar": 0.0036729339746392653,
+   "flips_per_bar": 0.007345867949278531,
+   "unit_ratio": 2.0
+  },
+  "divergence": {
+   "bars": 45740,
+   "completed_per_bar": 0.016921731526016615,
+   "flips_per_bar": 0.033887188456493224,
+   "unit_ratio": 2.0025839793281652
+  },
+  "hull_ma": {
+   "bars": 45740,
+   "completed_per_bar": 0.05428508963707914,
+   "flips_per_bar": 0.10861390467861828,
+   "unit_ratio": 2.000805477245268
+  },
+  "intraday_momentum": {
+   "bars": 45740,
+   "completed_per_bar": 0.0,
+   "flips_per_bar": 0.0,
+   "unit_ratio": null
+  },
+  "lead_lag": {
+   "bars": 45740,
+   "completed_per_bar": 0.02024486226497595,
+   "flips_per_bar": 0.04062090074333188,
+   "unit_ratio": 2.0064794816414686
+  },
+  "log_corridor": {
+   "bars": 45740,
+   "completed_per_bar": 0.0012024486226497595,
+   "flips_per_bar": 0.00244862264975951,
+   "unit_ratio": 2.036363636363636
+  },
+  "low_vol_rank": {
+   "bars": 45740,
+   "completed_per_bar": 0.0,
+   "flips_per_bar": 0.0,
+   "unit_ratio": null
+  },
+  "ma_cross": {
+   "bars": 45740,
+   "completed_per_bar": 0.012964582422387407,
+   "flips_per_bar": 0.026016615653694796,
+   "unit_ratio": 2.0067453625632377
+  },
+  "ma_crossover": {
+   "bars": 45740,
+   "completed_per_bar": 0.0026672496720594667,
+   "flips_per_bar": 0.005465675557498907,
+   "unit_ratio": 2.0491803278688523
+  },
+  "macd": {
+   "bars": 45740,
+   "completed_per_bar": 0.04171403585483166,
+   "flips_per_bar": 0.08347179711412331,
+   "unit_ratio": 2.00104821802935
+  },
+  "martingale_dca": {
+   "bars": 45740,
+   "completed_per_bar": 0.31386095321381724,
+   "flips_per_bar": 0.6278093572365544,
+   "unit_ratio": 2.0002786291446086
+  },
+  "nr7_close": {
+   "bars": 45740,
+   "completed_per_bar": 0.0,
+   "flips_per_bar": 0.0,
+   "unit_ratio": null
+  },
+  "opex_week": {
+   "bars": 45740,
+   "completed_per_bar": 0.04444687363358111,
+   "flips_per_bar": 0.0890249234805422,
+   "unit_ratio": 2.0029513034923756
+  },
+  "rsi2_trend": {
+   "bars": 45740,
+   "completed_per_bar": 0.028006121556624398,
+   "flips_per_bar": 0.05605596851770879,
+   "unit_ratio": 2.001561280249805
+  },
+  "rsi_reversion": {
+   "bars": 45740,
+   "completed_per_bar": 0.010668998688237867,
+   "flips_per_bar": 0.02144731088762571,
+   "unit_ratio": 2.0102459016393444
+  },
+  "seasonality": {
+   "bars": 45740,
+   "completed_per_bar": 0.044578049846961086,
+   "flips_per_bar": 0.08915609969392217,
+   "unit_ratio": 2.0
+  },
+  "stoch_rsi": {
+   "bars": 45740,
+   "completed_per_bar": 0.03703541757761259,
+   "flips_per_bar": 0.07418014866637516,
+   "unit_ratio": 2.0029515938606846
+  },
+  "stretch_reversion": {
+   "bars": 45740,
+   "completed_per_bar": 0.017796239615216442,
+   "flips_per_bar": 0.03567993003935287,
+   "unit_ratio": 2.004914004914005
+  },
+  "ts_momentum": {
+   "bars": 45740,
+   "completed_per_bar": 0.010122431132487975,
+   "flips_per_bar": 0.020332313073895932,
+   "unit_ratio": 2.0086393088552916
+  },
+  "vcp": {
+   "bars": 45740,
+   "completed_per_bar": 0.01095321381722781,
+   "flips_per_bar": 0.02190642763445562,
+   "unit_ratio": 2.0
+  },
+  "volume_spike": {
+   "bars": 45740,
+   "completed_per_bar": 0.0006777437691298645,
+   "flips_per_bar": 0.001355487538259729,
+   "unit_ratio": 2.0
+  },
+  "vrp_timing": {
+   "bars": 45740,
+   "completed_per_bar": 0.0,
+   "flips_per_bar": 0.0,
+   "unit_ratio": null
+  }
+ },
+ "measured_on": "2026-11-20",
+ "min_trades": 30,
+ "option_B_own_minimum": {
+  "AAPL.US": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.001032905415375535,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "AMD.US": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.0011804633318577543,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "BTC-USD.CC": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.0009321836401771149,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "ETH-USD.CC": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.0010334137099552187,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "EURUSD.FOREX": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "dead_cat",
+   "min_nonzero": 0.0011253340835560557,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "dead_cat",
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "ISUS.LSE": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "dead_cat",
+   "min_nonzero": 0.0007624857033930614,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "dead_cat",
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "MSFT.US": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.001032905415375535,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "SPY.US": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "dead_cat",
+   "min_nonzero": 0.0011303084127240433,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "dead_cat",
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "XOM.US": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.00014755791648221928,
+   "min_nonzero_family": "dead_cat",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  },
+  "XRP-USD.CC": {
+   "families": 22,
+   "min": 0.0,
+   "min_family": "intraday_momentum",
+   "min_nonzero": 0.0008693132425383947,
+   "min_nonzero_family": "log_corridor",
+   "zero_families": [
+    "intraday_momentum",
+    "nr7_close"
+   ]
+  }
+ },
+ "prior_over_truth": {
+  "A_over_true_completed_of_log_corridor": {
+   "AAPL.US": 1.0866528202885877,
+   "AMD.US": 0.9877568867512025,
+   "BTC-USD.CC": 1.1467351698003205,
+   "ETH-USD.CC": 1.1636696545693048,
+   "EURUSD.FOREX": 0.9498342078414225,
+   "ISUS.LSE": 1.0515413205072146,
+   "MSFT.US": 1.0866528202885877,
+   "SPY.US": 1.1033134139824126,
+   "XOM.US": 0.7761805859204197,
+   "XRP-USD.CC": 1.1067337122868388
+  },
+  "SQ_over_true_completed_of_log_corridor": {
+   "AAPL.US": 2.1688799999999997,
+   "AMD.US": 1.971490909090909,
+   "BTC-USD.CC": 2.2887999999999997,
+   "ETH-USD.CC": 2.3226,
+   "EURUSD.FOREX": 1.8957999999999997,
+   "ISUS.LSE": 2.0987999999999998,
+   "MSFT.US": 2.1688799999999997,
+   "SPY.US": 2.2021333333333333,
+   "XOM.US": 1.5491999999999997,
+   "XRP-USD.CC": 2.20896
+  }
+ },
+ "priors": {
+  "A": 0.0012024486226497595,
+  "A0": 0.0,
+  "C": 0.0012,
+  "DM": 0.0176,
+  "SQ": 0.0024
+ },
+ "script": "research/measure_cl895_1_gate_prior.py",
+ "sq_family": "log_corridor",
+ "store": {
+  "by_interval": {
+   "15m": 459,
+   "1d": 848,
+   "1h": 727,
+   "4h": 746,
+   "8h": 749
+  },
+  "cells_total": 11380,
+  "cells_untestable": 9883,
+  "of_which_not_ready": 603,
+  "of_which_ready": 2926,
+  "records": 4213,
+  "records_with_an_untestable_cell": 3529,
+  "records_with_cells": 3800,
+  "run_on": "2026-11-20",
+  "turnover_basis_text": [
+   [
+    "the most demanding family turnover prior, so can_test is the conservative reading across families",
+    3800
+   ],
+   [
+    null,
+    413
+   ]
+  ]
+ },
+ "turnover_remeasured": {
+  "abnormal_drop": {
+   "completed_per_bar_f198": 0.04634892872759073,
+   "flips_per_bar_f198": 0.09271972015741145,
+   "turnover_recorded": 0.0907,
+   "unit_ratio": 2.0004716981132074
+  },
+  "abnormal_fall_fx": {
+   "completed_per_bar_f198": 0.028727590730214254,
+   "flips_per_bar_f198": 0.0574770441626585,
+   "turnover_recorded": 0.0571,
+   "unit_ratio": 2.0007610350076104
+  },
+  "bollinger_squeeze": {
+   "completed_per_bar_f198": 0.0076738084827284656,
+   "flips_per_bar_f198": 0.015369479667686927,
+   "turnover_recorded": 0.0153,
+   "unit_ratio": 2.0028490028490027
+  },
+  "breakout": {
+   "completed_per_bar_f198": 0.022059466550065587,
+   "flips_per_bar_f198": 0.04416265850459117,
+   "turnover_recorded": 0.0271,
+   "unit_ratio": 2.0019821605550048
+  },
+  "dead_cat": {
+   "completed_per_bar_f198": 0.0036729339746392653,
+   "flips_per_bar_f198": 0.007345867949278531,
+   "turnover_recorded": 0.0084,
+   "unit_ratio": 2.0
+  },
+  "divergence": {
+   "completed_per_bar_f198": 0.016921731526016615,
+   "flips_per_bar_f198": 0.033887188456493224,
+   "turnover_recorded": 0.0334,
+   "unit_ratio": 2.0025839793281652
+  },
+  "hull_ma": {
+   "completed_per_bar_f198": 0.05428508963707914,
+   "flips_per_bar_f198": 0.10861390467861828,
+   "turnover_recorded": 0.1079,
+   "unit_ratio": 2.000805477245268
+  },
+  "intraday_momentum": {
+   "completed_per_bar_f198": 0.0,
+   "flips_per_bar_f198": 0.0,
+   "turnover_recorded": 0.0399,
+   "unit_ratio": null
+  },
+  "log_corridor": {
+   "completed_per_bar_f198": 0.0012024486226497595,
+   "flips_per_bar_f198": 0.00244862264975951,
+   "turnover_recorded": 0.0024,
+   "unit_ratio": 2.036363636363636
+  },
+  "ma_cross": {
+   "completed_per_bar_f198": 0.012964582422387407,
+   "flips_per_bar_f198": 0.026016615653694796,
+   "turnover_recorded": 0.0221,
+   "unit_ratio": 2.0067453625632377
+  },
+  "ma_crossover": {
+   "completed_per_bar_f198": 0.0026672496720594667,
+   "flips_per_bar_f198": 0.005465675557498907,
+   "turnover_recorded": 0.0054,
+   "unit_ratio": 2.0491803278688523
+  },
+  "macd": {
+   "completed_per_bar_f198": 0.04171403585483166,
+   "flips_per_bar_f198": 0.08347179711412331,
+   "turnover_recorded": 0.0827,
+   "unit_ratio": 2.00104821802935
+  },
+  "martingale_dca": {
+   "completed_per_bar_f198": 0.31386095321381724,
+   "flips_per_bar_f198": 0.6278093572365544,
+   "turnover_recorded": 0.6464,
+   "unit_ratio": 2.0002786291446086
+  },
+  "nr7_close": {
+   "completed_per_bar_f198": 0.0,
+   "flips_per_bar_f198": 0.0,
+   "turnover_recorded": 0.1314,
+   "unit_ratio": null
+  },
+  "opex_week": {
+   "completed_per_bar_f198": 0.04444687363358111,
+   "flips_per_bar_f198": 0.0890249234805422,
+   "turnover_recorded": 0.0953,
+   "unit_ratio": 2.0029513034923756
+  },
+  "rsi2_trend": {
+   "completed_per_bar_f198": 0.028006121556624398,
+   "flips_per_bar_f198": 0.05605596851770879,
+   "turnover_recorded": 0.056,
+   "unit_ratio": 2.001561280249805
+  },
+  "rsi_reversion": {
+   "completed_per_bar_f198": 0.010668998688237867,
+   "flips_per_bar_f198": 0.02144731088762571,
+   "turnover_recorded": 0.0125,
+   "unit_ratio": 2.0102459016393444
+  },
+  "seasonality": {
+   "completed_per_bar_f198": 0.044578049846961086,
+   "flips_per_bar_f198": 0.08915609969392217,
+   "turnover_recorded": 0.0483,
+   "unit_ratio": 2.0
+  },
+  "stoch_rsi": {
+   "completed_per_bar_f198": 0.03703541757761259,
+   "flips_per_bar_f198": 0.07418014866637516,
+   "turnover_recorded": 0.0743,
+   "unit_ratio": 2.0029515938606846
+  },
+  "stretch_reversion": {
+   "completed_per_bar_f198": 0.017796239615216442,
+   "flips_per_bar_f198": 0.03567993003935287,
+   "turnover_recorded": 0.0207,
+   "unit_ratio": 2.004914004914005
+  },
+  "ts_momentum": {
+   "completed_per_bar_f198": 0.010122431132487975,
+   "flips_per_bar_f198": 0.020332313073895932,
+   "turnover_recorded": 0.0176,
+   "unit_ratio": 2.0086393088552916
+  },
+  "vcp": {
+   "completed_per_bar_f198": 0.01095321381722781,
+   "flips_per_bar_f198": 0.02190642763445562,
+   "turnover_recorded": 0.0215,
+   "unit_ratio": 2.0
+  }
+ }
+}
