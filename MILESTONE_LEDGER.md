@@ -109259,3 +109259,92 @@ LEFTOVERS:
 - the venue guard refuses every order in the venue's post-only mode, a post-only limit included `LIMIT — no caller sends a post-only order, venue_guard.mode_permits reads the order type only`
 
 FILES. `adaptive_apex/execution/live_kraken_adapter.py`, `tests/test_cl803_post_only_path.py`, `research/R-CL803-maker-live-probe.md`, `research/measure_cl803_cancel_timeout.py`, `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
+
+## Addendum 1373 — F24 `EVIDENCE-NOT-IN-THE-TREE` re-taken (CL-60, CL-99, CL-898): CL-60 holds on today's tree, a gate's own proof run can no longer erase its measured figures (CL-898, 5a180b34), and ARCH-06 §18's four registration fields are now recorded when the loop registers a batch (CL-99, 35a9a676) (2026-11-20)
+
+Session A5, worktree wt-A5. The cluster was built on 2026-10-08 (addendum 640) and its two rows still
+read OPEN. This addendum records the re-verification, one new fault found doing it, and the build of
+CL-99's remaining part. Research note: `research/R-CL99-section18-registration-record.md`.
+
+**CL-60 HOLDS.** Measured on this tree at bacf89ae: `scripts/mc_family_collinearity.py` and
+`scripts/mc_fit_arms.py` exit GREEN, 6 of 6 plants are RED, and the four F24 test files have 80
+collected, 80 passed. Three of the four cited measurements are re-runnable from the tree with a seed,
+an artifact and planted controls, and the fourth is `scripts/mc_pit_replay.py` (CL-57), as addendum
+640 recorded. Nothing was rebuilt for CL-60.
+
+**CL-898, NEW, FOUND AND FIXED.** Running the plant proof with a scratchpad artifact path left four
+tracked artifacts modified, 412 deletions each: the whole `real` block, which holds CL-18's
+reproduced figures, was gone. Two causes. A run without `--real` wrote the artifact with no measured
+block, over one that had it. And `--all-plants` rebuilt its child commands from the seed alone, so
+the children wrote to the default, tracked path whatever `--artifact` said. Logged through the door
+(vault row 8cc51a64, door lines 1a2ddaa4, class K10) and built at 5a180b34:
+`scripts/mc_family_collinearity.py` gains `keep_measured` and `plant_proof_argv`, and
+`scripts/mc_fit_arms.py` uses both. A run that does not measure keeps the block it found and marks it
+`real_carried`, naming the seed of the run that measured it. A torn artifact is refused, not
+overwritten. Measured after: the same proof exits 0 with 3 of 3 plants RED, the tracked tree is
+unchanged, and the kept block equals the committed one.
+
+**CL-99, THE REMAINING PART.** Two of the row's three modules are reached today
+(`series/provenance.py` and `research/family_mechanism.py`). The third,
+`adaptive_apex/governance/hypothesis_registry.py`, was still unreached on the 2026-11-20 census.
+Addendum 640 left it as F05's exclusive file. F05's rows (CL-42, CL-43, CL-47, CL-56, CL-143) do not
+ask for it to be wired, so it had no owner.
+
+The gap is larger than an import. §18 [AMENDED v1.1] requires four fields at pre-registration and
+says *"A hypothesis is not registered until all four are populated."* Measured read-only on the live
+stores: 0 of 46,105 recent pool rows, 0 of 18,288 prediction rows and 0 of 57 pass rows hold a
+planned count, a power or an exploratory label. The trial count is read at judgement, after the
+development result. Power is computed only at T2. No sample size is planned anywhere.
+
+BUILT at 35a9a676. `adaptive_apex/research/registration_record.py` writes one row per held-out batch
+to a new store beside the pool, at the moment `scripts/loop_background.py` `judge_survivor` registers
+the batch and before any holdout statistic exists. The count and the planned bars are populated. Power
+and the threshold are recorded as unknowable, each with its reason: no effect size is registered at
+creation, and R-KILL-1's test has no scalar bar before the result. The label reads UNMEASURED and is
+never CONFIRMATORY. Each row also states the annualised Sharpe its planned window could detect, at one
+hypothesis and at the pool's count. The record gates nothing: a failure to write is logged and the
+batch is judged as before. **It is not live until a release carrying it is adopted.**
+
+**A SECOND FINDING, NOT BUILT.** Protocol item P1.2 asks that a mechanism added after its family's
+first trial be marked as such. Of 35 ruled families, between 6 and 22 were ruled after their first
+trial, and nothing marks it. The range is wide because the pool row has no wall-clock field: a
+replayed trial carries its data's date.
+
+**SOURCES.** Eleven graded sources are in the note, four of which argue the other way. The A sources
+agree that power is sound only at an effect size fixed outside the data, and that a complete log can
+reconstruct the count. So the build invents no effect size, and the registered effect size is the
+first ask below.
+
+RULINGS: none taken. Five readings are PROVISIONAL, in force as stated, and go to Hussain through
+amos-assistant. R-CL99-1: §18's "hypothesis" is the held-out batch, and with no effect size
+registered at creation the power reads unknowable. R-CL99-2: an ex-post mechanism is not marked (not
+built). R-CL99-3: the deflated threshold is recorded as unknowable, because §18 asks for a scalar and
+R-KILL-1's test has none. R-CL99-4: `config/protocol_reference.yaml` items P1.1 and P1.2 are not
+edited here, because a check is not changed in the same act as a build. R-CL99-5: §18's rule that an
+exploratory hypothesis cannot promote is a refusal and is not built.
+
+FILES. `adaptive_apex/research/registration_record.py` (new), `scripts/loop_background.py`,
+`scripts/mc_family_collinearity.py`, `scripts/mc_fit_arms.py`,
+`tests/test_cl99_registration_record.py` (new, 22), `tests/test_cl898_plant_proof_keeps_measured.py`
+(new, 10), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's lines for
+CL-898), `research/R-CL99-section18-registration-record.md` (new), `MILESTONE_LEDGER.md` (this
+addendum).
+
+SUITE. `tests/test_cl898_plant_proof_keeps_measured.py`: 10 collected, 10 passed (7 failed on
+bacf89ae before the fix). `tests/test_cl99_registration_record.py`: 22 collected, 22 passed. Focused
+set for CL-898 (every test naming either gate, plus the git census): 112 collected, 112 passed.
+Focused set for CL-99 (74 census, store and loop test files): 1,564 collected, 1,564 passed.
+
+LEARN (drill step 23). CL-898 was found by a session, not by a check: the proof run's damage showed
+only because the worktree was clean before it. The class is K10. And a correction of this cluster's
+own record: addendum 640 named an owner for the unwired module without checking that the owner held
+a row for it. R4's step 3 asks for the provenance AND its scope, and the scope was not read.
+
+LEFTOVERS: no effect size is registered for a creation batch, so every registration row reads UNMEASURED until one is ruled (R-CL99-1) — `LIMIT — provisional in force, asked through amos-assistant`
+LEFTOVERS: a family mechanism ruled after its family's first trial is not marked, and the pool has no wall-clock field to date one (R-CL99-2) — `LIMIT — not built, waits on a ruling, residue row drafted for amos-assistant to log`
+LEFTOVERS: the deflated threshold is recorded as unknowable because §18 asks for a scalar and R-KILL-1's test has none (R-CL99-3) — `LIMIT — provisional in force, asked through amos-assistant`
+LEFTOVERS: protocol items P1.1 and P1.2 still name the old module and carry no exercise, because a check is not changed in the same act as a build (R-CL99-4) — `LIMIT — not built, waits on a ruling, residue row drafted for amos-assistant to log`
+LEFTOVERS: nothing refuses an exploratory batch from promoting, which §18 asks and which is a ruling (R-CL99-5) — `LIMIT — not built, waits on a ruling, residue row drafted for amos-assistant to log`
+LEFTOVERS: the registration record has no reader yet, so it is written and not read until R-CL99-4 is ruled — `LIMIT — the reader is part of R-CL99-4`
+LEFTOVERS: the record is not live until a release carrying 35a9a676 is adopted, and no earlier batch is backfilled — `LIMIT — adoption is Hussain's`
+LEFTOVERS: the registration count is the pool's nominal count and the planned bars are an upper bound on the effective count — `LIMIT — stated in each row's basis`
