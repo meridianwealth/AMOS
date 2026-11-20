@@ -109353,6 +109353,45 @@ LEFTOVERS: the registration record has no reader yet, so it is written and not r
 LEFTOVERS: the record is not live until a release carrying 35a9a676 is adopted, and no earlier batch is backfilled — `LIMIT — adoption is Hussain's`
 LEFTOVERS: the registration count is the pool's nominal count and the planned bars are an upper bound on the effective count — `LIMIT — stated in each row's basis`
 
+*Dated correction, 2026-11-20, same day (session A5; fault CL-916, found by A15 and logged through the
+door into F24) — THE BUILD AT 35a9a676 WAS BROKEN, AND TWO SENTENCES ABOVE WERE FALSE OF IT.* The
+sentence above that reads "a failure to write is logged and the batch is judged as before" was FALSE
+of 35a9a676 whenever the run record is armed, which is how the standing loop runs. So was the SUITE
+line's implied claim that the seam was tested as the loop runs it. What was checked, and how:
+
+File and quote. `scripts/loop_background.py` at 35a9a676, read with `git show`: the line
+`@_lr.journaled_judge(lambda: _record())` sat directly above `def _registration_record(`, and
+`def judge_survivor(` carried no decorator. My edit had replaced the judge's `def` line and left the
+decorator above the new function. With an armed record the wrapper in
+`adaptive_apex/research/loop_record.py` unpacks `final, row = fn(...)`, so the seam raised
+"ValueError: too many values to unpack (expected 2, got 15)" after writing its row, and the judge ran
+unjournaled. Every judged batch would have raised. It was never live: the current release predates it.
+
+Why my tests were green: an unarmed record passes straight through the wrapper, and none of my 22
+tests armed one. A15 measured it with an armed record on wt-A15 at d275dcca.
+
+REPAIRED in two commits. d7b752fa puts the decorator back on `judge_survivor`. Five tests were added:
+they drive the seam under an armed record, pin that the judge is the wrapped function and the seam is
+not, and read the source order. 385e4066 fixes the second half of CL-916: the row was dated by the
+judge's `run_on`, which in continuous mode is the cell's DATA date. `judge_survivor` gains a keyword,
+`registered_day`, which `run_cell_pipeline` fills with the run's own day and which no door reads. Each
+row now carries `registered_on` (the run's day, or None with the reason when a re-judge or a planted
+world had none) and `pool_date` (the date on the batch's pool row). `adaptive_apex/research/judged_replay.py`
+`EXEMPT` declares the new parameter, as `tests/test_cl827_judged_replay.py` requires of any new one.
+
+Tests after the repair. `tests/test_cl99_registration_record.py`: 22 collected and 22 passed at
+35a9a676, 30 collected and 30 passed at 385e4066 (tests added by name, one replaced by three, none
+weakened). Focused set, 110 test files naming the judge, the journal, the loop or the record: 1,955
+collected, 1,953 passed, 1 skipped, 1 failed. The one failure was the judged-replay signature check
+naming the undeclared parameter. After the declaration, that file, the record's tests and the journal's
+tests have 68 collected, 68 passed on the synced tree.
+
+LEARN (drill step 23). Two steps were skipped. Drill step 12 asks for the plant to be run on the path
+the system takes: my plant called the seam with the record unarmed, which is not how the loop calls it.
+And I edited a decorated function by replacing its `def` line without reading the line above it. A
+function that is replaced or preceded is read with its decorators.
+
+
 ## Addendum 1374 — F14 / CL-787 BUILT at 056cc7f1: the vendor SLO COUNTING runs every night (G36 HC-DQ-SLO-WIRE, ratified in addendum 570). One row per complete UTC day and per (vendor, endpoint), from the two stores that record a fetch's two outcomes. No threshold, no alarm, no receipt (session A11, worktree wt-A11, 2026-11-20)
 
 **Asked for.** F14-VENDOR-FETCH-AND-TIME, row CL-787, on amos-assistant's word of 2026-11-20 to build the rows of F14 that do not wait on R-F14L-1 to R-F14L-4. The row carries register row G36, ratified by Hussain in addendum 570: *"the counting now; the alarm itself only once the threshold is derived from those counts"*.
