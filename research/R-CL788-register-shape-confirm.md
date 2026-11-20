@@ -342,3 +342,46 @@ one alert, however long it stands"* for every damage, and the store shows a loss
 re-render — two incidents under one key, and a second alarm owns losses since F150. Nothing read
 covers a dead suppressor; that clause rests on our measurement alone. The results section will
 restate this line against the gate.
+
+## 8. Step 4 — Pre-registration AMENDED, before the gate is written or any run (2026-11-20, same session)
+
+**What was wrong with section 7, found before any code:** it made the gate score the SHIPPED
+functions, including `rulings.misshaped_fault_rows`, which does not exist until the build. A
+provisional build may start only once this note reads READY (ledger 0766b79b; `governance/
+provisional_build.py`), and READY needs results — so section 7 could never be satisfied before
+the build it is meant to admit. The four steps simulate the RECOMMENDATION before it is built, as
+A2's provisional notes do (`research/R-CL941-junk-first-bar.md`, its step-4 gate). **Section 7
+stands struck in substance by this one; its worlds, seeds, clauses and plants are kept; only what
+each clause is scored ON changes.**
+
+Gate **`scripts/mc_cl788_fault_rows_and_loss_page.py`** (same path), committed ALONE after this
+section and before any run. Seeds **788, 789**, 300 worlds each, fresh by `--seed`. It carries
+two REFERENCE policies written from section 6, and imports HEAD's real functions as the plants:
+* **REF-reader (c1):** cells by `id_registry._cells` (imported, not copied); a `| **CL-` row at
+  `FAULT_LOG_HEADER`'s width is yielded; any other is NAMED as mis-shaped (id read by
+  `_cells(line)[0]`, falling back to the `**CL-n**` token at the line's start).
+* **REF-alarm (1c):** HEAD's `rules.register_shape(root, vault=…)` called unchanged, then its
+  candidate for a register DROPPED iff `daemon_alive.get("shared_watch") is True` and (the
+  register's text is empty, or `shared_watch.open_events(root)` holds an event whose `file` is
+  `register-<the register's stem>`). Nothing else is dropped.
+
+The clauses, scored on the references (HEAD's functions as plants):
+* **G1** every row REF-reader yields routes as its truth (id, `ruling_cell` class of Needs,
+  Status) — **0** mis-routes;
+* **G2** every damaged row is yielded and routed right, or named — **0** lost;
+* **G3** every undamaged row routes identically under REF-reader and HEAD's `_fault_rows` — **0**
+  differences; and on a copy of the LIVE fault log, **0** differences over all its rows;
+* **G4** with `shared_watch` alive and the register EMPTY or carrying an open loss event,
+  REF-alarm yields no `register_shape:` candidate; in every other world it yields exactly HEAD's
+  candidates, keys included — **0** violations (a world's register state is checked: RE-RENDERED
+  and EMPTY worlds must read not-SOUND on `register_shape.diagnose`, SOUND worlds SOUND, or the
+  world is reported as malformed and counted a failure);
+* **G5** in every world with `shared_watch` alive and an open loss event, P1 candidates from
+  REF-alarm plus HEAD's `shared_file_loss(root)` number **1**; under P-B, **2** in every such world
+  whose register is not SOUND.
+* **P-A** HEAD's `rulings._fault_rows` in REF-reader's place: G1 or G2 must read RED. **P-B**
+  HEAD's `rules.register_shape` unwrapped: G4 and G5 must read RED. GREEN twin: the references.
+
+**After the build** (not part of this gate, which is not edited again): tests hold the shipped
+`_fault_rows`, `misshaped_fault_rows` and `register_shape(…, daemon_alive=…)` EQUAL to the two
+references on the gate's own worlds, plus the flood bound and the writer pin of section 7.
