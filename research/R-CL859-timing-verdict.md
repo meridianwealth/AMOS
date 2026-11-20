@@ -143,3 +143,57 @@ Pre-registration (to commit BEFORE the first run): with 24 burners and quiet, 20
 point rule and the new interval rule. Plant RED: the old rule reads D2 at least once under load (we saw
 1 in 8). Healthy GREEN: the new rule reads D2 0 times in both states. Negative case: with the cheap
 design, the new rule reads D2 in every quiet run. Fixed seeds 655 and 20261111, plus a fresh one.
+
+## 10. Pre-registration (committed with `scripts/mc_cl859_timing_rule.py` BEFORE either is run, and before the build)
+
+Session A10, 2026-11-20 ~14:30Z, claim F158 granted at fa4805f8 (tree synced to 1df8812c). Inventory:
+`tools/capability_inventory.py --check benchmark` lists 47 modules, none a paired or interval timing comparison;
+`--check "paired timing"` matches nothing. The gate's own `_walk_cost` stays (it reports cost and feeds I3).
+
+**10.1 What the build will add to `scripts/mc_cl655_vrp_path_key.py`, named here so the simulation can call it:**
+
+- `_paired_overhead(seed, repeats=15, other=d2_content)`: one world as `_walk_cost` builds it; warm both designs;
+  then per repeat k time one shipped walk and one `other` walk, the shipped one first when k is even and second
+  when k is odd; return the SORTED list of per-pair ratios `(t_other - t_shipped) / t_shipped`. `other=None`
+  times the shipped walk against itself (the cheap design of the negative case).
+- `median_interval(ratios)`: for n = 15, order statistics 4 and 12 (1-indexed). Chosen a priori: their coverage of
+  the median is P(4 <= B <= 11), B ~ Binomial(15, 0.5) = 1 - 2 x 576/32768 = 0.9648, so the upper bound alone
+  misses high with probability 576/32768 = 0.0176. Any other n uses the same binomial construction.
+- `decide(exact_designs, d2_s8_wrong, interval)`: "D2" only if D2 is exact on S1-S7, D2's S8 wrong count is 0, AND
+  `interval[1] < 0.10`; else "D1_shipped" if D1_shipped is exact; else "none exact: drop". The 0.10 is CL-655's
+  pre-registered line (`research/R-CL655-vrp-path-key.md` section 7), unchanged.
+- `run`: the decision comes from `decide` on the paired interval; `decision` and the interval are written AFTER the
+  digest is taken, beside the cost figures; `exact_designs` and D2's S8 count stay inside the digest.
+
+**10.2 The simulation, `scripts/mc_cl859_timing_rule.py`.** For each seed (655, 20261111, and the run day as
+`--seed`), and for each state (quiet, then with 24 spinning processes started 1 s before the first run), 20 runs.
+Each run reads, in this order:
+
+- **point rule** (HEAD's): `_walk_cost(None, seed)` then `_walk_cost(d2_content, seed)`; reads D2 when
+  `(d2 - shipped) / shipped < 0.10` (D2's exactness facts are taken as true: they are seed-fixed and the gate's
+  I1-I6 already pin them, so only the timing leg is simulated);
+- **interval rule** (the build's): `decide(["D1_shipped", "D2"], 0, median_interval(_paired_overhead(seed)))`;
+- **cheap design, interval rule**: the same with `_paired_overhead(seed, other=None)`.
+
+**10.3 Bars, each a count over the runs above (60 per state, three seeds pooled):**
+
+| Bar | Statement | Basis |
+|---|---|---|
+| J1 PLANT CAN FIRE (RED) | the point rule reads D2 at least once in the 60 loaded runs | derived from data: section 4 saw 1 in 8 loaded (0.057); at that rate P(0 in 60) = (7/8)^60 = 0.0003 |
+| J2 HEALTHY (GREEN) | the interval rule reads D2 in 0 of 60 quiet AND 0 of 60 loaded runs | the true overhead measured 0.245-0.393 quiet (section 4), far above 0.10; a correct rule never picks D2 |
+| J3 NEGATIVE CASE | the cheap design reads D2 under the interval rule in 60 of 60 quiet runs | its true overhead is 0; a rule that cannot pick a cheap design is a ban, not a reading (pre-mortem (ii)) |
+| J4 reported, not a bar | point rule D2 count quiet; cheap design D2 count loaded; the interval widths, median and range per state | so the cost of the stricter reading is on the record |
+
+**10.4 What each outcome means, fixed now.**
+
+- All of J1-J3 hold: the interval rule is built as in 10.1 and the test asserts `decide` on fixed samples (section
+  9 item 4). The reading "under 10%" = "shown under 10%" goes to amos-assistant as a provisional with this run.
+- J1 fails (the point rule never flipped): the plant did not fire on this machine today, so the run cannot show the
+  interval rule fixes anything; the result is recorded as such and the build's case rests on section 4 and on the
+  I6 finding alone, stated so in the addendum. No re-run with more burners in the same act.
+- J2 fails: the interval rule is NOT adopted. The build carries only the digest move and the test change; the
+  interval rule's failure is recorded and goes to amos-assistant.
+- J3 fails quiet: the rule is too strict to ever pick a cheaper design; it is NOT adopted, recorded, and goes to
+  amos-assistant with the widths from J4.
+
+Nothing in this section is changed after the first run; a correction is a dated note below it.
