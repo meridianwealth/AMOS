@@ -3033,6 +3033,9 @@ CL_DISPOSITION: dict = {
     # F198 (2026-11-19, A1): CL-786 the trade count in BOTH units on the judged row (trade_unit) and the pilot
     # row (2b75c3e7; ledger addendum 1367; vault c690ab17); CL-37 and CL-38 were folded by L01 and are FIXED there too
     "786": FOLDED_DONE,
+    # F156 (2026-11-20, A6, ledger addendum 1369; vault 059ed252): CL-804 the prospecting gate reduces a crypto
+    # spelling through the one declared normaliser (crypto_screener_v1, 31bddadd; register row G35)
+    "804": FOLDED_DONE,
     # F195 (2026-11-19, A5): CL-761 the paper book's fault words and its trade rate read by the nightly as
     # HC.paper_book.faults and HC.paper_book.drought, born in shadow (f8da6017; ledger addendum 1357; vault f3865ddf)
     "761": FOLDED_DONE,

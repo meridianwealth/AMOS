@@ -1396,8 +1396,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b55e899781dbc66394b8b2cf4c9fdc7c616ac823"~~   # its pin, struck 2026-11-19 by the F168 fold below
 #: ~~UNFOLDED_CL_BASELINE = 83~~   # struck 2026-11-19 by the F198 / CL-786 fold below; was: 2026-11-19 by the F168 / CL-817, CL-892 fold (A12, ledger addendum 1362; left since the pin b55e899: CL-817, CL-892; arrived: none) MEASURED with tools/ratchet_pin.py at vault be797cf
 #: ~~UNFOLDED_CL_VAULT = "be797cfda598ae4a556751c172f02931a2dacaf5"~~   # its pin, struck 2026-11-19 by the F198 / CL-786 fold below
-UNFOLDED_CL_BASELINE = 83   # 2026-11-19 by the F198 / CL-786 fold (A1, ledger addendum 1367; left since the pin be797cf: CL-786; arrived: CL-895, the F240 door row) MEASURED with tools/ratchet_pin.py at vault c690ab1
-UNFOLDED_CL_VAULT = "c690ab1713ca0834cf5680d9b6e17dba52405003"
+#: ~~UNFOLDED_CL_BASELINE = 83~~   # struck 2026-11-20 by the F156 / CL-804 fold below; was: 2026-11-19 by the F198 / CL-786 fold (A1, ledger addendum 1367; left since the pin be797cf: CL-786; arrived: CL-895, the F240 door row) MEASURED with tools/ratchet_pin.py at vault c690ab1
+#: ~~UNFOLDED_CL_VAULT = "c690ab1713ca0834cf5680d9b6e17dba52405003"~~   # its pin, struck 2026-11-20 by the F156 / CL-804 fold below
+UNFOLDED_CL_BASELINE = 85   # 2026-11-20 by the F156 / CL-804 fold (A6, ledger addendum 1369; left since the pin c690ab1: CL-804; arrived: CL-896, CL-897, CL-898, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 059ed25
+UNFOLDED_CL_VAULT = "059ed252739cf14c4cee6ea449f6b9dc8fa63762"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2713,6 +2715,7 @@ FOLDED_CL_IDS = frozenset({
     "806",    # FOLDED_DONE - traded universe reconciled with the order edges by a two-way check (F207, 1b943972, addendum 1352)
     "697",    # FOLDED_DONE - the multi-instrument lane, baskets refused at KC and recorded (F176, fcdcb33d, addendum 1344)
     "786",    # FOLDED_DONE - the trade count in both units on the judged and pilot rows (F198, 2b75c3e7, addendum 1367)
+    "804",    # FOLDED_DONE - the prospecting gate calls the one declared normaliser (F156, 31bddadd, addendum 1369)
     "759",    # FOLDED_DONE - a late failed row resolved as REFUSED_LATE, counted once (F176, 4a1fceec, addendum 1289)
     "765",    # FOLDED_DONE - basket members priced at N/B on the common window (F176, 3a63595e, addendum 1286)
     "838",    # FOLDED_DONE - one reader of a done key's asked date (F176, fcdcb33d, addendum 1344)
