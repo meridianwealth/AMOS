@@ -61,7 +61,10 @@ R24 = {
 }
 WIDTH = len(FAULT_LOG_HEADER)
 NEEDS = ("**YES** — Hussain's call on the threshold", "no", "no — engineering",
-         "**YES** — (d) only: Hussain's confirm of R-X-1", "—",
+         # 2026-11-20 (A4, after run 2): the placeholder ruling id here (an X in place of F46) read as an
+         # unregistered ruling citation to tests/test_cl115_cited_rulings.py; now the row's own words, R-F46-1.
+         # Worlds, choices and verdicts are unchanged: only this cell's text moves.
+         "**YES** — (d) only: Hussain's confirm of R-F46-1", "—",
          "RULED by Hussain, addendum 1000, verbatim \"yes\"")
 STATUS = ("OPEN", "~~OPEN~~ FOLDED 2026-11-01", "DONE (abc1234)")
 DAMAGE = ("d1 unpadded", "d2 bare ' | '", "d3 bare |x|")
