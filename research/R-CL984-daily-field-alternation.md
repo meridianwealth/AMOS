@@ -84,3 +84,29 @@ bears on judged figures (R-CL814-2's verdicts read a raw-close vintage on three 
 the row). (a), the field in the cache key, stops the overwrite without deciding that question.
 The next acts are to break (a) and (b) alone against the stem-locating readers, and to bring (c)
 to amos-assistant.
+
+## 5. Step 1, continued — option (a) broken alone against the readers that locate a file by name
+
+Read in the code, 2026-11-20 (a grep of `_daily.csv` across the library and scripts, tests and
+gates excluded). Readers that open `<stem>_daily.csv` BY NAME, passing no field:
+`series/presample.py` (two sites), `series/adjusted_source.py`, `series/cache_provenance.py`
+(`CANDIDATE_SUFFIXES`), `series/series_clock.py` and `series/seam_repair.py` (the FX USD legs),
+`data_vendors/split_records.py`, `data_vendors/fetch_memory.cache_answers`,
+`health/watcher.py`, `health/forward_separation.py`, `prospecting/emission.py`, the family scope's
+members through `ScopeContext` (named by `governance/cache_reader_census.py`), and the judged row's
+`data.source`, which names the file the creation loop served from.
+
+**Break a-1, it does not separate from (c).** Giving the non-default field its own file means
+deciding which field the PLAIN name `<stem>_daily.csv` holds, and every reader above then reads
+that field for every non-US symbol. If the plain name keeps `close` (the default), the readers
+that want an adjusted series (`adjusted_source`, the held book's adjusted reader, the presample
+block that must be the same quantity as the series it precedes) read raw closes with splits and
+no dividends; if it holds `adjusted_close`, every forward-stage reader's series changes. Either
+way (a) IS the choice (c) asks Hussain to make. So (a) is not built as engineering.
+
+**What remains buildable without deciding (c): (b), a field change is a cache MISS for a caller
+that NAMES its field.** A reader that passes a field (the creation path does) is never served
+the other field from the cache; it re-fetches its own. Measured cost: the 15 alternating files
+changed field 1 to 13 times in twenty days, so at most a few extra vendor requests a day. It does
+not stop the file from flipping and does not decide what a reader that names no field reads;
+that is (c), stated in the ask.
