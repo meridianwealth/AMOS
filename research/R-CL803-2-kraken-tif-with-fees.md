@@ -311,3 +311,29 @@ Carries forward, unchanged, the level-1 section "# RETURN TO STEP 1 — the rung
 ## 103. Step 3 (re-headed): the refined set and the recommendation
 
 Carries forward, unchanged, the level-1 section "# STEP 3 — the refined set and the recommendation", first committed at 09e79225. No content is added or changed by this heading.
+
+## 104. Step 3, amended by a measurement made while writing step 4: the held-strategy world does not exist
+
+*Added 2026-11-20 by session A7, its own commit, before the pre-registration. Step 3 owed the gate "a
+held strategy's own decisions in place of the toy". Measured on the live held book
+(`data/tester/t2_status.json`, read-only, as of today):*
+- 49 status rows;
+- exactly ONE is a Kraken or crypto strategy, `HOLD-BTC-USD.CC-1d`, state `HOLDING_AT_T1`, a daily hold;
+- no held strategy trades BTC, or anything on Kraken, at a sub-day bar.
+
+A daily hold enters once and holds, so its decisions say nothing about a 15-minute order's time in force.
+
+**What changes.** The world cannot be carried, and the gate keeps the 2026-11-11 toy rules (reversal and
+momentum, 15-minute bars, H = 4), exactly as `scripts/mc_cl521_tif.py` defines them. This is a stated
+LIMIT of the gate, not a substitute.
+
+**What does not change.**
+- The recommendation: reopen the Kraken case by the two-leg route; IOC stays the rule until both legs
+  return.
+- What the route can conclude is narrower. It can show whether post-then-take beats IOC on the toy
+  decisions with fees and latency. It cannot show it for a strategy we hold, because we hold none that
+  this applies to.
+- A change of rule for a strategy that does not yet exist should wait for one. That condition goes into
+  the ask itself.
+
+No option is added and no break is changed, so this does not send the note back to step 1.
