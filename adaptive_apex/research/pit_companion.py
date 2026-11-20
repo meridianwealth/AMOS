@@ -96,6 +96,15 @@ class CacheProvider:
         return self._series
 
     def last_date(self) -> Optional[str]:
+        """How far the cache reaches. Where a producer's pass is on record
+        (F14 / CL-858) it is the day that pass COMPLETED through, so a pass
+        killed halfway cannot make a window read as covered by the first few
+        names it wrote. The frozen original has no pass and reads its newest
+        bar, as before."""
+        from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+        reached = _bp.through(str(self.dir))
+        if reached:
+            return reached
         s = self.all_series()
         return max((v[-1][0] for v in s.values()), default=None)
 
@@ -195,10 +204,16 @@ _LIVE: dict = {}
 
 
 def live_provider() -> "CacheProvider":
-    """The live tree's breadth cache, one per process: the standing loop's provider."""
-    if "p" not in _LIVE:
-        from adaptive_apex.governance.live_root import live_root
-        _LIVE["p"] = CacheProvider(live_root() / CACHE_REL)
+    """The live tree's breadth cache: the standing loop's provider. The
+    producer's live copy once a pass has completed, else the frozen original
+    (`breadth_pit_feed.resolve`); read again whenever a new pass completes, so
+    a long-running loop does not hold the day it started on (F14 / CL-858)."""
+    from adaptive_apex.governance.live_root import live_root
+    from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+    folder = _bp.resolve(str(live_root()))
+    mark = _bp.stamp(folder)
+    if _LIVE.get("stamp") != mark:
+        _LIVE["p"], _LIVE["stamp"] = CacheProvider(folder), mark
     return _LIVE["p"]
 
 

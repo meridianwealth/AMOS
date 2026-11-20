@@ -307,6 +307,14 @@ def produce_own_volume(root: str, now: datetime) -> dict:
             "failed_sample": dict(list(failed.items())[:5])}
 
 
+def produce_breadth_pit(root: str, now: datetime) -> dict:
+    """The point-in-time breadth cache (F14 / CL-858, CL-811): the roster,
+    its change log and every member's adjusted closes. The producer is its
+    own module; this is the seam the sweep calls."""
+    from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+    return _bp.produce(root, now)
+
+
 @dataclass(frozen=True)
 class Feed:
     name: str
@@ -326,6 +334,11 @@ FEEDS = (
     Feed("breadth", FILES["breadth"][0], produce_breadth, 4),
     Feed("etf_and_leaders", FILES["leader_prices"][0], produce_etf_and_leaders),
     Feed("own_volume", None, produce_own_volume),
+    # F14 / CL-858: due once per UTC day. Its marker is dated by the day a
+    # pass COMPLETED (not by the data's newest day), so zero is "not yet
+    # today" and a weekend does not make it due again every six hours.
+    Feed("breadth_pit", os.path.join(DIR, "breadth_pit", "refreshes.csv"),
+         produce_breadth_pit, 0),
 )
 
 

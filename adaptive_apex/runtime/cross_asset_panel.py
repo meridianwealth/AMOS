@@ -605,7 +605,11 @@ def refresh(*, fetched_on: str, live: pathlib.Path = LIVE,
             {"symbol": sym, "source": "eodhd"}, fetched_on=fetched_on, refresh=True)
     if membership is None:
         import adaptive_apex.data_vendors.index_membership as im
-        wiki = REPO / "artifacts" / "breadth_pit_cache" / "_wikitext"
+        # F14 / CL-811: the roster the producer keeps current, else the frozen
+        # original (`breadth_pit_feed.resolve`). It read the 2026-08-24 page
+        # for ever, so breadth after that day ignored every index change.
+        from adaptive_apex.data_vendors import breadth_pit_feed as _bp
+        wiki = pathlib.Path(_bp.resolve(str(REPO))) / "_wikitext"
         membership = im.load(lambda page: (wiki / (page.replace("/", "_")
                              .replace("&", "and") + ".wikitext")).read_text(encoding="utf-8"))
 
