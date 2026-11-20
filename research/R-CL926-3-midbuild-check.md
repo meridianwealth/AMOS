@@ -359,3 +359,77 @@ cache's lifetime and pays the cold price every night (step 1.6). (E) cannot see 
 **What step 4 will test, so this can fail:** that (K) costs less than (T30) in every simulated week; that its
 p90 delay to notice a stall is no worse than (T30)'s; that with true declarations it never wakes the assistant for
 a session waiting on Hussain or a clear; and how wrong declarations may be before (K) costs more than (T30).
+
+## 6. Step 4 pre-registration (2026-11-20; committed before any gate code is written or run)
+
+**What is simulated.** Policies over the same drawn weeks of builds. Nothing is built in the estate; a policy is
+arithmetic in the gate script.
+
+**The gate.** `scripts/mc_cl926_3_midbuild.py`, with an `R24` literal, committed ALONE after this section and
+before any scored run. Results are committed separately and cite this pre-registration's commit.
+
+**Seeds.** Fixed: 926 and 20261120. Fresh: one drawn at run time from the operating system, never run before,
+printed with the results.
+
+**Worlds.** 500 a seed in each cell of a grid: r (the share of builds with a residual stall that parts (1) and (2)
+leave) in 0.05, 0.10, 0.20, chosen a priori because nothing is measured before parts (1) and (2) run; m (the share
+of wrong declarations, A14's grid) in 0, 0.1, 0.2, 0.3, 0.5.
+
+- *A world* is one week, 10,080 minutes, of **90 builds** (derived: 87 builds in 6.73 days, step 1.1), each
+  starting uniformly in the week.
+- *A build's working time*: lognormal fitted to step 1.2's working-time median 62.3 and p90 229.0 minutes.
+- *A residual stall*: with probability r a build has one, starting uniformly inside its working time; true state
+  RUNNABLE; its length under no policy is lognormal fitted to step 1.3's NEXT median 32.3 and p90 148.7.
+- *Legitimate waits*: per build a Poisson count of mean 4.53 (derived: 68 + 37 + 143 + 146 waits of the kinds
+  CLEAR, HUSSAIN, PEER and NONE in 87 builds, step 1.3), each of a kind drawn by those counts, with a lognormal
+  length fitted to that kind's median and p90 in step 1.3, starting uniformly inside the build.
+- *Declared state*: the true state with probability 1 - m; otherwise one of the other four of RUNNABLE, HUSSAIN,
+  CLEAR, EVENT (PEER and NONE are both declared EVENT), uniformly.
+- *The assistant's cache*: warm from its other work between 10:00 and 23:00 UTC; between 23:00 and 10:00 a wake is
+  COLD unless this policy woke it within the previous 60 minutes. Derived approximately from A14's step 1.2 (no
+  commit on record in 23:00 to 10:00) and step 1.5 (11 of 1,007 turns cold).
+- *Prices* (step 1.5's medians): warm USD 0.172, cold USD 4.588 a wake.
+
+**Policies.**
+
+- **D** nothing: a stall lasts its drawn length; USD 0.
+- **T15, T30, T60**: the assistant is woken every 15, 30 or 60 minutes all week; at each wake it reads declared
+  states and transcript silence and names every episode then ongoing that is declared RUNNABLE.
+- **K** the recommendation: a code check every 5 minutes names an episode declared RUNNABLE once its silence
+  reaches 15 minutes; the checks that name at least one episode wake the assistant once each (one wake carries
+  every episode named at that check). Never wakes otherwise.
+
+A stall's **delay** is the time from its start to the first wake that names it, or its drawn length if no wake
+names it first. A **false wake** is a wake naming an episode whose true kind is HUSSAIN or CLEAR.
+
+**Invariants, each with what a failure changes.**
+
+| | Invariant | Bar, stated now | If it fails |
+|---|---|---|---|
+| I1 | for every r and every m at most 0.2: K's mean weekly dollars against T30's | lower, on every seed | (K) is not cheaper than the timer it replaces: the ask carries (T30) with its measured price beside (K) |
+| I2 | for every r, at m = 0: K's p90 stall delay against T30's | no greater, on every seed | (K) notices the long stalls later than (T30): the ask says so, and offers a smaller silence threshold as a new trial |
+| I3 | at m = 0: K's false wakes | exactly 0 in every world | the declared state does not keep (K) off blocked sessions: (K) is withdrawn |
+| I4 | the gate run twice on seed 926 | identical output | its figures are struck from the ask |
+| I5 | reported, NOT a bar: per (r, m), each policy's mean weekly dollars, p50 and p90 delay and false wakes; and the smallest m on the grid at which K's dollars reach T30's | none | none: it answers "how wrong may declarations be" |
+
+**Plants (each must make the gate FAIL).**
+
+- `--plant-silence-only`: K ignores the declared state and names every episode silent 15 minutes. I3 must fail.
+- `--plant-model-every-check`: K wakes the assistant at every 5-minute check. I1 must fail.
+
+**What is not tested, stated before the run.** r: nothing is measured before parts (1) and (2) run, so it is a
+grid. m: a grid, as in A14's note. Whether the assistant, once woken, acts well. The billing basis of every dollar
+(step 1.5). Soundness, which no policy here checks.
+
+**Break-test of this pre-registration (drill step 14).**
+
+- *Reused holdout:* the week of step 1 shaped the options; it enters only as stated parameters (counts, medians,
+  p90s), never as a bar.
+- *Hindsight labels:* a world's true kinds are drawn before its declarations and read by no policy.
+- *Small N per cell:* 500 worlds of 90 builds per cell, 15 cells, three seeds.
+- *Uncounted trials:* one design. 5 and 15 minutes were stated in step 3b before this section; a changed bar after
+  a run is a new trial.
+- *Cost differences:* the same two prices for every policy.
+- *A settled ruling it re-opens:* none. CL-692 is read, not changed; the one addition (a third wake cause) is named
+  in step 3b. Parts (1), (2) and (4) as ruled are assumed built.
+- *An existing module it duplicates:* none in the gate; the recommendation extends `stall_reader` (step 2.1).
