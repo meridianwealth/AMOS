@@ -6,7 +6,7 @@ de73cbb7). `NIGHTLY_BUDGET_S = 1105` in `tests/test_health_nightly_smoke.py` was
 run times the suite records. CL-909 (27ace47f, addendum 1394) cut the nightly itself; this note decides
 the bound. Nothing here is built and nothing is asked until step 3 recommends and step 4 has tested.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — each option, broken alone on our stores
 
@@ -154,3 +154,65 @@ step 4's, against a pre-registration.
 about 2x and the layout moves a run 1.7x. They disagree on what governs. The record has a ruled 3x rule
 whose scope may not include this test, and the store shows no layout, which the rule's "solo runtime"
 needs. That disagreement is step 2's.
+
+## 2. Step 2 — every source in full text, graded, and the record read for the rule's scope
+
+*Added 2026-11-20, its own commit. A research-leg agent read sources 1-6 below in full, as PDFs, on
+2026-11-20, and quoted from that text. Quotes it marked machine-extracted are not relied on and are
+listed under NOT USED. Grades are addendum 411's scale; B names what the reporting company sells.*
+
+### Sources used
+
+| Grade | Source (full text) | Finding, with its quote | Bears on |
+|---|---|---|---|
+| A | Luo, Hariri, Eloussi, Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014 | about sleeps inside tests, not whole-test bounds: 60% of sleep fixes lengthened an existing sleep, "only decreasing the chance of a flaky failure: running tests on different machines may make the sleep calls time out and trigger the flaky failures again"; and a test-level timeout "is practically useful for preventing a single test from hanging the entire test suite forever" | O1, O2 (raising recurs); O5 (a hang guard's purpose) |
+| A | Eck, Palomba, Castelluccio, Bacchelli, "Understanding Flaky Tests: The Developer's Perspective", ESEC/FSE 2019 | Test Case Timeout is where "the size of a single test grew over time without adjusting the max runtime value" (18 tests, 8%); "finding the right timeout is unexpectedly hard"; raising the timeout was the fix in 85% of cases; for suite timeouts, 75% of fixes made the suite faster. Whether raised timeouts recurred is NOT reported | O4 (cut the run); growth as the cause |
+| A | Kalibera, Jones, "Rigorous Benchmarking in Reasonable Time", ISMM 2013 (author's accepted manuscript) | "If measurements are not i.i.d., the variance and confidence interval estimates will be biased"; an uncontrolled variable fixed through most of an experiment causes bias, and should be made "either controlled or random"; "20 may be a good choice but use 30 if possible" runs, for a MEAN; "any major change to the system would necessitate re-dimensioning" | O3 (its assumptions; the two-layout mixture) |
+| B | Berndt, Baltes, Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", ICSE-SEIP 2024 (SAP sells HANA, the database whose tests these are) | the bound is "Tolhurst's adaption of Cantelli's inequality", a FINITE-sample bound, not mean + k·sd; the search is capped: "the new max duration cannot be larger than twice the value of the highest previous execution time"; about 80 runs per fit; re-derivation NOT built ("the execution time distribution of a test might change over time", a "'cold start' problem"); and against its own optimiser, "a static timeout value of 120 minutes eliminates 99.5 % of flaky timeouts" against its 80%, which SAP adopted as easier "to communicate". Its figures disagree inside the paper (25% against 30%; 50% against 65%) | O3 (method and cap); O5 (a static generous bound beat the fitted one there) |
+| B | Lam, Muşlu, Sajnani, Thummalapenta, "A Study on the Lifecycle of Flaky Tests", ICSE 2020 (Microsoft; its own projects) | for four of five sampled tests where a wait or timeout was raised as the fix, lowering it again left the failure rate unchanged: "these time values actually have no effect on the tests' flaky-test-failure rates"; "Microsoft does not encourage developers to fix their Async Wait tests by increasing the time value" (5 tests) | O1, O2 (a raise is not shown to fix) |
+| B | Daly, Brown, Ingo, O'Leary, Bradford, "The Use of Change Point Detection to Identify Software Performance Regressions in a Continuous Integration System", ICPE 2020 (MongoDB Inc. sells the database) | a static threshold "led to a lot of alerts for changes on noisy tests"; replaced by change-point detection over 100-500 results per series, which "contrasts with processing results for correctness tests in which the pass/fail result is determined at run time"; it "cannot tell you anything about the most recent test run", and handles IID noise "but not ... correlated noise" | O5 (b): run time tracked apart from pass/fail, and that tracker's limits |
+| C | pytest-timeout README (its maintainers; nothing measured) | "designed to catch excessively long test durations like deadlocked or hanging tests", "not designed for precise timings or performance regressions" | O5, as design intent only |
+| C | Bazel Test Encyclopedia (Google's spec of its own tool; nothing measured) | fixed classes 60 / 300 / 900 / 3,600 s; "you should generally set your timeout as tight as you can without incurring any flakiness" | against O3; the static-class view of O5 |
+
+**Against, as step 2 requires.** Berndt argues against its own fitted bound and for a static generous
+one. Bazel argues for tight, coarse classes. Daly argues against using any single-run threshold to
+detect slowing.
+
+### NOT USED (not read in full text, or machine-extracted only; nothing above rests on them)
+
+- Stellato, Van Parys, Goulart 2017 (the finite-N Chebyshev bound): its text came only through the fetch tool's extraction.
+- Saw, Yang and Mo 1984: paywalled; citation only.
+- Berndt et al. ESEM 2024, Laaber et al. EMSE 2019, Bulej et al. ICPE 2020, Fowler 2011: read for R-CL909 by extraction, not re-read in full text this step.
+- Lam et al. ISSRE 2020, Xia et al. ICSE 2023, Georges et al. OOPSLA 2007: not fetched.
+
+### The record, read for the 3x rule's scope
+
+- **Addendum 984's heading.** "the budgeted simulation gates run at most TWO at a time across every
+  session, and each declared budget becomes THREE times its measured solo runtime". Its reading:
+  "`release_gates.GATE_BUDGETS_S` entries become three times each gate's recorded solo measurement". The
+  rule's text governs gate budgets and does not name a test's subprocess timeout.
+- **Who carried it to this test.** CL-597 under addendum 1255 (session A7, me), by analogy. My own
+  station-3 note says "a declared budget by addendum 984's rule (3x solo). No ruling needed"
+  (`research/R-F118-station3-2026-11-16.md`, line 15).
+- **What the record already held then.** Addendum 1105's LEFTOVERS line, recorded before that base was
+  taken: "the recorded runs swinging 346 s to 928 s under load". So the record held the spread when the
+  single-run base was chosen.
+
+### What step 2 changes in step 1
+
+1. **O3's method was wrong in step 1.** I used the asymptotic Cantelli multiplier (k = √((1−p)/p))
+   on mean + k·sd. The full text's method is Tolhurst's finite-sample bound, with a cap at twice the
+   highest recorded run. That is a method fault, so the next commit goes back to step 1 and recomputes O3.
+2. **A new option, O6 (Berndt's cap): twice the highest recorded run.** It must be broken alone on the
+   store in that same return to step 1.
+3. **O3's assumptions are testable on our store, and step 1 did not test them.** Kalibera's i.i.d.
+   condition and the two-layout mixture are both open: a lag-1 autocorrelation and a split by day are
+   owed in the return to step 1.
+4. **O1 and O2 are weakened, not refuted.** No source measures how often a raised timeout recurs. Lam's
+   five tests and Berndt's re-adjustment counts are the nearest.
+5. **O5 is strengthened on purpose and weakened on mechanism.** Purpose: Luo, pytest-timeout, Daly, and
+   Berndt's adopted static bound. Mechanism: Berndt records that about half the timeouts left "were not
+   interrupted after reaching the configured timeout value", so whether a Windows `subprocess.run`
+   timeout ends the nightly's process tree is UNMEASURED here.
+6. **Scope.** Addendum 984's text does not reach this test's bound, and I carried it there. Whether the
+   bound is governed by that rule at all is put in step 3 as a question, not assumed either way.
