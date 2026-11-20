@@ -943,3 +943,96 @@ condition of layer 1 and is not judged here.
   CL-914 is not decided.
 - *An existing module it duplicates:* none. The gate imports the shipped
   ladder, gate and board.
+
+## STEP 4 — RESULTS (2026-11-20; recorded after the gate's own commit 7d44bbc4)
+
+Gate `scripts/mc_cl114_1_enrolment.py`, blob `570c8acddf8f85e8f7ea683fc0bb4a71b0fb9b5a`,
+unchanged since its commit. Run by A14 on 2026-11-20 with `--root` the live
+tree, read-only. It had been compiled and not run before it was committed.
+Fixed seeds 1141 and 20261120; fresh seed 1786129527, drawn at run time from
+the operating system and never run before. No bar was changed.
+
+| | Invariant | Bar | seed 1141 | seed 20261120 | fresh 1786129527 | Holds |
+|---|---|---|---|---|---|---|
+| I1 | (E): worlds with an effective RED, under never / nightly / on a change | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | yes |
+| I2 | (A') nightly: worlds that freeze `spawn_and_judge` | more than 0 | 1,281 of 2,000 | 1,262 | 1,276 | yes |
+| I3 | (B'): worlds with any freeze; and worlds with an unscoped effective RED under nightly | 0; more than 0 | 0; 1,312 | 0; 1,256 | 0; 1,287 | yes |
+| I4 | Leg L: the carry, twice | 70 and 2; 62 and 3 | exact, twice | exact, twice | exact, twice | yes |
+| I5 | share of units ever eligible: started at zero against carried (the same under all three rules) | higher | 0.690 against 0.669 | 0.677 against 0.654 | 0.696 against 0.666 | yes |
+| I6 | independent units with a true rate of 1/120 to 1/80: share with a clean first 60 nights | 0.45 to 0.65 | 0.539 (n 169) | 0.554 (n 186) | 0.546 (n 183) | yes |
+
+**Verdict: PASS on all three seeds.**
+
+**The plants, each on both fixed seeds, each FAILS as it must.**
+
+- `--plant-eligible`: I1 fails. With the not-eligible set emptied, 1,690 and
+  1,643 worlds have an effective RED under nightly stepping, and 320 and 320
+  on a change.
+- `--plant-no-step`: I2 fails, 0 worlds.
+- `--plant-wrong-carry`: I4 fails; the carry reads 76 and 2, 76 and 3.
+
+**I7, reported, not a bar.**
+
+- *Clustered false alarms.* Among clustered units in the same rate band, the
+  share with a clean first 60 nights is 0.944, 0.946 and 0.911 (n 142, 148,
+  157), against 0.54 to 0.55 when independent.
+- *Freezes of `spawn_and_judge` by option and rule* (worlds of 2,000; seeds in
+  order): (A') nightly 1,281 / 1,262 / 1,276; (A') on a change 232 / 216 / 229;
+  (A0) nightly 1,329 / 1,290 / 1,316; (C), (B') and (E): 0 under every rule;
+  every option: 0 when nothing steps.
+- *Ever eligible, by the shipped H12 gate:* (A') and (E) 0.654 to 0.669; (B')
+  0.652 to 0.677; (A0) 0.677 to 0.696.
+
+### What the results say
+
+1. **(E) closes the path and (A') does not.** In about 64% of worlds (A')
+   freezes the creation loop once stepping is nightly, and in about 11% even
+   when stepping happens once on a documented change. Under (E) it is 0 in
+   every world. Reason 1 of step 3b stands: the two options differ exactly
+   when stepping exists.
+2. **The shipped H12 gate is passed by most detectors, good or bad.** About
+   two units in three are eligible at some night although their true rates are
+   drawn from 1 in 1,000 to 1 in 10 and only the lowest fifth of that range is
+   under 1/370. This is step 2.4's arithmetic at scale, and it bears on
+   CL-914, not on which enrolment is chosen.
+3. **Clustering makes the 60-night gate far easier to pass.** A checker whose
+   false alarms come in bursts, with the same expected count, shows a clean 60
+   nights about 93% of the time where an independent one does 55% of the
+   time. Our record clusters (PRODUCTIVE: 16 on one night). Step 2.4 assumed
+   independence and UNDERSTATED the exposure.
+4. **Carrying the record matters less than step 1 said, and the note is
+   corrected here.** *(Dated correction, 2026-11-20: break A1 read as if a zero
+   start were the main exposure.)* I5 holds, and the gap is 2 to 3 points
+   (0.68 to 0.70 against 0.65 to 0.67). In these worlds the carried history is
+   60 to 80 nights at the same rate, and most units that become eligible do so
+   on a clean stretch either way. Carrying is still right for a checker that
+   HAS false alarms on record, as both of ours do, and the literature supports
+   it (step 2.3). It is a small part of the protection. The not-eligible
+   condition is the large part.
+
+### Scenarios the research covered, checked against the gate
+
+Covered: a record shed by renaming (I5); repeated looks at a fixed criterion
+(I6, I7's eligibility shares); delayed promotion against immediate demotion
+(the three stepping rules); authority bounded by scope (I3: ARCHITECTURE never
+freezes). Not covered, as pre-registered: whether a count changes what anyone
+does; whether a freeze that resumes nightly harms an owner who is not watching;
+the cost of `drill_double_loop`.
+
+### The ask as it now stands (for the assistant to present; nothing is built)
+
+**R-CL114-1.** Enrol ARCHITECTURE and DOUBLE_LOOP as drill suites?
+
+- **(E), recommended:** yes, for the count and the drills, each record carried
+  in (70 runs and 2 false alarms; 62 runs and 3), and neither eligible for RED
+  until CL-914 is ruled. Break-test: steps 1 and 1 again on the live record;
+  gate PASS on three seeds, three plants RED.
+- **(C):** no; enrol neither until CL-914 is ruled. Consistent, cheapest, and
+  leaves five false alarms uncounted and both drills unrun.
+- **(A') or (B'):** yes with eligibility left open. Not recommended: (A')
+  freezes the creation loop in about 64% of simulated worlds the day nightly
+  stepping exists, on a checker whose every RED on record was a false alarm.
+
+**CL-914 is a separate ask** and is not ready: the ladder never steps; nightly
+stepping empties quarantine of meaning; stepping on a documented change has no
+record to read; and the H12 gate as shipped passes most detectors.
