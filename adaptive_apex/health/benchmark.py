@@ -2628,15 +2628,22 @@ def make_estate_copy(live: str, dest: str) -> None:
         raise ValueError("the copy must sit outside the estate it copies")
     seed_tamper_baseline = _seed_tamper_baseline(live)     # CL-896: read BEFORE the stores are copied
     os.makedirs(dest)
+    took_dirs, took_files = [], []
     for d in COPY_DIRS + EXTRA_DIRS:
         src = os.path.join(live, d)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(dest, d), ignore=_ignore)
+            took_dirs.append(d)
     for n in os.listdir(live):
         p = os.path.join(live, n)
         if (os.path.isfile(p) and n.lower().endswith(ROOT_SUFFIXES)
                 and not n.startswith(("~$", ".env"))):
             shutil.copy2(p, os.path.join(dest, n))
+            took_files.append(n)
+    # F251 / CL-931: declare what was taken, so the copy's own repository (`git_env.private_clone`) reads a
+    # tracked path the copier never took as absent BY DESIGN, not as deleted
+    from adaptive_apex.governance import git_env as _GE
+    _GE.write_copy_scope(dest, took_dirs, took_files)
     # F105 (CL-375): a copy never inherits authority — the arm files and the
     # lock-holder records go (`runtime/money_path.py` `scrub_copy`); the copy
     # cannot send an order anyway, because its root is not the registered one.

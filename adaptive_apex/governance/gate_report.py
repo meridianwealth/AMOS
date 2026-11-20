@@ -1139,6 +1139,23 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F251 / CL-931 (2026-11-20, A12): an estate copy's declared scope and its private clone's own files. The
+    # file names the artifacts folder only in prose (the question this fixes); none of its writes is a record
+    'adaptive_apex/governance/git_env.py': {
+        'durable_replace.write_text(gd / CLONE_MARK, json.dumps(mark))':
+            "the private clone's mark, inside the copy's own .git (CL-358); never a live store, never under artifacts/",
+        'durable_replace.write_bytes(Path(work) / COPY_SCOPE, (json.dumps(body, indent=1) + "\\n").encode("utf-8"))':
+            "the copy's declared scope at the root of an estate COPY, written by its copier; make_estate_copy refuses a copy inside the estate, so never a live store, never under artifacts/",
+        'durable_replace.write_bytes(info / "sparse-checkout", b"/*\\n")':
+            "the copy's sparse-checkout pattern, inside the copy's own .git/info; never a live store, never under artifacts/",
+    },
+    # F251 / CL-931 (2026-11-20, A12): the measurement's plants, written into the estate copy it makes under --scratch
+    'research/measure_r_cl931_copy_scope.py': {
+        'with open(os.path.join(work, out_scope), "wb") as fh:':
+            "a planted record inside the estate copy under the caller's --scratch (make_estate_copy refuses a copy inside the estate); never a live store, never under the estate's artifacts/",
+        'with open(os.path.join(work, rewrite), "wb") as fh:':
+            "a planted rewrite of a copied record inside the same scratch copy; never a live store, never under the estate's artifacts/",
+    },
     # F246 / CL-920 (2026-11-20, A13): the ruled-behaviour driver plants into an EXPORT of one commit
     # (governance/release.export, under a tempfile.mkdtemp scratch it removes); its record goes through
     # locked_append.append_line to artifacts/ruled_behaviour/history.jsonl and is not among these sites

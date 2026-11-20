@@ -277,7 +277,18 @@ def private_clone(source, work) -> Path:
         raise FileExistsError(gd)
     common = git_common_dir(source)
     commit = None
-    if common is None:
+    branch = None
+    if common is not None:
+        # F251 / CL-950 (2026-11-20): a bare clone of the COMMON git dir takes the MAIN checkout's HEAD, so a
+        # copy made from a session's worktree was judged against another branch's tree (measured: copy HEAD
+        # 9b5b236a, worktree a48124c7). The source's OWN HEAD is read here: its branch when on one, else its
+        # commit, exactly as a release's stamp already names its commit below.
+        src_env = scrubbed()
+        commit = _git(["rev-parse", "--verify", "HEAD^{commit}"], source, src_env).strip()
+        r = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=os.fspath(source), capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", env=src_env)
+        branch = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+    else:
         # A RELEASE is a non-git export (CL-244): its stamp names the repository
         # and the commit it was cut from, so the copy clones that repository and
         # takes THAT commit as its HEAD, never the live branch's (found by
@@ -295,12 +306,86 @@ def private_clone(source, work) -> Path:
     _git(["clone", "-q", "--bare", "--local", common, str(gd)], work.parent, env)
     for args in (["config", "core.bare", "false"], ["remote", "remove", "origin"]):
         _git(["--git-dir", str(gd), *args], work, env)
-    if commit:
+    on_branch = False
+    if branch:
+        r = subprocess.run(["git", "--git-dir", str(gd), "rev-parse", "--verify", "-q", branch],
+                           cwd=os.fspath(work), capture_output=True, text=True, env=env)
+        on_branch = r.returncode == 0 and r.stdout.strip() == commit
+    if on_branch:
+        _git(["--git-dir", str(gd), "symbolic-ref", "HEAD", branch], work, env)
+    elif commit:
         _git(["--git-dir", str(gd), "update-ref", "--no-deref", "HEAD", commit], work, env)
     _git(["read-tree", "HEAD"], work, env)
+    mark = {"source": str(source), "cl": "CL-358"}
+    declared = _declare_uncopied(work, env)
+    if declared is not None:
+        mark.update(uncopied_declared=declared, scope=COPY_SCOPE, scope_cl="CL-931")
     from adaptive_apex.runtime import durable_replace      # F98: kill-safe, never in place
-    durable_replace.write_text(gd / CLONE_MARK, json.dumps({"source": str(source), "cl": "CL-358"}))
+    durable_replace.write_text(gd / CLONE_MARK, json.dumps(mark))
     return gd
+
+
+#: F251 / CL-931 (2026-11-20): what an estate copy TOOK, declared by its copier at the copy's root
+#: (`health/benchmark.make_estate_copy`) and honoured by `private_clone`. Without it the clone's index, read
+#: whole from HEAD, claimed every tracked file, and each one the copier never took read as DELETED: 3,833
+#: paths in a copy of wt-A12, 2,577 of them committed artifact records that `HC.arch.artifact_records` read
+#: as lost in every copy, planted or not (`research/R-CL931-copy-scope.md`).
+COPY_SCOPE = ".estate_scope.json"
+
+
+def write_copy_scope(work, folders: Iterable[str], root_files: Iterable[str]) -> None:
+    """Declare, at `work`'s root, the folders (repo-relative, `/`-separated) and the root files a copier took."""
+    from adaptive_apex.runtime import durable_replace
+    body = {"folders": sorted(set(folders)), "root_files": sorted(set(root_files)), "cl": "CL-931"}
+    durable_replace.write_bytes(Path(work) / COPY_SCOPE, (json.dumps(body, indent=1) + "\n").encode("utf-8"))
+
+
+def read_copy_scope(work) -> Optional[dict]:
+    """The scope `work` declares, or None: not a copy, or a declaration that cannot be read whole (which then
+    declares nothing, so every absence still reads as a deletion: seen, never hidden)."""
+    try:
+        with open(Path(work) / COPY_SCOPE, encoding="utf-8") as fh:
+            d = json.load(fh)
+        return {"folders": [str(f).strip("/") for f in d["folders"]], "root_files": [str(f) for f in d["root_files"]]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _declare_uncopied(work: Path, env) -> Optional[int]:
+    """Mark skip-worktree every tracked path that is OUTSIDE the copy's declared scope AND absent on disk;
+    return how many, or None when the copy declares no scope.
+
+    Both conditions on purpose. Inside the scope nothing is marked, so a record the source itself lost still
+    reads deleted in the copy (the scope is declared, never inferred from what is missing). A path on disk is
+    never marked, so a caller that copies more (the release gate's `_copy_artifacts`) is read as before. git's
+    own purpose for the bit: *"to have working directories with only a subset of paths present"* and to
+    *"avoid treating the lack of such files as an intentional deletion"* (git-update-index, SKIP-WORKTREE BIT)."""
+    scope = read_copy_scope(work)
+    if scope is None:
+        return None
+    folders, roots = tuple(scope["folders"]), set(scope["root_files"])
+
+    def inside(p: str) -> bool:
+        return p in roots or any(p == f or p.startswith(f + "/") for f in folders)
+
+    listed = _git(["ls-files", "-z"], work, env)
+    absent = [p for p in listed.split("\0") if p and not inside(p) and not os.path.lexists(Path(work) / p)]
+    if absent:
+        subprocess.run(["git", "update-index", "-z", "--skip-worktree", "--stdin"],
+                       input=("\0".join(absent) + "\0").encode("utf-8"), cwd=os.fspath(work), env=env,
+                       check=True, capture_output=True)          # bytes: text mode writes CRLF on Windows
+        # git's maintainer, on the bit without a sparse checkout (R-CL931 source 4): *"status, diff, grep, etc.
+        # all ignore it"*, so a marked path a planter writes AFTER the clone would be hidden. With sparse
+        # checkout on, git clears the bit from any marked path present on disk when it reads the index, so it
+        # is read again. The pattern is every path (non-cone `/*`): a checkout in the copy restores a file,
+        # never hides one. Measured on git 2.53: tests/test_cl931_copy_scope.py, the reappearing twin.
+        info = Path(work) / ".git" / "info"
+        info.mkdir(parents=True, exist_ok=True)
+        from adaptive_apex.runtime import durable_replace
+        durable_replace.write_bytes(info / "sparse-checkout", b"/*\n")
+        for k, v in (("core.sparseCheckout", "true"), ("core.sparseCheckoutCone", "false")):
+            _git(["config", k, v], work, env)
+    return len(absent)
 
 
 # ------------------------------------------------------------------ census
