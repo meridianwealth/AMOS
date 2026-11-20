@@ -729,3 +729,33 @@ in the ask:
 * S1 bears on the scoring half;
 * S3 bears on the co-movement half;
 * S2 bears on step 2's attribution, and through it on E2's reading.
+
+## 14. Step 4 results — the confirmatory replication, against the pre-registration at aba6c48f
+
+*Gate `scripts/mc_cl813_split_by_purpose_replication.py`, blob `8c8f5ade`
+(commit 7d2c50d2, alone, after the pre-registration aba6c48f), over
+`scripts/mc_cl813_split_by_purpose.py` blob `ded17b17`. Record:
+`artifacts/mc_cl813_split_by_purpose/replication_seeds_13_17_19.json`.
+Instruments GREEN: 12 of 12 plants alarmed, 0 of 12 twins. Fresh seeds 13,
+17 and 19.*
+
+| Arm (line unchanged) | φ = 0.5, seeds 13 / 17 / 19 | φ = 0.3 | Verdict |
+|---|---|---|---|
+| S1: route error below SPY GBP's at 60 and 250 bars for σ_r ≤ 0.26% | at σ_r 0.26%: 60 bars route **0.21-0.22** against SPY GBP 0.64-0.67; 250 bars **0.055-0.056** against 0.30-0.31. Sign disagreement at 60: route **3.8-4.7%** against 15.4-16.1%. Met at every σ_r up to 0.26%, on every seed | 60: 0.24-0.25 against 0.64-0.66; 250: 0.060-0.061 against 0.30-0.31 | **CONFIRMED** |
+| S2: flags at least 90% at 0.64%, at most 10% at 0 | **100%** / **4.5-5.5%**; tracking-difference ac1 −0.40 | 100% / 4.5-6.0% | **CONFIRMED** |
+| S3: proxy tail error at least 0.05 below the route's | route 0.174-0.179 against proxy 0.109-0.116; margin **0.058 / 0.069 / 0.071** | margin 0.083-0.088 | **CONFIRMED** |
+
+**(H) is confirmed on fresh seeds, at both φ.** No arm failed, so no half of
+(H) is withdrawn. The limits stated in 11.3 carry over unchanged: φ is a
+priori; FX is iid; members are linear; the tail statistic is conditioned; and
+S2's power at the 0.26% bound is low.
+
+**Agreement (final, after the replication):** code and stores (E1'-E4 and
+the Lo test), the stores-matched simulation (11.3 and its replication here)
+and the full-text literature agree on (H). The scoring half (the route) and
+the co-movement half (a US-close series) each have the support of all
+three legs, except where the literature is silent. No full-text source
+measures tail correlation under asynchrony, so that leg rests on our
+measurement and the simulation alone. Where the legs DISAGREED, on E2's
+attribution, the disagreement was traced to the London-New York clock and
+confirmed by S2 on two independent seed sets.
