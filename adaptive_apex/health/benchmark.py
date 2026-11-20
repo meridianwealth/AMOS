@@ -2472,6 +2472,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-932": "K04",
     # rulings brief calls any Seq-shaped token a register row (R33, R35 shown)
     "CL-933": "K05",
+    # R-ECON-1's four-times-cost conjunct in capital_framework.economic can be
+    # removed with every test green
+    "CL-934": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
