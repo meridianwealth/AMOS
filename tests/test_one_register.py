@@ -1428,8 +1428,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4d1b17ff91c3e4b075523637ca8477f65e6d1aab"~~   # its pin, struck 2026-11-20 by the F239 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # struck 2026-11-20 by the F119 / CL-883 fold below; was: 2026-11-20 by the F239 / CL-894 fold (A3, ledger addendum 1391; left since the pin 4d1b17f: CL-894; arrived: CL-931, CL-932, CL-933, CL-934, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 0d33aba
 #: ~~UNFOLDED_CL_VAULT = "0d33aba2bdda6d528342fec15a6de349f94ebe18"~~   # its pin, struck 2026-11-20 by the F119 fold below
-UNFOLDED_CL_BASELINE = 101   # 2026-11-20 by the F119 / CL-883 fold (A10, ledger addendum 1392; left since the pin 0d33aba: CL-883; arrived: CL-935, CL-936, peers' door rows) MEASURED with tools/ratchet_pin.py at vault ce9c58d
-UNFOLDED_CL_VAULT = "ce9c58de019146d9340ac8d063f55997147b6abb"
+#: ~~UNFOLDED_CL_BASELINE = 101~~   # struck 2026-11-20 by the F219 / CL-882 fold below; was: 2026-11-20 by the F119 / CL-883 fold (A10, ledger addendum 1392; left since the pin 0d33aba: CL-883; arrived: CL-935, CL-936, peers' door rows) MEASURED with tools/ratchet_pin.py at vault ce9c58d
+#: ~~UNFOLDED_CL_VAULT = "ce9c58de019146d9340ac8d063f55997147b6abb"~~   # its pin, struck 2026-11-20 by the F219 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-20 by the F219 / CL-882 fold (A14, ledger addendum 1393; left since the pin ce9c58d: CL-882; arrived: none) MEASURED with tools/ratchet_pin.py at vault 933c747
+UNFOLDED_CL_VAULT = "933c747c704575ac274e3d1dd2026c305ce15c86"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2778,6 +2780,7 @@ FOLDED_CL_IDS = frozenset({
     "929",    # FOLDED_DONE - run_replay.py hands the pipeline an agreeing pair (F205, 205e11db, addendum 1386)
     "894",    # FOLDED_DONE - the loop no-op gate's world holds the market-data layer, a network reach is an I5 leak (F239, 3d7fcd36, addendum 1391)
     "883",    # FOLDED_DONE - the start hook and the route read one namesake-counting rule (F119, 113de914, addendum 1392)
+    "882",    # FOLDED_DONE - the ordering admission rule has one owner; outside repair needs no prediction (F219, 04187c83, addendum 1393)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

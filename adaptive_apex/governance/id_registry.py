@@ -3153,6 +3153,9 @@ CL_DISPOSITION: dict = {
     # session_identity.counted_namesakes, so a parked viewer is named, never printed a collision (113de914;
     # ledger addendum 1392 at 758c688b; vault ce9c58de)
     "883": FOLDED_DONE,
+    # F219 (2026-11-20, A14): CL-882 the ordering admission rule has one owner, change_ordering.ordering_admission;
+    # an entry outside repair with no prediction is admitted, as ruled (04187c83; ledger addendum 1393; vault 933c747c)
+    "882": FOLDED_DONE,
 }
 
 
