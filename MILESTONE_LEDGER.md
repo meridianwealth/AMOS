@@ -111369,3 +111369,7 @@ Session A1, worktree wt-A1. Cluster F242-REGISTER-ORDER-STARTABLE-BLOCKER, row C
 RULINGS: none yet. R-CL902-1 option ii is a PROVISIONAL, built under ledger 0766b79b's direction and with amos-assistant for Hussain's review, ask text in the note's section 7; to reverse it, restore the `or knots` clause in `check_column` and the two pins.
 
 FILES. `tools/register_order.py`, `tests/test_register_order_cycles.py`, `scripts/mc_cl902_1_check_on_cycle.py` (620e6303); `research/R-CL902-1-check-on-cycle-ask.md`, `research/measure_cl902_1_check_on_cycle.py`, `artifacts/cl902_1_check_on_cycle/` (d7f79035 to ab587b17); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-11-20, close (session A1, worktree wt-A1), under addendum 1407:* R-CL902-1 is BUILT as a PROVISIONAL at 620e6303 under ledger 0766b79b's direction, and the hand-off goes to amos-assistant with the ask text. CL-902's rows were folded at fa9d52ad, and this build adds no row. What this cluster leaves, and who owns it:
+
+LEFTOVERS: R-CL902-1 option ii, that --check exits only on a stale column and prints a declared cycle, is built provisionally and waits on Hussain's review through amos-assistant; to reverse it, restore the cycle clause in check_column and the two pins — `RULING CL-902`
