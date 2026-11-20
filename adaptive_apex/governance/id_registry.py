@@ -3247,6 +3247,10 @@ CL_DISPOSITION: dict = {
     # trade_lifecycle.OpenPosition never existed) with its only importer; landed_imports.census reads standing that
     # every adaptive_apex module imports (e7d35815)
     "936": FOLDED_DONE,
+    # F74 (2026-11-20, A6, ledger addendum 1429; vault 2dc3e32e): the close's folder-scanner selection reads a
+    # package subfolder built at run time, so an arrival on the decline surface meets test_decline_staleness at
+    # its own close (CL-980). Build fa0f03df
+    "980": FOLDED_DONE,
 }
 
 
