@@ -756,3 +756,52 @@ a note that will soon be untrue.
 - **Not asked:** applying the stricter count-based figure as a bar; any refusal on the ex-post mark.
 - **Two experiments for our own log, grade E:** whether families whose reason was recorded first hold up better out of sample; how the judge's test behaves on thousands of near-identical rule variants.
 - **Logged while doing this:** CL-916 (the judge's journal displaced by build 35a9a676), found here, fixed by A5 at d7b752fa and 385e4066, and re-checked.
+
+## 21. Why the ask-readiness check reads this note NOT READY, and why that cannot be repaired after the fact
+
+*(Dated note, 2026-11-20, session A15, at amos-assistant's ask. Nothing above is rewritten.)*
+
+`tools/ask_readiness.py` on this note reads: *"C1: the results (89a25e86) cite no pre-registration
+commit; pre-registrations on record: none"* and *"UNREADABLE: no pre-registration heading before the
+results"*.
+
+**What the checker cannot read.** It reads headings at levels 2 to 4 only
+(`adaptive_apex/governance/ask_readiness.py`: `_HEADING = re.compile(r"^(#{2,4})\s+(.*\S)\s*$")`), and
+it dates each heading by the commit that INTRODUCED it (its `introductions`). In this note the step
+headings are level 1: "Step 2: research at each break", "Step 3: the refined set and the
+recommendation", "STEP 4 — PRE-REGISTRATION". Step 1 has no heading that says "Step 1" at all. So the
+checker sees one classed heading in the whole history that matters, the level-2 "17. Results, as
+registered", and no step and no pre-registration before it. That was my error of form, made at the
+first commit: I did not run the checker before step 1, and I did not know it existed. The capability
+inventory was not asked for it (S3).
+
+**Why it cannot be repaired now.** A heading added or re-levelled today is introduced by today's
+commit, which is after the results commit. The checker would then date the pre-registration after its
+own results. Re-committing the headings one by one to manufacture an order would be writing the
+evidence the checker exists to read from git, and its gate rule would still fail, because the gate
+script was first committed at 55f8d03c, before any such new heading. So no dated note can turn this
+reading READY, and none is attempted.
+
+**What the order actually was, shown by the shipped checker itself.**
+`research/check_cl910_readiness_counterfactual.py` runs the shipped `ask_readiness.judge` over the
+note's real commits three times, changing nothing on disk:
+
+| Run | What differs from the committed text | The shipped checker's verdict |
+|---|---|---|
+| AS COMMITTED | nothing | NOT READY: the two findings above |
+| LEVELS | the four step headings at level 2, and a "Step 1" heading over the step-1 sections | NOT READY on Q1, Q2 and G1 only: every ORDER obligation (O1 to O4) and C1 pass. Q1, Q2 and G1 fail because a level-2 step heading followed by level-2 numbered sections has an empty body |
+| NESTED | LEVELS, with each numbered section one level under its step heading | **READY**, pre-registration 4e7372ee, results 89a25e86, gate `scripts/mc_cl910_registration_options.py` |
+
+So on the real commits, with the real words, the order the method rules is met: steps 1, 2 and 3 each
+landed in their own commit before the pre-registration 4e7372ee; the gate was committed alone at
+55f8d03c, after it and before the results 89a25e86, and was not edited; section 17 cites 4e7372ee;
+step 2 carries verbatim quotes and marks every abstract-only source NOT USED; step 3 states its
+recommendations. What fails is the heading form.
+
+**Two things the reader should still weigh, which the checker does not test.** The recommendation was
+revised AFTER the results (sections 18 and 19), because two pre-registered invariants failed. And the
+options added after step 1 were broken on the stores in c9af6bf4 and 62833c8f, before step 3.
+
+**For the next note.** Run `tools/ask_readiness.py` on the note at its first commit. Use level-2
+headings that begin "Step 1", "Step 2", "Step 3" and "Step 4 — Pre-registration", and put each step's
+sections one level below its heading.
