@@ -178,3 +178,70 @@ the size of the move.
   block, invents none.
 * **B3, hold.** As CL-941 step 2: no second source exists in the tree, so a
   hold cannot lift.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**Refining B1's break (iv), the gap.** BLOCK is restricted to a jump between
+CONSECUTIVE SESSIONS: the jump's two bars may be no more than 7 calendar
+days apart. Measured on the 8 flagged series (derived from data, the cache's
+own dates):
+
+| Series | Jump between | Calendar gap |
+|---|---|---|
+| CHRW, EXPE, MRVL, TAO, TSCO, TSM | adjacent sessions | 1 day each |
+| ICP-USD | 2021-05-06 to 2021-05-10 | 4 days |
+| SU.PA | 1990-04-26 to 1991-12-02 | **585 days** |
+
+**B1C, the refined option:** BLOCK on consecutive sessions, neutralised in
+place.
+* Bars 0 to i-1, a block of 1 to 20 bars, are flagged when all four hold:
+  * the move from bar i-1 to bar i is more than 2x;
+  * it is more than 5x every move inside the block;
+  * it is more than 5x each of the next four moves;
+  * bars i-1 and i are at most 7 calendar days apart.
+* Each flagged bar takes the value of bar i, so no return is earned across
+  the block. Dates are kept, so the holdout boundary does not move (CL-941
+  step 3).
+* One `outlier_policy.Exclusion` is recorded per neutralised bar, under rule
+  `first_block`, version 1.
+* It applies to daily series in the creation loop's preparation only. It is
+  applied ONCE, so a second block is not looked for.
+* On today's stores it flags 7 series: CL-941's six and MRVL.
+* **With a block of one bar it IS CL-941's SCAN**, and all six of CL-941's
+  flags have a 1- to 4-day gap. So one rule repairs both rows, and the
+  CL-941 build implements B1C.
+* SU.PA is excluded, rightly: its 2.28x is a 19-month price change after
+  four flat prints, not a basis error.
+
+**The three numbers, each chosen a priori and pre-registered in step 4:**
+* 2x and 5x are CL-941's, simulated there.
+* 20 bars, the longest block: a listing month. MRVL's block is 3 bars.
+* 7 calendar days: a week covers weekends and exchange holidays. ICP's
+  listing gap was 4 days.
+
+**What B1C still cannot do:**
+* separate a real early collapse after a calm block of up to 20 days from a
+  basis error (source 1's bubble year);
+* find a junk stretch inside a wild early series (ARB, DASH and DOGE);
+* see a jump that is not 5x the moves before it (ADDYY, VET and WPM.TO, the
+  split-factor candidates);
+* settle SU.PA's 1990 flat prints. A gap at a series' start is a calendar
+  question, left for Hussain's review and not a row here.
+
+**Why not the others:**
+* B0 leaves MRVL's 3.88-fold fall in every comparator.
+* B2 invents prices on a guessed factor and fits MRVL only.
+* B3 cannot lift.
+
+**THE RECOMMENDATION (stated before the pre-registration; provisional until
+step 4): B1C, built as ONE rule with CL-941's O2R.**
+
+**THE EXCEPTION QUESTION (ledger note 0766b79b): it falls under NONE, so it
+is built provisionally,** for the same reasons as CL-941 step 3.
+* No Sharia record is read.
+* No live order or money path is touched: the creation loop's preparation
+  only. No pass, and no forward-pool strategy, stands on MRVL. A 2000 bar is
+  in no live lookback.
+* No ratified criterion is changed.
