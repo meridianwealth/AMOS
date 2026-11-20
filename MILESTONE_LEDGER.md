@@ -110404,9 +110404,11 @@ FILES. `tools/fold_clusters.py`, `adaptive_apex/governance/dispatcher.py`, `adap
 
 LEFTOVERS: nothing pages when a disagreement stands for days. It is printed at each dispatch and each close, and a nightly health question over the same reading would page it — `LIMIT — not built here: a new health question carries its own checklist, and amos-assistant decides whether it becomes a row`
 
-LEFTOVERS: the committed-register reader runs git without the scrubbed environment, so a git variable set by a hook makes the committed read fail. The readers then say UNVERIFIED and never read it as agreement — `LIMIT — named, not silent; the reader is CL-335's and is not this row's`
+LEFTOVERS: the committed-register reader runs git without the scrubbed environment, so a git variable set by a hook makes the committed read fail. The readers then say UNVERIFIED and never read it as agreement — ~~`LIMIT — named, not silent;~~ ~~the reader is CL-335's and is not this row's`~~ `LIMIT — named, not silent, and the reader is CL-335's, not this row's`
 
 LEFTOVERS: four other readers of the open rows (the done keys, the wave views, the assignments tool and the board view) still read the working copy alone — `LIMIT — they print and do not decide a hand or a close`
+
+*Dated note, 2026-11-20, same day (session A15) — the second LEFTOVERS line of addendum 1389 corrected in place.* Its tag carried a semicolon, and the hand-off check splits a LEFTOVERS line at a semicolon followed by a space, so it read the line as two untagged items (`tools/handoff_check.py F238-WC-HEAD-DISAGREE --no-tests`: "BAD L 2 untagged LEFTOVERS line(s)"). The tag's words are kept struck on the same line, in their order without the semicolon, and the same LIMIT follows them without one, so the item is read whole with its tag. Checked by re-running the same pre-check.
 
 
 ## Addendum 1390 — F242 / CL-902 (session A1, worktree wt-A1, 2026-11-20): a declared cycle in the register is NAMED, BUILT at 89ef7ccc; the order rule's other half RESEARCHED by the four steps and put to Hussain as R-CL902-2; CL-928 logged
