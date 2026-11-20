@@ -596,3 +596,29 @@ is evidence for or against (H).** Under R3 nothing about a check changes to
 suit a reading, and this is not that: the LINES stay exactly as written. The
 WORLD is amended, in section 11.2, by its own pre-registration, gate commit
 and run. Nothing here is re-thresholded.
+
+### 11.2 Step 4 amendment 1 — the world's clock, pre-registered before the gate changes
+
+**The ONE change: the clock.** Each day's US factor f, index difference and
+GBPUSD move are drawn as two independent pieces: before the London close
+(share φ of the variance and drift) and after it (share 1 − φ). Then:
+* `route_t = before_t + after_{t−1} + e_t − e_{t−1}`, in GBP;
+* the fund's synchronous fair value is `before_t + after_t`;
+* the members, both proxies and every line stay as in section 11.
+**φ = 0.5**, chosen a priori as before: at 16:30 London, New York is at
+11:30, two hours into a 6.5-hour session. The overnight gap and the opening
+hour carry a large share of daily variance, so "about half" is the a-priori
+reading; this is NOT measured. A **sensitivity run at φ = 0.3** is reported
+beside it. It decides nothing alone.
+
+**A new instrument, WORLD-MATCHES-STORES (added because 11.1's defect
+passed every instrument):**
+* plant: the 11.1 clock must read a mean route lag-1 autocorrelation above
+  +0.3;
+* twin: the amended clock at σ_r = 0 must read within ±0.05 of 0 (the
+  stores read −0.017);
+* a world that fails the twin prints no arm results.
+
+**Unchanged:** the seeds (7, 11, the run day); 200 worlds of 2,343 days; S1,
+S2 and S3 and every line in section 11; and the rule that S3 can go against
+(G), with what is withdrawn if it does.
