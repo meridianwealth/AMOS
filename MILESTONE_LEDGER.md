@@ -110074,3 +110074,69 @@ RULINGS: none yet. R-CL888-1 and R-CL888-2 are with amos-assistant for Hussain; 
 FILES. `research/R-CL888-sim-leg-scope.md`, `research/measure_cl888_sim_leg.py`, `scripts/mc_cl888_sim_leg_readers.py` (92ffe36a, fd0b8887, 83594ef7, abd9f3fa, 0a5e79bd, bf3f43bf, 533d8781); `MILESTONE_LEDGER.md` (this addendum). Tests: none run, a research note, a read-only script and a gate.
 
 LEFTOVERS: CL-888 is researched and not built — `RULING — R-CL888-1 and R-CL888-2 wait on Hussain`
+
+## Addendum 1385 — F237 / CL-891 BUILT at 9879c1c9 (session A10, worktree wt-A10, 2026-11-20): a close's time is stamped for check T and check G apart, and read back by a reader that never invents a figure. The record still cannot say which of T and G dominates: no stamped close has run G yet
+
+**The claim, with its file and quote.** Vault `05-build/open-items.md`, CL-891: *"A close's time is not split between check T (the tests) and check G (the gates): `handoff_check.verify` runs T (`checks["T"] = _check_tests(...)`) and then G (`check_gates(...)`, "G runs at --close only") inside one call, and the close's only stamps (CL-878, `tools/handoff_check.py` `phase`) bracket that whole call as "verify""*.
+
+**Routed (R4).** Step 1 (our own record) looked as if it answered half: every gate run prints *"gate scripts/mc_x.py: GREEN rc 0 in 452.1 s"*. It does not answer it, by measurement, and the claim SURVIVES every step. No disposition existed for CL-891.
+
+**Measured (derived from data; the live close queue record and its run outputs, read 2026-11-20; `research/measure_cl891_close_phases.py`; research/R-CL891-close-phase-split.md, Measured):**
+- 129 finished runs, 116 with an output file. G ran in 56, was skipped in 55 (another check had failed), and 5 carry no G line.
+- Over the 56, the per-gate "in N s" lines sum to 263.97 h against 224.11 h of wall time. As a share of each close's own wall time the sum is 1.55 at the median and 2.34 at the most. Gates run several at once, so their seconds cannot be added into G's time.
+- 10 runs carry CL-878's `verify` stamps. **None of them ran G**: each failed T first. Their `verify` (T and the cheap checks) ran 0.13 to 1.29 h, median 0.56 h.
+- 2 of those 10 ended inside red cause, at least 6.7 h each.
+
+**Gap (R3).** Missing: a record of when T and G each start and finish, with the long parts inside them, and a reader. In its absence a reader of G adds gate lines and over-reads it, a reader of T has nothing, and a close killed inside a phase is not told apart from a finished one.
+
+What the build does that the check does not require:
+- it stamps the parts inside each check (T's re-run of its reds at HEAD; G's head side, base side and attribution), because "G took 9 h" does not say what to shorten;
+- it ships the reader, since stamps nobody reads are CL-878's state again;
+- it keeps three readings apart (finished, ended inside, not stamped), so an old close reads "not read" and never 0;
+- it reads one entry per RUN, where `close_queue.fold` keeps a job's last run;
+- the writer and the reader share one line-maker, so they cannot drift.
+
+**Built:**
+- `adaptive_apex/governance/handoff_check.py`: `verify` takes `phase_f` and tells it "T started", "T finished", "G started", "G finished"; `_check_tests`, `check_gates` and `run_fold_gates` carry it for "T rerun at head", "G head", "G base" and "G attribution". A new `_phase` context manager. The module reads no clock (S8). A phase that raises is left started and unfinished.
+- `tools/handoff_check.py`: `phase` reads the clock at the edge and prints through `close_phases.stamp_line`; `--close` hands it to `verify`, and `--json` and a plain verify hand none.
+- `adaptive_apex/governance/close_phases.py` (new, pure): `read`, `split`, `total`, `runs`, `stamp_line`.
+- `tools/close_phases.py` (new): `py -3.14 tools/close_phases.py`, the record's closes by phase. Read-only.
+
+**Re-scored.** On the live record after the build the tool prints *"132 run(s) on the record; 13 with no output file to read; 0 stamp T apart from G (CL-891); 119 do not"* and *"which of them the hours went to is NOT READ"*. That is the true reading today. The stamps begin with the first close run on a commit carrying 9879c1c9, and a T against G line needs one close that passes T.
+
+**Research.** Graded in the note. Nothing is graded A, so nothing is decided on the literature:
+- OpenTelemetry Trace API (B): *"The `Span`'s start and end timestamps reflect the elapsed real time of the operation"*.
+- Gregg, Off-CPU (B): concurrent waits *"sum to be higher than the elapsed tracing time"*, which is our own 1.55.
+- Canopy, SOSP 2017 (B): a builder must *"handle incomplete model elements, e.g. blocks or edges missing end events"*.
+- Against: Curtsinger and Berger, Coz, SOSP 2015 (B): *"Code that runs for a long time is not necessarily a good choice for optimization"*. Not answered by this build. The reader says which phase is larger and claims no more.
+
+**Simulation.** None owed: no figure, threshold or policy moves, and no verdict reads a stamp (pinned by `test_twin_a_close_asked_for_no_phases_reads_the_same_verdict`).
+
+**Proof.** Plants on HEAD a7a32eca's bytes: 13 collected, 13 failed. After: 15 collected, 15 passed. Focused (test-select-4 direct, 36 files): 686 collected, 685 passed, 1 failed, `tests/test_cl573_close_gate_cost.py::test_a_narrowing_that_would_leave_nothing_reads_the_whole_range` on git's *"unable to write file .git/objects/27/6b10...: Permission denied"* in its own temp repository under 12 workers. Alone it passes (1 passed). ENV, not this change.
+
+RULINGS: none taken, none needed.
+- No number enters a decision path and no time budget is built.
+- R-CL592-3 (G is not run once another check failed) and R-CL607-1 (every selected gate runs) are untouched; the first is pinned again by `test_fail_fast_runs_no_g_and_stamps_none`.
+- Stamps use the UTC wall clock and not a monotonic one, chosen a priori: a stamp must compare with the queue's own started and finished rows, which another process writes.
+
+FILES. In the repo:
+- `adaptive_apex/governance/handoff_check.py` (`verify`, `_check_tests`, `check_gates`, `run_fold_gates`, new `_phase`)
+- `tools/handoff_check.py` (`phase`, `main`)
+- `adaptive_apex/governance/close_phases.py` (new)
+- `tools/close_phases.py` (new)
+- `tests/test_cl891_close_phase_split.py` (new)
+- `research/R-CL891-close-phase-split.md`
+- `research/measure_cl891_close_phases.py`
+- `MILESTONE_LEDGER.md` (this addendum)
+
+In the vault, `05-build/open-items.md`, the CL-891 Status cell.
+
+LEFTOVERS: no close has stamped G apart from T yet, so the row's question (which dominates) is unread until a close passes T on a commit carrying this build — `LIMIT — every close since CL-878 failed T first and R-CL592-3 then skips G`
+
+LEFTOVERS: a phase's seconds are elapsed time and do not separate a gate waiting for a slot from a gate running — `LIMIT — the stamp is taken by the close and the slot is held by another process`
+
+LEFTOVERS: nothing runs the reader nightly, so the split is read only when someone asks — `LIMIT — a nightly receipt is a new health question with its own four-part checklist and is not this row`
+
+LEFTOVERS: whether shortening the larger phase shortens a close is unmeasured, since a side's gates run several at once (Coz, graded B, argues a time share does not predict a saving) — `LIMIT — grade E in the note and owed by whichever row next shortens G`
+
+**Learn (step 23).** My first reading at R4 step 1 was that G was already timed by its gate lines and only T was missing. Adding those lines up against the close's own wall time refuted it before any code was written. The step was not skipped; the lesson is the one clause (c) names: a figure printed per child is not a measurement of the parent. Also: the test file's first docstring said each twin passed on HEAD, and none could, since the reader did not exist there. It was corrected before the commit.
