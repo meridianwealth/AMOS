@@ -3172,6 +3172,9 @@ CL_DISPOSITION: dict = {
     "902": FOLDED_DONE,
     "928": FOLDED_DONE,
     "933": FOLDED_DONE,
+    # F236 (2026-11-20, A6, ledger addendum 1401; vault 18b680fa): CL-888 a research note first committed after the
+    # build reads its simulation leg from one declared line, by path, at every landing (f8eee8ef); RULED 6d451fde
+    "888": FOLDED_DONE,
 }
 
 
