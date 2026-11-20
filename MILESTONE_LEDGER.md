@@ -111706,3 +111706,36 @@ FILES. `adaptive_apex/runtime/regime_events.py`, `tests/test_cl924_evt013_persis
 LEFTOVERS: none
 
 *Dated note, 2026-11-20 (session amos-assistant) — CL-837 RATIFIED.* CL-837 RATIFIED by Hussain, *"yes"*: R-CL837-1 option B as built, presented from research/R-CL837-1-live-leg-four-steps.md (ask_readiness READY: prereg 102d089c, results ed57429d, gate scripts/mc_r_cl837_1_live_leg.py): a builder's focused run includes the live-state nodes its focused set reaches, run in the sealed live lane on a snapshot, counted apart, each red labelled, nothing refused, --no-live naming what it declines. Presented with its limits: a red arriving through a file outside the focused set is missed (the nightly whole lane reads it), the label is a hint and not a verdict (K3 fails for B too), and the run-to-run flake rate E1 is owed.
+
+## Addendum 1413 — F254 / CL-937, R-CL895-1 option C BUILT as a PROVISIONAL at 363ca9e4: the data gate's a-priori turnover is counted in COMPLETED round trips (the flips table halved by one named conversion), one figure for the loop, the drill, the kk-queue and the first pass, and the record says it is measured on daily bars and NOT conservative intraday (session A14, worktree wt-A14, 2026-11-20)
+
+Session A14, worktree wt-A14. Cluster F254-DATA-GATE-TURNOVER-PRIOR, row CL-937. **PROVISIONAL.** Built under Hussain's direction of ledger note 0766b79b (*"the ones waiting on a ruling by me. they should get built on with provisional rulings using four step methods and then i will be looking at them once done"*), handed by amos-assistant to A14 on 2026-11-20 as "build C, all four parts". The claim was taken with `--provisional` on the READY note (claim at 301e4f20c, extended at ea659c3f9). R-CL895-1 is none of the three kinds that wait (Sharia, live money, ARCH-06 ratification). It is not RATIFIED and stays open for his review.
+
+**The ask's research.** `research/R-CL895-1-gate-turnover-prior.md`, READY on `tools/ask_readiness.py`. Step 1 490e0b24, step 2 9cb6a49e, step 3 f2c4206b, pre-registration b18f2e6e, gate alone c8e8dbe3 (`scripts/mc_cl895_1_gate_prior.py`), results 5cff2df2.
+
+**The gap (R3).** `data_gate.evaluate` holds a cell to a minimum of 30 COMPLETED trades (R-CL-22), and every caller handed it a prior counted in position FLIPS: the loop `min(TURNOVER.values())` (0.0024, `log_corridor`), the kk-queue `TURNOVER[family]`, the first pass `TRIPS_PER_BAR` (0.0176). A long-or-flat rule makes two flips per completed trip, so each estimate claimed about twice the trips the pilot would count (step 1 F4: 1.55x to 2.32x over F198's ten instruments). And `drill_real.TURNOVER_FLOOR` mirrored 0.0176 as *"min(TURNOVER.values()) — ts_momentum"*: the wrong family (the minimum has been `log_corridor`'s 0.0024 since 2026-09-01) and the wrong unit, from the day it landed (step 1 F1). The record said *"the most demanding family turnover prior, so can_test is the conservative reading across families"* of every bar size, and at 1h it is not (step 4 E1 FAILED, 3 of 10 instruments).
+
+**Built (363ca9e4).**
+- `adaptive_apex/research/data_gate.py`: `FLIPS_PER_COMPLETED_TRIP = 2.0` with its basis (derived from data, F198's cells, median 2.00 over 237 cells, exact for a long-or-flat rule); `completed_trips_prior(flips_per_bar)`, the ONE conversion; `turnover_basis(bar_size)`, which says the figure is in completed round trips, measured on daily bars, and at any bar size other than `1d` says it is NOT conservative (E1). A cell's reason now reads "estimated completed round trips (bars x a-priori turnover in completed round trips)"; the old text is struck in a comment.
+- `scripts/loop_background.py`: `GATE_TRIPS_PER_BAR = _completed_trips_prior(min(TURNOVER.values()))` (0.0012); `prepare_instrument` hands it to the gate and writes `turnover_basis` from `data_gate.turnover_basis(hunt_iv)`.
+- `scripts/loop_kk_queue.py`: the gate call hands `completed_trips_prior(TURNOVER[family])`.
+- `scripts/loop_first_pass.py`: `GATE_TRIPS_PER_BAR = completed_trips_prior(TRIPS_PER_BAR)` (0.0088); `TRIPS_PER_BAR` stays, marked as flips, for the legacy reader.
+- `adaptive_apex/health/drill_real.py`: the literal is struck; `turnover_floor()` reads `loop_background.GATE_TRIPS_PER_BAR` where it is computed.
+- `tests/test_cl937_gate_round_trip_prior.py` (new).
+
+**What it does that the check does not require.** The record at every intraday bar size now says that its can-test reading is not conservative and why, which no plant of the unit asked for; and the guard holds every family in `TURNOVER` to long-or-flat, so a reversing or scaling family added later fails before the halved figure under-states its trips (part 2 of section 3.2), with the three families a daily random walk never exercises declared by name rather than skipped silently.
+
+**What it moves.** No verdict (step 1 F3: `evaluate` sets ready on hard checks only, and no reader gates on cells). On daily records the cannot-test cells go from 2,990 to 2,991 of 2,991 (step 1, measured); each estimate halves. The drill's verdicts do not read cells (`real_gate` returns on hard checks and waivers).
+
+**Proof.**
+- Plants on the unfixed tree (ea659c3f): the new file, 10 collected, 7 failed (the seven plants), 3 passed (the twin, the guard, the guard's reversing plant).
+- After: 10 collected, 10 passed. With the gate, drill and F240 neighbours (`test_data_gate.py`, `test_data_gate_estimate_mode.py`, `test_f03_data_gate.py`, `test_health_drill_real.py`, `test_f240_pilot_unit_other_callers.py`): 109 collected, 109 passed.
+- Gate (step 4, unchanged): W1, W2 hold in every seed; P1 (the guard) and P2 fire as required; E1 FAILS, carried on the record as the intraday limit.
+
+**Known limit, carried.** A per-bar-size prior is a NEW measured table (the shape step 1 broke for A); it is not built and not asked. F5 (four families re-measure 1.6x to 1.8x their recorded flips: `rsi_reversion`, `stretch_reversion`, `breakout`, `seasonality`) does not bind the minimum and is not re-measured here. The near-constant cell reading (F2) is CL-949, its own cluster F258-DATA-GATE-CAN-TEST-CONSTANT at amos-assistant's word; its door lines wait on the CL-942 self-block.
+
+**Suite.** focused: 1958 collected, 1957 passed, 1 skipped (`tools/suite_time.py focused --run` over the six paths); live lane: 41 collected, 41 passed. The claim was released after the code commit, and A2 was told directly (its F03 claim waited on `prepare_instrument`).
+
+RULINGS: none yet. R-CL895-1 option C with its four parts is a PROVISIONAL, built under ledger 0766b79b's direction and with amos-assistant for Hussain's review; to reverse it, hand the gate `min(TURNOVER.values())` again in `prepare_instrument`, `TURNOVER[family]` and `TRIPS_PER_BAR` in the two scripts, and restore the two record texts (the fallback the note names, SQ with "flips" in the text, is the smaller reversal).
+
+FILES. `adaptive_apex/research/data_gate.py`, `adaptive_apex/health/drill_real.py`, `scripts/loop_background.py`, `scripts/loop_kk_queue.py`, `scripts/loop_first_pass.py`, `tests/test_cl937_gate_round_trip_prior.py` (363ca9e4); `research/R-CL895-1-gate-turnover-prior.md`, `research/measure_cl895_1_gate_prior.py`, `scripts/mc_cl895_1_gate_prior.py`, `artifacts/cl895_1_gate_prior/` (490e0b24 to 5cff2df2); `MILESTONE_LEDGER.md` (this addendum).
