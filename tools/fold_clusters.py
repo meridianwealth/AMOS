@@ -1545,7 +1545,7 @@ CLUSTERS = (
     Cluster(
         key="F119-S28-RELEASE-FLOW",
         mechanism="ARCH-06 section 28 v1.7 integration and release flow: the live-ready line and its promotion gate, the session-to-tree binding and the route refusals naming 28.F, the one worktree tool, and the nightly readers that detect what one account cannot prevent",
-        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737", "767", "836", "872", "883"),
+        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737", "767", "836", "883"),
         founded_on=("426", "427", "428", "429"),
         files=("adaptive_apex/governance/promotion.py", "tools/promote.py", "tools/release.py", "adaptive_apex/governance/session_binding.py", "tools/assignments.py", "tools/safe_commit.py", "tools/fold_claim.py", "adaptive_apex/governance/live_root.py", "adaptive_apex/governance/worktrees.py", "tools/worktree.py", "adaptive_apex/health/release_promotion.py"),
         tier=1,
@@ -2540,6 +2540,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/dispatcher.py", "tools/dispatch.py", "adaptive_apex/governance/clear_rule.py"),
         tier=2,
         note="logged 2026-11-20 by A3 on amos-assistant's hand, on Hussain's answer \"c\" to R-CL926-2 (ledger 500e50f1); four steps first, one ask, nothing built before he rules; F172-CLEAR-PER-CLUSTER is closed DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 is what a hand-off close costs and holds (the session it ties up, the gates it runs); this is what starts the next context after the close is submitted, which no close mechanism does; F160-LIVE-DISPATCHER: F160 chooses and records the next hand from the approved batch; this is who starts a fresh process to take that hand, which F160 leaves to Hussain's /clear by its ruled option (b), R-CL658-2; F167-RESEARCH-CARRY: F167 carries committed research to the next holder at a hand-over; this is whether a fresh context is started at all, not what it is shown once started.",
+    ),
+    Cluster(
+        key="F253-MOVED-REFUSAL-OUTSIDE-TURN",
+        mechanism="a worktree landing is refused MOVED when the working line moves during its plan; CL-874's landing turn (953d53cf) orders every route landing, so the row's residual is a mover from outside the route, and its close as FIXED by 953d53cf is asked of Hussain",
+        rows=("872",),
+        founded_on=("872",),
+        files=("adaptive_apex/governance/safe_commit.py", "tools/safe_commit.py"),
+        tier=2,
+        note="moved out of F119-S28-RELEASE-FLOW on 2026-11-20 by A10 at amos-assistant's word, so F119 can close while CL-872's close waits on Hussain (ledger addendum 1392, research/R-CL872-moved-refusal-under-the-turn.md); left unheld (pooled); nothing to build unless he rules otherwise DECLINED PROPOSALS at intake — F232-COMMIT-STARVATION: F232 built the turn that orders route landings; this row is the refusal measured before that turn existed, and its open question is only whether the turn closes it; F119-S28-RELEASE-FLOW: F119 is how a worktree session lands; its other rows are done, and this row waits on a ruling, not a build.",
     ),
 )
 
