@@ -2441,6 +2441,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: detect's persistence window compares with the previous call and
     # keeps no memory, so a one-bar change is refused once and never reported
     "CL-924": "K00:design",
+    # enforcement_gaps is a substring test: R-COV-1 passes as cited on
+    # R-COV-10..18
+    "CL-925": "K01",
     # no mechanism wakes a session idle with a known next step; a design, to
     # be ruled (who, interval, cost cap)
     "CL-926": "K00:design",
