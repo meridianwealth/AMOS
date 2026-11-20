@@ -1444,8 +1444,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f2f158f206a226dfd5f5e2fbfb8b0fca673bbc8f"~~   # its pin, struck 2026-11-20 by the F21 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F158 / CL-859 fold below; was: 2026-11-20 by the F21 / CL-865, CL-907 fold (A5, ledger addendum 1404; left since the pin f2f158f: CL-865, CL-907; arrived: CL-946, CL-947) MEASURED with tools/ratchet_pin.py at vault 7d4ae32
 #: ~~UNFOLDED_CL_VAULT = "7d4ae32285da6b4f134668ad1bd0041c275d57f8"~~   # its pin, struck 2026-11-20 by the F158 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-20 by the F158 / CL-859 fold (A10, ledger addendum 1398; left since the pin 7d4ae32: CL-859; arrived: CL-948) MEASURED with tools/ratchet_pin.py at vault fd53258
-UNFOLDED_CL_VAULT = "fd53258fa1268fe204e710b66453269ad379f1c8"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # struck 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold below; was: 2026-11-20 by the F158 / CL-859 fold (A10, ledger addendum 1398; left since the pin 7d4ae32: CL-859; arrived: CL-948) MEASURED with tools/ratchet_pin.py at vault fd53258
+#: ~~UNFOLDED_CL_VAULT = "fd53258fa1268fe204e710b66453269ad379f1c8"~~   # its pin, struck 2026-11-20 by the F20 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-20 by the F20 / CL-812, CL-824, CL-879, CL-896 fold (A8, ledger addenda 1343, 1380, 1409; left since the pin fd53258: CL-812, CL-824, CL-879, CL-896; arrived: CL-949, CL-950) MEASURED with tools/ratchet_pin.py at vault 911e2aa
+UNFOLDED_CL_VAULT = "911e2aa31726540052c65085e5ad608051effae8"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2805,6 +2807,10 @@ FOLDED_CL_IDS = frozenset({
     "865",    # FOLDED_DONE - the commit route's target decides its guards, an empty --repo refused (F21, 52442571, addendum 1404)
     "907",    # FOLDED_DONE - the import check carries what a module reads and names what it cannot see (F21, 52442571, addendum 1404)
     "859",    # FOLDED_DONE - the CL-655 gate's timing readings sit outside its I6 digest (F158, 442dc8eb, addendum 1398)
+    "812",    # FOLDED_DONE - aimed plants scored per question family; ARCH.append_only proven (F20, b9a8694d, addendum 1380)
+    "824",    # FOLDED_DONE - the interval receipt reads X24's ratified file (F20, a8ad1c76, addendum 1343)
+    "879",    # FOLDED_DONE - the plant power line counts TREND over the families it is owed to (F20, 7eb6d33d, addendum 1409)
+    "896",    # FOLDED_DONE - an estate copy carries the live append-only baseline (F20, ff02173d, addendum 1380)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

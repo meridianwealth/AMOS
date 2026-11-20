@@ -3188,6 +3188,14 @@ CL_DISPOSITION: dict = {
     # verdict I3, both wall-clock readings, sit outside the I6 digest and the suite asserts only deterministic facts
     # (442dc8eb); the paired-interval rule failed its pre-registered J3 and is not adopted, R-CL859-1 (P) in force
     "859": FOLDED_DONE,
+    # F20 (2026-11-20, A8, ledger addenda 1343, 1380 and 1409; vault badea31d, 9e45f1fb, 911e2aa3): CL-812 aimed
+    # plants scored per question family, ARCH.append_only PROVEN (b9a8694d, 7c82100d); CL-824 the interval receipt
+    # reads X24's ratified file (a8ad1c76); CL-879 the plant power line counts TREND over the families it is owed
+    # to (7eb6d33d); CL-896 an estate copy carries the live append-only baseline (ff02173d)
+    "812": FOLDED_DONE,
+    "824": FOLDED_DONE,
+    "879": FOLDED_DONE,
+    "896": FOLDED_DONE,
 }
 
 
