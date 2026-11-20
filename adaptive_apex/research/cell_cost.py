@@ -690,14 +690,18 @@ def _us_tiered_round_trip_bps(held: str, day: date, notional_usd: float,
 
 
 def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
-                 *, min_samples: int = MIN_QUOTE_SAMPLES):
+                 *, min_samples: int = MIN_QUOTE_SAMPLES, session_kw: Optional[dict] = None):
     """The held name's pooled regular-session quote summary over the
     derivation window `[day - DERIVE_WINDOW_DAYS, day)`, or None where the
     ledger is absent, holds no run for the name in the window, or holds
     fewer than `min_samples` counted samples. Delayed samples are read (the
     account has no US realtime entitlement, CL-286) by the same reader the
     registry's v2 rows stand on; realtime samples, if any ever land, are
-    pooled with them. Nothing dated on or after `day` is read."""
+    pooled with them. Nothing dated on or after `day` is read.
+
+    `session_kw` (F94 / CL-331): the reader's session for a NON-US venue
+    (`tz_name`, `session`, `delay_minutes`), from `non_us_quote_session`;
+    None keeps the US regular session, unchanged."""
     from datetime import timedelta
     from adaptive_apex.execution.spread_estimate import quote_rth_window_summary
     path = quote_ledger or QUOTE_LEDGER
@@ -720,7 +724,7 @@ def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
     lo = (day - timedelta(days=DERIVE_WINDOW_DAYS)).isoformat()
     hi = day.isoformat()
     counted = [q for q in (quote_rth_window_summary(rows, symbol=held, start=lo,
-                                                    end=hi, grade=g)
+                                                    end=hi, grade=g, **(session_kw or {}))
                            for g in ("D", "R")) if q.n > 0]
     if not counted:
         return None
@@ -1041,10 +1045,117 @@ def non_us_exchange(symbol: str) -> Optional[str]:
     return sfx if sfx in NON_US_EQUITY_TIERED else None
 
 
+#: F94 / CL-331 (R-F94-1, PROVISIONAL under ledger note 0766b79b; research note
+#: `research/R-F94-1-roll-print-bounce-four-steps.md`): IBKR's delayed data is
+#: *"10-15 minute delayed"* (IBKR TWS API documentation, "Delayed streaming
+#: data", grade B, IBKR sells the subscriptions). A delayed sample is shifted
+#: back the LONGER delay and the session's close is pulled in by the
+#: difference, so a sample is counted only where its quote's own time lies in
+#: the session under EITHER delay - the conservative reading of the vendor's
+#: own range, not a chosen number.
+IBKR_DELAY_RANGE_MINUTES = (10, 15)
+
+#: The quote session of a NON-US venue, by vendor suffix: where the account's
+#: delayed quotes for a name there are COUNTED. Deliberately NOT
+#: `bar_completeness.EQUITY_SUFFIX_VENUE`: that map decides a daily bar's
+#: completeness from the venue's closing-auction END, and `.CO` is withheld
+#: from it by CL-62's ruling (ledger note fe8a297e) until that end has a
+#: published upper bound; a quote is counted only inside CONTINUOUS trading,
+#: which needs no auction bound. So this map re-opens nothing.
+#:   * LSE: the registered `lse` calendar's own hours, read from
+#:     `runtime/session_calendar.build_default_session_calendar` (LSE's
+#:     published 08:00-16:30 Europe/London), never restated here.
+#:   * CO: DERIVED FROM DATA, grade D - no Nasdaq Copenhagen page could be
+#:     read on 2026-11-20 (every fetch timed out). The vendor's own 15-minute
+#:     bars for GMAB.CO and NOVO-B.CO, 2025-11-20..2026-11-20 in
+#:     Europe/Copenhagen time, open at 09:00-09:10 and close at 16:45-16:55 on
+#:     every day but one each; [09:10, 16:45) is the span inside every such
+#:     day. It carries no holiday list: a holiday quote is closed-market and
+#:     wider (the 274.4 bps indicative of 2026-09-27), so the gap errs toward
+#:     over-charging. A stated gap.
+NON_US_QUOTE_SESSIONS: Dict[str, tuple] = {
+    "LSE": ("calendar", "lse"),
+    "CO": ("Europe/Copenhagen", ((9, 10), (16, 45))),
+}
+
+
+def non_us_quote_session(symbol: str) -> Optional[dict]:
+    """The quote reader's keywords (`tz_name`, `session`, `delay_minutes`)
+    for a non-US name, or None where its venue has no quote session stated
+    (its quotes are then not read, as before F94)."""
+    sfx = str(symbol).rsplit(".", 1)[-1].upper() if "." in str(symbol) else ""
+    spec = NON_US_QUOTE_SESSIONS.get(sfx)
+    if spec is None:
+        return None
+    if spec[0] == "calendar":
+        from adaptive_apex.runtime.session_calendar import build_default_session_calendar
+        vc = build_default_session_calendar().for_venue(spec[1])
+        tz = vc.timezone
+        (o, c) = ((vc.open_time.hour, vc.open_time.minute),
+                  (vc.close_time.hour, vc.close_time.minute))
+    else:
+        tz, (o, c) = spec
+    lo_d, hi_d = IBKR_DELAY_RANGE_MINUTES
+    close_min = c[0] * 60 + c[1] - (hi_d - lo_d)
+    return {"tz_name": tz, "session": (tuple(o), (close_min // 60, close_min % 60)),
+            "delay_minutes": hi_d}
+
+
+def containment(symbol: str, day: date, cache_dir: Optional[str] = None) -> Optional[tuple]:
+    """(closes outside the session's official [low, high], closes read) for
+    the name's 15-minute series over the derivation window, against its own
+    daily ohlcv cache; None where either cache is absent. STATED on a
+    THIN_ROLL basis, never a decision (R-F94-1 step 3: no source bounds it):
+    vendor bars printing outside the exchange's official range are the
+    signature of per-bar error that Roll reads as a spread (CL-331)."""
+    import csv
+    from datetime import timedelta
+    from adaptive_apex.runtime.durable_replace import open_shared
+    p15, pd = _cache_file(symbol, "15m", cache_dir), _cache_file(symbol, "ohlcv", cache_dir)
+    if not (os.path.exists(p15) and os.path.exists(pd)):
+        return None
+    lo = (day - timedelta(days=DERIVE_WINDOW_DAYS)).isoformat()
+    hi = day.isoformat()
+    rng = {}
+    with open_shared(pd, "utf-8") as fh:
+        for r in csv.DictReader(fh):
+            d = str(r.get("date") or "")[:10]
+            if lo <= d < hi:
+                try:
+                    rng[d] = (float(r["low"]), float(r["high"]))
+                except (KeyError, TypeError, ValueError):
+                    continue
+    n = out = 0
+    with open_shared(p15, "utf-8") as fh:
+        for r in csv.DictReader(fh):
+            d = str(r.get("date") or "")[:10]
+            if d not in rng:
+                continue
+            try:
+                v = float(r["value"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            n += 1
+            if not (rng[d][0] <= v <= rng[d][1]):
+                out += 1
+    return (out, n) if n else None
+
+
+def _containment_note(symbol: str, day: date, cache_dir: Optional[str]) -> str:
+    c = containment(symbol, day, cache_dir)
+    if c is None:
+        return "; containment UNREAD (no daily ohlcv cache beside the 15m series)"
+    out, n = c
+    return (f"; containment STATED, deciding nothing (F94 / CL-331): {out} of {n} 15m "
+            f"closes ({100.0 * out / n:.1f}%) lie outside their session's official "
+            "[low, high] - per-bar vendor error reads as Roll spread")
+
+
 def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
                          share_price_local: Optional[float] = None,
                          notional_usd: float = CREATION_NOTIONAL_USD,
-                         cache_dir: Optional[str] = None) -> Optional[EquityDerivation]:
+                         cache_dir: Optional[str] = None,
+                         quote_ledger: Optional[str] = None) -> Optional[EquityDerivation]:
     """The interim for an UNREGISTERED non-US equity, on CL-224's footing - or
     None where the exchange is not in the fee table, or a per-share commission
     (Canada) has no price to read (the caller keeps the declared constant).
@@ -1072,7 +1183,17 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
         pre-registered rule on Canada's tiny per-share fee.
       * FEES_OR_CONSTANT otherwise: the larger of the fees and the old
         declared constant. The spread is UNMEASURED there (R4 (c)).
-    No quote record is read: the account's sampler covers no non-US name.
+    ~~No quote record is read: the account's sampler covers no non-US name.~~
+    *(F94 / CL-331, 2026-11-20, PROVISIONAL R-F94-1 under ledger note
+    0766b79b:)* QUOTE_P90 FIRST where the name's venue has a stated quote
+    session (`NON_US_QUOTE_SESSIONS`) and the account's quote record holds at
+    least `MIN_QUOTE_SAMPLES` in-session two-sided samples in the window: fees
+    + the registry's quote statistic, floored at the declared constant as
+    THIN_ROLL is. A witness of the quoted spread replaces Roll, which on a
+    vendor series carrying its own per-bar error reads that error as a spread
+    (GMAB.CO and NOVO-B.CO, research/R-F94-roll-print-bounce.md). With no such
+    record the rule is unchanged. A THIN_ROLL basis also STATES the series'
+    containment (`containment`), deciding nothing.
     No tick floor: no per-exchange tick table is held (a stated gap; the
     floor is still a bound, as a tick is non-negative).
     """
@@ -1128,6 +1249,23 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
                 + " - the conditional taxes are INCLUDED, the conservative direction; "
                 "source: " + f.source
                 + ("; VERIFY: grade-secondary" if f.verify else ""))
+    qkw = non_us_quote_session(symbol)
+    q = quote_record(symbol, day, quote_ledger, session_kw=qkw) if qkw is not None else None
+    if q is not None:
+        from adaptive_apex.execution.cost_registry import US_EQUITY_QUOTE_STATISTIC
+        stat = US_EQUITY_QUOTE_STATISTIC
+        point = float(q.statistic(stat))
+        rt = max(fees + point, float(equity_rt) * 1e4)
+        return EquityDerivation(
+            rt / 1e4, floor_bps / 1e4, f"QUOTE_{stat.upper()}",
+            head + f"QUOTE RECORD (F94 / CL-331, provisional R-F94-1): the account's "
+            f"own IBKR {q.grade} quotes in the venue's continuous session, {q.n} samples "
+            f"pooled over {q.run_on}, min {q.min_bps:.2f} / median {q.median_bps:.2f} / "
+            f"p90 {q.p90_bps:.2f} / max {q.max_bps:.2f} bps; charged at the registry's "
+            f"statistic {stat} = {point:.2f} bps, replacing Roll: fees + spread = "
+            f"{fees + point:.2f} bps, floored at the declared constant "
+            f"{float(equity_rt) * 1e4:.2f} = {rt:.2f} bps; " + fee_note + "; " + q.basis,
+            symbol, float(px or 0.0), point, None, q.n)
     if len(closes) >= MIN_15M_CLOSES:
         from adaptive_apex.execution.spread_estimate import roll_identification
         ident = roll_identification(closes)
@@ -1150,6 +1288,7 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
                 f"gate rejected design 1 on Canada) = {rt:.2f} bps"
                 + ("; the estimator measured its se NOT to cover its dispersion here, "
                    "so the 99% is nominal" if ident.se_covers is False else "")
+                + _containment_note(symbol, day, cache_dir)
                 + "; " + fee_note, symbol, float(px or 0.0), roll, None)
     old = float(equity_rt) * 1e4
     rt = max(fees, old)

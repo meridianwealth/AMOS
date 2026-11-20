@@ -479,3 +479,17 @@ conservative charge until a witness exists and builds the witness path, which
 costs nothing if IBKR serves the delayed Copenhagen quote free (unmeasured:
 the gateway was down) and needs only the entitlement (A, Hussain's money)
 if it does not.
+
+*Dated addition, 2026-11-20 (session A12, the provisional build; not a step, no option or criterion moves):*
+building G found a settled ruling that step 3's form of G would have re-opened. Step 3 said "Copenhagen
+added as a venue with its regular-session calendar"; `bar_completeness.EQUITY_SUFFIX_VENUE` carries `.CO`
+WITHHELD by CL-62's ruling (ledger note fe8a297e: *".SW, .AS, .PA, .CO and .XETRA keep addendum 768's
+withhold until each publishes an upper bound"*), because a daily bar's completeness needs the closing
+auction's random END. A quote needs no auction bound: it is counted only in CONTINUOUS trading. So the build
+reads the quote session from its own map, `cell_cost.NON_US_QUOTE_SESSIONS`, and maps nothing in
+`bar_completeness` (pinned: `venue_for("GMAB.CO")` stays None). Copenhagen's continuous session could not be
+sourced (every Nasdaq page timed out on 2026-11-20) and is DERIVED FROM DATA: the vendor's own 15-minute bars
+for both names, 2025-11-20..2026-11-20 in Europe/Copenhagen time, open 09:00-09:10 and close 16:45-16:55 on
+every day but one each, so [09:10, 16:45) lies inside every such day. LSE's is read from the registered `lse`
+calendar. The step-7 break item this would have failed is "a settled ruling it re-opens"; the step of the
+four that missed it is step 3 (refining G did not read the venue map's own history).
