@@ -2521,6 +2521,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a worktree-sourced copy's private clone takes the main checkout's HEAD,
     # not the worktree's
     "CL-950": "K05",
+    # a started promotion attempt killed by a restart is neither resolved nor
+    # accounted for (no act row, receipt says no attempt)
+    "CL-953": "K15",
     # a derived reading printed at session start computed once and never
     # recomputed from the register
     "CL-952": "K05",
@@ -2531,6 +2534,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a live sender's journal writer stubbed in every test, so the real append
     # path was never called before a live run (F206, 536447d0)
     "CL-954": "K03",
+    # a gate's refusal (no verdict) and the release gate's reading (RED)
+    # disagree on what an rc-2 exit means
+    "CL-956": "K05",
+    # the gate's planted 'undetermined' symbol and the registry's venue map
+    # disagree after CL-62
+    "CL-957": "K05",
+    # the same gate reds recorded promotion after promotion and escalated by
+    # nothing
+    "CL-958": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
