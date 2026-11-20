@@ -349,3 +349,61 @@ unbuilt options (A2, A5, B2, B5, C2, C6, C7) as thin wrappers stated in the gate
 
 Criteria are POOLED over all worlds of a policy (fixed here, before any prediction is written), and are counts of a
 forbidden event: any non-zero count where zero is required, or zero where a plant must be above zero, fails.
+
+## 5. Step 4a — pre-registration (committed before the gate script exists)
+
+**Four-step: step 4 of 4**
+
+Gate: `scripts/mc_cl911_897_redo.py`, written AFTER this commit and committed ALONE before any scored run. No
+world of it has been drawn. It reuses the world of the first gate `scripts/mc_cl911_897_pool_and_holds.py`
+(its docstring, da081ba3 and bd4ea649: 6 to 14 batch clusters, 2 to 5 sessions, one ALONE with p 1/3, 30 steps
+three to a day, scratch boards through the shipped writers), and adds what that world lacked, which is why it could
+not see C1's break: a ROW once joined is BUILT (closed in a simulated register) by a later act, and a hand may be
+TYPED by a route other than the dispatcher.
+
+**Acts and weights** (all E, chosen a priori, none fitted; the stores give the shape only): submit 0.38, finish
+0.10, row (a row joins an open hand) 0.12, build (one open joined row closes in the register) 0.10, rule 0.06,
+pool 0.10, unpool 0.06, typed (a hand attempt of a drawn unfinished cluster by a typed route) 0.08. A typed
+route is drawn: the assistant 0.5, Hussain's terminal 0.3, a non-session process 0.2.
+
+**Policies**, each run on the same drawn script:
+
+- R-CL911-1. **A1** the shipped `assignments.pool` / `pool_refusal`: at every pool act it is also called with a
+  session as actor and with the assistant but no ruling reference. **A5** a thin wrapper: a session's pooling is
+  admitted when it cites a ruling. **A2** the regex `POOLED by|back to the pool` applied to the live board's real
+  release texts (read-only through `live_root`; absent, the leg is UNMEASURED and the gate exits 2), the truth
+  being the board's `pooled` events: a pooling is a release of a cluster that carries a standing `pooled` event.
+- R-CL911-2. **B1** the shipped `assignments.hand` on a board carrying the `pooled` events, for every route.
+  **B2** a wrapper: only the dispatcher's pick skips a pooled cluster; a typed hand is written. **B5** a wrapper:
+  a typed hand with no observed session (his terminal or a non-session process) of a pooled cluster ends the
+  pooling and is written.
+- R-CL897-1. **C1** the shipped `dispatcher.start_lines` with the close queue. **C7** a wrapper over C1's lines: a
+  YOUR NEXT CLUSTER line printed for a submitted hand whose named rows are ALL closed in the register goes to the
+  closing line. **C6** a wrapper: every submitted hand goes to the closing line. (C7 is a wrapper because it is not
+  built; the build under CL-952 must pass the same criteria through the shipped path.)
+
+**Criteria**, POOLED over all worlds of a policy, as fixed in step 3 (4.3); each is a count of a forbidden event:
+
+- **P1** A1 admits 0 poolings written by a session and 0 with no ruling reference, and refuses 0 written by the
+  assistant with a reference and a quote. Plant: A5 admits > 0 session poolings.
+- **P2** A2 on the real texts misreads > 0 (a pooling missed or a give-back read as a pooling). If it misreads 0,
+  R-CL911-1's case against A2 is overturned.
+- **Q1** B1 writes 0 hands of a pooled cluster, over all routes, with > 0 attempts refused. Plant: B2 writes > 0.
+- **Q2** B5 ends > 0 poolings by a non-session process with no ruling reference (its break, shown); B1 ends 0.
+- **Q3** reported, not a criterion: the number of free-session picks that hand nothing while a pooling stands (B1's
+  stall), against the same count with no pooling.
+- **K1** C7 prints 0 YOUR NEXT CLUSTER lines for a submitted hand whose named rows are all closed. Plant: C1 > 0.
+  If C1 is 0, the step-1 break was a reading of today's board, not of the mechanism, and R-CL897-1 stands as built.
+- **K2** C7 leaves 0 open joined rows off every YOUR NEXT CLUSTER line. Plant: C6 > 0.
+- **K3** in every reading where every row joined after a submit is open, C7's lines equal C1's: 0 differences, > 0
+  readings compared.
+- **K4** under C7 every OPEN dispatched hand is on a YOUR NEXT CLUSTER line or the closing line: 0 missing.
+- **K5** the policies call the shipped functions (`assignments.hand`, `assignments.pool`, `pool_refusal`,
+  `dispatcher.pick_next`, `dispatcher.start_lines`).
+
+**Seeds:** fixed 20261121 + range(20), 25 worlds each; one fresh seed per run, drawn and printed by the run, both
+reported. **Materiality:** any non-zero count where zero is required, a zero where a plant must be above zero, or
+a zero compared count, is a failure; there is no tolerance, because each count is an event the mechanism exists to
+forbid. **Scenarios the research covered that the gate must not miss:** a re-add after a removal (Q1), an explicit
+end that works and one that is uncited (Q2, and the first gate's I4), a bounded against an unbounded wait (Q3,
+reported), and a derived view read after its base changed (K1, K3).
