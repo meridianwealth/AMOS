@@ -2406,6 +2406,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_f10_cost_input I8: the plant and the invariant read live T2 refusals,
     # silent and vacuous when the store has none
     "CL-913": "K01",
+    # the ladder's promotion and repair step has no caller, so no suite can
+    # earn RED or leave quarantine (found breaking R-CL114-1)
+    "CL-914": "K03",
     # K00:design: a shared temporary folder of the test runner, no benchmark
     # planter class names it
     "CL-915": "K00:design",

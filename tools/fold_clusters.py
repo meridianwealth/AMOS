@@ -2461,6 +2461,15 @@ CLUSTERS = (
         note="logged by A13 on 2026-11-20 at amos-assistant's word, found while building F241; pooled DECLINED PROPOSALS at intake — F139-SUITE-TIME-ONE-RUNNER: F139 is repeated proving work and what it costs; this is a temporary folder shared between sessions, whatever the run costs; F140-CLOSE-COST: F140 is what a close costs and holds; this is the builder's own run ending in a traceback, outside any close; F234-LIVE-LANE-UNCHECKED: F234 is which lane a test runs in; this is where a run keeps its temporary files, the same in either lane.",
     ),
     Cluster(
+        key="F245-AUTHORITY-LADDER-NEVER-STEPS",
+        mechanism="the authority ladder's one promotion and repair step, SuiteRecord.step_at_boundary, is called by no nightly, loop or tool, so no health suite can earn RED or leave quarantine and the freeze board is inert with no until; what a boundary is for a nightly suite is not ruled",
+        rows=("914",),
+        founded_on=("914",),
+        files=("adaptive_apex/health/authority.py", "scripts/run_health_checker.py"),
+        tier=2,
+        note="moved out of F20 on 2026-11-20 under the standing split rule at amos-assistant's word, so the ruling-gated row does not hold A8's F20 close; held by A14, research only until ruled; found breaking R-CL114-1 (research/R-CL114-freeze-board-unread.md, step 1.0)",
+    ),
+    Cluster(
         key="F246-RULED-BEHAVIOUR-UNPLANTED",
         mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
         rows=("920",),
