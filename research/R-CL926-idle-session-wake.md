@@ -7,7 +7,7 @@ a wake for a session that ended a turn with its next step known and nobody
 prompting it. **Nothing is built before he rules.** One ask goes to the
 assistant at the end.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **The gap (R3).** Nothing in the estate wakes a session between messages. A
 session ends its turn and stays ended until Hussain, the assistant or a peer
@@ -755,3 +755,99 @@ What a session does when woken with nothing new is not on any record we hold.
   his (its section 8). It is a programme, not a wake.
 - *What they are worth:* 442 hours in 6.69 days, 243 of them at night. That
   is 2.4 times everything (W2) could take back.
+
+## Step 3b — the recommendation, stated before any pre-registration (2026-11-20)
+
+**Two answers, because step 1 found two problems.**
+
+### Step 3b.1 For the row as written (layer 2): (W1) + (W2) + (W4), with (W3) for claims only
+
+1. **(W1) Every session declares its state when a turn ends,** one of
+   RUNNABLE, WAITING on Hussain (with the id), WAITING on an event (named),
+   WAITING to be cleared, DONE. The Stop hook refuses a turn that ends
+   undeclared.
+2. **(W2) A session that declares RUNNABLE is sent back to work at once by its
+   own Stop hook, at most twice in a row.** K = 2 is chosen a priori: one
+   re-prompt forgives one stop made by mistake, and a second stop after it is
+   a loop, which is named to the assistant and not paid for a third time.
+3. **(W4) A slow timer wakes the assistant every 4 hours** to read the declared
+   states. It messages only a session that is RUNNABLE and idle, or whose
+   named event has happened. It never messages a session waiting on Hussain
+   or on a clear. N = 4 hours is chosen a priori, from step 1.4's table: it
+   keeps about three quarters of what an hourly timer could take back (109 of
+   145 NEXT hours) on a quarter of the wakes.
+4. **(W3) only where the emitter needs no model:** a claim's release tells the
+   sessions the claims board records as waiting on it. The other three events
+   already reach the assistant.
+
+**The reasons, each from a step above.**
+
+- No option works without (W1): the board is right about the kind of idle for
+  17% of the hours it flags (step 1.2, break a1).
+- (W2) is the cheapest wake there is, about USD 0.20 against about USD 2.4,
+  because it acts while the cache is warm (step 2.2). It is aimed at exactly
+  the idle the row names.
+- (W4) is there because events are missed and declarations go stale (steps 2.3
+  and 1b.1). The literature keeps a slow timer behind its events and offers no
+  interval, so ours is a stated choice and step 4 must be able to fail it.
+- (W3) beyond claims would build emitters for events that already have a
+  relay; its whole ceiling is 119 hours in 6.69 days (step 1b.3).
+
+**What it costs, with the basis of each figure.**
+
+- (W4): 6 assistant wakes a day, about USD 13 a day at USD 2.1 a wake (A10's
+  figure: seven turns, a cached list-price table, per-token billing assumed;
+  step 2.2).
+- (W2): about USD 0.20 a re-prompt (measured here on 22,874 calls, the same
+  price table). At 74 NEXT episodes in 6.69 days and at most 2 re-prompts
+  each, at most about USD 4.4 a day.
+- A message from (W4) to a session idle for hours costs that session's cold
+  wake, about USD 2.4.
+
+**What it changes in CL-692's ruling, exactly.** One thing. That ruling names
+two causes that may wake the assistant: finished closes and refusals. This
+adds a third, a timer, 6 times a day. Nothing else moves: the clear rule, its
+switch, submits going to his phone, and the standing rule that the assistant's
+context is cleared regularly all stand, and that last one lowers this timer's
+price as it lowers every wake's.
+
+**What is his to rule.** Who is woken (the assistant by timer; a session only
+by its own hook or by a message); the interval (4 hours recommended); and the
+cost cap (recommended: a daily ceiling on timer wakes and re-prompts, in
+dollars, that he names; this note proposes none of its own).
+
+**Why not the others.** (a) as handed is wrong five times in six without (W1).
+(b) on a timer pays about USD 86 a day to keep fifteen caches warm (step 2.4).
+(c) alone has no way back from a missed event. (d) fails the coordinator
+block's own guard.
+
+### Step 3b.2 For the larger problem (layer 1): put the measurement to him, and build nothing
+
+**Recommended: show Hussain that the launcher's own trigger is met, as a
+separate decision.** `research/R-HANDSOFF-LAUNCHER.md` section 7 said: measure
+for a week; *"If overnight or long-absence idle is material, build variant A
+first"*. Measured: 442 session-hours in 6.69 days waiting to be cleared, 243 of
+them between 23:00Z and 10:00Z. That is 31% of all idle and 2.4 times what
+(W2) could take back.
+
+This note does NOT recommend between (L0), (L1) and (L2). (L1) is one sentence
+of ruling and re-opens why CL-692 was wanted. (L2) is a programme with six
+decisions of his own. Either is his, and neither is this row's build. What this
+note owes is that the number reaches him and is not buried under a wake that
+cannot touch it.
+
+### Step 3b.3 What step 4 will test, so the recommendation can fail
+
+Pre-registered in the next commit, before any code:
+
+- that with true declarations the recommended set wakes no session that waits
+  on Hussain or on a clear;
+- that it takes back more of the reachable idle than a timer alone, for fewer
+  dollars, on every seed;
+- how wrong declarations may be before it stops being worth it: the
+  misdeclaration rate at which its spend per hour taken back passes a timer's;
+- that on the live episodes of step 1, read with their own kinds as the
+  declaration, the policy's hours and dollars reproduce exactly, twice.
+
+If the recommended set wakes a blocked session under true declarations, or
+loses to a timer alone, the recommendation falls back to (W1) + (W4).
