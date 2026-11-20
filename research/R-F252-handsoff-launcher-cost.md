@@ -23,8 +23,6 @@ A15's message of 2026-11-20 with its hook probes on Claude Code 2.1.329 (scripts
 His authority: which clusters may run (the approved batch, R-CL658-1), every ruling, and every adoption
 of live code (F109). Any option that cannot keep all three fails, whatever it saves.
 
-**Four-step: step 1 of 4**
-
 ## 1. Step 1 — each option broken alone, on our own records (2026-11-20)
 
 ### 1.1 What was measured, and how
@@ -193,3 +191,78 @@ overnight, and he types about 21 clears a day. CL-692 stands. Nothing is spent.
 5. Step 2 must read, in full: the CLI's background-session documentation; the hooks reference on Stop
    and SessionStart; and what the literature says about unattended job launchers (supervisors, batch
    schedulers) and about who may start work.
+
+## 2. Step 2 — research at each break, graded, quoted from full text (2026-11-20)
+
+**Four-step: step 2 of 4**
+
+**How it was read.** Two research legs of this session read the vendor's pages and the outside literature
+on 2026-11-20 by a fetch tool. A third, separate read then checked the eight vendor sentences this step
+leans on against the raw page text: six were found word for word, two were NOT (the Stop hook's
+continuation cap and the agent-view supervisor's idle stop); those two are marked NOT USED below and
+nothing leans on them. Grades: A peer-reviewed; B practitioner or vendor text by someone selling
+something (named); C anecdote; E ours to measure; "spec" a maintainer describing its own tool, which
+measures nothing. Our own measurements (step 1 and A15's probes) are marked D.
+
+### 2.1 Break A1/A2 (the namesake, the old process): can anything end an interactive session or start a new context?
+
+| Grade | Source (URL, heading) | Verbatim | What it settles |
+|---|---|---|---|
+| B (Anthropic, sells Claude Code) | code.claude.com/docs/en/agent-view.md, monitor sessions | "Interactive sessions you have open in other terminals don't appear until you background them." | Agent view manages background sessions; an interactive one must first be backgrounded |
+| B | code.claude.com/docs/en/cross-session-messaging.md, how a session treats an incoming message | "Commands don't run: a command in the message's text, such as `/compact`, arrives as plain text. Claude Code never executes it." | No peer, assistant or launcher can make a session `/clear` or `/exit` by message |
+| B | the same page | "It can't approve anything: a message from another session never counts as your consent, so it can't answer a pending permission prompt on your behalf." | A launcher cannot answer a session's prompts by message either |
+| B | code.claude.com/docs/en/hooks.md, command hook fields, `asyncRewake` | "If `true`, runs in the background and wakes Claude on exit code 2." | A hook can wake its own session; nothing on the page lets a hook end, clear or restart it (searched by the leg, silent) |
+| D | A15's probes, 2026-11-20, Claude Code 2.1.329 (message to A3; scripts `wt-A15/research/cl926_hook_probes/`, not yet committed) | a Stop hook's `{"decision":"block"}` re-prompted a `-p` session three times in a row; an `asyncRewake` Stop hook woke an idle stream-json session about 10 s after its turn ended | Re-prompting and waking are real here; neither resets the context |
+| D | `claude agents --json`, run on this machine 2026-11-20 | 17 rows, every one `"kind": "interactive"` | On this version the JSON list DOES show interactive sessions; none of ours is background |
+| NOT USED | hooks.md, the Stop hook's continuation cap ("eight times in a row") | wording not found in the raw text by the checking read | A15 saw three blocks in a row with no cap reached; any cap we need is ours |
+
+**What it settles for A, C and K.** The docs confirm step 1's break: no command, message or hook ends an
+interactive session or clears its context; only Hussain's typed `/clear` or `/exit` does, or the
+session's window closing. So a launcher that opens a new A<k> beside a live interactive A<k> makes a
+namesake that CL-656 refuses, and nothing documented closes the old one cleanly.
+
+### 2.2 Break G (background sessions): what the vendor documents
+
+| Grade | Source | Verbatim | What it settles |
+|---|---|---|---|
+| B | agent-view.md, dispatch an agent from agent view | "Skills, your own commands, and prompt-expanding built-ins such as `/init` are sent to a new background session as its first prompt." | A skill can be a background session's first prompt, as documented from agent view. **Silent** on `claude --bg "/build-method"` typed in a shell (the leg searched); E until tried |
+| B | agent-view.md, manage sessions from the shell, `claude rm` | "Remove a session from the list, along with a worktree Claude created for it when that's safe to delete." | `rm` deletes worktrees Claude created. Ours are made by `tools/worktree.py`; whether `rm` would touch one it did not create is not said. Under 28.F a launcher never calls it |
+| B | `claude --help`, 2.1.329, read on this machine | "`--bg, --background` Start the session in the background and return immediately. Prints the id that `claude attach`, `logs`, `stop` and `rm` take" | The launcher gets an id back, and `stop` exists for what it starts |
+| NOT USED | agent-view.md, the supervisor stopping an unattached idle session after "about an hour" | not found verbatim by the checking read | If true, an idle background session costs no process; not leaned on |
+
+The leg also reported, from the same pages and not re-checked word for word, that `claude agents --json`
+carries a `waitingFor` field (a permission prompt shows as waiting) and that answering a prompt needs
+`claude attach`. These shape G (a prompt is visible but waits for him) and are E until seen on this
+machine.
+
+### 2.3 Breaks B and K1 to K3 (bounds, triggers, unattended running): what supervisors and schedulers do
+
+| Grade | Source | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| spec (Ericsson / the OTP team, maintainers of their own tool) | Erlang/OTP Design Principles, "Supervisor Behaviour", erlang.org/doc/system/sup_princ.html | "The supervisors have a built-in mechanism to limit the number of restarts which can occur in a given time interval." | Any launcher that relaunches needs a restart limit per interval. Their crash loops last seconds; ours are runs of hours |
+| spec (systemd maintainers) | systemd.unit(5), `StartLimitBurst=` | "Units which are started more than burst times within an interval time span are not permitted to start any more." | The same bound, stated as a refusal to start. Transfers as: a session relaunched more than N times in a window is not relaunched, and he is told |
+| spec (HTCondor team) | HTCondor manual, "Automatic job management" | "Often, using a periodic_hold with a paired periodic_release is a good way to restart a stuck job." | A stuck unattended job is put on HOLD, a state a person reads in the morning. This is the night-only launcher's shape: start, and park what fails |
+| spec (SchedMD) | Slurm `sbatch` man page, `--time` | "Set a limit on the total run time of the job allocation." | A wall-clock cap per job. An interactive Claude session has no such flag (`--max-budget-usd` and `--max-turns` are "print mode only", `claude --help`) |
+| B (Anthropic, sells Claude) | "Building effective agents", anthropic.com/engineering/building-effective-agents | "stopping conditions (such as a maximum number of iterations) to maintain control"; "Agents can then pause for human feedback at checkpoints or when encountering blockers." | The vendor's own advice: bounds and checkpoints. No measurement |
+| B (METR, a non-profit evaluator; self-published, not replicated) | Kwa, West et al., "Measuring AI Ability to Complete Long Software Tasks", arXiv 2503.14499v3 | "models' 80% time horizons are 4-6x shorter" | Unattended reliability falls well short of the 50% horizon; our builds run 1 to 10 hours a context (step 1). Benchmark tasks, not our work |
+
+### 2.4 The source that argues the other way: keep the start decision with the human
+
+| Grade | Source | Verbatim | What it says against a launcher |
+|---|---|---|---|
+| A (peer-reviewed, IEEE SMC-A; a framework, no measured figure) | Parasuraman, Sheridan and Wickens (2000), "A model for types and levels of human interaction with automation", IEEE Trans. SMC-A 30(3):286-297. Full text read through an unofficial copy (slideshare.net/slideshow/psw-67316430), the publisher's page being paywalled | "the recommendation that decision automation should not exceed a moderate level for high-risk situations" (section IV.C); "At a higher level 6, the system gives the human only a limited time for a veto before carrying out the decision choice." | The DECISION to start work should stay low on the scale where the risk is high. What transfers: a launcher automates the ACTION of starting a hand he has already approved (the batch, R-CL658-1), not the decision; the caution then falls on who approves the batch and whether he keeps a veto, which a batch-only launcher keeps |
+| NOT USED (scan and second-hand only; no machine-readable full text) | Bainbridge (1983), "Ironies of automation", Automatica 19(6):775-779 | — | Read only through a blog summary; left out under the four-step rule |
+
+### 2.5 What step 2 changes against step 1
+
+1. **A and C are confirmed broken on the namesake.** Nothing documented ends an interactive session or
+   clears its context except his typed act, and a message cannot carry `/clear` (2.1).
+2. **G is the only variant whose stop is documented** (`claude stop`), and a skill as the first prompt
+   of a background session is documented from agent view; from a shell it is unproven (E).
+3. **Every launcher needs three bounds the sources agree on:** a restart limit per interval (OTP,
+   systemd), a hold-for-morning state for what fails (HTCondor), and a run cap per hand (Slurm). An
+   interactive or background Claude session has no run or spend cap of its own (print mode only).
+4. **The authority question has a peer-reviewed answer:** automate the action, not the decision, and
+   keep his veto (Parasuraman et al.). The approved batch already is that decision.
+5. **What no source settles:** how often a fresh session started without him goes wrong. That is E, and
+   step 4 can only bound it, not measure it.
