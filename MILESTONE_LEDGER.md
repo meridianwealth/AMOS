@@ -112113,3 +112113,42 @@ records, new), `artifacts/fix_blast/cl942_2026-11-20.json` (new), `MILESTONE_LED
 
 LEFTOVERS: a record claim is not narrowed to the blocking row's own lines, so a holder may edit another cluster's line in CLUSTERS — `LIMIT — the commit route compares names, not lines (research/R-CL942, pre-mortem)`
 LEFTOVERS: a fourth write by the door would need adding to DOOR_UNITS — `LIMIT — the pin test covers the two paths log_fault.py names today`
+
+## Addendum 1421 — F206 / CL-803, R-CL803-1 DONE as ruled (ledger note ec880505): the four post-only fact orders ran on the live Kraken account (run P803A, 2026-11-20 16:10-16:22Z), and THIS ACCOUNT IS CHARGED MAKER, 40.0 bps, on a post-only fill; the three silent venue facts are read; 5 orders, nothing stranded; the first run crashed before any order on a stubbed-test defect, CL-954, fixed at 49cafcb6 (session A7, worktree wt-A7, 2026-11-20)
+
+**What ran.** Hussain RULED R-CL803-1, *"okay do it"* (ledger note ec880505). The live arm `scripts/postonly_probe_live.py` was built at 536447d0. My session's permission check refused the live run, so it went to Hussain as his own typed command, through amos-assistant (addendum 1134).
+
+**His first run crashed at the journal's first row, before any request to the venue.**
+- `FileJournal.append` passed a row ending in a newline to `locked_append.append_line`, which refuses one: *"one call appends one row; a line with a newline in it would be two"*.
+- The tests at 536447d0 used a stub journal. Logged through the door as CL-954 (K03, F206; vault 2b825db4; door lines f47e980c).
+- Fixed at 49cafcb6. Two tests now run the REAL journal (a run, and a restart that reads it back): RED at 536447d0 (2 failed, 10 passed), and 29 collected, 29 passed with the F105 census.
+- No journal row was written, so the same run id was a fresh run.
+
+**The re-run, P803A** (read from the run's journal under the live root, 132 rows, ending `"stop_reason": "all four acts done"`, `"stranded": false`, `"held": 0.0`):
+
+| Act | Kraken order | Request | The venue's answer |
+|---|---|---|---|
+| 1 expire | OG6AW2-EPSH5-44JF3F | BUY 0.00015447 at 43,033.8, post-only, GTD 300 s | accepted; status `expired`, no reason, at 300 s. **GTD combines with post.** |
+| 2 cancel | O76XB3-J6OH2-R522WE | BUY 0.00015365 at 43,251.5, post-only, GTC | rested 300 s; the cancel answered, then status `canceled`, reason `User requested` |
+| 3 match | OZNDE7-6TN7T-5RJ6BY | BUY 0.00015451 at the ask 45,304.0, post-only | **accepted by AddOrder, then cancelled by the venue**, reason `Post only order`, read at the first poll (15 s); not refused at submit |
+| 4 touch | OL36XU-DD6IS-FEG6ZU | BUY 0.0001547 at the bid 45,244.8, post-only, GTD 300 s | **filled** after 76 s at 45,244.7; cost GBP 6.99937, fee GBP 0.028 = **40.0 bps** |
+| unwind | OAOC7T-H5QQ6-4DE2NR | SELL 0.0001547 at the ask 45,237.0, post-only | filled within 30 s at 45,236.9; cost GBP 6.99816, fee GBP 0.028 = **40.0 bps** |
+
+**The answer the probe existed for.** A post-only fill on this account is charged 40.0 bps: the maker figure of rung 1 in `adaptive_apex/execution/cost_registry.py`, not its 80 bps taker. That is measured on two fills (grade D, our own measurement), at one size (GBP 7) and one rung. It is not a measurement of fill rate, queue position or adverse selection.
+
+**Bounds held:**
+- 5 orders, against a cap of 6.
+- One order at a time, so at most GBP 7 at risk, against GBP 14.
+- The dead-man was armed before every submit, renewed at every 15 s poll while an order rested, and disarmed at 16:22:31Z with nothing resting.
+- No renewal failure, no lost answer, no STRANDED record.
+- **Cost of the probe:** GBP 0.056 in fees and GBP 0.0012 of spread on the round trip, about 5.7p, inside the ask's "under 12p".
+
+**What this settles and what it does not.**
+- R-CL803-2's break, "the maker charge on this account is unverified", is now measured: rung-1 posts pay 40.
+- R-CL803-2's leg-1 verdict (FAIL by its own pre-registration, addendum 1410) and its ask are unchanged. IOC stays (the 2026-11-11 ruling); the open question is re-pre-registering leg 1 on a fresh week. Nothing is built on time in force.
+- The rate probe (O4) is the natural next ask. It is not asked here.
+
+**Learn (step 23).** The live arm's tests replaced its one store writer with a stub. **The step skipped was step 12's "the plant run on HEAD" for the path that would run**: a live sender's own writers must be run against the real helpers before its first live use. This is CL-954's lesson. CL-919's lesson (gate and lock) was about the same kind of script, and was held.
+
+RULINGS: R-CL803-1 RULED (ec880505) and now carried out. R-CL803-2 is with amos-assistant for Hussain, not yet ruled.
+FILES. scripts/postonly_probe_live.py and tests/test_cl803_probe_live.py (536447d0, 49cafcb6); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (f47e980c, the CL-951 and CL-954 door lines); MILESTONE_LEDGER.md (this addendum). The run's journal is a live store, not tracked.
