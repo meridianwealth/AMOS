@@ -135,7 +135,10 @@ class FileJournal:
 
     def append(self, row: dict) -> None:
         from adaptive_apex.governance.locked_append import append_line
-        append_line(self.path, json.dumps(row, sort_keys=True, default=str) + "\n")
+        # append_line adds the row end itself and refuses a row holding a newline. The first live run
+        # (Hussain, 2026-11-20, run P803A) crashed here, at the first row and before any order, because
+        # a newline was passed. json.dumps escapes any newline inside a value, so one row stays one line.
+        append_line(self.path, json.dumps(row, sort_keys=True, default=str))
 
     def rows(self) -> list:
         if not self.path.exists():

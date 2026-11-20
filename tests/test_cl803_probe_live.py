@@ -173,3 +173,28 @@ def test_the_client_id_is_deterministic_and_kraken_shaped():
     assert L.LiveVenue.cid("P1-expire") == L.LiveVenue.cid("P1-expire")
     assert len(L.LiveVenue.cid("P1-expire")) == 32
     assert L.LiveVenue.cid("P1-expire") != L.LiveVenue.cid("P1-cancel")
+
+
+def test_the_file_journal_appends_through_the_real_append_line(tmp_path):
+    """The first live run crashed at FileJournal's first row: the tests above used a stub journal and
+    never called the real `locked_append.append_line`, which refuses a row holding a newline.
+    RED at 536447d0."""
+    j = L.FileJournal(tmp_path / "P1.jsonl")
+    j.append({"run_id": "P1", "t": 0.0, "kind": "start", "note": "a value with\na newline"})
+    j.append({"run_id": "P1", "t": 1.0, "kind": "end"})
+    rows = j.rows()
+    assert [r["kind"] for r in rows] == ["start", "end"]
+    assert rows[0]["note"] == "a value with\na newline"
+    assert len((tmp_path / "P1.jsonl").read_bytes().splitlines()) == 2
+
+
+def test_a_full_run_and_its_restart_on_the_real_file_journal(tmp_path):
+    """The whole live path on the real journal: a run, then the same run id again, which must read the
+    file back, reconcile and send nothing new. RED at 536447d0."""
+    c = Clock()
+    a = FakeAdapter(c)
+    out = _run(a, c, L.FileJournal(tmp_path / "T1.jsonl"))
+    assert [x for x, _ in out["acts"]] == ["expire", "cancel", "match", "touch"]
+    n = a.n
+    again = _run(a, c, L.FileJournal(tmp_path / "T1.jsonl"))
+    assert again["restart"] and a.n == n
