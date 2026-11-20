@@ -2372,6 +2372,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the Kraken adapter's order-type map cannot reject: an unknown type
     # becomes a market order (found under F206 / CL-803)
     "CL-901": "K01",
+    # register_order's generator and its own blocker-order test disagree on a
+    # row that says nothing blocks it and names a live row
+    "CL-902": "K05",
+    # the T1 runner and its planted-world tests disagreed on which root the
+    # screening hold reads
+    "CL-903": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

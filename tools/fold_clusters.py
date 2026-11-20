@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -2441,6 +2441,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/handoff_check.py", "tests/test_health_receipt_findings.py"),
         tier=2,
         note="asked for by amos-assistant 2026-11-20, handed to A13; tooling and health fixes, no ruling DECLINED PROPOSALS at intake — F139-SUITE-TIME-ONE-RUNNER: F139 is repeated proving work and its cost; this is a close that dies or reds on its environment; F140-CLOSE-COST: F140 is what a close costs and holds while it runs; this is a close that cannot give a verdict at all because of where it runs; F233-CLOSE-LOCALISATION-COST: F233 is the hours spent localising a red by bisection; this is the launch limit and the linked tree's stores, neither a localisation cost.",
+    ),
+    Cluster(
+        key="F242-REGISTER-ORDER-STARTABLE-BLOCKER",
+        mechanism="the generated build order admits a row to the frontier on its not-blocked literal alone while the same cell's named live rows are still recorded as its blockers, so the generator and its own blocker-order test disagree and a declared cycle is never named",
+        rows=("902",),
+        founded_on=("902",),
+        files=("tools/register_order.py", "tests/test_register_order_is_derived.py"),
+        tier=2,
+        note="found by A2 on 2026-11-20 while routing the red amos-assistant relayed after the Order regeneration (vault 2c59517e). The cell that made the cycle was A2's own and is fixed (vault 99a4e93). What remains is the tool DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: its mechanism is a test reading the vault working copy where a commit should decide, and this defect reproduces on any pinned bytes; F51-REGISTER-ORDER-EOL: its mechanism is the writer's line endings, a byte defect of --write, not the order the plan computes; F74-STANDING-REDS-UNOWNED: its mechanism is a tripwire red routed to no owner, and this red was routed and owned the same day.",
     ),
 )
 
