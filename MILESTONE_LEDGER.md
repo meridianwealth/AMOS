@@ -111047,3 +111047,83 @@ RULINGS: none owed. R-CL114-1 RULED by Hussain, 2026-11-20, ledger 6d451fde, "th
 FILES. `adaptive_apex/health/authority.py`, `adaptive_apex/health/authority_gate.py`, `adaptive_apex/health/false_alarms.py`, `adaptive_apex/health/self_test.py`, `tests/test_cl114_1_enrolment.py`, `tests/test_cl114_freeze_board_read.py`, `tests/test_health_authority_and_cadence.py`, `research/R-CL114-freeze-board-unread.md` (fe7c54aa); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: until CL-914 is ruled the RED bar is the whole protection, and the pinned gate mc_cl114_1_enrolment.py can no longer simulate (A') from shipped code — `CL-914`
+
+## Addendum 1403 — F240 / CL-895 BUILT: the pilot's callers outside the live loop and the re-judges read ONE trade unit, completed round trips per bar over the development span; the judge measures its own when handed none; the data gate's prior stays in position flips until R-CL895-1 (session A4, worktree wt-A4; 2026-11-20)
+
+**The row (R3, R4, with file and quote).** CL-895, F198's leftover: *"the pilot callers outside the live loop and the data gate's turnover prior still read the flips-unit TURNOVER tables"*. Examples from head 3d7fcd36:
+- `scripts/counterfactual_cost_rejudge.py`: *"`trips_bar = trips_bar or lb.TURNOVER.get(family, 0.02)`"*;
+- `scripts/run_convention_recheck.py`: handed *"`lb.TURNOVER.get(fam, 0.02)`"* to `judge_survivor` as `trips`;
+- `adaptive_apex/research/presample_rejudge.py` `fixed_rule_trips`: *"`return (flips / n) if n and flips else default`"*.
+
+The unit is named by `pilot_test.window_bars_for`: *"in COMPLETED ROUND TRIPS per bar"*. The table's own comment says it was measured as *"flips per bar of the candidate"*.
+
+**Route.**
+- Step 2 answered: the docstring names the unit.
+- Step 4 added a fact the row did not state. `judge_survivor` reads `trips` only in *"`cost_sr = (trips * bars_per_year * cost) / vol_ann`"*, the `cost_speed_limit` door. Under `judged_object == "station"` it overrides the argument, so `run_bound_rejudge`'s table read moved no verdict.
+- Step 5, the store: 4 pre-sample re-judgement rows, 0 bound rows, and no convention re-check store (its counted run waits on R-CL814-2).
+
+**What was built (commit 84ef5d7c).**
+- **New helpers** in `adaptive_apex/research/pilot_test.py`, each wrapping the one counter, `trade_unit`:
+  - `rule_positions`, the rule walked causally through `StepView`;
+  - `dev_trade_unit`;
+  - `cell_dev_unit`: development positions aligned with the dates a caller hands `run_pilot`, plus their unit;
+  - `dev_trips_per_bar`.
+- **The judge** (`scripts/loop_background.py` `judge_survivor`): handed `trips=None`, it measures the candidate's completed round trips over its own `dated[:dev_n]`. The station branch is unchanged, and so is the loop's own call.
+- **The re-judges:**
+  - `run_convention_recheck` and `run_bound_rejudge` hand `None`;
+  - `run_presample_rejudge` reads `fixed_rule_trips`, now the dev round-trip rate with no table fallback;
+  - `counterfactual_cost_rejudge` carries the loop's F198 lines.
+- **The `loop_*` pilot callers:**
+  - every window is sized from the cell's own development unit, except `loop_extended_pilots`, whose predecessor rate is already in round trips;
+  - every `run_pilot` call hands `in_sample_positions`, except one, named below as a LIMIT.
+
+**What the build does that the check does not require (R3).**
+- A missing rate is MEASURED by the judge, never filled from a table, so a future re-judge cannot reintroduce the defect by omission.
+- A zero-trip cell is refused ex ante in `loop_kk_queue`, before any screen or spawn.
+
+**One change the focused set forced (R3, nothing about the check changed).** The first build measured in the callers. 21 tests went red:
+- `tests/test_f153_rerun.py` (18): its loop stand-in has no `rs.SINGLE`;
+- `tests/test_cl814_convention_recheck.py` (3): its stand-in series is not ISO-dated.
+
+The measurement moved to the consumer, the judge, and both files are green.
+
+**Measured on the stores** (`research/measure_cl895_rejudge_trips.py`, artifact `artifacts/f240_rejudge_trips/run1.json`):
+- on the 4 recorded presample re-judgements, the handed rate was 1.87x to 2.10x the development round-trip rate;
+- 1 cost door would move (S-BG-12075-PRE, FAILED to PASSED);
+- **0 final verdicts** move, since all 4 fail sample_sufficiency and kc1 to kc3.
+
+The rows stand as recorded.
+
+**Simulation** (`scripts/mc_cl895_rejudge_trips.py`, R24 literal, through the shipped functions):
+
+| Run | J1 handed / truth | J2 shift worlds | J3 window trips / 30 | Gate |
+|---|---|---|---|---|
+| healthy, seeds 895 and 20240 | about 1.00 | about 1.00 | 1.0 | PASS |
+| healthy, fresh seed 20261120 | about 1.00 | about 1.00 | 1.0 | PASS |
+| plant `flips` | **2.00** | fails | **0.50** | FAIL |
+| plant `whole-span` | — | **1.25** | — | FAIL (J2 only) |
+
+**Tests.**
+- Plants (`tests/test_f240_pilot_unit_other_callers.py`, 25 nodes): 19 failed and 6 passed on the committed head df6502fb; 25 of 25 after the build.
+- Focused (`tools/suite_time.py focused --run`, 15 paths): 2,028 collected, 2,023 passed, 1 skipped, 3 failed, 1 error. The live lane read 42 collected, 42 passed.
+  - **ENV (4):** `tests/test_wave_claims.py` x2 and `tests/test_f22_sixth_fold.py` cl644. The sandbox denied `.git/objects` writes; all three pass with it off.
+  - **PEER (1):** `tests/test_cl115_cited_rulings.py` old-scope test, red at HEAD from A13's CL-934 comment (A13 named it).
+- A clean BEFORE focused count was not obtained. A `git archive` export has no `.git`, and 46 git-dependent tests fail there. The plants carry the before reading.
+
+**Not built, and why (step 6).** The data gate's turnover PRIOR (`prepare_instrument`'s `min(TURNOVER.values())`, the gate calls in `loop_kk_queue` and `loop_first_pass`, `drill_real.TURNOVER_FLOOR`) is read per instrument before any rule runs. A round-trip prior needs a figure that does not exist, which is a new number in a gate's path. **The data gate's prior stays in position flips until R-CL895-1 is ruled.** Split as CL-937 to the pooled cluster F254-DATA-GATE-TURNOVER-PRIOR, owned by amos-assistant on its word (vault 2d5d75f, door df6502fb). Its four steps go to whoever takes it.
+
+RULINGS: none for what was built. It is a unit correction within the delegation interval, which L01 and F198 recorded as needing no ruling (R2: not re-asked). No threshold moves: `MIN_TRADES`, its provenance, the toll multiple and the cap stand. One ruling is raised and NOT asked here: R-CL895-1 (the data gate prior's basis), carried by CL-937 / F254, with its four steps owed.
+
+FILES. Build commit 84ef5d7c:
+- library: `adaptive_apex/research/pilot_test.py`, `adaptive_apex/research/presample_rejudge.py`;
+- loop: `scripts/loop_background.py` (judge_survivor only);
+- re-judges: `scripts/counterfactual_cost_rejudge.py`, `scripts/run_bound_rejudge.py`, `scripts/run_convention_recheck.py`, `scripts/run_presample_rejudge.py`;
+- pilot callers: `scripts/loop_extended_pilots.py`, `scripts/loop_first_pass.py`, `scripts/loop_kk_queue.py`, `scripts/loop_ku_continue.py`, `scripts/loop_ku_pass.py`, `scripts/loop_open_universe.py`;
+- new: `tests/test_f240_pilot_unit_other_callers.py`, `scripts/mc_cl895_rejudge_trips.py`, `research/R-CL895-pilot-unit-other-callers.md`, `research/measure_cl895_rejudge_trips.py`, `artifacts/f240_rejudge_trips/run1.json`.
+
+CL-937 door: vault 2d5d75f, repo df6502fb. `MILESTONE_LEDGER.md` (this addendum). Tests: none run for this ledger commit; the build's are above.
+
+LEFTOVERS:
+- the pilot callers outside the live loop and the re-judges read flips as round trips — `FIXED CL-895`
+- the data gate's turnover prior stays in position flips until its basis is ruled — `CL-937`
+- the ISUS and BTC-USD ratio rotation pilot in loop_kk_queue counts without positions — `LIMIT — the rotation exports no position sequence, and its trips are already a reversal count, switches per held bar`
