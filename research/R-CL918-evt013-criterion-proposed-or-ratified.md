@@ -536,6 +536,13 @@ cross-asset one.
 
 Added 2026-11-20, its own commit, after the gate script was committed alone.
 
+*Dated note, 2026-11-20, added one commit after the results (2f0f9d77):* the
+pre-registration these results answer is STEP 4a above, commit 10b00211. The
+results as first committed named that commit only in the note's opening
+paragraph and not in this section, and `tools/ask_readiness.py` read NOT
+READY on C1 ("the results (2f0f9d77) cite no pre-registration commit"). No
+figure, hypothesis or verdict below is changed by this note.
+
 **The gate as run.** `scripts/mc_cl918_evt013_noise.py` at commit 26207875,
 blob b33100ddedaa50e6ddfac19ed71e8f7287d9c470 (checked with `git rev-parse`
 against the working file before the runs). **A correction of my own:** that
