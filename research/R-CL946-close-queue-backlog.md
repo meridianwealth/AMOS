@@ -619,6 +619,34 @@ run in about 97% of worlds. The trial's pre-registered length therefore stands, 
   record makes that worth little at two saturated slots.
 - **The measured trial is how the disagreement gets settled,** and the gate that will judge it is proved.
 
+## 14. Trial E — running log (observations during the trial; not a step, and no rule changed)
+
+**2026-11-22T20:10Z (A13), read by `research/measure_cl946_trial.py` and the live record:**
+- **Progress:** 13 runs started three-wide, 7 of them timed. The comparison side has 14 timed runs.
+- **Deaths:** 3 in the trial and 4 in the comparison. The trial's 3 in 13 is 0.23 per run, below the 0.39 stop.
+- **R = 4.83, with a 95% interval of 1.07 to 20.98.** The stopping rule is checked from the 10th timed run, so it has
+  not been read yet. Its lower bound would not fire at 1.07 even if read.
+
+**OBSERVED HARM NOT IN THE PRE-REGISTRATION: the trial takes the nightly promotion's gate slots.** Reported by
+amos-assistant from `data/governance/promotion_runs/2026-11-22.log` (20:00Z). Tonight's promotion attempt (pid 64864,
+started ~04:00Z on 11-22) is past 16 h, waiting "for one of 4 slots". All four slots are held by two pids: 5388
+(`mc_f102_averaged_trading.py`, `mc_f12_station.py`) and 69496 (`mc_f100_vault_readers.py`, `mc_cl460_label_drift.py`).
+- **Who holds the slots:** the queue record shows both are trial closes started three-wide. F180-228 (pid 5388)
+  started 2026-11-22T05:54:57Z, `concurrent: 3`. F38-226 (pid 69496) started 18:36:28Z, `concurrent: 3`. Both
+  processes are alive.
+- **What section 11 assumed:** a third close whose T passes waits for a gate slot as today, and on the record G almost
+  never ran.
+- **Why that was wrong here:** two closes passed T and each holds two gate slots. That starves the promotion, which
+  shares the same four slots. The cost lands on the nightly, the one full-suite proof (ruling 1079), and no stopping
+  rule reads it.
+- **What this does to R:** the promotion's own gates and the closes ran beside each other since about 04:00Z. So the
+  load around the trial's runs today includes a promotion the comparison period may not have had, and R's high point
+  reading is not cleanly the third slot's cost. The verdict must say so.
+
+**What is done about it now: nothing to the trial.** amos-assistant: "Don't change the trial before its own end", and
+the pre-registered rules stand. This observation is recorded for the verdict and for Hussain's review of R-CL946-2.
+The verdict will state the slot-hours the promotion waited during the trial, read from its logs.
+
 ## Sources
 
 | Grade | Source | Used for |
