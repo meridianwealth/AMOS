@@ -647,6 +647,56 @@ started ~04:00Z on 11-22) is past 16 h, waiting "for one of 4 slots". All four s
 the pre-registered rules stand. This observation is recorded for the verdict and for Hussain's review of R-CL946-2.
 The verdict will state the slot-hours the promotion waited during the trial, read from its logs.
 
+## 15. Step 4, cycle 2 — trial E results (pre-registration 6f9926cb, gate 5260bf91, build b6ee4c6c): STOPPED, two slots stand
+
+**The pre-registered act, done.** The trial ran three-wide from 2026-11-20T15:59:05Z.
+- **The reading:** `research/measure_cl946_trial.py` (the gate's rules, unchanged) at 2026-11-24 ~10:47Z read 17
+  three-wide starts and 11 timed runs, against 14 timed comparison runs (38 comparison runs in all, from 11-16T15:59Z).
+- **The stopping rule fired at the 10-run checkpoint:** R = 7.52, 95% interval 2.34 to 29.42. The lower bound is above
+  1.5.
+- **Deaths:** 3 of 17 trial runs against 4 of 38 comparison runs, within the death rule.
+- **The stop:** A13 ran `tools/close_queue.py trial-stop` at 2026-11-24T10:47:31Z, and the runner returned to two
+  slots. *(Dated correction, 2026-11-24 by A13: the stop row's own text says "read ~10:55Z". The shell's `date -u`
+  read 10:47:32Z just after it, so ~10:55Z was a guessed time. The row is append-only and stays as written.)*
+- **Verdict by the adoption rule:** do not adopt; two slots stand.
+
+**WHAT R MEASURED — and it is not the third slot's cost.** Read by splitting each timed run's verify phase into T and
+G (the CL-891 stamps):
+- **7 of the 11 trial runs passed T and ran G inside their verify phase,** for 7.4 to 39.5 h of G each (5 CLOSED and
+  2 NOT_CLOSED).
+- **Only 1 of the 14 comparison runs reached G** (one CLOSED, 15.3 h of verify).
+- **So R compares mostly-G runs against mostly-T runs.** It measures the change in how many closes reached their
+  gates, while three closes and the nightly promotion shared four gate slots (section 14). It does not measure how
+  much a third concurrent close slows a close.
+- **T alone, the part every close runs:** the trial's median is 0.33 h (n 11, 0.11 to 0.78 h). The comparison's T was
+  stamped on only 1 run (0.58 h), because T was first stamped apart from G by CL-891 on 2026-11-20, so no T ratio can
+  be read.
+- **The pre-registration's error, named:** section 12 called the verify phase "the part of a close that every run
+  performs". That is true of verify, and false of its length, which includes G whenever T passes. The skipped check
+  was step 14's "small N per cell" and outcome mix: the comparison's outcome mix was never compared with the trial's.
+  **The rule is not changed after the fact.** The stop stands as registered, and this paragraph says what its figure
+  means.
+
+**What the trial did show (derived from data, `data/governance/close_queue.jsonl` and `data/governance/promotion_acts.jsonl`
+(evidence@8d753b66c899), and the promotion logs under `data/governance/promotion_runs/`, which are not a snapshot store):**
+- **Three closes that pass T hold the gate slots.** Tonight's promotion waited for a slot: 51 waits logged on 11-22
+  over an 18.2 h run, and 65 on 11-23 over 16.6 h. The 11-21 log has none. Close runs active averaged 3.0 through
+  every one of those windows.
+- **The promotion's own verdict moved on unchanged code.** Seq 15 (11-21) and seq 16 (11-22) ran the same commit and
+  tree, be4a4175 and aeece20b, and read 58 and 69 new failures. Seq 17 (11-23), on 2b0dafe9, which is be4a4175 plus
+  one research note (checked: one commit, one file), read 105. amos-assistant reports 56 stable across all three.
+- **The record cannot say the trial caused that rise.** All three promotions ran inside the trial, at three closes
+  active, so none is a control. The rise tracks the slot waits (0, 51, 65) across three nights. That is consistent
+  with contention, but it is three points with no comparison night, and it proves nothing.
+
+**The finding (R3).**
+- **The trial answered "may we adopt three slots?": no.** Three-wide closes starve the gate slots the nightly
+  promotion needs, and the promotion's verdict moved on unchanged code while they ran.
+- **It did NOT answer "how much does a third close slow a close?".** Its measure mixed in G. A future trial must
+  measure T (or a fixed selection) on both sides, and must count gate-slot waits as a harm with its own stopping rule.
+- **CL-946's gap stays open:** the service rate is below the arrival rate. Capacity at the close layer contends at the
+  gate layer.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -658,6 +708,7 @@ The verdict will state the slot-hours the promotion waited during the trial, rea
 | A | the eight sources graded in section 3 (Step 2) | sections 3 and 7 |
 | A | the nine sources graded in section 9 (cycle 2, Step 2) | sections 9, 11 and 12 |
 | D | `scripts/mc_cl946_slot_trial.py --plants`, 2026-11-20 (seeds 946, 20261120) | section 13 |
+| D | trial E, `research/measure_cl946_trial.py` 2026-11-24, the queue record and `data/governance/promotion_runs/` | section 15 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
