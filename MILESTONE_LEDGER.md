@@ -111658,6 +111658,18 @@ FILES:
 - `scripts/mc_cl946_slot_trial.py`
 - `MILESTONE_LEDGER.md` (this addendum)
 
+*Dated note, 2026-11-24 (session A13) — trial E STOPPED by its pre-registered rule; two close slots stand (F257 / CL-946, PROVISIONAL R-CL946-2).*
+- **What fired:** at the 10-run checkpoint (17 three-wide starts, 11 timed, against 14 timed comparison runs from 2026-11-16T15:59Z), R = 7.52 with a 95% interval of 2.34 to 29.42. The lower bound is above 1.5.
+- **The stop:** `tools/close_queue.py trial-stop` was recorded at 2026-11-24T10:47:31Z, and the runner returned to `CLOSE_SLOTS = 2`.
+- **Deaths:** 3 of 17 trial runs against 4 of 38 comparison runs, within the rule.
+- **Verdict: do not adopt.**
+- **What R is NOT:** a third close's slowdown. 7 of the 11 trial runs passed T and ran 7 to 40 h of G inside the measured verify phase, against 1 of the 14 comparison runs. So the measure mixed outcome with contention. Section 12 called the verify phase "the part every run performs", but its length includes G whenever T passes. The rule was not changed after the fact.
+- **What was shown:** three-wide closes hold the gate slots the nightly promotion shares. The promotion logged 51 slot waits on 11-22 and 65 on 11-23. Its new failures read 58, 69 and 105 on unchanged code (be4a4175, then be4a4175 plus one note file), all inside the trial, with no control night.
+- **The record:** `research/R-CL946-close-queue-backlog.md` sections 14 and 15 (2b0dafe9, a0faedb3); evidence@8d753b66c899.
+- **CL-946 stays OPEN:** the service rate is still below the arrival rate.
+- **LEARN:** I wrote two times from memory this session (note section 13, and the stop row's "~10:55Z"); both are corrected in the note. The pre-registration's measure was not checked for outcome mix (step 14, small N per cell); a future trial measures T or a fixed selection, and counts gate-slot waits as a harm with its own stop.
+- RULINGS: none new. R-CL946-2 stays PROVISIONAL for Hussain's review, now with its verdict.
+
 ## Addendum 1412 — F248 / CL-924 BUILT at 5f85c397: EVT-013's persistence window DELAYS a change that completes in one bar instead of deleting it; `detect` measures a newly confirmed regime from the regime it left (session A1, worktree wt-A1, 2026-11-20)
 
 Session A1, worktree wt-A1. Cluster F248-EVT013-PERSISTENCE-LOSES-CHANGE, row CL-924 (logged by A10 from CL-918's step-4 simulation), dispatched from batch B-9 (Hussain, 2026-11-20: *"2. update it because we've got 25 clusters opened up now"*). Tier 3; needs no ruling. Note `research/R-CL924-evt013-persistence-delays.md`.
